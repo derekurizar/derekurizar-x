@@ -1,0 +1,2128 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "ladera",
+      "texto": "¿Por qué cortan en gradas esta ladera de Guatemala junto a MegaFrater?",
+      "titular": {
+        "kicker": "CORREDOR VERDE · MIXCO",
+        "texto": "¿Por qué cortan en gradas la ladera junto a MegaFrater?",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": [
+            15.8,
+            -40.0
+          ],
+          "dist_m": 295,
+          "azimut": 150,
+          "elevacion": 20,
+          "mira_lev_m": 26.2,
+          "fov": 50
+        },
+        {
+          "al": "fin",
+          "mira": [
+            15.8,
+            -40.0
+          ],
+          "dist_m": 235,
+          "azimut": 158,
+          "elevacion": 22,
+          "mira_lev_m": 26.2,
+          "fov": 50
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "ladera",
+          "nombre": "cortar",
+          "de": 0,
+          "a": 1,
+          "sfx": "derrumbe"
+        },
+        {
+          "t": 0.8,
+          "dur": 2.4,
+          "tipo": "rafaga",
+          "lugar": "ladera.taludes",
+          "de": "polvo",
+          "radio_m": 20,
+          "alto_m": 10,
+          "cuantas": 120
+        },
+        {
+          "t": 0,
+          "dur": 4.5,
+          "tipo": "resaltar",
+          "lugar": "ladera.taludes"
+        }
+      ],
+      "fuente": "La Hora · Prensa Libre",
+      "hechos": [
+        "lugar-h04",
+        "lugar-h05",
+        "transito-h07"
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "ladera",
+      "texto": "Arriba se abre la tierra; abajo, el domingo 20 de diciembre, se trabó la ruta a Ciudad San Cristóbal.",
+      "camara": [
+        {
+          "dice": "abajo",
+          "mira": "ladera.via",
+          "azimut": 215,
+          "elevacion": 26,
+          "dist_m": 110
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "abajo",
+          "dur": 1.6,
+          "tipo": "frenar",
+          "flujo": "trafico",
+          "en": "60%",
+          "longitud_m": 90,
+          "vel_kmh": 3,
+          "sfx": "frenazo"
+        },
+        {
+          "dice": "se abre la tierra",
+          "dur": 1.2,
+          "tipo": "rafaga",
+          "lugar": "ladera.acceso",
+          "de": "polvo",
+          "radio_m": 14,
+          "alto_m": 8,
+          "cuantas": 90
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "20 de diciembre",
+          "valor": "20",
+          "rotulo": "de diciembre · domingo",
+          "cifra": "transito-c04"
+        }
+      ],
+      "hechos": [
+        "transito-h01",
+        "visual-ladera-h12"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "ladera",
+      "texto": "El paso se cortaba unos minutos y luego se abría, y detrás crecían las filas. Se habilitó un carril reversible junto al muro del estacionamiento.",
+      "camara": [
+        {
+          "mira": [
+            8.4,
+            7.0
+          ],
+          "dist_m": 155,
+          "azimut": 205,
+          "elevacion": 30
+        },
+        {
+          "al": "fin",
+          "mira": "ladera.muro",
+          "dist_m": 135,
+          "azimut": 220,
+          "elevacion": 36
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "luego se abría",
+          "dur": 1.0,
+          "tipo": "acelerar",
+          "flujo": "trafico",
+          "vel_kmh": 25
+        },
+        {
+          "dice": "crecían las filas",
+          "dur": 9,
+          "tipo": "carrilreversible",
+          "pieza": "ladera",
+          "flujo": "trafico",
+          "sentido": "subida",
+          "carril": "reversible",
+          "espera_s": 0.5,
+          "tramo_m": 50
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "habilitó un carril reversible",
+          "lugar": "ladera.muro",
+          "texto": "Carril reversible",
+          "hasta_dice": "del estacionamiento"
+        },
+        {
+          "dice": "del estacionamiento",
+          "lugar": "ladera.estacionamiento",
+          "texto": "Estacionamiento"
+        }
+      ],
+      "hechos": [
+        "transito-h02",
+        "lugar-h02",
+        "transito-h03",
+        "visual-ladera-h09"
+      ],
+      "anotaciones": [
+        {
+          "dice": "Se habilitó",
+          "hasta_dice": "junto al muro",
+          "tipo": "lupa",
+          "sobre": "ladera.pie",
+          "radio_m": 6,
+          "tam_px": 280,
+          "hacia": "arriba-der"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "ladera",
+      "texto": "Las máquinas trabajan aquí desde principios de noviembre: retiran tierra y dejan la ladera en taludes.",
+      "camara": [
+        {
+          "mira": "ladera.obra",
+          "azimut": 140,
+          "elevacion": 18,
+          "dist_m": 125,
+          "dice": "retiran tierra"
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -15.5,
+            35.0
+          ],
+          "dist_m": 110,
+          "azimut": 210,
+          "elevacion": 26,
+          "mira_lev_m": 15.0
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "retiran tierra",
+          "dur": 1.8,
+          "tipo": "rafaga",
+          "lugar": "ladera.obra",
+          "de": "polvo",
+          "radio_m": 10,
+          "alto_m": 6,
+          "cuantas": 70,
+          "sfx": "turbina"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "dejan la ladera",
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "ladera.ladera",
+              "texto": "Ladera"
+            },
+            {
+              "en": "ladera.taludes",
+              "texto": "Taludes"
+            }
+          ],
+          "dura": 2.4,
+          "cada_s": 0.9
+        },
+        {
+          "dice": "dejan la ladera",
+          "tipo": "lupa",
+          "sobre": "ladera.excavadora-1",
+          "radio_m": 9,
+          "tam_px": 320,
+          "hacia": "arriba-der"
+        }
+      ],
+      "hechos": [
+        "obra-h04",
+        "transito-h10",
+        "visual-ladera-h04",
+        "visual-ladera-h06"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "ladera",
+      "texto": "Por el polvo, piden no bajar los vidrios y moderar la velocidad.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "ladera.via",
+          "dist_m": 125,
+          "azimut": 175,
+          "elevacion": 20
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Por el polvo",
+          "dur": 3.2,
+          "tipo": "rafaga",
+          "lugar": "ladera.via",
+          "de": "polvo",
+          "radio_m": 28,
+          "alto_m": 12,
+          "cuantas": 220
+        },
+        {
+          "dice": "moderar la velocidad",
+          "dur": 1.5,
+          "tipo": "acelerar",
+          "flujo": "trafico",
+          "vel_kmh": 15
+        }
+      ],
+      "hechos": [
+        "transito-h09",
+        "visual-ladera-h10"
+      ],
+      "anotaciones": [
+        {
+          "dice": "no bajar los vidrios",
+          "hasta_dice": "moderar",
+          "tipo": "lupa",
+          "sobre": "ladera.via",
+          "radio_m": 10,
+          "tam_px": 300,
+          "hacia": "arriba-der"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "ladera",
+      "texto": "Por aquí entrarán los conductores: un paso a desnivel con un puente curvo de unos 50 metros.",
+      "camara": [
+        {
+          "dice": "un paso a desnivel",
+          "mira": "ladera.acceso",
+          "azimut": 190,
+          "elevacion": 28,
+          "dist_m": 305
+        },
+        {
+          "al": "fin",
+          "mira": "ladera.puente-plan",
+          "azimut": 180,
+          "elevacion": 34,
+          "dist_m": 185
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "un paso a desnivel",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "ladera",
+          "nombre": "plan",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "Por aquí entrarán",
+          "hasta_dice": "un paso a desnivel",
+          "tipo": "foco",
+          "sobre": "ladera.acceso",
+          "radio_m": 25,
+          "sale_s": 0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "un puente curvo",
+          "lugar": "ladera.puente-plan",
+          "texto": "Puente curvo",
+          "sub": "plan"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "unos 50 metros",
+          "valor": "50",
+          "rotulo": "metros, el puente curvo (plan)",
+          "cifra": "obra-c02",
+          "fuente": "Prensa Libre",
+          "dura": 2.6
+        }
+      ],
+      "hechos": [
+        "lugar-h06",
+        "obra-h06",
+        "transito-h11",
+        "visual-ladera-h14"
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "ladera",
+      "texto": "¿Y por qué las gradas? Porque ahí preparan el acceso del Corredor Verde, una vía privada que busca unir Ciudad San Cristóbal, en Mixco, con el Anillo Periférico, en la zona 11.",
+      "camara": [
+        {
+          "mira": "ladera.acceso",
+          "azimut": 160,
+          "elevacion": 28,
+          "dist_m": 130,
+          "dice": "Porque ahí preparan"
+        },
+        {
+          "dice": "una vía privada",
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "Ciudad San Cristóbal",
+          "para": true,
+          "mira": [
+            -90.58,
+            14.62
+          ],
+          "dist_km": 300,
+          "azimut": 0,
+          "elevacion": 66
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.568,
+            14.59
+          ],
+          "dist_km": 45,
+          "azimut": 0,
+          "elevacion": 62
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "el acceso del Corredor Verde",
+          "hasta_dice": "una vía privada",
+          "tipo": "foco",
+          "sobre": "ladera.acceso",
+          "radio_m": 25
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "preparan el acceso",
+          "hasta_dice": "una vía privada",
+          "lugar": "ladera.acceso",
+          "texto": "Acceso · Corredor Verde"
+        },
+        {
+          "dice": "privada",
+          "lugar": "ubicacion.gt01",
+          "texto": "Guatemala",
+          "dura": 1.35
+        },
+        {
+          "dice": "Ciudad San Cristóbal",
+          "lugar": "san-cristobal",
+          "texto": "Ciudad San Cristóbal",
+          "sub": "Mixco",
+          "dura": 4.5
+        },
+        {
+          "dice": "Anillo Periférico",
+          "lugar": "cejusa",
+          "texto": "Anillo Periférico",
+          "sub": "zona 11",
+          "alto": 190
+        }
+      ],
+      "cambios": [
+        {
+          "dice": "una vía privada",
+          "mundo": "donde",
+          "transicion": "fundido"
+        }
+      ],
+      "hechos": [
+        "lugar-h03",
+        "lugar-h04",
+        "lugar-h06",
+        "obra-h02",
+        "obra-h16"
+      ],
+      "eventos": [
+        {
+          "dice": "una vía privada",
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt01"
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "cejusa",
+      "transicion": "fundido",
+      "texto": "En ese extremo, bajo los campos del Cejusa, ya se excavó un paso deprimido de 460 metros. Tendrá 26 metros de ancho, y en su fondo, 4 carriles y otro exclusivo para motos.",
+      "titular": {
+        "kicker": "ZONA 11 · ANILLO PERIFÉRICO",
+        "texto": "Campos del Cejusa"
+      },
+      "camara": [
+        {
+          "mira": "paso.cajon",
+          "azimut": 60,
+          "elevacion": 34,
+          "dist_m": 320
+        },
+        {
+          "dice": "Tendrá",
+          "mira": [
+            40.6,
+            0.0
+          ],
+          "azimut": 70,
+          "elevacion": 35,
+          "dist_m": 140,
+          "para": true,
+          "mira_lev_m": -7.5
+        },
+        {
+          "al": "fin",
+          "mira": [
+            40.6,
+            0.0
+          ],
+          "dist_m": 215,
+          "azimut": 115,
+          "elevacion": 42,
+          "mira_lev_m": -7.5
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "ya se excavó",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "paso",
+          "nombre": "excavar",
+          "de": 0,
+          "a": 1,
+          "sfx": "derrumbe"
+        },
+        {
+          "dice": "un paso deprimido",
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "paso",
+          "nombre": "interior",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "4 carriles",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "paso",
+          "nombre": "carriles",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "un paso deprimido",
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "paso.cajon",
+          "tinte": "acento"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "26 metros de ancho",
+          "hasta_dice": "4 carriles",
+          "tipo": "cota",
+          "de": "paso.ancho-a",
+          "a": "paso.ancho-b",
+          "rotulo": "26 m"
+        },
+        {
+          "dice": "un paso deprimido",
+          "hasta_dice": "460 metros",
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "paso.cajon",
+              "texto": "Paso deprimido"
+            }
+          ]
+        },
+        {
+          "dice": "bajo los campos",
+          "hasta_dice": "ya se excavó",
+          "tipo": "lupa",
+          "sobre": "paso.canchas",
+          "radio_m": 22,
+          "tam_px": 300,
+          "hacia": "arriba-der"
+        },
+        {
+          "dice": "en su fondo",
+          "hasta_dice": "exclusivo para motos",
+          "tipo": "pulso",
+          "sobre": [
+            "paso.carril-1",
+            "paso.carril-2",
+            "paso.carril-3",
+            "paso.carril-4"
+          ],
+          "radio_m": 8,
+          "anillos": 2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "460 metros",
+          "valor": "460",
+          "rotulo": "metros de largo",
+          "cifra": "obra-c03",
+          "hasta_dice": "26 metros de ancho"
+        },
+        {
+          "dice": "26 metros de ancho",
+          "valor": "26",
+          "rotulo": "metros de ancho",
+          "cifra": "obra-c13",
+          "fuente": "Prensa Libre",
+          "hasta_dice": "4 carriles"
+        },
+        {
+          "dice": "4 carriles",
+          "valor": "4",
+          "rotulo": "carriles y otro para motos",
+          "cifra": "obra-c04"
+        }
+      ],
+      "hechos": [
+        "lugar-h09",
+        "obra-h09",
+        "obra-h11",
+        "obra-h23",
+        "visual-cejusa-h01",
+        "visual-cejusa-h04",
+        "visual-cejusa-h05"
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "cejusa",
+      "texto": "En su boca, la vía se unirá al carril auxiliar del Periférico Sur.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "paso.union",
+          "dist_m": 300,
+          "azimut": 110,
+          "elevacion": 24
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "En su boca",
+          "hasta_dice": "carril auxiliar",
+          "tipo": "foco",
+          "sobre": "paso.boca",
+          "radio_m": 20,
+          "sale_s": 0
+        },
+        {
+          "dice": "carril auxiliar",
+          "tipo": "flecha",
+          "de": "paso.boca",
+          "a": "paso.union",
+          "texto": "Plan"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "carril auxiliar",
+          "lugar": "paso.union",
+          "texto": "Carril auxiliar",
+          "sub": "Periférico Sur",
+          "alto": 40
+        }
+      ],
+      "hechos": [
+        "obra-h09",
+        "obra-h10",
+        "visual-cejusa-h08"
+      ],
+      "eventos": [
+        {
+          "dice": "carril auxiliar",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "paso.auxiliar",
+          "tinte": "acento"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "ladera",
+      "transicion": "fundido",
+      "texto": "¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?",
+      "final": "¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?",
+      "camara": [
+        {
+          "mira": "ladera.via",
+          "azimut": 200,
+          "elevacion": 30,
+          "dist_m": 90
+        },
+        {
+          "al": "fin",
+          "mira": [
+            15.8,
+            -40.0
+          ],
+          "dist_m": 295,
+          "azimut": 150,
+          "elevacion": 20,
+          "mira_lev_m": 26.2,
+          "fov": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 5.0,
+          "tipo": "carrilreversible",
+          "pieza": "ladera",
+          "flujo": "trafico",
+          "sentido": "bajada",
+          "carril": "reversible",
+          "espera_s": 0.5,
+          "tramo_m": 50
+        },
+        {
+          "dice": "Ciudad San Cristóbal",
+          "dur": 2.0,
+          "tipo": "rafaga",
+          "lugar": "ladera.taludes",
+          "de": "polvo",
+          "radio_m": 14,
+          "alto_m": 8,
+          "cuantas": 90
+        }
+      ],
+      "anotaciones": [],
+      "marcas": [],
+      "hechos": [
+        "lugar-h11",
+        "transito-h03"
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "El global es el del mundo que lleva la idea visual, la ladera: una escena vivida de hoy (tierra recién cortada con su grano y su sombra, polvo a contraluz, la fila de carros y los agentes) que se entiende viéndola de cerca y a la luz del día; `dia` asienta las máquinas y la tierra en el suelo con sombra y deja leer las gradas del talud por la luz. El segundo mejor es `plano`: dibuja bien una obra y sus cortes, pero su línea clara sobre azul vuelve técnica una escena que es de gente atrapada en una fila y de polvo, y le quita el contraste entre el hoy (ladera, `dia`) y el proyecto (el corte del Cejusa, que sí va en `plano`). Por mundo: ladera `dia`; donde `color` (el mapa de día para decir dónde, sin dramatizar con `noche`, que es de lo que se enciende o se apaga); cejusa `plano` (infraestructura en corte: ancho, hondo y carriles del plan, que no existe aún como vía). `dia` domina los últimos videos (3 de 6): confianza baja, con `plano` como candidato y el mismo cuadro en los dos.",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "plano"
+    ],
+    "propuesta_por_mundo": {
+      "ladera": "dia",
+      "donde": "color",
+      "cejusa": "plano"
+    },
+    "cuadros": [
+      "sesiones/video3d-corredor-verde-las-charcas/estilos/dia/9x16_t000.500.png",
+      "sesiones/video3d-corredor-verde-las-charcas/estilos/plano/9x16_t000.500.png"
+    ],
+    "nota_cuadros": "Mismo mundo y misma cámara en los dos, con taludcorte como sustituto de la pieza del brief b1 (laderaacceso) hasta que el constructor la registre: en dia se leen la tierra cortada en gradas y el polvo; en plano la ladera y la ciudad se funden en el mismo azul.",
+    "elegido_por_usuario": true
+  },
+  "idea_visual": "La ladera junto al muro de MegaFrater se abre en gradas de tierra mientras abajo la fila espera su turno en un carril que cambia de sentido: el polvo de hoy es la puerta de una vía que, al otro lado, ya bajó bajo los campos del Cejusa.",
+  "protagonista": "ladera",
+  "mundos": {
+    "ladera": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "protagonista": "ladera",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ladera",
+          "tipo": "laderaacceso",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "alto_ladera_m": 30,
+          "largo_m": 120,
+          "carriles": 3,
+          "muro_m": 3.5,
+          "templo": true,
+          "estacionamiento": true,
+          "excavadoras": 2,
+          "volteos": 2,
+          "obreros": 6,
+          "agentes": 1,
+          "conos": 16,
+          "polvo": 0.3,
+          "personajes": true,
+          "vehiculos": 0,
+          "avance": 1,
+          "plan": 0,
+          "largo_puente_m": 50,
+          "semilla": 1,
+          "tamano_gente": 1.6,
+          "tamano_maquinas": 1.5,
+          "trabajar_al_final": true,
+          "carga_s": 21.2
+        },
+        {
+          "id": "trafico",
+          "tipo": "flujo",
+          "carriles": [
+            "ladera.carril-1",
+            "ladera.carril-2",
+            "ladera.reversible"
+          ],
+          "vel_kmh": 30,
+          "densidad": 40,
+          "tipos": {
+            "carro": 0.85,
+            "camion": 0.15
+          },
+          "semilla": 3
+        },
+        {
+          "id": "agente",
+          "tipo": "actor",
+          "objeto": "policia",
+          "lugar": "ladera.pie",
+          "rumbo": 90,
+          "pose": "vigilar",
+          "tamano": 1.6
+        },
+        {
+          "id": "obrero-1",
+          "tipo": "actor",
+          "objeto": "albanil",
+          "lugar": "ladera.obra",
+          "rumbo": 200,
+          "pose": "hablar",
+          "tamano": 1.6
+        },
+        {
+          "id": "obrero-2",
+          "tipo": "actor",
+          "objeto": "albanil",
+          "lugar": "ladera.acceso",
+          "rumbo": 30,
+          "pose": "rastrillar",
+          "tamano": 1.6
+        },
+        {
+          "id": "volteo-obra",
+          "tipo": "actor",
+          "objeto": "volteo",
+          "lugar": "ladera.acceso",
+          "rumbo": 0,
+          "pose": "rodar_tierra"
+        },
+        {
+          "id": "excavadora-cima",
+          "tipo": "actor",
+          "objeto": "excavadora",
+          "lugar": "ladera.cima",
+          "rumbo": 200,
+          "pose": "cortar",
+          "pose_desde": 0
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "ladera.cima",
+          "rumbo": 0,
+          "lado_m": 3
+        },
+        {
+          "id": "carro-parqueo",
+          "tipo": "actor",
+          "objeto": "carro",
+          "lugar": "ladera.estacionamiento",
+          "rumbo": 90
+        },
+        {
+          "id": "peaton-1",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": "ladera.muro",
+          "rumbo": 90,
+          "pose": "caminar",
+          "tamano": 1.6
+        },
+        {
+          "id": "peaton-2",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "lugar": "ladera.pie",
+          "rumbo": 270,
+          "pose": "hablar",
+          "tamano": 1.6
+        },
+        {
+          "id": "excavadora-obra",
+          "tipo": "actor",
+          "objeto": "excavadora",
+          "lugar": "ladera.obra",
+          "rumbo": 150,
+          "pose": "cargar",
+          "pose_desde": 0
+        },
+        {
+          "id": "obrero-3",
+          "tipo": "actor",
+          "objeto": "albanil",
+          "lugar": "ladera.taludes",
+          "rumbo": 200,
+          "pose": "rastrillar",
+          "tamano": 1.6
+        },
+        {
+          "id": "agente-2",
+          "tipo": "actor",
+          "objeto": "policia",
+          "lugar": "ladera.muro",
+          "rumbo": 270,
+          "pose": "vigilar",
+          "tamano": 1.6
+        }
+      ],
+      "notas": "Piezas previstas: la pieza del brief b1 (laderaacceso: ladera, muro del estacionamiento, templo genérico, taludes, máquinas, agentes, la vía al pie con sus carriles publicados), un flujo sobre esos carriles (carros, motos, buses) con frenar/acelerar y el evento del brief b2 (carril reversible); rafaga de polvo desde los taludes; cota de unos 50 m sobre el plan del puente (fase «plan» de b1). Esquema: marcas genéricas («el muro», «el acceso», «los taludes»); el lugar real lo dice el titular de entrada y la voz. Aviso «Esquema · no a escala». La transición al mapa es «acercamiento» (sube sobre el acceso).",
+      "escena": {
+        "que_pasa": "Obra junto a MegaFrater: se retira tierra y se corta la ladera en taludes (gradas) para preparar un acceso vehicular junto al estacionamiento; abajo, el paso de Las Charcas a Ciudad San Cristóbal se interrumpe unos minutos y se habilita por turnos en un carril reversible en el perímetro del muro, y se forman filas.",
+        "quien": "obreros y operadores de la obra; agentes de tránsito que dan el paso; conductores en fila",
+        "con_que": "excavadoras y volteos genéricos (sin marca), conos y barreras de obra, carros y camiones",
+        "se_mueve": "las excavadoras que cortan y cargan, el volteo que sale con tierra, el polvo, la fila que frena y avanza por turnos, los conos que cierran un sentido y las flechas del carril prestado que giran",
+        "sostiene": [
+          {
+            "que": "el muro que rodea el estacionamiento y el carril reversible en su perímetro",
+            "hecho": "visual-ladera-h01"
+          },
+          {
+            "que": "el muro de concreto, sin cifras de alto ni largo",
+            "hecho": "visual-ladera-h02"
+          },
+          {
+            "que": "tierra que se retira, el muro al fondo y la ciudad más allá",
+            "hecho": "visual-ladera-h03"
+          },
+          {
+            "que": "la ladera cortada en taludes (gradas), sin bermas ni revestimiento",
+            "hecho": "visual-ladera-h04"
+          },
+          {
+            "que": "la obra fuera de los carriles, con barreras de obra",
+            "hecho": "visual-ladera-h05"
+          },
+          {
+            "que": "movimiento de tierra con maquinaria y trabajadores",
+            "hecho": "visual-ladera-h06"
+          },
+          {
+            "que": "el paso por turnos y las filas",
+            "hecho": "visual-ladera-h09"
+          },
+          {
+            "que": "el polvo que baja la visibilidad",
+            "hecho": "visual-ladera-h10"
+          },
+          {
+            "que": "agentes de tránsito con conos coordinando el paso",
+            "hecho": "visual-ladera-h11"
+          },
+          {
+            "que": "un domingo de diciembre (la época, no la hora)",
+            "hecho": "visual-ladera-h12"
+          },
+          {
+            "que": "la ladera sin árboles donde se corta",
+            "hecho": "visual-ladera-h13"
+          },
+          {
+            "que": "el plan del puente curvo de unos 50 m, discontinuo, tenue y sin carros",
+            "hecho": "visual-ladera-h14"
+          },
+          {
+            "que": "el tipo y el número de máquinas",
+            "generico": true
+          },
+          {
+            "que": "el volumen del templo, sin símbolos ni rótulo",
+            "generico": true
+          },
+          {
+            "que": "el número de carriles de la vía y cuál sentido es el reversible",
+            "generico": true
+          },
+          {
+            "que": "los carros y camiones de la fila (ilustrativos)",
+            "generico": true
+          },
+          {
+            "que": "la luz de día (elección de dibujo, no una hora)",
+            "generico": true
+          }
+        ]
+      },
+      "hora_razon": "la obra y el paso por turnos ocurren de día; la hora exacta no consta y la luz es elección de dibujo"
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "sonido": "ninguno",
+      "protagonista": "ubicacion",
+      "lugares": {
+        "san-cristobal": {
+          "nombre": "Ciudad San Cristóbal",
+          "lon": -90.5815976,
+          "lat": 14.6033404,
+          "hecho": "lugar-lugar-sancristobal"
+        },
+        "megafrater": {
+          "nombre": "MegaFrater",
+          "lon": -90.5794017,
+          "lat": 14.5918547,
+          "hecho": "lugar-lugar-megafrater"
+        },
+        "cejusa": {
+          "nombre": "Campos del Cejusa",
+          "lon": -90.5561674,
+          "lat": 14.6119803,
+          "hecho": "lugar-lugar-cejusa"
+        }
+      },
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT01"
+        }
+      ],
+      "notas": "Momento de mapa ≤ 8 s, una oración: país entero → mapear encender gt01 cuando la voz dice el lugar → baja al punto (dist_km mínima 15) con dos marcas: «Ciudad San Cristóbal · Mixco» (en megafrater o san-cristobal) y «Campos del Cejusa · Anillo Periférico, zona 11». Sin línea ni ruta entre ellas: la traza no está verificada y la longitud está en disputa (6 o 7 km). Coordenadas aproximadas (Nominatim/OSM). Transiciones «acercamiento» de entrada y de salida."
+    },
+    "cejusa": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "estilo": "plano",
+      "sonido": "amb-ciudad",
+      "protagonista": "paso",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "paso",
+          "tipo": "pasodeprimido",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 460,
+          "ancho_m": 26,
+          "hondo_m": 7.5,
+          "carriles": 4,
+          "carril_motos": true,
+          "canchas": 4,
+          "carriles_autopista": 6,
+          "auxiliar": true,
+          "vehiculos": 0,
+          "jugadores": 30,
+          "personajes": true,
+          "cubierta": "losa",
+          "excavado": 0,
+          "seccion": 0,
+          "trazo": 0,
+          "semilla": 1,
+          "interior": 0,
+          "tamano_gente": 1.6
+        },
+        {
+          "id": "autopista",
+          "tipo": "flujo",
+          "carriles": [
+            "paso.autopista-1",
+            "paso.autopista-2",
+            "paso.autopista-3",
+            "paso.autopista-4",
+            "paso.autopista-5",
+            "paso.autopista-6",
+            "paso.auxiliar"
+          ],
+          "vel_kmh": 50,
+          "densidad": 41,
+          "tipos": {
+            "carro": 0.8,
+            "camion": 0.1,
+            "moto": 0.1
+          },
+          "semilla": 5,
+          "tamano": 1.6
+        },
+        {
+          "id": "joven-1",
+          "tipo": "actor",
+          "objeto": "estudiante",
+          "lugar": "paso.canchas",
+          "rumbo": 90,
+          "pose": "caminar",
+          "tamano": 2
+        },
+        {
+          "id": "joven-2",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "lugar": "paso.losa",
+          "rumbo": 270,
+          "pose": "hablar",
+          "tamano": 2
+        },
+        {
+          "id": "arbol-cejusa",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "parque",
+          "rumbo": 0
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 1,
+          "radio_m": 450,
+          "semilla": 3
+        },
+        {
+          "id": "jugador-1",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "lugar": "paso.canchas",
+          "rumbo": 0,
+          "lado_m": 4,
+          "pose": "correr",
+          "tamano": 2
+        },
+        {
+          "id": "jugador-2",
+          "tipo": "actor",
+          "objeto": "universitario",
+          "lugar": "paso.canchas",
+          "rumbo": 180,
+          "lado_m": -4,
+          "pose": "caminar",
+          "tamano": 2
+        }
+      ],
+      "notas": "Pieza prevista: la del brief b3 (pasodeprimido: canchas encima, cajón excavado, autopista con carril auxiliar y la boca), con `fase` excavar → interior → carriles (sin «corte»: con él el cajón deja un vacío; cámara en paso.carriles, az 70, elevación 35, a 200 m); cota 460 m (largo), cota 26 m (ancho) y 7–8 m (hondo) con su fuente; partes para los cuatro carriles y el de motos; flecha de la boca al carril auxiliar. Esquema: marcas genéricas («las canchas», «la boca», «el carril auxiliar»); el titular de entrada dice el lugar real. Aviso «Esquema · no a escala». Los carriles del plan se dibujan discontinuos y sin carros: la vía no está abierta (H38).",
+      "escena": {
+        "que_pasa": "Bajo los campos del Cejusa, junto al Anillo Periférico, se hizo el paso deprimido del Corredor Verde por sectores (losa, impermeabilización, tierra y grama encima, excavación por debajo); la excavación concluyó y su boca quedó al descubierto junto al puente del Cejusa, donde se unirá al carril auxiliar del Periférico Sur.",
+        "quien": "jugadores genéricos en las canchas, que siguen en uso arriba; conductores del Periférico",
+        "con_que": "el cajón de concreto bajo la losa, las canchas de grama, el tráfico de la autopista",
+        "se_mueve": "la tierra que sale del cajón con la fase excavar, el cajón que se ve por dentro bajo la losa (fase interior, rayos X), los carriles del plan que se trazan discontinuos y sin carros en el fondo, los jugadores en las canchas y el tráfico del Periférico",
+        "ilustrativa": "un mecanismo en corte (qué hay bajo las canchas y cómo se une a la autopista); la forma de las canchas, del cajón y del separador es genérica",
+        "sostiene": [
+          {
+            "que": "la secuencia constructiva por sectores: losa, membrana, tierra y grama, excavación por debajo",
+            "hecho": "visual-cejusa-h01"
+          },
+          {
+            "que": "las canchas siguen arriba sobre la losa; el paso va bajo el terreno",
+            "hecho": "visual-cejusa-h04"
+          },
+          {
+            "que": "los campos deportivos del Cejusa, genéricos y sin marcas",
+            "hecho": "visual-cejusa-h05"
+          },
+          {
+            "que": "la boca al descubierto junto al carril auxiliar del Periférico Sur (la unión es plan)",
+            "hecho": "visual-cejusa-h08"
+          },
+          {
+            "que": "el separador central y dos carriles por sentido, discontinuos y sin carros",
+            "hecho": "visual-cejusa-h09"
+          },
+          {
+            "que": "el fondo del cajón sin pavimento terminado ni rayas",
+            "hecho": "visual-cejusa-h12"
+          },
+          {
+            "que": "las medidas: 460 m de largo, 26 m de ancho, 7 a 8 m de hondo",
+            "hecho": "visual-cejusa-c02"
+          },
+          {
+            "que": "el número de canchas, su orientación y los jugadores",
+            "generico": true
+          },
+          {
+            "que": "el número de carriles del Periférico y la forma del carril auxiliar",
+            "generico": true
+          },
+          {
+            "que": "el tráfico de la autopista (ilustrativo)",
+            "generico": true
+          }
+        ]
+      },
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      }
+    }
+  },
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g1",
+    "familia": "ruptura",
+    "elegido_por": "usuario",
+    "respuesta": {
+      "dato": "lugar-h04",
+      "texto": "Porque ahí preparan el acceso del Corredor Verde, una vía privada que busca unir Ciudad San Cristóbal con el Anillo Periférico.",
+      "pista_en": 2,
+      "pago_en": 7
+    }
+  },
+  "narracion": "¿Por qué cortan en gradas esta ladera de Guatemala junto a MegaFrater? Arriba se abre la tierra; abajo, el domingo 20 de diciembre, se trabó la ruta a Ciudad San Cristóbal. El paso se cortaba unos minutos y luego se abría, y detrás crecían las filas. Se habilitó un carril reversible junto al muro del estacionamiento. Las máquinas trabajan aquí desde principios de noviembre: retiran tierra y dejan la ladera en taludes. Por el polvo, piden no bajar los vidrios y moderar la velocidad. Por aquí entrarán los conductores: un paso a desnivel con un puente curvo de unos 50 metros. ¿Y por qué las gradas? Porque ahí preparan el acceso del Corredor Verde, una vía privada que busca unir Ciudad San Cristóbal, en Mixco, con el Anillo Periférico, en la zona 11. En ese extremo, bajo los campos del Cejusa, ya se excavó un paso deprimido de 460 metros. Tendrá 26 metros de ancho, y en su fondo, 4 carriles y otro exclusivo para motos. En su boca, la vía se unirá al carril auxiliar del Periférico Sur. ¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?",
+  "segundo_golpe_alt": "¿Y qué tiene que ver con la ruta a Ciudad San Cristóbal, que el domingo 20 de diciembre se trabó abajo?",
+  "no_afirmar": [
+    "La longitud total del Corredor Verde (6 o 7 km, en disputa): ni en la voz ni como cota.",
+    "La traza de la vía entre Ciudad San Cristóbal y el Cejusa: en el mapa solo marcas, sin línea ni ruta.",
+    "Que el puente curvo, el paso a desnivel, el acceso o la vía ya existan: son plan; discontinuos, tenues y sin carros.",
+    "Que el paso deprimido esté techado en sus 460 m o abierto al tránsito; carros dentro del paso.",
+    "Que sean dos bóvedas, dónde va el carril de motos, pavimento, rayas, iluminación o tipo de separador.",
+    "Máquinas que excavan bajo la losa, obreros en el Cejusa y quién las opera.",
+    "«Primera vez en Guatemala o Centroamérica» sin atribución al equipo del proyecto.",
+    "Los cuatro sectores de julio y el 50 % como avance actual.",
+    "La apertura de julio–agosto de 2027 y el viaje de unos 80 a 10 minutos: en disputa.",
+    "Cuánto duran las restricciones o las filas, si siguen, y la hora del día.",
+    "Tipo, número y marca de las máquinas; altura, largo y acabado del muro; número de gradas o altura de los taludes.",
+    "Bermas, concreto lanzado o drenes en los taludes; quién hizo el corte actual.",
+    "Número de carriles de la vía frente al muro y cuál sentido es el reversible; cómo dan el paso los agentes.",
+    "Buses o motos en la ruta de la ladera; personas con rostro, placas o rótulos legibles.",
+    "Forma, símbolos o parecido del templo de MegaFrater: volumen genérico.",
+    "La calzada Roosevelt como ruta alterna (la nombra un solo medio).",
+    "Forma del paso a desnivel hacia el Periférico Norte, del carril auxiliar y del puente del Cejusa.",
+    "Ninguna cifra ni texto dentro del 3D: van en la capa."
+  ],
+  "caption": {
+    "tiktok": "Corredor Verde: por qué cortan en gradas la ladera junto a MegaFrater. El domingo 20 de diciembre se trabó la ruta a Ciudad San Cristóbal y se habilitó un carril reversible junto al muro del estacionamiento. En el otro extremo, bajo los campos del Cejusa, ya se excavó un paso deprimido de 460 metros.\n\n¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?\n\n#Guatemala #CorredorVerde #Mixco #Transito #Zona11",
+    "instagram": "Corredor Verde: la ladera junto a MegaFrater se corta en taludes para el acceso de una vía privada que busca unir Ciudad San Cristóbal, en Mixco, con el Anillo Periférico, en la zona 11.\n\nEl domingo 20 de diciembre, el paso a San Cristóbal se cortaba unos minutos y luego se abría, con un carril reversible junto al muro del estacionamiento. Por el polvo, piden no bajar los vidrios y moderar la velocidad.\n\nEl acceso tendrá un paso a desnivel con un puente curvo de unos 50 metros. En el otro extremo, bajo los campos del Cejusa, ya se excavó un paso deprimido de 460 metros; tendrá 26 metros de ancho y 4 carriles, más uno exclusivo para motos.\n\n¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?\n\n#Guatemala #CorredorVerde #Mixco #SanCristobal #Transito #Obras",
+    "facebook": "Corredor Verde: ¿por qué cortan en gradas la ladera junto a MegaFrater?\n\nAhí preparan el acceso de una vía privada que busca unir Ciudad San Cristóbal, en Mixco, con el Anillo Periférico, en la zona 11. El domingo 20 de diciembre se trabó la ruta a San Cristóbal: el paso se cortaba unos minutos y luego se abría, y se habilitó un carril reversible junto al muro del estacionamiento.\n\nEl acceso tendrá un paso a desnivel con un puente curvo de unos 50 metros. En el otro extremo, bajo los campos del Cejusa, ya se excavó un paso deprimido de 460 metros; tendrá 26 metros de ancho y 4 carriles, más uno exclusivo para motos, y en su boca se unirá al carril auxiliar del Periférico Sur.\n\n¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?\n\n#Guatemala #CorredorVerde #Mixco #Transito",
+    "shorts": "¿Por qué cortan en gradas la ladera junto a MegaFrater? · Corredor Verde\nAhí preparan el acceso de una vía privada entre Ciudad San Cristóbal y el Anillo Periférico; bajo los campos del Cejusa ya se excavó un paso deprimido de 460 metros. ¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?\n\n#Guatemala #CorredorVerde #Mixco #Shorts"
+  },
+  "palabra_clave": "Corredor Verde",
+  "ajustes": [
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "ladera.taludes",
+        "azimut": 158,
+        "elevacion": 22,
+        "dist_m": 165,
+        "mira_lev_m": null,
+        "fov": null
+      },
+      "cambios": {
+        "mira": [
+          15.8,
+          -40.0
+        ],
+        "azimut": 150,
+        "elevacion": 20,
+        "dist_m": 295,
+        "mira_lev_m": 26.2,
+        "fov": 50
+      },
+      "quita": [],
+      "por": "C3D10: el cierre vuelve al encuadre del gancho"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 1,
+      "elemento": "titular",
+      "antes": {
+        "hasta": null
+      },
+      "cambios": {
+        "hasta": 2
+      },
+      "quita": [],
+      "por": "margen de lectura del titular"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C11 escena 8 (cejusa): 4 carriles visibles, 30 jugadores, ambiente denso",
+      "elemento": "mundos.cejusa.paso",
+      "antes": {
+        "jugadores": 14
+      },
+      "cambios": {
+        "jugadores": 30
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C11 escena 8 (cejusa): 4 carriles visibles, 30 jugadores, ambiente denso",
+      "elemento": "mundos.cejusa.ambiente",
+      "antes": {
+        "densidad": 0.9
+      },
+      "cambios": {
+        "densidad": 1
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico 3C11 escena 8 (cejusa): 4 carriles visibles, 30 jugadores, ambiente denso",
+      "elemento": "camara:3",
+      "antes": null,
+      "cambios": {
+        "dice": "4 carriles",
+        "mira": [
+          40.6,
+          0.0
+        ],
+        "mira_lev_m": -7.5,
+        "dist_m": 190,
+        "azimut": 110,
+        "elevacion": 34
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 2,
+      "quita": [],
+      "por": "corrección: pasodeprimido con interior (b1) + faltas 1–3 del crítico",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "dice": "se abre la tierra",
+        "dur": 1.2,
+        "tipo": "rafaga",
+        "lugar": "ladera.acceso",
+        "de": "polvo",
+        "radio_m": 14,
+        "alto_m": 8,
+        "cuantas": 90
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 4,
+      "quita": [],
+      "por": "corrección: pasodeprimido con interior (b1) + faltas 1–3 del crítico",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "turbina"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección: pasodeprimido con interior (b1) + faltas 1–3 del crítico",
+      "elemento": "marcas:2",
+      "antes": {
+        "dura": 2.1
+      },
+      "cambios": {
+        "dura": 4.5
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "quita": [
+        "dura"
+      ],
+      "por": "corrección: pasodeprimido con interior (b1) + faltas 1–3 del crítico",
+      "elemento": "marcas:3",
+      "antes": {
+        "alto": null,
+        "dura": 2.2
+      },
+      "cambios": {
+        "alto": 190
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "corrección: pasodeprimido con interior (b1) + faltas 1–3 del crítico",
+      "elemento": "mundos.cejusa.paso",
+      "antes": {
+        "interior": null,
+        "seccion": 0,
+        "trazo": 0,
+        "excavado": 0
+      },
+      "cambios": {
+        "interior": 0,
+        "seccion": 0,
+        "trazo": 0,
+        "excavado": 0
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección: pasodeprimido con interior (b1) + faltas 1–3 del crítico",
+      "elemento": "eventos:1",
+      "antes": {
+        "dice": "26 metros de ancho",
+        "dur": 2.2,
+        "nombre": "corte"
+      },
+      "cambios": {
+        "dice": "un paso deprimido",
+        "dur": 1.5,
+        "nombre": "interior"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección: pasodeprimido con interior (b1) + faltas 1–3 del crítico",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "paso.seccion",
+        "azimut": 60,
+        "elevacion": 34,
+        "dist_m": 300
+      },
+      "cambios": {
+        "mira": "paso.cajon",
+        "azimut": 60,
+        "elevacion": 34,
+        "dist_m": 320
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección: pasodeprimido con interior (b1) + faltas 1–3 del crítico",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "paso.seccion",
+        "azimut": 60,
+        "elevacion": 20,
+        "dist_m": 190
+      },
+      "cambios": {
+        "mira": "paso.carriles",
+        "azimut": 70,
+        "elevacion": 35,
+        "dist_m": 200
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección: pasodeprimido con interior (b1) + faltas 1–3 del crítico",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "paso.seccion",
+        "azimut": 110,
+        "elevacion": 24,
+        "dist_m": 190
+      },
+      "cambios": {
+        "mira": "paso.carriles",
+        "azimut": 115,
+        "elevacion": 36,
+        "dist_m": 210
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección: pasodeprimido con interior (b1) + faltas 1–3 del crítico",
+      "elemento": "camara:3",
+      "antes": {
+        "dice": "4 carriles",
+        "mira": [
+          40.6,
+          0.0
+        ],
+        "mira_lev_m": -7.5,
+        "dist_m": 190,
+        "azimut": 110,
+        "elevacion": 34
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 9,
+      "quita": [],
+      "por": "corrección: pasodeprimido con interior (b1) + faltas 1–3 del crítico",
+      "elemento": "marcas:0",
+      "antes": {
+        "alto": null
+      },
+      "cambios": {
+        "alto": 40
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "elemento": "mundos.ladera.excavadora-obra",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "lugar": null,
+        "rumbo": null,
+        "pose": null,
+        "pose_desde": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "excavadora",
+        "lugar": "ladera.obra",
+        "rumbo": 150,
+        "pose": "cargar",
+        "pose_desde": 0
+      },
+      "quita": [],
+      "por": "enriquecer: la máquina que retira tierra, cerca del volteo (crítico: máquinas diminutas)"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "elemento": "mundos.ladera.obrero-3",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "lugar": null,
+        "rumbo": null,
+        "pose": null,
+        "tamano": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "albanil",
+        "lugar": "ladera.taludes",
+        "rumbo": 200,
+        "pose": "rastrillar",
+        "tamano": 1.6
+      },
+      "quita": [],
+      "por": "enriquecer: obrero en las gradas a tamaño legible"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "elemento": "mundos.ladera.agente-2",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "lugar": null,
+        "rumbo": null,
+        "pose": null,
+        "tamano": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "policia",
+        "lugar": "ladera.muro",
+        "rumbo": 270,
+        "pose": "vigilar",
+        "tamano": 1.6
+      },
+      "quita": [],
+      "por": "enriquecer: el segundo agente del paso por turnos, junto al muro"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "elemento": "mundos.cejusa.jugador-1",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "lugar": null,
+        "rumbo": null,
+        "lado_m": null,
+        "pose": null,
+        "tamano": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "joven_urbano",
+        "lugar": "paso.canchas",
+        "rumbo": 0,
+        "lado_m": 4,
+        "pose": "correr",
+        "tamano": 2
+      },
+      "quita": [],
+      "por": "enriquecer: un jugador que corre, legible (crítico: 30 jugadores son puntos)"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "elemento": "mundos.cejusa.jugador-2",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "lugar": null,
+        "rumbo": null,
+        "lado_m": null,
+        "pose": null,
+        "tamano": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "universitario",
+        "lugar": "paso.canchas",
+        "rumbo": 180,
+        "lado_m": -4,
+        "pose": "de_pie",
+        "tamano": 2
+      },
+      "quita": [],
+      "por": "enriquecer: otro jugador en la cancha"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer (crítico, ladera): lupas sobre el agente, las máquinas en los taludes y la vía en el polvo; gente a tamaño legible; el tráfico baja la velocidad cuando la voz lo pide",
+      "elemento": "mundos.cejusa.jugador-2",
+      "antes": {
+        "pose": "de_pie"
+      },
+      "cambios": {
+        "pose": "caminar"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer (crítico, ladera): lupas sobre el agente, las máquinas en los taludes y la vía en el polvo; gente a tamaño legible; el tráfico baja la velocidad cuando la voz lo pide",
+      "elemento": "mundos.ladera.obrero-1",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer (crítico, ladera): lupas sobre el agente, las máquinas en los taludes y la vía en el polvo; gente a tamaño legible; el tráfico baja la velocidad cuando la voz lo pide",
+      "elemento": "mundos.ladera.obrero-2",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer (crítico, ladera): lupas sobre el agente, las máquinas en los taludes y la vía en el polvo; gente a tamaño legible; el tráfico baja la velocidad cuando la voz lo pide",
+      "elemento": "mundos.ladera.agente",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 3,
+      "quita": [],
+      "por": "enriquecer (crítico, ladera): lupas sobre el agente, las máquinas en los taludes y la vía en el polvo; gente a tamaño legible; el tráfico baja la velocidad cuando la voz lo pide",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "dice": "Tránsito de Mixco",
+        "hasta_dice": "junto al muro",
+        "tipo": "lupa",
+        "sobre": "ladera.pie",
+        "radio_m": 6,
+        "tam_px": 280,
+        "hacia": "arriba-der"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 4,
+      "quita": [],
+      "por": "enriquecer (crítico, ladera): lupas sobre el agente, las máquinas en los taludes y la vía en el polvo; gente a tamaño legible; el tráfico baja la velocidad cuando la voz lo pide",
+      "elemento": "anotaciones:1",
+      "antes": null,
+      "cambios": {
+        "dice": "trabajan aquí",
+        "hasta_dice": "dejan la ladera",
+        "tipo": "lupa",
+        "sobre": "ladera.taludes",
+        "radio_m": 12,
+        "tam_px": 320,
+        "hacia": "arriba-der"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 5,
+      "quita": [],
+      "por": "enriquecer (crítico, ladera): lupas sobre el agente, las máquinas en los taludes y la vía en el polvo; gente a tamaño legible; el tráfico baja la velocidad cuando la voz lo pide",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "dice": "moderar la velocidad",
+        "dur": 1.5,
+        "tipo": "acelerar",
+        "flujo": "trafico",
+        "vel_kmh": 15
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 5,
+      "quita": [],
+      "por": "enriquecer (crítico, ladera): lupas sobre el agente, las máquinas en los taludes y la vía en el polvo; gente a tamaño legible; el tráfico baja la velocidad cuando la voz lo pide",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "dice": "no bajar los vidrios",
+        "hasta_dice": "moderar",
+        "tipo": "lupa",
+        "sobre": "ladera.via",
+        "radio_m": 10,
+        "tam_px": 300,
+        "hacia": "arriba-der"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer (crítico, cejusa): cámara más alta sobre el fondo del cajón, el cajón resaltado al nombrarlo, lupa a las canchas con sus jugadores, pulso en el fondo de los carriles, el auxiliar resaltado",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "paso.carriles",
+        "mira_lev_m": null,
+        "dist_m": 200,
+        "azimut": 70,
+        "elevacion": 35
+      },
+      "cambios": {
+        "mira": [
+          40.6,
+          0.0
+        ],
+        "mira_lev_m": -7.5,
+        "dist_m": 200,
+        "azimut": 70,
+        "elevacion": 48
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer (crítico, cejusa): cámara más alta sobre el fondo del cajón, el cajón resaltado al nombrarlo, lupa a las canchas con sus jugadores, pulso en el fondo de los carriles, el auxiliar resaltado",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "paso.carriles",
+        "mira_lev_m": null,
+        "dist_m": 210,
+        "azimut": 115,
+        "elevacion": 36
+      },
+      "cambios": {
+        "mira": [
+          40.6,
+          0.0
+        ],
+        "mira_lev_m": -7.5,
+        "dist_m": 215,
+        "azimut": 115,
+        "elevacion": 42
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer (crítico, cejusa): cámara más alta sobre el fondo del cajón, el cajón resaltado al nombrarlo, lupa a las canchas con sus jugadores, pulso en el fondo de los carriles, el auxiliar resaltado",
+      "elemento": "eventos:3",
+      "antes": null,
+      "cambios": {
+        "dice": "un paso deprimido",
+        "dur": 3.0,
+        "tipo": "resaltar",
+        "lugar": "paso.cajon",
+        "tinte": "acento"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer (crítico, cejusa): cámara más alta sobre el fondo del cajón, el cajón resaltado al nombrarlo, lupa a las canchas con sus jugadores, pulso en el fondo de los carriles, el auxiliar resaltado",
+      "elemento": "anotaciones:2",
+      "antes": null,
+      "cambios": {
+        "dice": "bajo los campos",
+        "hasta_dice": "ya se excavó",
+        "tipo": "lupa",
+        "sobre": "paso.canchas",
+        "radio_m": 22,
+        "tam_px": 300,
+        "hacia": "arriba-der"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer (crítico, cejusa): cámara más alta sobre el fondo del cajón, el cajón resaltado al nombrarlo, lupa a las canchas con sus jugadores, pulso en el fondo de los carriles, el auxiliar resaltado",
+      "elemento": "anotaciones:3",
+      "antes": null,
+      "cambios": {
+        "dice": "en su fondo",
+        "hasta_dice": "exclusivo para motos",
+        "tipo": "pulso",
+        "sobre": [
+          "paso.fondo"
+        ],
+        "radio_m": 14,
+        "anillos": 2
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer (crítico, cejusa): cámara más alta sobre el fondo del cajón, el cajón resaltado al nombrarlo, lupa a las canchas con sus jugadores, pulso en el fondo de los carriles, el auxiliar resaltado",
+      "elemento": "eventos:0",
+      "antes": null,
+      "cambios": {
+        "dice": "carril auxiliar",
+        "dur": 2.0,
+        "tipo": "resaltar",
+        "lugar": "paso.auxiliar",
+        "tinte": "acento"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer (constructor b1/b2): laderaacceso con gente y máquinas legibles que trabajan al final y lupa sobre la excavadora; pasodeprimido con jugadores legibles y el pulso sobre sus 4 carriles",
+      "elemento": "mundos.ladera.ladera",
+      "antes": {
+        "tamano_gente": null,
+        "tamano_maquinas": null,
+        "trabajar_al_final": null,
+        "carga_s": null
+      },
+      "cambios": {
+        "tamano_gente": 1.6,
+        "tamano_maquinas": 1.5,
+        "trabajar_al_final": true,
+        "carga_s": 21.2
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 4,
+      "quita": [
+        "hasta_dice"
+      ],
+      "por": "enriquecer (constructor b1/b2): laderaacceso con gente y máquinas legibles que trabajan al final y lupa sobre la excavadora; pasodeprimido con jugadores legibles y el pulso sobre sus 4 carriles",
+      "elemento": "anotaciones:1",
+      "antes": {
+        "sobre": "ladera.taludes",
+        "radio_m": 12,
+        "dice": "trabajan aquí",
+        "hasta_dice": "dejan la ladera"
+      },
+      "cambios": {
+        "sobre": "ladera.excavadora-1",
+        "radio_m": 9,
+        "dice": "dejan la ladera"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer (constructor b1/b2): laderaacceso con gente y máquinas legibles que trabajan al final y lupa sobre la excavadora; pasodeprimido con jugadores legibles y el pulso sobre sus 4 carriles",
+      "elemento": "mundos.cejusa.paso",
+      "antes": {
+        "tamano_gente": null
+      },
+      "cambios": {
+        "tamano_gente": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer (constructor b1/b2): laderaacceso con gente y máquinas legibles que trabajan al final y lupa sobre la excavadora; pasodeprimido con jugadores legibles y el pulso sobre sus 4 carriles",
+      "elemento": "anotaciones:3",
+      "antes": {
+        "sobre": [
+          "paso.fondo"
+        ],
+        "radio_m": 14
+      },
+      "cambios": {
+        "sobre": [
+          "paso.carril-1",
+          "paso.carril-2",
+          "paso.carril-3",
+          "paso.carril-4"
+        ],
+        "radio_m": 8
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          40.6,
+          0.0
+        ],
+        "dist_m": 200,
+        "azimut": 70,
+        "elevacion": 48,
+        "mira_lev_m": -7.5
+      },
+      "cambios": {
+        "mira": [
+          40.6,
+          8.5
+        ],
+        "dist_m": 185,
+        "azimut": 70,
+        "elevacion": 48,
+        "mira_lev_m": -7.5
+      },
+      "quita": [],
+      "por": "enriquecer: el cajón y sus carriles más cerca (crítico 3C11)"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "3C11 (crítico, probado): escena 8, «Tendrá»: cámara a 140 m mirando el fondo del cajón",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          40.6,
+          8.5
+        ],
+        "dist_m": 185,
+        "azimut": 70,
+        "elevacion": 48,
+        "mira_lev_m": -7.5
+      },
+      "cambios": {
+        "mira": [
+          40.6,
+          0.0
+        ],
+        "dist_m": 140,
+        "azimut": 70,
+        "elevacion": 35,
+        "mira_lev_m": -7.5
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Mientras, para entrar a San Cristóbal, tránsito recomienda la Interamericana.",
+        "final": "Mientras, para entrar a San Cristóbal, tránsito recomienda la Interamericana."
+      },
+      "cambios": {
+        "texto": "¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?",
+        "final": "¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 3,
+      "quita": [],
+      "por": "correcciones del usuario: escena 3 sin sujeto (nota de transito-h02) y captions desde el guion final con el cierre c4",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Tránsito de Mixco habilitó un carril reversible junto al muro del estacionamiento."
+      },
+      "cambios": {
+        "frase": "Se habilitó un carril reversible junto al muro del estacionamiento."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 3,
+      "quita": [],
+      "por": "correcciones del usuario: escena 3 sin sujeto (nota de transito-h02) y captions desde el guion final con el cierre c4",
+      "elemento": "anotaciones:0",
+      "antes": {
+        "dice": "Tránsito de Mixco"
+      },
+      "cambios": {
+        "dice": "Se habilitó"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "correcciones del usuario: escena 3 sin sujeto (nota de transito-h02) y captions desde el guion final con el cierre c4",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Corredor Verde: por qué cortan en gradas la ladera junto a MegaFrater. El domingo 20 de diciembre se trabó la ruta de Las Charcas a Ciudad San Cristóbal y Tránsito de Mixco habilitó un carril reversible junto al muro. Al otro extremo, bajo los campos del Cejusa, ya se excavó un paso deprimido de 460 metros.\n\n#Guatemala #CorredorVerde #Mixco #Transito #Zona11",
+        "instagram": "Corredor Verde: la ladera junto a MegaFrater se corta en taludes para el acceso de una vía privada que busca unir Ciudad San Cristóbal con el Anillo Periférico.\n\nEl domingo 20 de diciembre, el paso de Las Charcas a San Cristóbal se cortaba unos minutos y se abría por turnos, con un carril reversible junto al muro del estacionamiento. Por el polvo, piden no bajar los vidrios.\n\nEl acceso tendrá un paso a desnivel con un puente curvo de unos 50 metros (plan). En el otro extremo, bajo los campos del Cejusa, ya se excavó un paso deprimido de 460 metros, de 26 metros de ancho y 4 carriles, más uno para motos.\n\nRuta alterna para entrar a San Cristóbal: la Interamericana.\n\n#Guatemala #CorredorVerde #Mixco #SanCristobal #Transito #Obras",
+        "facebook": "Corredor Verde: ¿por qué cortan en gradas la ladera junto a MegaFrater?\n\nAhí preparan el acceso de una vía privada que busca unir Ciudad San Cristóbal, en Mixco, con el Anillo Periférico, en la zona 11. El domingo 20 de diciembre la obra trabó la ruta de Las Charcas a San Cristóbal: el paso se cortaba unos minutos y se habilitaba por turnos en un carril reversible junto al muro del estacionamiento.\n\nEl plan del acceso incluye un paso a desnivel con un puente curvo de unos 50 metros. En el otro extremo, bajo los campos del Cejusa, ya se excavó un paso deprimido de 460 metros; tendrá 26 metros de ancho y 4 carriles, más uno exclusivo para motos, y en su boca se unirá al carril auxiliar del Periférico Sur.\n\nMientras, tránsito recomienda entrar a San Cristóbal por la Interamericana.\n\n#Guatemala #CorredorVerde #Mixco #Transito",
+        "shorts": "¿Por qué cortan en gradas la ladera junto a MegaFrater? · Corredor Verde\nAhí preparan el acceso de una vía privada entre Ciudad San Cristóbal y el Anillo Periférico; bajo los campos del Cejusa ya se excavó un paso deprimido de 460 metros.\n\n#Guatemala #CorredorVerde #Mixco #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Corredor Verde: por qué cortan en gradas la ladera junto a MegaFrater. El domingo 20 de diciembre se trabó la ruta a Ciudad San Cristóbal y se habilitó un carril reversible junto al muro del estacionamiento. En el otro extremo, bajo los campos del Cejusa, ya se excavó un paso deprimido de 460 metros.\n\n¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?\n\n#Guatemala #CorredorVerde #Mixco #Transito #Zona11",
+        "instagram": "Corredor Verde: la ladera junto a MegaFrater se corta en taludes para el acceso de una vía privada que busca unir Ciudad San Cristóbal, en Mixco, con el Anillo Periférico, en la zona 11.\n\nEl domingo 20 de diciembre, el paso a San Cristóbal se cortaba unos minutos y luego se abría, con un carril reversible junto al muro del estacionamiento. Por el polvo, piden no bajar los vidrios y moderar la velocidad.\n\nEl acceso tendrá un paso a desnivel con un puente curvo de unos 50 metros. En el otro extremo, bajo los campos del Cejusa, ya se excavó un paso deprimido de 460 metros; tendrá 26 metros de ancho y 4 carriles, más uno exclusivo para motos.\n\n¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?\n\n#Guatemala #CorredorVerde #Mixco #SanCristobal #Transito #Obras",
+        "facebook": "Corredor Verde: ¿por qué cortan en gradas la ladera junto a MegaFrater?\n\nAhí preparan el acceso de una vía privada que busca unir Ciudad San Cristóbal, en Mixco, con el Anillo Periférico, en la zona 11. El domingo 20 de diciembre se trabó la ruta a San Cristóbal: el paso se cortaba unos minutos y luego se abría, y se habilitó un carril reversible junto al muro del estacionamiento.\n\nEl acceso tendrá un paso a desnivel con un puente curvo de unos 50 metros. En el otro extremo, bajo los campos del Cejusa, ya se excavó un paso deprimido de 460 metros; tendrá 26 metros de ancho y 4 carriles, más uno exclusivo para motos, y en su boca se unirá al carril auxiliar del Periférico Sur.\n\n¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?\n\n#Guatemala #CorredorVerde #Mixco #Transito",
+        "shorts": "¿Por qué cortan en gradas la ladera junto a MegaFrater? · Corredor Verde\nAhí preparan el acceso de una vía privada entre Ciudad San Cristóbal y el Anillo Periférico; bajo los campos del Cejusa ya se excavó un paso deprimido de 460 metros. ¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?\n\n#Guatemala #CorredorVerde #Mixco #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 6.0
+      },
+      "cambios": {
+        "dur": 5.0
+      },
+      "quita": [],
+      "por": "VOZ± M3D6: el carril reversible del cierre cabe si la voz sale 15 % más rápida"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c4",
+    "por": "usuario"
+  },
+  "id": "video3d-corredor-verde-las-charcas",
+  "slug": "corredor-verde-las-charcas",
+  "tema": "La nueva conexión entre Ciudad San Cristóbal y el Anillo Periférico: la ladera junto a MegaFrater",
+  "fecha": "2026-12-21",
+  "paleta": "atitlan",
+  "musica": "atitlan-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 74.6,
+  "creditos_voz": 1100
+}

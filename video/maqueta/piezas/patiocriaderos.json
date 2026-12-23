@@ -1,0 +1,189 @@
+{
+ "tipo": "patiocriaderos",
+ "clase": "pieza",
+ "cuando": "patio trasero de barrio con pila, toneles, llantas, floreros y botes que juntan agua: llueve, se secan uno por uno con su marca, se tapan",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del patio (un lugar del mundo o [x, y] en metros en un esquema). El patio mide 11 × 8 m; la casa queda 3.8 m más allá hacia −rumbo y las casas vecinas hasta ≈ 14 m alrededor. Mejor en la base esquema lisa, sin carretera encima"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va el patio desde la casa (grados; 0 = este, 90 = norte); la galera con la pila y los toneles queda a su izquierda y el muro cortado bajo a su derecha. Todo el patio: azimut = rumbo, elevación 18–30°, dist_m 16–26, mira «<id>.patio»; los toneles y la pila: mira «<id>.tonel», azimut = rumbo, elevación 12–18°, dist_m 6–9; las llantas: mira «<id>.llanta», elevación 25–40°, dist_m 5–8"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = tonel de 0.92 m de alto, pila de 0.85 m, muro de block de 2.2 m: una maqueta, no a escala de ninguna casa real)"
+  },
+  "toneles": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "cuántos toneles genéricos bajo la galera, cada uno con su tapa recostada al frente; ilustrativo, no es un dato"
+  },
+  "llantas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    5
+   ],
+   "defecto": 3,
+   "descripcion": "cuántas llantas viejas tiradas en la esquina del patio (con la boca interior abierta: se ve el agua adentro); ilustrativo"
+  },
+  "floreros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "cuántos floreros con su mata junto a la pared de la casa; ilustrativo"
+  },
+  "botes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "cuántos botes (latas y botes de plástico, abiertos) tirados junto a los muros; ilustrativo. Además hay siempre dos cubetas sueltas y tres charcos"
+  },
+  "tendedero": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el tendedero (dos postes, el alambre y la ropa que se mece) cruzando el patio"
+  },
+  "llover": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "el avance de la fase «llover» sin evento (0 = nada de agua; 1 = todos llenos). Mientras un evento la mueve entre 0 y 1, cae la lluvia y los recipientes al aire se llenan cada uno a su paso y salen los charcos; quieta en 1, ya no llueve. La fase manda: con el evento `fase` {pieza, nombre: \"llover\", de: 0, a: 1}"
+  },
+  "secar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "el avance de la fase «secar»: los recipientes al aire se secan UNO POR UNO (charcos, botes, cubetas, floreros y al final las llantas, con su semilla) y cada uno deja la marca oscura en la línea donde estuvo el agua (solo si se llenó antes). No toca los toneles ni la pila. La fase manda"
+  },
+  "guardar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "el nivel del agua guardada en los toneles y en la pila (1 = llenos; 0 = vacíos). Ni la lluvia ni secar lo cambian: siguen llenos mientras lo demás se seca. La fase manda (fase «guardar»)"
+  },
+  "tapar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "el avance de la fase «tapar»: cada tapa sube de su sitio al tonel, uno tras otro, y al final la tabla tapa la pila (1 = todo tapado). La fase manda"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el orden en que se llenan y se secan, la marca de cada uno, el tamaño de las llantas, la ropa, el monte y los tonos"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "nivel": "escenario",
+ "contiene": [
+  "el patio de tierra apisonada con la torta de cemento bajo la galera y los patios vecinos alrededor",
+  "el muro de block (blocks de 40 × 20 con su mortero, castillos y solera) atrás y al costado; el del frente cortado bajo para ver adentro",
+  "la pared trasera de la casa con repello, zócalo, puerta de metal con su escalón, ventana con barrotes y techo de lámina",
+  "la galera de lámina acanalada sobre postes de tubo, con su foco colgado",
+  "la pila: un depósito genérico con su lavadero de canales, el chorro y su tapa de tabla recostada a la casa",
+  "los toneles genéricos (1–3) con aros, el agua guardada adentro y su tapa recostada al frente",
+  "el cepillo recostado a la pila",
+  "las llantas viejas tiradas (1–5) con la boca abierta y el agua en su cavidad",
+  "los floreros de barro con su mata y flores, los botes y latas abiertos, dos cubetas con asa y tres charcos",
+  "la marca oscura en la línea del agua de cada recipiente que se secó",
+  "el tendedero con su ropa, un palo en la esquina, monte al pie de los muros, el poste con su cable y las casas vecinas de lámina",
+  "de noche: la puerta y la ventana de la casa, el foco de la galera y ventanas vecinas encendidas"
+ ],
+ "animado": "la ropa se mece en el alambre; el agua brilla. Con la fase «llover» cae la lluvia y cada recipiente al aire se llena a su paso (salen los charcos, el suelo se oscurece); con «secar» se vacían uno por uno y aparece la marca en su borde; con «guardar» sube o baja el agua de los toneles y la pila; con «tapar» las tapas suben a los toneles una tras otra y la tabla tapa la pila. La fase manda (ctx.fase); sin evento, quieto en sus parámetros",
+ "gente": false,
+ "distancia_m": [
+  5,
+  40
+ ],
+ "caja_m": [
+  27,
+  26,
+  6.2
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": [
+   -0.6,
+   0.2
+  ],
+  "azimut": 0,
+  "elevacion": 36,
+  "dist": 16
+ },
+ "ejemplo": {
+  "id": "patio",
+  "tipo": "patiocriaderos",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "toneles": 2,
+  "llantas": 4,
+  "floreros": 4,
+  "botes": 5,
+  "tendedero": true,
+  "llover": 1,
+  "secar": 0.5,
+  "guardar": 1,
+  "tapar": 0.3,
+  "semilla": 1
+ }
+}

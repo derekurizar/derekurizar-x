@@ -1,0 +1,73 @@
+{
+ "tipo": "mangle",
+ "clase": "objeto",
+ "cuando": "franja de mangle rojo bajo (5–8 m) sobre raíces zancudas que entran al agua, bosque alto detrás: la orilla de un estuario o golfete",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 40.0,
+  "ancho_m": 26.0,
+  "alto_m": 12.5
+ },
+ "poses": [
+  "franja"
+ ],
+ "variantes": "variante del actor = el verde del mangle: 0 lustroso pleno, 1 más oscuro, 2 algo amarillento; el bosque de atrás lleva su propio verde",
+ "ejemplo": {
+  "objeto": "mangle"
+ },
+ "camara_prueba": {
+  "azimut": 20,
+  "elevacion": 16,
+  "dist": 60
+ },
+ "uso": {
+  "id": "mangle-ribera",
+  "tipo": "actor",
+  "objeto": "mangle",
+  "lugar": "ensanche",
+  "rumbo": 0,
+  "tamano": 6,
+  "variante": 0,
+  "pose": "franja",
+  "pose_param": {
+   "trecho": 60,
+   "pila": 26,
+   "alto": 6.5,
+   "alcance": 14
+  }
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "mangles rojos (Rhizophora mangle) de 5 a 8 m de dosel, cada uno distinto",
+  "raíces zancudas en arco, con ramas, que bajan del tronco al agua (más largas del lado del agua)",
+  "raíces aéreas finas que cuelgan de las ramas",
+  "copa densa y ancha con su cara en sombra",
+  "la base de las raíces mojada, más oscura",
+  "bosque más alto detrás (genérico, sin especie) con su sotobosque"
+ ],
+ "animado": "las copas se mecen apenas (≈ 1°) en una ola que corre a lo largo de la franja; el bosque de atrás, menos; las raíces quietas",
+ "gente": false,
+ "distancia_m": [
+  15,
+  180
+ ],
+ "caja_m": [
+  40,
+  26,
+  12.5
+ ],
+ "pose_param": {
+  "trecho": "largo de la franja a lo largo de la orilla: 4–200 m (defecto 40); con `tamano` se multiplica (trecho 60 × tamano 6 = 360 m)",
+  "pila": "cuántos mangles: 1–40 (defecto 14); 1 = un mangle solo; para que la franja quede cerrada, ≈ trecho / 2.5",
+  "alto": "dosel del mangle: 5–8 m (defecto 6.5; lo verificado para el biotopo Chocón Machacas)",
+  "alcance": "fondo del bosque alto de detrás: 0–40 m (defecto 14); 0 = sin bosque",
+  "nota": "actor quieto: lugar + rumbo (hacia dónde corre la orilla); el AGUA queda a la derecha del rumbo (rumbo 0 → el agua al sur), y el bosque a la izquierda. El origen va a la altura del agua en la orilla: las raíces bajan 1 m bajo él. Lejos (300–720 m) usa tamano 4–8; de cerca (15–120 m), tamano 1. Las copas se mecen siempre"
+ }
+}

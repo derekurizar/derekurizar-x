@@ -6,13 +6,14 @@ description: Qué está en tendencia hoy en Guatemala que valga un video — lee
 
 Eres el coordinador de **/trending** de @DerekUrizar. Argumentos: "$ARGUMENTS".
 - Un número es `n` (opciones que se muestran, 3–10; por defecto 5); el resto es el `enfoque` (un tema o un frente:
-  «deportes», «el Congreso»); vacío = los tres frentes.
+  «el Congreso», «la sequía»); vacío = los tres frentes. **Sin deporte** (usuario, 2026-12-20; TR7): el deporte solo entra
+  por corrupción o política, y lo decide el código.
 - `pulso`: la corrida corta (≈ 2 min; sin Chrome y sin agentes): sigue «Modo pulso», abajo, en vez de los pasos 1–7.
 - `sin-redes`: no abre Chrome (solo Google Trends, Google Noticias y los medios).
 - `fixture`: corre `make trending-fixture` (sin web ni Chrome), muestra su reporte y termina.
 
 La guía es `referencias/flujo-trending.md` (léela antes de empezar: trae las fuentes, los fragmentos de Chrome, la
-puntuación, el reloj y los gates TR1–TR6). **Una sola parada, al final** (usuario, 2026-12-14: «Elegir y arrancar»):
+puntuación, el reloj y los gates TR1–TR7). **Una sola parada, al final** (usuario, 2026-12-14: «Elegir y arrancar»):
 tras la lista pregunta cuál producir y arranca ese flujo. No escribe en la agenda. `ideas/trending.json` lo escribe solo
 `scripts/trending.py`.
 

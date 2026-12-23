@@ -1,0 +1,10 @@
+{
+  "_comentario": "Copia este archivo como emisor.json (fuera de git: lleva el NIT y el teléfono) y llénalo. Sin emisor.json la cotización sale marcada como BORRADOR.",
+  "nombre": "Derek André Menéndez Urizar",
+  "nit": "0000000-0",
+  "correo": "correo@ejemplo.com",
+  "telefono": "+502 0000 0000",
+  "ciudad": "Guatemala",
+  "perfil": "Productor independiente de video 3D narrado, con base en Guatemala. Trabaja con un sistema de producción propio que integra guion, verificación de datos, animación 3D y narración, y que también usa para publicar piezas con datos de Guatemala.",
+  "oficio": "Producción de video 3D narrado"
+}

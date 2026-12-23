@@ -1,0 +1,173 @@
+{
+  "_comentario": "Proyecto inventado para las pruebas de scripts/comprados.py (scripts/pruebas/comprados.py); no es un cliente real.",
+  "id": "2026-12-01-cooperativa-el-ejemplo-biodigestor",
+  "cliente": {
+    "nombre": "Cooperativa El Ejemplo",
+    "contacto": "WhatsApp +502 0000 0000",
+    "empresa": ""
+  },
+  "video": {
+    "tema": "Cómo funciona un biodigestor",
+    "objetivo": "Que los socios entiendan el proceso antes de la asamblea",
+    "uso": "Asamblea de socios y página web",
+    "duracion_s": 150,
+    "formatos": [
+      "16:9",
+      "9:16"
+    ],
+    "voz": "sintetica",
+    "idioma": "español"
+  },
+  "fase": "guion",
+  "fases": {
+    "descubrimiento": {
+      "inicio": "2026-12-01",
+      "aprobada": "2026-12-01",
+      "rondas": 0,
+      "rondas_extra": 0
+    },
+    "propuesta": {
+      "inicio": "2026-12-01",
+      "aprobada": "2026-12-03",
+      "rondas": 1,
+      "rondas_extra": 0
+    },
+    "insumos": {
+      "inicio": "2026-12-03",
+      "aprobada": "2026-12-03",
+      "rondas": 0,
+      "rondas_extra": 0
+    },
+    "guion": {
+      "inicio": "2026-12-03",
+      "aprobada": null,
+      "rondas": 1,
+      "rondas_extra": 0,
+      "ultima_ronda": "2026-12-03"
+    },
+    "storyboard": {
+      "inicio": null,
+      "aprobada": null,
+      "rondas": 0,
+      "rondas_extra": 0
+    },
+    "video": {
+      "inicio": null,
+      "aprobada": null,
+      "rondas": 0,
+      "rondas_extra": 0
+    },
+    "entrega": {
+      "inicio": null,
+      "aprobada": null,
+      "rondas": 0,
+      "rondas_extra": 0
+    },
+    "garantia": {
+      "inicio": null,
+      "aprobada": null,
+      "rondas": 0,
+      "rondas_extra": 0
+    }
+  },
+  "insumos_completos": "2026-12-03",
+  "pagos": {
+    "anticipo": "2026-12-03",
+    "storyboard": null,
+    "final": null
+  },
+  "pausa": null,
+  "cotizacion": {
+    "numero": "COT-2026-001",
+    "version": 1,
+    "fecha": "2026-12-01",
+    "valida_hasta": "2026-12-16",
+    "extras": [
+      [
+        "subtitulos_idioma",
+        1
+      ]
+    ],
+    "urgente": false,
+    "descuento": 0,
+    "desglose": {
+      "lineas": [
+        {
+          "concepto": "Video 3D de hasta 3 minutos",
+          "detalle": "2 min 30 s",
+          "cantidad": 1,
+          "monto": 2500.0
+        },
+        {
+          "concepto": "Formato adicional del mismo video (por ejemplo 9:16 además del 16:9)",
+          "detalle": "9:16",
+          "cantidad": 1,
+          "monto": 300.0
+        },
+        {
+          "concepto": "Subtítulos en otro idioma",
+          "detalle": "por idioma",
+          "cantidad": 1,
+          "monto": 300.0
+        }
+      ],
+      "subtotal": 3100.0,
+      "impuesto": 155.0,
+      "total": 3255.0,
+      "pagos": [
+        {
+          "id": "anticipo",
+          "porcentaje": 50,
+          "cuando": "Al aceptar la cotización; arranca el proyecto",
+          "monto": 1550.0,
+          "con_impuesto": 1627.5
+        },
+        {
+          "id": "storyboard",
+          "porcentaje": 30,
+          "cuando": "Al aprobar el storyboard",
+          "monto": 930.0,
+          "con_impuesto": 976.5
+        },
+        {
+          "id": "final",
+          "porcentaje": 20,
+          "cuando": "Contra la entrega final, sin marca de agua",
+          "monto": 620.0,
+          "con_impuesto": 651.0
+        }
+      ]
+    }
+  },
+  "historial": [
+    {
+      "fecha": "2026-12-01",
+      "evento": "nuevo"
+    },
+    {
+      "fecha": "2026-12-01",
+      "evento": "cotizacion v1",
+      "nota": "COT-2026-001 · subtotal Q3,100.00"
+    },
+    {
+      "fecha": "2026-12-03",
+      "evento": "ronda propuesta 1"
+    },
+    {
+      "fecha": "2026-12-03",
+      "evento": "pago anticipo"
+    },
+    {
+      "fecha": "2026-12-03",
+      "evento": "aprobada propuesta → insumos"
+    },
+    {
+      "fecha": "2026-12-03",
+      "evento": "aprobada insumos → guion"
+    },
+    {
+      "fecha": "2026-12-03",
+      "evento": "ronda guion 1"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+ "tipo": "criaderocorte",
+ "clase": "pieza",
+ "cuando": "tonel, llanta o pila de agua en corte agrandado (esquema, no a escala): huevos en la pared, larvas, pupas, el zancudo que sale, la hembra que pone, el cepillo",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el pie del corte, al centro de la cara cortada (un lugar del mundo o [x, y] en metros): la mitad de atrás del recipiente va hacia atrás (contra `rumbo`). Va mejor sobre un suelo liso sin ambiente en 5 m a la redonda. Publica los lugares huevos (la fila en la pared del fondo), nivel (la línea del agua alta), larvas, pupa (de la que sale el adulto), zancudo (donde se posa el recién salido), hembra (donde se posa la que pone) y vista (centro del encuadre), con su lev"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 270,
+   "descripcion": "hacia dónde mira el corte (grados; 0 = este, 90 = norte). De frente: azimut = rumbo + 90 (con 270, azimut 0), elevación 12–25°, dist_m 6–9 con mira «<id>.vista»; los huevos y el zancudo de cerca: mira «<id>.huevos», dist_m 6"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = el recipiente de `alto_m`)"
+  },
+  "recipiente": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "tonel",
+    "llanta",
+    "pila"
+   ],
+   "defecto": "tonel",
+   "descripcion": "qué recipiente: un tonel genérico (cilindro oscuro con aros), una llanta acostada (el agua en el fondo de su hueco) o un depósito de cemento genérico; ninguno con color, material ni tamaño afirmados"
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1.2,
+    4
+   ],
+   "defecto": 2.4,
+   "descripcion": "el alto del tonel agrandado (m de maqueta; la pila y la llanta se miden con él). Los huevos, las larvas y el zancudo crecen con él: agrandados para leerse a 6–15 m"
+  },
+  "huevos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    10,
+    80
+   ],
+   "defecto": 40,
+   "descripcion": "cuántos huevos en la fila (ilustrativo: no es una cifra); uno por uno, alargados, en una sola línea a milímetros sobre el agua baja"
+  },
+  "larvas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 10,
+   "descripcion": "cuántas larvas cuando eclosionar llega a 1 (ilustrativo)"
+  },
+  "tapa": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "una tapa ajustada sobre el tonel o la pila (en una llanta no se dibuja): con tapa, la hembra de «poner» se posa sobre la tapa y se va sin poner"
+  },
+  "nivel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «nivel» (la fase manda): el agua sube de bajo la fila de huevos (0) a cubrirla (1)"
+  },
+  "poner": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "fase «poner»: la hembra llega, se posa en la pared y deja los huevos uno por uno a lo largo de la fila (blancos al salir, se ponen negros) y se va; 1 = la fila ya puesta y sin hembra"
+  },
+  "eclosionar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «eclosionar»: los huevos que el agua cubre se abren y aparecen las larvas colgadas de la superficie (los que siguen secos no se abren); con 0 el agua se ve limpia, sin motas (las motas claras entran con ella y se van con cepillar o secar en 1)"
+  },
+  "pupar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «pupar»: las larvas se vuelven pupas que flotan con sus dos tubos en la superficie"
+  },
+  "emerger": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «emerger»: de la pupa del lugar «pupa» sale el adulto (0–0.35), salta a la pared (0.35–0.55), se queda posado en «zancudo» (0.55–0.8) y vuela fuera (0.8–1); la cáscara queda flotando"
+  },
+  "secar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «secar»: el agua baja casi al fondo; los huevos quedan pegados en la pared seca"
+  },
+  "cepillar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «cepillar»: un cepillo entra y raspa la pared a lo largo de la fila, de la línea del agua hacia el borde; los huevos por donde pasa se desprenden"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: dónde van los huevos y las larvas, su giro y su vaivén"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "nivel": "escenario",
+ "contiene": [
+  "una losa de patio de cemento con su desagüe y, detrás, el muro de la casa con zócalo",
+  "el recipiente cortado de frente (tonel oscuro con aros, llanta acostada o depósito de cemento): pared, fondo, borde y la sección cortada clara",
+  "el agua estancada, translúcida, con su superficie y la línea de nivel en la pared, que sube, baja y se seca por fase",
+  "la fila de huevos negros, alargados, pegados uno por uno a la pared a milímetros sobre el agua baja (blancos al ponerse)",
+  "larvas colgadas casi verticales de la superficie (cabeza, tórax, abdomen de segmentos y sifón corto) que se retuercen",
+  "pupas que flotan con dos tubos respiratorios en la superficie y paletas al final del abdomen",
+  "el adulto negro con marcas blancas, la lira clara en el tórax y anillos claros en las patas, que sale de la pupa, se posa en la pared y vuela",
+  "la hembra que llega, se posa en la pared y pone a lo largo de la fila",
+  "un cepillo genérico que raspa la pared y desprende los huevos",
+  "una tapa ajustada (opcional)",
+  "motas claras, chatas y translúcidas (sin el contorno de los huevos) que flotan en el agua solo desde eclosionar y desaparecen con cepillar o secar en 1: con eclosionar en 0 el agua se ve limpia"
+ ],
+ "animado": "las larvas se retuercen y las pupas se mecen en la superficie, el agua ondula y sus motas derivan; con sus fases el nivel sube o se seca, la hembra vuela, se posa y pone, los huevos se abren, las larvas se vuelven pupas, el adulto sale, se posa y vuela con las alas batiendo, y el cepillo raspa de lado a lado (todo función de t; la fase manda: lee ctx.fase(id, nombre) si un evento la escribió, si no el parámetro)",
+ "gente": false,
+ "distancia_m": [
+  6,
+  15
+ ],
+ "caja_m": [
+  5.2,
+  3.0,
+  2.5
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "azimut": 0,
+  "elevacion": 20,
+  "dist": 6,
+  "mira": "vista"
+ },
+ "ejemplo": {
+  "id": "tonel",
+  "tipo": "criaderocorte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "recipiente": "tonel",
+  "alto_m": 2.4,
+  "huevos": 40,
+  "larvas": 10,
+  "tapa": false,
+  "nivel": 1,
+  "poner": 1,
+  "eclosionar": 0.85,
+  "pupar": 0.25,
+  "emerger": 0.65,
+  "secar": 0,
+  "cepillar": 0,
+  "semilla": 1
+ }
+}

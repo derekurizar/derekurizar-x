@@ -1,0 +1,229 @@
+{
+ "tipo": "reduccionmonte",
+ "clase": "pieza",
+ "cuando": "altiplano disperso del siglo XVI: ranchos con milpa y fogón en laderas y barrancos; llegan frailes y las familias bajan en columnas a un llano",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la escena (un lugar del mundo o [x, y] en metros): el llano queda 76 m hacia `rumbo` y el monte sube detrás, hasta 160 m del otro lado. Va mejor en un esquema liso y sin `ambiente` en 200 m a la redonda"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el llano desde el monte (grados; 0 = este, 90 = norte). El monte de frente desde el llano: mira «ranchos», azimut ≈ rumbo + 90, elevación 18–35°, dist_m 180–320; un rancho de cerca: mira «ranchos» o «encuentro», dist_m 25–60, elevación 10–20°; el llano con las familias: mira «llano», dist_m 60–120"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = escena de 325 × 310 m, monte de ≈ 46 m, casas de 4–5 m: una maqueta, no a escala)"
+  },
+  "ranchos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    6,
+    30
+   ],
+   "defecto": 14,
+   "descripcion": "cuántos ranchos dispersos por las laderas, cada uno con su terraza, su fogón y su milpa (casa pequeña genérica, sin afirmar material ni forma; el número no es un dato)"
+  },
+  "familias": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    16
+   ],
+   "defecto": 8,
+   "descripcion": "cuántas familias se ven (2–4 personas cada una: un hombre, una mujer y niños, figuras genéricas sin traje de un pueblo); en `juntar` bajan con bultos a un sitio del llano. El número no es un dato"
+  },
+  "frailes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "frailes a pie con hábito sobrio y liso, capucha caída y cordón (sin rotular la orden ni afirmar su color); aparecen con `llegan`"
+  },
+  "barrancos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "barrancos que bajan por la ladera, con fondo de roca y piedras sueltas (nada de cuevas habitadas: solo roca)"
+  },
+  "llegan": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «llegan» sin evento: cuánto han subido los frailes por su vereda (0 = no se ven; 1 = en el encuentro, entre los ranchos). La mueve el evento `fase` ({pieza, nombre: \"llegan\"}) o `llegan_desde`"
+  },
+  "llegan_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "sin evento: el segundo en que los frailes empiezan a subir (la fase avanza sola en `llegan_s`)"
+  },
+  "llegan_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    120
+   ],
+   "defecto": 8,
+   "descripcion": "cuánto tardan en subir (s) con `llegan_desde`"
+  },
+  "juntar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «juntar» sin evento: las familias salen de sus ranchos una tras otra y bajan en columnas por las veredas troncales hasta el llano (1 = todas en el llano, los ranchos vacíos). La mueve el evento `fase` ({pieza, nombre: \"juntar\"}) o `juntar_desde`"
+  },
+  "juntar_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "sin evento: el segundo en que empiezan a bajar (la fase avanza sola en `juntar_s`)"
+  },
+  "juntar_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    2,
+    180
+   ],
+   "defecto": 14,
+   "descripcion": "cuánto tarda la bajada entera (s) con `juntar_desde`: la familia que sale primero y la que vive más lejos llegan dentro de ese tiempo"
+  },
+  "apagar_fogones": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el humo (y de noche la brasa y la luz de la puerta) de cada rancho se apaga cuando su familia sale; los ranchos sin familia a la vista, a su turno durante `juntar`"
+  },
+  "llano": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el llano de tierra apisonada al pie del monte, donde se juntan (sin él, zacate parejo)"
+  },
+  "estacas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "una hilera de estacas en cuadro sobre el llano. NO verificado: la referencia de la traza descarta medidores con cordel y estacas; úsalo solo si una fuente lo respalda"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: dónde cae cada rancho y su milpa, los árboles, las piedras, quién va en cada familia y cuándo sale"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "mujer"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "encuentro",
+  "azimut": 105,
+  "elevacion": 20,
+  "dist": 95
+ },
+ "ejemplo": {
+  "id": "monte",
+  "tipo": "reduccionmonte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "ranchos": 14,
+  "familias": 8,
+  "frailes": 2,
+  "barrancos": 2,
+  "llegan_desde": 0.0,
+  "llegan_s": 3.0,
+  "juntar_desde": 3.5,
+  "juntar_s": 9.0,
+  "apagar_fogones": true,
+  "llano": true,
+  "estacas": false,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el monte: laderas que suben detrás de un llano, lomas y barrancos con fondo de roca y piedras sueltas (relieve publicado: la gente y las marcas lo pisan)",
+  "ranchos dispersos: casa pequeña genérica (paredes lisas de un tono de tierra con zócalo, techo a dos aguas de tono neutro en hiladas con su cumbrera, horcones, puerta con marco) sobre una terraza apisonada con taludes",
+  "en cada rancho: fogón de tres piedras con comal, ceniza, leña y humo; cántaro junto a la puerta y leña apilada",
+  "la milpa de cada rancho (surcos, matas de maíz con hojas y espiga) y milpas apartadas en lo alto",
+  "veredas: tres troncales que bajan por los lomos al llano, un ramal por rancho y la vereda de los frailes",
+  "pinos y encinos genéricos, matas de zacate",
+  "familias genéricas (hombre, mujer y niños, sin traje de un pueblo) con bultos a la espalda al bajar",
+  "frailes a pie con hábito sobrio y liso, capucha y cordón (sin rotular la orden)",
+  "el llano de tierra apisonada; con `estacas`, una hilera en cuadro",
+  "de noche: la brasa de cada fogón y la luz de las puertas, que se apagan cuando la familia se va"
+ ],
+ "animado": "antes de juntar, la mujer en cuclillas junto al fogón, el hombre trabaja en la milpa, los niños platican junto a la puerta; humo de los fogones; fase «llegan»: los frailes suben en fila por su vereda y conversan en el encuentro; fase «juntar»: cada familia sale a su turno con sus bultos, baja en columna por la troncal y se queda en el llano, los frailes bajan delante, y el fogón de cada rancho se apaga cuando su familia sale (todo función de t)",
+ "gente": true,
+ "poses": [
+  "de_pie",
+  "caminar",
+  "cosechar",
+  "cuclillas",
+  "hablar",
+  "gesticular"
+ ],
+ "distancia_m": [
+  25,
+  330
+ ],
+ "caja_m": [
+  325,
+  310,
+  50
+ ]
+}

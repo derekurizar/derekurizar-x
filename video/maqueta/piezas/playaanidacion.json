@@ -1,0 +1,252 @@
+{
+ "tipo": "playaanidacion",
+ "clase": "pieza",
+ "cuando": "playa genérica de arena negra del Pacífico con oleaje, berma y duna: una parlama sube, cava, pone y vuelve al mar; o la liberación de crías",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el nido (un lugar del mundo, o [x, y] en metros en un esquema): la orilla queda hacia −rumbo a 0.55·ancho_playa_m, la berma de la marea alta a 0.2·ancho_playa_m y el pie de la duna a 0.45·ancho_playa_m hacia rumbo; la línea de salida de la liberación, a 0.2·ancho_playa_m del agua (desde 2026-12-11; antes, junto a la berma), y la rompiente cercana a 7–15 m del agua (lugar «rompiente»)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde queda tierra adentro, del mar a la duna (grados; 0 = este, 90 = norte). Para ver a la parlama en el nido desde el mar: mira = <id>.nido, azimut = rumbo − 90 (± 30), elevación 10–25°, dist_m 3–8; la playa entera de lado: mira = <id>.marea-alta, azimut = rumbo, elevación 15–30°, dist_m 25–60; la liberación (la gente y los recipientes): mira = <id>.liberacion, azimut = rumbo − 120, elevación 12–25°, dist_m 10–25; las crías que corren hacia el horizonte: mira = <id>.crias (sigue al grupo), azimut = rumbo + 90 (± 30: el ojo tierra adentro, mirando al mar), elevación 12–25°, dist_m 12–20; las olas que rompen (desde la playa, de frente al mar): mira = <id>.rompiente, azimut = rumbo + 90, elevación 10–20°, dist_m 15–30"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: parlama de 0.65 m de largo con caparazón de 0.6 m, rastro de 0.75 m de ancho, hoyo del nido de 0.30 m, cría de 5 cm, gente de 1.75 m)"
+  },
+  "ancho_playa_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    20,
+    80
+   ],
+   "defecto": 40,
+   "descripcion": "de la orilla al pie de la duna (m × tamano; ilustrativo: ninguna fuente da el ancho de la franja ni la altura de la berma)"
+  },
+  "escena": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "anidacion",
+    "liberacion"
+   ],
+   "defecto": "anidacion",
+   "descripcion": "anidacion = la parlama (sin gente en la playa); liberacion = guardarrecursos con los recipientes llenos de crías, línea de salida y público desde el primer cuadro (sin parlama). Con liberar o al_mar > 0 manda la liberación"
+  },
+  "llegar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «llegar» si ningún evento la mueve: la parlama sale del oleaje y sube arrastrándose hasta el nido, por encima de la marca de marea alta, dejando su rastro (0 = aún en el agua)"
+  },
+  "cavar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «cavar»: en el nido, se asienta y cava con las aletas traseras alternadas; la arena sale volando y se amontona (hoyo genérico)"
+  },
+  "poner": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «poner»: los huevos blancos aparecen en el hoyo (cantidad ilustrativa, no se cuentan)"
+  },
+  "volver": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «volver»: cubre el hoyo con las aletas traseras (sin apisonar), da la vuelta y regresa arrastrándose al mar, con su segundo rastro, hasta que el agua la cubre"
+  },
+  "liberar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «liberar»: las crías salen de los recipientes a la línea de salida, una tras otra (los guardarrecursos en cuclillas junto a ellos)"
+  },
+  "al_mar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «al_mar»: las crías cruzan la playa por su cuenta hacia el mar, desfasadas, y llegan al borde del agua entre al_mar 0.92 y 1: con 0.8–0.9 casi todas siguen en la arena mojada, al final de sus rastros y a 1–6 m del agua (con un brillo de arena mojada debajo para que se lean sobre la arena negra); en la franja que el agua cubre y descubre, alguna ola las devuelve un poco y el agua las recibe en la orilla"
+  },
+  "crias": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    20,
+    200
+   ],
+   "defecto": 60,
+   "descripcion": "crías dibujadas (ilustrativo: no es un número de ninguna fuente), repartidas en los tres recipientes; corren en abanico hacia el agua, dejando cada una su rastro fino en la arena, y a una de cada cuatro la ola la sube un poco y vuelve a bajar"
+  },
+  "cria_escala": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "cuánto se agranda cada cría para que se lea a 12–20 m (1 = 5 cm reales; 3 = el defecto desde 2026-12-11: pequeñas y oscuras pero visibles sobre la arena negra). Ilustrativo: el tamaño de la cría no se afirma. Para leerlas a 15–20 m con elevación ~30° (mira = <id>.crias), 3–4"
+  },
+  "oleaje": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "fuerza de la rompiente (ilustrativo): gobierna cuántas líneas de espuma rompen y con qué fuerza y cuánto sube la lámina. 0 = mar casi en calma, olas bajas y la lámina apenas pasa de 2 m; 0.6 = el oleaje de siempre del Pacífico (dos o tres crestas que rompen a distancias distintas, unas en la barra a 22–34 m y otras a 7–15 m, con la espuma a manchas que se abre en abanico, y la lámina que sube 3–6 m por la arena con el borde en lóbulos); 1 = mar de fondo, olas más altas y la lámina hasta ≈ 7 m"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente de la liberación con personajes de la biblioteca (guardarrecursos: vecino_urbano y vecina_urbana en ropa de trabajo neutra, sin insignia; público: vecino_urbano, vecina_urbana, joven_urbano, nina, nino); false = `persona`"
+  },
+  "publico": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un grupo pequeño y genérico de visitantes de pie detrás de la barrera, mirando hacia el mar"
+  },
+  "barrera": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la barrera de palos con lazo detrás de la cual queda el público y la línea de salida en la arena (detalle opcional del festival de 2009, no regla)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: la curva de los rastros, la vegetación, los restos de la berma, las crías y la gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "usa": [
+  "vecino_urbano",
+  "vecina_urbana",
+  "joven_urbano",
+  "nina",
+  "nino",
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "orilla",
+  "azimut": 200,
+  "elevacion": 16,
+  "dist": 30
+ },
+ "ejemplo": {
+  "id": "playa",
+  "tipo": "playaanidacion",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 1,
+  "ancho_playa_m": 40,
+  "escena": "anidacion",
+  "llegar": 1,
+  "cavar": 1,
+  "poner": 0.7,
+  "volver": 0,
+  "liberar": 0,
+  "al_mar": 0,
+  "crias": 60,
+  "cria_escala": 3,
+  "personajes": true,
+  "publico": true,
+  "barrera": true,
+  "semilla": 1,
+  "oleaje": 0.6
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el mar con oleaje hasta el horizonte, siempre más oscuro que la espuma y que el cielo (de noche azul petróleo, de tarde con un poco del cálido del ocaso; un solo degradado, sin bandas ni bordes); las olas se cuentan con líneas de espuma blancas finas y rotas, casi paralelas a la orilla con curva suave, que avanzan hacia la arena y se abren en manchas al llegar (sin crestas altas: ninguna silueta sobre el horizonte)",
+  "la lámina de agua que sube por la arena negra y se retira, con su borde de espuma curvo e irregular; la arena que el agua acaba de dejar queda oscura y brillante (luz de luna de noche, el cielo del atardecer de tarde)",
+  "la arena negra volcánica con textura: granos y piedritas claras y oscuras, conchas sueltas, ondulitas del viento en la arena seca y marcas de ola (arcos de arena fina) cerca del agua",
+  "la zona de mareas de arena negra mojada, en pendiente suave, y la arena seca más clara y con grano",
+  "la berma de la marea alta con su línea de restos (palitos, conchas, algas) y algún tronco varado",
+  "la duna baja con vegetación de playa escasa: rastreras, matas y zacate",
+  "más atrás, tierra con bosque seco disperso, una parcela de cultivo y casas bajas sin luces",
+  "la parlama: caparazón oliva en forma de corazón con sus escudos laterales, cabeza, aletas delanteras con dos uñas y traseras",
+  "su rastro de subida y de regreso: franja de 0.75 m con huellas alternadas de las aletas y sin surco de cola",
+  "el hoyo genérico del cuerpo, la arena que sale volando y se amontona, el hoyo del nido y los huevos blancos",
+  "la arena removida que queda al cubrir el nido",
+  "la liberación: tres recipientes genéricos con crías, la línea de salida, la barrera de palos con lazo, dos guardarrecursos y el público",
+  "las crías pequeñas y oscuras que corren al agua en abanico, con su rastro fino y hundido en la arena (más oscuro que la arena, borrándose hacia atrás) y el brillo de la arena mojada bajo cada una al acercarse al agua, la ola que sube a algunas y el agua que las recibe"
+ ],
+ "animado": "las olas avanzan casi paralelas a la orilla, rompen en líneas de espuma finas y rotas que se abren en manchas al llegar (cada una con su fuerza y a su distancia: en la barra o cerca de la orilla), su agua sube por la arena con el borde de espuma y se retira dejando la arena mojada brillante; la parlama se arrastra con las aletas alternadas dejando su rastro, cava con las traseras y la arena vuela, aparecen los huevos, cubre, se da la vuelta y vuelve al agua; las crías salen de los recipientes a la línea y corren al mar en abanico dejando su rastro (a algunas la ola las sube y vuelven a bajar); los guardarrecursos se agachan y el público mira",
+ "gente": true,
+ "poses": [
+  "de_pie",
+  "cuclillas",
+  "hablar",
+  "caminar"
+ ],
+ "distancia_m": [
+  3,
+  80
+ ],
+ "caja_m": [
+  300,
+  440,
+  6
+ ]
+}

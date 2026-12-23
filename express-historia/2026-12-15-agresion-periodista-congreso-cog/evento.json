@@ -1,0 +1,31 @@
+{
+ "tipo": "crimen",
+ "que": "Un integrante del COG agrede a la reportera Dayana Rashón, de Emisoras Unidas, en el Congreso tras una citación en la Comisión de Deportes",
+ "cuando": "2026-12-15T12:00",
+ "donde": {
+  "nombre": "Congreso de la República, zona 1, Ciudad de Guatemala",
+  "depto": "Guatemala"
+ },
+ "central": "nx-h03",
+ "personas": [
+  {
+   "nombre": "Dayana Rashón",
+   "papel": "victima",
+   "menor": false,
+   "identidad": [
+    "nx-h01"
+   ]
+  },
+  {
+   "nombre": "Juan Francisco Rosales Rivera",
+   "papel": "senalado",
+   "menor": false,
+   "identidad": [
+    "nx-h04"
+   ]
+  }
+ ],
+ "inicio": "2026-12-15T21:49",
+ "fin": "2026-12-15T22:31",
+ "minutos": 42
+}

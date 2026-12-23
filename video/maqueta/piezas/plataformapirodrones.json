@@ -1,0 +1,285 @@
+{
+ "tipo": "plataformapirodrones",
+ "clase": "pieza",
+ "cuando": "lanzamiento genérico de pirodrones: drones en filas, cuadrilla que los revisa y dos operadores frente a sus pantallas encendidas; despegan escalonados",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la plataforma (un lugar del mundo o [x, y] en metros en un esquema). La pieza trae su propio suelo (pasto en franjas, líneas de cancha genéricas y árboles en la orilla) en un círculo que cubre la plataforma y la carpa: sin `ambiente` alrededor"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda la plataforma desde la mesa de control (grados; 0 = este, 90 = norte). Los operadores con sus pantallas encendidas (o de frente, con `operadores_lado: plataforma`): azimut = rumbo − 90 (el ojo del lado abierto de la carpa), mira «<id>.operadores», dist 10–25, elevación 12–35°; los drones de cerca: mira «<id>.dron», dist 4–8; toda la plataforma: mira «<id>.filas», dist 30–60, elevación 20–35°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = carpa de 3.2 m, mesa a 0.74 m, personas de 1.7 m; una maqueta, no a escala)"
+  },
+  "filas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    20
+   ],
+   "defecto": 10,
+   "descripcion": "cuántas filas de drones (a lo largo de `rumbo`; la 0 es la más cercana a la mesa). ESQUEMA: ninguna fuente describe filas ni plataforma; un número que la voz dice pasa por el respaldo de las cifras"
+  },
+  "por_fila": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    30
+   ],
+   "defecto": 15,
+   "descripcion": "cuántos drones por fila (esquema: 10 × 15 = 150 se ven como «muchos», no cuentan nada; 20 × 15 = 300 si la voz da esa cifra con su año)"
+  },
+  "paso_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1.2,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "distancia entre drones vecinos (m; crece con `tamano_dron` para que quepa la cuadrilla en los pasillos)"
+  },
+  "tamano_dron": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 1.4,
+   "descripcion": "escala del dron (1 = cuadricóptero de ≈ 0.67 m de guarda a guarda; 1.4 = ≈ 0.95 m, legible a 6–20 m). Maqueta: el tamaño real no se afirma"
+  },
+  "cuadrilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 12,
+   "descripcion": "cuántas personas de la cuadrilla (ropa urbana de la biblioteca, sin uniforme ni insignia), repartidas por los pasillos de todas las filas durante «colocar». Ilustrativo: la cifra de unas 30 personas de 2023 la dice la voz, no la cuenta la pantalla"
+  },
+  "operadores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    2
+   ],
+   "defecto": 2,
+   "descripcion": "los operadores sentados bajo la carpa frente a la mesa (lugar «<id>.operadores»; dónde, `operadores_lado`); dos, en 2023"
+  },
+  "colocar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "la fase «colocar» (evento `fase` de 0 a 1; LA FASE MANDA, sin evento vale este parámetro): 0–0.12 la cuadrilla sale de su línea y entra por los pasillos; 0.12–0.88 revisa dron por dron (se agacha a su lado y su luz se enciende; no se muestra que los ponga a mano); 0.88–1 vuelve a su línea. 1 = todos encendidos y la cuadrilla en su línea"
+  },
+  "despegar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «despegar» (evento `fase` 0–1; la fase manda): arrancan las hélices y cada dron sube a su tiempo (escalonado por fila con un poco de azar, nunca en bloque: SALIDA = 0.42 de la fase reparte las salidas) hasta `alto_m`, con un poco de polvo de la plataforma. En 2023 subir tomó unos 45 s: un `fase` de 45 s lo dice (con su año)"
+  },
+  "ceder": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «ceder» (> 0): los drones que ya están en el aire dejan de dibujarse aquí para que otro evento los lleve (las figuras); los que siguen en el suelo se quedan. Con MAQ.PLATAFORMAPIRODRONES.piezas[id].base(i), altura_m(i, despegar) y retardo(i) el evento continúa donde la pieza los dejó"
+  },
+  "fuegos": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «fuegos» (0–1, cuánto se ve): el módulo de los drones que van a más de 3 m echa chispas (la mitad, cada uno a su ritmo). Genérico: ni color ni tipo de fuego"
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    5,
+    190
+   ],
+   "defecto": 24,
+   "descripcion": "hasta dónde sube cada dron con «despegar» = 1 (m sobre la plataforma). 190 m es la altura de 2023 (con su año); para verlos despegar de cerca, 15–30"
+  },
+  "entorno": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las líneas de cancha genéricas y los árboles de la orilla (ni su número ni su lugar son del campo real)"
+  },
+  "pantalla_encendida": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la pantalla de la computadora encendida (en el acento, con sus bloques sin texto y su charco de luz en la mesa; de día y de noche; cuánto brilla, `brillo_pantalla`). false = apagada"
+  },
+  "brillo_pantalla": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto brilla la pantalla encendida (0–1; 1 = la pantalla se lee encendida a 14–22 m, de día y de noche). Solo con `pantalla_encendida`"
+  },
+  "operadores_lado": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "camara",
+    "plataforma"
+   ],
+   "defecto": "camara",
+   "descripcion": "dónde se sientan los operadores: «camara» = entre la cámara típica (azimut = rumbo − 90) y la mesa, de espaldas a ella, cada uno frente a SU monitor encendido en el acento, que se ve por encima de sus hombros (la respuesta a «¿quién lo maneja?»: mira «<id>.operadores», dist 14–22, elevación 20–35°); «plataforma» = del otro lado de la mesa, de cara a la cámara, con una sola portátil cuya pantalla mira hacia ellos (desde afuera se ve la tapa y su orilla encendida)"
+  },
+  "volver": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "al cerrar «colocar» (0.88–1) la cuadrilla vuelve a su línea junto a la carpa; false = se queda repartida por las filas, de pie junto al último dron que revisó (hasta que «despegar» empieza: entonces sí vuelve a su línea)"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente de la biblioteca de personajes (joven_urbano, vecino_urbano, vecina_urbana, universitario; ropa urbana, sin insignia); false = `persona` sin rostro"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "variación fija del pasto, los árboles, el tono de los drones, su giro y el orden de salida"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "joven_urbano",
+  "vecino_urbano",
+  "vecina_urbana",
+  "universitario",
+  "persona"
+ ],
+ "kits": [
+  "gente",
+  "particulas"
+ ],
+ "fases": [
+  "colocar",
+  "despegar",
+  "ceder",
+  "fuegos"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "operadores",
+  "azimut": -90,
+  "elevacion": 28,
+  "dist": 22
+ },
+ "ejemplo": {
+  "id": "lanzamiento",
+  "tipo": "plataformapirodrones",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "filas": 10,
+  "por_fila": 15,
+  "paso_m": 2,
+  "tamano_dron": 1.4,
+  "cuadrilla": 30,
+  "operadores": 2,
+  "colocar": 0.5,
+  "despegar": 0,
+  "ceder": 0,
+  "fuegos": 0,
+  "alto_m": 20,
+  "entorno": true,
+  "personajes": true,
+  "semilla": 1,
+  "pantalla_encendida": true,
+  "volver": true,
+  "brillo_pantalla": 1,
+  "operadores_lado": "camara"
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la plataforma baja con su borde y un cuadro de despegue con cruz de centrado por cada dron (esquema)",
+  "los pirodrones en filas: cuadricóptero de cuerpo octagonal con tapa, brazos en X, motores, hélices de dos palas con su guarda en aro, patas, la luz de abajo y la de arriba, y el módulo de fuegos genérico (cartucho con boquilla bajo el cuerpo)",
+  "la carpa de 3.2 m con patas, tijeras, techo a cuatro aguas y faldón ondulado en tres lados (el frente, abierto y con alero alto, deja ver a los operadores), sobre un piso de hule",
+  "la mesa plegable con un monitor sobre pie por operador (pantalla encendida en el acento con bloques sin texto, de cara a su operador y a la cámara típica, y su charco de luz en la mesa), teclado y ratón, y una caja de radio genérica con sus antenas y luces (con `operadores_lado: plataforma`, una sola portátil de cara a ellos)",
+  "dos operadores de la biblioteca sentados en sillas plegables frente a sus pantallas, tecleando, entre la cámara típica y la mesa (o de cara a ella, `operadores_lado`; lugar «operadores»)",
+  "la cuadrilla de la biblioteca que entra por los pasillos y revisa dron por dron en todas las filas (agachada a su lado) y al final vuelve a su línea o se queda repartida (`volver`)",
+  "las cajas de transporte apiladas (junta, broches y asa), el generador con su jaula y escape, y los cables por el suelo",
+  "el suelo propio: pasto cortado en franjas, tierra pisada junto a la carpa, líneas de cancha genéricas y árboles en la orilla",
+  "de noche: las luces de los drones, la pantalla, la lámpara bajo la carpa y su charco de luz"
+ ],
+ "animado": "la fase «colocar» lleva a la cuadrilla por los pasillos entre columnas: se agacha junto a cada dron, su luz se enciende y camina al siguiente (sin cruzar ningún dron), y al final vuelve a su línea; la fase «despegar» arranca las hélices (giran) y cada dron sube a su tiempo, escalonado por fila, con polvo de la plataforma y un leve mecerse en el aire; «fuegos» hace que el módulo de los que van arriba eche chispas; «ceder» los entrega a otro evento. Siempre: los operadores teclean, en la línea de espera la gente habla o gesticula por turnos",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "cuclillas",
+  "de_pie",
+  "hablar",
+  "gesticular",
+  "sentado_escribir"
+ ],
+ "distancia_m": [
+  4,
+  60
+ ],
+ "caja_m": [
+  80,
+  80,
+  24
+ ]
+}

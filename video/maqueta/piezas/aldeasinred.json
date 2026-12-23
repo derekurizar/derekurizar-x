@@ -1,0 +1,216 @@
+{
+ "tipo": "aldeasinred",
+ "clase": "pieza",
+ "cuando": "el final de la red en una aldea de montaña: la línea sube en postes, alimenta las casas de abajo y acaba; las de arriba, sin cable, con vela y leña",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la ladera (un lugar del mundo o [x, y] en metros en un esquema). La pieza trae su suelo, su bosque y sus cerros en ≈ 194 × 168 m (más los cerros alrededor): sin `ambiente` ni `calles` encima. Publica los lugares casas-red, transformador, linea, ultimo-poste, vereda, casa-lejana y fogon, y los caminos «<id>.vereda» (de abajo a la puerta de la casa lejana) y «<id>.linea» (los postes)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde SUBE la ladera (grados; 0 = este, 90 = norte). Para verla de frente desde abajo: azimut = rumbo − 90. Toda la ladera: mira «<id>.ultimo-poste», dist_m 120–180, elevación 18–28°; el último poste y las casas sin cable: mira «<id>.ultimo-poste», dist_m 45–70; la casa lejana y el fogón: mira «<id>.fogon», dist_m 10–18, elevación 12–22°, azimut = rumbo − 140; las casas con luz: mira «<id>.casas-red», dist_m 50–80"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = casas de ≈ 5.5 × 4 m, postes de 9.6 m, personas de 1.9 m; una maqueta, no a escala)"
+  },
+  "casas_red": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    12
+   ],
+   "defecto": 7,
+   "descripcion": "casas de abajo conectadas a la línea por su acometida (su número no es un dato: nada en pantalla)"
+  },
+  "casas_lejos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    10
+   ],
+   "defecto": 6,
+   "descripcion": "casas de arriba, más allá del último poste, sin cable: vela y humo de leña (la primera es la casa lejana con su galera)"
+  },
+  "separacion": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "qué tan dispersas están las casas (1 = lo más separadas; 0.5 = apretadas hacia la línea y hacia la casa lejana)"
+  },
+  "postes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    10
+   ],
+   "defecto": 6,
+   "descripcion": "postes de la línea en la ladera (más uno de abajo, fuera de la ladera, por donde llega); el transformador va en el del medio y la línea termina siempre en el mismo sitio"
+  },
+  "red": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto ha subido la energía (fase «red»): 0 = la línea apagada; al subir, se enciende poste por poste ladera arriba, cada casa conectada prende su foco y sus ventanas y, de 0.9 a 1, el último poste queda marcado: ahí se detiene. Con el evento `fase` {pieza, nombre: \"red\", de: 0, a: 1}, pon red: 0 (la fase manda mientras la escribe)"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 6,
+   "descripcion": "gente, en este orden: 1 la mujer que enciende la vela junto al fogón de la casa lejana, 2 el hombre que sube la vereda con una luz de mano (camina a 0.95 m/s desde 46 m antes de la puerta y se queda en ella), 3–8 vecinos en las puertas de las casas de abajo (hablan o miran). Ilustrativos: ninguno es una persona real ni un papel que la fuente afirme"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true = la gente es de la biblioteca (campesina, campesino, anciana, anciano, niña, niño; ningún traje de un pueblo); false = `mujer` y `persona`"
+  },
+  "vela_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que la mujer enciende la vela de la banca (la llama y su halo crecen en 0.7 s); sin él, la vela ya arde"
+  },
+  "tamano_gente": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de la gente sobre la de la pieza (1 = como siempre; 1.3–1.6 se lee mejor en los planos de 40–140 m; una maqueta, no a escala)"
+  },
+  "vela_brillo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuánto alumbra la vela de la banca: el tamaño de su halo cálido sobre la cara de la mujer y las tablas de la pared, y el brillo de su llama (0 = solo la llama, sin halo)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    9999
+   ],
+   "defecto": 1,
+   "descripcion": "la variación fija (tonos de tablas y lámina, óxido, árboles, quién está en cada puerta)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "campesina",
+  "campesino",
+  "anciana",
+  "anciano",
+  "nina",
+  "nino",
+  "persona",
+  "mujer"
+ ],
+ "kits": [
+  "gente",
+  "particulas"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "ultimo-poste",
+  "azimut": 10,
+  "elevacion": 20,
+  "dist": 130
+ },
+ "ejemplo": {
+  "id": "aldea",
+  "tipo": "aldeasinred",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 1,
+  "casas_red": 7,
+  "casas_lejos": 6,
+  "separacion": 0.8,
+  "postes": 6,
+  "red": 1,
+  "personas": 6,
+  "personajes": true,
+  "semilla": 1,
+  "tamano_gente": 1,
+  "vela_brillo": 0.8
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la ladera de montaña con su relieve (publicado: la gente sube por ella), el pasto, el sotobosque y la brecha rozada bajo la línea",
+  "el bosque: pinos de varios pisos y latifoliadas de fronda redonda, más densos ladera arriba, y el monte de los cerros alrededor",
+  "la vereda de tierra que sube en zigzag hasta la puerta de la casa lejana, con piedras sueltas y escalones de tierra",
+  "la línea de distribución: un poste genérico por tramo con cruceta, pie de amigo y dos aisladores de media, bastidor de baja con dos carretes, conductores con catenaria; llega de abajo desde fuera de la ladera",
+  "el transformador montado en el poste del medio (tanque con costillas, bujes, cortacircuitos y bajantes)",
+  "el último poste: remate con la cadena de aisladores tendida, capuchón y la retenida al ancla ladera arriba",
+  "las casas de tablas de madera (cada tabla con su tono, tapajuntas, horcones, zócalo de piedra), piso de tierra, lámina acanalada a dos aguas con traslapes, óxido y caballete, puerta entreabierta y ventana con postigo, leña apilada, sobre su rellano",
+  "las casas conectadas: mástil de acometida, el cable desde el poste, el foco bajo el alero y las ventanas que encienden",
+  "las casas sin cable: piedras sobre la lámina, la luz tenue de la vela que tiembla en la ventana y el humo de la leña",
+  "la galera de la casa lejana: el fogón de tres piedras con leña, brasas, comal y olla de barro; al frente, fuera del alero, la banca de tabla con la vela en su platito: una llama grande y su halo cálido sobre la mujer y las tablas",
+  "parcelas de milpa junto a algunas casas",
+  "la gente de la biblioteca (de tamaño ajustable con tamano_gente): la mujer en cuclillas junto a la vela, de cara a la llama, el hombre que sube la vereda con su luz de mano y su charco de luz, los vecinos en sus puertas"
+ ],
+ "animado": "la fase «red» enciende la línea poste por poste ladera arriba (cada poste y el transformador destellan al pasar el frente, los conductores laten en pulsos que corren hacia arriba), cada casa conectada prende su foco y sus ventanas cuando le llega y el último poste queda marcado donde la línea se detiene; las velas tiemblan, las brasas laten, el humo de la leña sube de los techos y de la galera; la mujer enciende la vela en vela_s; el hombre sube la vereda con su luz de mano; los vecinos hablan en sus puertas",
+ "gente": true,
+ "poses": [
+  "cuclillas",
+  "caminar",
+  "de_pie",
+  "hablar"
+ ],
+ "distancia_m": [
+  10,
+  220
+ ],
+ "caja_m": [
+  194,
+  168,
+  60
+ ]
+}

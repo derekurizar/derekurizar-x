@@ -1,0 +1,79 @@
+{
+  "tipo": "excursionista",
+  "clase": "objeto",
+  "cuando": "excursionista con mochila de trekking, bastones, gorro y chumpa (o su guía, con chaleco): el volcán, el sendero, el campamento",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.72
+  },
+  "ejemplo": {
+    "objeto": "excursionista"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La chumpa toma el color de la instancia (`variante`), la mochila el segundo (`tinte2`), la piel el tercero (un tono por instancia: nunca fijo). Genérico: sin marca, sin logo, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real. VARIANTE GUÍA: `pose_param: {mochila: 1}` (lleva la mochila chica) = mochila chica y chaleco caqui liso de bolsas sobre la chumpa; sin él, el excursionista con la mochila de trekking grande. Bastones: salen en `caminar` (sube inclinado hacia la cuesta y los planta adelante: el ángulo sale de la altura de la mano en cada cuadro, la punta toca el suelo) y en `de_pie` (abiertos a los lados); se guardan en las demás poses (sentado, cargar, sentado_escribir…). `carga: 0` le quita la mochila. Gorro de lana en tres tonos y pompón en la mitad, por instancia.",
+  "nivel": "objeto",
+  "contiene": [
+    "gorro de lana con doblez acanalado (pompón en la mitad)",
+    "chumpa de manga larga con cuello alto, cierre, bolsas y cintura",
+    "pantalón de montaña y botas",
+    "mochila de trekking grande con correas, cintas y cinturón (guía: mochila chica)",
+    "dos bastones con empuñadura, correa, tubo de dos tramos, rueda y punta",
+    "chaleco liso de bolsas (solo el guía)"
+  ],
+  "animado": "como persona: según la pose; al caminar sube inclinado hacia la cuesta y planta los bastones adelante con cada paso; de pie respira y mira alrededor apoyado en los bastones; se sienta a descansar; el guía registra sentado a una mesa (sentado_escribir)",
+  "gente": true,
+  "distancia_m": [
+    3,
+    40
+  ],
+  "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas",
+    "agarrado"
+  ],
+  "usa": [
+    "persona",
+    "bicicleta"
+  ],
+  "kits": [
+    "forma",
+    "tela",
+    "figura",
+    "gente"
+  ],
+  "personaje": {
+    "grupo": "ladino_mestizo"
+  },
+  "camara_prueba": {
+    "azimut": 60,
+    "elevacion": 14,
+    "dist": 5
+  }
+}

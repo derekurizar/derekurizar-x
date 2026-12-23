@@ -13,9 +13,9 @@ Un solo video para las cuatro apps: **video.mp4** (9:16). Para el feed de Facebo
 ## TikTok
 ```
 Cayalá antes de Cayalá: en 2000, 202 de las 307 ha de este recuadro de la zona 16 tenían copa de árboles (Hansen/UMD). Hasta 2024 se perdieron 59 ha, el 29.2 % de esa copa. Hoy: calles y edificios reales de OpenStreetMap.
-#Guatemala #Cayalá #zona16 #mapas3d
 
 Lo que sigue verde es la copa que el satélite todavía cuenta.
+#Guatemala #Cayalá #zona16 #mapas3d
 ```
 
 ## Instagram Reels (y feed con video_4x5.mp4)
@@ -25,9 +25,9 @@ Cayalá, antes y ahora, sobre su relieve real.
 En 2000, 202 de las 307 ha de este recuadro de la zona 16 tenían copa de árboles (Hansen/UMD). En 2003 se dibujó el plan de la ciudad con Léon Krier y Estudio Urbano; la primera fase abrió en noviembre de 2011. Hasta 2024, el satélite cuenta 59 ha menos de copa: el 29.2 % de la que había en 2000.
 
 Fuentes: Hansen/UMD Global Forest Change · Mapzen · OpenStreetMap · Prensa Libre · Grupo Cayalá (balance 2026).
-#Guatemala #Cayalá #zona16 #urbanismo #mapas
 
 Lo que sigue verde es la copa que el satélite todavía cuenta.
+#Guatemala #Cayalá #zona16 #urbanismo #mapas
 ```
 
 ## Facebook Reels (y feed con video_4x5.mp4)
@@ -41,9 +41,10 @@ Lo que sigue verde es la copa que el satélite todavía cuenta.
 Título (primera línea, ≤ 100 caracteres) y descripción.
 ```
 Cayalá antes de Cayalá: 59 ha de copa menos desde 2000
-En 2000, 202 de 307 ha de este recuadro de la zona 16 tenían copa de árboles; hasta 2024 se perdieron 59 ha (29.2 %). Hansen/UMD · OpenStreetMap. #Shorts #Guatemala #Cayalá
+En 2000, 202 de 307 ha de este recuadro de la zona 16 tenían copa de árboles; hasta 2024 se perdieron 59 ha (29.2 %). Hansen/UMD · OpenStreetMap.
 
 Lo que sigue verde es la copa que el satélite todavía cuenta.
+#Shorts #Guatemala #Cayalá
 ```
 
 Sígueme: TikTok @derekurizargt · Instagram @derekurizargt · Facebook Derek Urizar · YouTube @derekurizar · X @DerekUrizar

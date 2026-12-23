@@ -1,0 +1,51 @@
+{
+ "tipo": "excavadora",
+ "clase": "objeto",
+ "cuando": "excavadora de oruga genérica (sin marca): corta un talud o una zanja, gira y vacía la tierra en un volteo o a un costado; el movimiento de tierra de una obra",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 9.6,
+  "ancho_m": 2.6,
+  "alto_m": 4.4
+ },
+ "ejemplo": {
+  "objeto": "excavadora"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "tren de rodaje con dos orugas: banda, rueda guía y motriz, siete rodillos por lado, bastidor y zapatas",
+  "torreta sobre la tornamesa: caseta del motor con rejillas, contrapeso redondeado, tanque con barandas y escape",
+  "cabina a la izquierda con parabrisas, ventanas, espejo, operador sentado, baliza y faros de trabajo",
+  "pluma acodada con refuerzos y mangueras, brazo y cucharón con concha, caras, cuchilla y cinco dientes",
+  "cuatro cilindros hidráulicos (dos de pluma, brazo y cucharón) que apuntan a su perno y se estiran",
+  "la tierra en el cucharón, los terrones que caen al vaciar, el polvo del corte y el montón de lo cortado"
+ ],
+ "animado": "cortar: el cucharón raspa el frente hacia la máquina y se llena (polvo en los dientes), levanta, la torreta gira 35° y vacía a un costado, donde el montón crece ciclo a ciclo; cargar: lo mismo con giro de 90° y vaciado en alto, sobre la tolva de un volteo; girar: con el cucharón lleno, la torreta va y vuelve; siempre el humo del escape y, si avanza, las zapatas que corren",
+ "gente": false,
+ "distancia_m": [
+  12,
+  150
+ ],
+ "caja_m": [
+  10.5,
+  9.0,
+  5.6
+ ],
+ "poses": [
+  "quieta",
+  "cortar",
+  "cortar_der",
+  "girar",
+  "girar_der",
+  "cargar",
+  "cargar_der"
+ ],
+ "notas": "Pose por defecto `quieta` (cucharón apoyado al frente). Ciclos contados desde t = 0 de su reloj (con `pose_desde` arranca en la frase): `cortar` 9 s (raspa 0–2.2 s, levanta, gira, vacía hacia 4.5–5.6 s, vuelve), `cargar` 12 s (raspa 0–2.9 s, levanta, gira, vacía hacia 6–7.4 s, vuelve), `girar` 8 s. La torreta gira hacia su izquierda (35° en cortar, 90° en cargar y girar); con `_der` (`cortar_der`, `girar_der`, `cargar_der`), hacia su derecha. `pose_param`: `alcance` (m adelante del centro donde entra el cucharón, 4.6–8, defecto 6.8), `alto` (m sobre su suelo donde empieza el corte, 0–3.5: para raspar un talud que sube enfrente), `periodo` (s) y `fase` (0–1; sin ella, cada instancia con su desfase: pon `fase: 0` junto a otro parámetro mayor que 0, p. ej. `{periodo: 12, fase: 0}`, para que vacíe con la frase). Para `cargar`, el volteo va quieto y de costado con el centro de su tolva a ≈ 5.1 m del centro de la excavadora en la dirección del giro (excavadora con rumbo r en `cargar`: el volteo con rumbo r, 1.6 m adelante y 5.1 m a su izquierda; en `cargar_der`, a su derecha); la excavadora no carga al volteo (su tolva no cambia). El montón de `cortar` es ilustrativo y no afirma volumen. Genérica: sin marca, sin rótulo, sin número de máquinas (la fuente no lo dice). La carrocería toma el amarillo de obra del estilo (el tono `medio`) o el acento si es la protagonista. De noche: vidrios de la cabina, faros de trabajo en el techo y la pluma, baliza y pilotos encendidos."
+}

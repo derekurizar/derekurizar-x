@@ -1,0 +1,2715 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "obsidiana",
+  "fps": 30,
+  "duracion_s": 100.9333,
+  "protagonista": "flujo",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "FLUJO PIROCLÁSTICO · ESQUEMA",
+        "texto": "Baja a la par de un carro",
+        "hasta": 4.4333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "+80 km/h",
+        "rotulo": "velocidad típica de un flujo piroclástico",
+        "fuente": "USGS",
+        "t": 6.8,
+        "hasta": 11.9333
+      },
+      {
+        "valor": "100 km/h",
+        "rotulo": "máximo en autopista",
+        "fuente": "Reglamento de Tránsito, art. 113",
+        "t": 12.8,
+        "hasta": 15.8
+      },
+      {
+        "valor": "37.6 km/h",
+        "rotulo": "promedio de Bolt en su récord de 100 m",
+        "fuente": "NPR (cálculo derivado)",
+        "t": 16.7667,
+        "hasta": 22.2667
+      },
+      {
+        "valor": "200 a 700 °C",
+        "rotulo": "dentro de un flujo piroclástico",
+        "fuente": "USGS",
+        "t": 44.0333,
+        "hasta": 49.6667
+      },
+      {
+        "valor": "2018",
+        "rotulo": "flujos piroclásticos del Fuego",
+        "fuente": "GVP (Smithsonian)",
+        "t": 50.9,
+        "hasta": 54.2
+      },
+      {
+        "valor": "201",
+        "rotulo": "fallecidos y 229 desaparecidos · cifra oficial a un año",
+        "fuente": "Conred",
+        "t": 61.6667,
+        "hasta": 66.9
+      },
+      {
+        "valor": "2026",
+        "rotulo": "erupción del Fuego",
+        "fuente": "INSIVUMEH vía AGN",
+        "t": 74.9333,
+        "hasta": 78.6333
+      },
+      {
+        "valor": "10 km",
+        "rotulo": "radio de las comunidades a informar",
+        "fuente": "INSIVUMEH",
+        "t": 80.7667,
+        "hasta": 83.7667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.151,
+        "end": 0.255
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.308,
+        "end": 0.885
+      },
+      {
+        "text": "esta",
+        "start": 0.938,
+        "end": 1.147
+      },
+      {
+        "text": "nube",
+        "start": 1.2,
+        "end": 1.41
+      },
+      {
+        "text": "del",
+        "start": 1.463,
+        "end": 1.62
+      },
+      {
+        "text": "Fuego",
+        "start": 1.673,
+        "end": 1.935
+      },
+      {
+        "text": "baja",
+        "start": 1.987,
+        "end": 2.197
+      },
+      {
+        "text": "por",
+        "start": 2.249,
+        "end": 2.406
+      },
+      {
+        "text": "la",
+        "start": 2.459,
+        "end": 2.565
+      },
+      {
+        "text": "barranca",
+        "start": 2.616,
+        "end": 3.036
+      },
+      {
+        "text": "a",
+        "start": 3.089,
+        "end": 3.141
+      },
+      {
+        "text": "la",
+        "start": 3.194,
+        "end": 3.299
+      },
+      {
+        "text": "par",
+        "start": 3.351,
+        "end": 3.508
+      },
+      {
+        "text": "de",
+        "start": 3.561,
+        "end": 3.666
+      },
+      {
+        "text": "un",
+        "start": 3.718,
+        "end": 3.824
+      },
+      {
+        "text": "carro.",
+        "start": 3.875,
+        "end": 4.243
+      },
+      {
+        "text": "Se",
+        "start": 4.616,
+        "end": 4.734
+      },
+      {
+        "text": "llama",
+        "start": 4.794,
+        "end": 5.091
+      },
+      {
+        "text": "flujo",
+        "start": 5.151,
+        "end": 5.449
+      },
+      {
+        "text": "piroclástico",
+        "start": 5.509,
+        "end": 6.223
+      },
+      {
+        "text": "y",
+        "start": 6.282,
+        "end": 6.342
+      },
+      {
+        "text": "suele",
+        "start": 6.401,
+        "end": 6.7
+      },
+      {
+        "text": "ir",
+        "start": 6.759,
+        "end": 6.878
+      },
+      {
+        "text": "a",
+        "start": 6.937,
+        "end": 6.997
+      },
+      {
+        "text": "más",
+        "start": 7.056,
+        "end": 7.235
+      },
+      {
+        "text": "de",
+        "start": 7.294,
+        "end": 7.413
+      },
+      {
+        "text": "ochenta",
+        "start": 7.473,
+        "end": 7.89
+      },
+      {
+        "text": "kilómetros",
+        "start": 7.95,
+        "end": 8.545
+      },
+      {
+        "text": "por",
+        "start": 8.604,
+        "end": 8.783
+      },
+      {
+        "text": "hora:",
+        "start": 8.842,
+        "end": 9.2
+      },
+      {
+        "text": "el",
+        "start": 9.781,
+        "end": 9.88
+      },
+      {
+        "text": "máximo",
+        "start": 9.929,
+        "end": 10.223
+      },
+      {
+        "text": "de",
+        "start": 10.273,
+        "end": 10.371
+      },
+      {
+        "text": "un",
+        "start": 10.421,
+        "end": 10.519
+      },
+      {
+        "text": "carro",
+        "start": 10.568,
+        "end": 10.813
+      },
+      {
+        "text": "en",
+        "start": 10.862,
+        "end": 10.961
+      },
+      {
+        "text": "carretera.",
+        "start": 11.01,
+        "end": 11.55
+      },
+      {
+        "text": "En",
+        "start": 12.283,
+        "end": 12.387
+      },
+      {
+        "text": "autopista,",
+        "start": 12.439,
+        "end": 13.01
+      },
+      {
+        "text": "el",
+        "start": 13.061,
+        "end": 13.166
+      },
+      {
+        "text": "límite",
+        "start": 13.218,
+        "end": 13.53
+      },
+      {
+        "text": "es",
+        "start": 13.581,
+        "end": 13.685
+      },
+      {
+        "text": "cien.",
+        "start": 13.737,
+        "end": 14.049
+      },
+      {
+        "text": "Usain",
+        "start": 14.63,
+        "end": 14.951
+      },
+      {
+        "text": "Bolt,",
+        "start": 15.014,
+        "end": 15.4
+      },
+      {
+        "text": "en",
+        "start": 15.463,
+        "end": 15.591
+      },
+      {
+        "text": "su",
+        "start": 15.656,
+        "end": 15.784
+      },
+      {
+        "text": "récord,",
+        "start": 15.849,
+        "end": 16.361
+      },
+      {
+        "text": "promedió",
+        "start": 16.426,
+        "end": 16.94
+      },
+      {
+        "text": "treinta",
+        "start": 17.003,
+        "end": 17.452
+      },
+      {
+        "text": "y",
+        "start": 17.517,
+        "end": 17.581
+      },
+      {
+        "text": "siete",
+        "start": 17.645,
+        "end": 17.966
+      },
+      {
+        "text": "punto",
+        "start": 18.031,
+        "end": 18.351
+      },
+      {
+        "text": "seis.",
+        "start": 18.415,
+        "end": 18.8
+      },
+      {
+        "text": "Si",
+        "start": 19.415,
+        "end": 19.511
+      },
+      {
+        "text": "nadie",
+        "start": 19.558,
+        "end": 19.797
+      },
+      {
+        "text": "le",
+        "start": 19.844,
+        "end": 19.94
+      },
+      {
+        "text": "gana",
+        "start": 19.988,
+        "end": 20.179
+      },
+      {
+        "text": "corriendo,",
+        "start": 20.226,
+        "end": 20.751
+      },
+      {
+        "text": "¿qué",
+        "start": 20.799,
+        "end": 20.941
+      },
+      {
+        "text": "es",
+        "start": 20.99,
+        "end": 21.085
+      },
+      {
+        "text": "lo",
+        "start": 21.132,
+        "end": 21.228
+      },
+      {
+        "text": "que",
+        "start": 21.276,
+        "end": 21.419
+      },
+      {
+        "text": "salva?",
+        "start": 21.466,
+        "end": 21.801
+      },
+      {
+        "text": "Por",
+        "start": 22.761,
+        "end": 22.924
+      },
+      {
+        "text": "dentro",
+        "start": 22.978,
+        "end": 23.303
+      },
+      {
+        "text": "es",
+        "start": 23.358,
+        "end": 23.466
+      },
+      {
+        "text": "una",
+        "start": 23.52,
+        "end": 23.682
+      },
+      {
+        "text": "mezcla",
+        "start": 23.737,
+        "end": 24.062
+      },
+      {
+        "text": "caliente",
+        "start": 24.116,
+        "end": 24.549
+      },
+      {
+        "text": "de",
+        "start": 24.604,
+        "end": 24.712
+      },
+      {
+        "text": "ceniza,",
+        "start": 24.767,
+        "end": 25.2
+      },
+      {
+        "text": "roca",
+        "start": 25.488,
+        "end": 25.816
+      },
+      {
+        "text": "y",
+        "start": 25.899,
+        "end": 25.98
+      },
+      {
+        "text": "gas:",
+        "start": 26.062,
+        "end": 26.473
+      },
+      {
+        "text": "abajo",
+        "start": 27.066,
+        "end": 27.332
+      },
+      {
+        "text": "va",
+        "start": 27.386,
+        "end": 27.492
+      },
+      {
+        "text": "lo",
+        "start": 27.546,
+        "end": 27.652
+      },
+      {
+        "text": "pesado,",
+        "start": 27.706,
+        "end": 28.132
+      },
+      {
+        "text": "pegado",
+        "start": 28.186,
+        "end": 28.505
+      },
+      {
+        "text": "al",
+        "start": 28.559,
+        "end": 28.665
+      },
+      {
+        "text": "suelo;",
+        "start": 28.719,
+        "end": 29.091
+      },
+      {
+        "text": "encima,",
+        "start": 29.145,
+        "end": 29.571
+      },
+      {
+        "text": "una",
+        "start": 30.052,
+        "end": 30.274
+      },
+      {
+        "text": "nube",
+        "start": 30.348,
+        "end": 30.643
+      },
+      {
+        "text": "que",
+        "start": 30.717,
+        "end": 30.939
+      },
+      {
+        "text": "se",
+        "start": 31.012,
+        "end": 31.159
+      },
+      {
+        "text": "enrosca.",
+        "start": 31.234,
+        "end": 31.898
+      },
+      {
+        "text": "Nace",
+        "start": 32.495,
+        "end": 32.714
+      },
+      {
+        "text": "cuando",
+        "start": 32.768,
+        "end": 33.096
+      },
+      {
+        "text": "la",
+        "start": 33.151,
+        "end": 33.26
+      },
+      {
+        "text": "columna",
+        "start": 33.315,
+        "end": 33.697
+      },
+      {
+        "text": "del",
+        "start": 33.752,
+        "end": 33.916
+      },
+      {
+        "text": "volcán",
+        "start": 33.971,
+        "end": 34.298
+      },
+      {
+        "text": "ya",
+        "start": 34.354,
+        "end": 34.463
+      },
+      {
+        "text": "no",
+        "start": 34.517,
+        "end": 34.626
+      },
+      {
+        "text": "puede",
+        "start": 34.681,
+        "end": 34.955
+      },
+      {
+        "text": "subir",
+        "start": 35.009,
+        "end": 35.283
+      },
+      {
+        "text": "y",
+        "start": 35.337,
+        "end": 35.392
+      },
+      {
+        "text": "se",
+        "start": 35.446,
+        "end": 35.555
+      },
+      {
+        "text": "desploma,",
+        "start": 35.61,
+        "end": 36.157
+      },
+      {
+        "text": "o",
+        "start": 36.637,
+        "end": 36.685
+      },
+      {
+        "text": "cuando",
+        "start": 36.734,
+        "end": 37.023
+      },
+      {
+        "text": "se",
+        "start": 37.071,
+        "end": 37.167
+      },
+      {
+        "text": "derrumba",
+        "start": 37.215,
+        "end": 37.601
+      },
+      {
+        "text": "lo",
+        "start": 37.649,
+        "end": 37.745
+      },
+      {
+        "text": "que",
+        "start": 37.794,
+        "end": 37.938
+      },
+      {
+        "text": "se",
+        "start": 37.986,
+        "end": 38.083
+      },
+      {
+        "text": "acumuló",
+        "start": 38.131,
+        "end": 38.468
+      },
+      {
+        "text": "en",
+        "start": 38.516,
+        "end": 38.613
+      },
+      {
+        "text": "la",
+        "start": 38.661,
+        "end": 38.757
+      },
+      {
+        "text": "ladera.",
+        "start": 38.805,
+        "end": 39.191
+      },
+      {
+        "text": "Como",
+        "start": 39.929,
+        "end": 40.121
+      },
+      {
+        "text": "el",
+        "start": 40.169,
+        "end": 40.265
+      },
+      {
+        "text": "agua,",
+        "start": 40.313,
+        "end": 40.6
+      },
+      {
+        "text": "busca",
+        "start": 40.649,
+        "end": 40.889
+      },
+      {
+        "text": "lo",
+        "start": 40.936,
+        "end": 41.032
+      },
+      {
+        "text": "bajo:",
+        "start": 41.08,
+        "end": 41.368
+      },
+      {
+        "text": "las",
+        "start": 41.958,
+        "end": 42.107
+      },
+      {
+        "text": "barrancas.",
+        "start": 42.157,
+        "end": 42.703
+      },
+      {
+        "text": "Y",
+        "start": 43.278,
+        "end": 43.329
+      },
+      {
+        "text": "quema:",
+        "start": 43.379,
+        "end": 43.736
+      },
+      {
+        "text": "de",
+        "start": 44.29,
+        "end": 44.406
+      },
+      {
+        "text": "doscientos",
+        "start": 44.464,
+        "end": 45.041
+      },
+      {
+        "text": "a",
+        "start": 45.099,
+        "end": 45.157
+      },
+      {
+        "text": "setecientos",
+        "start": 45.214,
+        "end": 45.849
+      },
+      {
+        "text": "grados,",
+        "start": 45.908,
+        "end": 46.369
+      },
+      {
+        "text": "según",
+        "start": 46.427,
+        "end": 46.716
+      },
+      {
+        "text": "el",
+        "start": 46.773,
+        "end": 46.889
+      },
+      {
+        "text": "Servicio",
+        "start": 46.947,
+        "end": 47.409
+      },
+      {
+        "text": "Geológico",
+        "start": 47.466,
+        "end": 47.986
+      },
+      {
+        "text": "de",
+        "start": 48.044,
+        "end": 48.159
+      },
+      {
+        "text": "Estados",
+        "start": 48.217,
+        "end": 48.621
+      },
+      {
+        "text": "Unidos.",
+        "start": 48.679,
+        "end": 49.14
+      },
+      {
+        "text": "El",
+        "start": 49.967,
+        "end": 50.086
+      },
+      {
+        "text": "tres",
+        "start": 50.145,
+        "end": 50.382
+      },
+      {
+        "text": "de",
+        "start": 50.441,
+        "end": 50.56
+      },
+      {
+        "text": "junio",
+        "start": 50.619,
+        "end": 50.917
+      },
+      {
+        "text": "de",
+        "start": 50.976,
+        "end": 51.095
+      },
+      {
+        "text": "dos",
+        "start": 51.154,
+        "end": 51.332
+      },
+      {
+        "text": "mil",
+        "start": 51.391,
+        "end": 51.569
+      },
+      {
+        "text": "dieciocho,",
+        "start": 51.629,
+        "end": 52.282
+      },
+      {
+        "text": "los",
+        "start": 52.633,
+        "end": 52.806
+      },
+      {
+        "text": "pulsos",
+        "start": 52.863,
+        "end": 53.209
+      },
+      {
+        "text": "del",
+        "start": 53.266,
+        "end": 53.439
+      },
+      {
+        "text": "Fuego",
+        "start": 53.496,
+        "end": 53.784
+      },
+      {
+        "text": "bajaron",
+        "start": 53.841,
+        "end": 54.244
+      },
+      {
+        "text": "por",
+        "start": 54.301,
+        "end": 54.474
+      },
+      {
+        "text": "la",
+        "start": 54.531,
+        "end": 54.647
+      },
+      {
+        "text": "barranca",
+        "start": 54.704,
+        "end": 55.164
+      },
+      {
+        "text": "Las",
+        "start": 55.487,
+        "end": 55.638
+      },
+      {
+        "text": "Lajas,",
+        "start": 55.689,
+        "end": 56.041
+      },
+      {
+        "text": "llegaron",
+        "start": 56.092,
+        "end": 56.496
+      },
+      {
+        "text": "a",
+        "start": 56.546,
+        "end": 56.597
+      },
+      {
+        "text": "las",
+        "start": 56.647,
+        "end": 56.799
+      },
+      {
+        "text": "comunidades",
+        "start": 56.849,
+        "end": 57.332
+      },
+      {
+        "text": "y",
+        "start": 57.382,
+        "end": 57.433
+      },
+      {
+        "text": "enterraron",
+        "start": 57.483,
+        "end": 57.988
+      },
+      {
+        "text": "casas",
+        "start": 58.039,
+        "end": 58.29
+      },
+      {
+        "text": "bajo",
+        "start": 58.341,
+        "end": 58.543
+      },
+      {
+        "text": "ceniza",
+        "start": 58.593,
+        "end": 58.896
+      },
+      {
+        "text": "y",
+        "start": 58.947,
+        "end": 58.997
+      },
+      {
+        "text": "roca.",
+        "start": 59.048,
+        "end": 59.35
+      },
+      {
+        "text": "A",
+        "start": 60.044,
+        "end": 60.107
+      },
+      {
+        "text": "un",
+        "start": 60.172,
+        "end": 60.301
+      },
+      {
+        "text": "año,",
+        "start": 60.365,
+        "end": 60.686
+      },
+      {
+        "text": "la",
+        "start": 60.75,
+        "end": 60.879
+      },
+      {
+        "text": "Conred",
+        "start": 60.943,
+        "end": 61.329
+      },
+      {
+        "text": "contaba",
+        "start": 61.393,
+        "end": 61.843
+      },
+      {
+        "text": "doscientos",
+        "start": 61.907,
+        "end": 62.55
+      },
+      {
+        "text": "un",
+        "start": 62.614,
+        "end": 62.743
+      },
+      {
+        "text": "fallecidos",
+        "start": 62.806,
+        "end": 63.449
+      },
+      {
+        "text": "y",
+        "start": 63.514,
+        "end": 63.578
+      },
+      {
+        "text": "doscientos",
+        "start": 63.642,
+        "end": 64.285
+      },
+      {
+        "text": "veintinueve",
+        "start": 64.349,
+        "end": 65.055
+      },
+      {
+        "text": "desaparecidos.",
+        "start": 65.12,
+        "end": 66.084
+      },
+      {
+        "text": "Lo",
+        "start": 66.9,
+        "end": 67.001
+      },
+      {
+        "text": "que",
+        "start": 67.052,
+        "end": 67.204
+      },
+      {
+        "text": "salva",
+        "start": 67.255,
+        "end": 67.507
+      },
+      {
+        "text": "es",
+        "start": 67.558,
+        "end": 67.659
+      },
+      {
+        "text": "salir",
+        "start": 67.71,
+        "end": 67.963
+      },
+      {
+        "text": "antes:",
+        "start": 68.014,
+        "end": 68.367
+      },
+      {
+        "text": "de",
+        "start": 68.763,
+        "end": 68.884
+      },
+      {
+        "text": "un",
+        "start": 68.945,
+        "end": 69.066
+      },
+      {
+        "text": "flujo",
+        "start": 69.127,
+        "end": 69.431
+      },
+      {
+        "text": "así",
+        "start": 69.492,
+        "end": 69.674
+      },
+      {
+        "text": "es",
+        "start": 69.735,
+        "end": 69.856
+      },
+      {
+        "text": "casi",
+        "start": 69.917,
+        "end": 70.16
+      },
+      {
+        "text": "imposible",
+        "start": 70.221,
+        "end": 70.767
+      },
+      {
+        "text": "escapar,",
+        "start": 70.828,
+        "end": 71.375
+      },
+      {
+        "text": "por",
+        "start": 71.586,
+        "end": 71.759
+      },
+      {
+        "text": "eso",
+        "start": 71.816,
+        "end": 71.989
+      },
+      {
+        "text": "se",
+        "start": 72.046,
+        "end": 72.162
+      },
+      {
+        "text": "evacúa",
+        "start": 72.219,
+        "end": 72.565
+      },
+      {
+        "text": "antes",
+        "start": 72.623,
+        "end": 72.91
+      },
+      {
+        "text": "de",
+        "start": 72.968,
+        "end": 73.083
+      },
+      {
+        "text": "que",
+        "start": 73.141,
+        "end": 73.314
+      },
+      {
+        "text": "baje.",
+        "start": 73.371,
+        "end": 73.716
+      },
+      {
+        "text": "En",
+        "start": 74.48,
+        "end": 74.59
+      },
+      {
+        "text": "agosto",
+        "start": 74.645,
+        "end": 74.975
+      },
+      {
+        "text": "de",
+        "start": 75.03,
+        "end": 75.14
+      },
+      {
+        "text": "dos",
+        "start": 75.195,
+        "end": 75.36
+      },
+      {
+        "text": "mil",
+        "start": 75.415,
+        "end": 75.58
+      },
+      {
+        "text": "veintiséis,",
+        "start": 75.635,
+        "end": 76.295
+      },
+      {
+        "text": "el",
+        "start": 76.35,
+        "end": 76.46
+      },
+      {
+        "text": "Insivumeh",
+        "start": 76.515,
+        "end": 77.01
+      },
+      {
+        "text": "vio",
+        "start": 77.065,
+        "end": 77.23
+      },
+      {
+        "text": "subir",
+        "start": 77.285,
+        "end": 77.56
+      },
+      {
+        "text": "la",
+        "start": 77.615,
+        "end": 77.725
+      },
+      {
+        "text": "ceniza,",
+        "start": 77.78,
+        "end": 78.22
+      },
+      {
+        "text": "las",
+        "start": 78.275,
+        "end": 78.44
+      },
+      {
+        "text": "señales",
+        "start": 78.495,
+        "end": 78.703
+      },
+      {
+        "text": "sísmicas",
+        "start": 78.758,
+        "end": 79.198
+      },
+      {
+        "text": "y",
+        "start": 79.253,
+        "end": 79.308
+      },
+      {
+        "text": "los",
+        "start": 79.363,
+        "end": 79.528
+      },
+      {
+        "text": "flujos,",
+        "start": 79.583,
+        "end": 80.023
+      },
+      {
+        "text": "y",
+        "start": 80.078,
+        "end": 80.133
+      },
+      {
+        "text": "pidió",
+        "start": 80.188,
+        "end": 80.463
+      },
+      {
+        "text": "avisar",
+        "start": 80.518,
+        "end": 80.848
+      },
+      {
+        "text": "a",
+        "start": 80.903,
+        "end": 80.958
+      },
+      {
+        "text": "diez",
+        "start": 81.013,
+        "end": 81.233
+      },
+      {
+        "text": "kilómetros",
+        "start": 81.288,
+        "end": 81.838
+      },
+      {
+        "text": "a",
+        "start": 81.893,
+        "end": 81.948
+      },
+      {
+        "text": "la",
+        "start": 82.003,
+        "end": 82.113
+      },
+      {
+        "text": "redonda.",
+        "start": 82.168,
+        "end": 82.663
+      },
+      {
+        "text": "De",
+        "start": 82.728,
+        "end": 82.838
+      },
+      {
+        "text": "noche,",
+        "start": 82.893,
+        "end": 83.278
+      },
+      {
+        "text": "los",
+        "start": 84.015,
+        "end": 84.181
+      },
+      {
+        "text": "bomberos",
+        "start": 84.237,
+        "end": 84.683
+      },
+      {
+        "text": "sacaron",
+        "start": 84.738,
+        "end": 85.128
+      },
+      {
+        "text": "en",
+        "start": 85.184,
+        "end": 85.295
+      },
+      {
+        "text": "buses",
+        "start": 85.351,
+        "end": 85.629
+      },
+      {
+        "text": "a",
+        "start": 85.685,
+        "end": 85.74
+      },
+      {
+        "text": "familias",
+        "start": 85.796,
+        "end": 86.241
+      },
+      {
+        "text": "de",
+        "start": 86.297,
+        "end": 86.408
+      },
+      {
+        "text": "las",
+        "start": 86.464,
+        "end": 86.631
+      },
+      {
+        "text": "faldas.",
+        "start": 86.686,
+        "end": 87.132
+      },
+      {
+        "text": "Y",
+        "start": 87.587,
+        "end": 87.642
+      },
+      {
+        "text": "esa",
+        "start": 87.697,
+        "end": 87.862
+      },
+      {
+        "text": "madrugada,",
+        "start": 87.916,
+        "end": 88.52
+      },
+      {
+        "text": "el",
+        "start": 88.575,
+        "end": 88.685
+      },
+      {
+        "text": "material",
+        "start": 88.739,
+        "end": 89.178
+      },
+      {
+        "text": "bajó",
+        "start": 89.234,
+        "end": 89.453
+      },
+      {
+        "text": "por",
+        "start": 89.507,
+        "end": 89.672
+      },
+      {
+        "text": "las",
+        "start": 89.727,
+        "end": 89.892
+      },
+      {
+        "text": "barrancas",
+        "start": 89.946,
+        "end": 90.44
+      },
+      {
+        "text": "Las",
+        "start": 90.495,
+        "end": 90.66
+      },
+      {
+        "text": "Lajas",
+        "start": 90.715,
+        "end": 90.989
+      },
+      {
+        "text": "y",
+        "start": 91.044,
+        "end": 91.098
+      },
+      {
+        "text": "Honda.",
+        "start": 91.154,
+        "end": 91.537
+      },
+      {
+        "text": "Contra",
+        "start": 92.333,
+        "end": 92.634
+      },
+      {
+        "text": "algo",
+        "start": 92.684,
+        "end": 92.885
+      },
+      {
+        "text": "que",
+        "start": 92.935,
+        "end": 93.086
+      },
+      {
+        "text": "baja",
+        "start": 93.136,
+        "end": 93.336
+      },
+      {
+        "text": "a",
+        "start": 93.387,
+        "end": 93.437
+      },
+      {
+        "text": "la",
+        "start": 93.487,
+        "end": 93.587
+      },
+      {
+        "text": "par",
+        "start": 93.637,
+        "end": 93.788
+      },
+      {
+        "text": "de",
+        "start": 93.838,
+        "end": 93.938
+      },
+      {
+        "text": "un",
+        "start": 93.989,
+        "end": 94.089
+      },
+      {
+        "text": "carro,",
+        "start": 94.139,
+        "end": 94.49
+      },
+      {
+        "text": "no",
+        "start": 94.805,
+        "end": 94.912
+      },
+      {
+        "text": "gana",
+        "start": 94.966,
+        "end": 95.18
+      },
+      {
+        "text": "quien",
+        "start": 95.233,
+        "end": 95.501
+      },
+      {
+        "text": "corre:",
+        "start": 95.554,
+        "end": 95.93
+      },
+      {
+        "text": "gana",
+        "start": 96.455,
+        "end": 96.696
+      },
+      {
+        "text": "quien",
+        "start": 96.757,
+        "end": 97.058
+      },
+      {
+        "text": "ya",
+        "start": 97.119,
+        "end": 97.239
+      },
+      {
+        "text": "se",
+        "start": 97.3,
+        "end": 97.42
+      },
+      {
+        "text": "fue.",
+        "start": 97.481,
+        "end": 97.781
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        22.5667,
+        66.9
+      ]
+    },
+    "seguir": {
+      "t": 50.4667,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: USGS, INSIVUMEH, Conred, Reglamento de Tránsito · Mapa: geoBoundaries, OpenStreetMap, Mapzen · Esquema genérico",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 93.5333,
+      "frase": "Contra esa nube no gana quien corre: gana quien ya se fue.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-12",
+  "oficio": 3,
+  "mundos": {
+    "carrera": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "flujo",
+      "piezas": [
+        {
+          "id": "flujo",
+          "tipo": "barrancacarrera",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 1500,
+          "ancho_barranca_m": 50,
+          "vel_flujo_kmh": 80,
+          "vel_corredor_kmh": 37.6,
+          "vel_carro_kmh": 80,
+          "carrera": 0,
+          "tamano_gente": 2,
+          "semilla": 1,
+          "tamano_carro": 4
+        },
+        {
+          "id": "vecino-meta",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "flujo.meta",
+          "lado_m": 5,
+          "pose": "de_pie"
+        },
+        {
+          "id": "vecina-meta",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": "flujo.meta",
+          "lado_m": -5,
+          "pose": "de_pie"
+        },
+        {
+          "id": "moto-1",
+          "tipo": "actor",
+          "objeto": "moto",
+          "camino": "flujo.carretera",
+          "claves": [
+            {
+              "t": 0,
+              "s": "60%",
+              "vel_kmh": 40
+            }
+          ]
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": "flujo.meta",
+          "lado_m": -5,
+          "tamano": 1
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.9,
+          "centro": [
+            150,
+            -30
+          ],
+          "radio_m": 450,
+          "semilla": 3,
+          "evitar": [
+            [
+              -900,
+              -30,
+              85
+            ],
+            [
+              -800,
+              -30,
+              85
+            ],
+            [
+              -700,
+              -30,
+              85
+            ],
+            [
+              -600,
+              -30,
+              85
+            ],
+            [
+              -500,
+              -30,
+              85
+            ],
+            [
+              -400,
+              -30,
+              85
+            ],
+            [
+              -300,
+              -30,
+              85
+            ],
+            [
+              -200,
+              -30,
+              85
+            ],
+            [
+              -100,
+              -30,
+              85
+            ],
+            [
+              0,
+              -30,
+              85
+            ],
+            [
+              100,
+              -30,
+              85
+            ],
+            [
+              200,
+              -30,
+              85
+            ],
+            [
+              300,
+              -30,
+              85
+            ],
+            [
+              400,
+              -30,
+              85
+            ],
+            [
+              500,
+              -30,
+              85
+            ],
+            [
+              600,
+              -30,
+              85
+            ],
+            [
+              700,
+              -30,
+              85
+            ],
+            [
+              800,
+              -30,
+              85
+            ],
+            [
+              900,
+              -30,
+              85
+            ]
+          ]
+        },
+        {
+          "id": "perro-c",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "flujo.meta",
+          "lado_m": 4,
+          "pose": "echado"
+        },
+        {
+          "id": "caballo-c",
+          "tipo": "actor",
+          "objeto": "caballo",
+          "lugar": "flujo.meta",
+          "lado_m": -4,
+          "pose": "comer"
+        }
+      ],
+      "escena": {
+        "que_pasa": "comparación ilustrativa: el frente de un flujo baja por la barranca a la par de un carro a 80 km/h en la carretera paralela; una persona que corre se queda atrás",
+        "quien": "una persona que corre por la carretera, el conductor del carro y dos vecinos que miran desde abajo, lejos del cauce",
+        "con_que": "carro, carretera de dos carriles con su rótulo de velocidad sin texto",
+        "se_mueve": "el carro, el frente gris con su nube, la persona que corre",
+        "sostiene": [
+          {
+            "que": "frente gris más oscuro que el vapor, pegado a la ladera",
+            "hecho": "visual-carrera-h01"
+          },
+          {
+            "que": "cauce de arena gris oscura con crestas de bloques",
+            "hecho": "visual-carrera-h03"
+          },
+          {
+            "que": "árboles chamuscados y barandal junto al cauce",
+            "hecho": "visual-carrera-h04"
+          },
+          {
+            "que": "de día",
+            "hecho": "visual-carrera-h05"
+          },
+          {
+            "que": "frente a más de 80 km/h junto a un carro a 80; el corredor se queda atrás",
+            "hecho": "visual-carrera-h06"
+          },
+          {
+            "que": "frente con fragmentos y bloques, no solo humo",
+            "hecho": "visual-carrera-h07"
+          },
+          {
+            "que": "corredor a 37.6 km/h, sin parecido",
+            "hecho": "visual-carrera-c01"
+          },
+          {
+            "que": "la carretera paralela a la barranca, la moto y los vecinos",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "una comparación de velocidades, no un lugar ni un evento real"
+      },
+      "notas": "Comparación ilustrativa de velocidades típicas: no afirma que un carro escape o no; el corredor no es Bolt.",
+      "sonido": "amb-campo"
+    },
+    "corte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "plano",
+      "protagonista": "flujo",
+      "piezas": [
+        {
+          "id": "flujo",
+          "tipo": "flujocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "fase": "correr",
+          "alto_columna": 1,
+          "densidad_nube": 0.8,
+          "semilla": 1,
+          "contraste": 1
+        },
+        {
+          "id": "rancho",
+          "tipo": "actor",
+          "objeto": "ranchoadobe",
+          "lugar": [
+            780,
+            330
+          ],
+          "rumbo": 20
+        },
+        {
+          "id": "milpa-1",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            650,
+            340
+          ]
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": [
+            720,
+            300
+          ]
+        },
+        {
+          "id": "caballo-1",
+          "tipo": "actor",
+          "objeto": "caballo",
+          "lugar": [
+            560,
+            300
+          ]
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            600,
+            360
+          ]
+        }
+      ],
+      "escena": {
+        "que_pasa": "el flujo por dentro: abajo la parte densa de fragmentos gruesos pegada al suelo, encima la nube turbulenta de ceniza; nace de una columna que se vuelve demasiado densa y cae, o del derrumbe de lo acumulado en el cono",
+        "quien": "nadie",
+        "con_que": "ninguno",
+        "se_mueve": "la columna que sube, se frena y se desploma; las dos capas que corren cuesta abajo y buscan el cauce",
+        "sostiene": [
+          {
+            "que": "base densa pegada al suelo y nube turbulenta encima",
+            "hecho": "visual-corte-h01"
+          },
+          {
+            "que": "la columna sube, se enfría y cae",
+            "hecho": "visual-corte-h03"
+          },
+          {
+            "que": "lo acumulado en el flanco se derrumba por gravedad",
+            "hecho": "visual-corte-h04"
+          },
+          {
+            "que": "la base sigue el relieve y entra al cauce",
+            "hecho": "visual-corte-h07"
+          },
+          {
+            "que": "bloques, pómez, ceniza y gas en la base",
+            "hecho": "visual-corte-h08"
+          },
+          {
+            "que": "nube gris más oscura que el vapor",
+            "hecho": "visual-corte-h09"
+          },
+          {
+            "que": "rancho, milpa, vaca y caballo del llano",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un mecanismo en corte, genérico: no es el perfil del Fuego"
+      },
+      "notas": "Esquema genérico en corte: no es el perfil del Fuego; aviso «Esquema». En el llano, lejos del cauce: un rancho de adobe, milpa, una vaca, un caballo y árboles (C3D23); sin figuras humanas.",
+      "horizonte": "llano"
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "protagonista": "laslajas",
+      "lugares": {
+        "cumbre-fuego": {
+          "nombre": "Volcán de Fuego",
+          "lon": -90.8806,
+          "lat": 14.4741,
+          "hecho": "lajas-lugar-cumbre"
+        },
+        "puente-lajas": {
+          "nombre": "Puente Las Lajas",
+          "lon": -90.82571,
+          "lat": 14.4185964,
+          "hecho": "lajas-lugar-puente"
+        }
+      },
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT03"
+        },
+        {
+          "id": "laslajas",
+          "tipo": "barranca",
+          "nombre": "Las Lajas",
+          "puntos": [
+            [
+              -90.8806,
+              14.4741
+            ],
+            [
+              -90.8463,
+              14.4495
+            ],
+            [
+              -90.8257,
+              14.4186
+            ]
+          ],
+          "ancho_km": 0.3,
+          "profundidad_m": 40,
+          "esquematica": true
+        }
+      ],
+      "notas": "Momento de ≤ 8 s sin mapa_razon: país → Sacatepéquez (el puente de Las Lajas cae en GT03 según divisiones del set) → la cumbre → la barranca. Traza esquemática."
+    },
+    "lajas2018": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "horizonte": "montanas",
+      "protagonista": "aldea18",
+      "piezas": [
+        {
+          "id": "aldea18",
+          "tipo": "aldeabarranca",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 30,
+          "tamano": 1.1,
+          "casas": 50,
+          "personas": 0,
+          "vehiculos": 0,
+          "ancho_barranca_m": 90,
+          "volcan_activo": true,
+          "semilla": 18
+        },
+        {
+          "id": "arbol-l1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "aldea18.salon",
+          "lado_m": 5
+        },
+        {
+          "id": "arbol-l2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "aldea18.escuela",
+          "lado_m": -5
+        },
+        {
+          "id": "milpa-l1",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": "aldea18.cisterna",
+          "lado_m": 5
+        },
+        {
+          "id": "bodega-l",
+          "tipo": "actor",
+          "objeto": "bodega",
+          "lugar": "aldea18.escuela",
+          "lado_m": 5
+        },
+        {
+          "id": "carro-l",
+          "tipo": "actor",
+          "objeto": "carro",
+          "lugar": "aldea18.salon",
+          "lado_m": -4,
+          "rumbo": 40
+        }
+      ],
+      "escena": {
+        "que_pasa": "reconstrucción del 3 de junio de 2018: los pulsos bajan por la barranca, se salen del cauce y cubren casas a alturas distintas; luego el depósito gris queda quieto",
+        "quien": "nadie",
+        "con_que": "casas, carretera y puente",
+        "se_mueve": "los pulsos y el desborde con su nube; después, solo el hilo de vapor del depósito",
+        "sostiene": [
+          {
+            "que": "los pulsos bajan por la barranca",
+            "hecho": "flujo-h11"
+          },
+          {
+            "que": "se desbordan del cauce",
+            "hecho": "flujo-h13"
+          },
+          {
+            "que": "el puente de la carretera roto por los primeros pulsos",
+            "hecho": "visual-lajas2018-h01"
+          },
+          {
+            "que": "casas semienterradas a alturas distintas",
+            "hecho": "visual-lajas2018-h08"
+          },
+          {
+            "que": "depósito gris oscuro con bloques grandes",
+            "hecho": "visual-lajas2018-h06"
+          },
+          {
+            "que": "ladera verde con la franja gris del depósito",
+            "hecho": "visual-lajas2018-h11"
+          },
+          {
+            "que": "de tarde, con luz de día",
+            "hecho": "visual-lajas2018-h09"
+          },
+          {
+            "que": "la forma de la aldea, las casas, la bodega, el carro, la milpa y los árboles",
+            "generico": true
+          },
+          {
+            "que": "casas cubiertas por el depósito, hasta 2 m",
+            "hecho": "lajas-h07"
+          }
+        ]
+      },
+      "notas": "Contorno = reconstrucción genérica, no San Miguel Los Lotes. Ninguna figura humana. El puente queda roto tras el primer pulso (puente_roto, visual-lajas2018-h01); depósito gris sin vetas (brasas 0).",
+      "sonido": "amb-viento"
+    },
+    "alerta2026": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "noche",
+      "horizonte": "montanas",
+      "sonido": "amb-noche",
+      "protagonista": "aldea26",
+      "piezas": [
+        {
+          "id": "aldea26",
+          "tipo": "aldeabarranca",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 300,
+          "tamano": 1,
+          "casas": 35,
+          "personas": 0,
+          "vehiculos": 0,
+          "ancho_barranca_m": 70,
+          "volcan_activo": true,
+          "ventanas": 0.8,
+          "personajes": true,
+          "semilla": 26
+        },
+        {
+          "id": "evacuacion",
+          "tipo": "evacuacionbus",
+          "lugar": "aldea26.salon",
+          "rumbo": 300,
+          "buses": 2,
+          "familias": 8,
+          "rescatistas": 3,
+          "pickups": 1,
+          "luz": 1,
+          "tamano_gente": 2,
+          "personajes": true,
+          "entorno": false,
+          "calle": true,
+          "semilla": 26
+        },
+        {
+          "id": "fam-1",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "pose": "caminar",
+          "desde": "evacuacion.final",
+          "hacia": "evacuacion.fila",
+          "tamano": 2
+        },
+        {
+          "id": "fam-2",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "pose": "caminar",
+          "desde": "aldea26.aldea",
+          "hacia": "evacuacion.puerta",
+          "tamano": 2.6
+        },
+        {
+          "id": "fam-3",
+          "tipo": "actor",
+          "objeto": "nina",
+          "pose": "caminar",
+          "desde": "evacuacion.final",
+          "hacia": "evacuacion.fila",
+          "tamano": 2
+        },
+        {
+          "id": "fam-4",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "pose": "caminar",
+          "desde": "aldea26.cisterna",
+          "hacia": "evacuacion.puerta",
+          "tamano": 4
+        },
+        {
+          "id": "chucho26",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "aldea26.cisterna",
+          "lado_m": 3,
+          "pose": "echado"
+        }
+      ],
+      "escena": {
+        "que_pasa": "evacuación preventiva de noche: las familias de la falda suben por su pie a los buses de los bomberos; de madrugada el material baja por la barranca sin salirse del cauce",
+        "quien": "familias de la falda, los pilotos de los buses y rescatistas que ayudan a subir",
+        "con_que": "buses de pasajeros, pickups 4x4 de rescate, linternas de los rescatistas",
+        "se_mueve": "la fila de familias que sube a los buses, las que llegan caminando, un bus que sale; los pulsos que bajan por la barranca sin desborde",
+        "sostiene": [
+          {
+            "que": "buses de pasajeros genéricos que trasladan a las familias",
+            "hecho": "visual-alerta2026-h01"
+          },
+          {
+            "que": "pickups 4x4 de rescate junto a los buses, sin cifras",
+            "hecho": "visual-alerta2026-h02"
+          },
+          {
+            "que": "las familias suben por su pie: la evacuación es voluntaria",
+            "hecho": "visual-alerta2026-h05"
+          },
+          {
+            "que": "de noche, familias que suben por su pie, sin empujones",
+            "hecho": "visual-alerta2026-h03"
+          },
+          {
+            "que": "brillo solo en el cráter",
+            "hecho": "visual-alerta2026-h07"
+          },
+          {
+            "que": "aldeas en las faldas, sin nombre",
+            "hecho": "visual-alerta2026-h09"
+          },
+          {
+            "que": "descenso por la barranca sin desborde",
+            "hecho": "alerta-h03"
+          },
+          {
+            "que": "casas, ropa y rostros de las familias, el perro",
+            "generico": true
+          },
+          {
+            "que": "rescatistas genéricos con casco, chaqueta reflectiva y linterna, sin insignias",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema sin nombre (no es El Porvenir ni Las Lajitas). Entra con oscuro (salto 2018 → 2026). piroclastico sin desborde y sin cubrir; vacia false (hubo quien no quiso salir)."
+    }
+  },
+  "tramos": [
+    {
+      "id": "carrera-1",
+      "mundo": "carrera",
+      "desde": 0.0,
+      "hasta": 22.5667,
+      "camara": [
+        {
+          "mira": [
+            315.0,
+            -21.6
+          ],
+          "azimut": 270,
+          "elevacion": 12,
+          "dist_m": 450,
+          "mira_lev_m": 48.9,
+          "t": 0.0
+        },
+        {
+          "mira": "flujo.carro",
+          "azimut": 290,
+          "elevacion": 15,
+          "dist_m": 1100,
+          "t": 4.2333
+        },
+        {
+          "mira": "flujo.frente",
+          "azimut": 285,
+          "elevacion": 18,
+          "dist_m": 800,
+          "t": 7.0667
+        },
+        {
+          "mira": "flujo.carro",
+          "azimut": 295,
+          "elevacion": 16,
+          "dist_m": 550,
+          "t": 11.5333
+        },
+        {
+          "mira": "flujo.corredor",
+          "azimut": 285,
+          "elevacion": 16,
+          "dist_m": 500,
+          "t": 14.6333
+        },
+        {
+          "mira": "flujo.meta",
+          "azimut": 285,
+          "elevacion": 20,
+          "dist_m": 700,
+          "t": 20.8
+        },
+        {
+          "mira": "flujo.frente",
+          "azimut": 285,
+          "elevacion": 20,
+          "dist_m": 700,
+          "t": 21.8
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "lugar": "flujo.frente",
+          "sfx": "ninguno"
+        },
+        {
+          "t": 0.0,
+          "dur": 6.0,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "carrera",
+          "de": 0,
+          "a": 0.35,
+          "curva": "lineal",
+          "sfx": "derrumbe"
+        },
+        {
+          "dur": 7.0,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "carrera",
+          "de": 0.35,
+          "a": 0.7,
+          "curva": "lineal",
+          "t": 4.6
+        },
+        {
+          "dur": 8.5,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "carrera",
+          "de": 0.7,
+          "a": 1.0,
+          "curva": "lineal",
+          "t": 12.2667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "flujo.carro",
+          "texto": "Carro",
+          "t": 0.0,
+          "hasta": 2.5
+        },
+        {
+          "lugar": "flujo.frente",
+          "texto": "Flujo piroclástico",
+          "alto": 40,
+          "t": 4.4333,
+          "hasta": 6.9333
+        },
+        {
+          "lugar": "flujo.corredor",
+          "texto": "Corredor",
+          "sub": "sin parecido",
+          "t": 14.3667,
+          "hasta": 16.8667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "sigue": "flujo.carro",
+          "texto": "80 km/h",
+          "sub": "máximo en carretera",
+          "t": 9.5333,
+          "hasta": 11.9333
+        }
+      ]
+    },
+    {
+      "id": "corte-2",
+      "mundo": "corte",
+      "desde": 22.5667,
+      "hasta": 49.9667,
+      "camara": [
+        {
+          "mira": "flujo.centro",
+          "azimut": 15,
+          "elevacion": 16,
+          "dist_m": 1815,
+          "t": 22.5667
+        },
+        {
+          "para": true,
+          "mira": [
+            -205.0,
+            -199.0
+          ],
+          "azimut": 15,
+          "elevacion": 12,
+          "dist_m": 1960,
+          "mira_lev_m": 67.6,
+          "t": 27.0667
+        },
+        {
+          "mira": [
+            -280.0,
+            -180.0
+          ],
+          "azimut": 15,
+          "elevacion": 22,
+          "dist_m": 1980,
+          "mira_lev_m": 12.1,
+          "t": 32.2
+        },
+        {
+          "mira": [
+            -235.0,
+            -199.0
+          ],
+          "azimut": 25,
+          "elevacion": 18,
+          "dist_m": 1830,
+          "mira_lev_m": 20.0,
+          "t": 37.6
+        },
+        {
+          "mira": "flujo.cauce",
+          "azimut": 80,
+          "elevacion": 45,
+          "dist_m": 2130,
+          "t": 40.6333
+        },
+        {
+          "mira": "flujo.cauce",
+          "azimut": 100,
+          "elevacion": 16,
+          "dist_m": 1100,
+          "t": 43.2667
+        },
+        {
+          "mira": "flujo.base",
+          "azimut": 115,
+          "elevacion": 12,
+          "dist_m": 800,
+          "t": 48.0
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 8.0,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "correr",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal",
+          "sfx": "derrumbe",
+          "t": 22.7667
+        },
+        {
+          "dur": 3.8,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "columna",
+          "de": 0,
+          "a": 1,
+          "t": 32.5
+        },
+        {
+          "dur": 3.2,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "derrumbe",
+          "de": 0,
+          "a": 1,
+          "sfx": "derrumbe",
+          "t": 36.6333
+        },
+        {
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "cauce",
+          "de": 0,
+          "a": 1,
+          "t": 39.9333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "flujo.centro",
+          "texto": "Un volcán en corte",
+          "sub": "Esquema",
+          "t": 22.9,
+          "hasta": 25.0667
+        },
+        {
+          "lugar": "flujo.base",
+          "texto": "Base densa",
+          "t": 26.8,
+          "hasta": 28.8
+        },
+        {
+          "lugar": "flujo.nube",
+          "texto": "Nube turbulenta",
+          "alto": 60,
+          "t": 29.8,
+          "hasta": 32.2
+        },
+        {
+          "lugar": "flujo.cauce",
+          "texto": "La barranca",
+          "t": 41.7,
+          "hasta": 43.7
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "donde-3",
+      "mundo": "donde",
+      "desde": 49.9667,
+      "hasta": 56.1,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 49.9667
+        },
+        {
+          "para": true,
+          "mira": "cumbre-fuego",
+          "dist_km": 260,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 52.6333
+        },
+        {
+          "mira": [
+            -90.85,
+            14.42
+          ],
+          "dist_km": 80,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 54.5333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt03"
+          ],
+          "sfx": "whoosh",
+          "t": 52.6333
+        },
+        {
+          "dur": 1.4,
+          "tipo": "resaltar",
+          "pieza": "laslajas",
+          "t": 53.8333
+        },
+        {
+          "dur": 2.266,
+          "tipo": "descenso",
+          "pieza": "laslajas",
+          "pulsos": 2,
+          "hasta": 1,
+          "queda": true,
+          "t": 53.8333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cumbre-fuego",
+          "texto": "Volcán de Fuego",
+          "alto": 40,
+          "t": 52.3667,
+          "hasta": 55.8333
+        },
+        {
+          "lugar": "laslajas.medio",
+          "texto": "Barranca Las Lajas",
+          "alto": 110,
+          "t": 54.0667,
+          "hasta": 55.8333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "lajas2018-4",
+      "mundo": "lajas2018",
+      "desde": 56.1,
+      "hasta": 66.9,
+      "camara": [
+        {
+          "mira": "aldea18.barranca-alta",
+          "azimut": 200,
+          "elevacion": 18,
+          "dist_m": 900,
+          "t": 56.1
+        },
+        {
+          "mira": [
+            294.9,
+            161.5
+          ],
+          "azimut": 220,
+          "elevacion": 24,
+          "dist_m": 1440,
+          "t": 59.3667
+        },
+        {
+          "mira": "aldea18.aldea",
+          "azimut": 220,
+          "elevacion": 30,
+          "dist_m": 1100,
+          "t": 60.7333
+        },
+        {
+          "mira": "aldea18.aldea",
+          "azimut": 235,
+          "elevacion": 36,
+          "dist_m": 450,
+          "t": 66.1
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 4.5,
+          "tipo": "piroclastico",
+          "pieza": "aldea18",
+          "pulsos": 3,
+          "desborde": 0.7,
+          "cubre": 0.4,
+          "bloques": 20,
+          "humo": true,
+          "vacia": true,
+          "gente": 0,
+          "queda": true,
+          "semilla": 18,
+          "puente_roto": true,
+          "brasas": 0,
+          "t": 56.1
+        },
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "aldea18.aldea",
+          "t": 60.0333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "aldea18.barranca-alta",
+          "texto": "Reconstrucción",
+          "sub": "Esquema",
+          "t": 56.3667,
+          "hasta": 58.3333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "alerta2026-5",
+      "mundo": "alerta2026",
+      "desde": 66.9,
+      "hasta": 92.3333,
+      "camara": [
+        {
+          "mira": "aldea26.aldea",
+          "azimut": 160,
+          "elevacion": 22,
+          "dist_m": 700,
+          "t": 66.9
+        },
+        {
+          "mira": "aldea26.salon",
+          "azimut": 165,
+          "elevacion": 18,
+          "dist_m": 450,
+          "t": 73.7
+        },
+        {
+          "mira": "aldea26.volcan",
+          "azimut": 170,
+          "elevacion": 10,
+          "dist_m": 1730,
+          "t": 76.3333
+        },
+        {
+          "mira": "aldea26.aldea",
+          "azimut": 150,
+          "elevacion": 22,
+          "dist_m": 600,
+          "t": 80.8333
+        },
+        {
+          "mira": "evacuacion.fila",
+          "azimut": 190,
+          "elevacion": 18,
+          "dist_m": 170,
+          "t": 84.0
+        },
+        {
+          "mira": "evacuacion.puerta",
+          "azimut": 200,
+          "elevacion": 20,
+          "dist_m": 230,
+          "t": 87.6
+        },
+        {
+          "mira": [
+            287.1,
+            -331.6
+          ],
+          "azimut": 190,
+          "elevacion": 28,
+          "dist_m": 1000,
+          "t": 91.5333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 5.0,
+          "tipo": "mover",
+          "actor": "fam-2",
+          "a": "evacuacion.puerta",
+          "t": 66.9
+        },
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "aldea26.salon",
+          "t": 72.0333
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "aldea26.volcan",
+          "sfx": "retumbo",
+          "t": 77.0667
+        },
+        {
+          "dur": 1.8,
+          "tipo": "mover",
+          "actor": "fam-4",
+          "a": "evacuacion.puerta",
+          "t": 80.0667
+        },
+        {
+          "dur": 2.5,
+          "tipo": "mover",
+          "actor": "fam-3",
+          "a": "evacuacion.fila",
+          "t": 84.0
+        },
+        {
+          "dur": 2.5,
+          "tipo": "mover",
+          "actor": "fam-1",
+          "a": "evacuacion.fila",
+          "t": 85.7
+        },
+        {
+          "dur": 3.766,
+          "tipo": "piroclastico",
+          "pieza": "aldea26",
+          "pulsos": 2,
+          "desborde": 0,
+          "cubre": 0,
+          "bloques": 10,
+          "humo": true,
+          "vacia": false,
+          "gente": 0,
+          "queda": true,
+          "semilla": 26,
+          "brasas": 0,
+          "t": 88.5667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "aldea26.aldea",
+          "texto": "Una aldea de la falda",
+          "sub": "Esquema · de noche",
+          "t": 66.9,
+          "hasta": 70.1
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "carrera-6",
+      "mundo": "carrera",
+      "desde": 92.3333,
+      "hasta": 100.9333,
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "azimut": 288,
+          "elevacion": 22,
+          "dist_m": 1100,
+          "mira_lev_m": 310.0,
+          "t": 92.3333
+        },
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "azimut": 288,
+          "elevacion": 22,
+          "dist_m": 1100,
+          "mira_lev_m": 310.0,
+          "t": 94.8
+        },
+        {
+          "mira": [
+            315.0,
+            -21.6
+          ],
+          "azimut": 270,
+          "elevacion": 12,
+          "dist_m": 450,
+          "mira_lev_m": 48.9,
+          "t": 97.7667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 92.3333,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "carrera",
+          "de": 0,
+          "a": 0.4,
+          "curva": "lineal"
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

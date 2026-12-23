@@ -1,7 +1,7 @@
 {
  "tipo": "trazanueva",
  "clase": "pieza",
- "cuando": "ciudad colonial nueva en su fundación sobre un valle de potreros: la traza se dibuja con la voz, se marcan las plazas, suben los frentes y se puebla a medias",
+ "cuando": "ciudad colonial nueva que se traza, se marca, sube y se puebla con la voz; o el pueblo de indios del XVI: calles en cruz, plaza, iglesia, convento y cabildo",
  "parametros": {
   "lugar": {
    "tipo": "lugar",
@@ -175,6 +175,76 @@
    ],
    "defecto": 1,
    "descripcion": "el azar fijo: qué solar es rancho, casa, solar vacío o potrero, sus medidas y su techo, los potreros del valle, los árboles, el serpenteo de la barranca y de los caminos, y el andar de cada quien"
+  },
+  "variante": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "ciudad",
+    "pueblo_indios"
+   ],
+   "defecto": "ciudad",
+   "descripcion": "«ciudad»: la de siempre. «pueblo_indios»: un pueblo de indios del siglo XVI. «trazar» dibuja primero las DOS CALLES EN CRUZ (que se cortan en el centro de la plaza) y luego las `secundarias`; la plaza son las 2 × 2 manzanas del centro, con una cruz grande que sube al marcarla (marca la plaza a la vez que la cruz: ninguna fuente dice cuál va antes). «edificios» sube la iglesia de adobe en obra con su atrio y una capilla de horcones y paja (oriente), el convento pegado (claustro) y el cabildo con portal (norte). Sin medidores, estacas, mulas, carretas ni plazas de barrio (se ignoran `medidores`, `mulas`, `carretas`, `plazas_barrio` y `calles`); ranchos de varas o bajareque con techo de paja y milpa. Publica «<id>.plaza», «<id>.cruz», «<id>.iglesia», «<id>.atrio», «<id>.convento», «<id>.cabildo», «<id>.manzana», «<id>.entrada» y «<id>.borde». Cámara: todo el pueblo, mira «<id>.plaza», elevación 30–45, dist_m 500–900 (con manzana_m 60–70); la iglesia de frente, mira «<id>.iglesia», azimut = rumbo + 90, elevación 12–22, dist_m 90–160"
+  },
+  "secundarias": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "solo pueblo_indios: cuántas calles secundarias de cada eje, paralelas a la cruz cada manzana (+1, −1, +2…); la traza lleva una fila de manzanas más allá de la última (0 → 4 × 4 manzanas; 4 → 6 × 6; 6 → 8 × 8)"
+  },
+  "llegan": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.65,
+   "descripcion": "qué parte de `personas` llega en la fila de «poblar» (las demás esperan de pie en su solar). En pueblo_indios, familias de mujeres y hombres genéricos (sin traje de un pueblo), la mitad con un bulto, que entran por las calles de la cruz; el número no es un dato"
+  },
+  "frailes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "solo pueblo_indios: frailes de hábito sobrio (sin rotular la orden), desde «trazar»: uno rodea la cruz de la plaza, otro espera en la puerta del atrio, otro va y viene entre la plaza y el atrio, otro frente al convento"
+  },
+  "familias": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 0,
+   "descripcion": "solo pueblo_indios: familias que se QUEDAN haciendo algo (grupos de 3–5: una mujer, un hombre y niños de ≈ 0.6 de alto; genéricos, sin traje de un pueblo, sin herramientas ni mulas): ≈ 1 de cada 4 (hasta 4) en la plaza alrededor de la cruz y las demás en el patio del frente de los ranchos más cerca del centro. Unas en cuclillas al fogón (tres piedras, leña y su humo; de noche, la brasa), otras hablando en corro con un niño que da vueltas, otras de pie en fila mirando a la calle. Salen con su solar en «poblar» (las de la plaza al empezar la fase). Con `tamano_gente` 2–3 se leen a 200–450 m (cada familia es una parte con gente en la medida de la escena); el número no es un dato. 0 = la pieza de siempre"
+  },
+  "acento": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "solo pueblo_indios: cuánto se tiñe la iglesia (con su atrio) del acento sin evento. Con un evento `fase` «acento» 0→1 de esta pieza se enciende en la frase (dur 0.6–1.2)"
+  },
+  "asiento": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "solo pueblo_indios: el ASIENTO antiguo que ya está antes de trazar (el sitio no es terreno virgen): ranchos de troncos, varas y paja y parcelas de milpa sembrada, sin orden de calles, alrededor de donde irá la plaza y junto a «<id>.entrada» (1 = ≈ 24 ranchos y 17 parcelas más el rancho de cada familia; 0 = la pieza de siempre). Se ve con trazado 0. «trazar» quita lo que queda bajo cada calle cuando la tinta pasa, «plazas» lo de la plaza, «edificios» lo del solar de la iglesia y del cabildo, y «poblar» cada cosa cuando brota el solar donde está (el rancho de una familia se vuelve su rancho nuevo); lo que cae en un solar que no se puebla (sobre todo la milpa de las manzanas del borde) se queda. Con asiento > 0 las `familias` se ven desde el primer cuadro (su fogón ya arde) y la fila de los que llegan anda por la entrada desde t = 0 sin esperar a «poblar». Cámara del asiento: mira «<id>.plaza», elevación 25–40, dist_m 300–600"
   }
  },
  "escalas": [
@@ -184,7 +254,8 @@
   "three"
  ],
  "usa": [
-  "persona"
+  "persona",
+  "mujer"
  ],
  "base_prueba": "esquema_liso",
  "camara_prueba": {
@@ -231,9 +302,12 @@
   "el portal de comercio (sur): pilares, viga y tejaván sobre una fila de tiendas con su puerta",
   "solares a medias: pocas casas de adobe enlucido con zócalo, ventanas y techo de teja tras su tapia; muchos ranchos de caña, tabla o bajareque con techo de paja a dos o cuatro aguas (con fleco) y su cocina; patios de tierra, solares vacíos cercados y potreros",
   "los medidores con su cordel en la punta del trazo; en «poblar», una fila por camino que cruza la entrada: vecinos con bultos, mulas cargadas de madera con su arriero y una carreta de bueyes con su boyero, que se reparten por las calles; vecinos en sus solares. Con `tamano_gente`, figuras agrandadas de ropa clara con su sombra al pie",
-  "de noche: puertas de ranchos y fogones, ventanas de casas y las puertas de los frentes encendidas"
+  "de noche: puertas de ranchos y fogones, ventanas de casas y las puertas de los frentes encendidas",
+  "con variante «pueblo_indios»: las dos calles en cruz por el centro de la plaza y sus secundarias; la plaza de tierra con una cruz grande de madera sobre su grada de piedra; la iglesia de adobe en obra (nave con contrafuertes, media nave con teja y la otra con el maderamen y un andamio, fachada con piñón, puerta con marco de piedra), adobes y vigas apilados; el atrio tapiado con su portada y una capilla de horcones y paja; el convento pegado a la nave (crujía del frente de dos plantas, claustro con corredor de pilares, huerta); el cabildo con su portal y su patio tapiado; ranchos de varas o bajareque con techo de paja, milpas en los solares y en el valle; familias que llegan con bultos y frailes de hábito sobrio",
+  "con `familias` (pueblo_indios): familias de 3–5 (una mujer, un hombre y niños, genéricos) que se quedan en el patio de su rancho o en la plaza: en cuclillas al fogón de tres piedras con su leña y su humo, hablando en corro o de pie en fila",
+  "con `asiento` (pueblo_indios): el asiento antiguo antes de la traza: ranchos de troncos, varas y techo de paja con su patio de tierra (alguno con su árbol) y parcelas de milpa sembrada en tierra, sin orden de calles, alrededor de donde irá la plaza y junto a la entrada; las familias en él desde el primer cuadro"
  ],
- "animado": "fase «trazar»: las calles se dibujan una tras otra (primero las de norte a sur, luego las de oriente a poniente) como tinta con la punta brillante, la tierra de la calle y las estacas aparecen bajo ella y los medidores caminan en la punta con el cordel tendido; fase «plazas»: el suelo de cada plaza crece desde su centro y su contorno se dibuja; fase «edificios»: los cuatro frentes suben del suelo uno tras otro; fase «poblar»: los solares brotan lote a lote del centro hacia afuera y, desde su primer instante, una fila por camino (gente, mulas y carreta, al mismo paso) cruza la entrada, dobla por las calles transversales y se queda; quien lleva un rato entra a su solar y vuelve a salir por la orilla del valle. Siempre: los vecinos caminan (posición = función de t), las patas de las mulas y los bueyes se mueven y las ruedas giran con lo recorrido, el humo de las cocinas sube; de noche tiembla la luz de puertas y fogones. Se mueven con el evento genérico `fase` ({pieza, nombre, de, a, dur})",
+ "animado": "fase «trazar»: las calles se dibujan una tras otra (primero las de norte a sur, luego las de oriente a poniente) como tinta con la punta brillante, la tierra de la calle y las estacas aparecen bajo ella y los medidores caminan en la punta con el cordel tendido; fase «plazas»: el suelo de cada plaza crece desde su centro y su contorno se dibuja; fase «edificios»: los cuatro frentes suben del suelo uno tras otro; fase «poblar»: los solares brotan lote a lote del centro hacia afuera y, desde su primer instante, una fila por camino (gente, mulas y carreta, al mismo paso) cruza la entrada, dobla por las calles transversales y se queda; quien lleva un rato entra a su solar y vuelve a salir por la orilla del valle. Siempre: los vecinos caminan (posición = función de t), las patas de las mulas y los bueyes se mueven y las ruedas giran con lo recorrido, el humo de las cocinas sube; de noche tiembla la luz de puertas y fogones. Se mueven con el evento genérico `fase` ({pieza, nombre, de, a, dur}) Con variante «pueblo_indios»: «trazar» dibuja primero la cruz y luego las secundarias (sin medidores); la cruz de la plaza sube con «plazas»; «edificios» sube iglesia, convento y cabildo (≈ 0.33 cada uno); «acento» tiñe la iglesia; los frailes caminan alrededor de la cruz y entre la plaza y el atrio. Con `familias`: cada familia sale con su solar (las de la plaza al empezar «poblar»); los grandes hablan y gesticulan, un niño da vueltas alrededor de ellos y el humo del fogón sube; de noche, la brasa. Con `asiento`: el asiento se deshace por partes: cada mata o rancho bajo una calle se hunde cuando la tinta pasa, lo de la plaza cuando se marca, lo del solar de la iglesia y del cabildo cuando sube, y lo de cada solar cuando brota; la milpa de los solares que no se pueblan se queda.",
  "gente": true,
  "distancia_m": [
   60,
@@ -246,7 +320,12 @@
  ],
  "poses": [
   "caminar",
+  "cuclillas",
   "de_pie",
-  "cuclillas"
+  "hablar",
+  "gesticular"
+ ],
+ "kits": [
+  "gente"
  ]
 }

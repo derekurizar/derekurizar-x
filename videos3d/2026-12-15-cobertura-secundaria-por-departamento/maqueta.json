@@ -1,0 +1,2132 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "color",
+  "paleta": "jacaranda",
+  "fps": 30,
+  "duracion_s": 97.1667,
+  "protagonista": "mapa",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "EL MAPA DE · COBERTURA DE BÁSICO",
+        "texto": "Huehuetenango: 31.11 % en básico",
+        "hasta": 15.5333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "31.11 %",
+        "rotulo": "tasa neta de básico, 2025",
+        "fuente": "Mineduc, tasa neta 2025",
+        "t": 0.5667,
+        "hasta": 3.3667
+      },
+      {
+        "valor": "31.11 %",
+        "rotulo": "Huehuetenango, tasa neta de básico",
+        "fuente": "Mineduc, Anuario 2025",
+        "t": 5.2667,
+        "hasta": 12.3
+      },
+      {
+        "valor": "55.29 %",
+        "rotulo": "el país, tasa neta de básico 2025",
+        "fuente": "Mineduc, Anuario 2025",
+        "t": 12.3,
+        "hasta": 22.6
+      },
+      {
+        "valor": "86.25 %",
+        "rotulo": "Guatemala",
+        "fuente": "Mineduc, Anuario 2025",
+        "t": 24.9667,
+        "hasta": 29.1667
+      },
+      {
+        "valor": "71.97 %",
+        "rotulo": "Sacatepéquez",
+        "fuente": "Mineduc, Anuario 2025",
+        "t": 29.1667,
+        "hasta": 32.8333
+      },
+      {
+        "valor": "71.47 %",
+        "rotulo": "El Progreso",
+        "fuente": "Mineduc, Anuario 2025",
+        "t": 32.8333,
+        "hasta": 35.4333
+      },
+      {
+        "valor": "31.11 %",
+        "rotulo": "Huehuetenango",
+        "fuente": "Mineduc, Anuario 2025",
+        "t": 49.7,
+        "hasta": 52.7333
+      },
+      {
+        "valor": "33.12 %",
+        "rotulo": "Quiché",
+        "fuente": "Mineduc, Anuario 2025",
+        "t": 52.7333,
+        "hasta": 55.5333
+      },
+      {
+        "valor": "37.24 %",
+        "rotulo": "Totonicapán",
+        "fuente": "Mineduc, Anuario 2025",
+        "t": 55.5333,
+        "hasta": 58.1667
+      },
+      {
+        "valor": "90.3 %",
+        "rotulo": "pobreza en Alta Verapaz",
+        "fuente": "INE, Encovi",
+        "t": 65.8667,
+        "hasta": 68.8667
+      },
+      {
+        "valor": "86.4 %",
+        "rotulo": "pobreza en Quiché",
+        "fuente": "INE, Encovi",
+        "t": 70.2667,
+        "hasta": 73.1667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.109
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.164,
+        "end": 0.764
+      },
+      {
+        "text": "Huehuetenango",
+        "start": 0.819,
+        "end": 1.528
+      },
+      {
+        "text": "es",
+        "start": 1.583,
+        "end": 1.692
+      },
+      {
+        "text": "donde",
+        "start": 1.746,
+        "end": 2.019
+      },
+      {
+        "text": "menor",
+        "start": 2.074,
+        "end": 2.346
+      },
+      {
+        "text": "parte",
+        "start": 2.401,
+        "end": 2.675
+      },
+      {
+        "text": "de",
+        "start": 2.729,
+        "end": 2.838
+      },
+      {
+        "text": "los",
+        "start": 2.893,
+        "end": 3.056
+      },
+      {
+        "text": "jóvenes",
+        "start": 3.111,
+        "end": 3.493
+      },
+      {
+        "text": "estudia",
+        "start": 3.547,
+        "end": 3.929
+      },
+      {
+        "text": "el",
+        "start": 3.984,
+        "end": 4.094
+      },
+      {
+        "text": "básico.",
+        "start": 4.148,
+        "end": 4.585
+      },
+      {
+        "text": "Ahí,",
+        "start": 5.001,
+        "end": 5.291
+      },
+      {
+        "text": "el",
+        "start": 5.348,
+        "end": 5.464
+      },
+      {
+        "text": "31.11 %",
+        "start": 5.522,
+        "end": 7.546
+      },
+      {
+        "text": "de",
+        "start": 7.604,
+        "end": 7.719
+      },
+      {
+        "text": "los",
+        "start": 7.777,
+        "end": 7.951
+      },
+      {
+        "text": "jóvenes",
+        "start": 8.009,
+        "end": 8.414
+      },
+      {
+        "text": "en",
+        "start": 8.472,
+        "end": 8.587
+      },
+      {
+        "text": "edad",
+        "start": 8.645,
+        "end": 8.876
+      },
+      {
+        "text": "de",
+        "start": 8.934,
+        "end": 9.05
+      },
+      {
+        "text": "básicos",
+        "start": 9.107,
+        "end": 9.513
+      },
+      {
+        "text": "está",
+        "start": 9.57,
+        "end": 9.802
+      },
+      {
+        "text": "inscrito;",
+        "start": 9.859,
+        "end": 10.438
+      },
+      {
+        "text": "en",
+        "start": 11.155,
+        "end": 11.276
+      },
+      {
+        "text": "el",
+        "start": 11.337,
+        "end": 11.458
+      },
+      {
+        "text": "país",
+        "start": 11.519,
+        "end": 11.761
+      },
+      {
+        "text": "entero,",
+        "start": 11.822,
+        "end": 12.306
+      },
+      {
+        "text": "el",
+        "start": 12.367,
+        "end": 12.488
+      },
+      {
+        "text": "55.29 %.",
+        "start": 12.549,
+        "end": 15.225
+      },
+      {
+        "text": "Por",
+        "start": 15.815,
+        "end": 15.996
+      },
+      {
+        "text": "debajo",
+        "start": 16.056,
+        "end": 16.417
+      },
+      {
+        "text": "del",
+        "start": 16.478,
+        "end": 16.658
+      },
+      {
+        "text": "país",
+        "start": 16.719,
+        "end": 16.96
+      },
+      {
+        "text": "quedan",
+        "start": 17.02,
+        "end": 17.381
+      },
+      {
+        "text": "Petén",
+        "start": 17.441,
+        "end": 17.742
+      },
+      {
+        "text": "y",
+        "start": 17.802,
+        "end": 17.862
+      },
+      {
+        "text": "las",
+        "start": 17.922,
+        "end": 18.103
+      },
+      {
+        "text": "Verapaces,",
+        "start": 18.163,
+        "end": 18.826
+      },
+      {
+        "text": "casi",
+        "start": 19.037,
+        "end": 19.284
+      },
+      {
+        "text": "todo",
+        "start": 19.346,
+        "end": 19.593
+      },
+      {
+        "text": "el",
+        "start": 19.655,
+        "end": 19.779
+      },
+      {
+        "text": "altiplano",
+        "start": 19.841,
+        "end": 20.397
+      },
+      {
+        "text": "y",
+        "start": 20.459,
+        "end": 20.521
+      },
+      {
+        "text": "parte",
+        "start": 20.582,
+        "end": 20.891
+      },
+      {
+        "text": "del",
+        "start": 20.953,
+        "end": 21.139
+      },
+      {
+        "text": "oriente.",
+        "start": 21.201,
+        "end": 21.757
+      },
+      {
+        "text": "Arriba",
+        "start": 22.6,
+        "end": 22.925
+      },
+      {
+        "text": "están",
+        "start": 22.98,
+        "end": 23.251
+      },
+      {
+        "text": "el",
+        "start": 23.305,
+        "end": 23.414
+      },
+      {
+        "text": "departamento",
+        "start": 23.468,
+        "end": 24.119
+      },
+      {
+        "text": "de",
+        "start": 24.173,
+        "end": 24.282
+      },
+      {
+        "text": "Guatemala,",
+        "start": 24.335,
+        "end": 24.933
+      },
+      {
+        "text": "con",
+        "start": 24.986,
+        "end": 25.149
+      },
+      {
+        "text": "86.25 %;",
+        "start": 25.204,
+        "end": 27.645
+      },
+      {
+        "text": "Sacatepéquez,",
+        "start": 28.295,
+        "end": 29.127
+      },
+      {
+        "text": "con",
+        "start": 29.187,
+        "end": 29.365
+      },
+      {
+        "text": "71.97,",
+        "start": 29.425,
+        "end": 31.625
+      },
+      {
+        "text": "y",
+        "start": 32.005,
+        "end": 32.059
+      },
+      {
+        "text": "El",
+        "start": 32.114,
+        "end": 32.222
+      },
+      {
+        "text": "Progreso,",
+        "start": 32.275,
+        "end": 32.816
+      },
+      {
+        "text": "con",
+        "start": 32.871,
+        "end": 33.033
+      },
+      {
+        "text": "71.47.",
+        "start": 33.087,
+        "end": 35.143
+      },
+      {
+        "text": "Les",
+        "start": 35.711,
+        "end": 35.906
+      },
+      {
+        "text": "siguen",
+        "start": 35.971,
+        "end": 36.361
+      },
+      {
+        "text": "Escuintla",
+        "start": 36.427,
+        "end": 37.012
+      },
+      {
+        "text": "y",
+        "start": 37.078,
+        "end": 37.142
+      },
+      {
+        "text": "Santa",
+        "start": 37.208,
+        "end": 37.533
+      },
+      {
+        "text": "Rosa,",
+        "start": 37.598,
+        "end": 37.989
+      },
+      {
+        "text": "Quetzaltenango,",
+        "start": 38.053,
+        "end": 39.004
+      },
+      {
+        "text": "Retalhuleu",
+        "start": 39.069,
+        "end": 39.72
+      },
+      {
+        "text": "y",
+        "start": 39.785,
+        "end": 39.85
+      },
+      {
+        "text": "Jutiapa.",
+        "start": 39.915,
+        "end": 40.501
+      },
+      {
+        "text": "Guatemala,",
+        "start": 40.973,
+        "end": 41.618
+      },
+      {
+        "text": "Sacatepéquez",
+        "start": 41.677,
+        "end": 42.38
+      },
+      {
+        "text": "y",
+        "start": 42.439,
+        "end": 42.497
+      },
+      {
+        "text": "Escuintla",
+        "start": 42.556,
+        "end": 43.083
+      },
+      {
+        "text": "son",
+        "start": 43.142,
+        "end": 43.318
+      },
+      {
+        "text": "también",
+        "start": 43.377,
+        "end": 43.787
+      },
+      {
+        "text": "los",
+        "start": 43.845,
+        "end": 44.021
+      },
+      {
+        "text": "de",
+        "start": 44.08,
+        "end": 44.197
+      },
+      {
+        "text": "menos",
+        "start": 44.256,
+        "end": 44.549
+      },
+      {
+        "text": "pobreza",
+        "start": 44.607,
+        "end": 45.018
+      },
+      {
+        "text": "en",
+        "start": 45.076,
+        "end": 45.193
+      },
+      {
+        "text": "la",
+        "start": 45.252,
+        "end": 45.37
+      },
+      {
+        "text": "Encovi",
+        "start": 45.428,
+        "end": 45.78
+      },
+      {
+        "text": "2023.",
+        "start": 45.838,
+        "end": 47.011
+      },
+      {
+        "text": "En",
+        "start": 47.833,
+        "end": 47.936
+      },
+      {
+        "text": "el",
+        "start": 47.988,
+        "end": 48.091
+      },
+      {
+        "text": "otro",
+        "start": 48.141,
+        "end": 48.348
+      },
+      {
+        "text": "extremo,",
+        "start": 48.399,
+        "end": 48.861
+      },
+      {
+        "text": "Huehuetenango,",
+        "start": 48.913,
+        "end": 49.684
+      },
+      {
+        "text": "con",
+        "start": 49.735,
+        "end": 49.89
+      },
+      {
+        "text": "31.11 %;",
+        "start": 49.941,
+        "end": 51.789
+      },
+      {
+        "text": "Quiché,",
+        "start": 52.331,
+        "end": 52.741
+      },
+      {
+        "text": "con",
+        "start": 52.791,
+        "end": 52.945
+      },
+      {
+        "text": "33.12,",
+        "start": 52.996,
+        "end": 54.377
+      },
+      {
+        "text": "y",
+        "start": 54.684,
+        "end": 54.739
+      },
+      {
+        "text": "Totonicapán,",
+        "start": 54.794,
+        "end": 55.511
+      },
+      {
+        "text": "con",
+        "start": 55.567,
+        "end": 55.732
+      },
+      {
+        "text": "37.24.",
+        "start": 55.788,
+        "end": 57.774
+      },
+      {
+        "text": "Debajo",
+        "start": 58.583,
+        "end": 58.929
+      },
+      {
+        "text": "siguen",
+        "start": 58.988,
+        "end": 59.335
+      },
+      {
+        "text": "Alta",
+        "start": 59.392,
+        "end": 59.624
+      },
+      {
+        "text": "Verapaz",
+        "start": 59.681,
+        "end": 60.087
+      },
+      {
+        "text": "y",
+        "start": 60.144,
+        "end": 60.202
+      },
+      {
+        "text": "Chiquimula,",
+        "start": 60.26,
+        "end": 60.954
+      },
+      {
+        "text": "Baja",
+        "start": 61.266,
+        "end": 61.496
+      },
+      {
+        "text": "Verapaz,",
+        "start": 61.553,
+        "end": 62.071
+      },
+      {
+        "text": "Jalapa",
+        "start": 62.386,
+        "end": 62.784
+      },
+      {
+        "text": "y",
+        "start": 62.85,
+        "end": 62.917
+      },
+      {
+        "text": "Petén.",
+        "start": 62.983,
+        "end": 63.449
+      },
+      {
+        "text": "Alta",
+        "start": 64.309,
+        "end": 64.504
+      },
+      {
+        "text": "Verapaz",
+        "start": 64.553,
+        "end": 64.896
+      },
+      {
+        "text": "tiene",
+        "start": 64.945,
+        "end": 65.189
+      },
+      {
+        "text": "además",
+        "start": 65.239,
+        "end": 65.532
+      },
+      {
+        "text": "la",
+        "start": 65.581,
+        "end": 65.679
+      },
+      {
+        "text": "pobreza",
+        "start": 65.728,
+        "end": 66.07
+      },
+      {
+        "text": "más",
+        "start": 66.119,
+        "end": 66.266
+      },
+      {
+        "text": "alta,",
+        "start": 66.315,
+        "end": 66.609
+      },
+      {
+        "text": "el",
+        "start": 67.053,
+        "end": 67.162
+      },
+      {
+        "text": "90.3 %;",
+        "start": 67.216,
+        "end": 68.902
+      },
+      {
+        "text": "Quiché,",
+        "start": 69.616,
+        "end": 70.081
+      },
+      {
+        "text": "el",
+        "start": 70.375,
+        "end": 70.479
+      },
+      {
+        "text": "86.4 %.",
+        "start": 70.531,
+        "end": 72.611
+      },
+      {
+        "text": "En",
+        "start": 73.625,
+        "end": 73.731
+      },
+      {
+        "text": "el",
+        "start": 73.784,
+        "end": 73.89
+      },
+      {
+        "text": "campo,",
+        "start": 73.943,
+        "end": 74.313
+      },
+      {
+        "text": "el",
+        "start": 74.367,
+        "end": 74.472
+      },
+      {
+        "text": "instituto",
+        "start": 74.525,
+        "end": 75.001
+      },
+      {
+        "text": "suele",
+        "start": 75.055,
+        "end": 75.319
+      },
+      {
+        "text": "quedar",
+        "start": 75.372,
+        "end": 75.689
+      },
+      {
+        "text": "en",
+        "start": 75.743,
+        "end": 75.849
+      },
+      {
+        "text": "la",
+        "start": 75.901,
+        "end": 76.008
+      },
+      {
+        "text": "cabecera,",
+        "start": 76.06,
+        "end": 76.589
+      },
+      {
+        "text": "no",
+        "start": 76.643,
+        "end": 76.749
+      },
+      {
+        "text": "en",
+        "start": 76.801,
+        "end": 76.908
+      },
+      {
+        "text": "la",
+        "start": 76.96,
+        "end": 77.066
+      },
+      {
+        "text": "aldea.",
+        "start": 77.119,
+        "end": 77.489
+      },
+      {
+        "text": "Salir",
+        "start": 78.028,
+        "end": 78.295
+      },
+      {
+        "text": "de",
+        "start": 78.349,
+        "end": 78.456
+      },
+      {
+        "text": "la",
+        "start": 78.509,
+        "end": 78.616
+      },
+      {
+        "text": "comunidad",
+        "start": 78.669,
+        "end": 79.15
+      },
+      {
+        "text": "para",
+        "start": 79.204,
+        "end": 79.418
+      },
+      {
+        "text": "estudiar",
+        "start": 79.471,
+        "end": 79.899
+      },
+      {
+        "text": "cuesta",
+        "start": 79.952,
+        "end": 80.273
+      },
+      {
+        "text": "transporte.",
+        "start": 80.327,
+        "end": 80.968
+      },
+      {
+        "text": "La",
+        "start": 81.813,
+        "end": 81.932
+      },
+      {
+        "text": "ministra",
+        "start": 81.992,
+        "end": 82.47
+      },
+      {
+        "text": "de",
+        "start": 82.53,
+        "end": 82.65
+      },
+      {
+        "text": "Educación,",
+        "start": 82.71,
+        "end": 83.294
+      },
+      {
+        "text": "Anabella",
+        "start": 83.354,
+        "end": 83.832
+      },
+      {
+        "text": "Giracca,",
+        "start": 83.892,
+        "end": 84.43
+      },
+      {
+        "text": "lo",
+        "start": 84.49,
+        "end": 84.609
+      },
+      {
+        "text": "dijo",
+        "start": 84.669,
+        "end": 84.908
+      },
+      {
+        "text": "así:",
+        "start": 84.968,
+        "end": 85.267
+      },
+      {
+        "text": "miles",
+        "start": 86.114,
+        "end": 86.385
+      },
+      {
+        "text": "terminan",
+        "start": 86.44,
+        "end": 86.876
+      },
+      {
+        "text": "la",
+        "start": 86.931,
+        "end": 87.039
+      },
+      {
+        "text": "primaria",
+        "start": 87.094,
+        "end": 87.529
+      },
+      {
+        "text": "y",
+        "start": 87.584,
+        "end": 87.638
+      },
+      {
+        "text": "se",
+        "start": 87.693,
+        "end": 87.802
+      },
+      {
+        "text": "topan",
+        "start": 87.856,
+        "end": 88.128
+      },
+      {
+        "text": "con",
+        "start": 88.183,
+        "end": 88.346
+      },
+      {
+        "text": "una",
+        "start": 88.401,
+        "end": 88.565
+      },
+      {
+        "text": "pared.",
+        "start": 88.619,
+        "end": 89.0
+      },
+      {
+        "text": "En",
+        "start": 89.967,
+        "end": 90.068
+      },
+      {
+        "text": "tu",
+        "start": 90.118,
+        "end": 90.219
+      },
+      {
+        "text": "municipio,",
+        "start": 90.269,
+        "end": 90.821
+      },
+      {
+        "text": "¿el",
+        "start": 91.184,
+        "end": 91.291
+      },
+      {
+        "text": "instituto",
+        "start": 91.344,
+        "end": 91.824
+      },
+      {
+        "text": "queda",
+        "start": 91.878,
+        "end": 92.144
+      },
+      {
+        "text": "en",
+        "start": 92.198,
+        "end": 92.304
+      },
+      {
+        "text": "tu",
+        "start": 92.358,
+        "end": 92.464
+      },
+      {
+        "text": "comunidad",
+        "start": 92.518,
+        "end": 92.997
+      },
+      {
+        "text": "o",
+        "start": 93.05,
+        "end": 93.104
+      },
+      {
+        "text": "en",
+        "start": 93.157,
+        "end": 93.264
+      },
+      {
+        "text": "la",
+        "start": 93.317,
+        "end": 93.423
+      },
+      {
+        "text": "cabecera?",
+        "start": 93.477,
+        "end": 94.01
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        22.6,
+        81.4
+      ]
+    },
+    "seguir": {
+      "t": 48.6,
+      "dur": 3.0
+    },
+    "pie": "Fuente: Mineduc, tasa neta de escolaridad 2025; INE, Encovi · Límites: geoBoundaries · Relieve: Mapzen · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · aldea genérica",
+    "cierre": {
+      "t": 91.2,
+      "frase": "En tu municipio, ¿el instituto queda en tu comunidad o en la cabecera?",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-15",
+  "oficio": 5,
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "exageracion": 2.5,
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "menos_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 86.25,
+            "gt02": 71.47,
+            "gt03": 71.97,
+            "gt04": 53.73,
+            "gt05": 69.33,
+            "gt06": 63.88,
+            "gt07": 55.2,
+            "gt08": 37.24,
+            "gt09": 63.04,
+            "gt10": 59.55,
+            "gt11": 62.83,
+            "gt12": 51.87,
+            "gt13": 31.11,
+            "gt14": 33.12,
+            "gt15": 44.96,
+            "gt16": 40.41,
+            "gt17": 49.3,
+            "gt18": 54.15,
+            "gt19": 56.29,
+            "gt20": 41.27,
+            "gt21": 45.5,
+            "gt22": 61.29
+          }
+        }
+      ],
+      "protagonista": "mapa",
+      "mapa_razon": "El dato es por departamento y cubre el país entero: solo desde arriba se ve que la cobertura de básico cae del centro y el sur hacia el altiplano del noroccidente y las Verapaces, y cuál departamento queda más abajo.",
+      "sonido": "ninguno",
+      "notas": "Fuentes del pie: Mineduc (tasa neta 2025), geoBoundaries (límites). sentido menos_es_peor: el peor es el de MENOS cobertura (Huehuetenango, gt13). Gancho: mapear levantar peores:1 en t 0 con el país apagado. Arriba = mapear encender mejores:3 y luego mejores:8; abajo = peores:3 y luego peores:8. Valores de los 3 de cada punta en la voz y en cifras; los otros 5 de cada lado en sub de su etiqueta, sin decirlo. Cámara cenital 75–85 a 950–1050 km; se inclina a 50–60 y 300–400 km cuando Huehuetenango se levanta."
+    },
+    "aldea": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "hora_razon": "De día, como cualquier día de clases; no afirma la hora de salida ni el horario.",
+      "horizonte": "montanas",
+      "sonido": "amb-campo",
+      "protagonista": "aldea",
+      "piezas": [
+        {
+          "id": "aldea",
+          "tipo": "aldeainstituto",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "distancia_m": 380,
+          "curvas": 2,
+          "casas": 36,
+          "estudiantes_salen": 10,
+          "salen_s": 0.5,
+          "estudiantes_instituto": 16,
+          "vecinos": 8,
+          "personajes": true,
+          "bus": true,
+          "bus_s": 5.8,
+          "suben": 6,
+          "semilla": 1,
+          "milpas": 0.8,
+          "cercos": true,
+          "ropa_tendida": true,
+          "tienda": true,
+          "bus_tamano": 1.4,
+          "bus_color": "acento"
+        },
+        {
+          "id": "joven-a",
+          "tipo": "actor",
+          "objeto": "estudiante",
+          "camino": "aldea.vereda",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "15%",
+              "vel_kmh": 4
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "joven-b",
+          "tipo": "actor",
+          "objeto": "nino",
+          "camino": "aldea.vereda",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "8%",
+              "vel_kmh": 4
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "campesino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "aldea.aldea",
+          "lado_m": 4,
+          "rumbo": 40,
+          "pose": "rastrillar",
+          "tamano": 1.6
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "aldea.escuela",
+          "lado_m": -5,
+          "rumbo": 200,
+          "pose": "hablar",
+          "tamano": 1.2
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "junto_a": "joven-a",
+          "lado_m": 1.2
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "junto_a": "campesino",
+          "lado_m": 1.5
+        },
+        {
+          "id": "maestra",
+          "tipo": "actor",
+          "objeto": "maestra",
+          "lugar": "aldea.escuela",
+          "lado_m": 3,
+          "rumbo": 160,
+          "pose": "atender",
+          "tamano": 1.4
+        },
+        {
+          "id": "tendero",
+          "tipo": "actor",
+          "objeto": "comerciante",
+          "lugar": "aldea.tienda",
+          "lado_m": 2,
+          "rumbo": 180,
+          "pose": "atender",
+          "tamano": 1.4
+        }
+      ],
+      "escena": {
+        "que_pasa": "jóvenes que terminaron la primaria en la escuela de su aldea salen por el camino: el instituto de nivel medio queda en la cabecera, al otro lado de la loma, y para llegar hay que pagar transporte",
+        "quien": "jóvenes con mochila que salen de la primaria, vecinos de la aldea, el piloto del bus y estudiantes en el patio del instituto",
+        "con_que": "mochilas, un bus de pasajeros que sube el camino de tierra, la escuela primaria de la aldea y el instituto de la cabecera",
+        "se_mueve": "los jóvenes salen de la escuela y caminan a la orilla del camino; el bus sube la loma y para junto a ellos; en la cabecera, el patio del instituto con estudiantes",
+        "sostiene": [
+          {
+            "que": "el instituto en la cabecera, lejos de la aldea; salir cuesta transporte",
+            "hecho": "visual-aldea-h01"
+          },
+          {
+            "que": "la aldea con escuela primaria y sin básico; los jóvenes salen en vehículo",
+            "hecho": "visual-aldea-h02"
+          },
+          {
+            "que": "caminar por el cerro y subir a un bus de pasajeros",
+            "hecho": "visual-aldea-h03"
+          },
+          {
+            "que": "casas de block, alguna de adobe",
+            "hecho": "visual-aldea-h04"
+          },
+          {
+            "que": "la escuela primaria rural",
+            "hecho": "visual-aldea-h05"
+          },
+          {
+            "que": "ningún instituto nuevo dentro de la aldea",
+            "hecho": "visual-aldea-h06"
+          },
+          {
+            "que": "el aspecto del instituto de la cabecera, el uniforme y la forma del camino",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema de una aldea cualquiera del área rural: no es un lugar real ni dice cuántos kilómetros hay; muestra el mecanismo que describen Mineduc y DIGEDUCA (el instituto en la cabecera)."
+      },
+      "notas": "Esquema: aldea, escuela, parada, loma, cabecera e instituto genéricos; ninguna distancia ni horario en pantalla."
+    }
+  },
+  "tramos": [
+    {
+      "id": "mapa-1",
+      "mundo": "mapa",
+      "desde": 0.0,
+      "hasta": 73.4667,
+      "camara": [
+        {
+          "mira": "mapa.gt13",
+          "azimut": 0,
+          "elevacion": 86,
+          "dist_km": 1000,
+          "t": 0.0
+        },
+        {
+          "mira": "huehuetenango",
+          "azimut": 10,
+          "elevacion": 55,
+          "dist_km": 380,
+          "t": 4.6
+        },
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 80,
+          "t": 11.1667
+        },
+        {
+          "mira": [
+            -90.3,
+            15.3
+          ],
+          "dist_km": 960,
+          "azimut": 0,
+          "elevacion": 82,
+          "t": 15.2333
+        },
+        {
+          "mira": [
+            -90.4,
+            15.45
+          ],
+          "dist_km": 940,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 21.7667
+        },
+        {
+          "mira": [
+            -90.5,
+            14.75
+          ],
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 68,
+          "t": 23.3
+        },
+        {
+          "mira": [
+            -90.35,
+            14.8
+          ],
+          "dist_km": 620,
+          "azimut": 4,
+          "elevacion": 66,
+          "t": 35.1333
+        },
+        {
+          "mira": [
+            -90.7,
+            14.75
+          ],
+          "dist_km": 720,
+          "azimut": 0,
+          "elevacion": 70,
+          "t": 37.2
+        },
+        {
+          "mira": [
+            -90.6,
+            14.6
+          ],
+          "dist_km": 560,
+          "azimut": 8,
+          "elevacion": 56,
+          "para": true,
+          "t": 43.1333
+        },
+        {
+          "mira": [
+            -90.7,
+            14.35
+          ],
+          "dist_km": 480,
+          "azimut": 12,
+          "elevacion": 52,
+          "t": 47.0
+        },
+        {
+          "mira": [
+            -91.3,
+            15.2
+          ],
+          "dist_km": 620,
+          "azimut": 0,
+          "elevacion": 70,
+          "t": 48.9
+        },
+        {
+          "mira": [
+            -91.2,
+            15.15
+          ],
+          "dist_km": 580,
+          "azimut": -6,
+          "elevacion": 66,
+          "t": 57.7667
+        },
+        {
+          "mira": [
+            -90.25,
+            15.55
+          ],
+          "dist_km": 980,
+          "azimut": 0,
+          "elevacion": 80,
+          "t": 59.4
+        },
+        {
+          "mira": [
+            -90.3,
+            16.0
+          ],
+          "dist_km": 1050,
+          "azimut": 0,
+          "elevacion": 82,
+          "para": true,
+          "t": 62.9667
+        },
+        {
+          "mira": [
+            -90.65,
+            15.45
+          ],
+          "dist_km": 560,
+          "azimut": -6,
+          "elevacion": 64,
+          "para": true,
+          "t": 65.5667
+        },
+        {
+          "mira": [
+            -90.75,
+            15.4
+          ],
+          "dist_km": 520,
+          "azimut": -10,
+          "elevacion": 60,
+          "t": 72.6
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "peores": 1,
+          "km": 10,
+          "sfx": "grave"
+        },
+        {
+          "dur": 2.6,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "orden": "peor-al-final",
+          "sfx": "whoosh",
+          "t": 7.6
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "t": 11.1667
+        },
+        {
+          "dur": 1.4,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt04",
+            "gt07",
+            "gt12",
+            "gt13",
+            "gt14",
+            "gt08",
+            "gt15",
+            "gt16",
+            "gt17",
+            "gt18",
+            "gt20",
+            "gt21"
+          ],
+          "sfx": "pulso",
+          "t": 15.8
+        },
+        {
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01"
+          ],
+          "sfx": "whoosh",
+          "t": 23.3
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03"
+          ],
+          "sfx": "tic",
+          "t": 28.3
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02"
+          ],
+          "sfx": "tic",
+          "t": 32.1
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt05"
+          ],
+          "sfx": "tic",
+          "t": 36.4333
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt05",
+            "gt06"
+          ],
+          "sfx": "tic",
+          "t": 37.2
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt05",
+            "gt06",
+            "gt09"
+          ],
+          "sfx": "tic",
+          "t": 38.0667
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt05",
+            "gt06",
+            "gt09",
+            "gt11"
+          ],
+          "sfx": "tic",
+          "t": 39.0667
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt05",
+            "gt06",
+            "gt09",
+            "gt11",
+            "gt22"
+          ],
+          "sfx": "tic",
+          "t": 39.9
+        },
+        {
+          "dur": 1.4,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt05"
+          ],
+          "km": 7,
+          "sfx": "pulso",
+          "t": 40.9667
+        },
+        {
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt05"
+          ],
+          "sfx": "ninguno",
+          "t": 43.8333
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "t": 47.8333
+        },
+        {
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13"
+          ],
+          "sfx": "whoosh",
+          "t": 48.9
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14"
+          ],
+          "sfx": "tic",
+          "t": 52.3333
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14",
+            "gt08"
+          ],
+          "sfx": "tic",
+          "t": 54.8
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14",
+            "gt08",
+            "gt16"
+          ],
+          "sfx": "tic",
+          "t": 59.4
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14",
+            "gt08",
+            "gt16",
+            "gt20"
+          ],
+          "sfx": "tic",
+          "t": 60.2667
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14",
+            "gt08",
+            "gt16",
+            "gt20",
+            "gt15"
+          ],
+          "sfx": "tic",
+          "t": 61.2667
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14",
+            "gt08",
+            "gt16",
+            "gt20",
+            "gt15",
+            "gt21"
+          ],
+          "sfx": "tic",
+          "t": 62.4
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14",
+            "gt08",
+            "gt16",
+            "gt20",
+            "gt15",
+            "gt21",
+            "gt17"
+          ],
+          "sfx": "tic",
+          "t": 62.9667
+        },
+        {
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt16"
+          ],
+          "sfx": "pulso",
+          "t": 64.3
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt16",
+            "gt14"
+          ],
+          "sfx": "tic",
+          "t": 69.6
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "mapa.gt17",
+          "texto": "Petén",
+          "alto": 40,
+          "t": 17.2,
+          "hasta": 18.6
+        },
+        {
+          "lugar": "mapa.gt16",
+          "texto": "Las Verapaces",
+          "alto": 110,
+          "t": 17.6667,
+          "hasta": 19.0667
+        },
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Altiplano",
+          "alto": 40,
+          "t": 18.8,
+          "hasta": 20.2
+        },
+        {
+          "lugar": "mapa.gt01",
+          "texto": "Depto. de Guatemala",
+          "alto": 110,
+          "t": 23.0667,
+          "hasta": 35.4333
+        },
+        {
+          "lugar": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "alto": 40,
+          "t": 28.0333,
+          "hasta": 35.4333
+        },
+        {
+          "lugar": "mapa.gt02",
+          "texto": "El Progreso",
+          "alto": 190,
+          "t": 31.8667,
+          "hasta": 35.4333
+        },
+        {
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "alto": 40,
+          "sub": "69.33",
+          "t": 36.1667,
+          "hasta": 37.5667
+        },
+        {
+          "lugar": "mapa.gt06",
+          "texto": "Santa Rosa",
+          "alto": 190,
+          "sub": "63.88",
+          "t": 36.9667,
+          "hasta": 38.3667
+        },
+        {
+          "lugar": "mapa.gt09",
+          "texto": "Quetzaltenango",
+          "alto": 190,
+          "sub": "63.04",
+          "t": 37.8,
+          "hasta": 39.2
+        },
+        {
+          "lugar": "mapa.gt11",
+          "texto": "Retalhuleu",
+          "alto": 110,
+          "sub": "62.83",
+          "t": 38.8333,
+          "hasta": 40.2333
+        },
+        {
+          "lugar": "mapa.gt22",
+          "texto": "Jutiapa",
+          "alto": 40,
+          "sub": "61.29",
+          "t": 39.6667,
+          "hasta": 41.0667
+        },
+        {
+          "lugar": "mapa.gt01",
+          "texto": "Depto. de Guatemala",
+          "alto": 190,
+          "sub": "menos pobreza",
+          "t": 40.7333,
+          "hasta": 47.8333
+        },
+        {
+          "lugar": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "alto": 110,
+          "t": 41.4333,
+          "hasta": 47.8333
+        },
+        {
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "alto": 40,
+          "t": 42.2,
+          "hasta": 47.8333
+        },
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 190,
+          "t": 48.6667,
+          "hasta": 58.1667
+        },
+        {
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "alto": 110,
+          "t": 52.0667,
+          "hasta": 58.1667
+        },
+        {
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "alto": 40,
+          "t": 54.5333,
+          "hasta": 58.1667
+        },
+        {
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "alto": 190,
+          "sub": "40.41",
+          "t": 59.1333,
+          "hasta": 60.5333
+        },
+        {
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "alto": 40,
+          "sub": "41.27",
+          "t": 60.0,
+          "hasta": 61.4
+        },
+        {
+          "lugar": "mapa.gt15",
+          "texto": "Baja Verapaz",
+          "alto": 110,
+          "sub": "44.96",
+          "t": 61.0,
+          "hasta": 62.4
+        },
+        {
+          "lugar": "mapa.gt21",
+          "texto": "Jalapa",
+          "alto": 40,
+          "sub": "45.5",
+          "t": 62.1333,
+          "hasta": 63.5333
+        },
+        {
+          "lugar": "mapa.gt17",
+          "texto": "Petén",
+          "alto": 40,
+          "sub": "49.3",
+          "t": 62.7333,
+          "hasta": 64.1333
+        },
+        {
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "alto": 190,
+          "sub": "pobreza",
+          "t": 65.3333,
+          "hasta": 73.1667
+        },
+        {
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "alto": 110,
+          "sub": "pobreza",
+          "t": 69.3667,
+          "hasta": 73.1667
+        }
+      ],
+      "anotaciones": [
+        {
+          "t": 0.0,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "hasta": 4.8
+        }
+      ]
+    },
+    {
+      "id": "aldea-2",
+      "mundo": "aldea",
+      "desde": 73.4667,
+      "hasta": 89.9667,
+      "camara": [
+        {
+          "mira": "aldea.loma",
+          "dist_m": 500,
+          "azimut": -84,
+          "elevacion": 26,
+          "t": 73.4667
+        },
+        {
+          "mira": "aldea.loma",
+          "dist_m": 460,
+          "azimut": -82,
+          "elevacion": 25,
+          "t": 77.5
+        },
+        {
+          "mira": "aldea.parada",
+          "dist_m": 140,
+          "azimut": -60,
+          "elevacion": 28,
+          "para": true,
+          "t": 80.9667
+        },
+        {
+          "mira": "aldea.escuela",
+          "dist_m": 140,
+          "azimut": -65,
+          "elevacion": 23,
+          "para": true,
+          "t": 83.3667
+        },
+        {
+          "mira": "aldea.loma",
+          "dist_m": 480,
+          "azimut": -84,
+          "elevacion": 30,
+          "t": 89.0
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "aldea",
+          "nombre": "arrancar",
+          "dur": 2,
+          "sfx": "whoosh",
+          "t": 78.0333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "aldea.instituto",
+          "texto": "Instituto",
+          "sub": "la cabecera",
+          "alto": 40,
+          "t": 74.1333,
+          "hasta": 77.7667
+        },
+        {
+          "lugar": "aldea.parada",
+          "texto": "Parada",
+          "alto": 30,
+          "t": 79.7,
+          "hasta": 81.3
+        },
+        {
+          "lugar": "aldea.escuela",
+          "texto": "Escuela",
+          "sub": "la aldea",
+          "alto": 110,
+          "t": 81.5667,
+          "hasta": 84.8333
+        },
+        {
+          "lugar": "aldea.instituto",
+          "texto": "Instituto",
+          "sub": "la cabecera",
+          "alto": 110,
+          "t": 87.4333,
+          "hasta": 89.6667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "aldea.instituto",
+          "radio_m": 60,
+          "t": 74.1333,
+          "hasta": 77.7667
+        },
+        {
+          "tipo": "flecha",
+          "de": "aldea.parada",
+          "a": "aldea.instituto",
+          "texto": "Al instituto",
+          "t": 77.7667,
+          "hasta": 81.4
+        },
+        {
+          "tipo": "foco",
+          "sobre": "aldea.parada",
+          "radio_m": 25,
+          "t": 78.9667,
+          "hasta": 81.4
+        },
+        {
+          "tipo": "foco",
+          "sobre": "aldea.escuela",
+          "radio_m": 30,
+          "t": 83.1,
+          "hasta": 87.2667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "mapa-3",
+      "mundo": "mapa",
+      "desde": 89.9667,
+      "hasta": 97.1667,
+      "camara": [
+        {
+          "mira": [
+            -90.6,
+            15.3
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 80,
+          "t": 89.9667
+        },
+        {
+          "mira": "mapa.gt13",
+          "azimut": 0,
+          "elevacion": 86,
+          "dist_km": 1000,
+          "t": 94.0
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "peores": 1,
+          "km": 10,
+          "sfx": "grave",
+          "t": 89.9667
+        },
+        {
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13"
+          ],
+          "sfx": "ninguno",
+          "t": 93.1667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "sub": "31.11 %",
+          "t": 90.3,
+          "hasta": 97.1667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    }
+  ]
+}

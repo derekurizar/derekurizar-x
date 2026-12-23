@@ -1,0 +1,2445 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "lago",
+      "texto": "Así rompe el xocomil la calma del lago de Atitlán, en Guatemala.",
+      "titular": {
+        "kicker": "LAGO DE ATITLÁN",
+        "texto": "Así se rompe la calma: el xocomil",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": "lago-tarde.agua-cerca",
+          "dist_m": 88,
+          "azimut": 80,
+          "elevacion": 12,
+          "fov": 60
+        },
+        {
+          "al": "fin",
+          "mira": "lago-tarde.agua-abierta",
+          "azimut": 88,
+          "elevacion": 11,
+          "dist_m": 350,
+          "fov": 60
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "lago-tarde",
+          "nombre": "oleaje",
+          "de": 0,
+          "a": 1,
+          "sfx": "impacto"
+        },
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "lago-tarde.agua-cerca"
+        }
+      ],
+      "fuente": "Instituto de Cambio Climático, en Prensa Libre",
+      "hechos": [
+        "xocomil-h04",
+        "xocomil-h03",
+        "xocomil-h02"
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "lago",
+      "texto": "¿De dónde sale ese viento que suele levantarse después del mediodía?",
+      "camara": [
+        {
+          "dice": "ese viento",
+          "mira": "lago-tarde.agua-abierta",
+          "azimut": 70,
+          "elevacion": 16,
+          "dist_m": 260
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "De dónde sale",
+          "dur": 0.8,
+          "tipo": "entrar",
+          "pieza": "lancha-cruza",
+          "peso": "medio"
+        }
+      ],
+      "hechos": [
+        "xocomil-h02"
+      ],
+      "marcas": [
+        {
+          "dice": "ese viento",
+          "dura": 1.4,
+          "lugar": "lago-tarde.agua-abierta",
+          "texto": "El viento"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "lago",
+      "texto": "En enero volcó una lancha con 7 pasajeros y murieron 2 turistas; las autoridades lo atribuyeron a las ráfagas.",
+      "camara": [
+        {
+          "mira": "lago-tarde.amarradas",
+          "dist_m": 220,
+          "azimut": 110,
+          "elevacion": 18,
+          "mira_lev_m": 2.7
+        },
+        {
+          "dice": "las autoridades",
+          "mira": "lago-tarde.amarradas",
+          "dist_m": 205,
+          "azimut": 104,
+          "elevacion": 17,
+          "mira_lev_m": 2.7
+        },
+        {
+          "al": "fin",
+          "mira": "lago-tarde.amarradas",
+          "dist_m": 190,
+          "azimut": 100,
+          "elevacion": 16,
+          "mira_lev_m": 2.7
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "En enero volcó",
+          "dur": 4,
+          "tipo": "mover",
+          "actor": "pescador-muelle",
+          "a": "lago-tarde.camino"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2 turistas",
+          "valor": "2",
+          "rotulo": "turistas murieron · la lancha llevaba 7",
+          "cifra": "faltantes-c02"
+        }
+      ],
+      "hechos": [
+        "xocomil-h13",
+        "navegar-h13"
+      ],
+      "marcas": [
+        {
+          "dice": "volcó una lancha",
+          "lugar": "lago-tarde.amarradas",
+          "texto": "Lanchas de pasajeros",
+          "hasta_dice": "2 turistas"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "cuenca",
+      "transicion": "fundido",
+      "fundido_s": 0.5,
+      "texto": "El lago está en Sololá, a 1,556 metros sobre el mar, con volcanes al sur.",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "Sololá",
+          "para": true,
+          "mira": [
+            -91.2,
+            14.75
+          ],
+          "dist_km": 560,
+          "azimut": 0,
+          "elevacion": 70
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.2,
+            14.6
+          ],
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Sololá",
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt07"
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "volcanes al sur",
+          "dur": 1.5,
+          "tipo": "cumbres",
+          "pieza": "volcanes",
+          "orden": "oeste-este"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Sololá",
+          "lugar": "ubicacion.gt07",
+          "texto": "Sololá",
+          "hasta_dice": "1,556 metros"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "1,556 metros",
+          "valor": "1,556 m",
+          "rotulo": "altitud del lago de Atitlán sobre el mar",
+          "cifra": "xocomil-c03",
+          "fuente": "USAC"
+        }
+      ],
+      "hechos": [
+        "xocomil-h16",
+        "xocomil-h12"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "viento",
+      "transicion": "fundido",
+      "texto": "Según Alex Guerra, del Instituto de Cambio Climático, al subir la temperatura el aire de tierra firme es más cálido que el del lago.",
+      "camara": [
+        {
+          "mira": "cuenca-corte.aire-lago",
+          "azimut": 0,
+          "elevacion": 22,
+          "dist_m": 3000
+        },
+        {
+          "al": "fin",
+          "mira": "cuenca-corte.aire-lago",
+          "azimut": -12,
+          "elevacion": 20,
+          "dist_m": 2700
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "al subir la temperatura",
+          "dur": 3,
+          "tipo": "xocomil",
+          "pieza": "cuenca-corte",
+          "fase": "calentar",
+          "paquetes": 12,
+          "vel": 1
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cuenca-corte.aire-lago",
+          "texto": "La cuenca, en corte",
+          "sub": "Esquema",
+          "hasta_dice": "al subir la temperatura"
+        }
+      ],
+      "fuente": "Alex Guerra, Instituto de Cambio Climático, en Prensa Libre",
+      "hechos": [
+        "xocomil-h02",
+        "xocomil-h01"
+      ],
+      "anotaciones": [
+        {
+          "dice": "tierra firme",
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "cuenca-corte.ladera-calida",
+              "texto": "Aire cálido"
+            },
+            {
+              "en": "cuenca-corte.aire-lago",
+              "texto": "Aire frío",
+              "hacia": "arriba-der"
+            }
+          ],
+          "cada_s": 1.5,
+          "hasta_dice": "del lago"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "viento",
+      "texto": "Ese aire cálido atrae al frío, la presión cambia y el viento corre muy rápido sobre el agua.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "cuenca-corte.aire-lago",
+          "azimut": -20,
+          "elevacion": 24,
+          "dist_m": 4030
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "atrae al frío",
+          "dur": 2.5,
+          "tipo": "xocomil",
+          "pieza": "cuenca-corte",
+          "fase": "atraer"
+        },
+        {
+          "dice": "el viento corre",
+          "dur": 2.5,
+          "tipo": "xocomil",
+          "pieza": "cuenca-corte",
+          "fase": "soplar",
+          "sfx": "whoosh"
+        }
+      ],
+      "fuente": "Alex Guerra, Instituto de Cambio Climático, en Prensa Libre",
+      "hechos": [
+        "xocomil-h02",
+        "xocomil-h04",
+        "xocomil-h01"
+      ],
+      "anotaciones": [
+        {
+          "dice": "la presión cambia",
+          "hasta_dice": "el viento corre",
+          "tipo": "flecha",
+          "de": "cuenca-corte.aire-lago",
+          "a": "cuenca-corte.ladera-calida",
+          "texto": "El aire frío va a tierra"
+        },
+        {
+          "dice": "el viento corre",
+          "tipo": "foco",
+          "sobre": "cuenca-corte.agua",
+          "radio_m": 900
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "viento",
+      "texto": "El viento puede levantar olas sobre 9.58 kilómetros de lago, y el oleaje llega a su pico hacia las 2 de la tarde.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "cuenca-corte.agua",
+          "azimut": -20,
+          "elevacion": 16,
+          "dist_m": 3060
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "El viento puede",
+          "dur": 0.8,
+          "tipo": "entrar",
+          "pieza": "lancha-centro",
+          "peso": "medio"
+        },
+        {
+          "dice": "levantar olas",
+          "dur": 3,
+          "tipo": "xocomil",
+          "pieza": "cuenca-corte",
+          "fase": "olas"
+        },
+        {
+          "dice": "levantar olas",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "cuenca-corte",
+          "nombre": "olas",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "9.58 kilómetros",
+          "valor": "9.58 km",
+          "rotulo": "de agua para levantar olas",
+          "cifra": "xocomil-c04",
+          "fuente": "USAC",
+          "hasta_dice": "el oleaje llega"
+        }
+      ],
+      "hechos": [
+        "xocomil-h11",
+        "xocomil-h17"
+      ],
+      "anotaciones": [
+        {
+          "dice": "el oleaje llega",
+          "tipo": "reloj",
+          "de": "14:00",
+          "rotulo": "Picos de oleaje"
+        },
+        {
+          "dice": "levantar olas",
+          "hasta_dice": "9.58 kilómetros",
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "cuenca-corte.agua",
+              "texto": "Olas"
+            }
+          ]
+        },
+        {
+          "dice": "9.58 kilómetros",
+          "hasta_dice": "el oleaje llega",
+          "tipo": "cota",
+          "de": "cuenca-corte.orilla-sur",
+          "a": "cuenca-corte.orilla-norte",
+          "rotulo": "9.58 km"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "muelle",
+      "transicion": "fundido",
+      "texto": "Por eso piden salir temprano, con chaleco puesto, sin sobrecarga y sentados en medio de la lancha.",
+      "camara": [
+        {
+          "mira": {
+            "actor": "lancha-muelle"
+          },
+          "azimut": 244,
+          "elevacion": 14,
+          "dist_m": 66,
+          "mira_lev_m": 9
+        },
+        {
+          "dice": "chaleco puesto",
+          "mira": {
+            "actor": "lancha-muelle"
+          },
+          "azimut": 250,
+          "elevacion": 14,
+          "dist_m": 62,
+          "mira_lev_m": 9
+        },
+        {
+          "al": "fin",
+          "mira": {
+            "actor": "lancha-muelle"
+          },
+          "azimut": 256,
+          "elevacion": 14,
+          "dist_m": 58,
+          "mira_lev_m": 9
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "salir temprano",
+          "lugar": "muelle-manana.muelle",
+          "texto": "Temprano",
+          "sub": "Primeras horas del día",
+          "hasta_dice": "chaleco puesto"
+        }
+      ],
+      "fuente": "Municipalidad de Panajachel, en La Hora",
+      "hechos": [
+        "xocomil-h05",
+        "navegar-h11",
+        "navegar-h08",
+        "navegar-h09",
+        "xocomil-h07",
+        "navegar-h12"
+      ],
+      "anotaciones": [
+        {
+          "dice": "chaleco puesto",
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "muelle-manana.muelle",
+              "texto": "Chaleco puesto",
+              "hacia": "izq"
+            },
+            {
+              "en": "muelle-manana.muelle",
+              "texto": "Sin sobrecarga",
+              "hacia": "arriba"
+            },
+            {
+              "en": "muelle-manana.muelle",
+              "texto": "Sentados en medio",
+              "hacia": "der"
+            }
+          ],
+          "cada_s": 1.1,
+          "largo_px": 110
+        }
+      ],
+      "salto_hora": "salir temprano",
+      "eventos": [
+        {
+          "dur": 6,
+          "tipo": "salidasol",
+          "accion": "asomar",
+          "punto": "centro",
+          "detras_de": "muelle-manana.muelle",
+          "reflejo": true,
+          "alto_asoma": 0.3
+        },
+        {
+          "dice": "salir temprano",
+          "dur": 0.6,
+          "tipo": "entrar",
+          "pieza": "kayak-1",
+          "peso": "ligero"
+        },
+        {
+          "dice": "sin sobrecarga",
+          "dur": 0.8,
+          "tipo": "entrar",
+          "pieza": "cayuco-1",
+          "peso": "medio"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "lago",
+      "transicion": "oscuro",
+      "texto": "Antes de entrar, en lancha o en kayak, mira el oleaje: si hay ráfagas más fuertes de lo normal, no salgas. En el lago, la hora pesa tanto como el chaleco.",
+      "final": "En el lago, la hora pesa tanto como el chaleco.",
+      "velo_dice": "En el lago",
+      "camara": [
+        {
+          "mira": "lago-tarde.playa",
+          "azimut": 60,
+          "elevacion": 10,
+          "dist_m": 70
+        },
+        {
+          "dice": "mira el oleaje",
+          "mira": "lago-tarde.agua-cerca",
+          "azimut": 75,
+          "elevacion": 10,
+          "dist_m": 110
+        },
+        {
+          "dice": "no salgas",
+          "mira": "lago-tarde.agua-cerca",
+          "azimut": 80,
+          "elevacion": 9,
+          "dist_m": 90
+        },
+        {
+          "al": "fin",
+          "mira": "lago-tarde.agua-cerca",
+          "dist_m": 88,
+          "azimut": 80,
+          "elevacion": 12,
+          "fov": 60
+        }
+      ],
+      "hechos": [
+        "xocomil-h04",
+        "navegar-h17",
+        "navegar-h10",
+        "xocomil-h06"
+      ],
+      "anotaciones": [
+        {
+          "dice": "mira el oleaje",
+          "hasta_dice": "no salgas",
+          "tipo": "foco",
+          "sobre": "lago-tarde.agua-cerca",
+          "radio_m": 40
+        },
+        {
+          "dice": "en lancha o en kayak",
+          "hasta_dice": "mira el oleaje",
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "lago-tarde.agua-cerca",
+              "texto": "Lancha"
+            },
+            {
+              "en": "lago-tarde.playa",
+              "texto": "Kayak",
+              "hacia": "arriba-der"
+            }
+          ],
+          "cada_s": 0.6
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "lago-tarde",
+          "nombre": "oleaje",
+          "de": 0.4,
+          "a": 1,
+          "dice": "mira el oleaje"
+        },
+        {
+          "dice": "en lancha o en kayak",
+          "dur": 0.6,
+          "tipo": "entrar",
+          "pieza": "kayak-playa",
+          "peso": "ligero"
+        },
+        {
+          "dice": "no salgas",
+          "dur": 4,
+          "tipo": "mover",
+          "actor": "mira-agua",
+          "a": "lago-tarde.camino"
+        },
+        {
+          "dice": "la hora pesa",
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "lago-tarde.agua-cerca"
+        },
+        {
+          "dice": "tanto como el chaleco",
+          "dur": 1.5,
+          "tipo": "entrar",
+          "pieza": "vecino-kayak",
+          "peso": "ligero"
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "La idea visual es el agua a pleno sol de la tarde que se pica: `dia` da el brillo de las crestas, la sombra de las lanchas y el cielo, y es lo que el gancho necesita para que se lea el cambio de quieto a olas. El segundo mejor era `contorno`: sus colores planos aplanan el agua (las crestas y los destellos son la idea) y lo leen como reconstrucción de un tiempo que ya no existe, y esto pasa hoy, cada tarde. `noche` (el dominante) queda fuera: de noche no hay xocomil que mostrar. Por mundo: `cuenca` en `color` (geografía de día con el relieve teñido por altura; el segundo, `diorama`, no dibuja la pieza `ubicacion` ni `mapear`, que el dónde exige por C3D20); `viento` en `plano` (un mecanismo en corte, lámina técnica que separa el esquema del lago real del gancho; el segundo, `dia`, lo haría pasar por el mismo lago y confundiría el corte con el paisaje); `muelle` en `dia` a la hora `amanecer` (el consejo es salir temprano; el segundo, `contorno`, no lleva hora y perdería la primera luz que cuenta el consejo).",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "contorno"
+    ],
+    "propuesta_por_mundo": {
+      "lago": "dia",
+      "cuenca": "color",
+      "viento": "plano",
+      "muelle": "dia"
+    }
+  },
+  "idea_visual": "El lago entre volcanes pasa de quieto a picado: después del mediodía el viento barre el agua, se levantan las crestas blancas y la lancha que cruza empieza a cabecear.",
+  "protagonista": "lago-tarde",
+  "mundos": {
+    "lago": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 11,
+      "tamano_m": 1600,
+      "estilo": "dia",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "lago-tarde",
+          "tipo": "orillalago",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.4,
+          "tul": 0.6,
+          "seco": 0,
+          "construcciones": 0.7,
+          "epoca": "hoy",
+          "camino": "asfalto",
+          "personas": 8,
+          "dispersion": 0.6,
+          "gente_escala": 1.8,
+          "cayucos": 0,
+          "lanchas": 3,
+          "aves": 2,
+          "volcanes_fondo": 3,
+          "volcanes_lado": "centro",
+          "semilla": 7,
+          "vendedoras": 2,
+          "cargadores": 2,
+          "tul_tramo": 0.3,
+          "tul_lado": "der",
+          "lanchas_amarradas": 3,
+          "lanchas_escala": 1.5,
+          "cayucos_orilla": 2,
+          "en_muelle": 4,
+          "personajes": true
+        },
+        {
+          "id": "lancha-1",
+          "tipo": "actor",
+          "objeto": "lancha",
+          "lugar": "lago-tarde.agua-lejos",
+          "rumbo": 200,
+          "pose": "cabecear",
+          "pose_param": {
+            "carga": 8,
+            "periodo": 2.6
+          }
+        },
+        {
+          "id": "lancha-2",
+          "tipo": "actor",
+          "objeto": "lancha",
+          "lugar": "lago-tarde.agua-cerca",
+          "rumbo": 160,
+          "pose": "cabecear",
+          "pose_param": {
+            "carga": 8,
+            "periodo": 2.4
+          }
+        },
+        {
+          "id": "kayak-playa",
+          "tipo": "actor",
+          "objeto": "kayak",
+          "lugar": "lago-tarde.playa",
+          "rumbo": 95,
+          "pose": "varado",
+          "tamano": 2
+        },
+        {
+          "id": "pescador-muelle",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "pose": "caminar",
+          "desde": "lago-tarde.muelle",
+          "hacia": "lago-tarde.camino",
+          "claves": [
+            {
+              "t": 0,
+              "s": 0,
+              "vel_kmh": 0
+            }
+          ],
+          "tamano": 2
+        },
+        {
+          "id": "lancha-cruza",
+          "tipo": "actor",
+          "objeto": "lancha",
+          "desde": "lago-tarde.agua-abierta",
+          "hacia": "lago-tarde.agua-lejos",
+          "claves": [
+            {
+              "t": 0,
+              "s": 0,
+              "vel_kmh": 14
+            }
+          ],
+          "pose": "cabecear",
+          "pose_param": {
+            "carga": 8,
+            "periodo": 2.6
+          }
+        },
+        {
+          "id": "mira-agua",
+          "tipo": "actor",
+          "objeto": "universitaria",
+          "pose": "de_pie",
+          "tamano": 1.8,
+          "desde": "lago-tarde.playa",
+          "hacia": "lago-tarde.camino",
+          "claves": [
+            {
+              "t": 0,
+              "s": 0,
+              "vel_kmh": 0
+            }
+          ]
+        },
+        {
+          "id": "perro-playa",
+          "tipo": "actor",
+          "objeto": "perro",
+          "junto_a": "kayak-playa",
+          "lado_m": -1.6,
+          "pose": "quieto"
+        },
+        {
+          "id": "vecino-kayak",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "junto_a": "kayak-playa",
+          "lado_m": 1.6,
+          "pose": "cuclillas",
+          "tamano": 1.8
+        },
+        {
+          "id": "cayuco-vuelve",
+          "tipo": "actor",
+          "objeto": "cayuco",
+          "pose": "remar",
+          "desde": "lago-tarde.agua-lejos",
+          "hacia": "lago-tarde.muelle",
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%",
+              "vel_kmh": 8
+            },
+            {
+              "t": 15,
+              "s": "100%",
+              "vel_kmh": 0
+            }
+          ],
+          "tamano": 2
+        }
+      ],
+      "protagonista": "lago-tarde",
+      "escena": {
+        "que_pasa": "Después del mediodía el viento barre el lago: la superficie quieta se pica en olas y las lanchas de pasajeros que cruzan cabecean; las amarradas se mecen en el muelle.",
+        "quien": "lancheros y pasajeros en las lanchas que cruzan, siempre lejos; vecinos en la orilla",
+        "con_que": "lanchas de pasajeros genéricas, sin marca ni nombre; un kayak varado; el muelle; un cayuco de remo que vuelve a la orilla",
+        "se_mueve": "el agua pasa de quieta a picada (fase oleaje), corren las rayas del viento, las lanchas cabecean con su estela, el tul y las copas se doblan; un cayuco rema de vuelta hacia el muelle",
+        "sostiene": [
+          {
+            "que": "el oleaje que se levanta después del mediodía",
+            "hecho": "xocomil-h02"
+          },
+          {
+            "que": "el lago turbulento, como mar",
+            "hecho": "xocomil-h04"
+          },
+          {
+            "que": "el máximo de oleaje hacia las 14:00",
+            "hecho": "xocomil-h17"
+          },
+          {
+            "que": "lanchas de pasajeros que cruzan entre pueblos del lago",
+            "hecho": "navegar-h13"
+          },
+          {
+            "que": "volcanes al otro lado del agua (al sur)",
+            "hecho": "xocomil-h12"
+          },
+          {
+            "que": "el tamaño de las olas: ilustrativo, sin altura",
+            "generico": true
+          },
+          {
+            "que": "las casas, el tul y el camino de la orilla",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: lugar genérico (M3D12), sin nombres de lugares reales en la maqueta; la voz sí nombra Atitlán. Con la frase del vuelco de enero (víctimas) las lanchas van lejos y nadie se acerca al agua; no se dibuja ningún vuelco.",
+      "hora": "dia",
+      "hora_razon": "El oleaje del xocomil se levanta después del mediodía y sus picos llegan hacia las 14:00 (xocomil-h02, xocomil-h17): la luz alta de la tarde es la hora del gancho y del cierre."
+    },
+    "cuenca": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "color",
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT07"
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        },
+        {
+          "id": "volcanes",
+          "tipo": "volcanes",
+          "lugares": [
+            [
+              -91.2650276,
+              14.6567251
+            ],
+            [
+              -91.1892197,
+              14.6131508
+            ],
+            [
+              -91.1876836,
+              14.5825672
+            ]
+          ],
+          "radio_km": 4,
+          "realce": 1.3,
+          "tono": "acento",
+          "encendido": "queda"
+        }
+      ],
+      "protagonista": "lagos",
+      "notas": "Momento de mapa (≤ 8 s, C3D20): país → Sololá (GT07, mapear encender) → el lago con su marca; los tres volcanes (San Pedro, Tolimán, Atitlán; USGS, xocomil-h12; coordenadas de xocomil-lugar-*) se encienden con «tres volcanes» (cumbres). Sin alto_m: las alturas no están verificadas. La cifra 1,556 m (xocomil-c03) en la capa, separada de las marcas por dice/hasta_dice."
+    },
+    "viento": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 23,
+      "tamano_m": 6000,
+      "estilo": "plano",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "cuenca-corte",
+          "tipo": "calderacorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.0,
+          "conos_sur": 3,
+          "exageracion_vertical": 2,
+          "relleno": 0.3,
+          "rios": 2,
+          "ceniza": 0.4,
+          "columna_tono": "claro",
+          "contraste": 1,
+          "semilla": 5,
+          "lanchas_escala": 3,
+          "estela": "larga",
+          "orilla_escala": 2
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 6000,
+          "semilla": 6
+        },
+        {
+          "id": "casas-rio-1",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "cuenca-corte.rio-1",
+          "tamano": 6
+        },
+        {
+          "id": "casas-rio-2",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "cuenca-corte.rio-2",
+          "tamano": 6
+        },
+        {
+          "id": "milpa-rio",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": "cuenca-corte.rio-2",
+          "lado_m": 3,
+          "tamano": 6
+        },
+        {
+          "id": "lancha-centro",
+          "tipo": "actor",
+          "objeto": "lancha",
+          "lugar": "cuenca-corte.centro",
+          "rumbo": 30,
+          "pose": "navegar",
+          "tamano": 8
+        },
+        {
+          "id": "arbol-rio",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "cuenca-corte.rio-1",
+          "lado_m": -4,
+          "tamano": 8
+        }
+      ],
+      "protagonista": "cuenca-corte",
+      "escena": {
+        "que_pasa": "Un mecanismo: cuando sube la temperatura, el aire sobre tierra firme queda más cálido que el del lago; el cálido atrae al frío, la presión cambia y el viento corre muy rápido sobre el agua, que se pica en olas.",
+        "quien": "nadie",
+        "con_que": "nada: aire, agua y las laderas de la cuenca en corte",
+        "se_mueve": "paquetes de aire que se tiñen (cálido en tierra, frío en el agua), el aire frío que corre rozando el lago, la superficie que se pica y las olas que crecen a lo largo del agua",
+        "sostiene": [
+          {
+            "que": "vientos de tierra firme más cálidos que atraen a los del lago, más fríos, cuando sube la temperatura",
+            "hecho": "xocomil-h02"
+          },
+          {
+            "que": "la diferencia de presión entre los vientos del lago y de las montañas",
+            "hecho": "xocomil-h01"
+          },
+          {
+            "que": "cuando cambia la presión, el viento corre muy rápido y causa turbulencias",
+            "hecho": "xocomil-h04"
+          },
+          {
+            "que": "9.58 km de agua sobre los que el viento puede producir olas",
+            "hecho": "xocomil-h11"
+          },
+          {
+            "que": "el máximo de oleaje hacia las 14:00",
+            "hecho": "xocomil-h17"
+          },
+          {
+            "que": "conos al sur del lago",
+            "hecho": "xocomil-h12"
+          },
+          {
+            "que": "el rumbo de las flechas de aire: genérico, sin dirección geográfica",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "es un mecanismo en corte: la cuenca es genérica (Esquema · no a escala) y el rumbo del aire no afirma la dirección real del xocomil"
+      },
+      "notas": "Lleva el aviso «Esquema · no a escala». Un foco a la vez: la ladera cálida, luego el aire frío del lago, luego el agua que se pica. La cota de 9.58 km (xocomil-c04, fuente USAC) va sobre el agua del corte sin pretender escala; el reloj marca 14:00 (xocomil-h17, fuente AMSCLAE). En `plano` el aire frío no puede ir en azul sobre el azul del fondo: que el constructor lo resuelva en b4."
+    },
+    "muelle": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 31,
+      "tamano_m": 1200,
+      "estilo": "dia",
+      "hora": "amanecer",
+      "hora_razon": "La Municipalidad de Panajachel pide navegar en las primeras horas del día, antes de que el viento intensifique el oleaje (xocomil-h05, navegar-h11): la primera luz con el lago quieto es el consejo.",
+      "sonido": "amb-costa",
+      "piezas": [
+        {
+          "id": "muelle-manana",
+          "tipo": "orillalago",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 180,
+          "tamano": 1,
+          "tul": 0.6,
+          "seco": 0,
+          "construcciones": 0.6,
+          "epoca": "hoy",
+          "camino": "asfalto",
+          "personas": 10,
+          "vendedoras": 2,
+          "dispersion": 0.5,
+          "gente_escala": 1.6,
+          "cayucos": 4,
+          "lanchas": 2,
+          "aves": 3,
+          "volcanes_fondo": 3,
+          "volcanes_lado": "centro",
+          "semilla": 19,
+          "cargadores": 2,
+          "tul_tramo": 0.3,
+          "tul_lado": "izq",
+          "lanchas_amarradas": 2,
+          "lanchas_escala": 1.2,
+          "cayucos_orilla": 3,
+          "en_muelle": 4,
+          "personajes": true
+        },
+        {
+          "id": "lancha-muelle",
+          "tipo": "actor",
+          "objeto": "lancha",
+          "lugar": "muelle-manana.muelle",
+          "rumbo": 0,
+          "pose": "abordar",
+          "pose_desde": 0.4,
+          "pose_param": {
+            "carga": 8,
+            "periodo": 6
+          }
+        },
+        {
+          "id": "kayak-1",
+          "tipo": "actor",
+          "objeto": "kayak",
+          "rumbo": 200,
+          "pose": "remar",
+          "variante": 2,
+          "junto_a": "lancha-muelle",
+          "lado_m": 5,
+          "tamano": 1.5
+        },
+        {
+          "id": "vendedora",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "muelle-manana.playa",
+          "pose": "atender",
+          "tamano": 1.4
+        },
+        {
+          "id": "vecino-muelle",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "junto_a": "vendedora",
+          "lado_m": 1.2,
+          "pose": "hablar",
+          "tamano": 1.4
+        },
+        {
+          "id": "pescador-playa",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "pose": "cargar",
+          "tamano": 1.4,
+          "lugar": "muelle-manana.playa",
+          "rumbo": 300
+        },
+        {
+          "id": "perro-muelle",
+          "tipo": "actor",
+          "objeto": "perro",
+          "junto_a": "vendedora",
+          "lado_m": -1.4,
+          "pose": "echado"
+        },
+        {
+          "id": "cayuco-1",
+          "tipo": "actor",
+          "objeto": "cayuco",
+          "pose": "remar",
+          "rumbo": 20,
+          "junto_a": "lancha-muelle",
+          "lado_m": -5,
+          "tamano": 1.5
+        }
+      ],
+      "protagonista": "muelle-manana",
+      "escena": {
+        "que_pasa": "Temprano, con el lago quieto, los pasajeros abordan con el chaleco puesto y se sientan repartidos al centro de la lancha, que sale sin carga de más; en la playa, quien va a entrar en kayak mira el agua antes de salir.",
+        "quien": "el lanchero y los pasajeros de la lancha que aborda, una kayakista que rema cerca de la orilla, vecinos en la orilla",
+        "con_que": "lancha de pasajeros con su lanchero, chalecos salvavidas, un kayak genérico, el muelle, cayucos de la orilla",
+        "se_mueve": "los pasajeros suben y se sientan al centro de la lancha; la kayakista rema sobre el agua quieta frente al muelle y un cayuco sale remando; los cayucos de la orilla avanzan; aves sobre el agua",
+        "sostiene": [
+          {
+            "que": "navegar en las primeras horas del día",
+            "hecho": "xocomil-h05"
+          },
+          {
+            "que": "chaleco puesto antes de abordar y durante el trayecto",
+            "hecho": "navegar-h08"
+          },
+          {
+            "que": "no sobrecargar la lancha",
+            "hecho": "navegar-h09"
+          },
+          {
+            "que": "pasajeros sentados y repartidos al centro",
+            "hecho": "xocomil-h07"
+          },
+          {
+            "que": "mirar el oleaje antes de entrar al lago",
+            "hecho": "xocomil-h04"
+          },
+          {
+            "que": "evitar el viaje si las ráfagas son mayores de lo normal",
+            "hecho": "xocomil-h06"
+          },
+          {
+            "que": "kayaks en el lago",
+            "hecho": "navegar-h01"
+          },
+          {
+            "que": "el color de los chalecos y la forma del muelle",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Personajes genéricos, sin traje de pueblo (esquema genérico). La lancha (objeto lancha) aborda con 8 pasajeros con chaleco: la carga es ilustrativa, ninguna cifra de capacidad. Agua quieta (oleaje 0, sin evento)."
+    }
+  },
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g5",
+    "familia": "ruptura",
+    "elegido_por": "usuario"
+  },
+  "narracion": "Así rompe el xocomil la calma del lago de Atitlán, en Guatemala. ¿De dónde sale ese viento que suele levantarse después del mediodía? En enero volcó una lancha con 7 pasajeros y murieron 2 turistas; las autoridades lo atribuyeron a las ráfagas. El lago está en Sololá, a 1,556 metros sobre el mar, con volcanes al sur. Según Alex Guerra, del Instituto de Cambio Climático, al subir la temperatura el aire de tierra firme es más cálido que el del lago. Ese aire cálido atrae al frío, la presión cambia y el viento corre muy rápido sobre el agua. El viento puede levantar olas sobre 9.58 kilómetros de lago, y el oleaje llega a su pico hacia las 2 de la tarde. Por eso piden salir temprano, con chaleco puesto, sin sobrecarga y sentados en medio de la lancha. Antes de entrar, en lancha o en kayak, mira el oleaje: si hay ráfagas más fuertes de lo normal, no salgas. En el lago, la hora pesa tanto como el chaleco.",
+  "segundo_golpe_alt": "Después del mediodía, el mismo lago que se cruza en lancha puede ponerse como mar.",
+  "no_afirmar": [
+    "La altura de las olas, la velocidad, la dirección y la zona propias del xocomil (ninguna fuente seria las da): las olas se dibujan sin medida y el aire sin rumbo geográfico.",
+    "Que la velocidad máxima del viento de la cuenca (40–60 km/h, AMSCLAE 2025) sea la del xocomil.",
+    "El origen del nombre «xocomil»: la leyenda de Utzil y Zacar es folclor.",
+    "Que la tierra se calienta «más rápido» que el agua: la fuente dice solo que el aire de tierra firme está más cálido.",
+    "Que el vuelco de enero se debió al xocomil: se cuenta atribuido («las autoridades lo atribuyeron a las ráfagas», versión preliminar); no se dibuja el vuelco.",
+    "Cualquier relación entre el xocomil y la muerte del turista que salió en kayak en diciembre de 2026; ni su nombre, ni la causa, ni si llevaba chaleco.",
+    "Consejos propios del kayak: no hay fuente; los consejos son de navegar el lago, para lancha o kayak.",
+    "La traza del fetch (9.58 km sobre 23° NNE) dibujada sobre el mapa real: solo la medida en el corte.",
+    "«No cruzar después de las 16:00» (solo Soy502, sin respaldo oficial): fuera del video.",
+    "Que en enero todos llevaban chaleco (solo la declaración del capitán).",
+    "La altura de las olas y las crestas: ilustrativas.",
+    "El vuelco de enero en pantalla: ninguna lancha vuelca ni hay figuras en el agua.",
+    "Lo que hay que hacer si una lancha o un kayak se voltea: sin fuente.",
+    "El turista que murió en kayak en diciembre de 2026: ni su nombre ni relación con el viento."
+  ],
+  "caption": {
+    "palabra_clave": "xocomil",
+    "tiktok": "El xocomil de Atitlán: por qué el lago se pica después del mediodía y qué revisar antes de subir a una lancha o a un kayak. El viento puede levantar olas a lo largo de 9.58 km de lago (USAC).\n\nEn el lago, la hora pesa tanto como el chaleco.\n\n#Guatemala #Atitlan #xocomil #lago #Solola",
+    "instagram": "El xocomil rompe la calma del lago de Atitlán.\n\nEn enero de 2026 volcó una lancha con 7 pasajeros y murieron 2 turistas; las autoridades lo atribuyeron a las ráfagas.\n\nCuando sube la temperatura, el aire de tierra firme es más cálido que el del lago; el aire cálido atrae al frío, la presión cambia y el viento corre muy rápido sobre el agua (Alex Guerra, Instituto de Cambio Climático).\n\nLo que piden antes de abordar: salir temprano, chaleco puesto, sin sobrecarga y sentados en medio de la lancha.\n\nAntes de entrar, en lancha o en kayak, mira el oleaje: si hay ráfagas más fuertes de lo normal, no salgas. En el lago, la hora pesa tanto como el chaleco.\n\n#Guatemala #Atitlan #xocomil #Solola #lago",
+    "facebook": "El xocomil: el viento que pica el lago de Atitlán después del mediodía.\n\nEl lago está en Sololá, a 1,556 m sobre el mar, con volcanes al sur. Según Alex Guerra, del Instituto de Cambio Climático, al subir la temperatura el aire de tierra firme, más cálido, atrae al del lago, más frío; la presión cambia y el viento corre muy rápido sobre el agua, y puede levantar olas a lo largo de 9.58 km de lago (USAC).\n\nLo que piden en el lago: salir temprano, chaleco puesto, sin sobrecarga y sentados en medio de la lancha.\n\nAntes de entrar, en lancha o en kayak, mira el oleaje: si hay ráfagas más fuertes de lo normal, no salgas. En el lago, la hora pesa tanto como el chaleco.\n\n#Guatemala #Atitlan #xocomil",
+    "shorts": "Xocomil: el viento que pica el lago de Atitlán\nCómo se forma y qué revisar antes de subir a una lancha o a un kayak en el lago de Atitlán, Guatemala. En el lago, la hora pesa tanto como el chaleco.\n\n#Guatemala #Atitlan #xocomil #Shorts"
+  },
+  "palabra_clave": "xocomil",
+  "ajustes": [
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico 3C1x (probado)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          118.6,
+          0.0
+        ],
+        "dist_m": 600,
+        "azimut": 110,
+        "elevacion": 18,
+        "mira_lev_m": 1.8
+      },
+      "cambios": {
+        "mira": [
+          45.2,
+          -22.1
+        ],
+        "dist_m": 220,
+        "azimut": 110,
+        "elevacion": 18,
+        "mira_lev_m": 2.7
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico 3C1x (probado)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          118.6,
+          0.0
+        ],
+        "dist_m": 570,
+        "azimut": 104,
+        "elevacion": 17,
+        "mira_lev_m": 1.8
+      },
+      "cambios": {
+        "mira": [
+          45.2,
+          -22.1
+        ],
+        "dist_m": 205,
+        "azimut": 104,
+        "elevacion": 17,
+        "mira_lev_m": 2.7
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico 3C1x (probado)",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          118.6,
+          0.0
+        ],
+        "dist_m": 540,
+        "azimut": 100,
+        "elevacion": 16,
+        "mira_lev_m": 1.8
+      },
+      "cambios": {
+        "mira": [
+          45.2,
+          -22.1
+        ],
+        "dist_m": 190,
+        "azimut": 100,
+        "elevacion": 16,
+        "mira_lev_m": 2.7
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C1x (probado)",
+      "elemento": "mundos.lago.lago-tarde",
+      "antes": {
+        "personas": 4,
+        "construcciones": 0.5
+      },
+      "cambios": {
+        "personas": 8,
+        "construcciones": 0.7
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico 3C1x (probado)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Tiene 9.58 kilómetros de agua para levantar olas"
+      },
+      "cambios": {
+        "frase": "El viento puede levantar olas sobre 9.58 kilómetros de lago"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico 3C1x (probado)",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "Tiene 9.58"
+      },
+      "cambios": {
+        "dice": "El viento puede"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C1x (probado)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "El xocomil de Atitlán: por qué el lago se pica después del mediodía y qué pedir antes de subir a una lancha o a un kayak. El viento tiene 9.58 km de agua para levantar olas.\n\n#Guatemala #Atitlan #xocomil #lago #Solola"
+      },
+      "cambios": {
+        "tiktok": "El xocomil de Atitlán: por qué el lago se pica después del mediodía y qué pedir antes de subir a una lancha o a un kayak. El viento puede levantar olas a lo largo de 9.58 km de agua (USAC).\n\n#Guatemala #Atitlan #xocomil #lago #Solola"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico 3C1x (probado)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "muelle-manana.muelle",
+        "dist_m": 90,
+        "azimut": 60,
+        "elevacion": 16,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -23.1,
+          22.1
+        ],
+        "dist_m": 90,
+        "azimut": 120,
+        "elevacion": 16,
+        "mira_lev_m": 1.9
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico 3C1x (probado)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "muelle-manana.muelle",
+        "dist_m": 68,
+        "azimut": 70,
+        "elevacion": 16,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -23.1,
+          22.1
+        ],
+        "dist_m": 80,
+        "azimut": 126,
+        "elevacion": 16,
+        "mira_lev_m": 1.9
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico 3C1x (probado)",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "muelle-manana.muelle",
+        "dist_m": 70,
+        "azimut": 80,
+        "elevacion": 17,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -23.1,
+          22.1
+        ],
+        "dist_m": 80,
+        "azimut": 132,
+        "elevacion": 17,
+        "mira_lev_m": 1.9
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C1x (probado)",
+      "elemento": "mundos.muelle.muelle-manana",
+      "antes": {
+        "personas": 6,
+        "cayucos": 2
+      },
+      "cambios": {
+        "personas": 10,
+        "cayucos": 4
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C11: escenas flojas lago y muelle, más gente con oficio en la orilla",
+      "elemento": "mundos.lago.lago-tarde",
+      "antes": {
+        "vendedoras": null,
+        "cargadores": null,
+        "tul": 0.5
+      },
+      "cambios": {
+        "vendedoras": 2,
+        "cargadores": 2,
+        "tul": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C11: escenas flojas lago y muelle, más gente con oficio en la orilla",
+      "elemento": "mundos.muelle.muelle-manana",
+      "antes": {
+        "cargadores": null
+      },
+      "cambios": {
+        "cargadores": 2
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "elemento": "mundos.muelle.pescador-playa",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "pose": null,
+        "desde": null,
+        "hacia": null,
+        "claves": null,
+        "tamano": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "pescador",
+        "pose": "caminar",
+        "desde": "muelle-manana.playa",
+        "hacia": "muelle-manana.muelle",
+        "claves": [
+          {
+            "t": 0,
+            "s": 0,
+            "vel_kmh": 0
+          }
+        ],
+        "tamano": 1.4
+      },
+      "quita": [],
+      "por": "3C11 muelle: alguien camina al muelle a abordar"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "elemento": "mundos.muelle.perro-muelle",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "junto_a": null,
+        "lado_m": null,
+        "pose": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "perro",
+        "junto_a": "vendedora",
+        "lado_m": -1.4,
+        "pose": "echado"
+      },
+      "quita": [],
+      "por": "3C11 muelle: vida en la playa"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "elemento": "eventos:0",
+      "antes": null,
+      "cambios": {
+        "dice": "salir temprano",
+        "dur": 3,
+        "tipo": "mover",
+        "actor": "pescador-playa",
+        "a": "muelle-manana.muelle"
+      },
+      "quita": [],
+      "por": "3C21 muelle: algo pasa con la oración (alguien va a abordar)"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "elemento": "mundos.lago.lago-tarde",
+      "antes": {
+        "gente_escala": 1.4
+      },
+      "cambios": {
+        "gente_escala": 1.8
+      },
+      "quita": [],
+      "por": "3C11 lago: la gente de la orilla se lee a 190–220 m"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "el pescador cruzaba el agua al ir al muelle: queda en la playa cargando",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "salir temprano",
+        "dur": 3,
+        "tipo": "mover",
+        "actor": "pescador-playa",
+        "a": "muelle-manana.muelle"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [
+        "desde",
+        "hacia",
+        "claves"
+      ],
+      "por": "el pescador cruzaba el agua al ir al muelle: queda en la playa cargando",
+      "elemento": "mundos.muelle.pescador-playa",
+      "antes": {
+        "lugar": null,
+        "pose": "caminar",
+        "rumbo": null,
+        "desde": "muelle-manana.playa",
+        "hacia": "muelle-manana.muelle",
+        "claves": [
+          {
+            "t": 0,
+            "s": 0,
+            "vel_kmh": 0
+          }
+        ]
+      },
+      "cambios": {
+        "lugar": "muelle-manana.playa",
+        "pose": "cargar",
+        "rumbo": 300
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "constructor b1 (orillalago) + crítico 4–6",
+      "elemento": "mundos.lago.lago-tarde",
+      "antes": {
+        "tul_tramo": null,
+        "tul_lado": null,
+        "lanchas_amarradas": null,
+        "lanchas_escala": null,
+        "cayucos_orilla": null,
+        "en_muelle": null,
+        "personajes": null
+      },
+      "cambios": {
+        "tul_tramo": 0.3,
+        "tul_lado": "der",
+        "lanchas_amarradas": 3,
+        "lanchas_escala": 1.5,
+        "cayucos_orilla": 2,
+        "en_muelle": 4,
+        "personajes": true
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "constructor b1 (orillalago) + crítico 4–6",
+      "elemento": "mundos.muelle.muelle-manana",
+      "antes": {
+        "tul_tramo": null,
+        "tul_lado": null,
+        "lanchas_amarradas": null,
+        "lanchas_escala": null,
+        "cayucos_orilla": null,
+        "en_muelle": null,
+        "personajes": null
+      },
+      "cambios": {
+        "tul_tramo": 0.3,
+        "tul_lado": "izq",
+        "lanchas_amarradas": 2,
+        "lanchas_escala": 1.2,
+        "cayucos_orilla": 3,
+        "en_muelle": 4,
+        "personajes": true
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "constructor b1 (orillalago) + crítico 4–6",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          45.2,
+          -22.1
+        ]
+      },
+      "cambios": {
+        "mira": "lago-tarde.amarradas"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "constructor b1 (orillalago) + crítico 4–6",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          45.2,
+          -22.1
+        ]
+      },
+      "cambios": {
+        "mira": "lago-tarde.amarradas"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "constructor b1 (orillalago) + crítico 4–6",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          45.2,
+          -22.1
+        ]
+      },
+      "cambios": {
+        "mira": "lago-tarde.amarradas"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "constructor b1 (orillalago) + crítico 4–6",
+      "elemento": "camara:3",
+      "antes": {
+        "dice": "En el lago",
+        "mira": "lago-tarde.agua-cerca",
+        "azimut": 82,
+        "elevacion": 9,
+        "dist_m": 95
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [],
+      "por": "constructor b1 (orillalago) + crítico 4–6",
+      "elemento": "portada_t",
+      "antes": {
+        "portada_t": null
+      },
+      "cambios": {
+        "portada_t": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 6,
+      "quita": [],
+      "por": "constructor b1 (orillalago) + crítico 4–6",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "whoosh"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "constructor b1: el muelle visto desde el agua (azimut = rumbo + 90)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -23.1,
+          22.1
+        ],
+        "azimut": 120,
+        "elevacion": 16,
+        "dist_m": 90,
+        "mira_lev_m": 1.9
+      },
+      "cambios": {
+        "mira": [
+          -30,
+          4
+        ],
+        "azimut": 244,
+        "elevacion": 13,
+        "dist_m": 92,
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "constructor b1: el muelle visto desde el agua (azimut = rumbo + 90)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -23.1,
+          22.1
+        ],
+        "azimut": 126,
+        "elevacion": 16,
+        "dist_m": 80,
+        "mira_lev_m": 1.9
+      },
+      "cambios": {
+        "mira": [
+          -30,
+          4
+        ],
+        "azimut": 250,
+        "elevacion": 12,
+        "dist_m": 85,
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "constructor b1: el muelle visto desde el agua (azimut = rumbo + 90)",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          -23.1,
+          22.1
+        ],
+        "azimut": 132,
+        "elevacion": 17,
+        "dist_m": 80,
+        "mira_lev_m": 1.9
+      },
+      "cambios": {
+        "mira": [
+          -30,
+          4
+        ],
+        "azimut": 256,
+        "elevacion": 12,
+        "dist_m": 80,
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "elemento": "mundos.lago.cayuco-vuelve",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "pose": null,
+        "desde": null,
+        "hacia": null,
+        "claves": null,
+        "tamano": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "cayuco",
+        "pose": "remar",
+        "desde": "lago-tarde.agua-cerca",
+        "hacia": "lago-tarde.muelle",
+        "claves": [
+          {
+            "t": 0,
+            "s": 0,
+            "vel_kmh": 3
+          }
+        ],
+        "tamano": 2
+      },
+      "quita": [],
+      "por": "crítico lago: figura en cayuco en el agua picada (vuelve a la orilla)"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "elemento": "mundos.muelle.cayuco-1",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "pose": null,
+        "lugar": null,
+        "rumbo": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "cayuco",
+        "pose": "remar",
+        "lugar": [
+          -70,
+          -32
+        ],
+        "rumbo": 150
+      },
+      "quita": [],
+      "por": "crítico muelle: el tercio de abajo, agua vacía"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "enriquecer (crítico): señalar lo que la voz nombra (C3D25), cota de 9.58 km sobre el agua, foco en la lancha del corte, kayak y cayuco en el tercio de abajo del muelle",
+      "elemento": "marcas:0",
+      "antes": null,
+      "cambios": {
+        "dice": "ese viento",
+        "dura": 1.4,
+        "lugar": "lago-tarde.agua-abierta",
+        "texto": "El viento"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "enriquecer (crítico): señalar lo que la voz nombra (C3D25), cota de 9.58 km sobre el agua, foco en la lancha del corte, kayak y cayuco en el tercio de abajo del muelle",
+      "elemento": "marcas:0",
+      "antes": null,
+      "cambios": {
+        "dice": "volcó una lancha",
+        "lugar": "lago-tarde.amarradas",
+        "texto": "Lanchas de pasajeros",
+        "hasta_dice": "2 turistas"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer (crítico): señalar lo que la voz nombra (C3D25), cota de 9.58 km sobre el agua, foco en la lancha del corte, kayak y cayuco en el tercio de abajo del muelle",
+      "elemento": "anotaciones:1",
+      "antes": null,
+      "cambios": {
+        "dice": "en lancha o en kayak",
+        "hasta_dice": "mira el oleaje",
+        "tipo": "partes",
+        "de": [
+          {
+            "en": "lago-tarde.agua-cerca",
+            "texto": "Lancha"
+          },
+          {
+            "en": "lago-tarde.playa",
+            "texto": "Kayak",
+            "hacia": "arriba-der"
+          }
+        ],
+        "cada_s": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 7,
+      "quita": [],
+      "por": "enriquecer (crítico): señalar lo que la voz nombra (C3D25), cota de 9.58 km sobre el agua, foco en la lancha del corte, kayak y cayuco en el tercio de abajo del muelle",
+      "elemento": "anotaciones:1",
+      "antes": null,
+      "cambios": {
+        "dice": "9.58 kilómetros",
+        "hasta_dice": "el oleaje llega",
+        "tipo": "cota",
+        "de": [
+          -700,
+          0
+        ],
+        "a": [
+          700,
+          0
+        ],
+        "rotulo": "9.58 km"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 7,
+      "quita": [],
+      "por": "enriquecer (crítico): señalar lo que la voz nombra (C3D25), cota de 9.58 km sobre el agua, foco en la lancha del corte, kayak y cayuco en el tercio de abajo del muelle",
+      "elemento": "anotaciones:2",
+      "antes": null,
+      "cambios": {
+        "dice": "El viento puede",
+        "hasta_dice": "9.58 kilómetros",
+        "tipo": "foco",
+        "sobre": "cuenca-corte.centro",
+        "radio_m": 150
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 6,
+      "quita": [],
+      "por": "enriquecer (crítico): señalar lo que la voz nombra (C3D25), cota de 9.58 km sobre el agua, foco en la lancha del corte, kayak y cayuco en el tercio de abajo del muelle",
+      "elemento": "anotaciones:1",
+      "antes": null,
+      "cambios": {
+        "dice": "el viento corre",
+        "tipo": "foco",
+        "sobre": "cuenca-corte.agua",
+        "radio_m": 900
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer (crítico): señalar lo que la voz nombra (C3D25), cota de 9.58 km sobre el agua, foco en la lancha del corte, kayak y cayuco en el tercio de abajo del muelle",
+      "elemento": "mundos.muelle.kayak-1",
+      "antes": {
+        "lugar": "muelle-manana.agua-cerca"
+      },
+      "cambios": {
+        "lugar": [
+          -13,
+          -34
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer (crítico): señalar lo que la voz nombra (C3D25), cota de 9.58 km sobre el agua, foco en la lancha del corte, kayak y cayuco en el tercio de abajo del muelle",
+      "elemento": "mundos.muelle.cayuco-1",
+      "antes": {
+        "lugar": [
+          -70,
+          -32
+        ]
+      },
+      "cambios": {
+        "lugar": [
+          5,
+          -37
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer (crítico): señalar lo que la voz nombra (C3D25), cota de 9.58 km sobre el agua, foco en la lancha del corte, kayak y cayuco en el tercio de abajo del muelle",
+      "elemento": "eventos:0",
+      "antes": null,
+      "cambios": {
+        "dice": "salir temprano",
+        "dur": 0.6,
+        "tipo": "entrar",
+        "pieza": "kayak-1",
+        "peso": "ligero"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer (crítico): señalar lo que la voz nombra (C3D25), cota de 9.58 km sobre el agua, foco en la lancha del corte, kayak y cayuco en el tercio de abajo del muelle",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "dice": "sin sobrecarga",
+        "dur": 0.8,
+        "tipo": "entrar",
+        "pieza": "cayuco-1",
+        "peso": "medio"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [
+        "lugar"
+      ],
+      "por": "crítico muelle: más cerca de la lancha y el tercio de abajo con kayak y cayuco",
+      "elemento": "mundos.muelle.kayak-1",
+      "antes": {
+        "junto_a": null,
+        "lado_m": null,
+        "tamano": null,
+        "lugar": [
+          -13,
+          -34
+        ]
+      },
+      "cambios": {
+        "junto_a": "lancha-muelle",
+        "lado_m": -5,
+        "tamano": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [
+        "lugar"
+      ],
+      "por": "crítico muelle: más cerca de la lancha y el tercio de abajo con kayak y cayuco",
+      "elemento": "mundos.muelle.cayuco-1",
+      "antes": {
+        "junto_a": null,
+        "lado_m": null,
+        "tamano": null,
+        "lugar": [
+          5,
+          -37
+        ]
+      },
+      "cambios": {
+        "junto_a": "lancha-muelle",
+        "lado_m": 5,
+        "tamano": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico muelle: más cerca de la lancha y el tercio de abajo con kayak y cayuco",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -30,
+          4
+        ],
+        "dist_m": 92,
+        "elevacion": 13,
+        "mira_lev_m": 1.5
+      },
+      "cambios": {
+        "mira": {
+          "actor": "lancha-muelle"
+        },
+        "dist_m": 70,
+        "elevacion": 10,
+        "mira_lev_m": 1.1
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico muelle: más cerca de la lancha y el tercio de abajo con kayak y cayuco",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -30,
+          4
+        ],
+        "dist_m": 85,
+        "elevacion": 12,
+        "mira_lev_m": 1.5
+      },
+      "cambios": {
+        "mira": {
+          "actor": "lancha-muelle"
+        },
+        "dist_m": 66,
+        "elevacion": 10,
+        "mira_lev_m": 1.1
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico muelle: más cerca de la lancha y el tercio de abajo con kayak y cayuco",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          -30,
+          4
+        ],
+        "dist_m": 80,
+        "elevacion": 12,
+        "mira_lev_m": 1.5
+      },
+      "cambios": {
+        "mira": {
+          "actor": "lancha-muelle"
+        },
+        "dist_m": 62,
+        "elevacion": 10,
+        "mira_lev_m": 1.1
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "crítico muelle: la lancha baja en el cuadro, kayak al lado en el agua abierta",
+      "elemento": "mundos.muelle.kayak-1",
+      "antes": {
+        "lado_m": -5,
+        "rumbo": 20
+      },
+      "cambios": {
+        "lado_m": 5,
+        "rumbo": 200
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "crítico muelle: la lancha baja en el cuadro, kayak al lado en el agua abierta",
+      "elemento": "mundos.muelle.cayuco-1",
+      "antes": {
+        "lado_m": 5,
+        "rumbo": 150
+      },
+      "cambios": {
+        "lado_m": -5,
+        "rumbo": 20
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico muelle: la lancha baja en el cuadro, kayak al lado en el agua abierta",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 70,
+        "elevacion": 10,
+        "mira_lev_m": 1.1
+      },
+      "cambios": {
+        "dist_m": 66,
+        "elevacion": 14,
+        "mira_lev_m": 9
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico muelle: la lancha baja en el cuadro, kayak al lado en el agua abierta",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 66,
+        "elevacion": 10,
+        "mira_lev_m": 1.1
+      },
+      "cambios": {
+        "dist_m": 62,
+        "elevacion": 14,
+        "mira_lev_m": 9
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico muelle: la lancha baja en el cuadro, kayak al lado en el agua abierta",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 62,
+        "elevacion": 10,
+        "mira_lev_m": 1.1
+      },
+      "cambios": {
+        "dist_m": 58,
+        "elevacion": 14,
+        "mira_lev_m": 9
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "cayuco que vuelve desde lejos al muelle; cota de 9.58 km sobre el agua del corte",
+      "elemento": "mundos.lago.cayuco-vuelve",
+      "antes": {
+        "desde": "lago-tarde.agua-cerca",
+        "claves": [
+          {
+            "t": 0,
+            "s": 0,
+            "vel_kmh": 3
+          }
+        ]
+      },
+      "cambios": {
+        "desde": "lago-tarde.agua-lejos",
+        "claves": [
+          {
+            "t": 0,
+            "s": "0%",
+            "vel_kmh": 8
+          },
+          {
+            "t": 15,
+            "s": "100%",
+            "vel_kmh": 0
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 7,
+      "quita": [],
+      "por": "cayuco que vuelve desde lejos al muelle; cota de 9.58 km sobre el agua del corte",
+      "elemento": "anotaciones:1",
+      "antes": {
+        "de": [
+          -700,
+          0
+        ],
+        "a": [
+          700,
+          0
+        ]
+      },
+      "cambios": {
+        "de": [
+          -650,
+          175
+        ],
+        "a": [
+          650,
+          175
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 7,
+      "quita": [],
+      "por": "la cota cae bajo el corte (z = 0, no sobre el agua) y el foco no muestra la lancha: al constructor (brief)",
+      "elemento": "anotaciones:2",
+      "antes": {
+        "dice": "El viento puede",
+        "hasta_dice": "9.58 kilómetros",
+        "tipo": "foco",
+        "sobre": "cuenca-corte.centro",
+        "radio_m": 150
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 7,
+      "quita": [],
+      "por": "la cota cae bajo el corte (z = 0, no sobre el agua) y el foco no muestra la lancha: al constructor (brief)",
+      "elemento": "anotaciones:1",
+      "antes": {
+        "dice": "9.58 kilómetros",
+        "hasta_dice": "el oleaje llega",
+        "tipo": "cota",
+        "de": [
+          -650,
+          175
+        ],
+        "a": [
+          650,
+          175
+        ],
+        "rotulo": "9.58 km"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 7,
+      "quita": [],
+      "por": "C3D25: la voz nombra las olas",
+      "elemento": "anotaciones:1",
+      "antes": null,
+      "cambios": {
+        "dice": "levantar olas",
+        "hasta_dice": "9.58 kilómetros",
+        "tipo": "partes",
+        "de": [
+          {
+            "en": "cuenca-corte.agua",
+            "texto": "Olas"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "3C5 E3: cayuco que navega solo en el agua picada mientras la voz cuenta víctimas (m520)",
+      "elemento": "mundos.lago.lago-tarde",
+      "antes": {
+        "cayucos": 1
+      },
+      "cambios": {
+        "cayucos": 0
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Antes de entrar, en lancha o en kayak, mira el oleaje: si hay ráfagas más fuertes de lo normal, no salgas. En el lago, la hora pesa tanto como el chaleco.",
+        "final": "En el lago, la hora pesa tanto como el chaleco."
+      },
+      "cambios": {
+        "texto": "Antes de entrar, en lancha o en kayak, mira el oleaje: si hay ráfagas más fuertes de lo normal, no salgas. En el lago, la hora pesa tanto como el chaleco.",
+        "final": "En el lago, la hora pesa tanto como el chaleco."
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions desde el guion final, terminan con el cierre elegido c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "El xocomil de Atitlán: por qué el lago se pica después del mediodía y qué pedir antes de subir a una lancha o a un kayak. El viento puede levantar olas a lo largo de 9.58 km de agua (USAC).\n\n#Guatemala #Atitlan #xocomil #lago #Solola",
+        "instagram": "El xocomil rompe la calma del lago de Atitlán.\n\nCuando sube la temperatura, el aire de tierra firme es más cálido que el del lago; el aire cálido atrae al frío, la presión cambia y el viento corre muy rápido sobre el agua (Alex Guerra, Instituto de Cambio Climático).\n\nAntes de abordar: salir en las primeras horas del día, chaleco puesto, sin sobrecarga y sentados al centro (Municipalidad de Panajachel).\n\n#Guatemala #Atitlan #xocomil #Solola #lago",
+        "facebook": "El xocomil: el viento que pica el lago de Atitlán después del mediodía.\n\nEl lago está a 1,556 m sobre el mar, en Sololá. Según Alex Guerra, del Instituto de Cambio Climático, el aire de tierra firme, más cálido, atrae al del lago, más frío; la presión cambia y el viento corre muy rápido sobre el agua.\n\nLo que piden en el lago: salir temprano, chaleco puesto antes de abordar, sin sobrecarga, sentados al centro y, si las ráfagas vienen más fuertes de lo normal, no salir.\n\n#Guatemala #Atitlan #xocomil",
+        "shorts": "Xocomil: el viento que pica el lago de Atitlán\nCómo se forma y qué piden antes de subir a una lancha o a un kayak en el lago de Atitlán, Guatemala.\n\n#Guatemala #Atitlan #xocomil #Shorts"
+      },
+      "cambios": {
+        "tiktok": "El xocomil de Atitlán: por qué el lago se pica después del mediodía y qué revisar antes de subir a una lancha o a un kayak. El viento puede levantar olas a lo largo de 9.58 km de lago (USAC).\n\nEn el lago, la hora pesa tanto como el chaleco.\n\n#Guatemala #Atitlan #xocomil #lago #Solola",
+        "instagram": "El xocomil rompe la calma del lago de Atitlán.\n\nEn enero de 2026 volcó una lancha con 7 pasajeros y murieron 2 turistas; las autoridades lo atribuyeron a las ráfagas.\n\nCuando sube la temperatura, el aire de tierra firme es más cálido que el del lago; el aire cálido atrae al frío, la presión cambia y el viento corre muy rápido sobre el agua (Alex Guerra, Instituto de Cambio Climático).\n\nLo que piden antes de abordar: salir temprano, chaleco puesto, sin sobrecarga y sentados en medio de la lancha.\n\nAntes de entrar, en lancha o en kayak, mira el oleaje: si hay ráfagas más fuertes de lo normal, no salgas. En el lago, la hora pesa tanto como el chaleco.\n\n#Guatemala #Atitlan #xocomil #Solola #lago",
+        "facebook": "El xocomil: el viento que pica el lago de Atitlán después del mediodía.\n\nEl lago está en Sololá, a 1,556 m sobre el mar, con volcanes al sur. Según Alex Guerra, del Instituto de Cambio Climático, al subir la temperatura el aire de tierra firme, más cálido, atrae al del lago, más frío; la presión cambia y el viento corre muy rápido sobre el agua, y puede levantar olas a lo largo de 9.58 km de lago (USAC).\n\nLo que piden en el lago: salir temprano, chaleco puesto, sin sobrecarga y sentados en medio de la lancha.\n\nAntes de entrar, en lancha o en kayak, mira el oleaje: si hay ráfagas más fuertes de lo normal, no salgas. En el lago, la hora pesa tanto como el chaleco.\n\n#Guatemala #Atitlan #xocomil",
+        "shorts": "Xocomil: el viento que pica el lago de Atitlán\nCómo se forma y qué revisar antes de subir a una lancha o a un kayak en el lago de Atitlán, Guatemala. En el lago, la hora pesa tanto como el chaleco.\n\n#Guatemala #Atitlan #xocomil #Shorts"
+      }
+    }
+  ],
+  "portada_t": 1.5,
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-xocomil-atitlan",
+  "slug": "xocomil-atitlan",
+  "tema": "El xocomil de Atitlán: cómo el viento levanta el oleaje y qué hacer en una lancha o un kayak",
+  "fecha": "2026-12-18",
+  "paleta": "jade",
+  "musica": "jade-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 65.8,
+  "creditos_voz": 968
+}

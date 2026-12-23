@@ -1,0 +1,209 @@
+{
+ "tipo": "oaklandplace",
+ "clase": "pieza",
+ "cuando": "el complejo Oakland Place (zona 10) sobre su lote: mall de 2008, Rooftop, ampliación con 4 sótanos y parque; épocas 2008–2023 y fases",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "el centro del lote; sin él, sale de las huellas de OSM «Oakland Place» y «Oakland Place Anexo» del set (capital o capital-oriente)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 306,
+   "descripcion": "hacia dónde va el eje largo (de la ampliación al mall); 306 alinea el lote de OSM con la avenida del frente (la Diagonal 6, dibujada sin nombre) del lado −v. De frente: azimut ≈ 306"
+  },
+  "epoca": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "2008",
+    "2015",
+    "2016",
+    "2023"
+   ],
+   "defecto": "2023",
+   "descripcion": "lo que ya existe cuando ninguna fase lo mueve: 2008 = el mall solo, con parqueo en superficie atrás y al costado · 2015 = + el nivel de vitrinas al frente · 2016 = + Rooftop · 2023 = + la ampliación terminada y el parque. Para contar la obra con «fase obra», usa 2016 (en 2023 la ampliación ya está hecha)"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    60
+   ],
+   "defecto": 32,
+   "descripcion": "gente genérica (personajes urbanos de la biblioteca): camina por la acera, espera en el acceso, se sienta y conversa en la plaza de Rooftop, juega en los juegos (niños), se sienta junto a los fire pits y pasea por el parque; con gente, tres perros en el pet park. Ilustra: sin cifra"
+  },
+  "carros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100
+   ],
+   "defecto": 60,
+   "descripcion": "qué tan lleno está el parqueo (%): carros en la superficie, en cada nivel de Rooftop y en los sótanos (estos solo con el corte abierto); con carros, 4 entran y salen por el carril. Ilustra: sin cifra"
+  },
+  "obreros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 8,
+   "descripcion": "durante la obra: albañiles en la fosa (cargan, rastrillan, se agachan, caminan) y dos volteos que entran y salen. Ilustra: ninguna fuente describe la obra"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente y los obreros son personajes de la biblioteca (design/personajes/); false = el muñeco `persona`"
+  },
+  "entorno": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "zona10",
+    "ninguno"
+   ],
+   "defecto": "zona10",
+   "descripcion": "la ciudad alrededor del lote: zona10 = entorno urbano denso genérico (avenida del frente sin nombre con camellón, carriles, paso de cebra y faroles; calles de 14 m en cuadrícula; manzanas llenas de torres de 8–20 niveles con podios y algunos edificios de 4–7; aceras con árboles; tráfico) que sigue el suelo del mundo y tapa las lomas; ninguno = solo el lote. Con zona10, saca de `edificios` los bloques de OSM dentro del círculo (`quitar`) o no lo pongas ahí; `calles` y `arboladotraficoosm` ya no dibujan dentro"
+  },
+  "entorno_radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    200,
+    900
+   ],
+   "defecto": 450,
+   "descripcion": "hasta dónde llega el entorno desde el centro del lote (m); la fila de enfrente, al otro lado de la avenida, va de 8–11 niveles (con `realce_mall`, la que queda frente a la fachada baja a lo que deja ver la fachada)"
+  },
+  "iluminar_mall": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "de noche, cuánto más brilla el vidrio del mall de 2008 y su acceso (luz cálida genérica de interiores y su reflejo en la plaza del frente) frente a las ventanas tenues de las torres; 0 = como el resto. No afirma cómo se ilumina la fachada real"
+  },
+  "trafico": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    120
+   ],
+   "defecto": 48,
+   "descripcion": "carros que circulan por el entorno (la mitad en la avenida del frente); ilustra, sin cifra ni sentido afirmado de la vía real"
+  },
+  "realce_mall": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuánto se distingue el mall de 2008 de los bloques vecinos: con más de 0, el entorno se enfría a un gris neutro (sin la piedra cálida del mall) y lo que queda frente a la fachada, al otro lado de la avenida, baja para no tapar la fachada ni la plaza en una toma de cerca (elevación ≥ 20°; donde no cabe un edificio queda una plaza con árboles); 0 = el entorno de antes"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: tonos de ventanas, mesas, árboles, gente y qué lugares del parqueo están ocupados"
+  }
+ },
+ "escalas": [
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "usa": [
+  "albanil",
+  "arbol",
+  "carro",
+  "ejecutiva",
+  "joven_urbano",
+  "nina",
+  "nino",
+  "perro",
+  "persona",
+  "universitaria",
+  "vecina_urbana",
+  "vecino_urbano",
+  "volteo"
+ ],
+ "nivel": "escenario",
+ "contiene": [
+  "el lote con su zócalo, la acera con bordillo, faroles y árboles, y el carril de carros hasta el estacionamiento",
+  "el mall de 2008: fachada de vidrio templado azul verdoso (dos tonos por paño, montantes finos y un travesaño por piso) entre pilastras de sillares de piedra natural cálida con juntas, bandas de piedra por piso, zócalo, cornisa con moldura y pretil de piedra; el acceso principal de vidrio con marco de piedra que sube sobre la caja, dintel, remate y un volumen de acceso detrás, marquesina con tirantes y luces abajo, puertas oscuras; dos accesos de vidrio de doble altura con marco de piedra y visera; costados de piedra con bandas de ventanas; techo más oscuro con tragaluz largo y equipos",
+  "el nivel de 2015: banda de vitrinas de un nivel con pilastras, toldos y jardineras en su losa",
+  "Rooftop: estacionamiento de 9 niveles (losas, columnas, antepechos con aletas, carros en cada nivel), núcleo de vidrio de elevadores, bloque comercial de 2 niveles alrededor de una plaza al aire libre con prados, jardineras, mesas, frentes de vidrio con toldos y terrazas, techo retráctil (rieles, arcos y paneles recogidos) y puente de vidrio al segundo nivel del mall",
+  "la ampliación de 5 niveles: estructura de concreto que sube piso por piso, vitrinas en la planta baja, paneles con aletas y franjas de vidrio arriba, portal de doble altura hacia el parque, techo con dos tragaluces grandes y filas de tragaluces chicos",
+  "4 sótanos en corte bajo la ampliación (losas, columnas, rampa, rayas de parqueo, lámparas y carros)",
+  "la obra: fosa con tablestacas y barandal, vallas de lámina, dos grúas torre de celosía, volteos, albañiles, pilas de block y varillas, caseta",
+  "el parque: prados y senderos, fuente redonda con chorros que bailan, juegos infantiles (piso blando, resbaladero, columpios, sube y baja), pet park cercado con perros, fire pits con bancas, faroles y árboles",
+  "el entorno de la zona 10 (genérico): avenida del frente con dos calzadas, camellón, rayas, paso de cebra y faroles; calles de 14 m; manzanas con aceras, torres de 8–20 niveles (podios, filas de ventanas por piso, pilastras, pretil y equipos en el techo), edificios de 4–7 niveles, jardines y árboles de acera; de noche, ventanas tenues encendidas aquí y allá"
+ ],
+ "animado": "la gente camina por la acera y los senderos, conversa y se sienta en Rooftop, los niños juegan y otros se sientan junto a los fire pits; los perros corren en el pet park; los chorros de la fuente suben y bajan por turnos; 4 carros entran y salen por el carril. Fases (evento genérico «fase», la fase manda sobre la época): «nivel» sube la banda de 2015; «rooftop» apila las 9 losas del parqueo una por una y luego los 2 niveles comerciales y el techo; «obra» abre la fosa, levanta las grúas (giran, el carro corre, el gancho sube y baja), los volteos entran y salen y los 5 niveles suben como estructura; «abrir» viste la fachada, pone el techo con tragaluces, quita la obra y hace crecer el parque; «subsuelo» levanta la ampliación 14 m y deja ver los 4 sótanos en corte con sus carros; «encender» (de noche) prende las ventanas por partes: el mall, el nivel, Rooftop, la ampliación con el parque. De noche sin evento, todo encendido. Gente entra por el acceso principal (de la acera a las puertas, bajo la marquesina) y otra espera de pie. Entorno: los carros corren por la avenida y las calles (cada uno a su paso, en su carril); de noche el mall y su acceso brillan más que las torres",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie",
+  "sentado",
+  "hablar",
+  "cargar",
+  "rastrillar",
+  "cuclillas",
+  "trotar",
+  "rodar"
+ ],
+ "distancia_m": [
+  180,
+  1200
+ ],
+ "caja_m": [
+  248,
+  240,
+  52
+ ],
+ "camara_prueba": {
+  "mira": "centro",
+  "azimut": 300,
+  "elevacion": 28,
+  "dist": 600
+ },
+ "ejemplo": {
+  "id": "oakland",
+  "tipo": "oaklandplace",
+  "epoca": "2023",
+  "gente": 32,
+  "carros": 60,
+  "obreros": 8,
+  "personajes": true,
+  "semilla": 1,
+  "entorno": "zona10",
+  "entorno_radio_m": 450,
+  "iluminar_mall": 0.8,
+  "trafico": 48,
+  "realce_mall": 0.7
+ }
+}

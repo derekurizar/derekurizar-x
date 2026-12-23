@@ -1,0 +1,217 @@
+{
+  "id": "express-orden-captura-roberto-arzu",
+  "slug": "orden-captura-roberto-arzu",
+  "hilo": "sesiones/express-orden-captura-roberto-arzu/base",
+  "paleta": "cielo",
+  "duracion": "express_historia",
+  "duracion_s": 53.2,
+  "n_escenas": 5,
+  "musica": "corrupcion-judicial",
+  "voz": {
+    "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+    "nombre": "El Faraon 4",
+    "modelo": "eleven_multilingual_v2",
+    "idioma": "es"
+  },
+  "velocidad": 1.1,
+  "creditos_voz": 767,
+  "contexto_superior": "Orden de captura · 18 dic 2026",
+  "gancho": {
+    "familia": "resultado",
+    "visual": "foto",
+    "pantalla": "Orden de captura",
+    "linea": "contra Roberto Arzú",
+    "id": "g1",
+    "elegido_por": "usuario",
+    "recomendado": "g1"
+  },
+  "ganchos": {
+    "elegido": "g1",
+    "segundo": null,
+    "candidatos": [
+      {
+        "id": "g1",
+        "familia": "resultado",
+        "visual": "foto",
+        "pantalla": "Orden de captura"
+      },
+      {
+        "id": "g2",
+        "familia": "escala",
+        "visual": "foto",
+        "pantalla": "Arzú y Q500 mil"
+      },
+      {
+        "id": "g3",
+        "familia": "contraste",
+        "visual": "foto",
+        "pantalla": "Arzú lo niega"
+      },
+      {
+        "id": "g4",
+        "familia": "lugar",
+        "visual": "foto",
+        "pantalla": "Captura de Roberto Arzú"
+      },
+      {
+        "id": "g5",
+        "familia": "paradoja",
+        "visual": "foto",
+        "pantalla": "Arzú, sin notificación"
+      }
+    ],
+    "puntajes": null,
+    "version_b": false
+  },
+  "promesa": null,
+  "bisagra": null,
+  "critica": {
+    "veredicto": "corregir",
+    "vuelta": 1,
+    "puntajes": {
+      "gancho": 4,
+      "bucle": null,
+      "ritmo": null,
+      "flujo": 4,
+      "escala_humana": null,
+      "pago": null,
+      "cierre": 3
+    }
+  },
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "tuit": null,
+      "plantilla": "gancho",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "Orden de captura",
+        "linea": "contra Roberto Arzú"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Contra Roberto Arzú, un juzgado de Guatemala giró orden de captura este viernes.",
+      "voz": "Contra Roberto Arzú, un juzgado de Guatemala giró orden de captura este viernes.",
+      "dur": 5.943
+    },
+    {
+      "n": 2,
+      "tipo": "golpe",
+      "tuit": null,
+      "plantilla": "golpe",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "Lavado de dinero",
+        "linea": "y estafa, según el MP"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "La Fiscalía contra el Lavado de Dinero lo investigaba. Hasta las diez y treinta y dos, según Prensa Libre, el MP había informado que la orden es por lavado de dinero y estafa.",
+      "voz": "La Fiscalía contra el Lavado de Dinero lo investigaba. Hasta las diez y treinta y dos, según Prensa Libre, el eme pe había informado que la orden es por lavado de dinero y estafa.",
+      "dur": 11.563
+    },
+    {
+      "n": 3,
+      "tipo": "golpe",
+      "tuit": null,
+      "plantilla": "golpe",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "Q500 mil",
+        "linea": "lo que dice una denuncia"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Todo nació de una denuncia: Yury Monroy Vanegas le habría entregado 500 mil quetzales para una candidatura a la Vicepresidencia por Creo.",
+      "voz": "Todo nació de una denuncia: Yury Monroy Vanegas le habría entregado quinientos mil quetzales para una candidatura a la Vicepresidencia por Creo.",
+      "dur": 9.61
+    },
+    {
+      "n": 4,
+      "tipo": "golpe",
+      "tuit": null,
+      "plantilla": "golpe",
+      "enlace": "y",
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "Q4.31 millones",
+        "linea": "créditos del CHN a cuatro hijos"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Y según Prensa Libre, el expediente describe 4 millones 310 mil quetzales del Crédito Hipotecario Nacional, con créditos a cuatro de sus hijos.",
+      "voz": "Y según Prensa Libre, el expediente describe cuatro millones trescientos diez mil quetzales del Crédito Hipotecario Nacional, con créditos a cuatro de sus hijos.",
+      "dur": 10.282
+    },
+    {
+      "n": 5,
+      "tipo": "cita",
+      "tuit": null,
+      "plantilla": "cita",
+      "enlace": "pero",
+      "golpe": null,
+      "cinetico": null,
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Arzú niega irregularidades y denuncia persecución política: «No me pueden vencer en las urnas y por eso ahora pretenden privarme de mi libertad».",
+      "voz": "Arzú niega irregularidades y denuncia persecución política: «No me pueden vencer en las urnas y por eso ahora pretenden privarme de mi libertad».",
+      "dur": 10.172
+    },
+    {
+      "n": 6,
+      "tipo": "cierre",
+      "tuit": null,
+      "plantilla": "cierre",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": null,
+      "adivina": null,
+      "icono": null,
+      "pantalla": "La gente oye la orden por la prensa y la negación de Arzú.",
+      "voz": "La gente oye la orden por la prensa y la negación de Arzú.",
+      "dur": 6.57
+    }
+  ],
+  "cierre": {
+    "texto": "La gente oye la orden por la prensa y la negación de Arzú.",
+    "final": "La gente oye la orden por la prensa y la negación de Arzú.",
+    "resumen": [],
+    "tipo": "remate",
+    "forma": "consecuencia",
+    "consecuencia": {
+      "mecanismo": "perdida",
+      "quien": "gente",
+      "verbo": "oye"
+    },
+    "id": "c4",
+    "elegido_por": "usuario",
+    "recomendado": "c1"
+  },
+  "caption": {
+    "tiktok": "Orden de captura contra Roberto Arzú: según Prensa Libre, el MP informó que es por lavado de dinero y estafa. La Fiscalía contra el Lavado de Dinero lo investigaba; Arzú niega irregularidades, dice que no ha sido notificado y denuncia persecución política. No hay sentencia. Datos a las 10:32.\n\n#Guatemala #RobertoArzu #OrdenDeCaptura #LavadoDeDinero",
+    "instagram": "Orden de captura contra Roberto Arzú, aspirante presidencial.\n\nSegún Prensa Libre, el MP informó que la orden es por lavado de dinero y estafa. La Fiscalía contra el Lavado de Dinero lo investigaba.\n\nArzú niega irregularidades, dice que no ha sido notificado y denuncia persecución política. No hay sentencia. Datos a las 10:32.\n\n#Guatemala #RobertoArzu #OrdenDeCaptura #LavadoDeDinero",
+    "facebook": "Un juzgado giró orden de captura contra Roberto Arzú García-Granados, según dos medios de grupos distintos; Prensa Libre publica que el MP informó que es por lavado de dinero y estafa. La Fiscalía contra el Lavado de Dinero lo investigaba. Arzú niega irregularidades, dice que no ha sido notificado y denuncia persecución política. No hay sentencia. Datos a las 10:32.\n\n#Guatemala #RobertoArzu #OrdenDeCaptura",
+    "shorts": "Orden de captura contra Roberto Arzú: lavado y estafa, según el MP\nSegún Prensa Libre, el MP informó los dos delitos; Arzú lo niega. No hay sentencia. Datos a las 10:32. #Guatemala #RobertoArzu #Shorts"
+  },
+  "tipo": "express_historia",
+  "modo": "express",
+  "fecha": "2026-12-18",
+  "tema": "Un juzgado giró orden de captura contra Roberto Arzú García-Granados en la investigación del MP por lavado de dinero ligada al CHN",
+  "aviso": "Preliminar · datos a las 10:32",
+  "fixture": false,
+  "evento": {
+    "tipo": "justicia",
+    "que": "Un juzgado de lavado de dinero giró orden de captura contra el excandidato presidencial Roberto Arzú García-Granados, investigado por el MP por lavado de dinero y financiamiento electoral ilícito",
+    "cuando": "2026-12-18T08:00",
+    "donde": {
+      "nombre": "Ciudad de Guatemala",
+      "depto": "Guatemala"
+    },
+    "corte": "2026-12-18T10:32",
+    "minutos": 25
+  }
+}

@@ -14,9 +14,10 @@ Un solo video para las tres apps: **video.mp4** (9:16). Para el feed de Facebook
 
 ## TikTok
 ```
-Gasolina importada: Guatemala saca petróleo, pero en 2023 compró afuera el 99 % de los derivados que consumió (CEPAL). Su crudo es pesado (16° API) y la refinería de Texaco en Escuintla dejó de procesar en 2002. Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil. #Guatemala #petróleo #gasolina #combustibles
+Gasolina importada: Guatemala saca petróleo, pero en 2023 compró afuera el 99 % de los derivados que consumió (CEPAL). Su crudo es pesado (16° API) y la refinería de Texaco en Escuintla dejó de procesar en 2002. Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.
 
 Hay petróleo, pero casi todo lo del tanque se refinó afuera.
+#Guatemala #petróleo #gasolina #combustibles
 ```
 
 ## Instagram Reels (y feed con video_4x5.mp4)
@@ -27,9 +28,8 @@ El crudo nacional es pesado (16° API): en 2022, el 40 % del de Perenco iba a as
 
 Parte 3 de 3. Empieza por la Parte 1, fijada en mi perfil.
 
-#Guatemala #petróleo #gasolina #combustibles #refinería
-
 Hay petróleo, pero casi todo lo del tanque se refinó afuera.
+#Guatemala #petróleo #gasolina #combustibles #refinería
 ```
 
 ## Facebook Reels (y feed con video_4x5.mp4)

@@ -1,0 +1,66 @@
+{
+ "tipo": "plantaflotante",
+ "clase": "objeto",
+ "cuando": "manchón de plantas acuáticas flotantes (hojas redondas y rosetas, sin flor) en la orilla de un río, un delta o un lago; con `tamano` 3–6 se lee a 300–720 m",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 30.0,
+  "ancho_m": 14.0,
+  "alto_m": 0.35
+ },
+ "poses": [
+  "manchon"
+ ],
+ "variantes": "variante del actor = el verdor: 0 verde fresco, 1 verde hondo, 2 amarillento, 3 verde de agua; sin variante, una al azar por id",
+ "ejemplo": {
+  "objeto": "plantaflotante"
+ },
+ "uso": {
+  "id": "plantas-delta",
+  "tipo": "actor",
+  "objeto": "plantaflotante",
+  "lugar": "delta",
+  "rumbo": 20,
+  "variante": 0,
+  "tamano": 4,
+  "pose": "manchon",
+  "pose_param": {
+   "trecho": 40,
+   "alcance": 14,
+   "pila": 0.8
+  }
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "estera de hojas apretadas con borde irregular y su halo húmedo (la mancha que se lee de lejos)",
+  "hojas redondas flotantes con su muesca y la cara clara",
+  "hojas sueltas por el borde del manchón",
+  "rosetas de hoja ancha que se abren hacia arriba con su corazón",
+  "matas repartidas en espiral con agua entre ellas cuando la densidad es baja"
+ ],
+ "animado": "el oleaje fino cruza el manchón: cada mata sube y baja ≈ 2 cm y se ladea con la fase de su sitio; el manchón gira apenas con la corriente",
+ "gente": false,
+ "distancia_m": [
+  5,
+  720
+ ],
+ "caja_m": [
+  30,
+  14,
+  0.35
+ ],
+ "pose_param": {
+  "trecho": "largo del manchón, a lo largo de la orilla (eje del rumbo): 4–120 m (defecto 30)",
+  "alcance": "ancho del manchón, hacia el agua: 3–60 m (defecto 14)",
+  "pila": "densidad: cuánto del óvalo cubren las matas, 0.2–1 (defecto 0.75; con poca queda agua entre ellas)",
+  "nota": "actor quieto: lugar sobre el agua + rumbo (hacia dónde se alarga el manchón); pose «manchon»; el oleaje lo mece siempre. La semilla sale del id del actor"
+ },
+ "notas": "Genérico: no nombra especie ni dibuja flor (la referencia del tema verifica ninfea entre las plantas del biotopo, no la especie de cada manchón). El origen es la línea de flotación: va en un `lugar` sobre el agua. De lejos (300–720 m) se lee como mancha verde con `tamano` 3–6 (las medidas y las hojas crecen con él); de cerca, `tamano` 1. Cuántas plantas se dibujan es ilustrativo: no mide una cobertura. Sin luces de noche."
+}

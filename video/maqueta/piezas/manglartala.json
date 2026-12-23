@@ -1,0 +1,312 @@
+{
+ "tipo": "manglartala",
+ "clase": "pieza",
+ "cuando": "borde de manglar desde el estero: se tala un claro, se siembran propágulos en manchones, el ganado se los come y se resiembra donde no llega",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del claro a la altura de la siembra (un lugar del mundo o [x, y] en metros en un esquema). Va mejor sobre un suelo liso sin `ambiente` en 120 m a la redonda: la pieza trae su estero, su manglar, su potrero y su otra orilla"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde queda tierra adentro, del estero al potrero (grados; 0 = este, 90 = norte). El estero queda a ≈ 7 m hacia −rumbo, la cerca a 15.5 m hacia rumbo y la orilla corre a lo largo de rumbo − 90. El claro entero desde el estero: mira «<id>.tocones», azimut = rumbo − 90, elevación 12–22°, dist 35–60; la siembra de cerca: mira «<id>.siembra», azimut = rumbo − 90 (± 30), elevación 15–28°, dist 12–22; el ganado que entra por la tranquera: mira «<id>.siembra», azimut = rumbo − 40, elevación 14–24°, dist 22–34; el borde con sus raíces zancudas: mira «<id>.borde», azimut = rumbo − 90, elevación 6–14°, dist 9–16; desde arriba: elevación 55–70°, dist 80–110; la resiembra de cerca: mira «<id>.resiembra», azimut = rumbo − 90 (± 30), elevación 15–28°, dist 12–22"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = mangles de 5–10 m, botoncillo de 2.6–4 m, raíces zancudas de 1.2–2.5 m de alcance, propágulos de ≈ 0.3–0.4 m: esquema, no a escala; ninguna fuente da la altura del borde de la costa sur)"
+  },
+  "ancho_claro": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    18,
+    44
+   ],
+   "defecto": 20,
+   "descripcion": "el ancho del claro talado a lo largo de la orilla (m × tamano; ilustrativo: ninguna fuente da su extensión). Del agua a la cerca; el bosque queda a los lados"
+  },
+  "manchones": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    8
+   ],
+   "defecto": 6,
+   "descripcion": "cuántos manchones se siembran (nucleación: grupos separados 5 m, en una fila si son < 4 y en dos si no; NO en hilera). Cuántos, ilustrativo"
+  },
+  "propagulos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    10,
+    15
+   ],
+   "defecto": 12,
+   "descripcion": "propágulos por manchón (el método: 10 a 15 por grupo), clavados parados en el lodo"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "vecinos que siembran (personaje campesino, sin traje de ningún pueblo): esperan en el potrero junto a la tranquera (de pie, uno habla) y con «sembrar» entran, se acuclillan y clavan los propágulos de sus manchones uno a uno con las manos, y vuelven. Dramatización: ni el número ni quiénes son es un dato. Con «resembrar», otros tantos (hasta uno por manchón) siembran la segunda zona"
+  },
+  "ganado": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 4,
+   "descripcion": "reses (objeto vaca, sin raza): pastan en el potrero y con «comer» entran por la tranquera y recorren los manchones comiendo; lo sembrado se hunde (comido y pisoteado). Cuántas y de quién, ilustrativo"
+  },
+  "talar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «talar» fija (0 = el bosque entero; 1 = el claro con sus tocones y troncos tendidos). Un evento `fase` {pieza, nombre: \"talar\"} o `talar_desde` la mueven"
+  },
+  "talar_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que empiezan a caer los árboles del claro"
+  },
+  "talar_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    60
+   ],
+   "defecto": 6,
+   "descripcion": "cuánto dura «talar»: los árboles caen uno tras otro hasta el 78 % (cada uno rebota al golpear y salpica el lodo; los del rojo dejan el tocón con sus raíces) y las copas se retiran hasta el 96 %; quedan los troncos y algunos restos flotando en el estero"
+  },
+  "sembrar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «sembrar» fija (0 = nada sembrado; 1 = todos los manchones sembrados, con sus primeras hojas, y la gente de vuelta). Un evento `fase` {pieza, nombre: \"sembrar\"} o `sembrar_desde` la mueven"
+  },
+  "sembrar_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que los vecinos entran a sembrar (que caiga en la frase que lo dice)"
+  },
+  "sembrar_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    90
+   ],
+   "defecto": 14,
+   "descripcion": "cuánto dura «sembrar»: el primer 14 % entran por la tranquera, luego cada quien siembra sus manchones (se acuclilla junto a cada propágulo y lo clava; el lodo removido aparece), el último 12 % vuelven al potrero; las hojas asoman del 86 % al final"
+  },
+  "comer": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «comer» fija (0 = el ganado pasta en el potrero; 1 = se comió y pisoteó todo lo sembrado). Un evento `fase` {pieza, nombre: \"comer\"} o `comer_desde` la mueven"
+  },
+  "comer_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que el ganado entra por la tranquera (que caiga en «el ganado se comió…»)"
+  },
+  "comer_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    60
+   ],
+   "defecto": 10,
+   "descripcion": "cuánto dura «comer»: el primer 24 % caminan del potrero a su primer manchón; luego, manchón por manchón, se comen las hojas y los propágulos se hunden (comidos y pisoteados)"
+  },
+  "resembrar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «resembrar» fija (0 = el hueco de la resiembra vacío, sin nadie; 1 = sus manchones sembrados, con sus primeras hojas, y los vecinos de pie junto a lo sembrado). Un evento `fase` {pieza, nombre: \"resembrar\"} o `resembrar_desde` la mueven. La primera siembra (comida, si «comer» pasó) no cambia"
+  },
+  "resembrar_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que los vecinos salen del bosque al hueco de la resiembra (que caiga en «volvieron a sembrar…»)"
+  },
+  "resembrar_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    90
+   ],
+   "defecto": 14,
+   "descripcion": "cuánto dura «resembrar»: el primer 20 % salen del bosque detrás del hueco (aparecen entre los troncos) y bajan a su primer manchón; luego, en cuclillas, clavan los propágulos parados de sus manchones uno a uno (el lodo removido aparece); el último 10 % se paran junto a lo sembrado y se quedan; las hojas asoman del 80 % al final"
+  },
+  "resiembra_lado": {
+   "tipo": "entero",
+   "requerido": false,
+   "valores": [
+    -1,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "de qué lado del claro, a lo largo de la orilla, queda la resiembra (1 = hacia +u, rumbo − 90; −1 = al otro): un hueco del borde abierto al estero, con su centro a ancho_claro/2 + 21 m del centro del claro y a 2.5 m del centro de la siembra hacia el agua, lejos de la cerca (17 m de bosque de por medio) y con el manglar entre él y el claro. Ilustrativo: dónde fue la de 2018, ninguna fuente lo da; solo que el ganado no llega. Cámara de la resiembra: mira «<id>.resiembra», azimut = rumbo − 90 (± 30), elevación 15–28°, dist 12–22; las dos siembras a la vez (la comida y la nueva): mira el punto medio entre «<id>.siembra» y «<id>.resiembra», azimut = rumbo − 90, elevación 24–40°, dist 45–60"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente con el personaje campesino de la biblioteca; false = la figura simple persona"
+  },
+  "casas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "dos casas aisladas y genéricas al fondo del potrero (de noche, una ventana encendida); sin afirmar material"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: los árboles y sus raíces, los huecos del borde, el orden de la tala, los propágulos, el potrero"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "campesino",
+  "persona",
+  "vaca"
+ ],
+ "kits": [
+  "gente",
+  "particulas",
+  "animar"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "resiembra",
+  "azimut": -22,
+  "elevacion": 22,
+  "dist": 27
+ },
+ "ejemplo": {
+  "id": "manglar",
+  "tipo": "manglartala",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 1,
+  "ancho_claro": 20,
+  "manchones": 6,
+  "propagulos": 12,
+  "gente": 4,
+  "ganado": 4,
+  "talar_desde": 0.1,
+  "talar_s": 0.9,
+  "sembrar_desde": 1.05,
+  "sembrar_s": 1.5,
+  "comer_desde": 2.6,
+  "comer_s": 1.3,
+  "personajes": true,
+  "casas": true,
+  "semilla": 1,
+  "resembrar_desde": 3.9,
+  "resembrar_s": 1.4,
+  "resiembra_lado": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el estero poco hondo y turbio, con su ondita y un brillo que corre, y la otra orilla con su fila de manglar",
+  "el lodo que sale a la orilla (oscuro y brillante donde el agua lo deja), con hojarasca bajo el bosque",
+  "mangle rojo al borde del agua en tramos con huecos: raíces zancudas en arco hasta el lodo con la costra clara abajo, raíces que bajan de las ramas y propágulos que cuelgan",
+  "mangle blanco de tronco limpio y mangle negro con sus neumatóforos alrededor, en medio; botoncillo arbustivo hacia tierra firme",
+  "el claro talado: tocones con su corte claro (el del rojo con sus raíces) y troncos tendidos; restos que flotan junto a la orilla",
+  "la cerca de postes y tres hilos con la tranquera abierta, el potrero con matas, árboles de sombra y el paso del ganado",
+  "dos casas aisladas y genéricas al fondo (de noche, la ventana encendida)",
+  "vecinos (personaje campesino) que entran, se acuclillan y clavan propágulos parados en manchones de 10–15 separados 5 m, con el lodo removido",
+  "las primeras hojas de lo sembrado",
+  "el ganado (objeto vaca) que pasta, entra por la tranquera y se come y pisotea la siembra",
+  "la resiembra en otra zona del borde: un hueco del manglar abierto al estero, lejos de la cerca y con el bosque de por medio (el ganado no llega), donde otros vecinos clavan manchones de propágulos parados y asoman las hojas"
+ ],
+ "animado": "las copas se mecen y el agua corre con su ondita y sube y baja poco; el ganado pasta y la gente respira y habla; con «talar» los árboles del claro caen uno tras otro (rebotan, salpica el lodo), se deslizan del tocón, las copas se retiran y unos restos flotan a la deriva; con «sembrar» los vecinos entran por la tranquera, se acuclillan junto a cada propágulo y lo clavan, y vuelven; asoman las hojas; con «comer» las reses entran y recorren los manchones comiendo y lo sembrado se hunde; con «resembrar» otros vecinos salen del bosque al hueco de la resiembra, se acuclillan y clavan sus manchones, asoman las hojas y se quedan de pie junto a lo sembrado; todo función de t",
+ "gente": true,
+ "distancia_m": [
+  9,
+  110
+ ],
+ "caja_m": [
+  190,
+  170,
+  12
+ ],
+ "poses": [
+  "de_pie",
+  "hablar",
+  "gesticular",
+  "caminar",
+  "cuclillas"
+ ]
+}

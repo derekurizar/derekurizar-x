@@ -1,0 +1,1611 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "¿Por qué Chimaltenango, en Guatemala, tiene tan poco pavimento?",
+      "titular": {
+        "kicker": "EL MAPA DE · EL ASFALTO",
+        "texto": "¿Por qué Chimaltenango tiene tan poco pavimento?",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": "mapa.gt01",
+          "azimut": 0,
+          "elevacion": 88,
+          "dist_km": 1100
+        },
+        {
+          "al": "fin",
+          "mira": "chimaltenango",
+          "azimut": 8,
+          "elevacion": 60,
+          "dist_km": 300
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 3.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "orden": "peor-al-final",
+          "sfx": "whoosh"
+        },
+        {
+          "t": 3.0,
+          "dur": 1.4,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "unidades": [
+            "gt04"
+          ],
+          "km": 10
+        }
+      ],
+      "anotaciones": [
+        {
+          "t": 3.0,
+          "hasta": 5.8,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt04",
+          "texto": "Chimaltenango"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dice": "En el país",
+          "dur": 0.8
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "carreteras",
+          "dice": "De los caminos rurales",
+          "dur": 2.0,
+          "sfx": "whoosh"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "43.33 %",
+          "valor": "43.33 %",
+          "rotulo": "de la red vial pavimentada · todo el país",
+          "cifra": "red-c23",
+          "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+          "hasta_dice": "De los caminos rurales"
+        },
+        {
+          "dice": "De los caminos rurales",
+          "valor": "0 km",
+          "rotulo": "de caminos rurales pavimentados · todo el país",
+          "cifra": "rz-c04",
+          "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+          "dura": 4.0
+        }
+      ],
+      "hechos": [
+        "rz-h02"
+      ],
+      "texto": "En el país, el 43.33 % de la red vial tiene pavimento; en Chimaltenango, el 20.88 %. De los caminos rurales, ninguno.",
+      "marcas": [
+        {
+          "texto": "Chimaltenango",
+          "sub": "20.88 %",
+          "lugar": "mapa.gt04",
+          "dice": "en Chimaltenango"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.3,
+            14.15
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 66
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "el departamento de Guatemala",
+          "dur": 0.8,
+          "unidades": [
+            "gt01"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Sacatepéquez",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "El Progreso",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02"
+          ]
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "82.24 %",
+          "valor": "82.24 %",
+          "rotulo": "Guatemala",
+          "cifra": "red-c01",
+          "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+          "hasta_dice": "77.49"
+        },
+        {
+          "dice": "77.49",
+          "valor": "77.49 %",
+          "rotulo": "Sacatepéquez",
+          "cifra": "red-c03",
+          "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+          "hasta_dice": "65.37"
+        },
+        {
+          "dice": "65.37",
+          "valor": "65.37 %",
+          "rotulo": "El Progreso",
+          "cifra": "red-c02",
+          "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el departamento de Guatemala",
+          "lugar": "mapa.gt01",
+          "texto": "Guatemala",
+          "dura": 1.8
+        },
+        {
+          "dice": "Sacatepéquez",
+          "lugar": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "dura": 1.8
+        },
+        {
+          "dice": "El Progreso",
+          "lugar": "mapa.gt02",
+          "texto": "El Progreso"
+        }
+      ],
+      "texto": "Arriba, el departamento de Guatemala, con 82.24 %; Sacatepéquez, con 77.49, y El Progreso, con 65.37."
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "camara": [
+        {
+          "dice": "Jutiapa",
+          "mira": [
+            -90.4,
+            14.6
+          ],
+          "dist_km": 840,
+          "azimut": 0,
+          "elevacion": 72
+        },
+        {
+          "dice": "En varios",
+          "al": "fin",
+          "mira": [
+            -90.6,
+            14.5
+          ],
+          "dist_km": 560,
+          "azimut": -6,
+          "elevacion": 58
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Jutiapa",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt22",
+            "gt05"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Retalhuleu",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt22",
+            "gt05",
+            "gt11",
+            "gt09",
+            "gt19"
+          ]
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "carreteras",
+          "dice": "las rutas centroamericanas",
+          "dur": 3.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Jutiapa",
+          "lugar": "mapa.gt22",
+          "texto": "Jutiapa",
+          "sub": "60.48 %",
+          "dura": 1.6
+        },
+        {
+          "dice": "Escuintla",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "sub": "58.81 %",
+          "dura": 1.6,
+          "alto": 190
+        },
+        {
+          "dice": "Retalhuleu",
+          "lugar": "mapa.gt11",
+          "texto": "Retalhuleu",
+          "sub": "58.37 %",
+          "dura": 1.6,
+          "alto": 40
+        },
+        {
+          "dice": "Quetzaltenango",
+          "lugar": "mapa.gt09",
+          "texto": "Quetzaltenango",
+          "sub": "53.61 %",
+          "dura": 1.6,
+          "alto": 230
+        },
+        {
+          "dice": "Zacapa",
+          "lugar": "mapa.gt19",
+          "texto": "Zacapa",
+          "sub": "52.28 %",
+          "dura": 2.0
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "las rutas centroamericanas",
+          "sigue": "mapa.gt02",
+          "texto": "Rutas centroamericanas",
+          "sub": "pavimentadas de punta a punta"
+        }
+      ],
+      "hechos": [
+        "rz-h10",
+        "rz-h11",
+        "rz-h12"
+      ],
+      "texto": "Les siguen Jutiapa y Escuintla; luego, Retalhuleu, Quetzaltenango y Zacapa. En varios, las rutas centroamericanas van pavimentadas de punta a punta."
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.9,
+            14.95
+          ],
+          "dist_km": 480,
+          "azimut": 0,
+          "elevacion": 64
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "dice": "En la otra punta",
+          "dur": 0.6
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Chimaltenango",
+          "dur": 0.8,
+          "unidades": [
+            "gt04"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Totonicapán",
+          "dur": 0.8,
+          "unidades": [
+            "gt04",
+            "gt08"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Baja Verapaz",
+          "dur": 0.8,
+          "unidades": [
+            "gt04",
+            "gt08",
+            "gt15"
+          ]
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "20.88 %",
+          "valor": "20.88 %",
+          "rotulo": "Chimaltenango",
+          "cifra": "red-c04",
+          "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+          "hasta_dice": "26.6"
+        },
+        {
+          "dice": "26.6",
+          "valor": "26.6 %",
+          "rotulo": "Totonicapán",
+          "cifra": "red-c08",
+          "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+          "hasta_dice": "27.15"
+        },
+        {
+          "dice": "27.15",
+          "valor": "27.15 %",
+          "rotulo": "Baja Verapaz",
+          "cifra": "red-c15",
+          "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+          "dura": 2.2
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Chimaltenango",
+          "lugar": "mapa.gt04",
+          "texto": "Chimaltenango"
+        },
+        {
+          "dice": "Totonicapán",
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán"
+        },
+        {
+          "dice": "Baja Verapaz",
+          "lugar": "mapa.gt15",
+          "texto": "Baja Verapaz"
+        }
+      ],
+      "texto": "En la otra punta, Chimaltenango, con 20.88 %; Totonicapán, con 26.6, y Baja Verapaz, con 27.15."
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "camara": [
+        {
+          "dice": "Huehuetenango",
+          "mira": [
+            -90.3,
+            15.75
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 76
+        },
+        {
+          "dice": "el interior es montañoso",
+          "mira": [
+            -90.8,
+            15.2
+          ],
+          "dist_km": 520,
+          "azimut": -20,
+          "elevacion": 42,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.6,
+            15.2
+          ],
+          "dist_km": 640,
+          "azimut": -10,
+          "elevacion": 55
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Alta Verapaz",
+          "dur": 0.8,
+          "unidades": [
+            "gt04",
+            "gt08",
+            "gt15",
+            "gt16",
+            "gt14"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Huehuetenango",
+          "dur": 0.8,
+          "unidades": [
+            "gt04",
+            "gt08",
+            "gt15",
+            "gt16",
+            "gt14",
+            "gt13",
+            "gt17",
+            "gt21"
+          ]
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "mapa",
+          "dice": "dificulta las comunicaciones",
+          "dur": 1.2,
+          "tinte": "acento"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Alta Verapaz",
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "sub": "28.68 %",
+          "dura": 1.7,
+          "alto": 190
+        },
+        {
+          "dice": "Quiché",
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "sub": "33.63 %",
+          "dura": 1.5,
+          "alto": 40
+        },
+        {
+          "dice": "Huehuetenango",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "sub": "34.48 %",
+          "dura": 1.5,
+          "alto": 190
+        },
+        {
+          "dice": "Petén",
+          "lugar": "mapa.gt17",
+          "texto": "Petén",
+          "sub": "36.41 %",
+          "dura": 1.5,
+          "alto": 40
+        },
+        {
+          "dice": "Jalapa",
+          "lugar": "mapa.gt21",
+          "texto": "Jalapa",
+          "sub": "37.6 %",
+          "dura": 1.8
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "montañoso y abrupto",
+          "sigue": "mapa.gt14",
+          "texto": "Relieve montañoso y abrupto",
+          "sub": "Plan de Desarrollo Vial"
+        }
+      ],
+      "hechos": [
+        "rz-h14"
+      ],
+      "texto": "Con ellos, Alta Verapaz y Quiché; luego, Huehuetenango, Petén y Jalapa. El interior es montañoso y abrupto, y eso dificulta las comunicaciones."
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "cambios": [
+        {
+          "dice": "la lluvia dañó",
+          "mundo": "terraceria",
+          "transicion": "fundido"
+        }
+      ],
+      "camara": [
+        {
+          "dice": "entre Uspantán",
+          "mira": "chicaman",
+          "dist_km": 220,
+          "azimut": 0,
+          "elevacion": 62,
+          "para": true
+        },
+        {
+          "dice": "la lluvia dañó",
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "mira_lev_m": 35,
+          "dist_m": 250,
+          "azimut": -20,
+          "elevacion": 40
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "mira_lev_m": 35,
+          "dist_m": 210,
+          "azimut": -30,
+          "elevacion": 36
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "En noviembre de 2014",
+          "dur": 0.8,
+          "unidades": [
+            "gt14"
+          ]
+        },
+        {
+          "tipo": "fase",
+          "pieza": "terraceria",
+          "nombre": "lluvia",
+          "de": 0.3,
+          "a": 1,
+          "dice": "la lluvia dañó",
+          "dur": 2.0
+        },
+        {
+          "tipo": "fase",
+          "pieza": "terraceria",
+          "nombre": "derrumbe",
+          "de": 0,
+          "a": 1,
+          "dice": "65 kilómetros",
+          "dur": 2.5,
+          "sfx": "derrumbe"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Uspantán",
+          "lugar": "uspantan",
+          "texto": "Uspantán",
+          "sub": "y Chicamán",
+          "hasta_dice": "la lluvia dañó"
+        },
+        {
+          "dice": "En noviembre de 2014",
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "hasta_dice": "Chicamán"
+        },
+        {
+          "dice": "dañó 65",
+          "lugar": "terraceria.derrumbe",
+          "texto": "Terracería de montaña",
+          "sub": "Esquema",
+          "alto": 30
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "65 kilómetros",
+          "valor": "65 km",
+          "rotulo": "de terracería dañados por la lluvia · 2014",
+          "cifra": "rz-c11",
+          "fuente": "Prensa Libre",
+          "dura": 3.9
+        }
+      ],
+      "hechos": [
+        "rz-h23"
+      ],
+      "texto": "En noviembre de 2014, entre Uspantán y Chicamán, en Quiché, la lluvia dañó 65 kilómetros de terracería."
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "terraceria",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "terraceria.derrumbe",
+          "dist_m": 50,
+          "azimut": -45,
+          "elevacion": 26
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "terraceria",
+          "nombre": "lodo",
+          "de": 0,
+          "a": 1,
+          "dice": "Quedaron incomunicadas",
+          "dur": 2.5
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "35,000 personas",
+          "valor": "35,000",
+          "rotulo": "personas de 180 comunidades, incomunicadas · 2014",
+          "cifra": "rz-c09",
+          "fuente": "Prensa Libre",
+          "dura": 3.2
+        }
+      ],
+      "hechos": [
+        "rz-h23"
+      ],
+      "texto": "Quedaron incomunicadas unas 35,000 personas de 180 comunidades."
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "terraceria",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "terraceria.lodazal",
+          "dist_m": 40,
+          "azimut": -20,
+          "elevacion": 24
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "atascar",
+          "pieza": "terraceria",
+          "en": "lodazal",
+          "dice": "Un vecino contó",
+          "dur": 9.6,
+          "patina_s": 2,
+          "salpica": 0.8,
+          "baja_conductor": true,
+          "queda": true,
+          "personajes": true,
+          "semilla": 3,
+          "sfx": "hundimiento"
+        }
+      ],
+      "hechos": [
+        "rz-h24"
+      ],
+      "texto": "Un vecino contó que entre derrumbes, lodazales y hundimientos no pasaban ni los de doble tracción."
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "terraceria",
+      "camara": [
+        {
+          "dice": "más de 2 kilómetros",
+          "mira": "terraceria.aldea",
+          "dist_m": 150,
+          "azimut": 85,
+          "elevacion": 44
+        },
+        {
+          "al": "fin",
+          "mira": "terraceria.aldea",
+          "dist_m": 84,
+          "azimut": 110,
+          "elevacion": 34
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "terraceria",
+          "nombre": "lluvia",
+          "de": 1,
+          "a": 0.5,
+          "dice": "más de 2 kilómetros",
+          "dur": 2.5
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "En el campo",
+          "valor": "1 de cada 4",
+          "rotulo": "personas rurales: más de 2 km hasta un camino de todo el año",
+          "cifra": "rz-c19",
+          "fuente": "Banco Mundial, 2024",
+          "dura": 5.6
+        }
+      ],
+      "hechos": [
+        "rz-h21"
+      ],
+      "texto": "En el campo, una de cada cuatro personas camina más de 2 kilómetros hasta un camino que sirva todo el año."
+    },
+    {
+      "n": 11,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "mapa",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "final": "Caminos como el que la lluvia cortó en Quiché.",
+      "camara": [
+        {
+          "mira": "chimaltenango",
+          "dist_km": 620,
+          "azimut": 4,
+          "elevacion": 70
+        },
+        {
+          "dice": "más de la mitad",
+          "mira": "chimaltenango",
+          "dist_km": 360,
+          "azimut": 8,
+          "elevacion": 62,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": "mapa.gt01",
+          "azimut": 0,
+          "elevacion": 88,
+          "dist_km": 1100
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dice": "En Chimaltenango",
+          "dur": 0.6,
+          "orden": "juntos"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "más de la mitad",
+          "dur": 1.4,
+          "unidades": [
+            "gt04"
+          ],
+          "km": 10,
+          "sfx": "grave"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "en Quiché",
+          "dur": 0.8,
+          "unidades": [
+            "gt04",
+            "gt14"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "En Chimaltenango",
+          "lugar": "mapa.gt04",
+          "texto": "Chimaltenango",
+          "sub": "más de la mitad de su red: caminos rurales de terracería"
+        },
+        {
+          "dice": "en Quiché",
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "alto": 190
+        }
+      ],
+      "hechos": [
+        "rz-h15"
+      ],
+      "texto": "En Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.",
+      "consecuencia": {
+        "mecanismo": "despues",
+        "quien": "caminos",
+        "verbo": "cortó"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "color",
+    "razon": "La idea visual es un mapa de caminos y de montaña: en color el relieve lleva tinta por altura y sol, así que la misma sombra que se ve sobre los 8 de abajo es la razón que la voz da (el interior montañoso y abrupto), y la red troncal se lee como carretera sobre un país de día. El segundo mejor es plano (infraestructura y redes): dibuja bien las rutas, pero de lejos va sin curvas de nivel y su azul con retícula aplana el relieve que explica el dato y le compite al gradiente. noche ya llevan los dos últimos episodios de la saga y no tiene nada que encender en un dato de asfalto. La terracería va en dia: es un lugar de hoy, chico, que se entiende de cerca con su lodo, su derrumbe y su gente; contorno sugeriría una reconstrucción de época y voxel cuenta montones, no un camino.",
+    "confianza": "alta",
+    "candidatos": [
+      "color",
+      "plano",
+      "noche"
+    ],
+    "propuesta_por_mundo": {
+      "mapa": "color",
+      "terraceria": "dia"
+    }
+  },
+  "idea_visual": "Guatemala en gris donde cada departamento se pinta según cuánto de su red vial tiene asfalto, y Chimaltenango, en el centro y junto a la capital, se levanta casi pálido; de cerca, lo que eso significa: una terracería de montaña en Quiché que la lluvia corta.",
+  "protagonista": "mapa",
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "color",
+      "sonido": "ninguno",
+      "protagonista": "mapa",
+      "mapa_razon": "Lo contado es un dato por departamento que cubre todo el país: solo desde arriba se ve que el asfalto se concentra en el centro y el sur y cae en el altiplano y el norte, con Chimaltenango pálido justo al lado de la capital y de Sacatepéquez.",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "menos_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 82.24,
+            "gt02": 65.37,
+            "gt03": 77.49,
+            "gt04": 20.88,
+            "gt05": 58.81,
+            "gt06": 48.45,
+            "gt07": 44.41,
+            "gt08": 26.6,
+            "gt09": 53.61,
+            "gt10": 51.26,
+            "gt11": 58.37,
+            "gt12": 37.67,
+            "gt13": 34.48,
+            "gt14": 33.63,
+            "gt15": 27.15,
+            "gt16": 28.68,
+            "gt17": 36.41,
+            "gt18": 46.8,
+            "gt19": 52.28,
+            "gt20": 45.06,
+            "gt21": 37.6,
+            "gt22": 60.48
+          }
+        },
+        {
+          "id": "carreteras",
+          "tipo": "carreteras",
+          "clase": "troncal",
+          "grosor": 1.0
+        }
+      ]
+    },
+    "terraceria": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 2014,
+      "tamano_m": 1400,
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-lluvia",
+      "protagonista": "terraceria",
+      "lugares": {},
+      "escena": {
+        "que_pasa": "Escenario (así sería, esquema): una terracería rural que sube por una ladera hasta una aldea; con la lluvia se forman lodazales y hundimientos y un alud de lodo y piedras tapa el paso; un pickup de doble tracción se atasca y la gente sigue a pie entre el lodo.",
+        "quien": "vecinos de la aldea que se detienen frente al derrumbe y se regresan, gente que camina entre el lodo y el conductor del pickup",
+        "con_que": "un pickup de doble tracción, la terracería con su talud, el lodazal, el derrumbe, las casas de la aldea",
+        "se_mueve": "la lluvia; el derrumbe que tapa el paso; el lodo que crece; la orilla que se hunde; el pickup que patina, salpica y se queda; el conductor que baja; la gente que camina por la orilla",
+        "sostiene": [
+          {
+            "que": "terracería con lodazales, hoyos y hundimientos por la lluvia, y derrumbes en el camino",
+            "hecho": "visual-terraceria-h01"
+          },
+          {
+            "que": "el alud de lodo, rocas y árboles que tapa el paso",
+            "hecho": "visual-terraceria-h02"
+          },
+          {
+            "que": "gente que camina entre lodo porque el paso vehicular está bloqueado",
+            "hecho": "visual-terraceria-h03"
+          },
+          {
+            "que": "el pickup de doble tracción atascado en el lodo",
+            "hecho": "visual-terraceria-h05"
+          },
+          {
+            "que": "lluvia y cielo nublado",
+            "hecho": "visual-terraceria-h08"
+          },
+          {
+            "que": "la forma de la ladera, las curvas, los pinos y las casas de la aldea",
+            "generico": true
+          },
+          {
+            "que": "el color y el modelo del pickup",
+            "generico": true
+          },
+          {
+            "que": "lo que carga la gente que camina",
+            "generico": true
+          },
+          {
+            "que": "el perro, la gallina y la milpa de la aldea",
+            "generico": true
+          }
+        ]
+      },
+      "piezas": [
+        {
+          "id": "terraceria",
+          "tipo": "terraceriamonte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "curvas": 2,
+          "pendiente_m": 30,
+          "lluvia": 0.3,
+          "lodo": 0,
+          "derrumbe": 0,
+          "hundimiento": 0.7,
+          "casas": 14,
+          "vecinos": 6,
+          "caminantes": 3,
+          "empujan": 0,
+          "personajes": true,
+          "pickup": false,
+          "semilla": 2014,
+          "entre_lodo": 3,
+          "claro_aldea": 1
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": "terraceria.aldea",
+          "pose": "hablar",
+          "tamano": 1.4
+        },
+        {
+          "id": "vecino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "junto_a": "vecina",
+          "lado_m": 1.2,
+          "pose": "gesticular",
+          "tamano": 1.4
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "terraceria.aldea",
+          "pose": "trotar"
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "terraceria.aldea",
+          "pose": "comer"
+        },
+        {
+          "id": "milpa",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": "terraceria.curva-alta"
+        }
+      ],
+      "hora_razon": "La lluvia de noviembre de 2014 no tiene hora verificada: de día bajo cielo nublado, que es como la cuentan las notas (lluvia desde la tarde, alud al día siguiente)."
+    }
+  },
+  "pie": "Fuente: DGC/CIV, Plan de Desarrollo Vial 2018 · Límites: geoBoundaries · Relieve: Mapzen · Carreteras: © OpenStreetMap",
+  "gancho": {
+    "id": "g5",
+    "familia": "caida",
+    "elegido_por": "usuario",
+    "respuesta": {
+      "dato": "rz-c06",
+      "texto": "Porque todos sus caminos rurales son de terracería: 543.67 de sus 1,010.49 km de red vial (DGC, 2018).",
+      "pista_en": 2,
+      "pago_en": 11
+    }
+  },
+  "narracion": "¿Por qué Chimaltenango, en Guatemala, tiene tan poco pavimento? En el país, el 43.33 % de la red vial tiene pavimento; en Chimaltenango, el 20.88 %. De los caminos rurales, ninguno. Arriba, el departamento de Guatemala, con 82.24 %; Sacatepéquez, con 77.49, y El Progreso, con 65.37. Les siguen Jutiapa y Escuintla; luego, Retalhuleu, Quetzaltenango y Zacapa. En varios, las rutas centroamericanas van pavimentadas de punta a punta. En la otra punta, Chimaltenango, con 20.88 %; Totonicapán, con 26.6, y Baja Verapaz, con 27.15. Con ellos, Alta Verapaz y Quiché; luego, Huehuetenango, Petén y Jalapa. El interior es montañoso y abrupto, y eso dificulta las comunicaciones. En noviembre de 2014, entre Uspantán y Chicamán, en Quiché, la lluvia dañó 65 kilómetros de terracería. Quedaron incomunicadas unas 35,000 personas de 180 comunidades. Un vecino contó que entre derrumbes, lodazales y hundimientos no pasaban ni los de doble tracción. En el campo, una de cada cuatro personas camina más de 2 kilómetros hasta un camino que sirva todo el año. En Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.",
+  "segundo_golpe_alt": "¿Y el país entero? Apenas el 43.33 % de su red vial tiene pavimento.",
+  "no_afirmar": [
+    "Que Chimaltenango esté a una distancia dada de la capital o que tenga «cuatro veces menos» que Sacatepéquez (sin cálculo verificado).",
+    "Que lo no pavimentado sea todo terracería en cada departamento (solo los caminos rurales de Chimaltenango y los km de rz-h15..h19 lo sostienen).",
+    "Que la terracería de Uspantán–Chicamán siga hoy igual o que el mantenimiento de 2026 (rz-h27) la haya arreglado.",
+    "El trazado real de la terracería entre Uspantán y Chicamán: no se dibuja como línea en el mapa, solo las dos marcas.",
+    "Que la pobreza o la población expliquen el mapa: la única razón de abajo es el relieve (rz-h14) y la de arriba las rutas centroamericanas (rz-h10..h12).",
+    "Cifras del rz-c13/c14/c21/c22 (lluvia media) sin lugar verificado.",
+    "Que la gente camine horas con su carga, costales o bultos, o que los 14 km en cinco horas se hagan a pie: la cita no dice el medio.",
+    "Color, marca o modelo del pickup (genérico).",
+    "Pinos, casas rurales, cuneta, ancho de la vía o curvas de subida como rasgos de ese sitio (genérico).",
+    "Tipo y color de la maquinaria de la Zona Vial 13 (no se dibuja).",
+    "Hora del día de la lluvia de 2014.",
+    "Los km rehabilitados en Quiché en 2026 (cifra en disputa: no se dice)."
+  ],
+  "palabra_clave": "carreteras pavimentadas",
+  "caption": {
+    "tiktok": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 % (DGC/CIV, 2018).\n\nEn noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+    "instagram": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 % (DGC/CIV, 2018).\n\n¿Cómo está tu departamento?\n\nEn noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+    "facebook": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 % (DGC/CIV, 2018).\n\nEn noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+    "shorts": "Carreteras pavimentadas en Guatemala: el mapa por departamento\n\nCarreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 % (DGC/CIV, 2018).\n\nEn noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa #Shorts"
+  },
+  "portada_t": "evento",
+  "ajustes": [
+    {
+      "fecha": "2026-12-20",
+      "escena": 2,
+      "quita": [],
+      "por": "crítico: 3C15 e2, 3C6 e11, 3C11 terraceria",
+      "elemento": "voz",
+      "antes": {
+        "frase": "En el país, el 43.33 % de la red vial tiene pavimento."
+      },
+      "cambios": {
+        "frase": "En el país, el 43.33 % de la red vial tiene pavimento; en Chimaltenango, el 20.88 %."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 2,
+      "quita": [],
+      "por": "crítico: 3C15 e2, 3C6 e11, 3C11 terraceria",
+      "elemento": "marcas:0",
+      "antes": null,
+      "cambios": {
+        "texto": "Chimaltenango",
+        "sub": "20.88 %",
+        "lugar": "mapa.gt04",
+        "dice": "en Chimaltenango"
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: 3C15 e2, 3C6 e11, 3C11 terraceria",
+      "elemento": "voz",
+      "antes": {
+        "frase": "En Chimaltenango, todos sus caminos rurales son de terracería."
+      },
+      "cambios": {
+        "frase": "En Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: 3C15 e2, 3C6 e11, 3C11 terraceria",
+      "elemento": "marcas:0",
+      "antes": {
+        "sub": "caminos rurales: todos de terracería"
+      },
+      "cambios": {
+        "sub": "más de la mitad de su red: caminos rurales de terracería"
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: 3C15 e2, 3C6 e11, 3C11 terraceria",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "todos sus caminos rurales"
+      },
+      "cambios": {
+        "dice": "más de la mitad"
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: 3C15 e2, 3C6 e11, 3C11 terraceria",
+      "elemento": "eventos:1",
+      "antes": {
+        "dice": "todos sus caminos rurales"
+      },
+      "cambios": {
+        "dice": "más de la mitad"
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 10,
+      "quita": [
+        "mira_lev_m"
+      ],
+      "por": "crítico: 3C15 e2, 3C6 e11, 3C11 terraceria",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "dist_m": 230,
+        "azimut": -25,
+        "elevacion": 34,
+        "mira_lev_m": 35
+      },
+      "cambios": {
+        "mira": "terraceria.aldea",
+        "dist_m": 84,
+        "azimut": 110,
+        "elevacion": 34
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 8,
+      "quita": [],
+      "por": "escena floja terraceria: derrumbe más cerca y más vecinos caminando",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 90
+      },
+      "cambios": {
+        "dist_m": 50
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": null,
+      "quita": [],
+      "por": "escena floja terraceria: derrumbe más cerca y más vecinos caminando",
+      "elemento": "mundos.terraceria.terraceria",
+      "antes": {
+        "vecinos": 4,
+        "caminantes": 2
+      },
+      "cambios": {
+        "vecinos": 6,
+        "caminantes": 3
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "Corrección del crítico (aprobada): 3C12 escena 8 y 3C11 escena 9",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Quedaron incomunicadas 35,000 personas"
+      },
+      "cambios": {
+        "frase": "Quedaron incomunicadas unas 35,000 personas"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 9,
+      "quita": [
+        "mira_lev_m"
+      ],
+      "por": "Corrección del crítico (aprobada): 3C12 escena 8 y 3C11 escena 9",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 20,
+        "elevacion": 18,
+        "dist_m": 30,
+        "mira_lev_m": -18
+      },
+      "cambios": {
+        "azimut": -20,
+        "elevacion": 24,
+        "dist_m": 40
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico: faltas 3, 4, 5 y 7 (probadas)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "hundimiento"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: faltas 3, 4, 5 y 7 (probadas)",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          -90.944,
+          15.108
+        ],
+        "azimut": 8,
+        "elevacion": 60,
+        "dist_km": 300
+      },
+      "cambios": {
+        "mira": "mapa.gt01",
+        "azimut": 0,
+        "elevacion": 88,
+        "dist_km": 1100
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: faltas 3, 4, 5 y 7 (probadas)",
+      "elemento": "marcas:1",
+      "antes": {
+        "alto": 40
+      },
+      "cambios": {
+        "alto": 190
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico: faltas 3, 4, 5 y 7 (probadas)",
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 5.6
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 2,
+      "quita": [],
+      "por": "crítico: faltas 3, 4, 5 y 7 (probadas)",
+      "elemento": "cifras:1",
+      "antes": {
+        "dura": 3.5
+      },
+      "cambios": {
+        "dura": 4.0
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 5,
+      "quita": [],
+      "por": "crítico: faltas 3, 4, 5 y 7 (probadas)",
+      "elemento": "cifras:2",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 2.2
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "crítico: faltas 3, 4, 5 y 7 (probadas)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 %.\n\nEn Chimaltenango, todos sus caminos rurales son de terracería. En noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+        "instagram": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 %.\n\nEn Chimaltenango, todos sus caminos rurales son de terracería. En noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\n¿Cómo está tu departamento?\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+        "facebook": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 %.\n\nEn Chimaltenango, todos sus caminos rurales son de terracería. En noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+        "shorts": "Carreteras pavimentadas en Guatemala: el mapa por departamento\n\nCarreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 %.\n\nEn Chimaltenango, todos sus caminos rurales son de terracería. En noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 %.\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. En noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+        "instagram": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 %.\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. En noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\n¿Cómo está tu departamento?\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+        "facebook": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 %.\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. En noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+        "shorts": "Carreteras pavimentadas en Guatemala: el mapa por departamento\n\nCarreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 %.\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. En noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "elemento": "marcas:2",
+      "antes": {
+        "dice": "la lluvia dañó"
+      },
+      "cambios": {
+        "dice": "dañó 65"
+      },
+      "quita": [],
+      "por": "crítico falta 5: la marca de E7 entraba en el fundido mapa→terraceria con la voz más rápida"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "En Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.",
+        "final": "Caminos como el que la lluvia cortó en Quiché."
+      },
+      "cambios": {
+        "texto": "En Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.",
+        "final": "Caminos como el que la lluvia cortó en Quiché."
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección antes de la voz: cierre c1 (usuario), 3C14 resaltar esc. 6 dur 1.2, captions desde el guion final",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "En Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.",
+        "final": "Caminos como el que la lluvia cortó en Quiché."
+      },
+      "cambios": {
+        "texto": "En Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.",
+        "final": "Caminos como el que la lluvia cortó en Quiché."
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 6,
+      "quita": [],
+      "por": "corrección antes de la voz: cierre c1 (usuario), 3C14 resaltar esc. 6 dur 1.2, captions desde el guion final",
+      "elemento": "eventos:2",
+      "antes": {
+        "dur": 2.0
+      },
+      "cambios": {
+        "dur": 1.2
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "corrección antes de la voz: cierre c1 (usuario), 3C14 resaltar esc. 6 dur 1.2, captions desde el guion final",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 %.\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. En noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+        "instagram": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 %.\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. En noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\n¿Cómo está tu departamento?\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+        "facebook": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 %.\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. En noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+        "shorts": "Carreteras pavimentadas en Guatemala: el mapa por departamento\n\nCarreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 %.\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. En noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 % (DGC/CIV, 2018).\n\nEn noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+        "instagram": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 % (DGC/CIV, 2018).\n\n¿Cómo está tu departamento?\n\nEn noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+        "facebook": "Carreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 % (DGC/CIV, 2018).\n\nEn noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa",
+        "shorts": "Carreteras pavimentadas en Guatemala: el mapa por departamento\n\nCarreteras pavimentadas en Guatemala: Chimaltenango tiene el 20.88 % de su red vial con pavimento; el país, el 43.33 % (DGC/CIV, 2018).\n\nEn noviembre de 2014, la lluvia dañó 65 km de terracería entre Uspantán y Chicamán, Quiché, y unas 35,000 personas de 180 comunidades quedaron incomunicadas (Prensa Libre).\n\nEn Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.\n\nPorcentaje de la red vial pavimentada por departamento (DGC/CIV, Plan de Desarrollo Vial 2018):\nGuatemala: 82.24 %\nSacatepéquez: 77.49 %\nEl Progreso: 65.37 %\nJutiapa: 60.48 %\nEscuintla: 58.81 %\nRetalhuleu: 58.37 %\nQuetzaltenango: 53.61 %\nZacapa: 52.28 %\nSuchitepéquez: 51.26 %\nSanta Rosa: 48.45 %\nIzabal: 46.8 %\nChiquimula: 45.06 %\nSololá: 44.41 %\nSan Marcos: 37.67 %\nJalapa: 37.6 %\nPetén: 36.41 %\nHuehuetenango: 34.48 %\nQuiché: 33.63 %\nAlta Verapaz: 28.68 %\nBaja Verapaz: 27.15 %\nTotonicapán: 26.6 %\nChimaltenango: 20.88 %\n\n#Guatemala #carreteras #terraceria #Chimaltenango #mapa #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección antes de la voz: cierre c1 (usuario), 3C14 resaltar esc. 6 dur 1.2, captions desde el guion final",
+      "elemento": "camara:2",
+      "antes": {},
+      "cambios": {}
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "En Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.",
+        "final": "Caminos como el que la lluvia cortó en Quiché."
+      },
+      "cambios": {
+        "texto": "En Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.",
+        "final": "Caminos como el que la lluvia cortó en Quiché."
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 6,
+      "quita": [],
+      "por": "3C14: el resaltar de la escena 6 blanqueaba medio país; tinte del acento",
+      "elemento": "eventos:2",
+      "antes": {
+        "tinte": null,
+        "dur": 1.2
+      },
+      "cambios": {
+        "tinte": "acento",
+        "dur": 1.2
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen para M3D13, M3D4 y M3D5",
+      "elemento": "cifras:1",
+      "antes": {
+        "dice": "ninguno"
+      },
+      "cambios": {
+        "dice": "De los caminos rurales"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "quita": [],
+      "por": "VOZ±: margen para M3D13, M3D4 y M3D5",
+      "elemento": "marcas:2",
+      "antes": {
+        "dice": "dañó 65"
+      },
+      "cambios": {
+        "dice": "la lluvia dañó"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "VOZ±: margen para M3D13, M3D4 y M3D5",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "una de cada cuatro"
+      },
+      "cambios": {
+        "dice": "En el campo"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "quita": [],
+      "por": "VOZ± M3D4/M3D13: marca del esquema más corta, entra tras el fundido",
+      "elemento": "marcas:2",
+      "antes": {
+        "dice": "la lluvia dañó",
+        "texto": "Una terracería de montaña",
+        "sub": "Esquema · así sería"
+      },
+      "cambios": {
+        "dice": "dañó 65",
+        "texto": "Terracería de montaña",
+        "sub": "Esquema"
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-carreteras-pavimentadas-por-departamento",
+  "slug": "carreteras-pavimentadas-por-departamento",
+  "tema": "Carreteras de tierra: el porcentaje de la red vial de cada departamento que está pavimentada",
+  "fecha": "2026-12-21",
+  "paleta": "atitlan",
+  "musica": "atitlan-2",
+  "desde": null,
+  "modo": "relieve",
+  "motor": "three",
+  "duracion_s": 101.1,
+  "creditos_voz": 734.41
+}

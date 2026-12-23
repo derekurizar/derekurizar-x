@@ -32,6 +32,8 @@ import subprocess
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+import hashtags as HT  # noqa: E402  (V5h: la publicidad va antes de los hashtags)
 DIR = os.path.join(RAIZ, "design", "anuncios")
 PLANTILLAS_DIR = os.path.join(DIR, "plantillas")
 MARCAS_DIR = os.path.join(RAIZ, "ads")   # un folder por anunciante: marca.json (el anuncio) + empresa.md (la compañía)
@@ -866,7 +868,8 @@ def caption_con_publicidad(texto, nombre):
         out.append(ln)
     aviso = ("**Este video lleva un anuncio de %s.** Al publicarlo, activa en cada app la etiqueta de contenido de marca o "
              "colaboración pagada. La versión sin anuncio está en `sin_anuncio/`.\n" % nombre)
-    return aviso + "\n" + "\n".join(out)
+    # V5h (usuario, 2026-12-13): la línea de publicidad va antes de los hashtags, que siempre cierran el bloque
+    return aviso + "\n" + HT.arreglar_md("\n".join(out))
 
 
 def cmd_entregar(a):

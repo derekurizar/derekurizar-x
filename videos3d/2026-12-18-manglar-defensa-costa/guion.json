@@ -1,0 +1,3439 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "orilla",
+      "texto": "¿Por qué el manglar es la defensa de la costa de Guatemala?",
+      "titular": {
+        "kicker": "MANGLAR · COSTA DEL PACÍFICO",
+        "texto": "¿Por qué el manglar defiende la costa?",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": [
+            30.0,
+            -36.5
+          ],
+          "azimut": 90,
+          "elevacion": 14,
+          "dist_m": 48,
+          "fov": 60,
+          "mira_lev_m": 1.0
+        },
+        {
+          "mira": "franja.borde",
+          "azimut": 80,
+          "elevacion": 12,
+          "dist_m": 45,
+          "fov": 60,
+          "dice": "costa de Guatemala"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 6,
+          "tipo": "olamanglar",
+          "pieza": "franja",
+          "alto_inicial_m": 0.5,
+          "crestas": 2,
+          "sfx": "crecida"
+        }
+      ],
+      "fuente": "PNUD, UICN, INAB y CONAP",
+      "hechos": [
+        "guatemala-h23",
+        "mecanismo-h02"
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "orilla",
+      "texto": "¿Dónde se queda la fuerza de la ola? Entra al bosque y se apaga fila por fila, entre raíces como zancos.",
+      "camara": [
+        {
+          "mira": "franja.corte",
+          "azimut": 60,
+          "elevacion": 30,
+          "dist_m": 90
+        },
+        {
+          "mira": [
+            0.0,
+            13.0
+          ],
+          "dist_m": 100,
+          "azimut": 65,
+          "elevacion": 32,
+          "mira_lev_m": 0.6,
+          "dice": "se apaga fila por fila"
+        },
+        {
+          "dice": "entre raíces como zancos",
+          "mira": "franja.raices",
+          "azimut": 25,
+          "elevacion": 15,
+          "dist_m": 44
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.0,
+          "tipo": "olamanglar",
+          "pieza": "franja",
+          "alto_inicial_m": 0.5,
+          "abrir": 1,
+          "crestas": 1,
+          "sfx": "whoosh",
+          "dice": "Entra al bosque"
+        }
+      ],
+      "hechos": [
+        "mecanismo-h01",
+        "mecanismo-h14",
+        "visual-orilla-h09"
+      ],
+      "anotaciones": [
+        {
+          "dice": "entre raíces como zancos",
+          "tipo": "foco",
+          "sobre": "franja.raices",
+          "radio_m": 14
+        },
+        {
+          "dice": "entre raíces como zancos",
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "franja.raices",
+              "texto": "Raíces zancudas"
+            }
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Entra al bosque",
+          "lugar": "franja.borde",
+          "texto": "El manglar",
+          "sub": "el borde del bosque",
+          "hasta_dice": "entre raíces como zancos"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "criadero",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Bajo el agua del estero, esas raíces son un criadero.",
+      "camara": [
+        {
+          "mira": "estero.vista",
+          "azimut": 0,
+          "elevacion": 8,
+          "dist_m": 19,
+          "mira_lev_m": 1.5
+        },
+        {
+          "dice": "esas raíces son un criadero",
+          "mira": "estero.raices",
+          "azimut": 5,
+          "elevacion": 9,
+          "dist_m": 15,
+          "mira_lev_m": 1.5
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "esas raíces son un criadero",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "estero",
+          "nombre": "peces",
+          "de": 0,
+          "a": 1,
+          "sfx": "riser"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Bajo el agua del estero",
+          "lugar": "estero.vista",
+          "texto": "El estero",
+          "sub": "bajo el agua",
+          "hasta_dice": "esas raíces son un criadero"
+        }
+      ],
+      "hechos": [
+        "vida-h01",
+        "guatemala-h24"
+      ],
+      "anotaciones": [
+        {
+          "dice": "esas raíces son un criadero",
+          "tipo": "partes",
+          "cada_s": 1.4,
+          "de": [
+            {
+              "en": "estero.raices",
+              "texto": "Raíces sumergidas",
+              "hacia": "arriba-izq"
+            },
+            {
+              "en": "estero.peces",
+              "texto": "Peces chicos",
+              "hacia": "der"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "criadero",
+      "texto": "El camarón blanco entra del mar muy chiquito, crece entre las raíces y vuelve al mar.",
+      "camara": [
+        {
+          "dice": "entra del mar muy chiquito",
+          "mira": "estero.vista",
+          "azimut": -25,
+          "elevacion": 10,
+          "dist_m": 24,
+          "mira_lev_m": 1.5
+        },
+        {
+          "dice": "vuelve al mar",
+          "mira": "estero.vista",
+          "azimut": -25,
+          "elevacion": 11,
+          "dist_m": 23,
+          "mira_lev_m": 1.5
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "entra del mar muy chiquito",
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "estero",
+          "nombre": "camaron",
+          "de": 0,
+          "a": 0.45
+        },
+        {
+          "dice": "crece entre las raíces",
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "estero",
+          "nombre": "camaron",
+          "de": 0.45,
+          "a": 0.7
+        },
+        {
+          "dice": "vuelve al mar",
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "estero",
+          "nombre": "camaron",
+          "de": 0.7,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "entra del mar",
+          "lugar": "estero.boca",
+          "texto": "El mar",
+          "sub": "por la boca del estero",
+          "hasta_dice": "crece entre las raíces"
+        }
+      ],
+      "hechos": [
+        "vida-h14",
+        "vida-h06",
+        "vida-h07"
+      ],
+      "anotaciones": [
+        {
+          "dice": "crece entre las raíces",
+          "hasta_dice": "vuelve al mar",
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "estero.raices",
+              "texto": "Camarón blanco"
+            }
+          ]
+        },
+        {
+          "dice": "crece entre las raíces",
+          "hasta_dice": "vuelve al mar",
+          "tipo": "foco",
+          "sobre": "estero.raices",
+          "radio_m": 5
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "criadero",
+      "texto": "De esa cría vive la pesca artesanal del estero: cayuco, atarraya y trasmallo.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "estero.cayuco",
+          "azimut": 10,
+          "elevacion": 11,
+          "dist_m": 15
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la pesca artesanal del estero",
+          "dur": 3.5,
+          "tipo": "mover",
+          "actor": "pescador-barra",
+          "a": "estero.boca",
+          "sfx": "roce"
+        }
+      ],
+      "hechos": [
+        "vida-h11",
+        "guatemala-h24",
+        "visual-criadero-h02"
+      ],
+      "anotaciones": [
+        {
+          "dice": "cayuco",
+          "hasta_dice": "trasmallo",
+          "tipo": "foco",
+          "sobre": "estero.cayuco",
+          "radio_m": 4
+        },
+        {
+          "dice": "cayuco",
+          "hasta_dice": "trasmallo",
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "estero.cayuco",
+              "texto": "Cayuco"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Según el mapa forestal de 2012, en Guatemala hay 25,089 hectáreas de manglar: el 0.23 % del país.",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "hay 25,089 hectáreas de manglar",
+          "al": "fin",
+          "mira": [
+            -90.4,
+            13.7
+          ],
+          "dist_km": 640,
+          "azimut": 0,
+          "elevacion": 66
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "25,089 hectáreas",
+          "valor": "25,089 ha",
+          "rotulo": "de manglar en Guatemala",
+          "cifra": "guatemala-c01",
+          "disputa": true,
+          "fuente": "INAB-CONAP, mapa forestal 2012",
+          "hasta_dice": "el 0.23 % del país"
+        },
+        {
+          "dice": "el 0.23 % del país",
+          "valor": "0.23 %",
+          "rotulo": "del territorio",
+          "cifra": "guatemala-c02",
+          "fuente": "INAB-CONAP, mapa forestal 2012"
+        }
+      ],
+      "fuente": "INAB-CONAP, mapa de cobertura forestal 2012",
+      "hechos": [
+        "guatemala-h01",
+        "guatemala-h30"
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Casi todo está frente al Pacífico, de San Marcos a Jutiapa; en el Caribe, solo en Izabal.",
+      "camara": [
+        {
+          "mira": [
+            -90.4,
+            13.7
+          ],
+          "dist_km": 640,
+          "azimut": 0,
+          "elevacion": 66
+        },
+        {
+          "dice": "solo en Izabal",
+          "al": "fin",
+          "mira": [
+            -90.1,
+            14.1
+          ],
+          "dist_km": 875,
+          "azimut": 0,
+          "elevacion": 56
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Casi todo está frente al Pacífico",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "manglar-deptos",
+          "accion": "encender",
+          "unidades": [
+            "gt12",
+            "gt11",
+            "gt10",
+            "gt05",
+            "gt06",
+            "gt22"
+          ],
+          "sfx": "pulso"
+        },
+        {
+          "dice": "solo en Izabal",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "manglar-deptos",
+          "accion": "encender",
+          "unidades": [
+            "gt12",
+            "gt11",
+            "gt10",
+            "gt05",
+            "gt06",
+            "gt22",
+            "gt18"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "San Marcos",
+          "lugar": "manglar-deptos.gt12",
+          "texto": "San Marcos",
+          "hasta_dice": "solo en Izabal"
+        },
+        {
+          "dice": "Jutiapa",
+          "lugar": "manglar-deptos.gt22",
+          "texto": "Jutiapa",
+          "hasta_dice": "solo en Izabal"
+        },
+        {
+          "dice": "en el Caribe",
+          "lugar": "manglar-deptos.gt18",
+          "texto": "Izabal",
+          "sub": "Caribe",
+          "dura": 1.7
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "frente al Pacífico",
+          "valor": "90.73 %",
+          "rotulo": "del manglar, en el Pacífico",
+          "cifra": "guatemala-c05",
+          "fuente": "WWF e INAB",
+          "hasta_dice": "solo en Izabal"
+        }
+      ],
+      "fuente": "WWF e INAB",
+      "hechos": [
+        "guatemala-h04"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "tala",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Y se ha ido perdiendo: desde 1950 se fue la mitad, según el Fondo Mundial para la Naturaleza, o el 70 %, según The Nature Conservancy.",
+      "camara": [
+        {
+          "mira": "borde-talado.tocones",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 45
+        },
+        {
+          "mira": "borde-talado.tocones",
+          "azimut": 15,
+          "elevacion": 20,
+          "dist_m": 38,
+          "dice": "o el 70 %"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Y se ha ido perdiendo",
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "borde-talado",
+          "nombre": "talar",
+          "de": 0,
+          "a": 1,
+          "sfx": "crujido"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Y se ha ido perdiendo",
+          "lugar": "borde-talado.tocones",
+          "texto": "Un borde talado",
+          "sub": "esquema",
+          "hasta_dice": "se fue la mitad"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "se fue la mitad",
+          "valor": "50 %",
+          "rotulo": "perdido, según WWF",
+          "cifra": "guatemala-c06",
+          "disputa": true,
+          "fuente": "WWF",
+          "hasta_dice": "o el 70 %"
+        },
+        {
+          "dice": "o el 70 %",
+          "valor": "70 %",
+          "rotulo": "perdido, según The Nature Conservancy",
+          "cifra": "guatemala-c22",
+          "disputa": true,
+          "fuente": "The Nature Conservancy"
+        }
+      ],
+      "fuente": "WWF · The Nature Conservancy",
+      "hechos": [
+        "guatemala-h05",
+        "guatemala-h06",
+        "guatemala-h27"
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "tala",
+      "texto": "Unos vecinos sembraron mangle y el ganado se comió la siembra; en 2018 volvieron a sembrar, donde las vacas no llegan. ¿Y por qué importa cada árbol?",
+      "camara": [
+        {
+          "mira": "borde-talado.siembra",
+          "azimut": -20,
+          "elevacion": 20,
+          "dist_m": 18
+        },
+        {
+          "dice": "el ganado se comió la siembra",
+          "mira": "borde-talado.siembra",
+          "azimut": 10,
+          "elevacion": 36,
+          "dist_m": 34,
+          "para": true
+        },
+        {
+          "dice": "volvieron a sembrar",
+          "al": "fin",
+          "mira": [
+            15.5,
+            -0.8
+          ],
+          "dist_m": 62,
+          "azimut": 0,
+          "elevacion": 28,
+          "mira_lev_m": 0.3
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "unos vecinos sembraron mangle",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "borde-talado",
+          "nombre": "sembrar",
+          "de": 0,
+          "a": 1,
+          "sfx": "disco"
+        },
+        {
+          "dice": "el ganado se comió la siembra",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "borde-talado",
+          "nombre": "comer",
+          "de": 0,
+          "a": 1,
+          "sfx": "grave"
+        },
+        {
+          "dice": "volvieron a sembrar",
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "borde-talado",
+          "nombre": "resembrar",
+          "de": 0,
+          "a": 1,
+          "sfx": "hojas"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "en 2018",
+          "valor": "2018",
+          "rotulo": "la segunda siembra",
+          "cifra": "anio-2018",
+          "fuente": "Mongabay Latam"
+        }
+      ],
+      "fuente": "INAB",
+      "hechos": [
+        "guatemala-h28",
+        "guatemala-h27",
+        "visual-tala-h08"
+      ],
+      "marcas": [
+        {
+          "dice": "Unos vecinos sembraron mangle",
+          "lugar": "borde-talado.siembra",
+          "texto": "La siembra",
+          "sub": "propágulos de mangle",
+          "hasta_dice": "el ganado se comió la siembra"
+        },
+        {
+          "dice": "donde las vacas no llegan",
+          "lugar": [
+            15.5,
+            -0.8
+          ],
+          "texto": "La resiembra",
+          "sub": "lejos del potrero"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "el ganado se comió la siembra",
+          "hasta_dice": "en 2018",
+          "tipo": "partes",
+          "hacia": "der",
+          "de": [
+            {
+              "en": "borde-talado.potrero",
+              "texto": "El ganado"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "raices",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Porque cada raíz zancuda es un obstáculo: la ola choca, se rompe y pierde fuerza; en cien metros de manglar puede perder hasta el 66 % de su altura.",
+      "camara": [
+        {
+          "mira": "corte.rojo",
+          "azimut": -30,
+          "elevacion": 14,
+          "dist_m": 18
+        },
+        {
+          "dice": "la ola choca",
+          "mira": "corte.ola-entrada",
+          "azimut": -45,
+          "elevacion": 8,
+          "dist_m": 18
+        },
+        {
+          "dice": "en cien metros de manglar",
+          "al": "fin",
+          "mira": "corte.ola-100m",
+          "azimut": -30,
+          "elevacion": 15,
+          "dist_m": 30
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "es un obstáculo",
+          "dur": 8,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "ola",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal",
+          "sfx": "crecida"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "cada raíz zancuda",
+          "lugar": "corte.rojo",
+          "texto": "Mangle rojo",
+          "sub": "raíces zancudas",
+          "hasta_dice": "se rompe y pierde fuerza"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "hasta el 66 %",
+          "valor": "hasta 66 %",
+          "rotulo": "menos altura de la ola en cien metros de manglar",
+          "cifra": "mecanismo-c02",
+          "fuente": "McIvor et al., 2012",
+          "dura": 4.6
+        }
+      ],
+      "fuente": "McIvor et al. (The Nature Conservancy y Wetlands International), 2012",
+      "hechos": [
+        "mecanismo-h01",
+        "mecanismo-h02",
+        "mecanismo-h14",
+        "mecanismo-h18"
+      ],
+      "anotaciones": [
+        {
+          "dice": "cada raíz zancuda es un obstáculo",
+          "tipo": "foco",
+          "sobre": "corte.rojo",
+          "radio_m": 6,
+          "hasta_dice": "la ola choca",
+          "sfx": "foco"
+        },
+        {
+          "dice": "en cien metros de manglar",
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "corte.ola-entrada",
+              "texto": "La ola entra"
+            },
+            {
+              "en": "corte.ola-100m",
+              "texto": "La ola adentro",
+              "hacia": "arriba-der"
+            }
+          ]
+        },
+        {
+          "dice": "la ola choca",
+          "hasta_dice": "en cien metros de manglar",
+          "tipo": "flecha",
+          "de": "corte.ola-entrada",
+          "a": "corte.ola-100m",
+          "texto": "La ola"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "raices",
+      "texto": "Y el agua frenada suelta el lodo que traía: se asienta entre las raíces y el suelo sube, poco a poco.",
+      "camara": [
+        {
+          "mira": [
+            -4.2,
+            -4.8
+          ],
+          "azimut": -20,
+          "elevacion": 18,
+          "dist_m": 19,
+          "mira_lev_m": 0.1
+        },
+        {
+          "dice": "el suelo sube",
+          "al": "fin",
+          "mira": [
+            -4.2,
+            -4.8
+          ],
+          "azimut": -25,
+          "elevacion": 16,
+          "dist_m": 16,
+          "mira_lev_m": 0.1
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "suelta el lodo que traía",
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "lodo",
+          "de": 0,
+          "a": 1,
+          "sfx": "filtracion"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "se asienta entre las raíces",
+          "lugar": "corte.suelo",
+          "texto": "El lodo",
+          "sub": "se asienta"
+        }
+      ],
+      "hechos": [
+        "mecanismo-h07",
+        "mecanismo-h09",
+        "mecanismo-h10"
+      ],
+      "anotaciones": [
+        {
+          "dice": "el suelo sube",
+          "tipo": "foco",
+          "sobre": "corte.suelo",
+          "radio_m": 6
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "orilla",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Donde el manglar sigue en pie, la ola llega cansada. Cada árbol que cae le deja a la ola menos bosque que cruzar.",
+      "final": "Cada árbol que cae le deja a la ola menos bosque que cruzar.",
+      "camara": [
+        {
+          "mira": "franja.borde",
+          "azimut": 25,
+          "elevacion": 13,
+          "dist_m": 34,
+          "fov": 60
+        },
+        {
+          "dice": "Cada árbol que cae",
+          "mira": "franja.borde",
+          "azimut": 25,
+          "elevacion": 13,
+          "dist_m": 40,
+          "fov": 60
+        },
+        {
+          "al": "fin",
+          "mira": "franja.borde",
+          "azimut": 25,
+          "elevacion": 20,
+          "dist_m": 46,
+          "fov": 60
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Donde el manglar sigue en pie",
+          "dur": 6,
+          "tipo": "olamanglar",
+          "pieza": "franja",
+          "alto_inicial_m": 0.5,
+          "crestas": 2,
+          "desde": 0
+        },
+        {
+          "dice": "Cada árbol que cae",
+          "dur": 5,
+          "tipo": "olamanglar",
+          "pieza": "franja",
+          "alto_inicial_m": 0.4,
+          "crestas": 1,
+          "sfx": "ninguno",
+          "desde": 0
+        }
+      ],
+      "hechos": [
+        "guatemala-h23",
+        "mecanismo-h01"
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "La idea visual es una escena viva de costa a la luz del día: el agua, el verde del mangle y la ola que se apaga entre raíces se leen con sol y sombra. Por mundo: orilla, criadero y tala en `dia` (lugares de cerca, de hoy, con gente y agua; el segundo mejor sería `contorno`, pero contorno es para un tiempo que ya no existe y aquí todo pasa hoy); raices en `plano` (un mecanismo en corte: la línea clara sobre azul hace leer el nivel de la marea, la cota de la ola y las capas de lodo que suben; `dia` sería el segundo, pero sus sombras mezclan raíz, agua y lodo en un corte); mapa en `color` (geografía de día, dónde queda cada costa; el segundo sería `diorama`, pero ese mundo usa una pieza a medida —la franja de manglar— y `mapear`, que Blender no dibuja).",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "contorno"
+    ],
+    "propuesta_por_mundo": {
+      "orilla": "dia",
+      "raices": "plano",
+      "criadero": "dia",
+      "mapa": "color",
+      "tala": "dia"
+    },
+    "elegido_por_usuario": true,
+    "nota": "«dia» llega fijado en la directiva del modo GUION, junto con el gancho que eligió el usuario (g1); si no fue elección del usuario, se compara en estilos/ (C3D1)."
+  },
+  "idea_visual": "Una ola que entra a un bosque de raíces zancudas y sale del otro lado convertida en un chapoteo: el manglar es un muro vivo que frena el mar, atrapa el lodo y esconde a las crías bajo el agua.",
+  "protagonista": "franja",
+  "mundos": {
+    "orilla": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-costa",
+      "piezas": [
+        {
+          "id": "franja",
+          "tipo": "manglarcosta",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "ancho_franja_m": 100,
+          "ancho_estero_m": 45,
+          "densidad_raices": 0.75,
+          "aldea": true,
+          "redes": true,
+          "pescadores": 6,
+          "vecinos": 3,
+          "cayucos": 3,
+          "lanchas_mar": 3,
+          "marea": 0.62,
+          "oleaje": 0,
+          "abrir": 0,
+          "boca": true,
+          "personajes": true,
+          "semilla": 1,
+          "lectura": 1
+        },
+        {
+          "id": "cayuco-estero",
+          "tipo": "actor",
+          "objeto": "cayuco",
+          "lugar": "franja.estero",
+          "rumbo": 20,
+          "pose": "remar"
+        },
+        {
+          "id": "pescador-muelle",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "lugar": "franja.muelle",
+          "pose": "cargar",
+          "tamano": 1.4
+        },
+        {
+          "id": "pescador-aldea",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "lugar": "franja.aldea",
+          "pose": "hablar",
+          "tamano": 1.4
+        },
+        {
+          "id": "vecina-aldea",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "franja.aldea",
+          "lado_m": 3,
+          "pose": "caminar",
+          "tamano": 1.4
+        },
+        {
+          "id": "perro-aldea",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "franja.playa",
+          "pose": "caminar"
+        },
+        {
+          "id": "nino-aldea",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "franja.aldea",
+          "lado_m": -4,
+          "pose": "caminar",
+          "tamano": 1.4
+        },
+        {
+          "id": "gallina-aldea",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "franja.aldea",
+          "lado_m": 5,
+          "pose": "comer",
+          "tamano": 1.4
+        },
+        {
+          "id": "pescador-red",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "lugar": "franja.muelle",
+          "lado_m": 3,
+          "pose": "cuclillas",
+          "tamano": 1.4
+        }
+      ],
+      "protagonista": "franja",
+      "notas": "La franja (manglarcosta, b1) trae el mar, la barra con la aldea, el estero con cayucos y el mangle rojo; la ola (olamanglar, b2) cruza el estero y rompe fila por fila entre las raíces. Ola chica (< 70 cm, mecanismo-h01): nada de tsunami. El cierre vuelve aquí.",
+      "escena": {
+        "que_pasa": "en la costa del Pacífico el mar rompe en la playa de una barra de arena con casas dispersas; detrás corre el estero y, en su otra orilla, el manglar: la ola chica que cruza el estero entra entre las raíces zancudas y se apaga tramo a tramo; los pescadores reman en cayuco y tienden sus redes",
+        "quien": "pescadores artesanales: uno rema un cayuco por el estero, otro carga su red en el muelle; una vecina camina por la barra",
+        "con_que": "cayucos de madera en el estero, lanchas de fibra con motor varadas del lado del mar, trasmallo y redes tendidas",
+        "se_mueve": "la ola que cruza el estero y se apaga entre las raíces, los cayucos que reman y se mecen, los flotadores del trasmallo, la rompiente del mar, el pescador que carga la red, la vecina que camina",
+        "sostiene": [
+          {
+            "que": "mar, playa de arena oscura y barra con casas; el estero detrás y el manglar en la orilla del canal",
+            "hecho": "visual-orilla-h01"
+          },
+          {
+            "que": "la misma disposición en otro lugar de la costa",
+            "hecho": "visual-orilla-h02"
+          },
+          {
+            "que": "el borde del manglar en tramos densos con huecos",
+            "hecho": "visual-orilla-h03"
+          },
+          {
+            "que": "playa de arena negra volcánica con manglar cercano",
+            "hecho": "visual-orilla-h04"
+          },
+          {
+            "que": "pesca de estero con atarraya y trasmallo",
+            "hecho": "visual-orilla-h05"
+          },
+          {
+            "que": "cayuco de madera sin motor en el estero",
+            "hecho": "visual-orilla-h06"
+          },
+          {
+            "que": "lanchas de fibra con motor del lado del mar",
+            "hecho": "visual-orilla-h07"
+          },
+          {
+            "que": "casas aisladas y dispersas",
+            "hecho": "visual-orilla-h08"
+          },
+          {
+            "que": "ola chica que pierde altura en el bosque de raíces",
+            "hecho": "visual-orilla-h09"
+          },
+          {
+            "que": "mangle rojo al borde del agua con raíces zancudas",
+            "hecho": "mecanismo-h12"
+          },
+          {
+            "que": "el manglar como barrera natural de las comunidades costeras",
+            "hecho": "guatemala-h23"
+          },
+          {
+            "que": "los materiales y la forma de las casas",
+            "generico": true
+          },
+          {
+            "que": "el perro de la barra",
+            "generico": true
+          },
+          {
+            "que": "el niño y las gallinas de la barra",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "criadero": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-costa",
+      "piezas": [
+        {
+          "id": "estero",
+          "tipo": "manglarcriadero",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "peces": 0,
+          "camaron": 0,
+          "superficie": true,
+          "pescadores": 3,
+          "n_peces": 22,
+          "n_camarones": 26,
+          "lancha": true,
+          "trasmallo": true,
+          "casas": 4,
+          "flecha": true,
+          "personajes": true,
+          "semilla": 1,
+          "camaron_escala": 3,
+          "frente": "agua"
+        },
+        {
+          "id": "pescador-barra",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "pose": "caminar",
+          "tamano": 1.4,
+          "desde": "estero.barra",
+          "hacia": "estero.boca"
+        },
+        {
+          "id": "pescador-orilla",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "lugar": "estero.manglar",
+          "pose": "cuclillas",
+          "tamano": 1.4
+        },
+        {
+          "id": "perro-barra",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "estero.barra",
+          "lado_m": 2,
+          "pose": "caminar"
+        },
+        {
+          "id": "vecina-barra",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "estero.barra",
+          "lado_m": 3,
+          "pose": "hablar",
+          "tamano": 1.4
+        },
+        {
+          "id": "nino-barra",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "estero.barra",
+          "lado_m": 5,
+          "pose": "caminar",
+          "tamano": 1.4
+        },
+        {
+          "id": "gallina-barra",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "estero.barra",
+          "lado_m": 1.5,
+          "pose": "comer",
+          "tamano": 1.4
+        }
+      ],
+      "protagonista": "estero",
+      "notas": "La vista partida del estero (manglarcriadero, b4): abajo las raíces con peces y camarones, arriba los pescadores. Las fases peces y camaron se mueven con la voz.",
+      "escena": {
+        "que_pasa": "bajo el agua turbia del estero, entre las raíces sumergidas del mangle, peces juveniles se resguardan y las poslarvas de camarón que entran del mar por la boca crecen y luego salen; arriba, los pescadores trabajan en cayuco con el trasmallo",
+        "quien": "pescadores artesanales en cayuco (dos o más) y, bajo el agua, peces y camarones",
+        "con_que": "cayuco de madera a remo y trasmallo; una lancha de fibra con motor solo afuera, en el mar",
+        "se_mueve": "los peces que pasan del canal al raicero, los camarones que entran por la boca, crecen y salen (flecha de esquema), el cayuco que se mece, las boyas del trasmallo, los haces de luz",
+        "sostiene": [
+          {
+            "que": "estero poco hondo, de agua turbia, con su boca al mar",
+            "hecho": "visual-criadero-h07"
+          },
+          {
+            "que": "las larvas entran del mar y se alojan entre las raíces; crecen y salen",
+            "hecho": "visual-criadero-h04"
+          },
+          {
+            "que": "peces que salen al raicero a comer",
+            "hecho": "visual-criadero-h05"
+          },
+          {
+            "que": "poslarvas diminutas",
+            "hecho": "visual-criadero-h06"
+          },
+          {
+            "que": "pescador en embarcación de madera a remo",
+            "hecho": "visual-criadero-h01"
+          },
+          {
+            "que": "atarraya y trasmallo en el estero",
+            "hecho": "visual-criadero-h02"
+          },
+          {
+            "que": "lancha de fibra con motor solo en el mar",
+            "hecho": "visual-criadero-h08"
+          },
+          {
+            "que": "el manglar como criadero donde los peces hacen su alevinaje",
+            "hecho": "vida-h01"
+          },
+          {
+            "que": "el camarón blanco entra de poslarva, crece en el estero y sale al mar",
+            "hecho": "vida-h14"
+          },
+          {
+            "que": "las especies y cuántos peces y camarones se ven",
+            "generico": true
+          },
+          {
+            "que": "las casas de la barra",
+            "generico": true
+          },
+          {
+            "que": "la vecina, el niño, el perro y la gallina de la barra",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "exageracion": 5.0,
+      "sonido": "ninguno",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "manglar-deptos",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 0.0,
+            "gt02": 0.0,
+            "gt03": 0.0,
+            "gt04": 0.0,
+            "gt05": 1.0,
+            "gt06": 1.0,
+            "gt07": 0.0,
+            "gt08": 0.0,
+            "gt09": 0.0,
+            "gt10": 1.0,
+            "gt11": 1.0,
+            "gt12": 1.0,
+            "gt13": 0.0,
+            "gt14": 0.0,
+            "gt15": 0.0,
+            "gt16": 0.0,
+            "gt17": 0.0,
+            "gt18": 1.0,
+            "gt19": 0.0,
+            "gt20": 0.0,
+            "gt21": 0.0,
+            "gt22": 1.0
+          }
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        }
+      ],
+      "protagonista": "manglar-deptos",
+      "mapa_razon": "El manglar de Guatemala es una franja que corre por toda la costa del Pacífico, de San Marcos a Jutiapa, y un pedazo de Izabal en el Caribe: el reparto entre las dos costas se entiende viendo el país desde arriba, no de cerca.",
+      "notas": "Sin geodato verificado de los polígonos de manglar en el TRABAJO, la pieza manglarmapa no se usa: el mapa de departamentos (mapadato) enciende los siete con manglar según guatemala-h04 (San Marcos, Retalhuleu, Suchitepéquez, Escuintla, Santa Rosa, Jutiapa e Izabal); los valores 1/0 solo dicen «tiene manglar», no se leen en pantalla."
+    },
+    "tala": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-costa",
+      "piezas": [
+        {
+          "id": "borde-talado",
+          "tipo": "manglartala",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "ancho_claro": 20,
+          "manchones": 6,
+          "propagulos": 12,
+          "gente": 4,
+          "ganado": 4,
+          "talar": 0,
+          "sembrar": 0,
+          "comer": 0,
+          "personajes": true,
+          "casas": true,
+          "semilla": 1,
+          "resembrar": 0,
+          "resiembra_lado": 1
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": "borde-talado.potrero",
+          "pose": "comer"
+        },
+        {
+          "id": "vaca-2",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": "borde-talado.potrero",
+          "lado_m": 4,
+          "pose": "caminar"
+        },
+        {
+          "id": "vecino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "borde-talado.tranquera",
+          "pose": "gesticular",
+          "tamano": 1.4
+        },
+        {
+          "id": "cayuco-tala",
+          "tipo": "actor",
+          "objeto": "cayuco",
+          "lugar": "borde-talado.estero",
+          "rumbo": 0,
+          "pose": "remar"
+        },
+        {
+          "id": "perro-tala",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "borde-talado.tranquera",
+          "lado_m": 3,
+          "pose": "echado"
+        },
+        {
+          "id": "gallina-tala",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "borde-talado.tranquera",
+          "lado_m": -3,
+          "pose": "comer",
+          "tamano": 1.4
+        }
+      ],
+      "protagonista": "borde-talado",
+      "notas": "El borde del manglar (manglartala, b5/b7): talar, sembrar, comer y resembrar se mueven con la voz (evento fase). El ganado aparece solo porque se comió la primera siembra (guatemala-h28), nunca como causa de la pérdida. La resiembra de 2018 va en la otra zona de la pieza (borde-talado.resiembra), donde el ganado no llega; la primera siembra, ya comida, no cambia.",
+      "escena": {
+        "que_pasa": "en el borde de un manglar de la costa sur quedó un claro talado con tocones; vecinos agricultores de una mesa local siembran propágulos de mangle parados en el lodo, en manchones; el ganado entra por la tranquera y se come la siembra; luego se vuelve a sembrar en otra parte, donde el ganado no llega",
+        "quien": "vecinos agricultores que siembran (dos o más) y el ganado",
+        "con_que": "propágulos de mangle rojo clavados a mano en el lodo",
+        "se_mueve": "los árboles del claro que caen y dejan tocones, los vecinos que se acuclillan y clavan propágulos en manchones, las vacas que entran y se comen la siembra, y la segunda siembra que brota en otra zona, lejos del potrero",
+        "sostiene": [
+          {
+            "que": "un claro talado en el borde del manglar, con el bosque a los lados",
+            "hecho": "visual-tala-h01"
+          },
+          {
+            "que": "troncos cortados como resultado de la tala, sin cuadrilla",
+            "hecho": "visual-tala-h02"
+          },
+          {
+            "que": "restos de tala que flotan",
+            "hecho": "visual-tala-h03"
+          },
+          {
+            "que": "propágulos insertados en el lodo por manos que bajan",
+            "hecho": "visual-tala-h04"
+          },
+          {
+            "que": "la siembra en manchones de 10 a 15 propágulos separados 5 m",
+            "hecho": "visual-tala-h05"
+          },
+          {
+            "que": "propágulos clavados parados",
+            "hecho": "visual-tala-h06"
+          },
+          {
+            "que": "las reses que se comen y pisotean la primera siembra",
+            "hecho": "visual-tala-h07"
+          },
+          {
+            "que": "la resiembra de 2018 en otra zona donde el ganado no llega",
+            "hecho": "visual-tala-h08"
+          },
+          {
+            "que": "vecinos agricultores de la mesa local como quienes siembran",
+            "hecho": "visual-tala-h09"
+          },
+          {
+            "que": "las casas y el potrero alrededor",
+            "generico": true
+          },
+          {
+            "que": "el perro y la gallina de la tranquera",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "raices": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "plano",
+      "suelo": "liso",
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      },
+      "sonido": "ninguno",
+      "piezas": [
+        {
+          "id": "corte",
+          "tipo": "manglarcorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 60,
+          "alto_m": 9,
+          "marea": 0.75,
+          "ola": 0,
+          "lodo": 0,
+          "peces": 14,
+          "semilla": 3,
+          "contraste": 1,
+          "ola_alto": 3,
+          "hondo_m": 14,
+          "fondo": true
+        },
+        {
+          "id": "arbol-tierra",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "corte.tierra",
+          "lado_m": 5
+        },
+        {
+          "id": "casa-tierra",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "corte.tierra",
+          "lado_m": -5,
+          "rumbo": 270
+        },
+        {
+          "id": "vaca-tierra",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": "corte.tierra",
+          "lado_m": -2.5,
+          "pose": "comer"
+        },
+        {
+          "id": "vecino-tierra",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "corte.tierra",
+          "lado_m": 1.5,
+          "pose": "hablar",
+          "tamano": 1.4
+        },
+        {
+          "id": "vecino-tierra-2",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "corte.tierra",
+          "lado_m": 3,
+          "pose": "gesticular",
+          "tamano": 1.4
+        }
+      ],
+      "protagonista": "corte",
+      "notas": "Corte de perfil genérico (esquema, no a escala): la ola entra desde el mar, pierde altura pareja tramo a tramo contra las raíces y el lodo se asienta. Capas de plano: todas (curvas, batimetría y retícula), pedido de la sesión.",
+      "escena": {
+        "que_pasa": "corte de perfil del borde de un manglar, del mar a tierra firme: la ola entra en agua somera, choca con las raíces zancudas del mangle rojo y pierde altura pareja, tramo a tramo; el agua frenada suelta el lodo, que se asienta entre las raíces y sube el suelo",
+        "quien": "nadie en el manglar; en la tierra firme del fondo, dos vecinos que conversan junto a su casa y su vaca (genéricos)",
+        "con_que": "nada: raíces, agua y lodo",
+        "se_mueve": "la ola que baja de altura tramo a tramo y salpica en las raíces, las partículas de lodo que caen y se asientan, la capa nueva del suelo, los peces chicos entre las raíces",
+        "ilustrativa": "es un mecanismo genérico en corte (esquema): no es un manglar concreto y la escala está exagerada",
+        "sostiene": [
+          {
+            "que": "raíces zancudas del mangle rojo en arco hasta el lodo",
+            "hecho": "visual-raices-h01"
+          },
+          {
+            "que": "neumatóforos del mangle negro como lápices cortos",
+            "hecho": "visual-raices-h02"
+          },
+          {
+            "que": "mangle blanco de tronco limpio",
+            "hecho": "visual-raices-h03"
+          },
+          {
+            "que": "propágulo del mangle rojo colgando",
+            "hecho": "visual-raices-h04"
+          },
+          {
+            "que": "lodo fino que se asienta entre las raíces y el suelo que sube, exagerado",
+            "hecho": "visual-raices-h05"
+          },
+          {
+            "que": "costra genérica en las raíces y peces pequeños escondidos",
+            "hecho": "visual-raices-h06"
+          },
+          {
+            "que": "la ola pierde hasta 66 % de su altura en 100 m",
+            "hecho": "mecanismo-h01"
+          },
+          {
+            "que": "las raíces aéreas frenan el oleaje en aguas someras",
+            "hecho": "mecanismo-h02"
+          },
+          {
+            "que": "rojo con raíces zancudas en el borde",
+            "hecho": "mecanismo-h18"
+          },
+          {
+            "que": "las raíces aéreas atrapan sedimentos y sube el suelo",
+            "hecho": "mecanismo-h07"
+          },
+          {
+            "que": "el orden de las franjas de mangle tierra adentro",
+            "generico": true
+          },
+          {
+            "que": "la casa, el árbol, la vaca y los dos vecinos de la tierra firme",
+            "generico": true
+          }
+        ]
+      }
+    }
+  },
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g1",
+    "familia": "ruptura",
+    "elegido_por": "usuario",
+    "respuesta": {
+      "dato": "mecanismo-c02",
+      "texto": "Porque cada raíz zancuda es un obstáculo: la ola choca, se rompe y pierde fuerza; en cien metros de manglar puede perder hasta el 66 % de su altura.",
+      "pista_en": 2,
+      "pago_en": 10
+    }
+  },
+  "narracion": "¿Por qué el manglar es la defensa de la costa de Guatemala? ¿Dónde se queda la fuerza de la ola? Entra al bosque y se apaga fila por fila, entre raíces como zancos. Bajo el agua del estero, esas raíces son un criadero. El camarón blanco entra del mar muy chiquito, crece entre las raíces y vuelve al mar. De esa cría vive la pesca artesanal del estero: cayuco, atarraya y trasmallo. Según el mapa forestal de 2012, en Guatemala hay 25,089 hectáreas de manglar: el 0.23 % del país. Casi todo está frente al Pacífico, de San Marcos a Jutiapa; en el Caribe, solo en Izabal. Y se ha ido perdiendo: desde 1950 se fue la mitad, según el Fondo Mundial para la Naturaleza, o el 70 %, según The Nature Conservancy. Unos vecinos sembraron mangle y el ganado se comió la siembra; en 2018 volvieron a sembrar, donde las vacas no llegan. ¿Y por qué importa cada árbol? Porque cada raíz zancuda es un obstáculo: la ola choca, se rompe y pierde fuerza; en cien metros de manglar puede perder hasta el 66 % de su altura. Y el agua frenada suelta el lodo que traía: se asienta entre las raíces y el suelo sube, poco a poco. Donde el manglar sigue en pie, la ola llega cansada. Cada árbol que cae le deja a la ola menos bosque que cruzar.",
+  "segundo_golpe_alt": "Antes del bosque, la ola llega entera; adentro, se apaga fila por fila.",
+  "no_afirmar": [
+    "que el manglar proteja las casas de la barra: en la maqueta la aldea queda del lado del mar y la ola llega al bosque después de cruzar el estero",
+    "olas de tormenta, marejada o tsunami: las olas medidas son de menos de 70 cm",
+    "que la ola pierda más altura en el borde que adentro: baja pareja, tramo a tramo",
+    "el ganado como causa de la pérdida del manglar: aparece solo porque se comió la primera siembra",
+    "que la resiembra de 2018 fuera en el mismo sitio que la primera",
+    "cuántos peces o camarones hay, ni sus especies: los animales ilustran",
+    "que el ciclo y los tamaños del camarón se midieran en Guatemala",
+    "que la aldea, el estero o el borde talado sean Las Lisas, Monterrico, Iztapa o Tiquisate: son esquemas",
+    "una sola cifra de pérdida: siempre el 50 % según WWF y el 70 % según The Nature Conservancy",
+    "materiales de las casas, del cayuco o las herramientas de la siembra",
+    "la superficie de manglar como cifra única: es la del mapa forestal de 2012"
+  ],
+  "caption": {
+    "tiktok": "Manglar Guatemala: ¿por qué un bosque de raíces defiende la costa? La ola choca con las raíces zancudas y pierde fuerza, y bajo el agua del estero esas raíces son un criadero.\n\nCada árbol que cae le deja a la ola menos bosque que cruzar.\n\n#Guatemala #manglar #costa #naturaleza",
+    "instagram": "Manglar Guatemala: el bosque con los pies en el agua.\n\nCada raíz zancuda frena la ola: en 100 m de manglar puede perder hasta el 66 % de su altura. Bajo el agua, el estero es un criadero de camarones y peces.\n\nSegún el mapa forestal de 2012, en Guatemala hay 25,089 hectáreas de manglar; casi todo frente al Pacífico.\n\nCada árbol que cae le deja a la ola menos bosque que cruzar.\n\n#Guatemala #manglar #costasur #naturaleza #medioambiente",
+    "facebook": "¿Por qué el manglar es la defensa de la costa de Guatemala?\n\nCada raíz zancuda es un obstáculo: en 100 m de manglar la ola puede perder hasta el 66 % de su altura. Y desde 1950 se perdió la mitad del manglar, según WWF, o el 70 %, según The Nature Conservancy.\n\nCada árbol que cae le deja a la ola menos bosque que cruzar.\n\n#Guatemala #manglar #costasur",
+    "shorts": "¿Por qué el manglar defiende la costa de Guatemala?\nCada árbol que cae le deja a la ola menos bosque que cruzar.\n#Guatemala #manglar #Shorts"
+  },
+  "palabra_clave": "manglar Guatemala",
+  "portada_t": 0.6,
+  "ajustes": [
+    {
+      "fecha": "2026-12-18",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico: 3C5 esc. 6 (mapa neutro con la superficie; el encendido pasa a la 7) y 3C12 esc. 9 (fuente de anio-2018 = Mongabay Latam)",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "hay 25,089 hectáreas de manglar",
+        "dur": 1.6,
+        "tipo": "mapear",
+        "pieza": "manglar-deptos",
+        "accion": "encender",
+        "unidades": [
+          "gt12",
+          "gt11",
+          "gt10",
+          "gt05",
+          "gt06",
+          "gt22",
+          "gt18"
+        ],
+        "sfx": "pulso"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico: 3C5 esc. 6 (mapa neutro con la superficie; el encendido pasa a la 7) y 3C12 esc. 9 (fuente de anio-2018 = Mongabay Latam)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "pulso"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico: 3C5 esc. 6 (mapa neutro con la superficie; el encendido pasa a la 7) y 3C12 esc. 9 (fuente de anio-2018 = Mongabay Latam)",
+      "elemento": "cifras:0",
+      "antes": {
+        "fuente": "INAB"
+      },
+      "cambios": {
+        "fuente": "Mongabay Latam"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [
+        "al"
+      ],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": null,
+        "mira": [
+          0.0,
+          13.0
+        ],
+        "azimut": 50,
+        "elevacion": 36,
+        "dist_m": 125,
+        "al": "fin"
+      },
+      "cambios": {
+        "dice": "se apaga fila por fila",
+        "mira": [
+          0.0,
+          13.0
+        ],
+        "azimut": 50,
+        "elevacion": 32,
+        "dist_m": 100
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "camara:2",
+      "antes": null,
+      "cambios": {
+        "dice": "entre raíces como zancos",
+        "mira": "franja.raices",
+        "azimut": 25,
+        "elevacion": 12,
+        "dist_m": 32
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [
+        "t"
+      ],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": null,
+        "dur": 5,
+        "t": 0.3
+      },
+      "cambios": {
+        "dice": "Entra al bosque",
+        "dur": 3.2
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "marcas:0",
+      "antes": null,
+      "cambios": {
+        "dice": "Entra al bosque",
+        "lugar": "franja.borde",
+        "texto": "El manglar",
+        "sub": "el borde del bosque",
+        "hasta_dice": "entre raíces como zancos"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "anotaciones:1",
+      "antes": null,
+      "cambios": {
+        "dice": "entre raíces como zancos",
+        "tipo": "partes",
+        "de": [
+          {
+            "en": "franja.raices",
+            "texto": "Raíces zancudas"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 24
+      },
+      "cambios": {
+        "dist_m": 21
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 18
+      },
+      "cambios": {
+        "dist_m": 15
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "dice": "esas raíces son un criadero",
+        "tipo": "partes",
+        "cada_s": 1.0,
+        "de": [
+          {
+            "en": "estero.raices",
+            "texto": "Raíces sumergidas"
+          },
+          {
+            "en": "estero.peces",
+            "texto": "Peces chicos",
+            "hacia": "arriba-der"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 4,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "dice": "crece entre las raíces",
+        "hasta_dice": "vuelve al mar",
+        "tipo": "partes",
+        "de": [
+          {
+            "en": "estero.raices",
+            "texto": "Camarón blanco"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 5,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "anotaciones:1",
+      "antes": null,
+      "cambios": {
+        "dice": "cayuco",
+        "hasta_dice": "trasmallo",
+        "tipo": "partes",
+        "de": [
+          {
+            "en": "estero.cayuco",
+            "texto": "Cayuco"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 4,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "anotaciones:1",
+      "antes": null,
+      "cambios": {
+        "dice": "crece entre las raíces",
+        "hasta_dice": "vuelve al mar",
+        "tipo": "foco",
+        "sobre": "estero.raices",
+        "radio_m": 5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "disco"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "grave"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "eventos:2",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "riser"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "marcas:0",
+      "antes": null,
+      "cambios": {
+        "dice": "Unos vecinos sembraron mangle",
+        "lugar": "borde-talado.siembra",
+        "texto": "La siembra",
+        "sub": "propágulos de mangle",
+        "hasta_dice": "el ganado se comió la siembra"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "dice": "el ganado se comió la siembra",
+        "hasta_dice": "en 2018",
+        "tipo": "partes",
+        "hacia": "der",
+        "de": [
+          {
+            "en": "borde-talado.potrero",
+            "texto": "El ganado"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "marcas:1",
+      "antes": null,
+      "cambios": {
+        "dice": "donde las vacas no llegan",
+        "lugar": [
+          15.5,
+          -0.8
+        ],
+        "texto": "La resiembra",
+        "sub": "lejos del potrero"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 30,
+        "azimut": 0,
+        "elevacion": 10
+      },
+      "cambios": {
+        "dist_m": 30,
+        "azimut": -30,
+        "elevacion": 18
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 37,
+        "azimut": 0,
+        "elevacion": 8
+      },
+      "cambios": {
+        "dist_m": 32,
+        "azimut": -30,
+        "elevacion": 18
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 40,
+        "azimut": 0,
+        "elevacion": 10
+      },
+      "cambios": {
+        "dist_m": 34,
+        "azimut": -30,
+        "elevacion": 18
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "anotaciones:2",
+      "antes": null,
+      "cambios": {
+        "dice": "la ola choca",
+        "hasta_dice": "en cien metros de manglar",
+        "tipo": "flecha",
+        "de": "corte.ola-entrada",
+        "a": "corte.ola-100m",
+        "texto": "La ola"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 10,
+        "elevacion": 12,
+        "dist_m": 24
+      },
+      "cambios": {
+        "azimut": -20,
+        "elevacion": 18,
+        "dist_m": 22
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": -10,
+        "elevacion": 16,
+        "dist_m": 20
+      },
+      "cambios": {
+        "azimut": -25,
+        "elevacion": 22,
+        "dist_m": 18
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: crítico (orilla, criadero, tala, raices): cámara más cerca, partes nombradas señaladas, sonido de la siembra",
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": "en cien metros de manglar"
+      },
+      "cambios": {
+        "hasta_dice": "se rompe y pierde fuerza"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "enriquecer: rótulos del criadero sin encimarse",
+      "elemento": "anotaciones:0",
+      "antes": {
+        "cada_s": 1.0,
+        "de": [
+          {
+            "en": "estero.raices",
+            "texto": "Raíces sumergidas"
+          },
+          {
+            "en": "estero.peces",
+            "texto": "Peces chicos",
+            "hacia": "arriba-der"
+          }
+        ]
+      },
+      "cambios": {
+        "cada_s": 1.4,
+        "de": [
+          {
+            "en": "estero.raices",
+            "texto": "Raíces sumergidas",
+            "hacia": "izq"
+          },
+          {
+            "en": "estero.peces",
+            "texto": "Peces chicos",
+            "hacia": "der"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "enriquecer: rótulos del criadero sin encimarse",
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": null
+      },
+      "cambios": {
+        "hasta_dice": "esas raíces son un criadero"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer: el lodo que se asienta suena (silencio de 14.6 s)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "filtracion"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: módulos del constructor (manglarcosta lectura, manglarcriadero camaron_escala y frente lodo, manglarcorte ola_alto, hondo y fondo)",
+      "elemento": "mundos.orilla.franja",
+      "antes": {
+        "lectura": null
+      },
+      "cambios": {
+        "lectura": 1
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: módulos del constructor (manglarcosta lectura, manglarcriadero camaron_escala y frente lodo, manglarcorte ola_alto, hondo y fondo)",
+      "elemento": "mundos.criadero.estero",
+      "antes": {
+        "camaron_escala": null,
+        "frente": null
+      },
+      "cambios": {
+        "camaron_escala": 2.5,
+        "frente": "lodo"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: módulos del constructor (manglarcosta lectura, manglarcriadero camaron_escala y frente lodo, manglarcorte ola_alto, hondo y fondo)",
+      "elemento": "mundos.raices.corte",
+      "antes": {
+        "ola_alto": null,
+        "hondo_m": null,
+        "fondo": null
+      },
+      "cambios": {
+        "ola_alto": 2.2,
+        "hondo_m": 16,
+        "fondo": true
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "elemento": "mundos.raices.corte",
+      "antes": {
+        "hondo_m": 16
+      },
+      "cambios": {
+        "hondo_m": 5
+      },
+      "quita": [],
+      "por": "enriquecer: el bloque hondo dejaba la mitad baja del cuadro vacía (ocupación 64 %)"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 esc 3-4/7/9, 3C12 captions",
+      "elemento": "camara:0",
+      "antes": {
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 esc 3-4/7/9, 3C12 captions",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 4,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 esc 3-4/7/9, 3C12 captions",
+      "elemento": "camara:0",
+      "antes": {
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 4,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 esc 3-4/7/9, 3C12 captions",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 esc 3-4/7/9, 3C12 captions",
+      "elemento": "marcas:2",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 1.2
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 esc 3-4/7/9, 3C12 captions",
+      "elemento": "eventos:2",
+      "antes": {
+        "sfx": "riser"
+      },
+      "cambios": {
+        "sfx": "hojas"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 esc 3-4/7/9, 3C12 captions",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Manglar Guatemala: ¿por qué un bosque de raíces defiende la costa? En 100 m de manglar la ola puede perder hasta el 66 % de su altura.\n\n#Guatemala #manglar #costa #naturaleza",
+        "shorts": "¿Por qué el manglar defiende la costa de Guatemala?\nCada raíz zancuda frena la ola: en 100 m de manglar puede perder hasta el 66 % de su altura.\n#Guatemala #manglar #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Manglar Guatemala: ¿por qué un bosque de raíces defiende la costa? Y bajo el agua del estero, esas raíces son un criadero.\n\n#Guatemala #manglar #costa #naturaleza",
+        "shorts": "¿Por qué el manglar defiende la costa de Guatemala?\nBajo el agua del estero, sus raíces también son un criadero.\n#Guatemala #manglar #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Donde el manglar sigue en pie, la ola llega cansada. Cada árbol que cae le deja a la ola menos bosque que cruzar.",
+        "final": "Cada árbol que cae le deja a la ola menos bosque que cruzar."
+      },
+      "cambios": {
+        "texto": "Donde el manglar sigue en pie, la ola llega cansada. Cada árbol que cae le deja a la ola menos bosque que cruzar.",
+        "final": "Cada árbol que cae le deja a la ola menos bosque que cruzar."
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "franja.borde",
+        "dist_m": 130,
+        "azimut": 45,
+        "elevacion": 34,
+        "mira_lev_m": null,
+        "fov": 60
+      },
+      "cambios": {
+        "mira": [
+          30.0,
+          -36.5
+        ],
+        "dist_m": 65,
+        "azimut": 60,
+        "elevacion": 22,
+        "mira_lev_m": 2.3,
+        "fov": 60
+      },
+      "quita": [],
+      "por": "usuario (b): cámara más cerca en el gancho para leer raíces y aldea, con la ola en cuadro"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "franja.raices",
+        "dist_m": 90,
+        "azimut": 45,
+        "elevacion": 26,
+        "mira_lev_m": null,
+        "fov": 60
+      },
+      "cambios": {
+        "mira": [
+          3.0,
+          1.9
+        ],
+        "dist_m": 48,
+        "azimut": 45,
+        "elevacion": 26,
+        "mira_lev_m": 1.0,
+        "fov": 60
+      },
+      "quita": [],
+      "por": "usuario (b): gancho más cerca, raíces zancudas legibles"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario (b): cierre más cerca (raíces zancudas legibles), la ola entra desde el borde para seguir en cuadro",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 38
+      },
+      "cambios": {
+        "dist_m": 42
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario (b): cierre más cerca (raíces zancudas legibles), la ola entra desde el borde para seguir en cuadro",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "franja.raices",
+        "dist_m": 70,
+        "azimut": 50,
+        "elevacion": 18
+      },
+      "cambios": {
+        "mira": "franja.borde",
+        "dist_m": 50,
+        "azimut": 35,
+        "elevacion": 18
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario (b): cierre más cerca (raíces zancudas legibles), la ola entra desde el borde para seguir en cuadro",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 70,
+        "elevacion": 26
+      },
+      "cambios": {
+        "dist_m": 52,
+        "elevacion": 24
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario (b): cierre más cerca (raíces zancudas legibles), la ola entra desde el borde para seguir en cuadro",
+      "elemento": "eventos:0",
+      "antes": {
+        "desde": null
+      },
+      "cambios": {
+        "desde": 0
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario (b): cierre más cerca (raíces zancudas legibles), la ola entra desde el borde para seguir en cuadro",
+      "elemento": "eventos:1",
+      "antes": {
+        "desde": null
+      },
+      "cambios": {
+        "desde": 0
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "usuario (a): el corte más hondo llena el 9:16 y la ola, más alta y más larga, se ve en varios cuadros",
+      "elemento": "mundos.raices.corte",
+      "antes": {
+        "hondo_m": 5,
+        "ola_alto": 2.2
+      },
+      "cambios": {
+        "hondo_m": 9,
+        "ola_alto": 3
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "usuario (a): el corte más hondo llena el 9:16 y la ola, más alta y más larga, se ve en varios cuadros",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "la ola choca",
+        "dur": 6
+      },
+      "cambios": {
+        "dice": "es un obstáculo",
+        "dur": 8
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "usuario (a): el corte llena más el 9:16 (cámara más cerca y más baja)",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 30,
+        "elevacion": 18
+      },
+      "cambios": {
+        "dist_m": 23,
+        "elevacion": 14
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "usuario (a): el corte llena más el 9:16 (cámara más cerca y más baja)",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 32,
+        "elevacion": 18
+      },
+      "cambios": {
+        "dist_m": 25,
+        "elevacion": 14
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "usuario (a): el corte llena más el 9:16 (cámara más cerca y más baja)",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 34,
+        "elevacion": 18
+      },
+      "cambios": {
+        "dist_m": 30,
+        "elevacion": 15
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "usuario (a): el corte llena más el 9:16 en el lodo que sube",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "corte.suelo",
+        "dist_m": 22,
+        "azimut": -20,
+        "elevacion": 18,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -4.2,
+          -4.8
+        ],
+        "dist_m": 19,
+        "azimut": -20,
+        "elevacion": 18,
+        "mira_lev_m": 0.1
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "usuario (a): el corte llena más el 9:16 en el lodo que sube",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 18,
+        "elevacion": 22
+      },
+      "cambios": {
+        "dist_m": 16,
+        "elevacion": 16
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "usuario (c): menos suelo liso abajo (frente de agua) y camarones más grandes",
+      "elemento": "mundos.criadero.estero",
+      "antes": {
+        "frente": "lodo",
+        "camaron_escala": 2.5
+      },
+      "cambios": {
+        "frente": "agua",
+        "camaron_escala": 3
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario (c): cámara más cerca para que el camarón se lea",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 34
+      },
+      "cambios": {
+        "dist_m": 27
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario (c): cámara más cerca para que el camarón se lea",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 34
+      },
+      "cambios": {
+        "dist_m": 27
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "usuario (a): el corte llena el 9:16; la ola se ve de más cerca y más rasante",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 23
+      },
+      "cambios": {
+        "dist_m": 18
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "usuario (a): el corte llena el 9:16; la ola se ve de más cerca y más rasante",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 25,
+        "azimut": -30,
+        "elevacion": 14
+      },
+      "cambios": {
+        "dist_m": 18,
+        "azimut": -45,
+        "elevacion": 8
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions desde el guion final, terminan con el cierre elegido c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Manglar Guatemala: ¿por qué un bosque de raíces defiende la costa? Y bajo el agua del estero, esas raíces son un criadero.\n\n#Guatemala #manglar #costa #naturaleza",
+        "instagram": "Manglar Guatemala: el bosque con los pies en el agua.\n\nCada raíz zancuda frena la ola: en 100 m de manglar puede perder hasta el 66 % de su altura. Bajo el agua, el estero es un criadero de camarones y peces.\n\nSegún el mapa forestal de 2012, en Guatemala hay 25,089 hectáreas de manglar; casi todo frente al Pacífico.\n\n#Guatemala #manglar #costasur #naturaleza #medioambiente",
+        "facebook": "¿Por qué el manglar es la defensa de la costa de Guatemala?\n\nCada raíz zancuda es un obstáculo: en 100 m de manglar la ola puede perder hasta el 66 % de su altura. Y desde 1950 se perdió la mitad del manglar, según WWF, o el 70 %, según The Nature Conservancy.\n\n#Guatemala #manglar #costasur",
+        "shorts": "¿Por qué el manglar defiende la costa de Guatemala?\nBajo el agua del estero, sus raíces también son un criadero.\n#Guatemala #manglar #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Manglar Guatemala: ¿por qué un bosque de raíces defiende la costa? La ola choca con las raíces zancudas y pierde fuerza, y bajo el agua del estero esas raíces son un criadero.\n\nCada árbol que cae le deja a la ola menos bosque que cruzar.\n\n#Guatemala #manglar #costa #naturaleza",
+        "instagram": "Manglar Guatemala: el bosque con los pies en el agua.\n\nCada raíz zancuda frena la ola: en 100 m de manglar puede perder hasta el 66 % de su altura. Bajo el agua, el estero es un criadero de camarones y peces.\n\nSegún el mapa forestal de 2012, en Guatemala hay 25,089 hectáreas de manglar; casi todo frente al Pacífico.\n\nCada árbol que cae le deja a la ola menos bosque que cruzar.\n\n#Guatemala #manglar #costasur #naturaleza #medioambiente",
+        "facebook": "¿Por qué el manglar es la defensa de la costa de Guatemala?\n\nCada raíz zancuda es un obstáculo: en 100 m de manglar la ola puede perder hasta el 66 % de su altura. Y desde 1950 se perdió la mitad del manglar, según WWF, o el 70 %, según The Nature Conservancy.\n\nCada árbol que cae le deja a la ola menos bosque que cruzar.\n\n#Guatemala #manglar #costasur",
+        "shorts": "¿Por qué el manglar defiende la costa de Guatemala?\nCada árbol que cae le deja a la ola menos bosque que cruzar.\n#Guatemala #manglar #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "elemento": "mundos.mapa.lagos",
+      "antes": {
+        "tipo": null
+      },
+      "cambios": {
+        "tipo": "lagos"
+      },
+      "quita": [],
+      "por": "crítico 3C5 (aprobada): los lagos del color del agua para que el de Izabal no se lea como manglar"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Donde el manglar sigue en pie, la ola llega cansada. Cada árbol que cae le deja a la ola menos bosque que cruzar.",
+        "final": "Cada árbol que cae le deja a la ola menos bosque que cruzar."
+      },
+      "cambios": {
+        "texto": "Donde el manglar sigue en pie, la ola llega cansada. Cada árbol que cae le deja a la ola menos bosque que cruzar.",
+        "final": "Cada árbol que cae le deja a la ola menos bosque que cruzar."
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "usuario (a): el corte llena más el 9:16, menos azul vacío abajo",
+      "elemento": "mundos.raices.corte",
+      "antes": {
+        "hondo_m": 9
+      },
+      "cambios": {
+        "hondo_m": 14
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario (b): cámara más cerca en el gancho para leer raíces y aldea",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 65,
+        "elevacion": 22,
+        "azimut": 60
+      },
+      "cambios": {
+        "dist_m": 50,
+        "elevacion": 20,
+        "azimut": 70
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario (b): cámara más cerca en el gancho para leer raíces y aldea",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          3.0,
+          1.9
+        ],
+        "dist_m": 48,
+        "elevacion": 26,
+        "azimut": 45
+      },
+      "cambios": {
+        "mira": [
+          14.0,
+          -15.0
+        ],
+        "dist_m": 36,
+        "elevacion": 20,
+        "azimut": 75
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 7,
+      "quita": [],
+      "por": "VOZ±: la marca Izabal entra una frase antes y termina antes del fundido",
+      "elemento": "marcas:2",
+      "antes": {
+        "dice": "solo en Izabal"
+      },
+      "cambios": {
+        "dice": "en el Caribe"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario (b): gancho más cerca (aldea y muelle, luego las raíces) y la vuelta al bosque desde 90 m, no 150",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          30.0,
+          -36.5
+        ],
+        "mira_lev_m": 2.3,
+        "azimut": 70,
+        "elevacion": 20,
+        "dist_m": 50
+      },
+      "cambios": {
+        "mira": [
+          30.0,
+          -36.5
+        ],
+        "mira_lev_m": 1.0,
+        "azimut": 90,
+        "elevacion": 14,
+        "dist_m": 48
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [
+        "mira_lev_m"
+      ],
+      "por": "usuario (b): gancho más cerca (aldea y muelle, luego las raíces) y la vuelta al bosque desde 90 m, no 150",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          14.0,
+          -15.0
+        ],
+        "azimut": 75,
+        "elevacion": 20,
+        "dist_m": 36,
+        "dice": "la defensa de la costa",
+        "mira_lev_m": 1.0
+      },
+      "cambios": {
+        "mira": "franja.borde",
+        "azimut": 45,
+        "elevacion": 16,
+        "dist_m": 55,
+        "dice": "costa de Guatemala"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "usuario (b): gancho más cerca (aldea y muelle, luego las raíces) y la vuelta al bosque desde 90 m, no 150",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "franja.corte",
+        "azimut": 60,
+        "elevacion": 50,
+        "dist_m": 150
+      },
+      "cambios": {
+        "mira": "franja.borde",
+        "azimut": 50,
+        "elevacion": 28,
+        "dist_m": 90
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "usuario (b): gancho más cerca (aldea y muelle, luego las raíces) y la vuelta al bosque desde 90 m, no 150",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 32
+      },
+      "cambios": {
+        "dist_m": 38
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario (b): cierre más cerca de las raíces (34–46 m)",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 42
+      },
+      "cambios": {
+        "dist_m": 34
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario (b): cierre más cerca de las raíces (34–46 m)",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 35,
+        "elevacion": 18,
+        "dist_m": 50
+      },
+      "cambios": {
+        "azimut": 25,
+        "elevacion": 13,
+        "dist_m": 40
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario (b): cierre más cerca de las raíces (34–46 m)",
+      "elemento": "camara:2",
+      "antes": {
+        "azimut": 25,
+        "elevacion": 24,
+        "dist_m": 52
+      },
+      "cambios": {
+        "azimut": 25,
+        "elevacion": 20,
+        "dist_m": 46
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [],
+      "por": "VOZ±: la ola del gancho queda en cuadro con voz más rápida",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 55,
+        "elevacion": 16
+      },
+      "cambios": {
+        "dist_m": 60,
+        "elevacion": 18
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [],
+      "por": "VOZ±: la ola del gancho queda en cuadro con voz más rápida",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "franja.borde",
+        "mira_lev_m": null,
+        "azimut": 45,
+        "elevacion": 18,
+        "dist_m": 60
+      },
+      "cambios": {
+        "mira": [
+          16.0,
+          -18.0
+        ],
+        "mira_lev_m": 1.0,
+        "azimut": 55,
+        "elevacion": 16,
+        "dist_m": 55
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [
+        "mira_lev_m"
+      ],
+      "por": "VOZ±: la vuelta del gancho mira al corte del estero",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          16.0,
+          -18.0
+        ],
+        "azimut": 55,
+        "elevacion": 16,
+        "dist_m": 55,
+        "mira_lev_m": 1.0
+      },
+      "cambios": {
+        "mira": "franja.borde",
+        "azimut": 45,
+        "elevacion": 16,
+        "dist_m": 55
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: la vuelta del gancho mira al corte del estero",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "franja.borde"
+      },
+      "cambios": {
+        "mira": "franja.corte"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "franja.borde",
+        "azimut": 45,
+        "elevacion": 16,
+        "dist_m": 55
+      },
+      "cambios": {
+        "mira": "franja.borde",
+        "azimut": 60,
+        "elevacion": 16,
+        "dist_m": 55
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "franja.corte",
+        "azimut": 50,
+        "elevacion": 28,
+        "dist_m": 90
+      },
+      "cambios": {
+        "mira": "franja.corte",
+        "azimut": 60,
+        "elevacion": 28,
+        "dist_m": 90
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "franja.borde",
+        "azimut": 60,
+        "elevacion": 16,
+        "dist_m": 55
+      },
+      "cambios": {
+        "mira": "franja.borde",
+        "azimut": 70,
+        "elevacion": 18,
+        "dist_m": 55
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "franja.corte",
+        "azimut": 60,
+        "elevacion": 28,
+        "dist_m": 90
+      },
+      "cambios": {
+        "mira": "franja.corte",
+        "azimut": 65,
+        "elevacion": 30,
+        "dist_m": 90
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "franja.borde",
+        "azimut": 70,
+        "elevacion": 18,
+        "dist_m": 55
+      },
+      "cambios": {
+        "mira": "franja.borde",
+        "azimut": 45,
+        "elevacion": 16,
+        "dist_m": 55
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "franja.corte",
+        "azimut": 65,
+        "elevacion": 30,
+        "dist_m": 90
+      },
+      "cambios": {
+        "mira": "franja.corte",
+        "azimut": 75,
+        "elevacion": 30,
+        "dist_m": 95
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "franja.borde",
+        "azimut": 45,
+        "elevacion": 16,
+        "dist_m": 55
+      },
+      "cambios": {
+        "mira": "franja.borde",
+        "azimut": 80,
+        "elevacion": 16,
+        "dist_m": 50
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "franja.corte",
+        "azimut": 75,
+        "elevacion": 30,
+        "dist_m": 95
+      },
+      "cambios": {
+        "mira": "franja.corte",
+        "azimut": 70,
+        "elevacion": 30,
+        "dist_m": 90
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "franja.corte",
+        "azimut": 70,
+        "elevacion": 30,
+        "dist_m": 90
+      },
+      "cambios": {
+        "mira": "franja.corte",
+        "azimut": 55,
+        "elevacion": 30,
+        "dist_m": 90
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:2",
+      "antes": {
+        "azimut": 25,
+        "elevacion": 12,
+        "dist_m": 38
+      },
+      "cambios": {
+        "azimut": 25,
+        "elevacion": 12,
+        "dist_m": 38
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "franja.corte",
+        "azimut": 55,
+        "elevacion": 30,
+        "dist_m": 90
+      },
+      "cambios": {
+        "mira": "franja.corte",
+        "azimut": 70,
+        "elevacion": 30,
+        "dist_m": 90
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:2",
+      "antes": {
+        "azimut": 25,
+        "elevacion": 12,
+        "dist_m": 38
+      },
+      "cambios": {
+        "azimut": 25,
+        "elevacion": 16,
+        "dist_m": 46
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "franja.corte",
+        "azimut": 70,
+        "elevacion": 30,
+        "dist_m": 90
+      },
+      "cambios": {
+        "mira": "franja.corte",
+        "azimut": 70,
+        "elevacion": 30,
+        "dist_m": 90
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:2",
+      "antes": {
+        "azimut": 25,
+        "elevacion": 16,
+        "dist_m": 46
+      },
+      "cambios": {
+        "azimut": 30,
+        "elevacion": 18,
+        "dist_m": 50
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "franja.corte",
+        "azimut": 70,
+        "elevacion": 30,
+        "dist_m": 90
+      },
+      "cambios": {
+        "mira": "franja.corte",
+        "azimut": 60,
+        "elevacion": 30,
+        "dist_m": 90
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:2",
+      "antes": {
+        "azimut": 30,
+        "elevacion": 18,
+        "dist_m": 50
+      },
+      "cambios": {
+        "azimut": 25,
+        "elevacion": 15,
+        "dist_m": 44
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "Entra al bosque",
+        "dur": 3.2
+      },
+      "cambios": {
+        "dice": "Entra al bosque",
+        "dur": 2.8
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 2.8
+      },
+      "cambios": {
+        "dur": 3.0
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario (c): criadero más cerca para que se lean los camarones y menos suelo abajo",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 27,
+        "azimut": -15
+      },
+      "cambios": {
+        "dist_m": 24,
+        "azimut": -25
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario (c): criadero más cerca para que se lean los camarones y menos suelo abajo",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 27,
+        "azimut": -20
+      },
+      "cambios": {
+        "dist_m": 23,
+        "azimut": -25
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 5,
+      "quita": [],
+      "por": "usuario (c): criadero más cerca para que se lean los camarones y menos suelo abajo",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 14,
+        "dist_m": 18
+      },
+      "cambios": {
+        "elevacion": 11,
+        "dist_m": 15
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario (c): criadero más cerca para que se lean los camarones y menos suelo abajo",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 21
+      },
+      "cambios": {
+        "dist_m": 19
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 16,
+        "dist_m": 50
+      },
+      "cambios": {
+        "elevacion": 12,
+        "dist_m": 45
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "elemento": "portada_t",
+      "antes": {
+        "portada_t": 3.2
+      },
+      "cambios": {
+        "portada_t": 2.5
+      },
+      "quita": [],
+      "por": "la portada en el borde del manglar con sus raíces, no en el vuelo sobre las copas"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 3,
+      "quita": [],
+      "por": "los rótulos «Raíces sumergidas» y «Peces chicos» ya no se pisan con la cámara más cerca",
+      "elemento": "anotaciones:0",
+      "antes": {
+        "de": [
+          {
+            "en": "estero.raices",
+            "texto": "Raíces sumergidas",
+            "hacia": "izq"
+          },
+          {
+            "en": "estero.peces",
+            "texto": "Peces chicos",
+            "hacia": "der"
+          }
+        ]
+      },
+      "cambios": {
+        "de": [
+          {
+            "en": "estero.raices",
+            "texto": "Raíces sumergidas",
+            "hacia": "arriba-izq"
+          },
+          {
+            "en": "estero.peces",
+            "texto": "Peces chicos",
+            "hacia": "der"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 7,
+      "quita": [],
+      "por": "VOZ±: margen de la ola del gancho",
+      "elemento": "marcas:2",
+      "antes": {
+        "dura": 1.2
+      },
+      "cambios": {
+        "dura": 1.7
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          0.0,
+          13.0
+        ],
+        "dist_m": 100,
+        "azimut": 50,
+        "elevacion": 32,
+        "mira_lev_m": 0.6
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          13.0
+        ],
+        "dist_m": 100,
+        "azimut": 65,
+        "elevacion": 32,
+        "mira_lev_m": 0.6
+      },
+      "quita": [],
+      "por": "M3D6 con la voz real: la ola de la escena 2 en cámara 56 %; encuadre candidata 2 (gira 15°)"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "elemento": "portada_t",
+      "antes": {
+        "portada_t": 2.5
+      },
+      "cambios": {
+        "portada_t": 0.6
+      },
+      "quita": [],
+      "por": "portada en t=2.5 solo mostraba copas (sin agua ni raíces); en 0.6 se ven el estero, la aldea y el borde del manglar"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-manglar-defensa-costa",
+  "slug": "manglar-defensa-costa",
+  "tema": "¿Por qué el manglar es la defensa de la costa? Las raíces que frenan la ola y atrapan el lodo, y los peces y camarones que nacen ahí; los manglares de Guatemala (costa sur y Caribe), cuánto hay y qué se ha perdido",
+  "fecha": "2026-12-18",
+  "paleta": "jade",
+  "musica": "jade-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 96.6,
+  "creditos_voz": 1343
+}

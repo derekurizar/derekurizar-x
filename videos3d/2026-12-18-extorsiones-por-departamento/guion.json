@@ -1,0 +1,2567 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "Huehuetenango y Guatemala están en extremos opuestos del mapa de la extorsión.",
+      "titular": {
+        "kicker": "EL MAPA DE · LAS EXTORSIONES",
+        "texto": "299 contra 4 por cada cien mil",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": [
+            -90.9,
+            15.9
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 84
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.0,
+            15.95
+          ],
+          "dist_km": 900,
+          "azimut": 4,
+          "elevacion": 80
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 1.6,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt13"
+          ],
+          "orden": "juntos",
+          "sfx": "apagon"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Huehuetenango",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 110
+        },
+        {
+          "dice": "Guatemala",
+          "lugar": "mapa.gt01",
+          "texto": "Guatemala"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "¿Qué separa a un extremo del otro? El país entero está en 138.3 denuncias por cada cien mil habitantes.",
+      "hechos": [
+        "rz-h01",
+        "ext-h02"
+      ],
+      "camara": [
+        {
+          "dice": "El país entero",
+          "al": "fin",
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 80
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dice": "El país entero",
+          "dur": 2.6,
+          "orden": "peor-al-final",
+          "sfx": "whoosh"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "dice": "¿Qué separa",
+          "hasta_dice": "El país entero",
+          "sobre": [
+            "mapa.gt01",
+            "mapa.gt13"
+          ],
+          "radio_m": 40000,
+          "periodo_s": 1.4,
+          "anillos": 2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "138.3",
+          "valor": "138.3",
+          "rotulo": "denuncias por cada cien mil · todo el país",
+          "cifra": "ext-c23",
+          "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026",
+          "dura": 4.2
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Arriba, el departamento de Guatemala con {299:f}, Sacatepéquez con 250.5 y El Progreso con 245.5.",
+      "camara": [
+        {
+          "dice": "el departamento de Guatemala",
+          "mira": [
+            -90.55,
+            14.55
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 66,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.6,
+            14.5
+          ],
+          "dist_km": 560,
+          "azimut": 4,
+          "elevacion": 66
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "el departamento de Guatemala",
+          "dur": 1.0,
+          "unidades": [
+            "gt01"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Sacatepéquez",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "El Progreso",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02"
+          ]
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "{299:f}",
+          "valor": "299",
+          "rotulo": "Guatemala",
+          "cifra": "ext-c01",
+          "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026",
+          "hasta_dice": "250.5"
+        },
+        {
+          "dice": "250.5",
+          "valor": "250.5",
+          "rotulo": "Sacatepéquez",
+          "cifra": "ext-c03",
+          "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026",
+          "hasta_dice": "245.5"
+        },
+        {
+          "dice": "245.5",
+          "valor": "245.5",
+          "rotulo": "El Progreso",
+          "cifra": "ext-c02",
+          "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el departamento de Guatemala",
+          "lugar": "mapa.gt01",
+          "texto": "Guatemala",
+          "hasta_dice": "Sacatepéquez",
+          "alto": 40
+        },
+        {
+          "dice": "Sacatepéquez",
+          "lugar": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "hasta_dice": "El Progreso",
+          "alto": 20
+        },
+        {
+          "dice": "El Progreso",
+          "lugar": "mapa.gt02",
+          "texto": "El Progreso",
+          "alto": 40
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Les siguen Santa Rosa, Suchitepéquez y Jutiapa; después, Escuintla y Retalhuleu.",
+      "hechos": [
+        "ext-c06",
+        "ext-c10",
+        "ext-c22",
+        "ext-c05",
+        "ext-c11"
+      ],
+      "camara": [
+        {
+          "dice": "Santa Rosa",
+          "mira": [
+            -90.8,
+            14.45
+          ],
+          "dist_km": 720,
+          "azimut": 0,
+          "elevacion": 72,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.8,
+            14.45
+          ],
+          "dist_km": 700,
+          "azimut": 2,
+          "elevacion": 72
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Santa Rosa",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt06"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Suchitepéquez",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt06",
+            "gt10"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Jutiapa",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt06",
+            "gt10",
+            "gt22"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Escuintla",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt06",
+            "gt10",
+            "gt22",
+            "gt05"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Retalhuleu",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt06",
+            "gt10",
+            "gt22",
+            "gt05",
+            "gt11"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Santa Rosa",
+          "lugar": "mapa.gt06",
+          "texto": "Santa Rosa",
+          "sub": "219.8",
+          "hasta_dice": "Suchitepéquez",
+          "alto": 220
+        },
+        {
+          "dice": "Suchitepéquez",
+          "lugar": "mapa.gt10",
+          "texto": "Suchitepéquez",
+          "sub": "189.5",
+          "hasta_dice": "Jutiapa",
+          "alto": 20
+        },
+        {
+          "dice": "Jutiapa",
+          "lugar": "mapa.gt22",
+          "texto": "Jutiapa",
+          "sub": "181",
+          "hasta_dice": "Escuintla",
+          "alto": 40
+        },
+        {
+          "dice": "Escuintla",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "sub": "177.1",
+          "hasta_dice": "Retalhuleu",
+          "alto": 190
+        },
+        {
+          "dice": "Retalhuleu",
+          "lugar": "mapa.gt11",
+          "texto": "Retalhuleu",
+          "sub": "164.3",
+          "alto": 40
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "En 2021, Guatemala y Escuintla tenían el 25.5 % de la población y el 51.7 % de las denuncias.",
+      "hechos": [
+        "rz-h04"
+      ],
+      "camara": [
+        {
+          "dice": "Guatemala y Escuintla",
+          "mira": [
+            -90.65,
+            14.25
+          ],
+          "dist_km": 300,
+          "azimut": 0,
+          "elevacion": 60,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.6,
+            14.4
+          ],
+          "dist_km": 480,
+          "azimut": 4,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Guatemala y Escuintla",
+          "dur": 1.0,
+          "unidades": [
+            "gt01",
+            "gt05"
+          ],
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Guatemala y Escuintla",
+          "lugar": "mapa.gt01",
+          "texto": "Guatemala"
+        },
+        {
+          "dice": "Escuintla",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "25.5 %",
+          "valor": "25.5 %",
+          "rotulo": "de la población",
+          "cifra": "rz-c23",
+          "fuente": "PNUD, 2021",
+          "dura": 4.4
+        },
+        {
+          "dice": "51.7 %",
+          "valor": "51.7 %",
+          "rotulo": "de las denuncias de extorsión",
+          "cifra": "rz-c19",
+          "fuente": "PNUD, 2021"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "texto": "Al otro extremo, Huehuetenango con 4, Petén con 4.5 y Totonicapán con 8.7.",
+      "camara": [
+        {
+          "dice": "Huehuetenango",
+          "mira": [
+            -90.7,
+            15.95
+          ],
+          "dist_km": 1250,
+          "azimut": 0,
+          "elevacion": 72,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.7,
+            15.95
+          ],
+          "dist_km": 1200,
+          "azimut": -2,
+          "elevacion": 72
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Al otro extremo",
+          "dur": 1.2,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08",
+            "gt14",
+            "gt19",
+            "gt20",
+            "gt07",
+            "gt16"
+          ],
+          "orden": "juntos",
+          "sfx": "apagon"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Huehuetenango",
+          "dur": 0.8,
+          "unidades": [
+            "gt13"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Petén",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Totonicapán",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08"
+          ]
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Huehuetenango con 4",
+          "valor": "4",
+          "rotulo": "Huehuetenango",
+          "cifra": "ext-c13",
+          "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026",
+          "hasta_dice": "Petén"
+        },
+        {
+          "dice": "4.5",
+          "valor": "4.5",
+          "rotulo": "Petén",
+          "cifra": "ext-c17",
+          "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026",
+          "hasta_dice": "Totonicapán"
+        },
+        {
+          "dice": "8.7",
+          "valor": "8.7",
+          "rotulo": "Totonicapán",
+          "cifra": "ext-c08",
+          "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026",
+          "dura": 1.8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Huehuetenango",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "hasta_dice": "Petén",
+          "alto": 40
+        },
+        {
+          "dice": "Petén",
+          "lugar": "mapa.gt17",
+          "texto": "Petén",
+          "hasta_dice": "Totonicapán",
+          "alto": 20
+        },
+        {
+          "dice": "Totonicapán",
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "alto": 110
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "texto": "Cerca están Quiché, Zacapa y Chiquimula; luego, Sololá y Alta Verapaz.",
+      "hechos": [
+        "ext-c14",
+        "ext-c19",
+        "ext-c20",
+        "ext-c07",
+        "ext-c16"
+      ],
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.6,
+            15.3
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 76
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Quiché",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08",
+            "gt14"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Zacapa",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08",
+            "gt14",
+            "gt19"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Chiquimula",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08",
+            "gt14",
+            "gt19",
+            "gt20"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Sololá",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08",
+            "gt14",
+            "gt19",
+            "gt20",
+            "gt07"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Alta Verapaz",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08",
+            "gt14",
+            "gt19",
+            "gt20",
+            "gt07",
+            "gt16"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Quiché",
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "sub": "9.3",
+          "hasta_dice": "Zacapa",
+          "alto": 40
+        },
+        {
+          "dice": "Zacapa",
+          "lugar": "mapa.gt19",
+          "texto": "Zacapa",
+          "hasta_dice": "Chiquimula",
+          "alto": 190
+        },
+        {
+          "dice": "Chiquimula",
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "sub": "32.5",
+          "hasta_dice": "Sololá",
+          "alto": 40
+        },
+        {
+          "dice": "Sololá",
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "sub": "49.1",
+          "hasta_dice": "Alta Verapaz",
+          "alto": 20
+        },
+        {
+          "dice": "Alta Verapaz",
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "sub": "73.8",
+          "alto": 40,
+          "dura": 2.2
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 5,
+      "mundo": "mapa",
+      "texto": "Para Naciones Unidas, Quiché, Totonicapán, Huehuetenango, Sololá y Alta Verapaz son las áreas más rurales del país.",
+      "hechos": [
+        "rz-h14"
+      ],
+      "camara": [
+        {
+          "dice": "Quiché",
+          "mira": [
+            -90.85,
+            15.3
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 74,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.9,
+            15.25
+          ],
+          "dist_km": 500,
+          "azimut": -4,
+          "elevacion": 72
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Quiché",
+          "dur": 0.8,
+          "unidades": [
+            "gt14"
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Totonicapán",
+          "dur": 0.6,
+          "unidades": [
+            "gt14",
+            "gt08"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Huehuetenango",
+          "dur": 0.6,
+          "unidades": [
+            "gt14",
+            "gt08",
+            "gt13"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Sololá",
+          "dur": 0.6,
+          "unidades": [
+            "gt14",
+            "gt08",
+            "gt13",
+            "gt07"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Alta Verapaz",
+          "dur": 0.6,
+          "unidades": [
+            "gt14",
+            "gt08",
+            "gt13",
+            "gt07",
+            "gt16"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Quiché",
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "hasta_dice": "Totonicapán",
+          "alto": 160
+        },
+        {
+          "dice": "Totonicapán",
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "hasta_dice": "Huehuetenango",
+          "alto": 160
+        },
+        {
+          "dice": "Huehuetenango",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "hasta_dice": "Sololá",
+          "alto": 40
+        },
+        {
+          "dice": "Sololá",
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "hasta_dice": "Alta Verapaz",
+          "alto": 190
+        },
+        {
+          "dice": "Alta Verapaz",
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "alto": 40
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "mapa",
+      "texto": "Con San Marcos, todo ese grupo tenía en 2021 el 35 % de la población y solo el 11.1 % de las denuncias.",
+      "hechos": [
+        "rz-h15"
+      ],
+      "cambios": [
+        {
+          "dice": "tenía en 2021",
+          "mundo": "altiplano",
+          "transicion": "fundido"
+        }
+      ],
+      "camara": [
+        {
+          "dice": "tenía en 2021",
+          "mira": [
+            -54.4,
+            170.7
+          ],
+          "dist_m": 35,
+          "azimut": 0,
+          "elevacion": 22,
+          "mira_lev_m": 0.9,
+          "para": true
+        },
+        {
+          "dice": "y solo el 11.1 %",
+          "al": "fin",
+          "mira": [
+            -29.3,
+            148.0
+          ],
+          "dist_m": 20,
+          "azimut": 180,
+          "elevacion": 22,
+          "mira_lev_m": 1.4
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Con San Marcos",
+          "dur": 0.6,
+          "unidades": [
+            "gt14",
+            "gt08",
+            "gt13",
+            "gt07",
+            "gt16",
+            "gt12"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Con San Marcos",
+          "lugar": "mapa.gt12",
+          "texto": "San Marcos",
+          "dura": 1.2
+        },
+        {
+          "dice": "tenía en 2021",
+          "lugar": "ladera.rebano",
+          "texto": "Esquema · una zona rural",
+          "dura": 3,
+          "alto": 3
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "35 %",
+          "valor": "35 %",
+          "rotulo": "de la población",
+          "cifra": "rz-c28",
+          "fuente": "PNUD, 2021",
+          "dura": 2.9
+        },
+        {
+          "dice": "11.1 %",
+          "valor": "11.1 %",
+          "rotulo": "de las denuncias",
+          "cifra": "rz-c20",
+          "fuente": "PNUD, 2021"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "cuadra",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "En los centros urbanos, añade el informe, el aumento de la extorsión se podría explicar por pandillas que pasaron del sicariato a extorsionar casas, comercios y transporte.",
+      "hechos": [
+        "rz-h05",
+        "rz-h07"
+      ],
+      "camara": [
+        {
+          "mira": [
+            14,
+            0.5
+          ],
+          "dist_m": 36,
+          "azimut": -70,
+          "elevacion": 14,
+          "mira_lev_m": 1.5
+        },
+        {
+          "dice": "pandillas",
+          "mira": [
+            8,
+            0.5
+          ],
+          "para": true,
+          "dist_m": 58,
+          "azimut": -75,
+          "elevacion": 16,
+          "mira_lev_m": 1.5
+        },
+        {
+          "mira": [
+            8,
+            0.5
+          ],
+          "dist_m": 58,
+          "azimut": -75,
+          "elevacion": 16,
+          "mira_lev_m": 1.5,
+          "dice": "transporte",
+          "para": true
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cuadra.centro",
+          "texto": "Esquema · un centro urbano",
+          "hasta_dice": "el aumento"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "cuadra.casas",
+          "dice": "casas",
+          "hasta_dice": "comercios",
+          "sale_s": 0,
+          "radio_m": 14
+        },
+        {
+          "tipo": "foco",
+          "sobre": "cuadra.tienda",
+          "dice": "comercios",
+          "hasta_dice": "transporte",
+          "desde": "cuadra.casas",
+          "sale_s": 0,
+          "radio_m": 8
+        },
+        {
+          "tipo": "foco",
+          "sobre": "cuadra.bus",
+          "dice": "transporte",
+          "desde": "cuadra.tienda",
+          "radio_m": 10
+        },
+        {
+          "tipo": "partes",
+          "dice": "casas",
+          "de": [
+            {
+              "en": "cuadra.casas",
+              "texto": "Casas"
+            },
+            {
+              "en": "cuadra.tienda",
+              "texto": "Comercios",
+              "hacia": "arriba-der"
+            },
+            {
+              "en": "cuadra.bus",
+              "texto": "Transporte",
+              "hacia": "arriba-izq"
+            }
+          ],
+          "cada_s": 0.8
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "cuadra",
+      "texto": "Y el 92.2 % de las denuncias es contra viviendas.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            17.8,
+            1.3
+          ],
+          "dist_m": 63,
+          "azimut": -95,
+          "elevacion": 16,
+          "mira_lev_m": 0.8
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "cuadra.casas",
+          "dice": "contra viviendas",
+          "radio_m": 16
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "92.2 %",
+          "valor": "92.2 %",
+          "rotulo": "de las denuncias, contra residencias",
+          "cifra": "rz-c21",
+          "fuente": "Ministerio de Gobernación, vía La Hora · 2025",
+          "dura": 2.8
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 7,
+      "mundo": "mapa",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Pero en la encuesta de 2018, solo 35 de cada cien víctimas de extorsión denunciaron. Lo que no se denuncia no aparece en ningún mapa.",
+      "final": "Lo que no se denuncia no aparece en ningún mapa.",
+      "hechos": [
+        "rz-h01",
+        "ext-h02"
+      ],
+      "velo_dice": "Lo que no se denuncia",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 80
+        },
+        {
+          "dice": "Lo que no se denuncia",
+          "al": "fin",
+          "mira": [
+            -90.9,
+            15.9
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 84
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dice": "Pero en la encuesta de 2018",
+          "dur": 1.6,
+          "orden": "juntos",
+          "sfx": "grave"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "neutro",
+          "dice": "Lo que no se denuncia",
+          "dur": 1.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "35 de cada cien",
+          "valor": "35",
+          "rotulo": "de cada cien víctimas denunció",
+          "cifra": "rz-c18",
+          "fuente": "ENPEVI 2018",
+          "dura": 2.6
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "dice": "Lo que no se denuncia",
+          "sobre": [
+            "mapa.gt01",
+            "mapa.gt13"
+          ],
+          "radio_m": 40000,
+          "periodo_s": 1.6,
+          "anillos": 2
+        }
+      ],
+      "velo": 0.45
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual es un mapa que se enciende: en noche el país queda a oscuras y el gradiente terracota se lee como un fuego que se concentra en el centro y el sur (Guatemala, Sacatepéquez, El Progreso) y casi no llega a Huehuetenango y Petén; el bloque que se levanta es lo único en acento. El segundo mejor para el mapa es contorno (lámina limpia, ya usado en analfabetismo): lee bien el gradiente, pero de día el contraste entre lo encendido y lo apagado, que es todo el dato, pierde fuerza. color es amable y claro, el tono equivocado para un delito; voxel suma cubos que no ayudan a leer la forma y el nombre de cada departamento (lo que pide la saga). Las dos escenas de cerca van en contorno: son ejemplos genéricos (esquema), no una cuadra ni una aldea reales, y la línea de tinta dice que es una ilustración; dia (el segundo mejor de cerca) las haría pasar por lugares reales y es el estilo más usado del feed.",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "contorno"
+    ],
+    "propuesta_por_mundo": {
+      "mapa": "noche",
+      "cuadra": "contorno",
+      "altiplano": "contorno"
+    }
+  },
+  "idea_visual": "El país a oscuras y el departamento de Guatemala que se levanta encendido en terracota: la extorsión denunciada arde en el centro y el sur, se apaga hacia el altiplano y Petén, y entre los dos extremos una cuadra de ciudad con sus casas, su tienda y su bus contra un llano rural casi vacío.",
+  "protagonista": "mapa",
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "noche",
+      "mapa_razon": "Lo contado es una tasa por departamento que cubre todo el país: solo desde arriba se ve que la extorsión denunciada se concentra en el centro y el sur y casi desaparece en el altiplano occidental y Petén, y cuál departamento es cada uno.",
+      "sonido": "ninguno",
+      "protagonista": "mapa",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 299.0,
+            "gt02": 245.5,
+            "gt03": 250.5,
+            "gt04": 149.5,
+            "gt05": 177.1,
+            "gt06": 219.8,
+            "gt07": 49.1,
+            "gt08": 8.7,
+            "gt09": 126.6,
+            "gt10": 189.5,
+            "gt11": 164.3,
+            "gt12": 84.8,
+            "gt13": 4.0,
+            "gt14": 9.3,
+            "gt15": 156.4,
+            "gt16": 73.8,
+            "gt17": 4.5,
+            "gt18": 136.9,
+            "gt19": 10.6,
+            "gt20": 32.5,
+            "gt21": 126.2,
+            "gt22": 181.0
+          }
+        }
+      ],
+      "notas": "Pie: Diálogos, con datos de Pladeic (12 meses a enero de 2026) · PNUD 2021 · ENPEVI 2018 · Límites: geoBoundaries. Arriba 8 (peores): gt01, gt03, gt02, gt06, gt10, gt22, gt05, gt11; abajo 8 (mejores): gt13, gt17, gt08, gt14, gt19, gt20, gt07, gt16. Zacapa sin valor en pantalla ni en la voz (cifra rara en la fuente)."
+    },
+    "cuadra": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "semilla": 31,
+      "tamano_m": 600,
+      "horizonte": "ciudad",
+      "estilo": "contorno",
+      "sonido": "amb-ciudad",
+      "protagonista": "cuadra",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "cuadra",
+          "tipo": "cuadracomercio",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "casas": 12,
+          "plantas_max": 2,
+          "tienda": true,
+          "parada": true,
+          "bus": true,
+          "bus_llega_desde": 2,
+          "bus_espera_s": 6,
+          "personas": 10,
+          "motos": 3,
+          "carros": 2,
+          "personajes": true,
+          "semilla": 7
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "cuadra.esquina",
+          "rumbo": 120,
+          "pose": "echado"
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": "cuadra.puerta",
+          "rumbo": 200,
+          "pose": "hablar",
+          "tamano": 1.3
+        },
+        {
+          "id": "nina",
+          "tipo": "actor",
+          "objeto": "nina",
+          "junto_a": "vecina",
+          "lado_m": 0.8,
+          "pose": "de_pie",
+          "tamano": 1.3
+        },
+        {
+          "id": "abuela",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "lugar": "cuadra.parada",
+          "rumbo": 180,
+          "pose": "sentado",
+          "tamano": 1.3
+        },
+        {
+          "id": "vendedor",
+          "tipo": "actor",
+          "objeto": "vendedor_ambulante",
+          "lugar": "cuadra.esquina",
+          "rumbo": 260,
+          "pose": "atender",
+          "tamano": 1.3
+        },
+        {
+          "id": "estudiante",
+          "tipo": "actor",
+          "objeto": "estudiante",
+          "lugar": "cuadra.parada",
+          "rumbo": 90,
+          "pose": "de_pie",
+          "lado_m": 1.5,
+          "tamano": 1.3
+        },
+        {
+          "id": "vecino",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "junto_a": "vecina",
+          "lado_m": -1.0,
+          "rumbo": 20,
+          "pose": "hablar",
+          "tamano": 1.3
+        },
+        {
+          "id": "joven",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "junto_a": "estudiante",
+          "lado_m": 1.2,
+          "rumbo": 270,
+          "pose": "hablar",
+          "tamano": 1.3
+        },
+        {
+          "id": "comerciante-banca",
+          "tipo": "actor",
+          "objeto": "comerciante",
+          "lugar": "cuadra.tienda",
+          "lado_m": 2.0,
+          "rumbo": 180,
+          "pose": "cargar",
+          "tamano": 1.3
+        },
+        {
+          "id": "vecino-llega",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "desde": [
+            9.0,
+            4.4
+          ],
+          "hacia": [
+            3.5,
+            4.4
+          ],
+          "pose": "caminar",
+          "tamano": 1.3,
+          "variante": 4,
+          "claves": [
+            {
+              "t": 80.8,
+              "s": 0,
+              "dice": "Y el 92.2 %"
+            },
+            {
+              "t": 84.6,
+              "s": "100%",
+              "dice": "viviendas"
+            }
+          ]
+        }
+      ],
+      "escena": {
+        "que_pasa": "Escenario (así sería, esquema): una cuadra de colonia en un centro urbano de mucho movimiento, de día: las casas en fila, la tienda de barrio abierta que despacha y el bus urbano que llega a la parada, sube gente y arranca; las motos y los carros pasan. Es a quién apunta la extorsión según el PNUD: casas, comercios y transporte.",
+        "quien": "la comerciante que despacha a una vecina en el mostrador, el piloto del bus al volante, vecinos que caminan, platican en una puerta y esperan el bus",
+        "con_que": "casas de block de uno y dos niveles, la tienda de barrio con su mostrador, el bus urbano en su parada, motos, carros, postes y cables",
+        "se_mueve": "el bus llega, se detiene, sube la gente y arranca; la comerciante despacha; motos y carros pasan; los vecinos caminan y platican; cuando la voz dice «casas, comercios y transporte», cada uno se señala con su rótulo y lo demás se apaga",
+        "sostiene": [
+          {
+            "que": "un centro urbano activo y comercial, genérico",
+            "hecho": "visual-cuadra-h01"
+          },
+          {
+            "que": "casas, comercios y transporte señalados como blancos (según el PNUD), sin dibujar el cobro",
+            "hecho": "visual-cuadra-h02"
+          },
+          {
+            "que": "la comerciante y el piloto como figuras de quienes resultan afectados",
+            "hecho": "visual-cuadra-h03"
+          },
+          {
+            "que": "la tienda de barrio",
+            "hecho": "visual-cuadra-h04"
+          },
+          {
+            "que": "casas con paredes de block",
+            "hecho": "visual-cuadra-h05"
+          },
+          {
+            "que": "techos, plantas, portones, persiana, el bus, la parada, motos, carros, el perro y la ropa de la gente",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un ejemplo genérico de lo que el PNUD describe (centros urbanos activos con residencias, comercios y transporte), no una cuadra real: no se nombra ningún lugar ni se dibuja quién extorsiona ni cómo."
+      },
+      "notas": "Nadie amenaza a nadie: sin cobradores, armas, teléfonos ni pandilleros. Las casas, la tienda y el bus son ilustrativos, no los que se extorsionan."
+    },
+    "altiplano": {
+      "escala": "esquema",
+      "receta": "campo",
+      "semilla": 2026,
+      "tamano_m": 2400,
+      "horizonte": "montanas",
+      "estilo": "contorno",
+      "sonido": "amb-campo",
+      "protagonista": "ladera",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ladera",
+          "tipo": "laderaaldea",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "casas": 36,
+          "parcelas": 28,
+          "hortalizas": 0.4,
+          "pinos": 0.5,
+          "ovejas": 16,
+          "pastor": true,
+          "personas": 8,
+          "personajes": true,
+          "perros": 3,
+          "gallinas": 14,
+          "pendiente": 0.6,
+          "semilla": 7,
+          "rebano_desde_s": 0,
+          "personas_patio": 2
+        },
+        {
+          "id": "agricultor",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": [
+            -30.0,
+            148.0
+          ],
+          "rumbo": 250,
+          "pose": "hablar",
+          "tamano": 1.6
+        },
+        {
+          "id": "agricultora",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "junto_a": "agricultor",
+          "lado_m": 1.4,
+          "rumbo": 70,
+          "pose": "cargar",
+          "tamano": 1.6
+        },
+        {
+          "id": "perro-patio",
+          "tipo": "actor",
+          "objeto": "perro",
+          "junto_a": "agricultor",
+          "lado_m": 3.2,
+          "rumbo": 120,
+          "pose": "echado",
+          "tamano": 1.3
+        },
+        {
+          "id": "milpa-borde",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            -30.0,
+            116.0
+          ],
+          "rumbo": 0,
+          "pose": "parcela"
+        }
+      ],
+      "escena": {
+        "que_pasa": "Escenario (así sería, esquema): una ladera del altiplano con una aldea dispersa: muchas casas chicas de adobe y de block repartidas entre parcelas chicas de milpa y hortalizas, pinos en manchas y un rebaño de ovejas que pasta; la gente trabaja su parcela.",
+        "quien": "campesinos y campesinas que cosechan, rastrillan, cargan costales y suben la vereda, con ropa de campo sin rasgos de un pueblo; quien cuida el rebaño",
+        "con_que": "parcelas pequeñas con su lindero, casas sueltas con su patio, costales, ovejas, perros, gallinas, pinos, camino de tierra y vereda",
+        "se_mueve": "las ovejas pastan y el rebaño avanza con quien lo cuida y el perro alrededor, la gente cosecha, rastrilla y carga, alguien sube la vereda, las gallinas picotean",
+        "sostiene": [
+          {
+            "que": "casas sueltas, repartidas en aldeas pequeñas",
+            "hecho": "visual-altiplano-h03"
+          },
+          {
+            "que": "muchas casas pequeñas y dispersas, no un llano vacío",
+            "hecho": "visual-altiplano-h04"
+          },
+          {
+            "que": "muchas parcelas pequeñas",
+            "hecho": "visual-altiplano-h05"
+          },
+          {
+            "que": "parcelas de maíz y hortalizas y terreno de pastoreo",
+            "hecho": "visual-altiplano-h06"
+          },
+          {
+            "que": "un rebaño de ovejas",
+            "hecho": "visual-altiplano-h07"
+          },
+          {
+            "que": "pinos como bosque",
+            "hecho": "visual-altiplano-h08"
+          },
+          {
+            "que": "casas de adobe y de otros materiales mezcladas",
+            "hecho": "visual-altiplano-h01"
+          },
+          {
+            "que": "techos, linderos, cercos de varas, el camino y la vereda, quien cuida el rebaño, perros, gallinas y la ropa de campo",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un ejemplo genérico de lo rural que describe el PNUD, no un pueblo ni un departamento concretos: la gente va sin traje de un pueblo y no se dibuja ningún lugar con nombre."
+      },
+      "notas": "No afirma que lo rural cause menos denuncias: la voz da solo la proporción del PNUD (2021). Sin hora ni etapa del cultivo afirmadas: de día por legibilidad. Sin vehículos, humo ni trajes de un pueblo (no_afirmar de la referencia visual)."
+    }
+  },
+  "pie": "Fuente: Diálogos (Pladeic), PNUD, Mingob, ENPEVI · Límites: geoBoundaries · Relieve: Mapzen · Natural Earth · © OpenStreetMap",
+  "gancho": {
+    "id": "g2",
+    "familia": "contraste",
+    "elegido_por": "usuario"
+  },
+  "portada_t": "evento",
+  "narracion": "Huehuetenango y Guatemala están en extremos opuestos del mapa de la extorsión. ¿Qué separa a un extremo del otro? El país entero está en 138.3 denuncias por cada cien mil habitantes. Arriba, el departamento de Guatemala con {299:f}, Sacatepéquez con 250.5 y El Progreso con 245.5. Les siguen Santa Rosa, Suchitepéquez y Jutiapa; después, Escuintla y Retalhuleu. En 2021, Guatemala y Escuintla tenían el 25.5 % de la población y el 51.7 % de las denuncias. Al otro extremo, Huehuetenango con 4, Petén con 4.5 y Totonicapán con 8.7. Cerca están Quiché, Zacapa y Chiquimula; luego, Sololá y Alta Verapaz. Para Naciones Unidas, Quiché, Totonicapán, Huehuetenango, Sololá y Alta Verapaz son las áreas más rurales del país. Con San Marcos, todo ese grupo tenía en 2021 el 35 % de la población y solo el 11.1 % de las denuncias. En los centros urbanos, añade el informe, el aumento de la extorsión se podría explicar por pandillas que pasaron del sicariato a extorsionar casas, comercios y transporte. Y el 92.2 % de las denuncias es contra viviendas. Pero en la encuesta de 2018, solo 35 de cada cien víctimas de extorsión denunciaron. Lo que no se denuncia no aparece en ningún mapa.",
+  "segundo_golpe_alt": "En el departamento de Guatemala, {299:f} denuncias por cada cien mil habitantes; en Huehuetenango, 4.",
+  "palabra_clave": "extorsiones",
+  "caption": {
+    "tiktok": "Extorsiones en Guatemala por departamento: el de Guatemala, 299 denuncias por cada cien mil habitantes; Huehuetenango, 4.\n\nDenuncias por extorsión por cada cien mil habitantes, por departamento, en los 12 meses a enero de 2026 (Diálogos, con datos de Pladeic). Todo el país: 138.3.\n\nGuatemala: 299\nSacatepéquez: 250.5\nEl Progreso: 245.5\nSanta Rosa: 219.8\nSuchitepéquez: 189.5\nJutiapa: 181\nEscuintla: 177.1\nRetalhuleu: 164.3\nBaja Verapaz: 156.4\nChimaltenango: 149.5\nIzabal: 136.9\nQuetzaltenango: 126.6\nJalapa: 126.2\nSan Marcos: 84.8\nAlta Verapaz: 73.8\nSololá: 49.1\nChiquimula: 32.5\nZacapa: 10.6\nQuiché: 9.3\nTotonicapán: 8.7\nPetén: 4.5\nHuehuetenango: 4\n\nPero en la encuesta de 2018, solo 35 de cada 100 víctimas de extorsión denunciaron. Lo que no se denuncia no aparece en ningún mapa.\n\n#Guatemala #extorsiones #mapa #datos",
+    "instagram": "El mapa de las extorsiones en Guatemala: dónde se denuncian más y dónde casi no aparecen.\n\nDenuncias por extorsión por cada cien mil habitantes, por departamento, en los 12 meses a enero de 2026 (Diálogos, con datos de Pladeic). Todo el país: 138.3.\n\nGuatemala: 299\nSacatepéquez: 250.5\nEl Progreso: 245.5\nSanta Rosa: 219.8\nSuchitepéquez: 189.5\nJutiapa: 181\nEscuintla: 177.1\nRetalhuleu: 164.3\nBaja Verapaz: 156.4\nChimaltenango: 149.5\nIzabal: 136.9\nQuetzaltenango: 126.6\nJalapa: 126.2\nSan Marcos: 84.8\nAlta Verapaz: 73.8\nSololá: 49.1\nChiquimula: 32.5\nZacapa: 10.6\nQuiché: 9.3\nTotonicapán: 8.7\nPetén: 4.5\nHuehuetenango: 4\n\nEn 2021, según el PNUD, Guatemala y Escuintla tenían el 25.5 % de la población y el 51.7 % de las denuncias.\n\nPero en la encuesta de 2018, solo 35 de cada 100 víctimas de extorsión denunciaron. Lo que no se denuncia no aparece en ningún mapa.\n\n#Guatemala #extorsiones #mapa #datos #seguridad",
+    "facebook": "En Guatemala, las denuncias por extorsión no se reparten parejo: el departamento de Guatemala llega a 299 por cada cien mil habitantes y Huehuetenango se queda en 4.\n\nDenuncias por extorsión por cada cien mil habitantes, por departamento, en los 12 meses a enero de 2026 (Diálogos, con datos de Pladeic). Todo el país: 138.3.\n\nGuatemala: 299\nSacatepéquez: 250.5\nEl Progreso: 245.5\nSanta Rosa: 219.8\nSuchitepéquez: 189.5\nJutiapa: 181\nEscuintla: 177.1\nRetalhuleu: 164.3\nBaja Verapaz: 156.4\nChimaltenango: 149.5\nIzabal: 136.9\nQuetzaltenango: 126.6\nJalapa: 126.2\nSan Marcos: 84.8\nAlta Verapaz: 73.8\nSololá: 49.1\nChiquimula: 32.5\nZacapa: 10.6\nQuiché: 9.3\nTotonicapán: 8.7\nPetén: 4.5\nHuehuetenango: 4\n\nPara el PNUD, Quiché, Totonicapán, Huehuetenango, Sololá y Alta Verapaz son las áreas más rurales del país; en los centros urbanos, la extorsión vendría de pandillas que pasaron del sicariato a extorsionar casas, comercios y transporte.\n\nPero en la encuesta de 2018, solo 35 de cada 100 víctimas de extorsión denunciaron. Lo que no se denuncia no aparece en ningún mapa.\n\n#Guatemala #extorsiones",
+    "shorts": "Extorsiones en Guatemala: el mapa de las denuncias por departamento\n\nDenuncias por extorsión por cada cien mil habitantes, por departamento, en los 12 meses a enero de 2026 (Diálogos, con datos de Pladeic). Todo el país: 138.3.\n\nGuatemala: 299\nSacatepéquez: 250.5\nEl Progreso: 245.5\nSanta Rosa: 219.8\nSuchitepéquez: 189.5\nJutiapa: 181\nEscuintla: 177.1\nRetalhuleu: 164.3\nBaja Verapaz: 156.4\nChimaltenango: 149.5\nIzabal: 136.9\nQuetzaltenango: 126.6\nJalapa: 126.2\nSan Marcos: 84.8\nAlta Verapaz: 73.8\nSololá: 49.1\nChiquimula: 32.5\nZacapa: 10.6\nQuiché: 9.3\nTotonicapán: 8.7\nPetén: 4.5\nHuehuetenango: 4\n\nPero en la encuesta de 2018, solo 35 de cada 100 víctimas de extorsión denunciaron. Lo que no se denuncia no aparece en ningún mapa.\n\n#Guatemala #extorsiones #Shorts"
+  },
+  "no_afirmar": [
+    "Cómo se cobra una extorsión (llamadas, mensajes, cárceles, cobradores): no hay un hecho verificado aquí; no se dice ni se dibuja.",
+    "Pandilleros, armas, tatuajes o víctimas en pantalla: la escena de cerca muestra solo a quién apunta la extorsión según el PNUD (rz-h07).",
+    "Que en Huehuetenango, Petén o Totonicapán no haya extorsión: el mapa mide denuncias; el PNUD advierte grupos del crimen organizado en Alta Verapaz, Huehuetenango y San Marcos (rz-h17).",
+    "Una causa deducida del mapa (la cercanía a la capital, la frontera, la pobreza): solo las razones atribuidas al PNUD con su id.",
+    "El 0.3 % de homicidios por pandillas (rz-h13) ni la descripción «rural y de baja densidad» del grupo 2 (rz-h12): ese grupo incluye a El Progreso, que hoy está en el tercer lugar de arriba.",
+    "Que el país esté «más del doble» o cualquier razón entre cifras que no tenga su cálculo verificado.",
+    "Que las cifras de 2021 (PNUD) o de 2018 (ENPEVI) sean de hoy: cada una lleva su año en la voz y en pantalla.",
+    "Que el 35 % de la población y el 11.1 % de las denuncias (rz-c28, rz-c20) sean de los cinco departamentos rurales solos: el grupo del PNUD son seis, con San Marcos.",
+    "El 92.9 % de denuncias contra residencias (cri-c12, del hilo viejo): la cifra que se usa es 92.2 % (rz-c21, Mingob vía La Hora, 2025).",
+    "El valor de Zacapa (10.6): es una cifra rara en la fuente (21 denuncias solo en enero, −87 % anual); se nombra en la lista de abajo, sin su valor en la voz ni en el mapa, y no se usa de ejemplo.",
+    "Por qué El Progreso está arriba, ni una razón propia para Sacatepéquez, Santa Rosa, Suchitepéquez, Huehuetenango, Totonicapán, Zacapa o Chiquimula: ninguna fuente lo explica; nada se deduce del mapa.",
+    "Por qué los de abajo denuncian menos: el 35 % de la ENPEVI 2018 se da solo para leer el mapa (cuenta denuncias), sin afirmar una causa.",
+    "En la cuadra: cobradores, amenazas, armas, teléfonos, mensajes, pandilleros o víctimas; un lugar con nombre; techos, plantas, portones, persiana o rótulos como dato; que el bus, la tienda o las casas dibujados sean los extorsionados; cuotas; hora del cobro.",
+    "En el altiplano: un lugar con nombre o de un departamento concreto; trajes de un pueblo; cercos de piedra, techos o el vehículo como dato; hora o etapa del cultivo; que lo rural cause menos denuncias; cifras nacionales de adobe como del altiplano."
+  ],
+  "ajustes": [
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "elemento": "titular",
+      "antes": {
+        "hasta": null
+      },
+      "cambios": {
+        "hasta": 2
+      },
+      "quita": [],
+      "por": "M3D5 lectura"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": null
+      },
+      "cambios": {
+        "acercar": 0.7
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "crítico 3C12 esc 2, 3C11 altiplano, 3C12 esc 10 (arreglos probados)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "El país entero está en 138.3."
+      },
+      "cambios": {
+        "frase": "El país entero está en 138.3 denuncias por cada cien mil habitantes."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "crítico 3C12 esc 2, 3C11 altiplano, 3C12 esc 10 (arreglos probados)",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "todo el país",
+        "dura": 3.4
+      },
+      "cambios": {
+        "rotulo": "denuncias por cada cien mil · todo el país",
+        "dura": 4.2
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C12 esc 2, 3C11 altiplano, 3C12 esc 10 (arreglos probados)",
+      "elemento": "mundos.altiplano.meseta",
+      "antes": {
+        "arboles": 60,
+        "ovejas": 18
+      },
+      "cambios": {
+        "arboles": 25,
+        "ovejas": 24
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico 3C12 esc 2, 3C11 altiplano, 3C12 esc 10 (arreglos probados)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          0,
+          0
+        ],
+        "dist_m": 420,
+        "azimut": 60,
+        "elevacion": 28,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": {
+          "actor": "agricultor"
+        },
+        "dist_m": 160,
+        "azimut": 60,
+        "elevacion": 22,
+        "mira_lev_m": 1.8
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico 3C12 esc 2, 3C11 altiplano, 3C12 esc 10 (arreglos probados)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "la extorsión vendría de pandillas que pasaron del sicariato a extorsionar casas, comercios y transporte."
+      },
+      "cambios": {
+        "frase": "el aumento de la extorsión se podría explicar por pandillas que pasaron del sicariato a extorsionar casas, comercios y transporte."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico 3C12 esc 2, 3C11 altiplano, 3C12 esc 10 (arreglos probados)",
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": "la extorsión vendría"
+      },
+      "cambios": {
+        "hasta_dice": "el aumento"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -30,
+          20
+        ],
+        "dist_m": 110,
+        "azimut": 40,
+        "elevacion": 20,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -17.8,
+          10.2
+        ],
+        "dist_m": 60,
+        "azimut": 40,
+        "elevacion": 14,
+        "mira_lev_m": 1.8
+      },
+      "quita": [],
+      "por": "escena floja altiplano (3C11): cámara cerca de la gente"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer: rebaño y gente de cerca; viviendas con la vecina",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "cuadra.casas",
+        "dist_m": 26,
+        "azimut": -95,
+        "elevacion": 16,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -3.7,
+          1.1
+        ],
+        "dist_m": 18,
+        "azimut": -165,
+        "elevacion": 16,
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer: rebaño y gente de cerca; viviendas con la vecina",
+      "elemento": "marcas:1",
+      "antes": {
+        "lugar": "ladera.aldea",
+        "alto": 30
+      },
+      "cambios": {
+        "lugar": "ladera.rebano",
+        "alto": 3
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer: rebaño y gente de cerca; viviendas con la vecina",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "ladera.aldea",
+        "dist_m": 220,
+        "azimut": 0,
+        "elevacion": 24,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": "ladera.rebano",
+        "dist_m": 55,
+        "azimut": 20,
+        "elevacion": 18,
+        "mira_lev_m": 0.8
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer: rebaño y gente de cerca; viviendas con la vecina",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "ladera.parcela",
+        "dist_m": 60,
+        "azimut": 15,
+        "elevacion": 32,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -29.3,
+          148.0
+        ],
+        "dist_m": 20,
+        "azimut": 20,
+        "elevacion": 24,
+        "mira_lev_m": 1.4
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer: viviendas desde la calle, con la vecina y la parada",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -3.7,
+          1.1
+        ],
+        "dist_m": 18,
+        "azimut": -165,
+        "elevacion": 16,
+        "mira_lev_m": 1.5
+      },
+      "cambios": {
+        "mira": [
+          -5.2,
+          0.5
+        ],
+        "dist_m": 22,
+        "azimut": -75,
+        "elevacion": 16,
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer: rebaño con la aldea detrás; la cuadra desde la calle",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "ladera.rebano",
+        "dist_m": 55,
+        "azimut": 20,
+        "elevacion": 18,
+        "mira_lev_m": 0.8
+      },
+      "cambios": {
+        "mira": "ladera.rebano",
+        "dist_m": 55,
+        "azimut": 180,
+        "elevacion": 16,
+        "mira_lev_m": 0.8
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer: rebaño con la aldea detrás; la cuadra desde la calle",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -29.3,
+          148.0
+        ],
+        "dist_m": 20,
+        "azimut": 20,
+        "elevacion": 24,
+        "mira_lev_m": 1.4
+      },
+      "cambios": {
+        "mira": [
+          -29.3,
+          148.0
+        ],
+        "dist_m": 20,
+        "azimut": 180,
+        "elevacion": 22,
+        "mira_lev_m": 1.4
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: rebaño con la aldea detrás; la cuadra desde la calle",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "cuadra.centro",
+        "dist_m": 44,
+        "azimut": -80,
+        "elevacion": 15,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          14,
+          0.5
+        ],
+        "dist_m": 36,
+        "azimut": -70,
+        "elevacion": 14,
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: rebaño con la aldea detrás; la cuadra desde la calle",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "cuadra.centro",
+        "dist_m": 70,
+        "azimut": -45,
+        "elevacion": 8,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          12,
+          0.5
+        ],
+        "dist_m": 55,
+        "azimut": -75,
+        "elevacion": 14,
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer: el rebaño en cuadro; viviendas sin poste delante",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "ladera.rebano",
+        "dist_m": 55,
+        "azimut": 180,
+        "elevacion": 16,
+        "mira_lev_m": 0.8
+      },
+      "cambios": {
+        "mira": [
+          -50,
+          185
+        ],
+        "dist_m": 60,
+        "azimut": 180,
+        "elevacion": 18,
+        "mira_lev_m": 0.8
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer: el rebaño en cuadro; viviendas sin poste delante",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -5.2,
+          0.5
+        ],
+        "dist_m": 22,
+        "azimut": -75,
+        "elevacion": 16,
+        "mira_lev_m": 1.5
+      },
+      "cambios": {
+        "mira": [
+          -5.2,
+          1.5
+        ],
+        "dist_m": 24,
+        "azimut": -65,
+        "elevacion": 20,
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: el rebaño en cuadro; viviendas sin poste delante",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          12,
+          0.5
+        ],
+        "dist_m": 55,
+        "azimut": -75,
+        "elevacion": 14,
+        "mira_lev_m": 1.5
+      },
+      "cambios": {
+        "mira": [
+          8,
+          0.5
+        ],
+        "dist_m": 58,
+        "azimut": -75,
+        "elevacion": 16,
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: sostener las tres partes y bajar a las viviendas con la gente",
+      "elemento": "camara:2",
+      "antes": null,
+      "cambios": {
+        "mira": [
+          8,
+          0.5
+        ],
+        "dist_m": 58,
+        "azimut": -75,
+        "elevacion": 16,
+        "mira_lev_m": 1.5,
+        "dice": "transporte",
+        "para": true
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer: sostener las tres partes y bajar a las viviendas con la gente",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -5.2,
+          1.5
+        ],
+        "dist_m": 24,
+        "azimut": -65,
+        "elevacion": 20,
+        "mira_lev_m": 1.5
+      },
+      "cambios": {
+        "mira": [
+          -4.5,
+          1.0
+        ],
+        "dist_m": 16,
+        "azimut": -60,
+        "elevacion": 26,
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: el bus arranca y deja ver las viviendas",
+      "elemento": "mundos.cuadra.cuadra",
+      "antes": {
+        "bus_espera_s": 6
+      },
+      "cambios": {
+        "bus_espera_s": 2
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: las viviendas desde el otro lado, sin el bus delante",
+      "elemento": "mundos.cuadra.cuadra",
+      "antes": {
+        "bus_espera_s": 2
+      },
+      "cambios": {
+        "bus_espera_s": 6
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer: las viviendas desde el otro lado, sin el bus delante",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -4.5,
+          1.0
+        ],
+        "dist_m": 16,
+        "azimut": -60,
+        "elevacion": 26,
+        "mira_lev_m": 1.5
+      },
+      "cambios": {
+        "mira": [
+          -2,
+          3
+        ],
+        "dist_m": 18,
+        "azimut": 40,
+        "elevacion": 22,
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: el vecino llega a su casa por la banqueta",
+      "elemento": "mundos.cuadra.vecino-llega",
+      "antes": {
+        "desde": [
+          4.5,
+          -4.6
+        ],
+        "hacia": [
+          -1.0,
+          -4.4
+        ]
+      },
+      "cambios": {
+        "desde": [
+          9.0,
+          4.4
+        ],
+        "hacia": [
+          3.5,
+          4.4
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer: las viviendas de frente con el vecino que llega",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -2,
+          3
+        ],
+        "dist_m": 18,
+        "azimut": 40,
+        "elevacion": 22,
+        "mira_lev_m": 1.5
+      },
+      "cambios": {
+        "mira": [
+          -0.1,
+          5.1
+        ],
+        "dist_m": 17,
+        "azimut": -60,
+        "elevacion": 22,
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 escena 5, 3C14 escena 11, 3C6 escena 12, 3C14 escena 12 (probadas)",
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": "tenía en 2021"
+      },
+      "cambios": {
+        "hasta_dice": "ese grupo"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 escena 5, 3C14 escena 11, 3C6 escena 12, 3C14 escena 12 (probadas)",
+      "elemento": "marcas:4",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 2.2
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 5,
+      "quita": [
+        "hasta_dice"
+      ],
+      "por": "corrección del crítico: 3C14 escena 5, 3C14 escena 11, 3C6 escena 12, 3C14 escena 12 (probadas)",
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": null,
+        "hasta_dice": "51.7 %"
+      },
+      "cambios": {
+        "dura": 3.8
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 6,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 escena 5, 3C14 escena 11, 3C6 escena 12, 3C14 escena 12 (probadas)",
+      "elemento": "cifras:2",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 1.8
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 escena 5, 3C14 escena 11, 3C6 escena 12, 3C14 escena 12 (probadas)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -0.1,
+          5.1
+        ],
+        "dist_m": 17,
+        "azimut": -60,
+        "elevacion": 22,
+        "mira_lev_m": 1.5
+      },
+      "cambios": {
+        "mira": [
+          17.8,
+          1.3
+        ],
+        "dist_m": 63,
+        "azimut": -95,
+        "elevacion": 16,
+        "mira_lev_m": 0.8
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 escena 5, 3C14 escena 11, 3C6 escena 12, 3C14 escena 12 (probadas)",
+      "elemento": "camara:1",
+      "antes": {},
+      "cambios": {}
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [
+        "unidades",
+        "orden"
+      ],
+      "por": "corrección del crítico: 3C14 escena 5, 3C14 escena 11, 3C6 escena 12, 3C14 escena 12 (probadas)",
+      "elemento": "eventos:1",
+      "antes": {
+        "accion": "encender",
+        "unidades": [
+          "gt01",
+          "gt13"
+        ],
+        "orden": "juntos"
+      },
+      "cambios": {
+        "accion": "neutro"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 escena 5, 3C14 escena 11, 3C6 escena 12, 3C14 escena 12 (probadas)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "grave"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Pero en 2018, solo el 35 % de las víctimas de extorsión denunció. Lo que no se denuncia no aparece en ningún mapa.",
+        "final": "Lo que no se denuncia no aparece en ningún mapa."
+      },
+      "cambios": {
+        "texto": "Pero en 2018, solo el 35 % de las víctimas de extorsión denunció. Lo que no se denuncia no aparece en ningún mapa.",
+        "final": "Lo que no se denuncia no aparece en ningún mapa."
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección del usuario: escena 12, la encuesta de 2018 y 35 de cada cien víctimas (rz-c18)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Pero en 2018, solo el 35 % de las víctimas de extorsión denunció."
+      },
+      "cambios": {
+        "frase": "Pero en la encuesta de 2018, solo 35 de cada cien víctimas de extorsión denunciaron."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección del usuario: escena 12, la encuesta de 2018 y 35 de cada cien víctimas (rz-c18)",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "Pero en 2018"
+      },
+      "cambios": {
+        "dice": "Pero en la encuesta de 2018"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección del usuario: escena 12, la encuesta de 2018 y 35 de cada cien víctimas (rz-c18)",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "35 %",
+        "valor": "35 %",
+        "rotulo": "de las víctimas denunció",
+        "fuente": "Encuesta Nacional de Percepción de Seguridad Pública y Victimización (ENPEVI) 2018"
+      },
+      "cambios": {
+        "dice": "35 de cada cien",
+        "valor": "35",
+        "rotulo": "de cada cien víctimas denunció",
+        "fuente": "ENPEVI 2018"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "ladera.rebano",
+        "dist_m": 70,
+        "azimut": 0,
+        "elevacion": 22,
+        "mira_lev_m": 0.8
+      },
+      "cambios": {
+        "mira": [
+          -54.4,
+          170.7
+        ],
+        "dist_m": 35,
+        "azimut": 0,
+        "elevacion": 22,
+        "mira_lev_m": 0.9
+      },
+      "quita": [],
+      "por": "mejora 3C11 (crítico, aprobada): el rebaño con su pastor de cerca en «tenía en 2021» (encuadre)"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "elemento": "mundos.altiplano.milpa-borde",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "lugar": null,
+        "rumbo": null,
+        "pose": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "milpa",
+        "lugar": [
+          -63.0,
+          140.0
+        ],
+        "rumbo": 0,
+        "pose": "parcela"
+      },
+      "quita": [],
+      "por": "mejora 3C11: el agricultor al borde de la milpa"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "elemento": "camara:0",
+      "antes": {
+        "para": null
+      },
+      "cambios": {
+        "para": true
+      },
+      "quita": [],
+      "por": "mejora 3C11: la cámara se queda en el rebaño mientras se dice el 35 %"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "elemento": "mundos.altiplano.milpa-borde",
+      "antes": {
+        "lugar": [
+          -63.0,
+          140.0
+        ]
+      },
+      "cambios": {
+        "lugar": [
+          -30.0,
+          116.0
+        ]
+      },
+      "quita": [],
+      "por": "mejora 3C11: la milpa detrás del agricultor, fuera del vuelo de la cámara"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "captions desde el guion final (m495): cierre c1 con la corrección del usuario de la escena 12",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Extorsiones en Guatemala por departamento: el de Guatemala, 299 denuncias por cada cien mil habitantes; Huehuetenango, 4.\n\nDenuncias por extorsión por cada cien mil habitantes, por departamento, en los 12 meses a enero de 2026 (Diálogos, con datos de Pladeic). Todo el país: 138.3.\n\nGuatemala: 299\nSacatepéquez: 250.5\nEl Progreso: 245.5\nSanta Rosa: 219.8\nSuchitepéquez: 189.5\nJutiapa: 181\nEscuintla: 177.1\nRetalhuleu: 164.3\nBaja Verapaz: 156.4\nChimaltenango: 149.5\nIzabal: 136.9\nQuetzaltenango: 126.6\nJalapa: 126.2\nSan Marcos: 84.8\nAlta Verapaz: 73.8\nSololá: 49.1\nChiquimula: 32.5\nZacapa: 10.6\nQuiché: 9.3\nTotonicapán: 8.7\nPetén: 4.5\nHuehuetenango: 4\n\nPero en 2018, solo el 35 % de las víctimas de extorsión denunció. Lo que no se denuncia no aparece en ningún mapa.\n\n#Guatemala #extorsiones #mapa #datos",
+        "instagram": "El mapa de las extorsiones en Guatemala: dónde se denuncian más y dónde casi no aparecen.\n\nDenuncias por extorsión por cada cien mil habitantes, por departamento, en los 12 meses a enero de 2026 (Diálogos, con datos de Pladeic). Todo el país: 138.3.\n\nGuatemala: 299\nSacatepéquez: 250.5\nEl Progreso: 245.5\nSanta Rosa: 219.8\nSuchitepéquez: 189.5\nJutiapa: 181\nEscuintla: 177.1\nRetalhuleu: 164.3\nBaja Verapaz: 156.4\nChimaltenango: 149.5\nIzabal: 136.9\nQuetzaltenango: 126.6\nJalapa: 126.2\nSan Marcos: 84.8\nAlta Verapaz: 73.8\nSololá: 49.1\nChiquimula: 32.5\nZacapa: 10.6\nQuiché: 9.3\nTotonicapán: 8.7\nPetén: 4.5\nHuehuetenango: 4\n\nEn 2021, según el PNUD, Guatemala y Escuintla tenían el 25.5 % de la población y el 51.7 % de las denuncias.\n\nPero en 2018, solo el 35 % de las víctimas de extorsión denunció. Lo que no se denuncia no aparece en ningún mapa.\n\n#Guatemala #extorsiones #mapa #datos #seguridad",
+        "facebook": "En Guatemala, las denuncias por extorsión no se reparten parejo: el departamento de Guatemala llega a 299 por cada cien mil habitantes y Huehuetenango se queda en 4.\n\nDenuncias por extorsión por cada cien mil habitantes, por departamento, en los 12 meses a enero de 2026 (Diálogos, con datos de Pladeic). Todo el país: 138.3.\n\nGuatemala: 299\nSacatepéquez: 250.5\nEl Progreso: 245.5\nSanta Rosa: 219.8\nSuchitepéquez: 189.5\nJutiapa: 181\nEscuintla: 177.1\nRetalhuleu: 164.3\nBaja Verapaz: 156.4\nChimaltenango: 149.5\nIzabal: 136.9\nQuetzaltenango: 126.6\nJalapa: 126.2\nSan Marcos: 84.8\nAlta Verapaz: 73.8\nSololá: 49.1\nChiquimula: 32.5\nZacapa: 10.6\nQuiché: 9.3\nTotonicapán: 8.7\nPetén: 4.5\nHuehuetenango: 4\n\nPara el PNUD, Quiché, Totonicapán, Huehuetenango, Sololá y Alta Verapaz son las áreas más rurales del país; en los centros urbanos, la extorsión vendría de pandillas que pasaron del sicariato a extorsionar casas, comercios y transporte.\n\nPero en 2018, solo el 35 % de las víctimas de extorsión denunció. Lo que no se denuncia no aparece en ningún mapa.\n\n#Guatemala #extorsiones",
+        "shorts": "Extorsiones en Guatemala: el mapa de las denuncias por departamento\n\nDenuncias por extorsión por cada cien mil habitantes, por departamento, en los 12 meses a enero de 2026 (Diálogos, con datos de Pladeic). Todo el país: 138.3.\n\nGuatemala: 299\nSacatepéquez: 250.5\nEl Progreso: 245.5\nSanta Rosa: 219.8\nSuchitepéquez: 189.5\nJutiapa: 181\nEscuintla: 177.1\nRetalhuleu: 164.3\nBaja Verapaz: 156.4\nChimaltenango: 149.5\nIzabal: 136.9\nQuetzaltenango: 126.6\nJalapa: 126.2\nSan Marcos: 84.8\nAlta Verapaz: 73.8\nSololá: 49.1\nChiquimula: 32.5\nZacapa: 10.6\nQuiché: 9.3\nTotonicapán: 8.7\nPetén: 4.5\nHuehuetenango: 4\n\nPero en 2018, solo el 35 % de las víctimas de extorsión denunció. Lo que no se denuncia no aparece en ningún mapa.\n\n#Guatemala #extorsiones #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Extorsiones en Guatemala por departamento: el de Guatemala, 299 denuncias por cada cien mil habitantes; Huehuetenango, 4.\n\nDenuncias por extorsión por cada cien mil habitantes, por departamento, en los 12 meses a enero de 2026 (Diálogos, con datos de Pladeic). Todo el país: 138.3.\n\nGuatemala: 299\nSacatepéquez: 250.5\nEl Progreso: 245.5\nSanta Rosa: 219.8\nSuchitepéquez: 189.5\nJutiapa: 181\nEscuintla: 177.1\nRetalhuleu: 164.3\nBaja Verapaz: 156.4\nChimaltenango: 149.5\nIzabal: 136.9\nQuetzaltenango: 126.6\nJalapa: 126.2\nSan Marcos: 84.8\nAlta Verapaz: 73.8\nSololá: 49.1\nChiquimula: 32.5\nZacapa: 10.6\nQuiché: 9.3\nTotonicapán: 8.7\nPetén: 4.5\nHuehuetenango: 4\n\nPero en la encuesta de 2018, solo 35 de cada 100 víctimas de extorsión denunciaron. Lo que no se denuncia no aparece en ningún mapa.\n\n#Guatemala #extorsiones #mapa #datos",
+        "instagram": "El mapa de las extorsiones en Guatemala: dónde se denuncian más y dónde casi no aparecen.\n\nDenuncias por extorsión por cada cien mil habitantes, por departamento, en los 12 meses a enero de 2026 (Diálogos, con datos de Pladeic). Todo el país: 138.3.\n\nGuatemala: 299\nSacatepéquez: 250.5\nEl Progreso: 245.5\nSanta Rosa: 219.8\nSuchitepéquez: 189.5\nJutiapa: 181\nEscuintla: 177.1\nRetalhuleu: 164.3\nBaja Verapaz: 156.4\nChimaltenango: 149.5\nIzabal: 136.9\nQuetzaltenango: 126.6\nJalapa: 126.2\nSan Marcos: 84.8\nAlta Verapaz: 73.8\nSololá: 49.1\nChiquimula: 32.5\nZacapa: 10.6\nQuiché: 9.3\nTotonicapán: 8.7\nPetén: 4.5\nHuehuetenango: 4\n\nEn 2021, según el PNUD, Guatemala y Escuintla tenían el 25.5 % de la población y el 51.7 % de las denuncias.\n\nPero en la encuesta de 2018, solo 35 de cada 100 víctimas de extorsión denunciaron. Lo que no se denuncia no aparece en ningún mapa.\n\n#Guatemala #extorsiones #mapa #datos #seguridad",
+        "facebook": "En Guatemala, las denuncias por extorsión no se reparten parejo: el departamento de Guatemala llega a 299 por cada cien mil habitantes y Huehuetenango se queda en 4.\n\nDenuncias por extorsión por cada cien mil habitantes, por departamento, en los 12 meses a enero de 2026 (Diálogos, con datos de Pladeic). Todo el país: 138.3.\n\nGuatemala: 299\nSacatepéquez: 250.5\nEl Progreso: 245.5\nSanta Rosa: 219.8\nSuchitepéquez: 189.5\nJutiapa: 181\nEscuintla: 177.1\nRetalhuleu: 164.3\nBaja Verapaz: 156.4\nChimaltenango: 149.5\nIzabal: 136.9\nQuetzaltenango: 126.6\nJalapa: 126.2\nSan Marcos: 84.8\nAlta Verapaz: 73.8\nSololá: 49.1\nChiquimula: 32.5\nZacapa: 10.6\nQuiché: 9.3\nTotonicapán: 8.7\nPetén: 4.5\nHuehuetenango: 4\n\nPara el PNUD, Quiché, Totonicapán, Huehuetenango, Sololá y Alta Verapaz son las áreas más rurales del país; en los centros urbanos, la extorsión vendría de pandillas que pasaron del sicariato a extorsionar casas, comercios y transporte.\n\nPero en la encuesta de 2018, solo 35 de cada 100 víctimas de extorsión denunciaron. Lo que no se denuncia no aparece en ningún mapa.\n\n#Guatemala #extorsiones",
+        "shorts": "Extorsiones en Guatemala: el mapa de las denuncias por departamento\n\nDenuncias por extorsión por cada cien mil habitantes, por departamento, en los 12 meses a enero de 2026 (Diálogos, con datos de Pladeic). Todo el país: 138.3.\n\nGuatemala: 299\nSacatepéquez: 250.5\nEl Progreso: 245.5\nSanta Rosa: 219.8\nSuchitepéquez: 189.5\nJutiapa: 181\nEscuintla: 177.1\nRetalhuleu: 164.3\nBaja Verapaz: 156.4\nChimaltenango: 149.5\nIzabal: 136.9\nQuetzaltenango: 126.6\nJalapa: 126.2\nSan Marcos: 84.8\nAlta Verapaz: 73.8\nSololá: 49.1\nChiquimula: 32.5\nZacapa: 10.6\nQuiché: 9.3\nTotonicapán: 8.7\nPetén: 4.5\nHuehuetenango: 4\n\nPero en la encuesta de 2018, solo 35 de cada 100 víctimas de extorsión denunciaron. Lo que no se denuncia no aparece en ningún mapa.\n\n#Guatemala #extorsiones #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 5,
+      "quita": [],
+      "por": "VOZ±: margen para la voz 15 % más rápida (25.5 % y San Marcos)",
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 3.8
+      },
+      "cambios": {
+        "dura": 4.4
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [
+        "hasta_dice"
+      ],
+      "por": "VOZ±: margen para la voz 15 % más rápida (25.5 % y San Marcos)",
+      "elemento": "marcas:0",
+      "antes": {
+        "dura": null,
+        "hasta_dice": "ese grupo"
+      },
+      "cambios": {
+        "dura": 1.2
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 5,
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "de la población · Guatemala y Escuintla"
+      },
+      "cambios": {
+        "rotulo": "de la población"
+      },
+      "quita": [],
+      "por": "VOZ± M3D5: el rótulo del 25.5 % se lee a tiempo con la voz 15 % más rápida (Guatemala y Escuintla ya van encendidos y con su etiqueta)"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "elemento": "voz",
+      "antes": {
+        "frase": "Con San Marcos, ese grupo tenía en 2021"
+      },
+      "cambios": {
+        "frase": "Con San Marcos, todo ese grupo tenía en 2021"
+      },
+      "anclas": [],
+      "quita": [],
+      "por": "VOZ± M3D13: la etiqueta de San Marcos se apaga antes del fundido al altiplano"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "mejora 3C11 (crítico, aprobada): gente en los patios (personas_patio, b2)",
+      "elemento": "mundos.altiplano.ladera",
+      "antes": {
+        "personas_patio": null
+      },
+      "cambios": {
+        "personas_patio": 2
+      }
+    }
+  ],
+  "portada_encuadre": {
+    "acercar": 0.7
+  },
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-extorsiones-por-departamento",
+  "slug": "extorsiones-por-departamento",
+  "tema": "El mapa de las extorsiones: denuncias por extorsión por cada 100,000 habitantes por departamento en los 12 meses a enero de 2026 (Diálogos con datos de Pladeic); uno por uno (R3) y el peor se levanta (R4)",
+  "fecha": "2026-12-18",
+  "paleta": "terracota",
+  "musica": "terracota-2",
+  "desde": "hilos/2026-10-02-violencia-guatemala-decada",
+  "modo": "relieve",
+  "motor": "three",
+  "duracion_s": 102.6,
+  "creditos_voz": 745
+}

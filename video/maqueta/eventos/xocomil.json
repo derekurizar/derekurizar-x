@@ -1,0 +1,83 @@
+{
+ "tipo": "xocomil",
+ "clase": "evento",
+ "cuando": "viento de la tarde sobre un lago de caldera por fases: laderas cálidas y aire frío, el frío va a tierra, corre rozando el agua y crecen las olas",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "calderacorte"
+   ],
+   "requerido": true,
+   "descripcion": "la calderacorte sobre cuyo lago corre el viento (la de hoy: sin fases de época). Publica «<pieza>.ladera-calida» (media pared de la olla), «<pieza>.aire-lago» (la capa de aire frío) y «<pieza>.agua» (donde se levantan las olas), con su altura. Cámara de frente: azimut = rumbo de la pieza, elevación 14–24°; todo el lago: mira «<pieza>.aire-lago», dist_m ≈ 2400–2900 × tamano; las olas en la cara del corte: mira «<pieza>.agua», dist_m ≈ 1100–1500 × tamano, elevación 10–14°"
+  },
+  "fase": {
+   "tipo": "texto",
+   "valores": [
+    "calentar",
+    "atraer",
+    "soplar",
+    "olas",
+    "todo"
+   ],
+   "requerido": true,
+   "descripcion": "qué se ve: calentar (las laderas y su aire se tiñen de cálido y el aire tibio sube de la pared; sobre el lago queda una capa de aire frío, azul pálido), atraer (el aire frío sale del lago hacia todas las orillas, sube por la pared calentándose y vuelve por arriba, tenue), soplar (corre rápido rozando el agua, con estelas y rayas claras sobre el agua), olas (el agua se pica y las olas crecen, también en la cara del corte) o todo (las cuatro en su `dur`). Cada fase deja puesto lo de la anterior: encadenadas, una por frase, se leen como un solo viento. Sin rumbo geográfico"
+  },
+  "paquetes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    30
+   ],
+   "defecto": 12,
+   "descripcion": "cuántos paquetes de aire circulan (los que rozan el agua son 4 más); ilustrativo, no cuenta nada. Manda el del primer xocomil de la pieza"
+  },
+  "vel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.2,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "rapidez de la animación (1 = el aire que circula da la vuelta en ≈ 9 s y el que roza el agua cruza en ≈ 1.6 s). Didáctica: no es la velocidad del viento. Manda la del primer xocomil de la pieza"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: lo de esta fase sigue el resto del tramo; false: se desvanece al terminar su `dur`"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "calderacorte"
+ ],
+ "adelanto": {
+  "dur": 0.3
+ },
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "centro",
+  "azimut": 0,
+  "elevacion": 26,
+  "dist": 3000
+ },
+ "animado": "un velo naranja que respira sobre las laderas y aire tibio que sube de la pared; una capa de bocanadas azul pálido y paquetes fríos sobre el lago; al atraer, los paquetes salen bajos hacia todas las orillas, suben por la pared virando a naranja y vuelven por arriba, tenues; al soplar, paquetes rápidos con estela larga rozan el agua y rayas claras corren del centro a la orilla; con las olas, el agua se pica con crestas claras que crecen, también en la cara del corte (todo función de t: los relojes son integrales cerradas de las rampas); de noche los paquetes brillan en el borde y los velos bajan",
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 9.0,
+  "tipo": "xocomil",
+  "pieza": "caldera",
+  "fase": "todo",
+  "paquetes": 12,
+  "vel": 1,
+  "queda": true
+ }
+}

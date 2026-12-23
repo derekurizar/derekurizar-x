@@ -273,6 +273,7 @@ del `resumen` es un recorte literal de la voz que la precede, en orden (F11, 202
 - **Hashtags (H35, usuario 2026-11-17)**: `tiktok` e `instagram` cierran con 3–5: **#Guatemala**, el sujeto de la
   historia (#Tortrix, #CementosProgreso, #VolcanDeFuego) y #historia. `shorts`: #Shorts en el título y #Guatemala en la
   descripción. `facebook`: 0–2. El título «Si lo vas a teclear» no lleva hashtags, los captions sí.
+  **Los hashtags van siempre al final** (V5h, usuario 2026-12-13): después del primer hashtag no va nada más (ni la frase de cierre, ni «Publicidad:», ni «La Parte 1 está fijada…»); la única excepción es el `#Shorts` del título de YouTube.
 
 ## Cierres para el usuario (fase Cierres del workflow)
 

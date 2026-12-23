@@ -1,0 +1,145 @@
+{
+ "tipo": "cuentadias",
+ "clase": "pieza",
+ "cuando": "el año en cubos: 18 columnas de 20 que caen con su peso y 5 sueltos en el acento; fases «llenar» y «encender» (columna por columna)",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la fila (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en un esquema liso. Publica columna-1 … columna-N (el tope de cada columna, con su lev), sueltos, centro (a media altura) y base (el frente del zócalo)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 270,
+   "descripcion": "hacia dónde mira el frente (grados, 0 = este, 90 = norte; 270 = al sur). De frente: azimut = rumbo + 90 (con 270, azimut 0): la columna 1 a la izquierda y los sueltos a la derecha. Todo en 9:16: mira «<id>.centro», dist_m ≈ 80 × tamano_cubo_m, elevación 10–18°; una columna de cerca: mira «<id>.columna-N», dist_m ≈ 22 × tamano_cubo_m"
+  },
+  "columnas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    30
+   ],
+   "defecto": 18,
+   "descripcion": "cuántas columnas (los 18 meses de 20 días del Haab')"
+  },
+  "por_columna": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    40
+   ],
+   "defecto": 20,
+   "descripcion": "cuántos cubos lleva cada columna, apilados"
+  },
+  "sueltos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 5,
+   "descripcion": "cuántos cubos van aparte, en el acento, sobre su propio estrado a la derecha (los 5 del Wayeb'); 0 = ninguno"
+  },
+  "tamano_cubo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.3,
+    5
+   ],
+   "defecto": 1,
+   "descripcion": "el lado de un cubo en metros: escala todo (con 1, la fila mide ≈ 30 m de largo y las columnas ≈ 21.5 m de alto; una maqueta, no una medida)"
+  },
+  "llenar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto de la cuenta está puesto sin evento (0 = el zócalo vacío; 1 = las columnas y los sueltos completos). Con la voz se mueve con el evento `fase` {pieza: <id>, nombre: «llenar», de: 0, a: 1} (y la pieza con llenar: 0 antes): los cubos caen columna por columna, de abajo arriba, y los sueltos al final. La fase manda"
+  },
+  "encender": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuántas columnas están encendidas sin evento (0 = ninguna; 1 = todas). Con la voz, evento `fase` {pieza: <id>, nombre: «encender», de: 0, a: 1}: se encienden de una en una, la luz sube de abajo arriba en cada columna y en su pestaña del zócalo. Los sueltos no se encienden: van en el acento. La fase manda"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el tono de cada cubo, su leve desvío, cómo gira al caer y lo torcido de los sueltos"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "animar",
+  "particulas"
+ ],
+ "nivel": "objeto",
+ "contiene": [
+  "18 columnas de 20 cubos de piedra clara con el canto biselado, cada uno con su tono y un desvío leve",
+  "un zócalo de dos gradas con juntas, molduras al frente y al fondo, un asiento hundido y topes por columna y ranuras entre columnas",
+  "una pestaña al frente del zócalo bajo cada columna, que se enciende con ella",
+  "5 cubos aparte, en el acento y un poco torcidos, sobre su propio estrado con un filo del acento",
+  "polvo que levanta cada cubo al pegar (más en el primero de cada columna)",
+  "de noche, lo encendido emite y deja un halo cálido; los sueltos, un halo del acento"
+ ],
+ "animado": "fase «llenar»: los cubos caen con su peso (caen, pegan, rebotan poco, se aplastan y levantan polvo), columna por columna y de abajo arriba; los sueltos caen al final. Fase «encender»: las columnas se encienden de una en una, la luz sube por cada columna y su pestaña. Siempre: lo encendido late despacio y los sueltos respiran en el acento. La fase manda; sin evento, los parámetros",
+ "gente": false,
+ "distancia_m": [
+  20,
+  120
+ ],
+ "caja_m": [
+  30,
+  5,
+  21.5
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "centro",
+  "azimut": 12,
+  "elevacion": 12,
+  "dist": 80
+ },
+ "ejemplo": {
+  "id": "anio",
+  "tipo": "cuentadias",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "columnas": 18,
+  "por_columna": 20,
+  "sueltos": 5,
+  "tamano_cubo_m": 1,
+  "llenar": 1,
+  "encender": 0.45,
+  "semilla": 1
+ }
+}

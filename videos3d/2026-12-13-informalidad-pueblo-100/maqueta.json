@@ -1,0 +1,1801 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "cielo",
+  "fps": 30,
+  "duracion_s": 53.0333,
+  "protagonista": "pueblo",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "EL PUEBLO DE 100 · EL TRABAJO",
+        "texto": "De cada 100 que trabajan, 66 son informales",
+        "hasta": 14.0333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "66",
+        "rotulo": "de cada 100 (66.2 %)",
+        "t": 0.5667,
+        "hasta": 14.0333
+      },
+      {
+        "valor": "5.3 millones",
+        "rotulo": "informales",
+        "t": 15.5,
+        "hasta": 18.3667
+      },
+      {
+        "valor": "8 millones",
+        "rotulo": "que trabajan",
+        "t": 18.3667,
+        "hasta": 23.3
+      },
+      {
+        "valor": "67",
+        "rotulo": "oct-dic 2024 · luego 66",
+        "fuente": "INE, ENEIC",
+        "t": 23.3,
+        "hasta": 27.5
+      },
+      {
+        "valor": "45",
+        "rotulo": "metropolitana (45.2 %)",
+        "fuente": "INE, ENEIC",
+        "t": 31.0333,
+        "hasta": 34.4
+      },
+      {
+        "valor": "78",
+        "rotulo": "rural (77.8 %)",
+        "fuente": "INE, ENEIC",
+        "t": 34.4,
+        "hasta": 37.3667
+      },
+      {
+        "valor": "65",
+        "rotulo": "resto urbano (65.4 %)",
+        "fuente": "INE, ENEIC",
+        "t": 37.3667,
+        "hasta": 41.0667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.108
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.162,
+        "end": 0.755
+      },
+      {
+        "text": "sesenta",
+        "start": 0.81,
+        "end": 1.187
+      },
+      {
+        "text": "y",
+        "start": 1.241,
+        "end": 1.295
+      },
+      {
+        "text": "seis",
+        "start": 1.349,
+        "end": 1.565
+      },
+      {
+        "text": "de",
+        "start": 1.619,
+        "end": 1.727
+      },
+      {
+        "text": "cada",
+        "start": 1.781,
+        "end": 1.997
+      },
+      {
+        "text": "cien",
+        "start": 2.051,
+        "end": 2.267
+      },
+      {
+        "text": "que",
+        "start": 2.321,
+        "end": 2.483
+      },
+      {
+        "text": "trabajan",
+        "start": 2.536,
+        "end": 2.968
+      },
+      {
+        "text": "son",
+        "start": 3.023,
+        "end": 3.185
+      },
+      {
+        "text": "informales.",
+        "start": 3.238,
+        "end": 3.886
+      },
+      {
+        "text": "El",
+        "start": 4.567,
+        "end": 4.673
+      },
+      {
+        "text": "INE",
+        "start": 4.727,
+        "end": 4.886
+      },
+      {
+        "text": "cuenta",
+        "start": 4.94,
+        "end": 5.258
+      },
+      {
+        "text": "así",
+        "start": 5.311,
+        "end": 5.471
+      },
+      {
+        "text": "a",
+        "start": 5.523,
+        "end": 5.577
+      },
+      {
+        "text": "quien",
+        "start": 5.63,
+        "end": 5.895
+      },
+      {
+        "text": "trabaja",
+        "start": 5.949,
+        "end": 6.321
+      },
+      {
+        "text": "por",
+        "start": 6.373,
+        "end": 6.532
+      },
+      {
+        "text": "su",
+        "start": 6.586,
+        "end": 6.692
+      },
+      {
+        "text": "cuenta",
+        "start": 6.745,
+        "end": 7.064
+      },
+      {
+        "text": "sin",
+        "start": 7.117,
+        "end": 7.277
+      },
+      {
+        "text": "ser",
+        "start": 7.33,
+        "end": 7.489
+      },
+      {
+        "text": "profesional,",
+        "start": 7.542,
+        "end": 8.232
+      },
+      {
+        "text": "en",
+        "start": 8.522,
+        "end": 8.64
+      },
+      {
+        "text": "un",
+        "start": 8.698,
+        "end": 8.816
+      },
+      {
+        "text": "negocio",
+        "start": 8.874,
+        "end": 9.286
+      },
+      {
+        "text": "pequeño,",
+        "start": 9.344,
+        "end": 9.873
+      },
+      {
+        "text": "ayuda",
+        "start": 10.141,
+        "end": 10.458
+      },
+      {
+        "text": "a",
+        "start": 10.521,
+        "end": 10.583
+      },
+      {
+        "text": "su",
+        "start": 10.647,
+        "end": 10.773
+      },
+      {
+        "text": "familia",
+        "start": 10.836,
+        "end": 11.278
+      },
+      {
+        "text": "sin",
+        "start": 11.341,
+        "end": 11.531
+      },
+      {
+        "text": "paga",
+        "start": 11.593,
+        "end": 11.846
+      },
+      {
+        "text": "o",
+        "start": 12.073,
+        "end": 12.129
+      },
+      {
+        "text": "trabaja",
+        "start": 12.184,
+        "end": 12.57
+      },
+      {
+        "text": "en",
+        "start": 12.624,
+        "end": 12.734
+      },
+      {
+        "text": "una",
+        "start": 12.79,
+        "end": 12.955
+      },
+      {
+        "text": "casa",
+        "start": 13.01,
+        "end": 13.231
+      },
+      {
+        "text": "ajena.",
+        "start": 13.285,
+        "end": 13.671
+      },
+      {
+        "text": "En",
+        "start": 14.372,
+        "end": 14.499
+      },
+      {
+        "text": "el",
+        "start": 14.561,
+        "end": 14.688
+      },
+      {
+        "text": "país",
+        "start": 14.751,
+        "end": 15.003
+      },
+      {
+        "text": "real,",
+        "start": 15.067,
+        "end": 15.445
+      },
+      {
+        "text": "son",
+        "start": 15.509,
+        "end": 15.698
+      },
+      {
+        "text": "cinco",
+        "start": 15.761,
+        "end": 16.077
+      },
+      {
+        "text": "millones",
+        "start": 16.14,
+        "end": 16.645
+      },
+      {
+        "text": "trescientas",
+        "start": 16.708,
+        "end": 17.402
+      },
+      {
+        "text": "mil",
+        "start": 17.465,
+        "end": 17.655
+      },
+      {
+        "text": "personas,",
+        "start": 17.718,
+        "end": 18.35
+      },
+      {
+        "text": "de",
+        "start": 18.622,
+        "end": 18.721
+      },
+      {
+        "text": "ocho",
+        "start": 18.77,
+        "end": 18.967
+      },
+      {
+        "text": "millones",
+        "start": 19.016,
+        "end": 19.41
+      },
+      {
+        "text": "que",
+        "start": 19.459,
+        "end": 19.606
+      },
+      {
+        "text": "trabajan.",
+        "start": 19.656,
+        "end": 20.148
+      },
+      {
+        "text": "Y",
+        "start": 20.739,
+        "end": 20.788
+      },
+      {
+        "text": "no",
+        "start": 20.837,
+        "end": 20.935
+      },
+      {
+        "text": "es",
+        "start": 20.984,
+        "end": 21.081
+      },
+      {
+        "text": "un",
+        "start": 21.131,
+        "end": 21.229
+      },
+      {
+        "text": "mal",
+        "start": 21.278,
+        "end": 21.425
+      },
+      {
+        "text": "trimestre:",
+        "start": 21.474,
+        "end": 22.012
+      },
+      {
+        "text": "los",
+        "start": 22.34,
+        "end": 22.504
+      },
+      {
+        "text": "anteriores",
+        "start": 22.56,
+        "end": 23.11
+      },
+      {
+        "text": "dieron",
+        "start": 23.165,
+        "end": 23.495
+      },
+      {
+        "text": "sesenta",
+        "start": 23.551,
+        "end": 23.935
+      },
+      {
+        "text": "y",
+        "start": 23.991,
+        "end": 24.045
+      },
+      {
+        "text": "siete",
+        "start": 24.101,
+        "end": 24.376
+      },
+      {
+        "text": "y",
+        "start": 24.431,
+        "end": 24.486
+      },
+      {
+        "text": "sesenta",
+        "start": 24.541,
+        "end": 24.926
+      },
+      {
+        "text": "y",
+        "start": 24.981,
+        "end": 25.036
+      },
+      {
+        "text": "seis;",
+        "start": 25.091,
+        "end": 25.421
+      },
+      {
+        "text": "casi",
+        "start": 25.993,
+        "end": 26.213
+      },
+      {
+        "text": "no",
+        "start": 26.269,
+        "end": 26.379
+      },
+      {
+        "text": "se",
+        "start": 26.434,
+        "end": 26.544
+      },
+      {
+        "text": "mueve.",
+        "start": 26.599,
+        "end": 26.984
+      },
+      {
+        "text": "Pero",
+        "start": 27.8,
+        "end": 28.006
+      },
+      {
+        "text": "el",
+        "start": 28.058,
+        "end": 28.161
+      },
+      {
+        "text": "pueblo",
+        "start": 28.213,
+        "end": 28.522
+      },
+      {
+        "text": "no",
+        "start": 28.574,
+        "end": 28.676
+      },
+      {
+        "text": "es",
+        "start": 28.728,
+        "end": 28.832
+      },
+      {
+        "text": "parejo.",
+        "start": 28.883,
+        "end": 29.295
+      },
+      {
+        "text": "En",
+        "start": 29.876,
+        "end": 29.981
+      },
+      {
+        "text": "el",
+        "start": 30.034,
+        "end": 30.138
+      },
+      {
+        "text": "área",
+        "start": 30.191,
+        "end": 30.401
+      },
+      {
+        "text": "metropolitana,",
+        "start": 30.454,
+        "end": 31.24
+      },
+      {
+        "text": "cuarenta",
+        "start": 31.292,
+        "end": 31.712
+      },
+      {
+        "text": "y",
+        "start": 31.765,
+        "end": 31.816
+      },
+      {
+        "text": "cinco",
+        "start": 31.869,
+        "end": 32.131
+      },
+      {
+        "text": "de",
+        "start": 32.184,
+        "end": 32.288
+      },
+      {
+        "text": "cada",
+        "start": 32.341,
+        "end": 32.551
+      },
+      {
+        "text": "cien.",
+        "start": 32.603,
+        "end": 32.918
+      },
+      {
+        "text": "En",
+        "start": 33.537,
+        "end": 33.655
+      },
+      {
+        "text": "el",
+        "start": 33.713,
+        "end": 33.831
+      },
+      {
+        "text": "área",
+        "start": 33.891,
+        "end": 34.127
+      },
+      {
+        "text": "rural,",
+        "start": 34.186,
+        "end": 34.599
+      },
+      {
+        "text": "setenta",
+        "start": 34.658,
+        "end": 35.071
+      },
+      {
+        "text": "y",
+        "start": 35.13,
+        "end": 35.189
+      },
+      {
+        "text": "ocho",
+        "start": 35.248,
+        "end": 35.484
+      },
+      {
+        "text": "de",
+        "start": 35.543,
+        "end": 35.661
+      },
+      {
+        "text": "cada",
+        "start": 35.721,
+        "end": 35.956
+      },
+      {
+        "text": "cien.",
+        "start": 36.015,
+        "end": 36.37
+      },
+      {
+        "text": "En",
+        "start": 37.011,
+        "end": 37.119
+      },
+      {
+        "text": "medio,",
+        "start": 37.173,
+        "end": 37.551
+      },
+      {
+        "text": "con",
+        "start": 37.604,
+        "end": 37.767
+      },
+      {
+        "text": "sesenta",
+        "start": 37.821,
+        "end": 38.198
+      },
+      {
+        "text": "y",
+        "start": 38.252,
+        "end": 38.306
+      },
+      {
+        "text": "cinco,",
+        "start": 38.36,
+        "end": 38.738
+      },
+      {
+        "text": "quedan",
+        "start": 38.791,
+        "end": 39.115
+      },
+      {
+        "text": "las",
+        "start": 39.17,
+        "end": 39.331
+      },
+      {
+        "text": "demás",
+        "start": 39.385,
+        "end": 39.655
+      },
+      {
+        "text": "zonas",
+        "start": 39.709,
+        "end": 39.979
+      },
+      {
+        "text": "urbanas.",
+        "start": 40.032,
+        "end": 40.518
+      },
+      {
+        "text": "Si",
+        "start": 41.367,
+        "end": 41.47
+      },
+      {
+        "text": "fueras",
+        "start": 41.521,
+        "end": 41.831
+      },
+      {
+        "text": "uno",
+        "start": 41.883,
+        "end": 42.038
+      },
+      {
+        "text": "de",
+        "start": 42.089,
+        "end": 42.192
+      },
+      {
+        "text": "los",
+        "start": 42.244,
+        "end": 42.399
+      },
+      {
+        "text": "cien,",
+        "start": 42.45,
+        "end": 42.759
+      },
+      {
+        "text": "lo",
+        "start": 42.811,
+        "end": 42.915
+      },
+      {
+        "text": "más",
+        "start": 42.966,
+        "end": 43.121
+      },
+      {
+        "text": "probable",
+        "start": 43.173,
+        "end": 43.586
+      },
+      {
+        "text": "es",
+        "start": 43.637,
+        "end": 43.74
+      },
+      {
+        "text": "que",
+        "start": 43.792,
+        "end": 43.947
+      },
+      {
+        "text": "estés",
+        "start": 43.999,
+        "end": 44.256
+      },
+      {
+        "text": "entre",
+        "start": 44.308,
+        "end": 44.566
+      },
+      {
+        "text": "los",
+        "start": 44.618,
+        "end": 44.772
+      },
+      {
+        "text": "sesenta",
+        "start": 44.824,
+        "end": 45.185
+      },
+      {
+        "text": "y",
+        "start": 45.237,
+        "end": 45.289
+      },
+      {
+        "text": "seis.",
+        "start": 45.339,
+        "end": 45.649
+      },
+      {
+        "text": "Trabajar",
+        "start": 45.994,
+        "end": 46.436
+      },
+      {
+        "text": "en",
+        "start": 46.491,
+        "end": 46.602
+      },
+      {
+        "text": "la",
+        "start": 46.657,
+        "end": 46.768
+      },
+      {
+        "text": "informalidad",
+        "start": 46.823,
+        "end": 47.486
+      },
+      {
+        "text": "no",
+        "start": 47.54,
+        "end": 47.651
+      },
+      {
+        "text": "es",
+        "start": 47.707,
+        "end": 47.817
+      },
+      {
+        "text": "la",
+        "start": 47.872,
+        "end": 47.982
+      },
+      {
+        "text": "excepción:",
+        "start": 48.038,
+        "end": 48.645
+      },
+      {
+        "text": "es",
+        "start": 48.913,
+        "end": 49.048
+      },
+      {
+        "text": "la",
+        "start": 49.114,
+        "end": 49.249
+      },
+      {
+        "text": "regla.",
+        "start": 49.315,
+        "end": 49.784
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        14.0333,
+        27.8
+      ]
+    },
+    "seguir": {
+      "t": 26.5,
+      "dur": 3.0
+    },
+    "pie": "INE, ENEIC 2025",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema",
+    "cierre": {
+      "t": 46.0,
+      "frase": "En Guatemala, trabajar en la informalidad no es la excepción: es la regla.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-13",
+  "oficio": 5,
+  "mundos": {
+    "plaza": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "suelo": "liso",
+      "semilla": 3,
+      "horizonte": "colinas",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-pueblo",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "pueblo",
+          "tipo": "pueblo",
+          "lugar": [
+            0,
+            0
+          ],
+          "n": 100,
+          "objeto": "persona",
+          "separacion_m": 1.9,
+          "plaza": true,
+          "personajes": true,
+          "vida": true,
+          "separar": true
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 1.0,
+          "radio_m": 34,
+          "centro": "centro",
+          "semilla": 7,
+          "evitar": [
+            [
+              0,
+              0,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "vendedor",
+          "tipo": "actor",
+          "objeto": "vendedor_ambulante",
+          "puntos": [
+            [
+              -10,
+              14
+            ],
+            [
+              -2,
+              14
+            ]
+          ],
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 6.3667,
+              "s": "0%"
+            },
+            {
+              "t": 12.2,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "vendedora",
+          "tipo": "actor",
+          "objeto": "vendedora_mercado",
+          "puntos": [
+            [
+              12,
+              15
+            ],
+            [
+              4,
+              15
+            ]
+          ],
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 10.1333,
+              "s": "0%"
+            },
+            {
+              "t": 12.2,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "triciclo",
+          "tipo": "actor",
+          "objeto": "triciclo",
+          "lugar": [
+            10,
+            18
+          ],
+          "rumbo": 270,
+          "pose": "estacionado"
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "pose": "caminar",
+          "puntos": [
+            [
+              -8,
+              17
+            ],
+            [
+              -15,
+              9
+            ]
+          ],
+          "claves": [
+            {
+              "t": 15.7667,
+              "s": "0%"
+            },
+            {
+              "t": 22,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "puntos": [
+            [
+              -19,
+              -12
+            ],
+            [
+              -19,
+              12
+            ],
+            [
+              -19,
+              -12
+            ]
+          ],
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%"
+            },
+            {
+              "t": 50,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "anciano",
+          "tipo": "actor",
+          "objeto": "anciano",
+          "lugar": [
+            18,
+            -4
+          ],
+          "rumbo": 270,
+          "pose": "sentado"
+        },
+        {
+          "id": "vecino",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "puntos": [
+            [
+              20,
+              -12
+            ],
+            [
+              20,
+              8
+            ],
+            [
+              20,
+              -12
+            ]
+          ],
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%"
+            },
+            {
+              "t": 50,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "ambiente2",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 1.0,
+          "radio_m": 24,
+          "centro": "centro",
+          "semilla": 21,
+          "evitar": [
+            [
+              0,
+              0,
+              11
+            ],
+            [
+              0,
+              14,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "comerciante",
+          "tipo": "actor",
+          "objeto": "comerciante",
+          "lugar": [
+            13,
+            20
+          ],
+          "rumbo": 250,
+          "pose": "atender"
+        },
+        {
+          "id": "anciana",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "lugar": [
+            18,
+            -6
+          ],
+          "rumbo": 270,
+          "pose": "sentado_sorber"
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": [
+            -14,
+            18
+          ],
+          "rumbo": 60,
+          "pose": "comer",
+          "tamano": 1.3
+        }
+      ],
+      "protagonista": "pueblo",
+      "escena": {
+        "que_pasa": "Guatemala dibujada como un pueblo de 100 personas que trabajan, reunidas en su plaza: las 66 que trabajan en la informalidad dan un paso al frente; por la orilla pasan un vendedor ambulante y una vendedora de mercado (trabajo por cuenta propia) con un triciclo de carga estacionado.",
+        "quien": "cien personas genéricas (la pieza pueblo); un vendedor ambulante y una vendedora de mercado de la biblioteca de personajes",
+        "con_que": "nada en las manos los cien; el morral del vendedor, el canasto de la vendedora y un triciclo de carga",
+        "se_mueve": "las personas dan un paso al frente con la camisa encendida (66; luego 66 y 67 en los dos trimestres anteriores; en el cierre, una de ellas eres tú); el vendedor y la vendedora entran y caminan por la orilla cuando la voz dice «por su cuenta» y «ayuda a su familia»; dos vecinos cruzan por los lados y un anciano descansa en una banca; la plaza es de losas; los cien son vecinos de la biblioteca; un comerciante atiende junto al triciclo, una anciana toma café en la banca, una gallina picotea y el perro cruza; los vecinos van y vuelven todo el video; en el cierre, los 66 vuelven a encenderse con «lo más probable»",
+        "sostiene": [
+          {
+            "que": "66 de cada 100 ocupados al frente: la informalidad nacional",
+            "hecho": "informalidad-h02"
+          },
+          {
+            "que": "la definición del INE (por su cuenta, negocio pequeño, familia sin paga, casa ajena)",
+            "hecho": "visual-plaza-h01"
+          },
+          {
+            "que": "la plaza y los 100 muñecos genéricos en cuadrícula, rotulada «Esquema»",
+            "hecho": "visual-plaza-h02"
+          },
+          {
+            "que": "5.3 millones dentro de los 8 millones de ocupados",
+            "hecho": "informalidad-h04"
+          },
+          {
+            "que": "el vendedor ambulante y la vendedora de mercado como figura genérica de «por su cuenta»",
+            "generico": true
+          },
+          {
+            "que": "las bancas, faroles, árboles, el perro, el triciclo y los vecinos que pasan o se sientan",
+            "generico": true
+          },
+          {
+            "que": "el comerciante, la anciana, la gallina y la plaza de losas",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "El pueblo es una metáfora estadística (los ocupados en 100): la plaza no es un lugar real y la gente no representa a nadie; lo que afirma son los números y la definición del INE."
+      }
+    },
+    "brecha": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "suelo": "liso",
+      "semilla": 5,
+      "horizonte": "colinas",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-pueblo",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "metro",
+          "tipo": "pueblo",
+          "lugar": [
+            0,
+            -14
+          ],
+          "n": 100,
+          "objeto": "persona",
+          "separacion_m": 2.0,
+          "plaza": true,
+          "personajes": true,
+          "vida": true,
+          "separar": true
+        },
+        {
+          "id": "rural",
+          "tipo": "pueblo",
+          "lugar": [
+            0,
+            14
+          ],
+          "n": 100,
+          "objeto": "persona",
+          "separacion_m": 2.0,
+          "plaza": false,
+          "personajes": true,
+          "vida": true,
+          "separar": true
+        },
+        {
+          "id": "amb-ciudad",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 1.0,
+          "radio_m": 26,
+          "centro": [
+            0,
+            -30
+          ],
+          "semilla": 11,
+          "evitar": [
+            [
+              0,
+              -14,
+              11.5
+            ],
+            [
+              0,
+              14,
+              11.5
+            ]
+          ]
+        },
+        {
+          "id": "amb-campo",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 1.0,
+          "radio_m": 26,
+          "centro": [
+            0,
+            26
+          ],
+          "semilla": 12,
+          "evitar": [
+            [
+              0,
+              -14,
+              11.5
+            ],
+            [
+              0,
+              14,
+              11.5
+            ]
+          ]
+        },
+        {
+          "id": "bus",
+          "tipo": "actor",
+          "objeto": "bus",
+          "tamano": 1.3,
+          "puntos": [
+            [
+              -10,
+              -3.5
+            ],
+            [
+              -48,
+              -3.5
+            ]
+          ],
+          "claves": [
+            {
+              "t": 25.8,
+              "s": "0%"
+            },
+            {
+              "t": 31.0,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "vaca",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": [
+            7,
+            26
+          ],
+          "rumbo": 200,
+          "tamano": 1.3,
+          "pose": "comer"
+        },
+        {
+          "id": "moto",
+          "tipo": "actor",
+          "objeto": "moto",
+          "tamano": 1.3,
+          "puntos": [
+            [
+              40,
+              -1.2
+            ],
+            [
+              -40,
+              -1.2
+            ]
+          ],
+          "claves": [
+            {
+              "t": 28,
+              "s": "0%"
+            },
+            {
+              "t": 36,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": [
+            -5,
+            26
+          ],
+          "rumbo": 40,
+          "tamano": 1.5,
+          "pose": "comer"
+        },
+        {
+          "id": "carro",
+          "tipo": "actor",
+          "objeto": "carro",
+          "tamano": 1.3,
+          "puntos": [
+            [
+              36,
+              -1.2
+            ],
+            [
+              -36,
+              -1.2
+            ]
+          ],
+          "claves": [
+            {
+              "t": 25.8,
+              "s": "0%"
+            },
+            {
+              "t": 34,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "milpa",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            0,
+            50
+          ],
+          "rumbo": 0
+        },
+        {
+          "id": "campesino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "tamano": 1.4,
+          "pose": "cargar",
+          "puntos": [
+            [
+              -3,
+              29
+            ],
+            [
+              -15,
+              29
+            ]
+          ],
+          "claves": [
+            {
+              "t": 33.5333,
+              "s": "0%"
+            },
+            {
+              "t": 38.3,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "vendedor",
+          "tipo": "actor",
+          "objeto": "vendedor_ambulante",
+          "lugar": [
+            -15,
+            -3
+          ],
+          "rumbo": 20,
+          "tamano": 1.4,
+          "pose": "atender"
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": [
+            15,
+            -3.5
+          ],
+          "rumbo": 200,
+          "tamano": 1.4,
+          "pose": "hablar"
+        },
+        {
+          "id": "campesina",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": [
+            6,
+            31
+          ],
+          "rumbo": 200,
+          "tamano": 1.4,
+          "pose": "cosechar"
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "pose": "trotar",
+          "tamano": 1.3,
+          "puntos": [
+            [
+              14,
+              27
+            ],
+            [
+              2,
+              27
+            ]
+          ],
+          "claves": [
+            {
+              "t": 33.5333,
+              "s": "0%"
+            },
+            {
+              "t": 36,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "vendedora",
+          "tipo": "actor",
+          "objeto": "vendedora_mercado",
+          "pose": "caminar",
+          "tamano": 1.4,
+          "puntos": [
+            [
+              -24,
+              -5.5
+            ],
+            [
+              -12,
+              -5.5
+            ]
+          ],
+          "claves": [
+            {
+              "t": 25.8,
+              "s": "0%"
+            },
+            {
+              "t": 31.1,
+              "s": "100%"
+            }
+          ]
+        }
+      ],
+      "protagonista": "rural",
+      "escena": {
+        "que_pasa": "Dos pueblos de 100 ocupados lado a lado: a la izquierda el área metropolitana (ambiente de ciudad, un bus), donde 45 dan el paso; a la derecha el área rural (ambiente de campo, una vaca), donde dan el paso 78.",
+        "quien": "doscientas personas (dos piezas pueblo, vecinos de la biblioteca); una vendedora de mercado y un vendedor del lado de la ciudad; un campesino que carga y una campesina que cosecha del lado del campo",
+        "con_que": "nada en las manos los doscientos; un bus, un carro y una moto en la calle del lado de la ciudad; cercas, árboles, una milpa, una vaca, una gallina y un perro del otro",
+        "se_mueve": "las personas de cada pueblo dan su paso al frente cuando la voz dice su número (45 y luego 78); el foco pasa de un pueblo al otro; el bus, el carro y la moto cruzan por la calle entre los dos pueblos; la vendedora camina por la acera; el campesino cruza con su carga, el perro trota y la vaca y la gallina comen",
+        "sostiene": [
+          {
+            "que": "dos pueblos de 100: urbano metropolitano y rural nacional, los extremos de los tres dominios",
+            "hecho": "visual-brecha-h01"
+          },
+          {
+            "que": "rotulados «Área metropolitana» y «Área rural»; el resto urbano fuera del dibujo, dicho en la voz",
+            "hecho": "visual-brecha-h02"
+          },
+          {
+            "que": "45 y 78 de cada 100",
+            "hecho": "informalidad-h03"
+          },
+          {
+            "que": "el ambiente de ciudad y el de campo, el bus, el carro, la moto, un vendedor ambulante y una vecina del lado de la ciudad; la vaca, la gallina, una milpa y un campesino del lado del campo, como señales genéricas",
+            "hecho": "visual-brecha-h03"
+          },
+          {
+            "que": "la campesina, el perro y la vendedora de mercado que camina, como señales genéricas de campo y ciudad",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Dos pueblos estadísticos: el ambiente solo dice «ciudad» y «campo»; no es ningún lugar real."
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "plaza-1",
+      "mundo": "plaza",
+      "desde": 0.0,
+      "hasta": 27.8,
+      "camara": [
+        {
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": -28,
+          "elevacion": 30,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": -36,
+          "elevacion": 30,
+          "t": 3.9
+        },
+        {
+          "mira": [
+            -6,
+            14
+          ],
+          "dist_m": 26,
+          "azimut": -48,
+          "elevacion": 20,
+          "mira_lev_m": 0.8,
+          "t": 6.3667
+        },
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "dist_m": 36,
+          "azimut": -28,
+          "elevacion": 22,
+          "mira_lev_m": 1.0,
+          "t": 13.6667
+        },
+        {
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": 28,
+          "elevacion": 30,
+          "t": 15.7667
+        },
+        {
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": 36,
+          "elevacion": 30,
+          "t": 20.1333
+        },
+        {
+          "mira": "pueblo.marcados",
+          "dist_m": 36,
+          "azimut": -30,
+          "elevacion": 30,
+          "t": 23.5667
+        },
+        {
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": -40,
+          "elevacion": 30,
+          "t": 27.0
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.5,
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "marcar",
+          "cuantos": 66,
+          "tono": "acento",
+          "sfx": "pulso"
+        },
+        {
+          "dur": 0.8,
+          "tipo": "entrar",
+          "pieza": "vendedor",
+          "peso": "ligero",
+          "sfx": "whoosh",
+          "t": 6.3667
+        },
+        {
+          "dur": 0.8,
+          "tipo": "entrar",
+          "pieza": "vendedora",
+          "peso": "ligero",
+          "t": 10.1333
+        },
+        {
+          "dur": 1.6,
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "marcar",
+          "cuantos": 66,
+          "dentro": true,
+          "sfx": "pulso",
+          "t": 15.7667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "cada_s": 1.2,
+          "de": [
+            {
+              "en": [
+                -6,
+                14
+              ],
+              "texto": "Por su cuenta",
+              "t": 6.1333
+            },
+            {
+              "en": [
+                0,
+                6
+              ],
+              "texto": "Negocio pequeño",
+              "t": 8.2667
+            },
+            {
+              "en": [
+                8,
+                15
+              ],
+              "texto": "Familia sin paga",
+              "hacia": "arriba-der",
+              "t": 9.9
+            },
+            {
+              "en": [
+                -3,
+                18
+              ],
+              "texto": "Casa ajena",
+              "hacia": "der",
+              "t": 11.9333
+            }
+          ],
+          "t": 6.1333,
+          "hasta": 14.0333
+        }
+      ]
+    },
+    {
+      "id": "brecha-2",
+      "mundo": "brecha",
+      "desde": 27.8,
+      "hasta": 41.3667,
+      "camara": [
+        {
+          "mira": [
+            0,
+            4
+          ],
+          "dist_m": 70,
+          "azimut": 0,
+          "elevacion": 38,
+          "t": 27.8
+        },
+        {
+          "mira": [
+            0,
+            -16
+          ],
+          "dist_m": 42,
+          "azimut": -8,
+          "elevacion": 30,
+          "para": true,
+          "t": 29.8667
+        },
+        {
+          "mira": [
+            0,
+            -12
+          ],
+          "dist_m": 44,
+          "azimut": -2,
+          "elevacion": 30,
+          "t": 32.9333
+        },
+        {
+          "mira": [
+            0,
+            7
+          ],
+          "dist_m": 44,
+          "azimut": 14,
+          "elevacion": 32,
+          "para": true,
+          "t": 34.6667
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 50,
+          "azimut": 0,
+          "elevacion": 34,
+          "t": 40.5333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.6,
+          "tipo": "gente",
+          "pieza": "metro",
+          "accion": "marcar",
+          "cuantos": 45,
+          "sfx": "pulso",
+          "t": 31.3
+        },
+        {
+          "dur": 1.6,
+          "tipo": "gente",
+          "pieza": "rural",
+          "accion": "marcar",
+          "cuantos": 78,
+          "sfx": "pulso",
+          "t": 34.6667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "metro.centro",
+          "texto": "Área metropolitana",
+          "t": 28.1,
+          "hasta": 29.5
+        },
+        {
+          "lugar": [
+            0,
+            5
+          ],
+          "texto": "Área rural",
+          "alto": 2,
+          "t": 28.1,
+          "hasta": 29.5
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "plaza-3",
+      "mundo": "plaza",
+      "desde": 41.3667,
+      "hasta": 53.0333,
+      "camara": [
+        {
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": -28,
+          "elevacion": 30,
+          "t": 41.3667
+        },
+        {
+          "mira": "pueblo.tu",
+          "dist_m": 26,
+          "azimut": 0,
+          "elevacion": 28,
+          "para": true,
+          "t": 42.8
+        },
+        {
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": -36,
+          "elevacion": 30,
+          "t": 46.0
+        },
+        {
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": -28,
+          "elevacion": 30,
+          "t": 49.8
+        }
+      ],
+      "eventos": [
+        {
+          "t": 41.3667,
+          "dur": 1.2,
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "marcar",
+          "cuantos": 66,
+          "sfx": "pulso"
+        },
+        {
+          "dur": 1.5,
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "tu",
+          "t": 41.3667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    }
+  ]
+}

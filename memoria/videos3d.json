@@ -2928,6 +2928,66 @@
       }
     },
     {
+      "id": "video3d-fuego-activo-agua-no",
+      "slug": "fuego-activo-agua-no",
+      "tema": "¿Por qué Fuego está siempre activo y Agua no?",
+      "fecha": "2026-12-11",
+      "ruta": "videos3d/2026-12-11-fuego-activo-agua-no",
+      "estilo": "plano",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "contorno",
+        "dia",
+        "noche",
+        "plano"
+      ],
+      "por_mundo": {
+        "donde": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "conductos": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "lodo-1541": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "faldas": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "agua-hoy": {
+          "estilo": "dia",
+          "hora": "atardecer"
+        }
+      },
+      "idea_visual": "Dos volcanes cortados por la mitad, lado a lado: el Fuego con la garganta encendida y el gas que sube sin parar hasta un cráter que escupe roca; el Agua, oscuro, con sus conductos viejos llenos de roca y sus pueblos en la falda.",
+      "gancho": {
+        "id": "g2",
+        "familia": "caida",
+        "elegido_por": "usuario",
+        "texto": "El Volcán de Fuego, en Guatemala, explota cientos de veces al día."
+      },
+      "cierre": {
+        "texto": "En dos mil uno, en sus faldas vivían casi cien mil personas. Callado no quiere decir inofensivo: el Agua todavía puede mandar flujos de lodo.",
+        "final": "Callado no quiere decir inofensivo."
+      },
+      "paleta": "obsidiana",
+      "musica": "obsidiana-2",
+      "duracion_s": 90.7,
+      "creditos_voz": 1311,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
       "id": "video3d-migrante-san-marcos-ruta-norte",
       "slug": "migrante-san-marcos-ruta-norte",
       "tema": "Un migrante de San Marcos: por qué se va de Guatemala y lo duro del viaje por México hasta Estados Unidos",
@@ -2999,6 +3059,1267 @@
       "musica": "cielo-2",
       "duracion_s": 170.2,
       "creditos_voz": 1271,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-oakland-mall",
+      "slug": "oakland-mall",
+      "tema": "Oakland Mall: por qué se le considera el mejor centro comercial de Centroamérica y cómo creció con su ampliación",
+      "fecha": "2026-12-11",
+      "ruta": "videos3d/2026-12-11-oakland-mall",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "capital",
+      "mundos": [
+        "ciudad:capital",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia",
+        "noche"
+      ],
+      "por_mundo": {
+        "premio": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "donde": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "complejo": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "rooftop": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "atrio": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "parque": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "calle": {
+          "estilo": "dia",
+          "hora": "atardecer"
+        }
+      },
+      "idea_visual": "El edificio de 2008 crece frente a la cámara capa por capa —un nivel nuevo, Rooftop, la ampliación de 2023 con su parque y sus sótanos— y de noche se enciende entero, como lo único en acento, cuando llega el premio.",
+      "gancho": {
+        "id": "g1",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, Oakland ganó el premio de diseño más alto del gremio mundial de malls."
+      },
+      "cierre": {
+        "texto": "Empezó con 122 tiendas en 2008. Hoy suma 400 marcas, un parque y una plaza en lo alto.",
+        "final": "De 122 tiendas a 400 marcas: Oakland creció por fases."
+      },
+      "paleta": "jacaranda",
+      "musica": "cacao-2",
+      "duracion_s": 132.7,
+      "creditos_voz": 2018,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-pueblos-con-san",
+      "slug": "pueblos-con-san",
+      "tema": "¿Por qué hay tantos pueblos que empiezan con «San» (y con el mismo nombre en varios departamentos)?",
+      "fecha": "2026-12-11",
+      "ruta": "videos3d/2026-12-11-pueblos-con-san",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:plaza",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "contorno",
+        "dia",
+        "noche"
+      ],
+      "por_mundo": {
+        "santos": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "monte": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "traza": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "donde": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "fiesta": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El país a oscuras con 340 luces, 133 encendidas: y al bajar a una, es un pueblo que el siglo XVI juntó en el monte, trazó en cruz alrededor de una iglesia y le puso un santo delante de su nombre.",
+      "gancho": {
+        "id": "g1",
+        "familia": "caida",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, ciento treinta y tres municipios llevan nombre de santo."
+      },
+      "cierre": {
+        "texto": "El santo que les pusieron en el siglo dieciséis sigue ahí: en el nombre y en la fiesta.",
+        "final": "El santo que les pusieron sigue ahí: en el nombre y en la fiesta."
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-2",
+      "duracion_s": 80.5,
+      "creditos_voz": 1019,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-tortugas-monterrico",
+      "slug": "tortugas-monterrico",
+      "tema": "Las tortugas de Monterrico: del nido al mar",
+      "fecha": "2026-12-11",
+      "ruta": "videos3d/2026-12-11-tortugas-monterrico",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:costa",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia",
+        "noche",
+        "plano"
+      ],
+      "por_mundo": {
+        "playa-noche": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "mapa": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "nido-corte": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "tortugario": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "playa-tarde": {
+          "estilo": "dia",
+          "hora": "atardecer"
+        }
+      },
+      "idea_visual": "Una parlama sola sobre la arena negra de noche deja su nido; unos 45 días después, en el vivero del tortugario, sus crías salen de la arena y, con la luz baja de la tarde, cruzan esa misma playa hacia el mar.",
+      "gancho": {
+        "id": "g5",
+        "familia": "paradoja",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, estas tortugas nacen lejos del nido que cavó su madre."
+      },
+      "cierre": {
+        "texto": "Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido.",
+        "final": "Las que lleguen a adultas suelen volver a esta costa."
+      },
+      "paleta": "jade",
+      "musica": "jade-2",
+      "duracion_s": 75.6,
+      "creditos_voz": 1148,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-dengue-sin-lluvia",
+      "slug": "dengue-sin-lluvia",
+      "tema": "¿Por qué el dengue baja cuando no llueve? El ciclo del Aedes aegypti: huevo en un recipiente con agua, larva, mosquito en días; sin agua estancada no hay ciclo",
+      "fecha": "2026-12-12",
+      "ruta": "videos3d/2026-12-12-dengue-sin-lluvia",
+      "estilo": "contorno",
+      "motor": "three",
+      "set": null,
+      "mundos": [
+        "esquema:campo",
+        "esquema:ciudad"
+      ],
+      "estilos": [
+        "contorno",
+        "dia"
+      ],
+      "por_mundo": {
+        "tonel": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "patio": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Un tonel cortado por la mitad como lámina de libro: los huevos del zancudo esperan pegados en la pared seca, el agua sube y en días salen larva, pupa y zancudo; en el patio sin lluvia el agua no llega y el ciclo se queda varado en la pared.",
+      "gancho": {
+        "id": "g5",
+        "familia": "misterio",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, una razón de que bajara el dengue cabe en un tonel."
+      },
+      "cierre": {
+        "texto": "Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar.",
+        "final": "Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar."
+      },
+      "paleta": "terracota",
+      "musica": "terracota-1",
+      "duracion_s": 80.7,
+      "creditos_voz": 1207,
+      "desde": "hilos/2026-10-06-dengue-2026-caida-serotipos",
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-flujo-piroclastico",
+      "slug": "flujo-piroclastico",
+      "tema": "¿Qué es un flujo piroclástico y por qué nadie puede correr más rápido que él? La nube que no sube sino que baja pegada a la barranca, con su velocidad frente a la de un carro; por qué la alerta se da antes y no cuando se ve bajar; 2018 y Las Lajas con su cifra oficial, sin morbo",
+      "fecha": "2026-12-12",
+      "ruta": "videos3d/2026-12-12-flujo-piroclastico",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:carretera",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "contorno",
+        "dia",
+        "noche",
+        "plano"
+      ],
+      "por_mundo": {
+        "carrera": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "corte": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "donde": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "lajas2018": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "alerta2026": {
+          "estilo": "noche",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Una nube gris que no sube sino que baja pegada a la barranca, más rápido que un carro en carretera: lo único que gana esa carrera es la alerta que se da antes de verla.",
+      "gancho": {
+        "id": "g4",
+        "familia": "recorrido",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, esta nube del Fuego baja por la barranca a la par de un carro."
+      },
+      "cierre": {
+        "texto": "Contra algo que baja a la par de un carro, no gana quien corre: gana quien ya se fue.",
+        "final": "Contra esa nube no gana quien corre: gana quien ya se fue."
+      },
+      "paleta": "obsidiana",
+      "musica": "obsidiana-1",
+      "duracion_s": 100.9,
+      "creditos_voz": 723,
+      "desde": "sesiones/video3d-fuego-activo-agua-no",
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-santiaguito-pasta-de-dientes",
+      "slug": "santiaguito-pasta-de-dientes",
+      "tema": "¿Por qué Santiaguito crece como pasta de dientes? La lava tan espesa que no corre: sale en bloques que se apilan en el domo Caliente hasta que se derrumban en flujos piroclásticos. Es un volcán que no existía antes de 1922, nacido del costado que reventó el Santa María en 1902. Abril de 2026: flujos de 2–4 km y turistas que huyeron; radio restringido de 5 km.",
+      "fecha": "2026-12-12",
+      "ruta": "videos3d/2026-12-12-santiaguito-pasta-de-dientes",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "contorno",
+        "dia",
+        "noche",
+        "plano"
+      ],
+      "por_mundo": {
+        "domo": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "corte": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "donde": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "turistas": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "abril": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "origen": {
+          "estilo": "contorno",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Un domo de roca encendida en la noche que se exprime como pasta de dientes: los bloques salen, se apilan, el frente cede y una avalancha de bloques y ceniza baja por el flanco.",
+      "gancho": {
+        "id": "g1",
+        "familia": "ruptura",
+        "elegido_por": "usuario",
+        "texto": "El Santiaguito, en Guatemala, crece como pasta de dientes hasta que se derrumba."
+      },
+      "cierre": {
+        "texto": "Mientras siga saliendo lava, lo que se apila allá arriba tarde o temprano baja.",
+        "final": "Lo que se apila allá arriba tarde o temprano baja."
+      },
+      "paleta": "obsidiana",
+      "musica": "obsidiana-1",
+      "duracion_s": 89.7,
+      "creditos_voz": 1306,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-analfabetismo-por-departamento",
+      "slug": "analfabetismo-por-departamento",
+      "tema": "Analfabetismo por departamento",
+      "fecha": "2026-12-13",
+      "ruta": "videos3d/2026-12-13-analfabetismo-por-departamento",
+      "estilo": "contorno",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "contorno"
+      ],
+      "por_mundo": {
+        "mapa": {
+          "estilo": "contorno",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El mapa de Guatemala como una lámina de escuela, dibujada en tinta: Quiché se levanta oscuro del papel y, departamento por departamento, se lee dónde la gente no aprendió a leer: el norte y el occidente de un lado, la capital y el sur del otro.",
+      "gancho": {
+        "id": "g3",
+        "familia": "escala",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, el catorce punto noventa y tres por ciento no sabe leer."
+      },
+      "cierre": {
+        "texto": "Donde menos se lee, las que más se quedan fuera son ellas.",
+        "final": "Donde menos se lee, las que más se quedan fuera son ellas."
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-1",
+      "duracion_s": 93.1,
+      "creditos_voz": 706.93,
+      "desde": null,
+      "estado": "listo",
+      "modo": "relieve"
+    },
+    {
+      "id": "video3d-informalidad-pueblo-100",
+      "slug": "informalidad-pueblo-100",
+      "tema": "Si Guatemala fuera un pueblo de 100: cuántos trabajan en la informalidad (ENEIC 2025)",
+      "fecha": "2026-12-13",
+      "ruta": "videos3d/2026-12-13-informalidad-pueblo-100",
+      "estilo": "dia",
+      "motor": "three",
+      "set": null,
+      "mundos": [
+        "esquema:plaza"
+      ],
+      "estilos": [
+        "dia"
+      ],
+      "por_mundo": {
+        "plaza": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "brecha": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Cien guatemaltecos que trabajan, de pie en su plaza: 66 dan un paso al frente con la camisa encendida, y luego el pueblo se parte en dos plazas —la del área metropolitana, donde se encienden 45, y la del campo, donde se encienden 78—.",
+      "gancho": {
+        "id": "g1",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, sesenta y seis de cada cien que trabajan son informales."
+      },
+      "cierre": {
+        "texto": "Si fueras uno de los cien, lo más probable es que estés entre los sesenta y seis. Trabajar en la informalidad no es la excepción: es la regla.",
+        "final": "En Guatemala, trabajar en la informalidad no es la excepción: es la regla."
+      },
+      "paleta": "cielo",
+      "musica": "cielo-1",
+      "duracion_s": 53.0,
+      "creditos_voz": 374,
+      "desde": null,
+      "estado": "listo",
+      "modo": "pueblo"
+    },
+    {
+      "id": "video3d-acatenango-cabanas-conred",
+      "slug": "acatenango-cabanas-conred",
+      "tema": "Inguat pide frenar las excursiones al volcán Acatenango tras el estudio de Conred que halló muy vulnerables las cabañas y campamentos informales",
+      "fecha": "2026-12-14",
+      "ruta": "videos3d/2026-12-14-acatenango-cabanas-conred",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia"
+      ],
+      "por_mundo": {
+        "campamento": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "donde": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "salida": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Las cabañas de palo y lámina en la ladera alta del Acatenango, con excursionistas que siguen subiendo hacia ellas: el lugar que Conred halló frágil y al que el Inguat pide no ir.",
+      "gancho": {
+        "id": "g3",
+        "familia": "caida",
+        "elegido_por": "usuario",
+        "texto": "El Inguat pide frenar las excursiones al volcán Acatenango, en Guatemala."
+      },
+      "cierre": {
+        "texto": "Conred aclara que su estudio no es una declaratoria de alto riesgo, sino una herramienta para que el Conap ordene el turismo en el volcán.",
+        "final": "Ahora el informe sirve al Conap para ordenar el turismo en el Acatenango."
+      },
+      "paleta": "jade",
+      "musica": "jade-1",
+      "duracion_s": 53.9,
+      "creditos_voz": 513,
+      "desde": null,
+      "estado": "listo",
+      "modo": "express",
+      "evento": {
+        "tipo": "desastre",
+        "que": "Inguat pidió frenar las excursiones al volcán Acatenango tras el estudio de Conred que halló muy vulnerables las cabañas y campamentos informales",
+        "cuando": "2026-12-14T12:00",
+        "donde": "volcán Acatenango",
+        "corte": "2026-12-14T18:55",
+        "minutos": 101,
+        "a_medida": true
+      }
+    },
+    {
+      "id": "video3d-luces-campero-campo-de-marte",
+      "slug": "luces-campero-campo-de-marte",
+      "tema": "Luces Campero y el espectáculo del Campo de Marte",
+      "fecha": "2026-12-14",
+      "ruta": "videos3d/2026-12-14-luces-campero-campo-de-marte",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "capital",
+      "mundos": [
+        "ciudad:capital",
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "noche",
+        "plano"
+      ],
+      "por_mundo": {
+        "campo": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "vistas": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "lanzamiento": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "gira": {
+          "estilo": "noche",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El Campo de Marte a oscuras con la gente de pie, y desde una esquina del campo trescientos puntos de luz suben juntos, dibujan una figura a 190 metros y la rompen en fuegos que encienden el cielo de media capital.",
+      "gancho": {
+        "id": "g2",
+        "familia": "ruptura",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, el cielo de la zona cinco revienta en luces para abrir diciembre."
+      },
+      "cierre": {
+        "texto": "Treinta y seis años después, diciembre todavía empieza aquí, mirando hacia arriba.",
+        "final": "Diciembre empieza aquí, mirando hacia arriba."
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-2",
+      "duracion_s": 90.3,
+      "creditos_voz": 1348,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-cobertura-secundaria-por-departamento",
+      "slug": "cobertura-secundaria-por-departamento",
+      "tema": "Cobertura de secundaria (nivel medio) por departamento",
+      "fecha": "2026-12-15",
+      "ruta": "videos3d/2026-12-15-cobertura-secundaria-por-departamento",
+      "estilo": "color",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia"
+      ],
+      "por_mundo": {
+        "mapa": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "aldea": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El país visto desde arriba, pintado por cuántos jóvenes están inscritos en básico: el centro y el sur llenos, el altiplano del noroccidente pálido, y Huehuetenango, el más bajo, que se levanta solo; en medio, una aldea de montaña donde la primaria termina y el instituto queda al otro lado de la loma.",
+      "gancho": {
+        "id": "g1",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, Huehuetenango es donde menor parte de los jóvenes estudia el básico."
+      },
+      "cierre": {
+        "texto": "En tu municipio, ¿el instituto queda en tu comunidad o en la cabecera?",
+        "final": "En tu municipio, ¿el instituto queda en tu comunidad o en la cabecera?"
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-1",
+      "duracion_s": 97.2,
+      "creditos_voz": 696,
+      "desde": null,
+      "estado": "listo",
+      "modo": "relieve"
+    },
+    {
+      "id": "video3d-electricidad-por-departamento",
+      "slug": "electricidad-por-departamento",
+      "tema": "Hogares con electricidad por departamento en Guatemala: el gradiente (R1) y cómo cambió entre dos años (R5)",
+      "fecha": "2026-12-15",
+      "ruta": "videos3d/2026-12-15-electricidad-por-departamento",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "noche"
+      ],
+      "por_mundo": {
+        "mapa": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "aldea": {
+          "estilo": "noche",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El país de noche pintado por su luz: el centro encendido y, en el norte, Alta Verapaz como un bloque en acento que se levanta solo, el hueco más grande del mapa; y de cerca, la ladera donde la red se acaba en un último poste y las casas de arriba siguen con vela.",
+      "gancho": {
+        "id": "g4",
+        "familia": "recorrido",
+        "elegido_por": "usuario",
+        "texto": "En el norte de Guatemala, la luz de las casas se va apagando."
+      },
+      "cierre": {
+        "texto": "De 2021 a 2022, todos los departamentos subieron. Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?",
+        "final": "Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?"
+      },
+      "paleta": "atitlan",
+      "musica": "atitlan-1",
+      "duracion_s": 103.8,
+      "creditos_voz": 738.94,
+      "desde": null,
+      "estado": "listo",
+      "modo": "relieve"
+    },
+    {
+      "id": "video3d-uaxactun-grupo-e",
+      "slug": "uaxactun-grupo-e",
+      "tema": "¿Cómo sabían los mayas cuándo sembrar sin calendario de papel? El Grupo E de Uaxactún: el sol que sale detrás de un templo distinto en solsticios y equinoccios. Función astronómica según la arqueología publicada; nada de profecías.",
+      "fecha": "2026-12-15",
+      "ruta": "videos3d/2026-12-15-uaxactun-grupo-e",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia",
+        "plano",
+        "voxel"
+      ],
+      "por_mundo": {
+        "grupoe": {
+          "estilo": "dia",
+          "hora": "amanecer"
+        },
+        "donde": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "horizonte": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "cuenta": {
+          "estilo": "voxel",
+          "hora": "dia"
+        },
+        "siembra": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Desde lo alto de una pirámide de Petén, el sol del amanecer asoma detrás de una fila de tres templos y su punto de salida corre por el horizonte: hacia el templo del norte en junio, hacia el del sur en diciembre (la lectura de Blom y Ricketson, atribuida).",
+      "gancho": {
+        "id": "g2",
+        "familia": "recorrido",
+        "elegido_por": "usuario",
+        "respuesta": {
+          "dato": "siembra-h06",
+          "texto": "En los solsticios el sol llega a su punto más al norte o más al sur del horizonte y parece hacer una pausa antes de volver."
+        },
+        "pista_en": 2,
+        "pago_en": 10,
+        "texto": "¿Sabías que desde Guatemala el sol parece detenerse dos veces al año?"
+      },
+      "cierre": {
+        "texto": "El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.",
+        "final": "El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia."
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-1",
+      "duracion_s": 97.3,
+      "creditos_voz": 1355,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-extorsiones-por-departamento",
+      "slug": "extorsiones-por-departamento",
+      "tema": "El mapa de las extorsiones: denuncias por extorsión por cada 100,000 habitantes por departamento en los 12 meses a enero de 2026 (Diálogos con datos de Pladeic); uno por uno (R3) y el peor se levanta (R4)",
+      "fecha": "2026-12-18",
+      "ruta": "videos3d/2026-12-18-extorsiones-por-departamento",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:ciudad",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "contorno",
+        "noche"
+      ],
+      "por_mundo": {
+        "mapa": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "cuadra": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "altiplano": {
+          "estilo": "contorno",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El país a oscuras y el departamento de Guatemala que se levanta encendido en terracota: la extorsión denunciada arde en el centro y el sur, se apaga hacia el altiplano y Petén, y entre los dos extremos una cuadra de ciudad con sus casas, su tienda y su bus contra un llano rural casi vacío.",
+      "gancho": {
+        "id": "g2",
+        "familia": "contraste",
+        "elegido_por": "usuario",
+        "texto": "Huehuetenango y Guatemala están en extremos opuestos del mapa de la extorsión."
+      },
+      "cierre": {
+        "texto": "Pero en la encuesta de 2018, solo 35 de cada cien víctimas de extorsión denunciaron. Lo que no se denuncia no aparece en ningún mapa.",
+        "final": "Lo que no se denuncia no aparece en ningún mapa."
+      },
+      "paleta": "terracota",
+      "musica": "terracota-2",
+      "duracion_s": 102.6,
+      "creditos_voz": 745,
+      "desde": "hilos/2026-10-02-violencia-guatemala-decada",
+      "estado": "listo",
+      "modo": "relieve"
+    },
+    {
+      "id": "video3d-homicidios-mujeres-por-departamento",
+      "slug": "homicidios-mujeres-por-departamento",
+      "tema": "Dónde matan más mujeres en Guatemala: homicidios de mujeres por cada 100,000 mujeres, por departamento, 2025 (Diálogos con datos de la PNC)",
+      "fecha": "2026-12-18",
+      "ruta": "videos3d/2026-12-18-homicidios-mujeres-por-departamento",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:plaza",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "contorno",
+        "noche"
+      ],
+      "por_mundo": {
+        "mapa": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "plaza": {
+          "estilo": "contorno",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El país a oscuras y una franja que arde en terracota del Caribe al Pacífico por el oriente, con Izabal levantado como un bloque, mientras el occidente y las Verapaces casi no se encienden; y, para el porqué de ese lado apagado, una comunidad del altiplano reunida con la policía.",
+      "gancho": {
+        "id": "g1",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, Izabal tiene la tasa más alta de homicidios de mujeres."
+      },
+      "cierre": {
+        "texto": "En Izabal fueron 22 mujeres, y su tasa subió 97.7 %. ¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?",
+        "final": "¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?"
+      },
+      "paleta": "terracota",
+      "musica": "terracota-2",
+      "duracion_s": 94.4,
+      "creditos_voz": 666,
+      "desde": null,
+      "estado": "listo",
+      "modo": "relieve"
+    },
+    {
+      "id": "video3d-izabal-agua-dulce",
+      "slug": "izabal-agua-dulce",
+      "tema": "¿Por qué el Lago de Izabal es de agua dulce si está pegado al mar? El Río Dulce como un tubo: el agua dulce sale por arriba y la salada entra por abajo en cuña; el manatí vive en la mezcla",
+      "fecha": "2026-12-18",
+      "ruta": "videos3d/2026-12-18-izabal-agua-dulce",
+      "estilo": "plano",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:costa",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia",
+        "plano"
+      ],
+      "por_mundo": {
+        "rio": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "golfete": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "mapa": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "lago": {
+          "estilo": "plano",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El Río Dulce cortado a lo largo como un tubo de dos pisos: arriba el agua dulce del lago corre clara hacia el mar y abajo una cuña de agua de mar, lo único en acento, se mete por el fondo, avanza y retrocede con las estaciones.",
+      "gancho": {
+        "id": "g3",
+        "familia": "contraste",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, el mar se mete por el fondo del Río Dulce en la época seca."
+      },
+      "cierre": {
+        "texto": "Toda esa agua dulce sale por arriba del río. Por abajo sube el mar; por arriba, el lago lo empuja de vuelta.",
+        "final": "Por abajo sube el mar; por arriba, el lago lo empuja de vuelta."
+      },
+      "paleta": "jade",
+      "musica": "jade-1",
+      "duracion_s": 95.6,
+      "creditos_voz": 675.93,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-manglar-defensa-costa",
+      "slug": "manglar-defensa-costa",
+      "tema": "¿Por qué el manglar es la defensa de la costa? Las raíces que frenan la ola y atrapan el lodo, y los peces y camarones que nacen ahí; los manglares de Guatemala (costa sur y Caribe), cuánto hay y qué se ha perdido",
+      "fecha": "2026-12-18",
+      "ruta": "videos3d/2026-12-18-manglar-defensa-costa",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:costa",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia",
+        "plano"
+      ],
+      "por_mundo": {
+        "orilla": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "criadero": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "mapa": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "tala": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "raices": {
+          "estilo": "plano",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Una ola que entra a un bosque de raíces zancudas y sale del otro lado convertida en un chapoteo: el manglar es un muro vivo que frena el mar, atrapa el lodo y esconde a las crías bajo el agua.",
+      "gancho": {
+        "id": "g1",
+        "familia": "ruptura",
+        "elegido_por": "usuario",
+        "respuesta": {
+          "dato": "mecanismo-c02",
+          "texto": "Porque cada raíz zancuda es un obstáculo: la ola choca, se rompe y pierde fuerza; en cien metros de manglar puede perder hasta el 66 % de su altura.",
+          "pista_en": 2,
+          "pago_en": 10
+        },
+        "texto": "¿Por qué el manglar es la defensa de la costa de Guatemala?"
+      },
+      "cierre": {
+        "texto": "Donde el manglar sigue en pie, la ola llega cansada. Cada árbol que cae le deja a la ola menos bosque que cruzar.",
+        "final": "Cada árbol que cae le deja a la ola menos bosque que cruzar."
+      },
+      "paleta": "jade",
+      "musica": "jade-2",
+      "duracion_s": 96.6,
+      "creditos_voz": 1343,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-xocomil-atitlan",
+      "slug": "xocomil-atitlan",
+      "tema": "El xocomil de Atitlán: cómo el viento levanta el oleaje y qué hacer en una lancha o un kayak",
+      "fecha": "2026-12-18",
+      "ruta": "videos3d/2026-12-18-xocomil-atitlan",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia",
+        "plano"
+      ],
+      "por_mundo": {
+        "lago": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "cuenca": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "viento": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "muelle": {
+          "estilo": "dia",
+          "hora": "amanecer"
+        }
+      },
+      "idea_visual": "El lago entre volcanes pasa de quieto a picado: después del mediodía el viento barre el agua, se levantan las crestas blancas y la lancha que cruza empieza a cabecear.",
+      "gancho": {
+        "id": "g5",
+        "familia": "ruptura",
+        "elegido_por": "usuario",
+        "texto": "Así rompe el xocomil la calma del lago de Atitlán, en Guatemala."
+      },
+      "cierre": {
+        "texto": "Antes de entrar, en lancha o en kayak, mira el oleaje: si hay ráfagas más fuertes de lo normal, no salgas. En el lago, la hora pesa tanto como el chaleco.",
+        "final": "En el lago, la hora pesa tanto como el chaleco."
+      },
+      "paleta": "jade",
+      "musica": "jade-2",
+      "duracion_s": 65.8,
+      "creditos_voz": 968,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-bosques-costa-tajumulco",
+      "slug": "bosques-costa-tajumulco",
+      "tema": "¿Por qué Guatemala tiene tantos bosques distintos en tan poco espacio? Un corte de la costa del Pacífico al Tajumulco: manglar, bosque seco, cafetal, bosque nuboso, pinar y páramo, piso por piso; las zonas de vida de Holdridge que reconoce la fuente oficial",
+      "fecha": "2026-12-21",
+      "ruta": "videos3d/2026-12-21-bosques-costa-tajumulco",
+      "estilo": "contorno",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:costa",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "contorno",
+        "dia"
+      ],
+      "por_mundo": {
+        "corte": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "donde": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "manglar": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "seco": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "cafetal": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "nuboso": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "pinar": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "La montaña cortada como un pastel: del mar a la cumbre del Tajumulco, seis pisos de vegetación apilados en una sola ladera se encienden uno sobre otro, y el frío que sube con la altura es lo que los separa.",
+      "gancho": {
+        "id": "g1",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "respuesta": {
+          "dato": "clima-c13",
+          "texto": "Porque el país sube muy rápido del mar a sus volcanes, y el aire se enfría unos 6.5 °C por cada kilómetro: cada altura tiene su clima y su bosque.",
+          "pista_en": 2,
+          "pago_en": 11
+        },
+        "texto": "¿Por qué Guatemala tiene tantos bosques distintos en tan poco espacio?"
+      },
+      "cierre": {
+        "texto": "El mapa oficial cuenta 14 zonas de vida con el método de Holdridge. En una ladera, Guatemala va del calor del mar al frío de la cumbre.",
+        "final": "En una ladera, Guatemala va del calor del mar al frío de la cumbre."
+      },
+      "paleta": "jade",
+      "musica": "jade-1",
+      "duracion_s": 90.5,
+      "creditos_voz": 1335,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-carreteras-pavimentadas-por-departamento",
+      "slug": "carreteras-pavimentadas-por-departamento",
+      "tema": "Carreteras de tierra: el porcentaje de la red vial de cada departamento que está pavimentada",
+      "fecha": "2026-12-21",
+      "ruta": "videos3d/2026-12-21-carreteras-pavimentadas-por-departamento",
+      "estilo": "color",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia"
+      ],
+      "por_mundo": {
+        "mapa": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "terraceria": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Guatemala en gris donde cada departamento se pinta según cuánto de su red vial tiene asfalto, y Chimaltenango, en el centro y junto a la capital, se levanta casi pálido; de cerca, lo que eso significa: una terracería de montaña en Quiché que la lluvia corta.",
+      "gancho": {
+        "id": "g5",
+        "familia": "caida",
+        "elegido_por": "usuario",
+        "respuesta": {
+          "dato": "rz-c06",
+          "texto": "Porque todos sus caminos rurales son de terracería: 543.67 de sus 1,010.49 km de red vial (DGC, 2018).",
+          "pista_en": 2,
+          "pago_en": 11
+        },
+        "texto": "¿Por qué Chimaltenango, en Guatemala, tiene tan poco pavimento?"
+      },
+      "cierre": {
+        "texto": "En Chimaltenango, más de la mitad de la red son caminos rurales, y todos son de terracería. Caminos como el que la lluvia cortó en Quiché.",
+        "final": "Caminos como el que la lluvia cortó en Quiché."
+      },
+      "paleta": "atitlan",
+      "musica": "atitlan-2",
+      "duracion_s": 101.1,
+      "creditos_voz": 734.41,
+      "desde": null,
+      "estado": "listo",
+      "modo": "relieve"
+    },
+    {
+      "id": "video3d-corredor-verde-las-charcas",
+      "slug": "corredor-verde-las-charcas",
+      "tema": "La nueva conexión entre Ciudad San Cristóbal y el Anillo Periférico: la ladera junto a MegaFrater",
+      "fecha": "2026-12-21",
+      "ruta": "videos3d/2026-12-21-corredor-verde-las-charcas",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:carretera",
+        "esquema:ciudad",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia",
+        "plano"
+      ],
+      "por_mundo": {
+        "ladera": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "donde": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "cejusa": {
+          "estilo": "plano",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "La ladera junto al muro de MegaFrater se abre en gradas de tierra mientras abajo la fila espera su turno en un carril que cambia de sentido: el polvo de hoy es la puerta de una vía que, al otro lado, ya bajó bajo los campos del Cejusa.",
+      "gancho": {
+        "id": "g1",
+        "familia": "ruptura",
+        "elegido_por": "usuario",
+        "respuesta": {
+          "dato": "lugar-h04",
+          "texto": "Porque ahí preparan el acceso del Corredor Verde, una vía privada que busca unir Ciudad San Cristóbal con el Anillo Periférico.",
+          "pista_en": 2,
+          "pago_en": 7
+        },
+        "texto": "¿Por qué cortan en gradas esta ladera de Guatemala junto a MegaFrater?"
+      },
+      "cierre": {
+        "texto": "¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?",
+        "final": "¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?"
+      },
+      "paleta": "atitlan",
+      "musica": "atitlan-2",
+      "duracion_s": 74.6,
+      "creditos_voz": 1100,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-deportados-por-departamento",
+      "slug": "deportados-por-departamento",
+      "tema": "De dónde son los deportados: retornados de enero a noviembre de 2026 por cada 100,000 habitantes, según el departamento donde viven",
+      "fecha": "2026-12-21",
+      "ruta": "videos3d/2026-12-21-deportados-por-departamento",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "dia",
+        "noche"
+      ],
+      "por_mundo": {
+        "mapa": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "aldea": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El país a oscuras y los 22 departamentos que se encienden uno por uno, de menos a más retornados por cada cien mil, hasta que el occidente se levanta; en medio, una aldea de ladera de las que más migran.",
+      "gancho": {
+        "id": "g3",
+        "familia": "caida",
+        "elegido_por": "usuario",
+        "respuesta": {
+          "dato": "rz-h01",
+          "texto": "Porque, según el PNUD, el occidente (Huehuetenango, San Marcos y Quetzaltenango) concentra históricamente los niveles más altos de migración.",
+          "pista_en": 2,
+          "pago_en": 9
+        },
+        "pista_en": 2,
+        "pago_en": 10,
+        "texto": "¿Por qué tantos retornados de Guatemala viven en el occidente?"
+      },
+      "cierre": {
+        "texto": "En Huehuetenango viven 12,858 retornados. A ningún otro departamento regresan tantos vecinos deportados.",
+        "final": "A ningún otro departamento regresan tantos vecinos deportados."
+      },
+      "paleta": "cielo",
+      "musica": "cielo-2",
+      "duracion_s": 104.7,
+      "creditos_voz": 739.91,
+      "desde": null,
+      "estado": "listo",
+      "modo": "relieve"
+    },
+    {
+      "id": "video3d-roya-cafe-2012",
+      "slug": "roya-cafe-2012",
+      "tema": "¿Por qué la roya casi acaba con el café en 2012? El hongo en la hoja, las esporas que vuelan y el clima que lo dejó subir a fincas donde antes hacía frío",
+      "fecha": "2026-12-21",
+      "ruta": "videos3d/2026-12-21-roya-cafe-2012",
+      "estilo": "noche",
+      "motor": "three",
+      "set": null,
+      "mundos": [
+        "esquema:campo"
+      ],
+      "estilos": [
+        "dia",
+        "noche",
+        "plano"
+      ],
+      "por_mundo": {
+        "hoja": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "montana": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "cafetal": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Una hoja de cafeto, enorme y a oscuras, cuyo envés revienta en polvo naranja: esas esporas son lo único encendido, y la misma mancha naranja aparece después en cafetos de todas las alturas de una montaña que en 2012 dejó de ser fría para el hongo.",
+      "gancho": {
+        "id": "g4",
+        "familia": "escala",
+        "elegido_por": "usuario",
+        "texto": "La roya llegó al setenta por ciento del café de Guatemala."
+      },
+      "cierre": {
+        "texto": "No fue solo el clima: variedades sin resistencia, plantas viejas y poco abono por el precio bajo. Ese año, la altura dejó de proteger al café de Guatemala.",
+        "final": "Ese año, la altura dejó de proteger al café de Guatemala."
+      },
+      "paleta": "maiz",
+      "musica": "maiz-1",
+      "duracion_s": 94.0,
+      "creditos_voz": 1361,
       "desde": null,
       "estado": "listo"
     }

@@ -1,0 +1,26 @@
+{
+ "id": "libreta",
+ "clase": "objeto",
+ "descripcion": "Una libreta de campo (ilustración, letra a mano ilegible) cae cerrada, se abre con la voz y un bolígrafo llena renglón por renglón la página derecha; la izquierda ya trae notas viejas.",
+ "cuando": "La voz nombra lo que alguien anotaba a mano (libreta, diario de campo, bitácora) y cuenta el acto de escribir, no lo escrito; con «escrita»: true vuelve abierta y llena.",
+ "parametros": {
+  "rotulo": {"tipo": "texto", "requerido": false, "descripcion": "La etiqueta de papel debajo, ≤ 26 caracteres («Su libreta en la selva»)."},
+  "marca": {"tipo": "texto", "requerido": false, "descripcion": "La marca de ilustración (si no viene, «Ilustración»)."},
+  "renglones": {"tipo": "numero", "requerido": false, "descripcion": "Cuántos renglones se escriben en la página derecha, de 4 a 12 (si no viene, 9)."},
+  "abre_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que se abre la tapa."},
+  "escribe_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que el bolígrafo empieza a escribir."},
+  "fin_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que termina el último renglón (si no viene, 3.2 s después de empezar)."},
+  "escrita": {"tipo": "booleano", "requerido": false, "descripcion": "Callback: la libreta vuelve a entrar abierta y llena, sin repetir la escritura."},
+  "fuente": {"tipo": "texto", "requerido": false, "descripcion": "Nota interna para el gate y el pie: de dónde sale que existió la libreta. No se dibuja."}
+ },
+ "ejemplo": {"datos": {"rotulo": "Su libreta en la selva", "marca": "Ilustración", "renglones": 9}},
+ "tamano": [760, 620],
+ "fondo": "ninguno",
+ "sonido": "papel",
+ "sonidos": [
+  {"id": "roce", "en": "abre", "si_no": 0.7},
+  {"id": "marcador", "en": "escribe", "si_no": 1.5}
+ ],
+ "creado": "2026-12-15",
+ "autor": "mesa-constructor"
+}

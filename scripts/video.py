@@ -70,6 +70,7 @@ import numeros_es as NE  # noqa: E402
 import verificacion as VM  # noqa: E402
 import departamentos as DP  # noqa: E402  (/departamento: canon, puestos y gates D1–D9)
 import cierre_ab as CA  # noqa: E402  (m861: la prueba A/B de la cola del cierre)
+import hashtags as HT  # noqa: E402  (V5h: los hashtags van al final del caption)
 import aperturas as AP  # noqa: E402  (R16–R18: cómo abre la voz del gancho)
 
 VOZ = {"voice_id": "8mBRP99B2Ng2QwsJMFQl", "nombre": "El Faraon 4", "modelo": "eleven_multilingual_v2", "idioma": "es"}
@@ -3529,6 +3530,8 @@ def cmd_guion(a):
         f_clave, av_clave = revisar_clave_obligatoria(claves, g.get("caption") or {}, st.get("fecha"))
         fallas.extend(f_clave)
         avisos.extend(av_clave)
+    # V5h (usuario, 2026-12-13): los hashtags van al final de cada caption (scripts/hashtags.py)
+    fallas.extend(HT.revisar_captions(g.get("caption") or {}))
     # /departamento: D1–D7 y D9 (D1–D3 son V19 con el nombre del departamento y sus alias; D8 corre en tiempos)
     if st.get("departamento"):
         d_f, d_av = DP.validar(g, st, leer(os.path.join(RAIZ, st["hilo"], "datos.json")), leer(os.path.join(RAIZ, st["hilo"], "hilo.json")),
@@ -6972,6 +6975,8 @@ def escribir_caption(ruta, cap, redes, dur, clave=None, plataformas=None):
         # un Short con solo el título se publica sin descripción: lleva el cuerpo del caption de TikTok (y, en una serie,
         # su línea «La Parte 1 está fijada en mi perfil»)
         txt["shorts"] += "\n" + "\n".join(tk.splitlines()[1:])
+    # V5h (usuario, 2026-12-13): en cada bloque los hashtags cierran el texto (el título de Shorts conserva su #Shorts)
+    txt = {k: HT.al_final(v, titulo=(k == "shorts")) for k, v in txt.items()}
     partes = ["# Texto para publicar", ""]
     titulo, con_clave = titulo_para_teclear(txt, clave)
     claves = palabras_clave(clave)

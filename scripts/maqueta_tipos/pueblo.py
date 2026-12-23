@@ -75,6 +75,12 @@ def resolver(p, X, que):
     }
     r = {"x": round(c["x"], 2), "y": round(c["y"], 2), "n": n, "cols": cols, "filas": filas, "sep": round(s, 3), "objeto": p["objeto"],
          "capacidad": n + p["entran_max"], "tu": it, "plaza": p["plaza"], "_lugares": lug}
+    if p.get("personajes") is True:     # 2026-12-13: la gente con personajes de la biblioteca (C3D22); sin él, muñecos
+        r["personajes"] = True
+    if p.get("vida") is True:           # 2026-12-13: gestos de espera desfasados (balanceo, voltear, hablar con el de al lado)
+        r["vida"] = True
+    if p.get("separar") is True:        # 2026-12-13: `marcar` separa los grupos en bloques (el ancho es la cantidad)
+        r["separar"] = True
     # m457: la distancia a la que se lee depende de lo que el pueblo dibuja (M3D18): personas, 20–90 m; casas, hasta 260
     r["_distancia_m"] = list(DISTANCIA_M["casa" if r["objeto"] == "casa" else "persona"])
     if r["objeto"] == "casa":
@@ -103,7 +109,17 @@ def _aplicar(pz, P, base, perm, e, k_rep=0):
     (solo cambia el tono) salvo `paso`; las personas dan medio paso al frente (0.35 con `dentro`)."""
     s, N, a = pz["sep"], pz["n"], e["accion"]
     presentes = [i for i in range(len(P)) if P[i]["k"] > 0.5]
-    if a == "marcar":
+    if a == "marcar" and pz.get("separar"):
+        dentro = bool(e.get("dentro"))
+        cand = [i for i in perm if P[i]["k"] > 0.5 and P[i]["marca"] == (1 if dentro else 0)][:int(e.get("cuantos") or 0)]
+        es, m2 = set(cand), (2 if dentro else 1)
+        for i, (x, y, _j) in bloques(pz, presentes, lambda i: m2 if i in es else P[i]["marca"]).items():
+            P[i].update(x=x, y=y)
+        for i in cand:
+            if e.get("tono"):
+                P[i]["tono"] = e["tono"]
+            P[i]["marca"] = m2
+    elif a == "marcar":
         dentro = bool(e.get("dentro"))
         cand = [i for i in perm if P[i]["k"] > 0.5 and P[i]["marca"] == (1 if dentro else 0)][:int(e.get("cuantos") or 0)]
         paso = float(e["paso"]) if e.get("paso") is not None else (0.0 if pz.get("objeto") == "casa" else (0.35 * s if dentro else 0.5 * s))
@@ -143,6 +159,30 @@ def _aplicar(pz, P, base, perm, e, k_rep=0):
                 P[i].update(x=b[0], y=b[1], tono="gris", k=1, marca=0, barrio=None)
             else:
                 P[i]["k"] = 0
+
+
+CALLE = {2: 1.0, 1: 2.5}   # `separar`: la calle (en separaciones, además de la de siempre) antes de los marcados y antes del resto
+
+
+def bloques(pz, presentes, marca):
+    """`separar` (usuario, 2026-12-13): el lugar de cada presente en los bloques, la MISMA cuenta que pueblo.js (`bloques`).
+    De izquierda a derecha: marca 2 (`dentro`), marca 1 y, tras la calle, los sin marca; cada bloque llena columnas de
+    `filas` de frente a fondo (el ancho de un bloque es su cantidad) en el orden del lugar de partida (columna, fila).
+    → {i: (x, y, j)}"""
+    s, R, cols = pz["sep"], pz["filas"], pz["cols"]
+    clave = lambda i: ((i % cols), i // cols)
+    grupos = [g for g in (sorted((i for i in presentes if marca(i) == m), key=clave) for m in (2, 1, 0)) if g]
+    ncol = [int(math.ceil(len(g) / float(R))) for g in grupos]
+    gap = lambda k: (1 + (CALLE[1] if marca(grupos[k][0]) == 0 else CALLE[2])) * s
+    total = sum((n - 1) * s for n in ncol) + sum(gap(k) for k in range(1, len(grupos)))
+    x, y0, out = pz["x"] - total / 2.0, pz["y"] - (R - 1) * s / 2.0, {}
+    for k, g in enumerate(grupos):
+        if k:
+            x += gap(k)
+        for j, i in enumerate(g):
+            out[i] = (x + (j // R) * s, y0 + (j % R) * s, j)
+        x += (ncol[k] - 1) * s
+    return out
 
 
 def indice_pueblo(pz, X):
@@ -208,6 +248,37 @@ def _cosas_casas(pz, tramos, um):
                                       desde=round(desde, 3), **({"hasta": round(hasta, 3)} if hasta is not None else {})))
     if pz.get("plaza"):
         s = pz["sep"]
+        ancho, fondo = (pz["cols"] - 1) * s, (pz["filas"] - 1) * s
+        out.append(ME.cosas_pieza("plaza de losas", pz["x"], pz["y"] + 0.6 * s, (ancho * 1.7 + 4 * s) * um, (fondo * 1.5 + 5 * s) * um, 0.12))
+    return out
+
+
+PERSONA_ALTO_M = 1.7
+
+
+def _cosas_bloques(pz, tramos, um):
+    """`separar` con personas: M3D15–M3D18 miden los bloques que se ven (la caja de la ficha es la del pueblo junto, 16 ×
+    16 m, y el separado es más ancho). En cada tramo, la gente se corta en bloques donde hay una calle (un hueco de más de
+    1.6 separaciones en x) y cada bloque es una parte de su ancho × su fondo × 1.7 m. Más la losa de la plaza."""
+    s = pz["sep"]
+    out = []
+    for desde, hasta, pts in tramos:
+        ven = dict(desde=round(desde, 3), **({"hasta": round(hasta, 3)} if hasta is not None else {}))
+        pts = sorted(pts)
+        grupos, g = [], []
+        for q in pts:
+            if g and q[0] - g[-1][0] > 1.6 * s:
+                grupos.append(g)
+                g = []
+            g.append(q)
+        if g:
+            grupos.append(g)
+        for g in grupos:
+            xs, ys = [q[0] for q in g], [q[1] for q in g]
+            out.append(ME.cosas_pieza("gente de pie", (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, (max(xs) - min(xs) + 0.6 * s) * um,
+                                      (max(ys) - min(ys) + 0.6 * s) * um, PERSONA_ALTO_M, contiene=["personas de pie"],
+                                      distancia_m=list(DISTANCIA_M["persona"]), **ven))
+    if pz.get("plaza"):
         ancho, fondo = (pz["cols"] - 1) * s, (pz["filas"] - 1) * s
         out.append(ME.cosas_pieza("plaza de losas", pz["x"], pz["y"] + 0.6 * s, (ancho * 1.7 + 4 * s) * um, (fondo * 1.5 + 5 * s) * um, 0.12))
     return out
@@ -287,6 +358,12 @@ def con_eventos(lista, eventos, X):
             idx = [p["id"] for p in X.piezas if p.get("tipo") == "pueblo"].index(pz["id"]) if hasattr(X, "piezas") else np_
             pz["_cosas"] = _cosas_casas(pz, _tramos(pz, gentes, idx), um) + [
                 c for q in eventos if q.get("tipo") == "cocinas" and q.get("pieza") == pz["id"] for c in _cosas_cocinas(q, um)]
+        if pz.get("separar"):
+            _lugares_separar(pz, eventos, X, out.setdefault(pz["id"], {}), np_)
+            if pz.get("objeto") != "casa":   # lo que se ve: un bloque de gente por grupo, tramo por tramo (no la caja de la ficha)
+                gentes = sorted((q for q in eventos if q.get("tipo") == "gente" and q.get("pieza") == pz["id"]), key=lambda q: q.get("t", 0))
+                idx = [p["id"] for p in X.piezas if p.get("tipo") == "pueblo"].index(pz["id"]) if hasattr(X, "piezas") else np_
+                pz["_cosas"] = _cosas_bloques(pz, _tramos(pz, gentes, idx), um)
         reps = sorted((q for q in eventos if q.get("tipo") == "gente" and q.get("pieza") == pz["id"]
                        and q.get("accion") in ("repartir", "ordenar") and q.get("grupos")), key=lambda q: q.get("t", 0))
         if not reps:
@@ -301,3 +378,34 @@ def con_eventos(lista, eventos, X):
                 vig = lug.setdefault("barrio-%d" % g, {"nombre": "Grupo %d" % g, "peso": 0.5, "tramos": []})
                 vig["tramos"].append({"desde_t": float(e.get("t", 0)), "x": l["x"], "y": l["y"]})
     return out
+
+
+def _lugares_separar(pz, eventos, X, lug, np_):
+    """Con `separar`, el pueblo cambia de forma con cada `gente`: publica con TRAMOS por tiempo (como los barrios, m443)
+    «<pieza>.marcados» (el centro del bloque de los marcados, la marca 1 y 2), «<pieza>.resto» (el de los sin marca) y
+    «<pieza>.tu» (la persona «tú», donde esté), para que la marca, la cifra y la cámara apunten al bloque y no al centro
+    de antes."""
+    gentes = sorted((q for q in eventos if q.get("tipo") == "gente" and q.get("pieza") == pz["id"]), key=lambda q: q.get("t", 0))
+    idx = [p["id"] for p in X.piezas if p.get("tipo") == "pueblo"].index(pz["id"]) if hasattr(X, "piezas") else np_
+    P, base = _estado(pz)
+    perm = permutacion(pz, idx)
+    nombres = {"marcados": "Los marcados", "resto": "Los demás", "tu": "Tú"}
+    tramos = {k: [] for k in nombres}
+    def poner(t):
+        vivos = [q for q in P if q["k"] > 0.5]
+        for k, sel in (("marcados", [q for q in vivos if q["marca"] > 0]), ("resto", [q for q in vivos if q["marca"] == 0])):
+            if sel:
+                tramos[k].append({"desde_t": t, "x": round(sum(q["x"] for q in sel) / len(sel), 3), "y": round(sum(q["y"] for q in sel) / len(sel), 3)})
+        q = P[pz["tu"]] if pz.get("tu") is not None and pz["tu"] < len(P) else None
+        if q:
+            tramos["tu"].append({"desde_t": t, "x": round(q["x"], 3), "y": round(q["y"], 3)})
+    poner(0.0)
+    k_rep = 0
+    for e in gentes:
+        if e.get("accion") in ("repartir", "ordenar"):
+            k_rep += 1
+        _aplicar(pz, P, base, perm, e, k_rep)
+        poner(float(e.get("t", 0)) + 0.5 * float(e.get("dur", 0)))
+    for k, tr in tramos.items():
+        if tr:
+            lug[k] = {"nombre": nombres[k], "peso": 0.5, "tramos": tr}

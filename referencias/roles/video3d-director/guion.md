@@ -42,7 +42,8 @@ de cada mundo). Aquí escribes la narración y la repartes en escenas que el mot
    **la última oración de su `texto`, palabra por palabra**: el espectador lee lo que oye, F11 en C3D8, 2026-12-15; sin
    anunciar el final, con su cámara que vuelve al gancho) y el `caption` (obligatorio, V5: `tiktok`, `instagram`,
    `facebook` y `shorts`, este
-   con el título de ≤ 100 caracteres en la primera línea y `#Shorts`; una parte de serie va sin `shorts`, no va a YouTube
+   con el título de ≤ 100 caracteres en la primera línea y `#Shorts`; los hashtags siempre al final de cada caption, sin
+   nada después (V5h, usuario 2026-12-13); una parte de serie va sin `shorts`, no va a YouTube
    (y desde el 2026-12-05 su gancho lleva titular en el cuadro 0 sin «Parte N» en el kicker: el sello lo pone el script,
    S3D2; la parte 1 lleva el temario en la escena 2, S3D8: las reglas en el digesto); las cifras en dígitos, sin anunciar el video, cada
    número con su cifra verificada y su alcance) con su `palabra_clave` (obligatoria, V19 m218: 1–3 palabras que la gente
@@ -112,7 +113,9 @@ preparaste un archivo `{cifras: […]}` con su url y su cita literal, `archivo_d
   del gancho a menos de la mitad.
 - **El velo del cierre** (opcional, m371): la frase final y «Sígueme en» entran al ≈ 35 % de la voz del cierre (≤ 1.2 s);
   `velo_dice` (una frase de su voz) o `velo_desde_s` (segundos desde que empieza la escena) los retrasan para que lo que
-  el cierre construye se vea limpio; nunca a menos de 3 s del final. Una marca del cierre que nace con el velo, o
+  el cierre construye se vea limpio; nunca a menos de 3 s del final. `velo` (0.4–0.9; por defecto el del estilo, 0.66–0.84) lo
+  aclara para que lo encendido siga a la vista bajo la frase final (C3D10 lo mide con ese valor; 2026-12-15). El pie de
+  fuente se va cuando entra «Sígueme en». Una marca del cierre que nace con el velo, o
   después, falla C3D8.
 - **Hechos sin número** (`hechos` por escena o `hechos_voz` en el guion; m248, m504): los ids de los
   `verificacion_*.json` que la voz afirma sin una cifra (una opinión atribuida, lo que hace una institución, un lugar).

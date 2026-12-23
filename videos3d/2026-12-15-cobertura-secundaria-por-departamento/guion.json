@@ -1,0 +1,1728 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "En Guatemala, Huehuetenango es donde menor parte de los jóvenes estudia el básico.",
+      "titular": {
+        "kicker": "EL MAPA DE · COBERTURA DE BÁSICO",
+        "texto": "Huehuetenango: 31.11 % en básico",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": "mapa.gt13",
+          "azimut": 0,
+          "elevacion": 86,
+          "dist_km": 1000
+        },
+        {
+          "al": "fin",
+          "mira": "huehuetenango",
+          "azimut": 10,
+          "elevacion": 55,
+          "dist_km": 380
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "peores": 1,
+          "km": 10,
+          "sfx": "grave"
+        }
+      ],
+      "anotaciones": [
+        {
+          "t": 0.6,
+          "hasta": 5.0,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt13",
+          "texto": "Huehuetenango"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Huehuetenango",
+          "valor": "31.11 %",
+          "rotulo": "tasa neta de básico, 2025",
+          "cifra": "cs-c08",
+          "dura": 2.8,
+          "fuente": "Mineduc, tasa neta 2025"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "contexto",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "Ahí, el 31.11 % de los jóvenes en edad de básicos está inscrito; en el país entero, el 55.29 %.",
+      "camara": [
+        {
+          "dice": "en el país entero",
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 80
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.3,
+            15.3
+          ],
+          "dist_km": 960,
+          "azimut": 0,
+          "elevacion": 82
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "de los jóvenes en edad",
+          "dur": 2.6,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "orden": "peor-al-final",
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "en el país entero",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "31.11",
+          "valor": "31.11 %",
+          "rotulo": "Huehuetenango, tasa neta de básico",
+          "cifra": "cs-c08",
+          "fuente": "Mineduc, Anuario 2025"
+        },
+        {
+          "dice": "55.29",
+          "valor": "55.29 %",
+          "rotulo": "el país, tasa neta de básico 2025",
+          "cifra": "cs-c23",
+          "fuente": "Mineduc, Anuario 2025",
+          "hasta": 3
+        }
+      ],
+      "marcas": []
+    },
+    {
+      "n": 3,
+      "tipo": "contexto",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "Por debajo del país quedan Petén y las Verapaces, casi todo el altiplano y parte del oriente.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.4,
+            15.45
+          ],
+          "dist_km": 940,
+          "azimut": 0,
+          "elevacion": 78
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Por debajo del país",
+          "dur": 1.4,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt04",
+            "gt07",
+            "gt12",
+            "gt13",
+            "gt14",
+            "gt08",
+            "gt15",
+            "gt16",
+            "gt17",
+            "gt18",
+            "gt20",
+            "gt21"
+          ],
+          "sfx": "pulso"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Petén",
+          "lugar": "mapa.gt17",
+          "texto": "Petén",
+          "alto": 40,
+          "dura": 1.4
+        },
+        {
+          "dice": "las Verapaces",
+          "lugar": "mapa.gt16",
+          "texto": "Las Verapaces",
+          "alto": 110,
+          "dura": 1.4
+        },
+        {
+          "dice": "casi todo el altiplano",
+          "lugar": "mapa.gt13",
+          "texto": "Altiplano",
+          "alto": 40,
+          "dura": 1.4
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Arriba están el departamento de Guatemala, con 86.25 %; Sacatepéquez, con 71.97, y El Progreso, con 71.47.",
+      "camara": [
+        {
+          "dice": "el departamento de Guatemala",
+          "mira": [
+            -90.5,
+            14.75
+          ],
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 68
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.35,
+            14.8
+          ],
+          "dist_km": 620,
+          "azimut": 4,
+          "elevacion": 66
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el departamento de Guatemala",
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01"
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "Sacatepéquez",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "dice": "El Progreso",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02"
+          ],
+          "sfx": "tic"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "86.25",
+          "valor": "86.25 %",
+          "rotulo": "Guatemala",
+          "cifra": "cs-c07",
+          "fuente": "Mineduc, Anuario 2025",
+          "hasta_dice": "71.97"
+        },
+        {
+          "dice": "71.97",
+          "valor": "71.97 %",
+          "rotulo": "Sacatepéquez",
+          "cifra": "cs-c16",
+          "fuente": "Mineduc, Anuario 2025",
+          "hasta_dice": "71.47"
+        },
+        {
+          "dice": "71.47",
+          "valor": "71.47 %",
+          "rotulo": "El Progreso",
+          "cifra": "cs-c05",
+          "fuente": "Mineduc, Anuario 2025"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el departamento de Guatemala",
+          "lugar": "mapa.gt01",
+          "texto": "Depto. de Guatemala",
+          "alto": 110
+        },
+        {
+          "dice": "Sacatepéquez",
+          "lugar": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "alto": 40
+        },
+        {
+          "dice": "El Progreso",
+          "lugar": "mapa.gt02",
+          "texto": "El Progreso",
+          "alto": 190
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Les siguen Escuintla y Santa Rosa, Quetzaltenango, Retalhuleu y Jutiapa. Guatemala, Sacatepéquez y Escuintla son también los de menos pobreza en la Encovi 2023.",
+      "hechos": [
+        "rz-h09"
+      ],
+      "camara": [
+        {
+          "dice": "Santa Rosa",
+          "mira": [
+            -90.7,
+            14.75
+          ],
+          "dist_km": 720,
+          "azimut": 0,
+          "elevacion": 70
+        },
+        {
+          "dice": "son también",
+          "mira": [
+            -90.6,
+            14.6
+          ],
+          "dist_km": 560,
+          "azimut": 8,
+          "elevacion": 56,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.7,
+            14.35
+          ],
+          "dist_km": 480,
+          "azimut": 12,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Escuintla",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt05"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "dice": "Santa Rosa",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt05",
+            "gt06"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "dice": "Quetzaltenango",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt05",
+            "gt06",
+            "gt09"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "dice": "Retalhuleu",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt05",
+            "gt06",
+            "gt09",
+            "gt11"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "dice": "Jutiapa",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt05",
+            "gt06",
+            "gt09",
+            "gt11",
+            "gt22"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "dice": "Guatemala, Sacatepéquez y Escuintla",
+          "dur": 1.4,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt05"
+          ],
+          "km": 7,
+          "sfx": "pulso"
+        },
+        {
+          "dice": "los de menos pobreza",
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt05"
+          ],
+          "sfx": "ninguno"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Escuintla",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "alto": 40,
+          "sub": "69.33",
+          "dura": 1.4
+        },
+        {
+          "dice": "Santa Rosa",
+          "lugar": "mapa.gt06",
+          "texto": "Santa Rosa",
+          "alto": 190,
+          "sub": "63.88",
+          "dura": 1.4
+        },
+        {
+          "dice": "Quetzaltenango",
+          "lugar": "mapa.gt09",
+          "texto": "Quetzaltenango",
+          "alto": 190,
+          "sub": "63.04",
+          "dura": 1.4
+        },
+        {
+          "dice": "Retalhuleu",
+          "lugar": "mapa.gt11",
+          "texto": "Retalhuleu",
+          "alto": 110,
+          "sub": "62.83",
+          "dura": 1.4
+        },
+        {
+          "dice": "Jutiapa",
+          "lugar": "mapa.gt22",
+          "texto": "Jutiapa",
+          "alto": 40,
+          "sub": "61.29",
+          "dura": 1.4
+        },
+        {
+          "dice": "Guatemala, Sacatepéquez y Escuintla",
+          "lugar": "mapa.gt01",
+          "texto": "Depto. de Guatemala",
+          "alto": 190,
+          "sub": "menos pobreza"
+        },
+        {
+          "dice": "Sacatepéquez y Escuintla",
+          "lugar": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "alto": 110
+        },
+        {
+          "dice": "y Escuintla son",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "alto": 40
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "En el otro extremo, Huehuetenango, con 31.11 %; Quiché, con 33.12, y Totonicapán, con 37.24.",
+      "camara": [
+        {
+          "dice": "Huehuetenango",
+          "mira": [
+            -91.3,
+            15.2
+          ],
+          "dist_km": 620,
+          "azimut": 0,
+          "elevacion": 70
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.2,
+            15.15
+          ],
+          "dist_km": 580,
+          "azimut": -6,
+          "elevacion": 66
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "En el otro extremo",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar"
+        },
+        {
+          "dice": "Huehuetenango",
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13"
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "Quiché",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "dice": "Totonicapán",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14",
+            "gt08"
+          ],
+          "sfx": "tic"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "31.11",
+          "valor": "31.11 %",
+          "rotulo": "Huehuetenango",
+          "cifra": "cs-c08",
+          "fuente": "Mineduc, Anuario 2025",
+          "hasta_dice": "33.12"
+        },
+        {
+          "dice": "33.12",
+          "valor": "33.12 %",
+          "rotulo": "Quiché",
+          "cifra": "cs-c14",
+          "fuente": "Mineduc, Anuario 2025",
+          "hasta_dice": "37.24"
+        },
+        {
+          "dice": "37.24",
+          "valor": "37.24 %",
+          "rotulo": "Totonicapán",
+          "cifra": "cs-c21",
+          "fuente": "Mineduc, Anuario 2025"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Huehuetenango",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 190
+        },
+        {
+          "dice": "Quiché",
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "alto": 110
+        },
+        {
+          "dice": "Totonicapán",
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "alto": 40
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Debajo siguen Alta Verapaz y Chiquimula, Baja Verapaz, Jalapa y Petén. Alta Verapaz tiene además la pobreza más alta, el 90.3 %; Quiché, el 86.4 %.",
+      "hechos": [
+        "rz-h08"
+      ],
+      "camara": [
+        {
+          "dice": "Alta Verapaz y Chiquimula",
+          "mira": [
+            -90.25,
+            15.55
+          ],
+          "dist_km": 980,
+          "azimut": 0,
+          "elevacion": 80
+        },
+        {
+          "dice": "Petén",
+          "mira": [
+            -90.3,
+            16.0
+          ],
+          "dist_km": 1050,
+          "azimut": 0,
+          "elevacion": 82,
+          "para": true
+        },
+        {
+          "dice": "la pobreza más alta",
+          "mira": [
+            -90.65,
+            15.45
+          ],
+          "dist_km": 560,
+          "azimut": -6,
+          "elevacion": 64,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.75,
+            15.4
+          ],
+          "dist_km": 520,
+          "azimut": -10,
+          "elevacion": 60
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Alta Verapaz",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14",
+            "gt08",
+            "gt16"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "dice": "Chiquimula",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14",
+            "gt08",
+            "gt16",
+            "gt20"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "dice": "Baja Verapaz",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14",
+            "gt08",
+            "gt16",
+            "gt20",
+            "gt15"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "dice": "Jalapa",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14",
+            "gt08",
+            "gt16",
+            "gt20",
+            "gt15",
+            "gt21"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "dice": "Petén",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt14",
+            "gt08",
+            "gt16",
+            "gt20",
+            "gt15",
+            "gt21",
+            "gt17"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "dice": "Alta Verapaz tiene además",
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt16"
+          ],
+          "sfx": "pulso"
+        },
+        {
+          "dice": "Quiché, el",
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt16",
+            "gt14"
+          ],
+          "sfx": "tic"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "más alta, el 90.3",
+          "valor": "90.3 %",
+          "rotulo": "pobreza en Alta Verapaz",
+          "cifra": "rz-c03",
+          "fuente": "INE, Encovi",
+          "dura": 3.0
+        },
+        {
+          "dice": "86.4",
+          "valor": "86.4 %",
+          "rotulo": "pobreza en Quiché",
+          "cifra": "rz-c04",
+          "fuente": "INE, Encovi"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Alta Verapaz",
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "alto": 190,
+          "sub": "40.41",
+          "dura": 1.4
+        },
+        {
+          "dice": "Chiquimula",
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "alto": 40,
+          "sub": "41.27",
+          "dura": 1.4
+        },
+        {
+          "dice": "Baja Verapaz",
+          "lugar": "mapa.gt15",
+          "texto": "Baja Verapaz",
+          "alto": 110,
+          "sub": "44.96",
+          "dura": 1.4
+        },
+        {
+          "dice": "Jalapa",
+          "lugar": "mapa.gt21",
+          "texto": "Jalapa",
+          "alto": 40,
+          "sub": "45.5",
+          "dura": 1.4
+        },
+        {
+          "dice": "Petén",
+          "lugar": "mapa.gt17",
+          "texto": "Petén",
+          "alto": 40,
+          "sub": "49.3",
+          "dura": 1.4
+        },
+        {
+          "dice": "la pobreza más alta",
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "alto": 190,
+          "sub": "pobreza"
+        },
+        {
+          "dice": "Quiché, el",
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "alto": 110,
+          "sub": "pobreza"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "aldea",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "En el campo, el instituto suele quedar en la cabecera, no en la aldea.",
+      "hechos": [
+        "rz-h02"
+      ],
+      "camara": [
+        {
+          "mira": "aldea.loma",
+          "dist_m": 500,
+          "azimut": -84,
+          "elevacion": 26
+        },
+        {
+          "al": "fin",
+          "mira": "aldea.loma",
+          "dist_m": 460,
+          "azimut": -82,
+          "elevacion": 25
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el instituto",
+          "lugar": "aldea.instituto",
+          "texto": "Instituto",
+          "sub": "la cabecera",
+          "alto": 40,
+          "hasta": 8
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "dice": "el instituto",
+          "sobre": "aldea.instituto",
+          "radio_m": 60
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "aldea",
+      "texto": "Salir de la comunidad para estudiar cuesta transporte.",
+      "hechos": [
+        "rz-h02"
+      ],
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "aldea.parada",
+          "dist_m": 140,
+          "azimut": -60,
+          "elevacion": 28,
+          "para": true
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "cuesta transporte",
+          "lugar": "aldea.parada",
+          "texto": "Parada",
+          "alto": 30,
+          "dura": 1.6
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Salir de la comunidad",
+          "tipo": "fase",
+          "pieza": "aldea",
+          "nombre": "arrancar",
+          "dur": 2,
+          "sfx": "whoosh"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "flecha",
+          "dice": "Salir de la comunidad",
+          "de": "aldea.parada",
+          "a": "aldea.instituto",
+          "texto": "Al instituto"
+        },
+        {
+          "tipo": "foco",
+          "dice": "para estudiar",
+          "sobre": "aldea.parada",
+          "radio_m": 25
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "aldea",
+      "texto": "La ministra de Educación, Anabella Giracca, lo dijo así: miles terminan la primaria y se topan con una pared.",
+      "hechos": [
+        "rz-h16"
+      ],
+      "camara": [
+        {
+          "dice": "Anabella Giracca",
+          "mira": "aldea.escuela",
+          "dist_m": 140,
+          "azimut": -65,
+          "elevacion": 23,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": "aldea.loma",
+          "dist_m": 480,
+          "azimut": -84,
+          "elevacion": 30
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "La ministra de Educación",
+          "lugar": "aldea.escuela",
+          "texto": "Escuela",
+          "sub": "la aldea",
+          "alto": 110,
+          "hasta_dice": "Anabella Giracca"
+        },
+        {
+          "dice": "se topan con una pared",
+          "lugar": "aldea.instituto",
+          "texto": "Instituto",
+          "sub": "la cabecera",
+          "alto": 110
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "dice": "Anabella Giracca",
+          "hasta_dice": "miles terminan",
+          "sobre": "aldea.escuela",
+          "radio_m": 30
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "mapa",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "En tu municipio, ¿el instituto queda en tu comunidad o en la cabecera?",
+      "final": "En tu municipio, ¿el instituto queda en tu comunidad o en la cabecera?",
+      "hechos": [],
+      "camara": [
+        {
+          "mira": [
+            -90.6,
+            15.3
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 80
+        },
+        {
+          "al": "fin",
+          "mira": "mapa.gt13",
+          "azimut": 0,
+          "elevacion": 86,
+          "dist_km": 1000
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "En tu municipio",
+          "dur": 1.8,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "peores": 1,
+          "km": 10,
+          "sfx": "grave"
+        },
+        {
+          "dice": "en la cabecera",
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13"
+          ],
+          "sfx": "ninguno"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "En tu municipio",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "sub": "31.11 %"
+        }
+      ],
+      "velo_dice": "el instituto queda"
+    }
+  ],
+  "estilo": {
+    "id": "color",
+    "confianza": "alta",
+    "candidatos": [
+      "color",
+      "noche"
+    ],
+    "razon": "El video es un mapa que se lee: 22 formas con su nombre y un gradiente que tiene que distinguirse de un departamento al vecino; el mapa de día con relieve y sol (`color`) da ese contraste sin oscurecer las formas. El segundo mejor era `noche` (lo que se enciende), pero los dos últimos 3D con mapa encendido fueron de noche y aquí nada se apaga ni se ilumina en la realidad: la cobertura no es una luz. La aldea va en `dia` (escena de cerca de un lugar de hoy, chico, que se entiende viéndolo); `contorno` no, porque no es un tiempo que ya no existe.",
+    "por_mundo": {
+      "mapa": "color",
+      "aldea": "dia"
+    }
+  },
+  "idea_visual": "El país visto desde arriba, pintado por cuántos jóvenes están inscritos en básico: el centro y el sur llenos, el altiplano del noroccidente pálido, y Huehuetenango, el más bajo, que se levanta solo; en medio, una aldea de montaña donde la primaria termina y el instituto queda al otro lado de la loma.",
+  "protagonista": "mapa",
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "exageracion": 2.5,
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "menos_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 86.25,
+            "gt02": 71.47,
+            "gt03": 71.97,
+            "gt04": 53.73,
+            "gt05": 69.33,
+            "gt06": 63.88,
+            "gt07": 55.2,
+            "gt08": 37.24,
+            "gt09": 63.04,
+            "gt10": 59.55,
+            "gt11": 62.83,
+            "gt12": 51.87,
+            "gt13": 31.11,
+            "gt14": 33.12,
+            "gt15": 44.96,
+            "gt16": 40.41,
+            "gt17": 49.3,
+            "gt18": 54.15,
+            "gt19": 56.29,
+            "gt20": 41.27,
+            "gt21": 45.5,
+            "gt22": 61.29
+          }
+        }
+      ],
+      "protagonista": "mapa",
+      "mapa_razon": "El dato es por departamento y cubre el país entero: solo desde arriba se ve que la cobertura de básico cae del centro y el sur hacia el altiplano del noroccidente y las Verapaces, y cuál departamento queda más abajo.",
+      "sonido": "ninguno",
+      "notas": "Fuentes del pie: Mineduc (tasa neta 2025), geoBoundaries (límites). sentido menos_es_peor: el peor es el de MENOS cobertura (Huehuetenango, gt13). Gancho: mapear levantar peores:1 en t 0 con el país apagado. Arriba = mapear encender mejores:3 y luego mejores:8; abajo = peores:3 y luego peores:8. Valores de los 3 de cada punta en la voz y en cifras; los otros 5 de cada lado en sub de su etiqueta, sin decirlo. Cámara cenital 75–85 a 950–1050 km; se inclina a 50–60 y 300–400 km cuando Huehuetenango se levanta."
+    },
+    "aldea": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "hora_razon": "De día, como cualquier día de clases; no afirma la hora de salida ni el horario.",
+      "horizonte": "montanas",
+      "sonido": "amb-campo",
+      "protagonista": "aldea",
+      "piezas": [
+        {
+          "id": "aldea",
+          "tipo": "aldeainstituto",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "distancia_m": 380,
+          "curvas": 2,
+          "casas": 36,
+          "estudiantes_salen": 10,
+          "salen_s": 0.5,
+          "estudiantes_instituto": 16,
+          "vecinos": 8,
+          "personajes": true,
+          "bus": true,
+          "bus_s": 5.8,
+          "suben": 6,
+          "semilla": 1,
+          "milpas": 0.8,
+          "cercos": true,
+          "ropa_tendida": true,
+          "tienda": true,
+          "bus_tamano": 1.4,
+          "bus_color": "acento"
+        },
+        {
+          "id": "joven-a",
+          "tipo": "actor",
+          "objeto": "estudiante",
+          "camino": "aldea.vereda",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "15%",
+              "vel_kmh": 4
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "joven-b",
+          "tipo": "actor",
+          "objeto": "nino",
+          "camino": "aldea.vereda",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "8%",
+              "vel_kmh": 4
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "campesino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "aldea.aldea",
+          "lado_m": 4,
+          "rumbo": 40,
+          "pose": "rastrillar",
+          "tamano": 1.6
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "aldea.escuela",
+          "lado_m": -5,
+          "rumbo": 200,
+          "pose": "hablar",
+          "tamano": 1.2
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "junto_a": "joven-a",
+          "lado_m": 1.2
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "junto_a": "campesino",
+          "lado_m": 1.5
+        },
+        {
+          "id": "maestra",
+          "tipo": "actor",
+          "objeto": "maestra",
+          "lugar": "aldea.escuela",
+          "lado_m": 3,
+          "rumbo": 160,
+          "pose": "atender",
+          "tamano": 1.4
+        },
+        {
+          "id": "tendero",
+          "tipo": "actor",
+          "objeto": "comerciante",
+          "lugar": "aldea.tienda",
+          "lado_m": 2,
+          "rumbo": 180,
+          "pose": "atender",
+          "tamano": 1.4
+        }
+      ],
+      "escena": {
+        "que_pasa": "jóvenes que terminaron la primaria en la escuela de su aldea salen por el camino: el instituto de nivel medio queda en la cabecera, al otro lado de la loma, y para llegar hay que pagar transporte",
+        "quien": "jóvenes con mochila que salen de la primaria, vecinos de la aldea, el piloto del bus y estudiantes en el patio del instituto",
+        "con_que": "mochilas, un bus de pasajeros que sube el camino de tierra, la escuela primaria de la aldea y el instituto de la cabecera",
+        "se_mueve": "los jóvenes salen de la escuela y caminan a la orilla del camino; el bus sube la loma y para junto a ellos; en la cabecera, el patio del instituto con estudiantes",
+        "sostiene": [
+          {
+            "que": "el instituto en la cabecera, lejos de la aldea; salir cuesta transporte",
+            "hecho": "visual-aldea-h01"
+          },
+          {
+            "que": "la aldea con escuela primaria y sin básico; los jóvenes salen en vehículo",
+            "hecho": "visual-aldea-h02"
+          },
+          {
+            "que": "caminar por el cerro y subir a un bus de pasajeros",
+            "hecho": "visual-aldea-h03"
+          },
+          {
+            "que": "casas de block, alguna de adobe",
+            "hecho": "visual-aldea-h04"
+          },
+          {
+            "que": "la escuela primaria rural",
+            "hecho": "visual-aldea-h05"
+          },
+          {
+            "que": "ningún instituto nuevo dentro de la aldea",
+            "hecho": "visual-aldea-h06"
+          },
+          {
+            "que": "el aspecto del instituto de la cabecera, el uniforme y la forma del camino",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema de una aldea cualquiera del área rural: no es un lugar real ni dice cuántos kilómetros hay; muestra el mecanismo que describen Mineduc y DIGEDUCA (el instituto en la cabecera)."
+      },
+      "notas": "Esquema: aldea, escuela, parada, loma, cabecera e instituto genéricos; ninguna distancia ni horario en pantalla."
+    }
+  },
+  "pie": "Fuente: Mineduc, tasa neta de escolaridad 2025; INE, Encovi · Límites: geoBoundaries · Relieve: Mapzen · Lugares: © OpenStreetMap",
+  "gancho": {
+    "id": "g1",
+    "familia": "revelacion",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, Huehuetenango es donde menor parte de los jóvenes estudia el básico. Ahí, el 31.11 % de los jóvenes en edad de básicos está inscrito; en el país entero, el 55.29 %. Por debajo del país quedan Petén y las Verapaces, casi todo el altiplano y parte del oriente. Arriba están el departamento de Guatemala, con 86.25 %; Sacatepéquez, con 71.97, y El Progreso, con 71.47. Les siguen Escuintla y Santa Rosa, Quetzaltenango, Retalhuleu y Jutiapa. Guatemala, Sacatepéquez y Escuintla son también los de menos pobreza en la Encovi 2023. En el otro extremo, Huehuetenango, con 31.11 %; Quiché, con 33.12, y Totonicapán, con 37.24. Debajo siguen Alta Verapaz y Chiquimula, Baja Verapaz, Jalapa y Petén. Alta Verapaz tiene además la pobreza más alta, el 90.3 %; Quiché, el 86.4 %. En el campo, el instituto suele quedar en la cabecera, no en la aldea. Salir de la comunidad para estudiar cuesta transporte. La ministra de Educación, Anabella Giracca, lo dijo así: miles terminan la primaria y se topan con una pared. En tu municipio, ¿el instituto queda en tu comunidad o en la cabecera?",
+  "segundo_golpe_alt": "¿Y el resto del país, qué tan lejos queda de Huehuetenango?",
+  "no_afirmar": [
+    "Ninguna distancia en kilómetros ni tiempo de viaje entre aldea y cabecera: no hay cifra verificada; el camino es ilustrativo.",
+    "Ningún costo del pasaje ni frecuencia diaria del viaje.",
+    "No dibujar los institutos de 2026 como ya construidos en la aldea: están habilitados por el Mineduc (rz-c12), no se dibujan edificios nuevos.",
+    "No mostrar cuántos jóvenes se quedan sin seguir estudiando en la escena: la proporción de los que suben al bus es ilustrativa y no se rotula.",
+    "Ninguna causa deducida del mapa: solo las razones de rz-h09 (arriba) y rz-h01, rz-h02, rz-h04, rz-h08, rz-h16 (abajo).",
+    "No poner cifra exacta de pobreza a Escuintla, Huehuetenango ni Baja Verapaz (las fuentes dan «menos de 40 %» y «más de 80 %»).",
+    "No usar trajes de un pueblo concreto en la aldea: es genérica.",
+    "No mezclar la tasa neta 2024 preliminar (cs-c26, 53.5 %) con la de 2025: el mapa y la voz usan 2025.",
+    "Kilómetros, minutos o costo del viaje aldea–cabecera",
+    "Un instituto ya existente dentro de la aldea",
+    "Hora de salida u horario de clases",
+    "Trajes, idioma o rótulos de un pueblo concreto",
+    "Peligros del camino como imagen",
+    "Que el bus sea escolar o gratuito",
+    "Cómo se ve por fuera el instituto de la cabecera (genérico)",
+    "El número de institutos nuevos de Quiché (en disputa)"
+  ],
+  "aviso": "Esquema · aldea genérica",
+  "caption": {
+    "palabra_clave": "ciclo básico",
+    "tiktok": "Ciclo básico por departamento: en Huehuetenango solo el 31.11 % de los jóvenes en edad de básicos está inscrito; en el país, el 55.29 % (tasa neta de escolaridad, Mineduc, 2025). Arriba, Guatemala con 86.25 %. En tu municipio, ¿el instituto queda en tu comunidad o en la cabecera? #Guatemala #educacion #CicloBasico #Huehuetenango #Mineduc",
+    "instagram": "El ciclo básico, departamento por departamento.\n\nHuehuetenango: 31.11 %. Quiché: 33.12 %. Totonicapán: 37.24 %. En el otro extremo, Guatemala: 86.25 %. El país: 55.29 % (tasa neta de escolaridad, Mineduc, 2025).\n\nEn el campo, el instituto suele quedar en la cabecera, no en la aldea.\n\nEn tu municipio, ¿el instituto queda en tu comunidad o en la cabecera?\n\n#Guatemala #educacion #CicloBasico #Huehuetenango #Mineduc",
+    "facebook": "¿Cuántos jóvenes en edad de básicos están inscritos en tu departamento? En Huehuetenango, el 31.11 %; en Guatemala, el 86.25 %; en el país, el 55.29 % (tasa neta de escolaridad, Mineduc, 2025).\n\nEn tu municipio, ¿el instituto queda en tu comunidad o en la cabecera?\n\n#Guatemala #educacion #CicloBasico #Huehuetenango #Mineduc",
+    "shorts": "Ciclo básico en Guatemala: Huehuetenango, el más bajo con 31.11 %\nTasa neta de escolaridad del ciclo básico por departamento (Mineduc, 2025). El país: 55.29 %. En tu municipio, ¿el instituto queda en tu comunidad o en la cabecera? #Guatemala #educacion #CicloBasico #Huehuetenango #Mineduc #Shorts"
+  },
+  "palabra_clave": "ciclo básico",
+  "ajustes": [
+    {
+      "fecha": "2026-12-15",
+      "escena": 1,
+      "elemento": "titular",
+      "antes": {
+        "hasta": null
+      },
+      "cambios": {
+        "hasta": 2
+      },
+      "quita": [],
+      "por": "margen de lectura del titular"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": null
+      },
+      "cambios": {
+        "acercar": 0.6
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 9,
+      "quita": [],
+      "por": "3C11 crítico escena 9: parada y aldea llena",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "aldea.escuela",
+        "dist_m": 120,
+        "azimut": -55,
+        "elevacion": 22
+      },
+      "cambios": {
+        "mira": "aldea.parada",
+        "dist_m": 120,
+        "azimut": -40,
+        "elevacion": 22
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 crítico escena 9: parada y aldea llena",
+      "elemento": "mundos.aldea.aldea",
+      "antes": {
+        "casas": 24,
+        "vecinos": 6,
+        "estudiantes_salen": 6,
+        "suben": 4
+      },
+      "cambios": {
+        "casas": 40,
+        "vecinos": 12,
+        "estudiantes_salen": 10,
+        "suben": 6
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer aldea: bus y jóvenes de cerca, menos prado, parada señalada",
+      "elemento": "mundos.aldea.aldea",
+      "antes": {
+        "distancia_m": 600
+      },
+      "cambios": {
+        "distancia_m": 380
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer aldea: bus y jóvenes de cerca, menos prado, parada señalada",
+      "elemento": "mundos.aldea.joven-a",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer aldea: bus y jóvenes de cerca, menos prado, parada señalada",
+      "elemento": "mundos.aldea.joven-b",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer aldea: bus y jóvenes de cerca, menos prado, parada señalada",
+      "elemento": "mundos.aldea.campesino",
+      "antes": {
+        "tamano": 1.2
+      },
+      "cambios": {
+        "tamano": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer aldea: bus y jóvenes de cerca, menos prado, parada señalada",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 640
+      },
+      "cambios": {
+        "dist_m": 500
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer aldea: bus y jóvenes de cerca, menos prado, parada señalada",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 600
+      },
+      "cambios": {
+        "dist_m": 460
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer aldea: bus y jóvenes de cerca, menos prado, parada señalada",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 620
+      },
+      "cambios": {
+        "dist_m": 480
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer aldea: bus y jóvenes de cerca, menos prado, parada señalada",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 450
+      },
+      "cambios": {
+        "dist_m": 140
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer aldea: bus y jóvenes de cerca, menos prado, parada señalada",
+      "elemento": "marcas:0",
+      "antes": null,
+      "cambios": {
+        "dice": "cuesta transporte",
+        "lugar": "aldea.parada",
+        "texto": "Parada",
+        "alto": 30,
+        "dura": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer aldea: bus y jóvenes de cerca, menos prado, parada señalada",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "tipo": "flecha",
+        "dice": "Salir de la comunidad",
+        "de": "aldea.parada",
+        "a": "aldea.instituto",
+        "texto": "Al instituto"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer aldea: bus y jóvenes de cerca, menos prado, parada señalada",
+      "elemento": "anotaciones:1",
+      "antes": null,
+      "cambios": {
+        "tipo": "foco",
+        "dice": "para estudiar",
+        "sobre": "aldea.parada",
+        "radio_m": 25
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer aldea: bus y jóvenes de cerca, menos prado, parada señalada",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "tipo": "foco",
+        "dice": "el instituto",
+        "sobre": "aldea.instituto",
+        "radio_m": 60
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 10,
+      "quita": [],
+      "por": "C3D25: la escuela señalada",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "tipo": "foco",
+        "dice": "Anabella Giracca",
+        "hasta_dice": "miles terminan",
+        "sobre": "aldea.escuela",
+        "radio_m": 30
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 3,
+      "quita": [],
+      "por": "3C9 crítico: rotular regiones",
+      "elemento": "marcas:0",
+      "antes": null,
+      "cambios": {
+        "dice": "Petén",
+        "lugar": "mapa.gt17",
+        "texto": "Petén",
+        "alto": 40,
+        "dura": 1.4
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 3,
+      "quita": [],
+      "por": "3C9 crítico: rotular regiones",
+      "elemento": "marcas:1",
+      "antes": null,
+      "cambios": {
+        "dice": "las Verapaces",
+        "lugar": "mapa.gt16",
+        "texto": "Las Verapaces",
+        "alto": 110,
+        "dura": 1.4
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 3,
+      "quita": [],
+      "por": "3C9 crítico: rotular regiones",
+      "elemento": "marcas:2",
+      "antes": null,
+      "cambios": {
+        "dice": "casi todo el altiplano",
+        "lugar": "mapa.gt13",
+        "texto": "Altiplano",
+        "alto": 40,
+        "dura": 1.4
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 7,
+      "quita": [
+        "hasta_dice"
+      ],
+      "por": "3C14 crítico: margen a la cifra 90.3 %",
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": null,
+        "hasta_dice": "86.4"
+      },
+      "cambios": {
+        "dura": 3.0
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 11,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "En Huehuetenango, la mayoría de jóvenes en edad de básicos no estudia el básico.",
+        "final": "En Huehuetenango, la mayoría de jóvenes en edad de básicos no estudia el básico."
+      },
+      "cambios": {
+        "texto": "En tu municipio, ¿el instituto queda en tu comunidad o en la cabecera?",
+        "final": "En tu municipio, ¿el instituto queda en tu comunidad o en la cabecera?"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": null,
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Ciclo básico por departamento: en Huehuetenango solo el 31.11 % de los jóvenes en edad de básicos está inscrito; en el país, el 55.29 % (Mineduc, 2025). Arriba, Guatemala con 86.25 %. #Guatemala #educacion #CicloBasico #Huehuetenango #Mineduc",
+        "instagram": "El ciclo básico, departamento por departamento.\n\nHuehuetenango: 31.11 %. Quiché: 33.12 %. Totonicapán: 37.24 %. En el otro extremo, Guatemala: 86.25 %. El país: 55.29 % (tasa neta de escolaridad, Mineduc, 2025).\n\nEn el campo, el instituto suele quedar en la cabecera, no en la aldea.\n\n#Guatemala #educacion #CicloBasico #Huehuetenango #Mineduc",
+        "facebook": "¿Cuántos jóvenes en edad de básicos están inscritos en tu departamento? En Huehuetenango, el 31.11 %; en Guatemala, el 86.25 %; en el país, el 55.29 % (Mineduc, Anuario 2025).\n\n#Guatemala #educacion #CicloBasico #Huehuetenango #Mineduc",
+        "shorts": "Ciclo básico en Guatemala: Huehuetenango, el más bajo con 31.11 %\nTasa neta de escolaridad del ciclo básico por departamento (Mineduc, 2025). El país: 55.29 %. #Guatemala #educacion #CicloBasico #Huehuetenango #Mineduc #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Ciclo básico por departamento: en Huehuetenango solo el 31.11 % de los jóvenes en edad de básicos está inscrito; en el país, el 55.29 % (tasa neta de escolaridad, Mineduc, 2025). Arriba, Guatemala con 86.25 %. En tu municipio, ¿el instituto queda en tu comunidad o en la cabecera? #Guatemala #educacion #CicloBasico #Huehuetenango #Mineduc",
+        "instagram": "El ciclo básico, departamento por departamento.\n\nHuehuetenango: 31.11 %. Quiché: 33.12 %. Totonicapán: 37.24 %. En el otro extremo, Guatemala: 86.25 %. El país: 55.29 % (tasa neta de escolaridad, Mineduc, 2025).\n\nEn el campo, el instituto suele quedar en la cabecera, no en la aldea.\n\nEn tu municipio, ¿el instituto queda en tu comunidad o en la cabecera?\n\n#Guatemala #educacion #CicloBasico #Huehuetenango #Mineduc",
+        "facebook": "¿Cuántos jóvenes en edad de básicos están inscritos en tu departamento? En Huehuetenango, el 31.11 %; en Guatemala, el 86.25 %; en el país, el 55.29 % (tasa neta de escolaridad, Mineduc, 2025).\n\nEn tu municipio, ¿el instituto queda en tu comunidad o en la cabecera?\n\n#Guatemala #educacion #CicloBasico #Huehuetenango #Mineduc",
+        "shorts": "Ciclo básico en Guatemala: Huehuetenango, el más bajo con 31.11 %\nTasa neta de escolaridad del ciclo básico por departamento (Mineduc, 2025). El país: 55.29 %. En tu municipio, ¿el instituto queda en tu comunidad o en la cabecera? #Guatemala #educacion #CicloBasico #Huehuetenango #Mineduc #Shorts"
+      },
+      "quita": [],
+      "por": "m495: captions terminan con el cierre elegido c3"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 1,
+      "elemento": "voz",
+      "antes": {
+        "frase": "donde menos jóvenes estudian el básico"
+      },
+      "cambios": {
+        "frase": "donde menor parte de los jóvenes estudia el básico"
+      },
+      "anclas": [],
+      "quita": [],
+      "por": "3C12 aprobado por el usuario: la tasa no es un conteo"
+    }
+  ],
+  "portada_encuadre": {
+    "acercar": 0.6
+  },
+  "portada_t": "evento",
+  "cierre_elegido": {
+    "id": "c3",
+    "por": "usuario"
+  },
+  "id": "video3d-cobertura-secundaria-por-departamento",
+  "slug": "cobertura-secundaria-por-departamento",
+  "tema": "Cobertura de secundaria (nivel medio) por departamento",
+  "fecha": "2026-12-15",
+  "paleta": "jacaranda",
+  "musica": "jacaranda-1",
+  "desde": null,
+  "modo": "relieve",
+  "motor": "three",
+  "duracion_s": 97.2,
+  "creditos_voz": 696
+}

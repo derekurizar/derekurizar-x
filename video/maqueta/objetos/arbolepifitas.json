@@ -1,0 +1,74 @@
+{
+ "tipo": "arbolepifitas",
+ "clase": "objeto",
+ "cuando": "árbol de bosque nuboso en primer plano: tronco con musgo, ramas con bromelias, orquídeas y helechos, barbas de musgo que se mecen",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 14,
+  "ancho_m": 14,
+  "alto_m": 13.5
+ },
+ "poses": [
+  "mecer",
+  "quieto",
+  "gotear"
+ ],
+ "variantes": "variante del actor = el verde de la copa: 0 verde pleno, 1 oscuro y frío, 2 más claro y amarillento; la forma de la copa y la carga de epífitas van en pose_param (forma, epifitas)",
+ "ejemplo": {
+  "objeto": "arbolepifitas"
+ },
+ "camara_prueba": {
+  "azimut": 25,
+  "elevacion": 12,
+  "dist": 34
+ },
+ "uso": {
+  "id": "arbol-nuboso",
+  "tipo": "actor",
+  "objeto": "arbolepifitas",
+  "lugar": "claro",
+  "rumbo": 0,
+  "tamano": 1,
+  "variante": 0,
+  "pose": "gotear",
+  "pose_param": {
+   "pila": 3,
+   "carga": 1
+  }
+ },
+ "pose_param": {
+  "pila": "la FORMA de la copa (va en `pila` porque el validador de pose_param no acepta otra clave): 1 parasol (ramas largas y planas, copa ancha, 8.6 m de fuste), 2 alta (fuste de 11 m, ramas que suben, copa en pisos), 3 vieja (tronco grueso y bajo, brazos largos y horizontales, copa rala: la más cargada). Sin él, una por la semilla del actor",
+  "carga": "cuánta carga de epífitas se ve, 0–1 (sin él, la de su forma: parasol 0.75, alta 0.6, vieja 1). Con 0 quedan un tercio de las epífitas y pocas barbas; > 0.35 suma el segundo piso; > 0.7, el tercero; las barbas, en proporción",
+  "quieto": "1 = inmóvil (igual que la pose «quieto»)",
+  "nota": "actor quieto (lugar + rumbo). De cerca (10–40 m), tamano 1; como fondo de un bosque (60–200 m), tamano 1–1.5 y varios actores con forma y variante distintas. La pose «quieto» lo deja inmóvil (para una toma congelada); «mecer» mece las barbas y apenas la copa. Pose «gotear» = «mecer» con gotas de neblina que se forman en la punta de 8 barbas y caen (lluvia horizontal, visual-nuboso-h02)"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "tronco con contrafuertes, más verde de musgo abajo, con matas de musgo pegadas",
+  "ramas casi horizontales con su horqueta y musgo en el lomo",
+  "rosetas tipo bromelia (sin especie) sentadas en las ramas, el centro más cálido",
+  "orquídeas sin especie: hojas en cinta que caen y una vara arqueada de flores pálidas",
+  "helechos chicos en las ramas y al pie del tronco",
+  "barbas de musgo colgante bajo las ramas, cada una de varias hebras",
+  "copa en grumos planos en la punta de cada rama, con su cara de abajo en sombra",
+  "gotas de neblina que caen de las barbas (pose «gotear»)"
+ ],
+ "animado": "las barbas se mecen (≈ 4°, cada una a su ritmo, con una racha que recorre el árbol); la copa apenas (≈ 0.8°); las gotas se forman y caen con la pose «gotear»; «quieto» detiene todo",
+ "gente": false,
+ "distancia_m": [
+  8,
+  200
+ ],
+ "caja_m": [
+  14,
+  14,
+  13.5
+ ]
+}

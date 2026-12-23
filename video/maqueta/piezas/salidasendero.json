@@ -1,0 +1,161 @@
+{
+ "tipo": "salidasendero",
+ "clase": "pieza",
+ "cuando": "salida del sendero a un volcán genérico: parqueo con furgones, toldo y mesa de registro, letrero en blanco, guías y grupos con mochila; milpa, bosque y cono",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el medio del parqueo (un lugar del mundo, o [x, y] en metros en un esquema): el toldo queda a 10 m a la derecha (v −13…−7), el inicio del sendero y el letrero a 12–14 m hacia `rumbo`, la milpa desde 19 m a cada lado y el cono a 1.5 km hacia `rumbo`"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde sube el sendero, del parqueo al volcán (grados; 0 = este, 90 = norte). Para ver el toldo y la mesa con el cono detrás: mira = <id>.toldo, azimut = rumbo − 110, elevación 8–18°, dist_m 25–70; todo el lugar con el sendero que sube: mira = <id>.inicio, azimut = rumbo − 90, elevación 20–35°, dist_m 120–260"
+  },
+  "furgones": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "cuántos furgones (objeto furgon: genéricos, sin logos ni librea) quedan estacionados de trompa en el parqueo; ilustra, no cuenta"
+  },
+  "sin_furgones": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true = el parqueo vacío (para que la historia ponga sus propios vehículos con actores)"
+  },
+  "grupos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "corros que esperan en la plaza de tierra: cada uno, un guía (ropa genérica, sin traje de ningún pueblo) que habla y 3–6 personas con mochila; alguno sentado sobre su mochila; ilustra, no cuenta ni dice cuánta gente sube"
+  },
+  "caminantes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 5,
+   "descripcion": "una fila (su guía adelante) que sube por el sendero entre las milpas y se pierde a 150 m; de noche, cada uno con su lámpara de cabeza"
+  },
+  "registro": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "la fase «registro» sin evento: > 0 = un guía revisa la lista de pie tras la mesa y otro, sentado, firma, y la lista se aviva en el acento; 0 = los dos de pie junto a la mesa. Con un evento `fase` (pieza, nombre: registro) manda la fase"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente con personajes de la biblioteca: los que suben, universitario, universitaria, migrante_joven y joven_urbano (ropa genérica con mochila); los guías, vecino_urbano y vecina_urbana; false = `persona`"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: parcelas de milpa, árboles, piedras, gente de cada corro y color de los furgones"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "furgon",
+  "universitario",
+  "universitaria",
+  "migrante_joven",
+  "joven_urbano",
+  "vecino_urbano",
+  "vecina_urbana",
+  "persona"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "grupos",
+  "azimut": -95,
+  "elevacion": 13,
+  "dist": 46
+ },
+ "ejemplo": {
+  "id": "salida",
+  "tipo": "salidasendero",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "furgones": 3,
+  "sin_furgones": false,
+  "grupos": 3,
+  "caminantes": 5,
+  "registro": 1,
+  "personajes": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el parqueo de tierra con huellas de llanta, topes de tronco por puesto, piedras de orilla y el camino de tierra por donde llegan",
+  "0–4 furgones genéricos (objeto furgon) estacionados de trompa, sin logos ni librea",
+  "el toldo de lona sobre cuatro postes con sus vientos y su faldón",
+  "la mesa de registro con la lista (una tabla oscura: el registro que consta es digital), una cajita de brazaletes, una jarra, la hielera y bastones apoyados",
+  "el letrero en blanco con su marco y su tejadito, sin nada escrito, junto a la boca del sendero marcada con piedras, y una banca de troncos",
+  "guías y grupos con mochila que esperan en corro (personajes de la biblioteca, ropa genérica)",
+  "la fila de caminantes que sube por el sendero entre las milpas",
+  "las milpas por parcelas (milpa alta con espiga, milpa nueva y rastrojo) con sus veredas y el cerco de postes y alambre",
+  "el bosque genérico que sube por la falda, raleando cuesta arriba",
+  "el cono quieto al fondo, con su cráter, la ceniza de arriba con cárcavas, y el sendero que lo sube en zigzag (sin humo, ceniza en el aire ni flujo: nada de eso pasa)",
+  "de noche: el foco del toldo con su charco de luz, la lona encendida por dentro, las luces de los furgones y las lámparas de cabeza de los que suben"
+ ],
+ "animado": "la fila de caminantes sube por el sendero y se pierde entre la milpa alta (vuelve a salir del inicio); los guías de cada corro hablan y gesticulan, la gente cambia de pie y conversa; con la fase «registro» un guía revisa la lista inclinado sobre la mesa, el otro firma sentado y la lista late en el acento; todo función pura de t",
+ "gente": true,
+ "poses": [
+  "de_pie",
+  "hablar",
+  "gesticular",
+  "sentado",
+  "caminar",
+  "clasificar",
+  "sentado_escribir"
+ ],
+ "distancia_m": [
+  15,
+  300
+ ],
+ "caja_m": [
+  2290,
+  1400,
+  650
+ ],
+ "notas": "Genérica: ningún volcán, operador, agencia, institución ni persona real; sin logos, rótulos con texto, barreras, policías ni cierre (nada verificado). La forma del punto de salida (parqueo, toldo, letrero) y los vehículos no están descritos por ninguna fuente: es ilustrativa. El registro es una tabla oscura (el que consta es digital, con brazalete), nunca papel. Sin basura dibujada. El cono no humea: solo está."
+}

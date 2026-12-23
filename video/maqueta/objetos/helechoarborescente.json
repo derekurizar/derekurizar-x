@@ -1,0 +1,73 @@
+{
+ "tipo": "helechoarborescente",
+ "clase": "objeto",
+ "cuando": "helecho arborescente suelto (los «chipes»): tronco fibroso de 3–6 m y corona de frondas arqueadas que se mecen; el bosque nuboso de cerca",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 6.4,
+  "ancho_m": 6.4,
+  "alto_m": 6.6
+ },
+ "poses": [
+  "mecer",
+  "quieto"
+ ],
+ "variantes": "variante del actor = el verde de las frondas: 0 fresco, 1 más oscuro (sombra del bosque), 2 algo amarillento; la forma (alto y pila de frondas) va en pose_param o sale de la semilla del id",
+ "ejemplo": {
+  "objeto": "helechoarborescente"
+ },
+ "camara_prueba": {
+  "azimut": 20,
+  "elevacion": 10,
+  "dist": 16
+ },
+ "uso": {
+  "id": "chipe-1",
+  "tipo": "actor",
+  "objeto": "helechoarborescente",
+  "lugar": "ladera",
+  "rumbo": 0,
+  "tamano": 1,
+  "variante": 0,
+  "pose": "mecer",
+  "pose_param": {
+   "alto": 4.5,
+   "pila": 14,
+   "alcance": 0.5
+  }
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "tronco delgado y fibroso de 3 a 6 m, ensanchado al pie por el manto de raíces adventicias",
+  "cicatrices de las hojas en espiral a lo largo del tronco y manchas de musgo",
+  "corona de 8 a 16 frondas de 2.5–3.3 m que suben, se abren casi horizontales y dejan caer la punta",
+  "pinnas en peine a los dos lados del raquis, más cortas hacia la base y la punta; el estípite pardo y escamoso",
+  "báculos (frondas nuevas enrolladas) en el centro de la corona",
+  "falda de frondas secas que cuelgan bajo la corona"
+ ],
+ "animado": "pose «mecer» (defecto): ráfagas de viento de un rumbo fijo; las frondas que lo reciben se levantan, las de sotavento caen, la mitad de afuera de cada fronda se dobla y se tuerce aparte (la punta flamea); la corona y el tronco, apenas. «quieto»: sin viento",
+ "gente": false,
+ "distancia_m": [
+  4,
+  80
+ ],
+ "caja_m": [
+  6.4,
+  6.4,
+  6.6
+ ],
+ "pose_param": {
+  "alto": "el tronco hasta la corona: 3–6 m (sin él, 3.4–5.6 por la semilla del id); no se escribe en pantalla",
+  "pila": "cuántas frondas: 8–16 (sin él, 11–15 por la semilla)",
+  "alcance": "fuerza del viento en «mecer»: 0–1 (defecto 0.5); 0 = quieto",
+  "periodo": "segundos de un vaivén de las frondas: 2–12 (defecto 5.2); las ráfagas van aparte",
+  "nota": "actor quieto: lugar (+ rumbo, que solo gira la corona). Origen en el suelo al pie del tronco; el tronco se inclina 2–5° por la semilla. De cerca (4–20 m) tamano 1; varios en una ladera, un actor por helecho con ids distintos (cada uno sale con su altura, su número de frondas y su desfase de viento)"
+ }
+}

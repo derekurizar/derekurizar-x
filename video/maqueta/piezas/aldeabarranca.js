@@ -20,6 +20,11 @@
 //   más cercana de las tres que bajan a la barranca, la suben en sentido contrario (lejos del cauce y del puente) hacia la
 //   loma del sur y se quedan de pie mirando hacia la barranca. Nadie se acerca al lodo. Su flota va sin `pieza` para que
 //   el `ocultar` del lahar (los vehículos cerca del puente) no los borre: se ven irse. Seek puro (todo sale de t).
+// - EL VOLCÁN (2026-12-11): `volcan_rumbo`/`volcan_dist_m` mueven el cono (el recuadro crece para que quepa entero);
+//   `volcan_activo: false` lo deja dormido: oscuro y quieto, sin ceniza, bosque de pino arriba y latifoliadas abajo hasta
+//   cerca del borde del cráter. `ventanas` (0–1) enciende más ventanas y más fuerte; > 0.5 suma faroles en las calles con
+//   su charco de luz y deja a los vecinos afuera de noche. `tamano_gente` agranda a los vecinos para leerlos de lejos y
+//   `personajes` los toma de la biblioteca (kit gente).
 // La pieza PUBLICA su relieve, sus lugares y los caminos «<id>.cauce» y «<id>.carretera» (aldeabarranca.py). Sin colores
 // escritos (ctx.tonos, ctx.COL); sin texto ni marcas.
 (function (MAQ) {
@@ -29,11 +34,15 @@
   const lisoF = (a, b, x) => { const v = Math.min(1, Math.max(0, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
   const fase = (s) => ((s * 0.6180339887) % 1) * TAU;
   // la cuenta del terreno (espejo de aldeabarranca.py → Geo)
-  const geo = (W, ph) => {
+  // cono: [u, v] del cono si volcan_rumbo / volcan_dist_m lo movieron (sin él, el de siempre y el recuadro de siempre)
+  const geo = (W, ph, cono) => {
     const VB0 = 95 + W / 2;
+    const us = cono ? cono[0] : US, vs = cono ? cono[1] : VS;
+    const ua = cono ? Math.min(UA, us - RB - 40) : UA, ub = cono ? Math.max(UB, us + RB + 40) : UB;
+    const va0 = cono ? Math.min(VA, vs - RB - 40) : VA, vb0 = cono ? Math.max(VB, vs + RB + 40) : VB;
     const plain = (u) => Z0 + 8 * lisoF(-200, 500, u);
     const cone = (u, v) => {
-      const du = u - US, dv = v - VS, r = Math.hypot(du, dv), x = r / RB;
+      const du = u - us, dv = v - vs, r = Math.hypot(du, dv), x = r / RB;
       if (x >= 1) return 0;
       const th = Math.atan2(dv, -du);
       let h = HS * Math.pow(1 - x, 1.45);
@@ -44,7 +53,7 @@
     };
     const loma = (u, v) => 26 * Math.exp(-Math.pow((v + 330) / 120, 2)) * (0.75 + 0.25 * Math.sin(u / 170 + ph)) * (1 - lisoF(500, 900, u));
     const base = (u, v) => plain(u) + cone(u, v) + loma(u, v);
-    const fade = (u, v) => lisoF(UA - FD, UA, u) * lisoF(UB + FD, UB, u) * lisoF(VA - FD, VA, v) * lisoF(VB + FD, VB, v);
+    const fade = (u, v) => lisoF(ua - FD, ua, u) * lisoF(ub + FD, ub, u) * lisoF(va0 - FD, va0, v) * lisoF(vb0 + FD, vb0, v);
     const va = (u) => VB0 + 30 * Math.sin(u / 210 + ph) - 150 * lisoF(350, UTOP, u);
     const hw = (u) => W / 2 * (0.18 + 0.82 * (1 - lisoF(150, UTOP, u))) * (1 + 0.12 * Math.sin(u / 90 + 2 * ph));
     const floor = (u) => { const b = base(u, va(u)), flp = 3 + 6 * lisoF(-600, 500, u);
@@ -58,7 +67,7 @@
     const hb = hw(ur(vb)), v0 = vb - hb * 1.25 - 6, v1 = vb + hb * 1.25 + 6;
     const ha = vis(ur(v0), v0) + 0.12, hbb = vis(ur(v1), v1) + 0.12;
     const hroad = (v) => (v >= v0 && v <= v1 ? ha + (hbb - ha) * (v - v0) / (v1 - v0) : vis(ur(v), v) + 0.12);
-    return { VB0, base, fade, va, hw, floor, mOf, alto, vis, ur, vb, v0, v1, hroad, cone, loma };
+    return { VB0, base, fade, va, hw, floor, mOf, alto, vis, ur, vb, v0, v1, hroad, cone, loma, US: us, VS: vs, UA: ua, UB: ub, VA: va0, VB: vb0 };
   };
 
   // m365: MAQ.ALDEA = {geo(W, ph) (la cuenta del terreno, espejo de aldeabarranca.py), constantes, piezas: {id: {G (el
@@ -85,6 +94,11 @@
       const cCeniza = lin(COL.tierra_alta).lerp(tonos.asfalto, 0.55).multiplyScalar(oscuro ? 1.05 : 0.78);
       const cZacate = cPasto.clone().lerp(lin(COL.tierra_alta), 0.4).multiplyScalar(0.95);
       const cPino = tonos.verde.clone().lerp(tonos.campo2, 0.3).multiplyScalar(dia ? 0.6 : oscuro ? 1.0 : 0.75);
+      // el volcán dormido: bosque oscuro y quieto, roca oscura con zacate en el borde del cráter (sin ceniza)
+      const cDormPino = tonos.verde.clone().lerp(tonos.campo2, 0.35).lerp(tonos.asfalto, 0.25).multiplyScalar(dia ? 0.5 : oscuro ? 0.85 : 0.62);
+      const cDormBosque = tonos.verde.clone().lerp(tonos.campo2, 0.5).lerp(tonos.asfalto, 0.12).multiplyScalar(dia ? 0.62 : oscuro ? 0.92 : 0.72);
+      const cDormRoca = tonos.asfalto.clone().lerp(tonos.muro, 0.25).lerp(lin(COL.tierra_media), 0.2).multiplyScalar(oscuro ? 0.9 : 0.58);
+      const cDormZac = tonos.campo2.clone().lerp(lin(COL.tierra_alta), 0.3).lerp(tonos.asfalto, 0.25).multiplyScalar(oscuro ? 0.9 : 0.66);
       const cCopa = tonos.verde.clone().lerp(tonos.campo2, 0.12).multiplyScalar(oscuro ? 1.5 : dia ? 0.85 : 0.95);
       const cCafe = tonos.bien.clone().lerp(tonos.verde, 0.55).multiplyScalar(oscuro ? 0.75 : dia ? 0.48 : 0.6);
       const cCafeSuelo = cTierra.clone().lerp(tonos.campo2, 0.35).multiplyScalar(0.78);
@@ -165,7 +179,10 @@
       const sRGB = "vec3 srgb(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(0.41666)) - 0.055, step(0.0031308, c)); }";
 
       return piezas.map((p, np) => {
-        const K = p.tamano, M = metros(1) * K, ph = fase(p.semilla), G = geo(clamp(p.ancho_barranca_m, 20, 200), ph);
+        const K = p.tamano, M = metros(1) * K, ph = fase(p.semilla), G = geo(clamp(p.ancho_barranca_m, 20, 200), ph, p.cono || null);
+        // el volcán dormido (volcan_activo: false): sin ceniza ni roca suelta arriba, bosque hasta cerca de la cumbre, tonos oscuros
+        const activo = p.volcan_activo !== false, VEN = clamp(p.ventanas === undefined || p.ventanas === null ? 0.5 : +p.ventanas, 0, 1);
+        const kVen = VEN / 0.5, TG = clamp(+p.tamano_gente || 1, 1, 6);
         const r = p.rumbo * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
         const sem = p.semilla * 7919 + np * 104729, hz = (i, k) => hash(i + sem, k);
         const W2 = (u, v) => [p.x + (u * ux - v * uy) * M, p.y + (u * uy + v * ux) * M];
@@ -188,8 +205,8 @@
         for (let j = 0; j <= 24; j++) cols.push(["o", j / 24]);                       // sur, ralo
         for (let j = 1; j < 24; j++) cols.push(["i", -1.5 + 3 * j / 24]);              // la barranca, densa
         for (let j = 0; j <= 22; j++) cols.push(["n", j / 22]);                       // norte, ralo
-        const Pt = [], Ct = [], VMIN = VA - FD - 40, VMAX = VB + FD + 40;
-        for (let u = UA - FD - 30; u <= UB + FD + 30; u += 12) {
+        const Pt = [], Ct = [], VMIN = G.VA - FD - 40, VMAX = G.VB + FD + 40;
+        for (let u = G.UA - FD - 30; u <= G.UB + FD + 30; u += 12) {
           const va = G.va(u), hw = G.hw(u), fila = [], filc = [];
           for (const [z, f] of cols) {
             let v;
@@ -199,9 +216,15 @@
             const m = G.mOf(u, v), h = G.alto(u, v), fl = G.floor(u) * G.fade(u, v);
             fila.push(E(u, v, h - 0.6 + (m < 0.7 ? 0.35 * (ruido(u, v, 9, 3) - 0.5) : 0)));
             const n1 = ruido(u, v, 70, 11), n2 = ruido(u, v, 14, 12);
-            const du = u - US, dv = v - VS, x = Math.hypot(du, dv) / RB;
+            const du = u - G.US, dv = v - G.VS, x = Math.hypot(du, dv) / RB;
             let c;
-            if (x < 0.13) c = cCeniza.clone().lerp(cRoca, 0.35 * n2);
+            if (!activo && x < 0.7) {
+              // dormido: el borde del cráter de roca oscura con zacate, y bosque cerrado (pino arriba, latifoliadas abajo)
+              const cB = cDormBosque.clone().lerp(cDormPino, 1 - liso(0.3, 0.55, x)).lerp(cPasto2, 0.18 * n1);
+              if (x < 0.1) c = cDormRoca.clone().lerp(cDormZac, 0.45 * n2).lerp(cDormPino, 0.35 * (1 - liso(0.0, 0.06, x)));
+              else c = cDormZac.clone().lerp(cDormRoca, 0.3 * n2).lerp(cB, liso(0.1, 0.2, x));
+              c.lerp(cPasto, liso(0.6, 0.7, x));
+            } else if (x < 0.13) c = cCeniza.clone().lerp(cRoca, 0.35 * n2);
             else if (x < 0.3) c = cZacate.clone().lerp(cCeniza, 1 - liso(0.12, 0.24, x)).lerp(cRoca, 0.25 * n2 * (1 - liso(0.2, 0.3, x)));
             else if (x < 0.7) c = cBosque.clone().lerp(cZacate, 1 - liso(0.28, 0.36, x)).lerp(cPasto2, 0.3 * n1).lerp(cPasto, liso(0.62, 0.7, x));
             else c = cPasto.clone().lerp(cPasto2, 0.5 * n1).lerp(cTierra, 0.14 * n2);
@@ -255,11 +278,13 @@
         };
         // el bosque de la falda media del cono
         let nArb = 0;
-        for (let k = 0; k < 3000 && nArb < 420; k++) {
-          const x = 0.3 + 0.42 * Math.sqrt(hz(k, 70)), th = -Math.PI + TAU * hz(k, 71);
-          const u = US - x * RB * Math.cos(th), v = VS + x * RB * Math.sin(th);
-          if (G.mOf(u, v) < 1.4 || ruido(u, v, 60, 72) < 0.35 || hz(k, 73) > 0.8) continue;
-          const al = 12 + 9 * hz(k, 74), P = Eg(u, v, 0);
+        const X0 = activo ? 0.3 : 0.11, X1 = activo ? 0.72 : 0.74, NARB = activo ? 420 : 900;
+        for (let k = 0; k < 6000 && nArb < NARB; k++) {
+          const x = X0 + (X1 - X0) * Math.sqrt(hz(k, 70)), th = -Math.PI + TAU * hz(k, 71);
+          const u = G.US - x * RB * Math.cos(th), v = G.VS + x * RB * Math.sin(th);
+          if (G.mOf(u, v) < 1.4 || ruido(u, v, 60, 72) < (activo ? 0.35 : 0.2) || hz(k, 73) > (activo ? 0.8 : 0.92)) continue;
+          if (!activo && (Math.hypot(u - AX.u, v - AX.v) < 240 || Math.abs(u - G.ur(v)) < 16)) continue;
+          const al = (12 + 9 * hz(k, 74)) * (activo ? 1 : 1.25), P = Eg(u, v, 0);
           if (x < 0.5 || hz(k, 75) < 0.3) pino(P, al, k); else frondoso(P, al * 0.9, k);
           nArb++;
         }
@@ -460,7 +485,25 @@
           linea([-38, -170], [-38, rimS(-38) - 18], 4.5, 3),
           linea([-142, -160], [-142, rimS(-142) - 18], 4, 4),
         ];
-        calles.forEach((c, i) => franja(c.pts, c.w / 2, cCalle, 0.05, i));
+        const cCalleN = noche && VEN > 0.5 ? cCalle.clone().lerp(cConc, 0.6 * (VEN - 0.5) * 2).multiplyScalar(1 + 0.9 * (VEN - 0.5)) : cCalle;
+        calles.forEach((c, i) => franja(c.pts, c.w / 2, cCalleN, 0.05, i));
+        // ventanas > 0.5: faroles en las calles de la aldea (de noche, encendidos, con su charco de luz en la tierra)
+        if (VEN > 0.5) calles.forEach((c, ic) => {
+          const paso = 30 - 12 * (VEN - 0.5);
+          let acum = 6 + 10 * hz(ic, 300), sAnt = 0;
+          for (let i = 1; i < c.pts.length; i++) {
+            const a = c.pts[i - 1], b = c.pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+            sAnt += L; if (sAnt < acum) continue; acum += paso;
+            const du = (b[0] - a[0]) / L, dv = (b[1] - a[1]) / L, lado = i % 2 ? 1 : -1, o = c.w / 2 + 0.6;
+            const u = b[0] - dv * lado * o, v = b[1] + du * lado * o;
+            const B0 = Eg(u, v, -0.2), T = Eg(u, v, 5.6), A = Eg(u + dv * lado * 1.1, v - du * lado * 1.1, 5.7);
+            tubo(solido, B0, T, 0.08 * M, 6, cMadera);
+            tubo(solido, T, A, 0.04 * M, 4, cConc.clone().multiplyScalar(0.6));
+            const Lp = Eg(u + dv * lado * 1.15, v - du * lado * 1.15, 5.55);
+            gema(noche ? focos : solido, Lp, 0.24 * M, 0.11 * M, 0.2 * M, 0, noche ? cLuz : cConc);
+            if (noche) { brillos.push([Lp[0], Lp[1] - 0.2 * M, Lp[2], 1.3]); const Pg = Eg(u + dv * lado * 1.6, v - du * lado * 1.6, 0.3); brillos.push([Pg[0], Pg[1], Pg[2], 2.4]); }
+          }
+        });
         // ---- la escuela de ladrillo (corredor y cancha), el salón comunal de block y la cisterna
         const RES = [[-6, 60, -92, -22], [-108, -72, 6, 50], [-72, -50, 22, 40]];   // [u0, u1, v0, v1] reservados
         {
@@ -474,7 +517,7 @@
           cara(muros, [B.F(-L, -Wd, H), B.F(L, -Wd, H), B.F(L, -Wd, H + 0.1), B.F(-L, -Wd, H + 0.1)], cLadrillo, neg(B.T));
           // tres aulas: puerta y dos ventanas cada una, al corredor (t = -Wd: hacia la cancha)
           for (let a = 0; a < 3; a++) {
-            const sc = -L + (2 * L) * (a + 0.5) / 3, on = noche && hz(a, 110) < 0.5;
+            const sc = -L + (2 * L) * (a + 0.5) / 3, on = noche && hz(a, 110) < 0.5 * kVen;
             vano(B, -Wd, -1, sc - 3.2, sc - 2.3, 0.45, 2.4, false);
             vano(B, -Wd, -1, sc - 1.4, sc + 0.6, 1.3, 2.5, on, true);
             vano(B, -Wd, -1, sc + 1.4, sc + 3.2, 1.3, 2.5, on, true);
@@ -500,7 +543,7 @@
           lamDos(B, L, Wd, H, 0.6, cLamina.clone().multiplyScalar(0.96));
           const on = noche;
           caja(huecos, B, -L - 0.05, -L + 0.02, -1.4, 1.4, 0.5, 3.1, cHueco);
-          for (const sc of [-5, -1.5, 2, 5.4]) for (const sg of [1, -1]) vano(B, sg * Wd, sg, sc - 0.8, sc + 0.8, 1.6, 2.8, on && hz(Math.round(sc * 3) + sg, 111) < 0.6, true);
+          for (const sc of [-5, -1.5, 2, 5.4]) for (const sg of [1, -1]) vano(B, sg * Wd, sg, sc - 0.8, sc + 0.8, 1.6, 2.8, on && hz(Math.round(sc * 3) + sg, 111) < 0.6 * kVen, true);
           if (on) brillos.push([...B.F(-L - 1.2, 0, 2.6), 1.4]);
         }
         {
@@ -570,7 +613,7 @@
                 else cara(muros, [F(sg * L, a * Wd, 0), F(sg * L, b * Wd, 0), F(sg * L, b * Wd, yT), F(sg * L, a * Wd, yT)], cc, sg > 0 ? B.S : neg(B.S));
               }
             }
-            vano(B, Wd, 1, -0.4, 0.4, 0.05, 1.9, noche && hz(k, 145) < 0.35);
+            vano(B, Wd, 1, -0.4, 0.4, 0.05, 1.9, noche && hz(k, 145) < 0.35 * kVen);
             lamTecho(B, -L - 0.4, L + 0.4, -Wd - 0.5, Wd + 0.5, Hw + 0.45, Hw - 0.35, cT);
             if (hz(k, 146) < 0.55) humos.push({ P: F(-L * 0.5, -Wd - 0.3, Hw), f: hz(k, 147) });
           } else {
@@ -581,7 +624,7 @@
             // remate de los costados bajo el techo inclinado
             for (const ss of [-L, L]) cara(muros, [F(ss, -Wd, Hw), F(ss, Wd, Hw), F(ss, Wd, Hw + 0.5), F(ss, -Wd, Hw)], cm, ss > 0 ? B.S : neg(B.S));
             cara(muros, [F(-L, Wd, Hw), F(L, Wd, Hw), F(L, Wd, Hw + 0.5), F(-L, Wd, Hw + 0.5)], cm, B.T);
-            const sD = (hz(k, 148) - 0.5) * (L - 1.0), on = noche && hz(k, 149) < 0.65;
+            const sD = (hz(k, 148) - 0.5) * (L - 1.0), on = noche && hz(k, 149) < 0.65 * kVen;
             vano(B, Wd, 1, sD - 0.45, sD + 0.45, 0.35, 2.05, false);
             const sV = sD > 0 ? sD - 1.5 : sD + 1.5;
             if (Math.abs(sV) < L - 0.5) vano(B, Wd, 1, sV - 0.5, sV + 0.5, 1.1, 1.9, on, true);
@@ -628,7 +671,7 @@
         poner(solido, { desfase: 1 }, 3);
         poner(veg, {}, 3);
         poner(huecos, { desfase: 2 }, 3);
-        const matFoc = malla.material({ desfase: 3 }); malla.poner(focos, matFoc, 4); matFoc.uniforms.uBrillo.value = noche ? 1.7 : 1;
+        const matFoc = malla.material({ desfase: 3 }); malla.poner(focos, matFoc, 4); matFoc.uniforms.uBrillo.value = noche ? 1.7 * (0.55 + 0.9 * VEN) : 1;
 
         // ================= lo que se mueve: brillos, humo (shaders con uT)
         const uPx = { value: 1 }, uT = { value: 0 };
@@ -636,9 +679,9 @@
           const g = new THREE.BufferGeometry(), pos = new Float32Array(brillos.length * 3), fa = new Float32Array(brillos.length * 2);
           brillos.forEach((b, i) => { pos.set(b.slice(0, 3), i * 3); fa[i * 2] = hz(i, 170); fa[i * 2 + 1] = b[3] || 1; });
           g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("aF", new THREE.BufferAttribute(fa, 2));
-          const matB = new THREE.ShaderMaterial({ uniforms: { uPx, uT, uTam: { value: 3.4 * M }, cA: { value: cLuz.clone() } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+          const matB = new THREE.ShaderMaterial({ uniforms: { uPx, uT, uTam: { value: 3.4 * M * (0.6 + 0.8 * VEN) }, uA: { value: 0.5 * (1 + 2 * Math.max(0, VEN - 0.5)) }, cA: { value: cLuz.clone() } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
             vertexShader: "uniform float uPx, uTam, uT; attribute vec2 aF; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(aF.y * uTam * uPx / max(1e-3, -mv.z), 1.5, 30.0); vA = 0.85 + 0.1 * sin(uT * 6.1 + aF.x * 40.0) * step(aF.y, 1.2); }",
-            fragmentShader: sRGB + "uniform vec3 cA; varying float vA; void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard; float a = 0.5 * vA * exp(-r * r * 4.5); gl_FragColor = vec4(srgb(cA) * a, a); }" });
+            fragmentShader: sRGB + "uniform vec3 cA; uniform float uA; varying float vA; void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard; float a = min(1.0, uA * vA * exp(-r * r * 4.5)); gl_FragColor = vec4(srgb(cA) * a, a); }" });
           const m = new THREE.Points(g, matB); m.frustumCulled = false; m.renderOrder = 9; scene.add(m);
         }
         if (humos.length) {
@@ -654,7 +697,7 @@
         }
 
         // ================= los vecinos: caminan por las calles, otros platican de pie (en pareja)
-        const NP = clamp(p.personas | 0, 0, 12), npv = noche ? Math.ceil(NP / 2) : NP;
+        const NP = clamp(p.personas | 0, 0, 12), npv = noche && VEN <= 0.5 ? Math.ceil(NP / 2) : NP;
         // dónde va un vecino en t (u, v, la dirección y la velocidad): parado en su charla o de ida y vuelta por su calle
         const andar = (g, t) => {
           if (g.quieto) return { u: g.qu, v: g.qv, tu: g.du, tv: g.dv, vel: 0 };
@@ -671,7 +714,7 @@
         for (let i = 0; i < npv; i++) {
           if (i % 4 >= 2) {
             const ch = charlas[Math.floor(i / 4) % charlas.length], par = i % 2 ? 1 : -1;
-            gente.push({ quieto: true, qu: ch[0] + par * 0.55, qv: ch[1] + 0.2 * par, du: -par, dv: 0.15 * (hz(i, 180) - 0.5) });
+            gente.push({ quieto: true, qu: ch[0] + par * 0.55 * TG, qv: ch[1] + 0.2 * par * TG, du: -par, dv: 0.15 * (hz(i, 180) - 0.5) });
           } else {
             const ru = rutas[i % rutas.length];
             gente.push({ ru, s0: hz(i, 181), v: 1.0 + 0.35 * hz(i, 182), sg: hz(i, 183) < 0.5 ? 1 : -1, lado: (hz(i, 184) - 0.5) * 2.4 });
@@ -694,12 +737,14 @@
             g.h.tfin = ts + (L1 + L2) / g.h.vh;
           });
         }
-        const op = { tamano: K, orden: 6, semilla: (p.semilla * 13 + np * 7) % 991,
+        const usaP = !!p.personajes && !!MAQ.GENTE;
+        const op = { tamano: K * TG, orden: 6, semilla: (p.semilla * 13 + np * 7) % 991,
           pose: (i, t) => { const g = gente[i]; if (!g) return "caminar";
             if (g.h && t >= g.h.ts) return t >= g.h.tfin ? "de_pie" : "caminar";
-            return g.quieto ? "de_pie" : "caminar"; } };
+            return g.quieto ? (usaP && i % 2 ? "hablar" : "de_pie") : "caminar"; } };
         if (T0 === null) op.pieza = p.id;                                   // sin huida, como siempre
-        const flP = gente.length ? ctx.flota("persona", gente.length, op) : null;
+        const REP = ["vecina_urbana", "vecino_urbano", "campesina", "campesino", "anciana", "anciano", "joven_urbano"];
+        const flP = !gente.length ? null : usaP ? MAQ.GENTE.flota(ctx, (j) => REP[Math.floor(hz(j, 191) * REP.length)], gente.length, op) : ctx.flota("persona", gente.length, op);
 
         // ================= los vehículos de la carretera (van y vienen; por el puente)
         const NV = clamp(p.vehiculos | 0, 0, 4), RL = [], RV = RP.filter((v) => v >= -320 && v <= G.v1 + 160);

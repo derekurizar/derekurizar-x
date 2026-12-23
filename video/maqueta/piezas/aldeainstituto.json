@@ -1,0 +1,299 @@
+{
+ "tipo": "aldeainstituto",
+ "clase": "pieza",
+ "cuando": "la secundaria lejos: aldea llena (huertos, cercos, ropa tendida, tienda junto a la parada), vereda, el bus que sube la loma y la cabecera con el instituto",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la pieza: la loma, a medio camino entre la aldea (u = −D/2) y la cabecera (u = +D/2). Un lugar del mundo o [x, y] en metros"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda la cabecera vista desde la aldea (grados; 0 = este, 90 = norte). Para ver las dos de lado: azimut ≈ rumbo − 90 ± 25 (el ojo del lado de la escuela), elevación 20–35°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: casas de 6–9 m, manzanas de 36 m, aulas de 7 m, gente de 1.6 m)"
+  },
+  "distancia_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    300,
+    1500
+   ],
+   "defecto": 600,
+   "descripcion": "la separación ILUSTRATIVA entre el centro de la aldea y el de la cabecera (× tamano). No es un dato: ni la voz ni la pantalla la dicen como cifra; la loma crece con ella (alto ≈ 20 % de su medio ancho)"
+  },
+  "curvas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "medias ondas del camino al subir y bajar la loma (1 = una curva amplia; 3 = tres curvas)"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    10,
+    40
+   ],
+   "defecto": 24,
+   "descripcion": "casas de la aldea (la mayoría de block con columnas y solera a la vista, alguna de adobe con corredor; techo liso de tono neutro, sin afirmar su material)"
+  },
+  "estudiantes_salen": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "jóvenes con mochila que esperan junto al portón de la escuela y, desde salen_s, caminan uno tras otro por la vereda hasta la parada (≈ 1.45 m/s; tardan ≈ 15 s × tamano en llegar)"
+  },
+  "salen_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "defecto": 0.5,
+   "descripcion": "el segundo en que sale el primero (los demás, cada 0.75 s)"
+  },
+  "estudiantes_instituto": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 16,
+   "descripcion": "estudiantes en el patio del instituto (en grupos que platican; uno de cada cinco camina por el patio)"
+  },
+  "vecinos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "vecinos de la aldea: uno camina entre dos casas, otro platica en una puerta, otro trabaja la milpa (y así)"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente con los personajes de la biblioteca (estudiante, universitario, niño, niña, maestra, campesino, campesina, anciana, anciano, vendedora); false: el muñeco `persona`"
+  },
+  "bus": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el bus de pasajeros genérico (no escolar, sin rótulos): entra por el oeste de la aldea, se detiene en la parada en bus_s, suben `suben`, sube la loma y se estaciona junto a la plaza de la cabecera, donde los que subieron bajan y entran al instituto"
+  },
+  "bus_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que el bus queda detenido en la parada (sin él: 1.5 s después de que llega el último estudiante). Arranca cuando subió el último (≥ 4 s detenido) y tarda ≈ distancia / 10 m/s × 1.6 en llegar a la cabecera; MAQ.ALDEAINSTITUTO.piezas[id] publica tB, tD (arranca) y tE (llega)"
+  },
+  "suben": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "cuántos de los que salieron suben al bus (los primeros en llegar; nunca más que estudiantes_salen). Los demás se quedan esperando en la parada"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: dónde quedan casas, milpas, pinos y árboles, tonos de fachadas y la pose de cada quien"
+  },
+  "milpas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "densidad de huertos (camellones con hortalizas) y milpas chicas ENTRE las casas (0 = solo las milpas de afuera; 1 ≈ 26 parcelas más)"
+  },
+  "cercos": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "cercos de palos o de alambre en casi todos los solares y alrededor de los huertos (false: solo uno de cada tres solares, de alambre, como antes)"
+  },
+  "ropa_tendida": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "tendederos con ropa de colores atrás de más o menos la mitad de las casas"
+  },
+  "tienda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la tienda chica junto a la parada (lugar «<id>.tienda»): ventanilla con reja y mostrador, alero de lámina, estantes con mercadería sin marcas, banca, tonel y cajas; la tendera y gente frente a ella"
+  },
+  "bus_tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    2
+   ],
+   "defecto": 1.3,
+   "descripcion": "escala del bus sobre su medida real (11.6 m × tamano) para que se lea de lejos: 1.3 a 120 m en 9:16; 1.6–2 si la cámara va más lejos. Es un esquema: no afirma el tamaño del bus"
+  },
+  "bus_color": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "acento",
+    "variante"
+   ],
+   "defecto": "acento",
+   "descripcion": "acento: el bus en el color de acento de la paleta (contrasta con el pasto; es lo protagonista de «cuesta transporte») · variante: un color de carrocería del estilo, como antes"
+  },
+  "arranca_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que arranca el bus de la parada (nunca antes de que suba el último). Para que el arranque suene, ponle un evento `fase` {pieza: <id>, nombre: \"arrancar\", t: arranca_s, dur: ≈ viaje (MAQ.ALDEAINSTITUTO.piezas[id].viaje_s, ≈ 38 s con distancia_m 600), sfx: \"whoosh\" o \"roce\"}: la fase «arrancar» (0 → 1) MANDA sobre el reloj y lleva al bus de la parada a la cabecera; los que subieron bajan cuando llega a 1"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "usa": [
+  "buspasajeros",
+  "estudiante",
+  "universitario",
+  "nino",
+  "nina",
+  "maestra",
+  "campesino",
+  "campesina",
+  "anciana",
+  "anciano",
+  "vendedora_mercado",
+  "persona",
+  "comerciante",
+  "gallina"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "loma",
+  "azimut": -84,
+  "elevacion": 24,
+  "dist": 620
+ },
+ "ejemplo": {
+  "id": "secundaria",
+  "tipo": "aldeainstituto",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "distancia_m": 600,
+  "curvas": 2,
+  "casas": 36,
+  "estudiantes_salen": 6,
+  "salen_s": 0,
+  "estudiantes_instituto": 16,
+  "vecinos": 8,
+  "personajes": true,
+  "bus": true,
+  "bus_s": 4,
+  "suben": 4,
+  "semilla": 1,
+  "milpas": 0.8,
+  "cercos": true,
+  "ropa_tendida": true,
+  "tienda": true,
+  "bus_tamano": 1.4,
+  "bus_color": "acento"
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la aldea: casas genéricas de block (columnas, solera e hiladas a la vista) y alguna de adobe con corredor sobre horcones, con puerta, ventanas y pila; techos lisos de tono neutro (su material no se afirma)",
+  "milpas en parcelas con surcos, matas de maíz con hojas y espiga, y cerco de postes con dos hilos; árboles de patio y cercos de solar",
+  "entre las casas: huertos de camellones con hortalizas en hilera y milpas chicas, con su cerco; cercos de palos (varas desparejas amarradas a dos travesaños) o de postes con alambre en los solares; tendederos con ropa de colores; gallinas que picotean en los patios",
+  "la escuela primaria chica: tres aulas en fila con ventanas de barrotes, corredor de pilares y techo de lámina acanalada; patio de tierra, asta y cerco con portón",
+  "la vereda de tierra del portón a la parada, y la parada: caseta de tres paredes con banca y techo de lámina",
+  "la tienda chica junto a la parada: block con franja pintada sin texto, ventanilla con reja y mostrador, estantes con mercadería de colores sin marcas, puerta, techo y alero de lámina sobre horcones, banca, tonel de agua y cajas apiladas; la tendera en la ventanilla, vecinos que platican y compran, un niño que va y viene",
+  "el camino de tierra con huellas de rodada que sube la loma en curvas entre pinos en grupos y baja a la cabecera",
+  "la cabecera: cuadrícula de 4 × 4 manzanas con banquetas, casas en hilera de uno y dos niveles con pretil, alumbrado y árboles",
+  "la plaza con kiosco, arriates con árboles y bancas; la iglesia genérica con atrio, nave de dos aguas, contrafuertes y dos campanarios",
+  "el mercado: galera de lámina sobre columnas con puestos de toldo y vendedoras",
+  "el instituto de nivel medio, genérico: muro perimetral con portón abierto, aulas en L con corredor de columnas, patio con cancha y canastas, estudiantes",
+  "gente de la biblioteca: jóvenes con mochila, niños y maestra en la escuela, vecinos, estudiantes del instituto, vendedoras",
+  "el bus de pasajeros genérico, más grande que su medida real (bus_tamano) y en el acento para leerse de lejos sobre el pasto, que se detiene en la parada y se estaciona junto a la plaza; su arranque lo puede mandar un evento `fase` «arrancar» con sfx",
+  "la sierra al fondo; de noche: ventanas encendidas, focos de los corredores, la tienda encendida por dentro y su foco bajo el alero, mercado, puerta de la iglesia, alumbrado y faros del bus"
+ ],
+ "animado": "desde salen_s los jóvenes salen del portón de la escuela y caminan por la vereda a la parada; el bus llega frenando, se detiene en bus_s, suben los primeros, arranca, sube la loma en curvas y se estaciona junto a la plaza, donde bajan y entran al instituto; los niños juegan en el patio, los vecinos caminan o platican, en el instituto unos platican y otros caminan; en la tienda un niño va y viene de su casa, las gallinas dan pasos y picotean; el arranque del bus, por reloj (arranca_s) o por la fase «arrancar»; todo función pura de t",
+ "gente": true,
+ "poses": [
+  "atender",
+  "caminar",
+  "comer",
+  "de_pie",
+  "gesticular",
+  "hablar",
+  "rastrillar",
+  "sentado"
+ ],
+ "distancia_m": [
+  40,
+  1400
+ ],
+ "caja_m": [
+  1120,
+  460,
+  25
+ ],
+ "notas": "Esquema: ninguna aldea, cabecera, escuela ni instituto reales. La distancia es ilustrativa (sin km, minutos ni costo); el instituto existe solo en la cabecera, nunca dentro de la aldea; el bus no se dice escolar ni gratuito; sin trajes de un pueblo, idioma ni rótulos; sin peligros del camino. Para leer «aquí / allá»: marcas en los lugares «<id>.escuela» y «<id>.instituto»; de cerca, «<id>.parada» (dist 30–60) o seguir al bus con un actor que no hace falta: la cámara mira «<id>.loma» o «<id>.cabecera». La tienda y los huertos son genéricos (sin marcas, rótulos ni productos reconocibles). El bus se agranda solo para leerse (bus_tamano): no se dice su tamaño. Fase «arrancar» (evento `fase`): la lee esta pieza."
+}

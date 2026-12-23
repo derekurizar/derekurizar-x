@@ -1,0 +1,224 @@
+{
+ "tipo": "pirotecnia",
+ "clase": "evento",
+ "cuando": "fuegos artificiales: cohetes que abren en estallidos de brazos largos que caen (crisantemo, sauce, peonía), en salvas; tiñen el suelo y la zona",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "de dónde salen: el frente de lo que mira el público (p. ej. «show.frente» de campomarteshow), un lugar del set o [lon, lat]"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    -360,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira el frente (grados, 0 = este, 90 = norte): los cohetes del frente se reparten a lo ancho, perpendicular a él; con una pieza campomarteshow, su mismo rumbo"
+  },
+  "origen": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "ambos",
+    "frente",
+    "laterales"
+   ],
+   "defecto": "ambos",
+   "descripcion": "desde dónde salen: el frente (cinco puntos a lo ancho), los laterales (dos por lado, un poco atrás, que se abren hacia afuera) o ambos"
+  },
+  "ancho_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    400
+   ],
+   "defecto": 60,
+   "descripcion": "lo ancho del frente de lanzamiento (metros; ilustrativo salvo que la voz dé el dato)"
+  },
+  "alto_min_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    600
+   ],
+   "defecto": 50,
+   "descripcion": "la altura más baja a la que abren (metros)"
+  },
+  "alto_max_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    600
+   ],
+   "defecto": 250,
+   "descripcion": "la altura más alta a la que abren (metros)"
+  },
+  "salvas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    12
+   ],
+   "defecto": 4,
+   "descripcion": "cuántas salvas, repartidas en `dur` (la última abre y se apaga antes de que acabe)"
+  },
+  "por_salva": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    40
+   ],
+   "defecto": 8,
+   "descripcion": "cuántos cohetes por salva (salen escalonados en medio segundo)"
+  },
+  "colores": {
+   "tipo": "lista",
+   "requerido": false,
+   "defecto": [
+    "acento",
+    "luces",
+    "bien",
+    "mal",
+    "costa"
+   ],
+   "descripcion": "claves de la paleta de la maqueta para las esferas (acento, luces, bien, medio, mal, costa, mar, texto, y `rosa`: si el estilo no la trae, un magenta claro hecho del rojo y el acento); cada salva rota el color y algunas estrellas llevan el segundo. Genéricos: el color de los fuegos no es dato"
+  },
+  "punta": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "acento",
+    "luces",
+    "bien",
+    "medio",
+    "mal",
+    "costa",
+    "mar",
+    "texto",
+    "rosa"
+   ],
+   "descripcion": "opcional: un tinte fijo para las puntas de los estallidos dorados (p. ej. \"rosa\": dorado con puntas magenta); sin él, las puntas rotan con `colores` como siempre"
+  },
+  "forma": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "mezcla",
+    "crisantemo",
+    "sauce",
+    "peonia",
+    "brocado"
+   ],
+   "defecto": "mezcla",
+   "descripcion": "cómo abre cada estallido: crisantemo (brazos largos que se curvan), sauce (estelas doradas muy largas que caen como ramas), peonía (esfera densa de estrellas de color, casi sin estela), brocado (velo de puntos claros que se queda colgado y titila) o la mezcla por cohete"
+  },
+  "estela": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "lo largo de la estela de cada brazo (0 = casi solo la punta, 1 = estelas muy largas que llegan al centro)"
+  },
+  "anidados": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.35,
+   "descripcion": "probabilidad de que un cohete lleve un estallido chico dentro del grande, que abre un poco después con la tinta cambiada"
+  },
+  "fuentes": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "con > 0, cascadas doradas desde el suelo (20–40 m) en los puntos del frente durante cada salva; el valor es la probabilidad de que cada punto la encienda (0 = sin fuentes)"
+  },
+  "resplandor_radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    5000
+   ],
+   "defecto": 0,
+   "descripcion": "con > 0, un resplandor que late con los estallidos cubre ese radio alrededor del lugar (suelo y aire): para la toma lejana desde la ciudad o un mirador (800–2500 m)"
+  },
+  "pieza": {
+   "tipo": "pieza",
+   "requerido": false,
+   "descripcion": "opcional: la pieza a la que se le escribe ctx.fase(pieza, \"fuegos\", k) con cuánto alumbran (si la pieza lo lee)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    999
+   ],
+   "defecto": 1,
+   "descripcion": "otra semilla, otros cohetes (siempre los mismos para la misma)"
+  }
+ },
+ "kits": [
+  "particulas"
+ ],
+ "escalas": [
+  "ciudad",
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "s": 2.4
+ },
+ "animado": "los cohetes suben frenando con su estela y abren en brazos: estelas largas y continuas, gruesas en la punta, que frenan con el aire y se curvan hacia abajo con la gravedad (crisantemo que se vuelve sauce); las puntas titilan al apagarse; núcleo y halo al abrir, a veces un estallido anidado; peonías densas y velos de brocado que titilan; con `fuentes`, cascadas doradas desde el suelo; el humo que queda brilla con los estallidos que vienen; luz en el suelo bajo cada estallido, humo que queda; todo función de t",
+ "distancia_m": [
+  150,
+  2500
+ ],
+ "ejemplo": {
+  "t": 0.5,
+  "dur": 9,
+  "tipo": "pirotecnia",
+  "lugar": "el-trebol",
+  "rumbo": 0,
+  "origen": "ambos",
+  "ancho_m": 60,
+  "alto_min_m": 50,
+  "alto_max_m": 220,
+  "salvas": 4,
+  "por_salva": 10,
+  "resplandor_radio_m": 600,
+  "fuentes": 0.6,
+  "colores": [
+   "luces",
+   "rosa",
+   "acento"
+  ],
+  "punta": "rosa"
+ },
+ "camara_prueba": {
+  "mira": "el-trebol",
+  "azimut": 20,
+  "elevacion": 5,
+  "dist": 700
+ }
+}

@@ -16,9 +16,31 @@
 // - CON VIDA (todo función de t): lanchas que cruzan con su estela, cayucos con su remero de pie, gente que camina, vende en el
 //   muelle o corta tul, vehículos por el camino, destellos, humo, aves. De noche (ES.noche): ventanas, faroles y luces de las
 //   lanchas. Sin colores escritos (ctx.tonos, ctx.COL, ctx.lin).
+// - EL OLEAJE (`oleaje` 0–1 y la fase «oleaje», que manda: ctx.faseEscrita): en 0 el agua queda quieta como siempre (nada
+//   cambia). Al subir, el viento que entra del agua a la tierra (sin rumbo geográfico: siempre de u+ hacia la orilla) levanta
+//   olas cortas que corren hacia la playa (tres trenes con su celeridad de agua honda), crestas blancas en parches, rayas de
+//   viento y ráfagas más oscuras, espuma en la línea del agua; las lanchas y los cayucos suben, cabecean y se ladean con la ola
+//   que tienen debajo (el remero sube con su cayuco), y el tul y las copas de los árboles se doblan hacia la tierra con
+//   ráfagas. Altura, crestas y rayas son ilustrativas (ninguna fuente las mide). Publica MAQ.ORILLALAGO (ola(u, v, t) y el
+//   oleaje de cada pieza en el cuadro).
+// - LO ATADO AL MUELLE (2026-12-18, todo opcional: sin ello la pieza queda como estaba): `lanchas_amarradas` (objeto
+//   `lancha` a los dos costados, con sus amarras, casco claro y toldo oscuro; `lanchas_escala` para leerlas a 200 m),
+//   `cayucos_orilla` (objeto `cayuco`, quietos junto al pie del muelle), `en_muelle` (personajes: quien señala, quien va y
+//   viene, dos que platican) y el tul en UN tramo de la orilla (`tul_tramo`, `tul_lado`: las reglas acotan sus manchas).
 (function (MAQ) {
   const HL = 0.6, HA = 0.08, H_MUELLE = 1.3, SECO_M = 24, U_PLAYA = -10, U_CAMINO = -95, MU0 = -6, MU1 = 48, MV = 1.6, LV = 700;
   const TAU = 2 * Math.PI;
+  // ---- el oleaje (metros locales; el viento corre hacia −u, la orilla): tres trenes [amplitud relativa, k (1/m), dv, ω (rad/s), fase];
+  // ω = √(g·k) (agua honda). Crestas en pico: (½ + ½ sen x)². OLA_M = altura de la cresta con oleaje 1 (ilustrativa).
+  const OLAS = [[0.55, 0.62, 0.18, 2.46, 0], [0.3, 0.95, -0.25, 3.05, 1.3], [0.15, 1.6, 0.06, 3.96, 4.1]], OLA_M = 0.55;
+  // → [h 0–1, dh/du, dh/dv] (por metro, sin la amplitud); `env`: los grupos de olas y la orilla (crece en los primeros 5 m de agua)
+  const ola = (u, v, t, uA0) => {
+    let h = 0, du = 0, dv = 0;
+    for (const [a, k, d, w, f] of OLAS) { const x = k * (u + d * v) + w * t + f, s = 0.5 + 0.5 * Math.sin(x), c = a * s * Math.cos(x) * k; h += a * s * s; du += c; dv += c * d; }
+    const x = Math.min(1, Math.max(0, (u - (uA0 || 0)) / 5)), env = (0.72 + 0.28 * Math.sin(0.045 * v + 0.021 * u + 0.35 * t)) * x * x * (3 - 2 * x);
+    return [h * env, du * env, dv * env];
+  };
+  const PUB = MAQ.ORILLALAGO = { OLAS, OLA_M, ola, piezas: {} };
   // las ranuras de los lotes (centro en v) y en qué orden se llenan; tipo h = hotel, c = casa de campo
   const LOTES = { antes: [[70, "h"], [-70, "h"], [34, "c"], [-34, "c"], [110, "c"], [-110, "c"], [150, "c"], [-150, "c"], [190, "c"], [-190, "c"]],
     hoy: [[70, "h"], [-70, "h"], [150, "h"], [34, "c"], [-34, "c"], [110, "c"], [-110, "c"], [-150, "c"], [190, "c"], [-190, "c"]] };
@@ -141,7 +163,18 @@
         const poner = (acc, op, orden) => { if (!acc.idx.length) return null; const m = new THREE.Mesh(malla.geometria(acc), malla.material(op || {})); m.frustumCulled = false; m.renderOrder = orden || 3; scene.add(m); mats.push(m.material); return m; };
         const ep = p.epoca === "hoy" ? "hoy" : "antes", HOY = ep === "hoy";
         const useco = SECO_M * clamp(p.seco, 0, 1), TUL = clamp(p.tul, 0, 1);
-        const suelo = nueva(), agua = nueva(), solido = nueva(), techos = nueva(), vid = nueva(), plantas = nueva(), tul = nueva();
+        const suelo = nueva(), agua = nueva(), solido = nueva(), techos = nueva(), vid = nueva(), plantas = nueva(), tul = nueva(), copas = nueva();
+        // lo que el viento dobla (oleaje): por vértice, cuánto se corre hacia la tierra con oleaje 1 (escena) y su fase de ráfaga
+        const dobla = (acc, desde, hBase, kq, tope) => {
+          acc.vd = acc.vd || []; acc.vf = acc.vf || [];
+          const n = acc.pos.length / 3;
+          while (acc.vf.length < desde) { acc.vd.push(0, 0, 0); acc.vf.push(0); }
+          for (let i = acc.vf.length; i < n; i++) {
+            const X = acc.pos[i * 3], Y = acc.pos[i * 3 + 1], Z = acc.pos[i * 3 + 2], h = Math.max(0, (Y - base0) / M - hBase);
+            const w = Math.min(tope, kq * h * h), u = ((X - p.x) * ux + (-Z - p.y) * uy) / M, v = (-(X - p.x) * uy + (-Z - p.y) * ux) / M;
+            acc.vd.push(-ux * w * M, -0.5 * w * w / Math.max(0.5, h) * M, uy * w * M); acc.vf.push(0.18 * u + 0.05 * v);
+          }
+        };
 
         // ================= el lago: agua con su tono por hondura (más claro y verdoso en el agua baja) y la playa
         const uA0 = useco;
@@ -240,11 +273,15 @@
             if (manchas.length < 40 && hz(i, 43) < 0.08) manchas.push([u, v]);
           }
         }
+        dobla(tul, 0, HA, 0.13, 0.95);   // el tul se dobla por la punta (≈ 0.8 m en un junco de 2.5 m con oleaje 1)
         if (TUL > 0.01) {
           // manojos de tul cortado secándose en la playa (de pie, en cono)
-          const NM = Math.round(3 + 6 * TUL);
+          const NM = Math.round(3 + 6 * TUL), VT = Array.isArray(p.tul_ventana) ? p.tul_ventana : null;
           for (let i = 0; i < NM; i++) {
-            const v = 30 + 150 * hz(i, 44), u = -6 + 4 * hz(i, 45), h0 = HL + (HA + 0.04 - HL) * (u - U_PLAYA) / (-U_PLAYA);
+            // con tul_tramo / tul_lado, solo en la playa de ese tramo (y nunca en el acceso al muelle)
+            let v = VT ? VT[0] + 4 + (VT[1] - VT[0] - 8) * hz(i, 44) : 30 + 150 * hz(i, 44);
+            if (VT && Math.abs(v) < 5) v = (v < 0 ? -1 : 1) * (5 + 3 * hz(i, 49));
+            const u = -6 + 4 * hz(i, 45), h0 = HL + (HA + 0.04 - HL) * (u - U_PLAYA) / (-U_PLAYA);
             for (let b = 0; b < 14; b++) {
               const a = TAU * b / 14 + hz(i, 46), rb = 0.35, P0 = E(u + rb * Math.cos(a), v + rb * Math.sin(a), h0), Pt = E(u, v, h0 + 1.5 + 0.2 * hz(i * 14 + b, 47));
               cara(plantas, [P0, E(u + rb * Math.cos(a + 0.4), v + rb * Math.sin(a + 0.4), h0), Pt, Pt], cTulSeco.clone().multiplyScalar(0.85 + 0.3 * hz(i * 14 + b, 48)), [Math.cos(a), 0.2, -Math.sin(a)]);
@@ -330,12 +367,14 @@
         };
         const arbol = (u, v, h0, alto, k, colH) => {
           twu(plantas, u, v, h0, u, v, h0 + alto * 0.45, 0.09 * alto * 0.4 + 0.08, 8, cTronco, null);
-          const nc = 2 + Math.floor(2 * hz(k, 70));
+          const nc = 2 + Math.floor(2 * hz(k, 70)), q0 = copas.pos.length / 3;
           for (let c = 0; c < nc; c++) {
             const a = TAU * hz(k * 5 + c, 71), d = alto * 0.12 * hz(k * 5 + c, 72), rr = alto * (0.26 + 0.1 * hz(k * 5 + c, 73));
-            gema(plantas, E(u + d * Math.cos(a), v + d * Math.sin(a), h0 + alto * (0.58 + 0.16 * hz(k * 5 + c, 74))), rr * M, rr * 0.78 * M, rr * M, hz(k * 5 + c, 75) * TAU,
+            gema(copas, E(u + d * Math.cos(a), v + d * Math.sin(a), h0 + alto * (0.58 + 0.16 * hz(k * 5 + c, 74))), rr * M, rr * 0.78 * M, rr * M, hz(k * 5 + c, 75) * TAU,
               (colH || cHoja).clone().multiplyScalar(0.82 + 0.3 * hz(k * 5 + c, 76)), true);
           }
+          // la copa se dobla hacia la tierra desde lo alto del tronco (≈ 8 % del alto en la cima con oleaje 1)
+          dobla(copas, q0, h0 + alto * 0.4, 0.3 / alto, 0.1 * alto);
         };
 
         // ================= los lotes: hoteles bajos y casas de campo con jardín (ranuras fijas; `construcciones` las llena)
@@ -469,10 +508,87 @@
           for (let j = 0; j < 40; j++) arbol(-240 - 120 * hz(j, 144), -260 + 520 * hz(j, 145), H0, 10 + 6 * hz(j, 146), 900 + j, cHoja2);
         }
 
+        // ================= los estratovolcanes (volcanes_detalle): la forma y el color, para los del otro lado del agua y,
+        // cuando los hay (volcanes_fondo > 0), también los de tierra adentro
+        // 2026-12-18 (brief b1, xocomil): `volcanes_detalle` > 0 = estratovolcanes genéricos (cumbre corrida, flanco largo,
+        // perfil cóncavo propio de cada uno, cráter, barrancos radiales que serpentean, cumbre desnuda, banda de bosque y la
+        // falda en parcelas de cultivo con sus quebradas arboladas); 0 = los conos de antes. Mismo lugar y alto que antes.
+        const VD = clamp(p.volcanes_detalle === undefined || p.volcanes_detalle === null ? 1 : +p.volcanes_detalle, 0, 1);
+        const cGris = tonos.asfalto.clone().lerp(tonos.muro, 0.3).multiplyScalar(oscuro ? 0.75 : 0.78);
+        const cRoca = cGris.clone().lerp(lin(COL.tierra_media), 0.28), cRocaO = cRoca.clone().multiplyScalar(0.62);
+        const cBosque = tonos.verde.clone().multiplyScalar(oscuro ? 0.7 : 0.44).lerp(tonos.asfalto, 0.06);
+        const PARC = [tonos.campo.clone().lerp(tonos.verde, 0.25), tonos.campo2.clone(), tonos.verde.clone().lerp(lin(COL.tierra_media), 0.3).multiplyScalar(0.85),
+          tonos.campo2.clone().lerp(lin(COL.tierra_media), 0.3).multiplyScalar(0.92), cCafe.clone().multiplyScalar(0.95), tonos.campo.clone().lerp(tonos.arena, 0.15).multiplyScalar(0.95)];
+        const estrato = (vf, cu, cv, hh, rb, kv, h0) => {
+          const g = (k) => hz(kv * 13 + 7, 300 + k);
+          const pc = 1.45 + 0.6 * g(0), fl = TAU * g(1), fa = (0.1 + 0.16 * g(2)) * (0.4 + 0.6 * VD), f2 = TAU * g(3), fa2 = 0.04 + 0.05 * g(4);
+          const oc = (0.08 + 0.1 * g(5)) * VD * rb, oa = TAU * g(6), xc = 0.065 + 0.035 * g(7), dc = (0.035 + 0.03 * g(8)) * VD;
+          const xCum = 0.17 + 0.08 * g(9), xBos = 0.5 + 0.1 * g(10), NB = 15 + Math.floor(9 * g(11)), BAR = [];
+          for (let b = 0; b < NB; b++) { const q = b + 60 * kv; BAR.push([TAU * (b + 0.75 * hz(q, 310)) / NB, 0.018 + 0.026 * hz(q, 311), 0.45 + 0.55 * hz(q, 312), TAU * hz(q, 313), 0.5 + 0.9 * hz(q, 314)]); }
+          const hBase = (x) => (x < xc ? Math.pow(1 - xc, pc) - dc * (1 - (x / xc) * (x / xc)) : Math.pow(1 - x, pc)) + 0.008 * VD * Math.exp(-Math.pow((x - xc) / 0.012, 2));
+          // → [u, v, h (m sobre la otra orilla), barranco 0–1] en (x 0 cumbre … 1 pie, th)
+          const forma = (x, th) => {
+            let G = 0;
+            const env = ctx.suave(0.07, 0.22, x) * (1 - ctx.suave(0.82, 1, x));
+            for (const [tb, w, d, ph, mq] of BAR) {
+              let dt = th - (tb + 0.1 * mq * Math.sin(4.5 * x + ph) * x); dt = Math.atan2(Math.sin(dt), Math.cos(dt));
+              const ww = w * (0.55 + 0.9 * x); G = Math.max(G, d * Math.exp(-(dt / ww) * (dt / ww)));
+            }
+            G *= env;
+            const rad = rb * x * (1 + fa * Math.cos(th - fl) + fa2 * Math.cos(2 * th - f2)) * (1 + 0.025 * VD * G);
+            const ru = ruido(th * rb * 0.6, x * rb, 70, 320 + kv) - 0.5;
+            let h = hh * hBase(x) * (1 + 0.025 * VD * ru * x) - hh * 0.06 * VD * G * Math.sin(Math.PI * Math.min(1, x * 1.15));
+            h = Math.max(0, h);
+            return [cu + (1 - x) * oc * Math.cos(oa) + rad * Math.cos(th), cv + (1 - x) * oc * Math.sin(oa) + rad * Math.sin(th), h, G];
+          };
+          const NR2 = 384, NA2 = 72, q0 = vf.pos.length / 3, PP = [], GG = [], XX = [];
+          for (let a = 0; a <= NA2; a++) for (let s = 0; s < NR2; s++) {
+            const x = Math.pow(a / NA2, 1.35), th = TAU * s / NR2, F = forma(x, th);
+            PP.push(E(F[0], F[1], h0 + F[2])); GG.push(F[3]); XX.push([x, th, F[0], F[1]]);
+          }
+          const at = (a, s) => PP[Math.max(0, Math.min(NA2, a)) * NR2 + ((s % NR2) + NR2) % NR2];
+          for (let a = 0; a <= NA2; a++) for (let s = 0; s < NR2; s++) {
+            const i = a * NR2 + s, P = PP[i], [x, th, fu, fv] = XX[i], G = GG[i];
+            const A = at(a + 1, s), B = at(a - 1, s), C = at(a, s + 1), D = at(a, s - 1);
+            const e1 = [A[0] - B[0], A[1] - B[1], A[2] - B[2]], e2 = [C[0] - D[0], C[1] - D[1], C[2] - D[2]];
+            let nx = e1[1] * e2[2] - e1[2] * e2[1], ny = e1[2] * e2[0] - e1[0] * e2[2], nz = e1[0] * e2[1] - e1[1] * e2[0];
+            const nl = Math.hypot(nx, ny, nz) || 1; if (ny < 0) { nx = -nx; ny = -ny; nz = -nz; }
+            const l = (a === 0 ? sombra(0, 1, 0) : sombra(nx / nl, ny / nl, nz / nl)) * (1 - 0.28 * VD * G);
+            // las bandas: el borde se mete por los barrancos (la vegetación sube por las quebradas) y ondula
+            const bn = 0.035 * Math.sin(6 * th + kv) + 0.05 * (ruido(fu, fv, 160, 330 + kv) - 0.5);
+            const xr = x + bn + 0.07 * VD * G;
+            let c;
+            if (x < xc * 0.95) c = cRocaO.clone().multiplyScalar(0.62 + 0.1 * ruido(fu, fv, 30, 335));       // el fondo del cráter, en sombra
+            else if (x < xc * 1.5) c = cRoca.clone().lerp(cRocaO, 0.2).multiplyScalar(1.08);                 // el borde, más claro
+            else if (xr < xCum) c = cRoca.clone().lerp(cRocaO, 0.6 * G + 0.25 * ruido(fu, fv, 45, 336)).multiplyScalar(0.92 + 0.14 * (1 - G));
+            else if (xr < xBos) c = cBosque.clone().lerp(cRoca, (1 - ctx.suave(xCum, xCum + 0.05, xr)) * 0.6).multiplyScalar(0.85 + 0.25 * ruido(fu, fv, 40, 337));
+            else {
+              // la falda: parcelas (≈ 120 m de ancho y 4 % del radio de largo) de tonos distintos; las quebradas, arboladas
+              const ia = Math.floor((x + 0.03 * hz(Math.floor(th * 9), 347 + kv)) / 0.045), nt = Math.max(6, Math.round(TAU * rb * x / (110 + 50 * hz(ia, 340 + kv)))), it = Math.floor((th / TAU) * nt + 0.5 * hz(ia, 341));
+              const hc = hz(ia * 977 + it, 342 + kv), cp = PARC[Math.floor(hc * PARC.length) % PARC.length];
+              const bosq = G > 0.35 || hz(ia * 131 + it, 343 + kv) < 0.14 || xr < xBos + 0.04 * hz(it, 344);
+              c = (bosq ? cBosque.clone().multiplyScalar(0.9 + 0.2 * ruido(fu, fv, 40, 345)) : cp.clone().lerp(cBosque, 0.15 + 0.25 * (1 - VD)).multiplyScalar(0.9 + 0.14 * hz(ia * 53 + it, 346)));
+            }
+            vf.pos.push(P[0], P[1], P[2]); vf.col.push(c.r * l, c.g * l, c.b * l);
+          }
+          for (let a = 0; a < NA2; a++) for (let s = 0; s < NR2; s++) { const i0 = q0 + a * NR2 + s, i1 = q0 + a * NR2 + (s + 1) % NR2; vf.idx.push(i0, i0 + NR2, i1 + NR2, i0, i1 + NR2, i1); }
+          // los árboles: el bosque de la banda (en las lomas y en las quebradas) y las quebradas arboladas de la falda
+          for (let j = 0; j < 150; j++) {
+            const q = j + 200 * kv, th = TAU * hz(q, 350), enBanda = j < 110;
+            const x = enBanda ? xCum + 0.03 + (xBos - xCum) * hz(q, 351) : xBos + (0.95 - xBos) * hz(q, 351);
+            const F = forma(x, th);
+            if (!enBanda && F[3] < 0.3) continue;
+            const rr = (11 + 8 * hz(q, 352)) * M;
+            gema(vf, E(F[0], F[1], h0 + F[2] + rr / M * 0.55), rr, rr * 0.8, rr, 2100 + q, cBosque.clone().multiplyScalar(0.72 + 0.32 * hz(q, 353)));
+          }
+        };
+
         // ================= los volcanes al fondo, tierra adentro (conos genéricos; maqueta, no a escala)
         { const VS = [[-1500, -520, 560, 900], [-1700, 300, 480, 800], [-1450, 1000, 520, 820]];
           const vol = nueva(), NR = 56, NA = 14;
+          const VFO = Math.max(0, Math.min(3, Math.round(p.volcanes_fondo || 0)));
           VS.forEach(([cu, cv, hh, rb], kv) => {
+            if (VD > 0 && VFO > 0) { estrato(vol, cu, cv, hh, rb * 1.15, 10 + kv, 0); return; }   // con volcanes_fondo, también con relieve
             const q0 = vol.pos.length / 3;
             for (let a = 0; a <= NA; a++) for (let s = 0; s < NR; s++) {
               const x = a / NA, th = TAU * s / NR, rad = rb * (0.05 + 0.95 * x) * (1 + 0.05 * Math.sin(5 * th + kv)), hgt = hh * Math.pow(1 - x, 1.35) * (1 + 0.04 * Math.sin(9 * th + kv * 2) * x);
@@ -507,6 +623,7 @@
           POS.forEach((v0, kv) => {
             const cu = U_OTRA + 1500 + 200 * hz(kv, 181), cv = v0 + lado * 900 + 120 * (hz(kv, 182) - 0.5);
             const hh = 520 + 160 * hz(kv, 183) + (kv === 1 || NVF === 1 ? 90 : 0), rb = hh * (1.55 + 0.25 * hz(kv, 184));
+            if (VD > 0) { estrato(vf, cu, cv, hh * (0.94 + 0.12 * hz(kv, 190)), rb, kv, HL); return; }
             const fs = 1 + 4 * hz(kv, 185), q0 = vf.pos.length / 3;
             for (let a = 0; a <= NA; a++) for (let s = 0; s < NR; s++) {
               const x = a / NA, th = TAU * s / NR;
@@ -538,7 +655,16 @@
         poner(solido, { desfase: 1 }, 3);
         poner(techos, {}, 3);
         poner(plantas, {}, 3);
-        poner(tul, {}, 3);
+        // lo que el viento dobla: su posición de reposo y cuánto se corre (seek puro: cada cuadro se calcula desde el reposo)
+        const vivos = [];
+        for (const acc of [tul, copas]) {
+          const m = poner(acc, {}, 3);
+          if (!m || !acc.vf) continue;
+          const at = m.geometry.attributes.position, n = at.count;
+          const d = new Float32Array(n * 3), f = new Float32Array(n);
+          d.set(acc.vd.slice(0, n * 3)); f.set(acc.vf.slice(0, n));
+          vivos.push({ at, base: Float32Array.from(at.array), d, f, n });
+        }
         const mVid = poner(vid, { desfase: 3 }, 4);
         const vidrios = mVid ? [mVid.material] : [];
         if (mVid) mats.splice(mats.indexOf(mVid.material), 1);
@@ -556,6 +682,63 @@
         gD.setAttribute("position", new THREE.BufferAttribute(posD, 3)); gD.setAttribute("color", new THREE.BufferAttribute(colD, 3)); gD.setIndex(idxD);
         const matD = malla.material({ aditivo: true, desfase: 3 });
         const mD = new THREE.Mesh(gD, matD); mD.frustumCulled = false; mD.renderOrder = 5; scene.add(mD);
+
+        // ================= el oleaje: una piel de agua sobre el lago que solo se ve con oleaje > 0 (en 0, el agua de siempre).
+        // Filas finas cerca (1.6 m hasta 200 m, 3 m hasta 420 m) y gruesas más allá (sin relieve); el color, el mismo del lago.
+        // El relieve sube en el vértice; la luz de cada ola, las crestas, las rayas y la espuma de la orilla, por píxel.
+        const UOMAX = NVF > 0 ? 1330 : 760, olaA = nueva(), olaQ = [];
+        { const filas = [];
+          for (let u = uA0; u < UOMAX; u += u < uA0 + 200 ? 1.6 : u < 420 ? 3 : u < 760 ? 12 : 30) filas.push(u);
+          filas.push(UOMAX);
+          const NV = 700, l = sombra(0, 1, 0);
+          filas.forEach((u) => {
+            const f = clamp((u - uA0) / 160, 0, 1), cBase = u > 760 ? cAguaH : cAguaB.clone().lerp(cAgua, clamp(f * 2.2, 0, 1)).lerp(cAguaH, clamp(f - 0.3, 0, 1) * 0.9);
+            for (let j = 0; j <= NV; j++) {
+              const v = -LV + 2 * LV * j / NV, P = E(u, v, HA + 0.01), c = cBase.clone().multiplyScalar(0.95 + 0.08 * ruido(u, v, 90, 3));
+              olaA.pos.push(P[0], P[1], P[2]); olaA.col.push(c.r * l, c.g * l, c.b * l); olaQ.push(u, v);
+            }
+          });
+          for (let i = 0; i + 1 < filas.length; i++) for (let j = 0; j < NV; j++) { const a = i * (NV + 1) + j, b = a + NV + 1; olaA.idx.push(a, b, b + 1, a, b + 1, a + 1); }
+        }
+        const OLA_GLSL = "uniform vec3 uOn[3]; uniform vec2 uOk[3]; float olaH(vec2 q, float t, out vec2 g){ float h = 0.0; g = vec2(0.0);" +
+          " for (int i = 0; i < 3; i++){ float x = uOk[i].x * (q.x + uOk[i].y * q.y) + uOn[i].y * t + uOn[i].z, s = 0.5 + 0.5 * sin(x), c = uOn[i].x * s * cos(x) * uOk[i].x;" +
+          " h += uOn[i].x * s * s; g += vec2(c, c * uOk[i].y); }" +
+          " float e = (0.72 + 0.28 * sin(0.045 * q.y + 0.021 * q.x + 0.35 * t)) * smoothstep(uA0, uA0 + 5.0, q.x); g *= e; return h * e; }";
+        const cEspuma = tonos.muro.clone().lerp(lin(COL.costa), 0.25).multiplyScalar(noche ? 0.55 : 1.05);
+        const matOla = new THREE.ShaderMaterial({
+          uniforms: { ...ctx.uComun(), uBrillo: { value: 1 }, uTi: { value: 0 }, uOla: { value: 0 }, uM: { value: M }, uA0: { value: uA0 }, uOm: { value: OLA_M },
+            uLejos: { value: NVF > 0 ? 1330 : 760 }, uNoche: { value: noche ? 1 : 0 },
+            uOn: { value: OLAS.map(([a, , , w, f]) => new THREE.Vector3(a, w, f)) }, uOk: { value: OLAS.map(([, k, d]) => new THREE.Vector2(k, d)) },
+            uEjeU: { value: new THREE.Vector2(ux, -uy) }, uEjeV: { value: new THREE.Vector2(-uy, -ux) },
+            cEspuma: { value: cEspuma }, cRaya: { value: cAgua.clone().lerp(cBrillo, 0.35) }, cHondo: { value: cAguaH.clone().multiplyScalar(0.78) } },
+          transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
+          vertexShader: "attribute vec3 color; attribute vec2 aQ; uniform float uTi, uOla, uM, uA0, uOm; varying vec3 vCol, vPos; varying vec2 vQ; " + OLA_GLSL +
+            " void main(){ vCol = color; vQ = aQ; vec2 g; float h = olaH(aQ, uTi, g); vec3 p = position;" +
+            " p.y += uOla * uOm * uM * h * (1.0 - smoothstep(380.0, 430.0, aQ.x));" +
+            " vPos = (modelMatrix * vec4(p, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }",
+          fragmentShader: ctx.GLSL_COMUN + "uniform float uBrillo, uTi, uOla, uA0, uOm, uNoche, uLejos; uniform vec2 uEjeU, uEjeV; uniform vec3 cEspuma, cRaya, cHondo;" +
+            " varying vec3 vCol, vPos; varying vec2 vQ; " + OLA_GLSL +
+            " void main(){ vec2 g; float h = olaH(vQ, uTi, g); float A = uOla * uOm;" +
+            // la luz de la ola: su normal (del gradiente, por píxel) contra la luz del estilo (o una luz alta si no la trae)
+            "  vec2 gx = (g.x * uEjeU + g.y * uEjeV) * A; vec3 n = normalize(vec3(-gx.x, 1.0, -gx.y));" +
+            "  vec3 L = dot(uLuzW, uLuzW) > 0.25 ? normalize(uLuzW) : normalize(vec3(0.35, 0.8, 0.45));" +
+            "  float k = clamp(1.0 + 2.2 * (dot(n, L) - L.y), 0.55, 1.4);" +
+            "  vec3 c = mix(vCol, cHondo, smoothstep(0.15, 0.7, uOla) * 0.35) * k;" +
+            // las ráfagas (parches más oscuros que corren hacia la orilla) y las rayas de viento (largas, a lo largo del viento)
+            "  float raf = ruido2(vQ * vec2(0.011, 0.018) + vec2(uTi * 0.07, 0.0)); c *= 1.0 - 0.2 * smoothstep(0.1, 0.6, uOla) * smoothstep(0.45, 0.8, raf);" +
+            "  float raya = smoothstep(0.6, 0.85, ruido2(vec2(vQ.y * 0.12, vQ.x * 0.006 + uTi * 0.04))) * smoothstep(0.55, 0.9, ruido2(vec2(vQ.y * 0.03 + 9.0, vQ.x * 0.01)));" +
+            "  c = mix(c, cRaya, raya * 0.55 * smoothstep(0.05, 0.45, uOla) * (1.0 - 0.5 * uNoche));" +
+            // las crestas blancas: donde la ola es alta, en parches que se rompen y corren con ella
+            "  float par = smoothstep(0.3, 0.72, ruido2(vQ * vec2(0.13, 0.08) + vec2(uTi * 0.45, 0.0)));" +
+            "  float cr = smoothstep(0.5, 0.78, h) * smoothstep(0.25, 0.75, uOla) * (0.25 + 0.75 * par);" +
+            // la espuma de la orilla: una franja que va y viene con cada ola
+            "  float d = vQ.x - uA0, ori = (1.0 - smoothstep(0.0, 1.2 + 1.6 * (0.5 + 0.5 * sin(uTi * 2.46 + vQ.y * 0.21)), d)) * smoothstep(0.1, 0.5, uOla);" +
+            "  c = mix(c, cEspuma, clamp(cr * 0.95 + ori * 0.85, 0.0, 0.95));" +
+            "  float a = smoothstep(0.0, 0.1, uOla) * (1.0 - smoothstep(uLejos - 20.0, uLejos, vQ.x));" +
+            "  gl_FragColor = vec4(salida(niebla(c * uBrillo, vPos, gl_FragCoord.xy), gl_FragCoord.xy), a); }" });
+        const gOla = malla.geometria(olaA); gOla.setAttribute("aQ", new THREE.BufferAttribute(new Float32Array(olaQ), 2));
+        const mOla = new THREE.Mesh(gOla, matOla); mOla.frustumCulled = false; mOla.renderOrder = 2; mOla.visible = false; mOla.userData.sinSombra = true; scene.add(mOla);
+        mats.push(matOla);
 
         // ================= las embarcaciones: lanchas (casco, toldo, motor) y cayucos (tronco excavado), en ejes locales
         const geoLancha = (() => { const a = nueva(), L = 7.5, B = 1.1;
@@ -598,11 +781,14 @@
         const matB = malla.material({}), matE = malla.material({ aditivo: true, desfase: 4 });
         mats.push(matB);
         const mk = (geo, mat, ord) => { const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = ord || 4; m.scale.setScalar(M); scene.add(m); return m; };
-        const NLA = clamp(p.lanchas | 0, 0, 4), NCA = clamp(p.cayucos | 0, 0, 4);
+        // `lanchas_amarradas` (≥ 0): esas van atadas al muelle con el objeto `lancha` (casco, toldo, motor levantado, sus
+        // amarras a babor hacia el muelle, el lanchero) y las de `lanchas` que sobran cruzan; sin él (−1), como antes
+        const NAM = p.lanchas_amarradas >= 0 ? clamp(p.lanchas_amarradas | 0, 0, 4) : -1;
+        const NLA = NAM >= 0 ? Math.max(0, Math.max(clamp(p.lanchas | 0, 0, 4), NAM) - NAM) : clamp(p.lanchas | 0, 0, 4), NCA = clamp(p.cayucos | 0, 0, 4);
         // lanchas: la mitad (redondeada abajo) amarradas al muelle, las demás cruzan el lago
         const lanchas = [];
         for (let i = 0; i < NLA; i++) {
-          const amarrada = i < Math.floor(NLA / 2) || (NLA === 1 && false);
+          const amarrada = NAM < 0 && i < Math.floor(NLA / 2);
           lanchas.push({ m: mk(geoLancha, matB), e: amarrada ? null : mk(geoEstela, matE, 5), amarrada, lado: i % 2 ? 1 : -1, uc: 70 + 90 * hz(i, 160), dir: hz(i, 161) < 0.5 ? 1 : -1, vel: 5 + 2 * hz(i, 162), ph: hz(i, 163), k: i });
         }
         const cayucos = [];
@@ -671,7 +857,10 @@
           flVd = ctx.flota("persona", SV.length, { tamano: K * G, lev: 0, orden: 6, semilla: (p.semilla + 11) % 991, color: (i) => faldas[i % 2], pose: (i) => SV[i][2] ? "caminar" : "de_pie",
             adjuntos: [{ geo: tela, color: cTela2, grupo: "torso" }, { geo: nudo, color: cTela, grupo: "torso" }, { geo: fr1, color: cCebolla, grupo: "torso" }, { geo: fr2, color: cFruta, grupo: "torso" }, { geo: fr3, color: cFruta2, grupo: "torso" }] });
         }
-        const flP = genP.length ? ctx.flota("persona", genP.length, { tamano: K * G, lev: 0, orden: 6, semilla: p.semilla % 991, color: (i) => camisas[(i + p.semilla) % camisas.length], pose: (i) => genP[i][3] }) : null;
+        // `personajes` (defecto false: como siempre): la gente de `personas` con personajes de la biblioteca en vez de `persona`
+        const flP = !genP.length ? null : p.personajes && MAQ.GENTE
+          ? MAQ.GENTE.flota(ctx, ["vecina_urbana", "vecino_urbano", "universitaria", "joven_urbano"], genP.length, { tamano: K * G, lev: 0, orden: 6, semilla: p.semilla % 991, pose: (i) => genP[i][3] })
+          : ctx.flota("persona", genP.length, { tamano: K * G, lev: 0, orden: 6, semilla: p.semilla % 991, color: (i) => camisas[(i + p.semilla) % camisas.length], pose: (i) => genP[i][3] });
         const remP = NCA ? ctx.flota("persona", NCA, { tamano: K * G, lev: 0.12, orden: 6, semilla: (p.semilla + 5) % 991, color: (i) => camisas[(i + 2) % camisas.length], pose: "de_pie" }) : null;
         let flC = null;
         if (carP.length) {
@@ -683,6 +872,27 @@
           flC = ctx.flota("persona", carP.length, { tamano: K * G, lev: 0, orden: 6, semilla: (p.semilla + 3) % 991, color: (i) => camisas[(i + 1) % camisas.length], pose: "caminar",
             adjuntos: [{ geo: bulto, color: cCarga, grupo: "torso" }, { geo: amarra, color: cMaderaO, grupo: "torso" }, { geo: amarra2, color: cMaderaO, grupo: "torso" }, { geo: banda, color: cMaderaO, grupo: "torso" }] });
         }
+        // ================= lo atado al muelle (2026-12-18): las lanchas amarradas (objeto `lancha`, a los dos costados, de
+        // dos en fondo, la proa del lado −v hacia el lago y la del +v hacia la playa para que las amarras de babor den al
+        // muelle), con el casco claro y el toldo oscuro para leerse sobre el agua de lejos; `lanchas_escala` las agranda
+        // (maqueta, no a escala). Los cayucos de la orilla (objeto `cayuco`, quietos con su remero) en el agua baja junto al
+        // pie del muelle, con la proa hacia la playa. La gente en el muelle (personajes de la biblioteca).
+        const LE = clamp(+p.lanchas_escala || 1, 1, 2), LB = 8.6 * LE, AM = [];
+        for (let k = 0; k < Math.max(0, NAM); k++) {
+          const lado = k % 2 ? 1 : -1, fila = k >> 1;
+          AM.push({ u: MU1 - 1.2 - LB / 2 - fila * (LB + 1.8), v: lado * (MV + 1.05 * LE + 0.35), du: lado < 0 ? 1 : -1, f: hz(k, 230) * TAU });
+        }
+        const flA = AM.length ? ctx.flota("lancha", AM.length, { tamano: K * LE, lev: 0, orden: 6, semilla: (p.semilla + 13) % 97, pieza: p.id,
+          color: (i, vs) => vs[[0, 1, 3, 2][i % 4] % vs.length], color2: (i, vs) => vs[[0, 1, 3, 4][i % 4] % vs.length],
+          pose: () => ({ nombre: "amarrada", pasajeros: 0 }) }) : null;
+        const NCO = clamp(p.cayucos_orilla | 0, 0, 4), CO = [];
+        for (let k = 0; k < NCO; k++) { const lado = k % 2 ? 1 : -1, n = k >> 1; CO.push({ u: uA0 + 2.4 + 0.5 * hz(k, 231), v: lado * (MV + 3.0 + 2.1 * n), g: 0.12 * (hz(k, 232) - 0.5), f: hz(k, 233) * TAU }); }
+        const flCO = NCO ? ctx.flota("cayuco", NCO, { tamano: K, lev: 0, orden: 6, semilla: (p.semilla + 17) % 97, pieza: p.id, pose: "quieto" }) : null;
+        // la gente en el muelle: quien llama hacia las lanchas (señala), quien va y viene por el muelle y dos que platican
+        const NEM = clamp(p.en_muelle | 0, 0, 4), REP = ["vecino_urbano", "vecina_urbana", "joven_urbano", "universitaria"];
+        const EM = [["gesticular", MU1 - 3.5, -0.7, 0, -1], ["anda", 0, 0.55, 1, 0], ["hablar", MU1 - 14, -0.6, 0, 1], ["hablar", MU1 - 14, 0.6, 0, -1]].slice(0, NEM);
+        const opEM = { tamano: K * G, lev: 0, orden: 6, semilla: (p.semilla * 11 + np * 5) % 997, pose: (j) => EM[j][0] === "anda" ? "caminar" : EM[j][0] };
+        const flEM = NEM ? (MAQ.GENTE ? MAQ.GENTE.flota(ctx, REP, NEM, opEM) : ctx.flota("persona", NEM, opEM)) : null;
         // ================= los vehículos por el camino: camión-bus, carro y camión (más carros hoy), posición = función de t
         const VEH = [["bus", 7.5], ["carro", 10], ["camion", 7]].concat(HOY ? [["carro", 11], ["carro", 9.5], ["carro", 12]] : []);
         const flV = {};
@@ -714,7 +924,8 @@
           const mC = new THREE.Mesh(malla.geometria(ch), malla.material({ aditivo: true, desfase: 5 })); mC.frustumCulled = false; mC.renderOrder = 5; scene.add(mC); }
 
         return { id: p.id, K, M, r, ux, uy, E, W, uA0, lanchas, cayucos, aves, humo, flP, remP, flC, flV, VEH, genP, carP, grupoC, SV, flVd, posD, colD, gD, DES, ND,
-          posP, aP, gP, matP, NLF, noche, mats, vidrios, BV: noche ? 1.6 : 1.0, hz };
+          posP, aP, gP, matP, NLF, noche, mats, vidrios, BV: noche ? 1.6 : 1.0, hz,
+          OLA0: clamp(+p.oleaje || 0, 0, 1), mOla, matOla, vivos, kVivo: 0, AM, flA, CO, flCO, EM, flEM };
       });
     },
     en(t, lista, ctx) {
@@ -725,6 +936,30 @@
         for (const m of s.vidrios) m.uniforms.uBrillo.value = s.BV * (1 + 0.2 * kb);
         const { E, W, r, ux, uy } = s;
         const dirW = (du, dv) => [du * ux - dv * uy, du * uy + dv * ux];
+        // ---- el oleaje: la fase «oleaje» manda (un evento `fase` lo sube o lo baja); sin ella, el parámetro
+        const kO = clamp(ctx.faseEscrita(s.id, "oleaje") ? ctx.fase(s.id, "oleaje") : s.OLA0, 0, 1);
+        PUB.piezas[s.id] = { oleaje: kO, uA0: s.uA0 };
+        s.mOla.visible = kO > 0.002; s.matOla.uniforms.uOla.value = kO; s.matOla.uniforms.uTi.value = t;
+        // el agua bajo un punto (u, v): cuánto sube (m), y la pendiente hacia adelante (fu, fv) y hacia un costado (lu, lv)
+        const A = kO * OLA_M;
+        const bajo = (u, v, fu, fv, lu, lv) => {
+          if (A <= 0) return [0, 0, 0];
+          const [h, gu, gv] = ola(u, v, t, s.uA0);
+          return [A * h, Math.atan(A * (gu * fu + gv * fv)), Math.atan(A * (gu * lu + gv * lv))];
+        };
+        // el tul y las copas: se corren hacia la tierra (con ráfagas) desde su reposo; en 0, el reposo tal cual
+        if (kO > 0.002 || s.kVivo > 0) {
+          for (const V of s.vivos) {
+            const a = V.at.array, B = V.base, D = V.d, F = V.f;
+            if (kO <= 0.002) a.set(B);
+            else for (let i = 0; i < V.n; i++) {
+              const g = kO * (0.72 + 0.28 * Math.sin(1.9 * t + F[i]) + 0.12 * Math.sin(4.3 * t + 2.7 * F[i])), j = i * 3;
+              a[j] = B[j] + D[j] * g; a[j + 1] = B[j + 1] + D[j + 1] * g * g; a[j + 2] = B[j + 2] + D[j + 2] * g;
+            }
+            V.at.needsUpdate = true;
+          }
+          s.kVivo = kO > 0.002 ? kO : 0;
+        }
         // ---- los destellos: cada uno titila con su fase (sin acumular)
         for (let i = 0; i < s.ND; i++) {
           const [ph, w] = s.DES[i], a = Math.pow(Math.max(0, Math.sin(t * w + ph)), 6) * (s.noche ? 0.12 : 0.32);
@@ -742,18 +977,51 @@
             const T = 1400 / L.vel, f = (((t / T + L.ph) % 1) + 1) % 1;
             u = L.uc; v = L.dir * (-700 + 1400 * f); ang = L.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
           }
-          const P = E(u, v, HA + 0.02 * Math.sin(t * 1.7 + L.k)); L.m.position.set(P[0], P[1], P[2]); L.m.rotation.set(rol, r + ang, 0, "YXZ");
+          // con oleaje: sube con la ola que tiene debajo, cabecea (proa) y se ladea (costado), un poco exagerado para leerse
+          const fu = ang === 0 ? 1 : 0, fv = ang === 0 ? 0 : (ang > 0 ? 1 : -1), [dz, cab, lad] = bajo(u, v, fu, fv, ang === 0 ? 0 : (ang > 0 ? 1 : -1) * 1, ang === 0 ? -1 : 0);
+          const P = E(u, v, HA + 0.02 * Math.sin(t * 1.7 + L.k) + dz - 0.06 * kO);
+          L.m.position.set(P[0], P[1], P[2]); L.m.rotation.set(rol * (1 + 3 * kO) - clamp(1.4 * lad, -0.22, 0.22), r + ang, clamp(1.5 * cab, -0.26, 0.26), "YXZ");
           if (L.e) { const Q = E(u, v, HA); L.e.position.set(Q[0], Q[1], Q[2]); L.e.rotation.set(0, r + ang, 0); }
           luz(E(u, v, HA + 2.3), 0.7);
+        }
+        // ---- las lanchas amarradas: se mecen y cabecean suave (la pose `amarrada` del objeto) y suben con la ola de debajo
+        if (s.flA) {
+          s.AM.forEach((L, k) => {
+            const [dz] = bajo(L.u, L.v, L.du, 0, 0, 1), z = E(L.u, L.v, HA + 0.6 * dz + 0.025 * Math.sin(t * 0.85 + L.f))[1];
+            const [x, y] = W(L.u, L.v), [dx, dy] = dirW(L.du, 0);
+            s.flA.poner(k, x, y, dx, dy, 1, 0, 0, { z });
+          });
+          s.flA.listo();
+        }
+        // ---- los cayucos de la orilla: quietos en el agua baja, la proa hacia la playa; se mecen con la ola que llega
+        if (s.flCO) {
+          s.CO.forEach((C, k) => {
+            const [dz] = bajo(C.u, C.v, -1, 0, 0, 1), z = E(C.u, C.v, HA - 0.04 + 0.4 * dz + 0.015 * Math.sin(t * 1.1 + C.f))[1];
+            const [x, y] = W(C.u, C.v), [dx, dy] = dirW(-Math.cos(C.g), Math.sin(C.g));
+            s.flCO.poner(k, x, y, dx, dy, 1, 0, 0, { z });
+          });
+          s.flCO.listo();
+        }
+        // ---- la gente en el muelle: quien señala hacia las lanchas, quien va y viene (de punta a punta, ida y vuelta) y la plática
+        if (s.flEM) {
+          s.EM.forEach(([pose, u0, v0, anda, mv], j) => {
+            let u = u0, du = 0, dv = mv, vel = 0;
+            if (anda) { const L = MU1 - MU0 - 7, P = 2 * L / 1.05, f = (((t / P + 0.31) % 1) + 1) % 1; u = MU0 + 3 + L * (f < 0.5 ? 2 * f : 2 - 2 * f); du = f < 0.5 ? 1 : -1; dv = 0; vel = 1.05; }
+            else if (pose === "gesticular") { du = 0.35; }
+            const [x, y] = W(u, v0), [dx, dy] = dirW(du, dv);
+            s.flEM.poner(j, x, y, dx, dy, 1, 0, vel);
+          });
+          s.flEM.listo();
         }
         // ---- los cayucos: cruzan despacio, el remero de pie y su remo que entra y sale del agua
         s.cayucos.forEach((C, i) => {
           const T = 1000 / C.vel, f = (((t / T + C.ph) % 1) + 1) % 1, v = C.dir * (-500 + 1000 * f), u = C.uc, ang = C.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
-          const P = E(u, v, HA - 0.06 + 0.02 * Math.sin(t * 1.1 + i)); C.m.position.set(P[0], P[1], P[2]); C.m.rotation.set(0, r + ang, 0);
+          const sg = C.dir > 0 ? 1 : -1, [dz, cab, lad] = bajo(u, v, 0, sg, sg, 0), cb = clamp(1.4 * cab, -0.24, 0.24), ld = clamp(1.4 * lad, -0.2, 0.2);
+          const P = E(u, v, HA - 0.06 + 0.02 * Math.sin(t * 1.1 + i) + dz); C.m.position.set(P[0], P[1], P[2]); C.m.rotation.set(-ld, r + ang, cb, "YXZ");
           C.e.position.set(P[0], E(u, v, HA)[1], P[2]); C.e.rotation.set(0, r + ang, 0); C.e.scale.set(s.M * 0.35, s.M, s.M * 0.35);
           const [dx, dy] = dirW(0, C.dir);     // el remero, a popa
           const [wx, wy] = W(u, v - C.dir * 1.6);
-          s.remP.poner(i, wx, wy, dx, dy, 1, 0, 0);
+          s.remP.poner(i, wx, wy, dx, dy, 1, 0, 0, A > 0 ? { lev: (dz - 1.6 * Math.sin(cb)) * s.K } : null);   // sube con su cayuco
           const ph = (t * 0.9 + i) % 1, sw = Math.sin(TAU * ph), lado = (Math.floor(t * 0.9 + i) % 2) ? 1 : -1;
           const [pu, pv] = [u + lado * 0.55, v - C.dir * 1.3];
           const Pr = E(pu, pv, HA + 0.1 + 0.25 * Math.max(0, sw)); C.remo.position.set(Pr[0], Pr[1], Pr[2]);

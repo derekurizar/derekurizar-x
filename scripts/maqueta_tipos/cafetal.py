@@ -2,8 +2,11 @@
 id; o `puntos`: [x, y] en metros en un esquema) sube hacia `rumbo` hasta `pendiente_m` en un talud suave (sin muros de
 terraza), con `hileras` hileras de cafetos y sus racimos de cereza (`maduras`: la parte roja, en el rojo del estilo) y, con
 `sombra` > 0, árboles de sombra encima. Resuelta: {poligono: [x0, y0, …], hileras, pendiente_m, rumbo, maduras, sombra,
-semilla, personas, usa}. La pieza PUBLICA su relieve (`_alturas`: la ladera, la misma que dibuja cafetal.js): un actor
-de pie o que camine dentro del polígono, la cámara que mire ahí y las marcas quedan sobre la ladera, sin `lev_m`."""
+semilla, personas, roya, defoliar, personajes, canastos, costales, escala_cereza, usa}. La pieza PUBLICA su relieve (`_alturas`: la ladera, la misma que dibuja cafetal.js): un actor
+de pie o que camine dentro del polígono, la cámara que mire ahí y las marcas quedan sobre la ladera, sin `lev_m`. Y sus partes como lugares (`_lugares`, también «<id>.<lugar>»): mata-1 (la mata de la hilera de abajo
+donde empieza la roya), tronco-viejo (el tallo grueso de un cafeto viejo, dos matas al lado), rama-pelada (la punta de una
+rama de mata-1 que queda pelada al defoliar) y suelo (donde caen sus hojas, al pie de mata-1, ladera abajo). Las mismas
+cuentas que cafetal.js (`especiales`)."""
 import math
 
 from maqueta_tipos import _movimiento as MV
@@ -36,6 +39,52 @@ def ladera(pol, rumbo, hileras, pendiente, semilla, orden, m1):
     return alto, RS
 
 
+def ancho(pol, rumbo, s):
+    """El ancho del polígono a la altura s (en sus ejes sube/ancho): [a, b], como `ancho` de cafetal.js."""
+    r = math.radians(rumbo)
+    ux, uy = math.cos(r), math.sin(r)
+    vx, vy = -uy, ux
+    pts = MU.pares(pol)
+    S, Wv = [x * ux + y * uy for x, y in pts], [x * vx + y * vy for x, y in pts]
+    s0, s1 = min(S), max(S)
+    L = s1 - s0
+    ss = min(max(s, s0 + 1e-3 * L), s1 - 1e-3 * L)
+    a, b = float("inf"), float("-inf")
+    for i in range(len(pts)):
+        j = (i + 1) % len(pts)
+        sa, sb = S[i], S[j]
+        if (sa - ss) * (sb - ss) > 0 or sa == sb:
+            continue
+        w = Wv[i] + (Wv[j] - Wv[i]) * (ss - sa) / (sb - sa)
+        a, b = min(a, w), max(b, w)
+    return (a, b) if a <= b else (0.0, 0.0)
+
+
+def especiales(pol, rumbo, hileras, semilla, orden, m1):
+    """Las partes con nombre (mismas cuentas que cafetal.js): {id: (s, w, lev)} en los ejes de la ladera y unidades."""
+    r = math.radians(rumbo)
+    ux, uy = math.cos(r), math.sin(r)
+    vx, vy = -uy, ux
+    pts = MU.pares(pol)
+    S, Wv = [x * ux + y * uy for x, y in pts], [x * vx + y * vy for x, y in pts]
+    s0, L, N = min(S), (max(S) - min(S)) or 1e-9, int(hileras)
+    w0, WS, RS = min(Wv), max(Wv) - min(Wv), ((max(S) - min(S)) or 1e-9) / int(hileras)
+    AMP, fase, lam0 = 0.16 * RS, MV.hash_(semilla * 7919 + orden * 104729, 90) * TAU, 1.7 * max(WS, m1)
+    curva = lambda w: AMP * math.sin(TAU * (w - w0) / lam0 + fase)
+    sR = s0 + RS * 0.14
+    a, b = ancho(pol, rumbo, sR)
+    wc = (a + b) / 2
+    wt = wc + 2 * 2.6 * m1
+    if wt > b - 2 * m1:
+        wt = wc - 2 * 2.6 * m1
+    sm = sR + curva(wc)
+    xy = lambda s, w: (s * ux + w * vx, s * uy + w * vy)
+    return {"mata-1": (xy(sm, wc), 1.15 * m1, "Mata 1", 0.8),
+            "tronco-viejo": (xy(sR + curva(wt), wt), 0.35 * m1, "Tronco viejo", 0.5),
+            "rama-pelada": (xy(sm - 0.8 * m1, wc + 0.45 * m1), 0.95 * m1, "Rama pelada", 0.5),
+            "suelo": (xy(sm - 1.5 * m1, wc + 0.3 * m1), 0.05 * m1, "Suelo", 0.4)}
+
+
 def resolver(p, X, que):
     if (p.get("area") is None) == (p.get("puntos") is None):
         raise X.m3.Falla("M3D2", "%s: un cafetal lleva `area` (el id de una zona del mundo) o `puntos` (el polígono), una de las dos" % que)
@@ -54,9 +103,12 @@ def resolver(p, X, que):
     if max(xs) - min(xs) < 20 or max(ys) - min(ys) < 20:
         raise X.m3.Falla("M3D2", "%s: el cafetal mide menos de 20 m de lado: no se lee como ladera" % que)
     r = {"poligono": [round(v, 1) for v in pol], "hileras": int(p["hileras"]), "pendiente_m": float(p["pendiente_m"]),
-         "rumbo": float(p["rumbo"]), "maduras": float(p["maduras"]), "sombra": float(p.get("sombra") or 0), "semilla": int(p["semilla"]), "personas": int(p["personas"])}
+         "rumbo": float(p["rumbo"]), "maduras": float(p["maduras"]), "sombra": float(p.get("sombra") or 0), "semilla": int(p["semilla"]), "personas": int(p["personas"]),
+         "roya": float(p.get("roya") or 0), "defoliar": float(p.get("defoliar") or 0), "personajes": bool(p.get("personajes") or False),
+         "canastos": float(p.get("canastos") or 0), "costales": int(p.get("costales") or 0),
+         "escala_cereza": float(p["escala_cereza"]) if p.get("escala_cereza") is not None else 1.0}
     if r["personas"]:
-        r["usa"] = ["persona"]
+        r["usa"] = ["campesino", "campesina"] if r["personajes"] else ["persona"]
     # su relieve: la ladera en una malla de ≈ un cuarto de hilera (1–2.5 m), sobre el suelo del mundo bajo cada punto
     um = float(getattr(X.S, "unidad_m", 1.0) or 1.0)
     orden = sum(1 for q in X.piezas if q.get("tipo") == "cafetal")
@@ -67,6 +119,9 @@ def resolver(p, X, que):
     paso = min(2.5 / um, max(1.0 / um, RS / 4))
     r["_alturas"] = [RL.malla([x0, y0, x1, y1], min(160, math.ceil((x1 - x0) / paso) + 1), min(160, math.ceil((y1 - y0) / paso) + 1),
                               lambda x, y: base0 - suelo(x, y) + alto(x, y), r["poligono"])]
+    # sus partes con nombre: dónde está la mata donde empieza la roya, el tronco viejo, la rama pelada y el suelo
+    r["_lugares"] = {k: {"x": round(xy[0], 2), "y": round(xy[1], 2), "nombre": nom, "peso": peso, "lev": round(lev, 3)}
+                     for k, (xy, lev, nom, peso) in especiales(r["poligono"], r["rumbo"], r["hileras"], r["semilla"], orden, 1 / um).items()}
     return r
 
 

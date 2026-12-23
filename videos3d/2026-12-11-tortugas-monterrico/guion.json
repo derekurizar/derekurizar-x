@@ -1,0 +1,2741 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "tortugario",
+      "secuencia": 1,
+      "protagonista": "vivero",
+      "texto": "En Guatemala, estas tortugas nacen lejos del nido que cavó su madre.",
+      "titular": {
+        "kicker": "MONTERRICO · GUATEMALA",
+        "texto": "Nacen lejos del nido de su madre"
+      },
+      "camara": [
+        {
+          "mira": "vivero.hueco",
+          "azimut": 100,
+          "elevacion": 45,
+          "dist_m": 7
+        },
+        {
+          "al": "fin",
+          "mira": "vivero.hilera",
+          "azimut": 100,
+          "elevacion": 30,
+          "dist_m": 8
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "vivero",
+          "nombre": "emerger",
+          "de": 0.3,
+          "a": 1,
+          "sfx": "crujido"
+        },
+        {
+          "t": 0,
+          "dur": 1.6,
+          "tipo": "resaltar",
+          "lugar": "vivero.hueco"
+        }
+      ],
+      "hechos_voz": [
+        "conservacion-h01",
+        "conservacion-h23"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "tortugario",
+      "texto": "Las sembraron aquí, hueco por hueco, los guardarrecursos de la reserva: unos 35 huevos en cada uno.",
+      "camara": [
+        {
+          "dice": "hueco por hueco",
+          "mira": "vivero.hilera",
+          "azimut": 110,
+          "elevacion": 30,
+          "dist_m": 7
+        },
+        {
+          "al": "fin",
+          "mira": "vivero.vivero",
+          "azimut": 90,
+          "elevacion": 30,
+          "dist_m": 15
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Las sembraron aquí",
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "vivero",
+          "nombre": "sembrar",
+          "de": 0.5,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "unos 35 huevos",
+          "valor": "35",
+          "rotulo": "huevos por hueco, en promedio",
+          "cifra": "conservacion-c03",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "conservacion-h01",
+        "lugar-h10",
+        "conservacion-h03"
+      ]
+    },
+    {
+      "n": 3,
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "playa-noche",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Su madre, una parlama, había salido de las olas de noche, sobre la arena negra volcánica, y subió más allá de la marea más alta.",
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            -10.5
+          ],
+          "azimut": 180,
+          "elevacion": 8,
+          "dist_m": 15.5,
+          "mira_lev_m": 0.2
+        },
+        {
+          "al": "fin",
+          "dice": "y subió más allá de la marea más alta",
+          "mira": [
+            0.0,
+            -10.0
+          ],
+          "azimut": 182,
+          "elevacion": 10,
+          "dist_m": 18
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 6,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "llegar",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "playa.nido",
+          "texto": "Playa de anidación",
+          "sub": "De noche",
+          "dura": 3
+        },
+        {
+          "dice": "la marea más alta",
+          "lugar": "playa.marea-alta",
+          "texto": "Marea alta"
+        }
+      ],
+      "hechos": [
+        "lugar-h05",
+        "lugar-h08",
+        "lugar-h11",
+        "visual-playa-noche-h04"
+      ],
+      "salto_hora": "había salido de las olas de noche"
+    },
+    {
+      "n": 4,
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "playa-noche",
+      "texto": "Con las aletas traseras cavó su nido, puso sus huevos y volvió al agua.",
+      "camara": [
+        {
+          "dice": "cavó su nido",
+          "mira": [
+            0.0,
+            -7.0
+          ],
+          "azimut": 185,
+          "elevacion": 15,
+          "dist_m": 22,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0.0,
+            -12.0
+          ],
+          "azimut": 185,
+          "elevacion": 13,
+          "dist_m": 27
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "cavó su nido",
+          "dur": 2.2,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "cavar",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "puso sus huevos",
+          "dur": 1.4,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "poner",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "volvió al agua",
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "volver",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "hechos": [
+        "visual-playa-noche-h04"
+      ],
+      "marcas": []
+    },
+    {
+      "n": 5,
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "transicion": "fundido",
+      "fundido_s": 0.5,
+      "texto": "Esa playa es Monterrico, en Santa Rosa: una reserva desde 1977.",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "en Santa Rosa",
+          "mira": [
+            -90.35,
+            14.2
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 70,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.48,
+            13.8
+          ],
+          "dist_km": 150,
+          "azimut": 0,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "en Santa Rosa",
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt06"
+          ],
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "en Santa Rosa",
+          "lugar": "ubicacion.gt06",
+          "texto": "Santa Rosa",
+          "alto": 40,
+          "dura": 1.6
+        },
+        {
+          "dice": "desde 1977",
+          "lugar": "monterrico",
+          "texto": "Monterrico",
+          "sub": "Reserva de la USAC desde 1977",
+          "alto": 190
+        }
+      ],
+      "hechos": [
+        "lugar-h01",
+        "lugar-h02",
+        "conservacion-h24"
+      ]
+    },
+    {
+      "n": 6,
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "nido-corte",
+      "transicion": "oscuro",
+      "texto": "Bajo la arena pasan unos 45 días, y el calor decide si nacen hembras o machos: por encima de unos 29 grados, salen más hembras.",
+      "camara": [
+        {
+          "mira": [
+            0.6,
+            0.1
+          ],
+          "azimut": 0,
+          "elevacion": 24,
+          "dist_m": 6.5,
+          "mira_lev_m": 0.2
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0.6,
+            0.1
+          ],
+          "azimut": 8,
+          "elevacion": 22,
+          "dist_m": 6.5,
+          "mira_lev_m": 0.2
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 1.4,
+          "tipo": "fase",
+          "pieza": "nido",
+          "nombre": "abrir",
+          "de": 0,
+          "a": 1,
+          "sfx": "roce"
+        },
+        {
+          "dice": "el calor decide",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "nido",
+          "nombre": "calentar",
+          "de": 0,
+          "a": 0.3
+        },
+        {
+          "dice": "por encima de unos 29 grados",
+          "dur": 1.6,
+          "tipo": "fase",
+          "pieza": "nido",
+          "nombre": "calentar",
+          "de": 0.3,
+          "a": 0.5
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "nido.camara",
+          "texto": "El nido, bajo la arena",
+          "hasta_dice": "el calor decide"
+        },
+        {
+          "lugar": "nido.umbral-29",
+          "texto": "29 °C",
+          "dice": "por encima de unos 29 grados"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "unos 45 días",
+          "valor": "45 días",
+          "rotulo": "aprox. bajo la arena",
+          "cifra": "anidacion-c08",
+          "hasta_dice": "por encima de unos 29 grados",
+          "fuente": "AGN"
+        },
+        {
+          "dice": "por encima de unos 29 grados",
+          "valor": "29 °C",
+          "rotulo": "en muchas tortugas: más calor, más hembras",
+          "cifra": "anidacion-c13"
+        }
+      ],
+      "hechos": [
+        "anidacion-h15",
+        "anidacion-h12"
+      ]
+    },
+    {
+      "n": 7,
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "nido-corte",
+      "texto": "En 2018, en otra playa de Santa Rosa, la arena pasó de 35 grados, el límite que aguantan los embriones.",
+      "camara": [
+        {
+          "mira": [
+            0.6,
+            0.1
+          ],
+          "azimut": 4,
+          "elevacion": 22,
+          "dist_m": 6.5,
+          "dice": "la arena pasó",
+          "mira_lev_m": 0.2
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0.6,
+            0.1
+          ],
+          "azimut": 0,
+          "elevacion": 24,
+          "dist_m": 6.8,
+          "mira_lev_m": 0.2
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la arena pasó de 35 grados",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "nido",
+          "nombre": "calentar",
+          "de": 0.5,
+          "a": 0.82,
+          "sfx": "marcador"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "en otra playa de Santa Rosa",
+          "lugar": "nido.sensor",
+          "texto": "Arena medida, más arriba que los huevos",
+          "sub": "Otra playa de Santa Rosa · 2018"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "35 grados",
+          "valor": "35 °C",
+          "rotulo": "límite que aguantan los embriones",
+          "cifra": "anidacion-c29",
+          "fuente": "CONAP"
+        }
+      ],
+      "hechos": [
+        "anidacion-h27"
+      ]
+    },
+    {
+      "n": 8,
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "playa-tarde",
+      "transicion": "oscuro",
+      "texto": "¿Por qué lejos del nido? Porque la ley permite consumir los huevos de parlama si de cada nido se entrega el 20 % a un tortugario. Los de baule se entregan todos.",
+      "camara": [
+        {
+          "mira": [
+            16.0,
+            -13.0
+          ],
+          "azimut": 180,
+          "elevacion": 13,
+          "dist_m": 14,
+          "mira_lev_m": 0.8
+        },
+        {
+          "al": "fin",
+          "mira": [
+            16.0,
+            -15.0
+          ],
+          "azimut": 190,
+          "elevacion": 13,
+          "dist_m": 14
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "liberar",
+          "de": 0,
+          "a": 0.25,
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "Porque la ley",
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "visitante-2"
+        },
+        {
+          "dice": "Los de baule",
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "liberar",
+          "de": 0.25,
+          "a": 0.4
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "playa.liberacion",
+          "texto": "¿Por qué lejos del nido?",
+          "hasta_dice": "Porque la ley"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "el 20 %",
+          "valor": "20 %",
+          "rotulo": "de cada nido de parlama, al tortugario",
+          "cifra": "conservacion-c09"
+        }
+      ],
+      "hechos": [
+        "conservacion-h11",
+        "conservacion-h16"
+      ]
+    },
+    {
+      "n": 9,
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "playa-tarde",
+      "texto": "Por la tarde, con la luz ya baja, los guardarrecursos las sueltan en la arena, y corren solas hacia el agua, el horizonte más brillante.",
+      "camara": [
+        {
+          "dice": "las sueltan en la arena",
+          "mira": [
+            16.0,
+            -14.0
+          ],
+          "azimut": 150,
+          "elevacion": 40,
+          "dist_m": 15
+        },
+        {
+          "dice": "y corren solas",
+          "mira": [
+            16.0,
+            -17.0
+          ],
+          "azimut": 180,
+          "elevacion": 36,
+          "dist_m": 14
+        },
+        {
+          "al": "fin",
+          "mira": "playa.crias",
+          "azimut": 185,
+          "elevacion": 36,
+          "dist_m": 15
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "las sueltan en la arena",
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "liberar",
+          "de": 0.4,
+          "a": 1
+        },
+        {
+          "dice": "y corren solas",
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "al_mar",
+          "de": 0,
+          "a": 0.7,
+          "sfx": "roce"
+        }
+      ],
+      "hechos": [
+        "anidacion-h18",
+        "visual-playa-tarde-h07",
+        "visual-playa-tarde-h08"
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "playa-tarde",
+      "texto": "Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido.",
+      "final": "Las que lleguen a adultas suelen volver a esta costa.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "playa.crias",
+          "azimut": 185,
+          "elevacion": 36,
+          "dist_m": 15
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "al_mar",
+          "de": 0.7,
+          "a": 0.8
+        },
+        {
+          "dice": "a cavar su propio nido",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "al_mar",
+          "de": 0.8,
+          "a": 0.85
+        }
+      ],
+      "hechos": [
+        "anidacion-h20"
+      ],
+      "consecuencia": {
+        "mecanismo": "despues",
+        "quien": "hembras",
+        "verbo": "suelen volver"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual nace de noche: la parlama y su nido son lo único en el acento sobre una playa a oscuras, y las crías buscan el horizonte más brillante; `noche` cuenta eso mejor que `dia` con hora noche (el segundo mejor), que ilumina la escena entera y diluye el acento. Por mundo: el mapa en `color` (la costa y dónde queda, claro; no `noche`, porque el dónde se lee mejor con relieve de día), el nido en `plano` (un mecanismo en corte con la arena que se calienta; no `contorno`, que es para lo que ya no existe), el tortugario y la liberación en `dia` (escenas de cerca, de oficio y a la luz; no `contorno`, porque esto pasa hoy).",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "dia"
+    ],
+    "por_mundo": {
+      "playa-noche": "noche",
+      "mapa": "color",
+      "nido-corte": "plano",
+      "tortugario": "dia",
+      "playa-tarde": "dia"
+    }
+  },
+  "idea_visual": "Una parlama sola sobre la arena negra de noche deja su nido; unos 45 días después, en el vivero del tortugario, sus crías salen de la arena y, con la luz baja de la tarde, cruzan esa misma playa hacia el mar.",
+  "protagonista": "playa",
+  "mundos": {
+    "playa-noche": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "noche",
+      "sonido": "amb-costa",
+      "protagonista": "playa",
+      "piezas": [
+        {
+          "id": "playa",
+          "tipo": "playaanidacion",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "ancho_playa_m": 40,
+          "escena": "anidacion",
+          "llegar": 0,
+          "cavar": 0,
+          "poner": 0,
+          "volver": 0,
+          "liberar": 0,
+          "al_mar": 0,
+          "crias": 60,
+          "personajes": true,
+          "publico": false,
+          "barrera": false,
+          "semilla": 1,
+          "oleaje": 0.7
+        },
+        {
+          "id": "casa-1",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "playa.duna",
+          "lado_m": -5
+        },
+        {
+          "id": "casa-2",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "playa.duna",
+          "lado_m": 5
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "playa.duna",
+          "lado_m": -3
+        },
+        {
+          "id": "bici",
+          "tipo": "actor",
+          "objeto": "bicicleta",
+          "lugar": "playa.duna",
+          "lado_m": -4
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "playa.duna",
+          "lado_m": -5
+        }
+      ],
+      "escena": {
+        "que_pasa": "una parlama sale del oleaje de noche, se arrastra sobre la marca de marea alta, cava con las aletas traseras, pone y vuelve al mar",
+        "quien": "nadie",
+        "con_que": "sus aletas; la arena negra volcánica",
+        "se_mueve": "el oleaje, la parlama que sube dejando su rastro, la arena que vuela del hoyo, los huevos, la parlama que regresa",
+        "sostiene": [
+          {
+            "que": "playa de arena negra volcánica, plana",
+            "hecho": "lugar-h05"
+          },
+          {
+            "que": "anida de noche por encima de la marea más alta",
+            "hecho": "lugar-h08"
+          },
+          {
+            "que": "orden: sale, se arrastra, cava con las traseras, pone y vuelve",
+            "hecho": "visual-playa-noche-h04"
+          },
+          {
+            "que": "parlama pequeña, caparazón en corazón",
+            "hecho": "visual-playa-noche-h01"
+          },
+          {
+            "que": "rastro de 70 a 80 cm con huellas alternadas",
+            "hecho": "visual-playa-noche-h06"
+          },
+          {
+            "que": "duna baja con vegetación escasa",
+            "hecho": "lugar-h14"
+          },
+          {
+            "que": "playa a oscuras, sin luces propias",
+            "hecho": "visual-playa-noche-h07"
+          },
+          {
+            "que": "la forma del hoyo, el brillo del mar y el oleaje de esa noche",
+            "generico": true
+          },
+          {
+            "que": "casas y bosque seco detrás de la duna",
+            "hecho": "lugar-h13"
+          },
+          {
+            "que": "una bicicleta junto a las casas de atrás",
+            "generico": true
+          },
+          {
+            "que": "una gallina junto a las casas de atrás",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "De noche por el estilo noche: la hembra anida de noche por encima de la marea más alta (lugar-h08).",
+      "horizonte": "mar"
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "lugares": {
+        "monterrico": {
+          "lon": -90.4813711,
+          "lat": 13.8910884,
+          "nombre": "Monterrico",
+          "hecho": "lugar-h02"
+        }
+      },
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT06"
+        }
+      ],
+      "notas": "Un momento ≤ 8 s: país entero → enciende GT06 (Santa Rosa) → baja al punto de Monterrico. Sin mapa_razon."
+    },
+    "nido-corte": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "plano",
+      "sonido": "ninguno",
+      "protagonista": "nido",
+      "piezas": [
+        {
+          "id": "nido",
+          "tipo": "nidocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "tamano": 1,
+          "profundidad_cm": 45,
+          "ancho_cm": 30,
+          "huevos": 50,
+          "abierto": 0,
+          "calor": 0,
+          "sombra": 0,
+          "rastro": true,
+          "vegetacion": false,
+          "semilla": 1,
+          "capas": true,
+          "sol": true,
+          "sensor": true,
+          "umbrales": true,
+          "escala": true,
+          "nido_l": 0.35
+        }
+      ],
+      "escena": {
+        "que_pasa": "los huevos se incuban bajo la arena; el calor que baja desde la superficie decide el sexo y puede pasar el límite de los embriones",
+        "quien": "nadie",
+        "con_que": "la arena seca y la húmeda, el sol, un sensor de temperatura en el nido",
+        "se_mueve": "el corte que se abre, el sol encima, el tinte de calor que baja por las capas de arena hasta la cámara y el medidor que sube hasta las marcas de 29 y 35",
+        "sostiene": [
+          {
+            "que": "nido a unos 45 cm y 30 cm de ancho (CONAP)",
+            "hecho": "visual-nido-corte-h01"
+          },
+          {
+            "que": "huevos en la cámara, cantidad genérica",
+            "hecho": "visual-nido-corte-h09"
+          },
+          {
+            "que": "tinte de calor que baja, sin escala de grados",
+            "hecho": "visual-nido-corte-h08"
+          },
+          {
+            "que": "más calor, más hembras",
+            "hecho": "visual-nido-corte-h05"
+          },
+          {
+            "que": "arena medida a 30 cm, El Banco 2018",
+            "hecho": "visual-nido-corte-h04"
+          },
+          {
+            "que": "cantidad de huevos, capas de arena seca y húmeda, el sol y la escala de profundidad",
+            "generico": true
+          },
+          {
+            "que": "sensor y medidor con las marcas 29 y 35 (los valores van en la capa)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un corte de mecanismo: solo la arena en capas, el nido, los huevos, la escala de profundidad, el sol, el sensor y el calor que baja hasta las marcas de 29 y 35; nada de decoración alrededor. Los números van en la capa."
+      },
+      "horizonte": "llano",
+      "notas": "Retoque 2026-12-11 (usuario): fuera la casa, el árbol, el cayuco y el ambiente (postes y cables); el fondo queda limpio, sin horizonte de casas. El detalle son cosas que explican: capas, sol, sensor, medidor 29/35 y escala."
+    },
+    "tortugario": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-costa",
+      "protagonista": "vivero",
+      "piezas": [
+        {
+          "id": "vivero",
+          "tipo": "tortugario",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "huecos": 36,
+          "sembrar": 0.5,
+          "emerger": 0,
+          "hueco_emerger": 10,
+          "personas": 3,
+          "crias": 10,
+          "techo": 0.5,
+          "kiosco": true,
+          "personajes": true,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 150,
+          "semilla": 2
+        },
+        {
+          "id": "casa-1",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "vivero.kiosco",
+          "lado_m": -5
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "vivero.duna",
+          "lado_m": 3
+        },
+        {
+          "id": "cayuco",
+          "tipo": "actor",
+          "objeto": "cayuco",
+          "lugar": "vivero.mar",
+          "lado_m": 4
+        }
+      ],
+      "escena": {
+        "que_pasa": "en el vivero del tortugario, las crías salen de un hueco mientras los guardarrecursos siembran otros huevos hueco por hueco",
+        "quien": "guardarrecursos (3) que caminan, se agachan y siembran",
+        "con_que": "el vivero con techo de sombra, los huecos en la arena, un marcador genérico por hueco",
+        "se_mueve": "las crías que emergen de un hueco; los guardarrecursos que caminan y siembran",
+        "sostiene": [
+          {
+            "que": "vivero rectangular, suelo de arena, paredes de media altura y techo de sombra",
+            "hecho": "visual-tortugario-h01"
+          },
+          {
+            "que": "vivero detrás de la franja de arena, perpendicular a la costa",
+            "hecho": "visual-tortugario-h03"
+          },
+          {
+            "que": "huevos que llegan y se siembran en el área de nidos",
+            "hecho": "visual-tortugario-h04"
+          },
+          {
+            "que": "huecos de 25 a 35 cm con unos 35 huevos",
+            "hecho": "visual-tortugario-h05"
+          },
+          {
+            "que": "guardarrecursos del CECON y kiosco frente a la playa",
+            "hecho": "visual-tortugario-h09"
+          },
+          {
+            "que": "material de paredes y techo, marcadores sin texto, ropa de trabajo neutra",
+            "generico": true
+          },
+          {
+            "que": "árboles y casas detrás (ambiente)",
+            "generico": true
+          },
+          {
+            "que": "una casa, un árbol y un cayuco alrededor",
+            "generico": true
+          }
+        ]
+      },
+      "hora_razon": "Las crías del tortugario nacen de día y los guardarrecursos siembran en el vivero a la luz (visual-tortugario-h06)."
+    },
+    "playa-tarde": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "dia",
+      "hora": "atardecer",
+      "hora_razon": "La liberación se hace por la tarde, con la luz del sol ya baja (visual-playa-tarde-h01).",
+      "sonido": "amb-costa",
+      "protagonista": "playa",
+      "piezas": [
+        {
+          "id": "playa",
+          "tipo": "playaanidacion",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "ancho_playa_m": 40,
+          "escena": "liberacion",
+          "llegar": 0,
+          "cavar": 0,
+          "poner": 0,
+          "volver": 0,
+          "liberar": 0,
+          "al_mar": 0,
+          "crias": 60,
+          "personajes": true,
+          "publico": true,
+          "barrera": false,
+          "semilla": 1,
+          "cria_escala": 4,
+          "oleaje": 0.6
+        },
+        {
+          "id": "casa-1",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "playa.duna",
+          "lado_m": 5
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "playa.duna",
+          "lado_m": 3
+        },
+        {
+          "id": "cayuco",
+          "tipo": "actor",
+          "objeto": "cayuco",
+          "lugar": "playa.marea-alta",
+          "lado_m": -5,
+          "rumbo": 90
+        },
+        {
+          "id": "visitante-1",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": "playa.publico",
+          "lado_m": -1.5,
+          "pose": "de_pie"
+        },
+        {
+          "id": "visitante-2",
+          "tipo": "actor",
+          "objeto": "nina",
+          "lugar": "playa.publico",
+          "lado_m": -2.5,
+          "pose": "de_pie"
+        },
+        {
+          "id": "bici",
+          "tipo": "actor",
+          "objeto": "bicicleta",
+          "lugar": "playa.duna",
+          "lado_m": -4
+        }
+      ],
+      "escena": {
+        "que_pasa": "los guardarrecursos sueltan las crías del tortugario en la arena y ellas cruzan solas la playa hacia el mar; los visitantes miran detrás",
+        "quien": "guardarrecursos (≥ 2) y un grupo pequeño de visitantes",
+        "con_que": "recipientes grandes genéricos de donde salen las crías",
+        "se_mueve": "las crías que corren hacia el agua, las olas que llegan, los guardarrecursos que las sueltan",
+        "sostiene": [
+          {
+            "que": "luz baja de tarde sobre la arena negra",
+            "hecho": "visual-playa-tarde-h01"
+          },
+          {
+            "que": "visitantes que participan tras las instrucciones",
+            "hecho": "visual-playa-tarde-h03"
+          },
+          {
+            "que": "recipientes grandes genéricos",
+            "hecho": "visual-playa-tarde-h04"
+          },
+          {
+            "que": "las olas a veces devuelven crías a la arena",
+            "hecho": "visual-playa-tarde-h06"
+          },
+          {
+            "que": "crías hacia el horizonte más brillante",
+            "hecho": "visual-playa-tarde-h07"
+          },
+          {
+            "que": "crías que cruzan la playa solas",
+            "hecho": "visual-playa-tarde-h08"
+          },
+          {
+            "que": "la cantidad de crías y la ropa de los guardarrecursos",
+            "generico": true
+          },
+          {
+            "que": "casas, árboles y un cayuco detrás; visitantes genéricos",
+            "generico": true
+          }
+        ]
+      },
+      "horizonte": "mar"
+    }
+  },
+  "pie": "Fuentes: CONAP, CECON-USAC, Prensa Libre, NOAA, La Hora · Mapa: Mapzen, geoBoundaries, © OpenStreetMap · Esquema genérico",
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g5",
+    "familia": "paradoja",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, estas tortugas nacen lejos del nido que cavó su madre. Las sembraron aquí, hueco por hueco, los guardarrecursos de la reserva: unos 35 huevos en cada uno. Su madre, una parlama, había salido de las olas de noche, sobre la arena negra volcánica, y subió más allá de la marea más alta. Con las aletas traseras cavó su nido, puso sus huevos y volvió al agua. Esa playa es Monterrico, en Santa Rosa: una reserva desde 1977. Bajo la arena pasan unos 45 días, y el calor decide si nacen hembras o machos: por encima de unos 29 grados, salen más hembras. En 2018, en otra playa de Santa Rosa, la arena pasó de 35 grados, el límite que aguantan los embriones. ¿Por qué lejos del nido? Porque la ley permite consumir los huevos de parlama si de cada nido se entrega el 20 % a un tortugario. Los de baule se entregan todos. Por la tarde, con la luz ya baja, los guardarrecursos las sueltan en la arena, y corren solas hacia el agua, el horizonte más brillante. Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido.",
+  "no_afirmar": [
+    "ninguna tasa de supervivencia («1 de cada 1,000»)",
+    "que la luz ahuyenta hembras en Monterrico: la desorientación por luz es genérica (NOAA)",
+    "huevos por nido, temperaturas o días de incubación de El Paredón o Barra el Jiote como si fueran de Monterrico",
+    "una profundidad del nido o unos días de incubación como cifra única",
+    "sitio Ramsar, largo de la playa o distancia nido-mar",
+    "que las tres especies anidan por igual (domina la parlama)",
+    "una hora fija de liberación en Monterrico",
+    "CITES",
+    "que en el Pacífico de Guatemala solo nacen hembras (Morales 2013)",
+    "que la parlama apisona el nido con el plastrón",
+    "gente, luces, hoteles o palmeras en la playa de noche; una arribada",
+    "cielo naranja, sol en el horizonte o mar encendido en la liberación",
+    "una cantidad de crías liberadas por día",
+    "que el vivero de Monterrico sea de block, malla y sarán"
+  ],
+  "caption": {
+    "tiktok": "Tortugas Monterrico: nacen lejos del nido de su madre. De cada nido de parlama, el 20 % va a un tortugario. Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido. #Guatemala #Monterrico #tortugas #parlama",
+    "instagram": "En Monterrico, muchas tortugas nacen en un vivero, no en el nido que cavó su madre.\n\nLa ley permite consumir los huevos de parlama si de cada nido se entrega el 20 % a un tortugario. Los de baule se entregan todos.\n\nLas hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido.\n\n#Guatemala #Monterrico #tortugas #parlama #SantaRosa",
+    "facebook": "Las tortugas de Monterrico nacen lejos del nido que cavó su madre: en el tortugario de la reserva, que es de la USAC desde 1977. De cada nido de parlama, el 20 % de los huevos se entrega a un tortugario. Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido.",
+    "shorts": "Tortugas de Monterrico: por qué nacen lejos del nido de su madre\nDe cada nido de parlama, el 20 % va a un tortugario. Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido. #Shorts #Guatemala #Monterrico"
+  },
+  "palabra_clave": "tortugas Monterrico",
+  "ajustes": [
+    {
+      "fecha": "2026-12-11",
+      "escena": 1,
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 80,
+        "elevacion": 28,
+        "dist_m": 6
+      },
+      "cambios": {
+        "azimut": 100,
+        "elevacion": 45,
+        "dist_m": 7
+      },
+      "quita": [],
+      "por": "PORTADA media vacía"
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "3C11/3C12 del crítico (probados)",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 10,
+        "elevacion": 12
+      },
+      "cambios": {
+        "dist_m": 7,
+        "elevacion": 16
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 4,
+      "quita": [],
+      "por": "3C11/3C12 del crítico (probados)",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 9
+      },
+      "cambios": {
+        "dist_m": 7
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "3C11/3C12 del crítico (probados)",
+      "elemento": "mundos.nido-corte.ambiente",
+      "antes": {
+        "ambiente": "campo"
+      },
+      "cambios": {
+        "ambiente": "costa"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "3C11/3C12 del crítico (probados)",
+      "elemento": "mundos.nido-corte.casa-1",
+      "antes": {
+        "lugar": "nido.fondo-izq"
+      },
+      "cambios": {
+        "lugar": [
+          -14,
+          30
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "3C11/3C12 del crítico (probados)",
+      "elemento": "mundos.nido-corte.arbol-1",
+      "antes": {
+        "lugar": "nido.fondo-der"
+      },
+      "cambios": {
+        "lugar": [
+          12,
+          34
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "3C11/3C12 del crítico (probados)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "playa.crias",
+        "dist_m": 14,
+        "azimut": 185,
+        "elevacion": 13
+      },
+      "cambios": {
+        "mira": "playa.crias",
+        "dist_m": 6,
+        "azimut": 185,
+        "elevacion": 13
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "3C11/3C12 del crítico (probados)",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "roce"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "3C11/3C12 del crítico (probados)",
+      "elemento": "caption",
+      "antes": {
+        "facebook": "Las tortugas de Monterrico nacen lejos del nido que cavó su madre: en el tortugario de la reserva, que la USAC maneja desde 1977. De cada nido de parlama, el 20 % de los huevos se entrega para que nazcan ahí.",
+        "instagram": "Las tortugas de Monterrico nacen en un vivero, no en el nido que cavó su madre.\n\nLa ley permite consumir los huevos de parlama si de cada nido se entrega el 20 % a un tortugario. Los de baule se entregan todos.\n\n#Guatemala #Monterrico #tortugas #parlama #SantaRosa"
+      },
+      "cambios": {
+        "facebook": "Las tortugas de Monterrico nacen lejos del nido que cavó su madre: en el tortugario de la reserva, que es de la USAC desde 1977. De cada nido de parlama, el 20 % de los huevos se entrega a un tortugario.",
+        "instagram": "En Monterrico, muchas tortugas nacen en un vivero, no en el nido que cavó su madre.\n\nLa ley permite consumir los huevos de parlama si de cada nido se entrega el 20 % a un tortugario. Los de baule se entregan todos.\n\n#Guatemala #Monterrico #tortugas #parlama #SantaRosa"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "escenas flojas: playa-noche y playa-tarde más cerca (encuadre), visitantes como personajes",
+      "elemento": "mundos.playa-tarde.visitante-1",
+      "antes": {
+        "objeto": "mujer"
+      },
+      "cambios": {
+        "objeto": "vecina_urbana"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "escenas flojas: playa-noche y playa-tarde más cerca (encuadre), visitantes como personajes",
+      "elemento": "mundos.playa-tarde.visitante-2",
+      "antes": {
+        "objeto": "nino"
+      },
+      "cambios": {
+        "objeto": "nina"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "escenas flojas: playa-noche y playa-tarde más cerca (encuadre), visitantes como personajes",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 18.6
+      },
+      "cambios": {
+        "dist_m": 12.6
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 8,
+      "quita": [],
+      "por": "escenas flojas: playa-noche y playa-tarde más cerca (encuadre), visitantes como personajes",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          8.0,
+          -2.5
+        ],
+        "dist_m": 39,
+        "azimut": 180,
+        "elevacion": 24
+      },
+      "cambios": {
+        "mira": "playa.publico",
+        "dist_m": 15.5,
+        "azimut": 180,
+        "elevacion": 24
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 8,
+      "quita": [],
+      "por": "escenas flojas: playa-noche y playa-tarde más cerca (encuadre), visitantes como personajes",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          8.0,
+          -2.5
+        ],
+        "dist_m": 32,
+        "azimut": 190,
+        "elevacion": 22
+      },
+      "cambios": {
+        "mira": "playa.liberacion",
+        "dist_m": 15.5,
+        "azimut": 190,
+        "elevacion": 22
+      }
+    },
+    {
+      "por": "escenas flojas: frente al Pacífico no hay cerros (horizonte mar en playa-noche, nido-corte y playa-tarde)",
+      "cambios": [
+        {
+          "elemento": "mundos.playa-noche",
+          "set": {
+            "horizonte": "mar"
+          }
+        },
+        {
+          "elemento": "mundos.nido-corte",
+          "set": {
+            "horizonte": "mar"
+          }
+        },
+        {
+          "elemento": "mundos.playa-tarde",
+          "set": {
+            "horizonte": "mar"
+          }
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 6,
+        "elevacion": 13
+      },
+      "cambios": {
+        "dist_m": 8,
+        "elevacion": 40
+      },
+      "quita": [],
+      "por": "3C11: «y corren solas» sin la visitante en primer plano: las crías se ven desde arriba"
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "3C11 playa-noche: mirar desde el mar con la duna detras de la parlama (aprobada por el usuario)",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 185,
+        "elevacion": 12,
+        "dist_m": 12.6
+      },
+      "cambios": {
+        "azimut": 345,
+        "elevacion": 18,
+        "dist_m": 16
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "3C11 playa-noche: mirar desde el mar con la duna detras de la parlama (aprobada por el usuario)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "playa.nido",
+        "azimut": 200,
+        "dist_m": 7,
+        "elevacion": 16
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          -3.8
+        ],
+        "azimut": 345,
+        "dist_m": 17.9,
+        "elevacion": 22
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "3C11 playa-noche: mirar desde el mar con la duna detras de la parlama (aprobada por el usuario)",
+      "elemento": "marcas:0",
+      "antes": {
+        "lugar": "playa.orilla"
+      },
+      "cambios": {
+        "lugar": "playa.nido"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 4,
+      "quita": [],
+      "por": "3C11 playa-noche: mirar desde el mar con la duna detras de la parlama (aprobada por el usuario)",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 200
+      },
+      "cambios": {
+        "azimut": 345
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 4,
+      "quita": [],
+      "por": "3C11 playa-noche: mirar desde el mar con la duna detras de la parlama (aprobada por el usuario)",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 200
+      },
+      "cambios": {
+        "azimut": 345
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico: 3C12 y 3C14 (mejoras probadas)",
+      "elemento": "cifras:0",
+      "antes": {
+        "fuente": null
+      },
+      "cambios": {
+        "fuente": "AGN"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico: 3C12 y 3C14 (mejoras probadas)",
+      "elemento": "cifras:1",
+      "antes": {
+        "rotulo": "más calor, más hembras"
+      },
+      "cambios": {
+        "rotulo": "en muchas tortugas: más calor, más hembras"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico: 3C12 y 3C14 (mejoras probadas)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "marcador"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "crítico: 3C12 y 3C14 (mejoras probadas)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Tortugas Monterrico: nacen lejos del nido de su madre. De cada nido de parlama, el 20 % va al tortugario. #Guatemala #Monterrico #tortugas #parlama",
+        "shorts": "Tortugas de Monterrico: por qué nacen lejos del nido de su madre\nDe cada nido de parlama, el 20 % va al tortugario. #Shorts #Guatemala #Monterrico"
+      },
+      "cambios": {
+        "tiktok": "Tortugas Monterrico: nacen lejos del nido de su madre. De cada nido de parlama, el 20 % va a un tortugario. #Guatemala #Monterrico #tortugas #parlama",
+        "shorts": "Tortugas de Monterrico: por qué nacen lejos del nido de su madre\nDe cada nido de parlama, el 20 % va a un tortugario. #Shorts #Guatemala #Monterrico"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido.",
+        "final": "Las que lleguen a adultas suelen volver a esta costa."
+      },
+      "cambios": {
+        "texto": "Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido.",
+        "final": "Las que lleguen a adultas suelen volver a esta costa."
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "mejora aprobada 3C6: el cierre termina con crías en la arena, de cerca",
+      "elemento": "eventos:1",
+      "antes": {
+        "a": 1
+      },
+      "cambios": {
+        "a": 0.95
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "mejora aprobada 3C6: el cierre termina con crías en la arena, de cerca",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "playa.crias",
+        "dist_m": 26,
+        "azimut": 180,
+        "elevacion": 30
+      },
+      "cambios": {
+        "mira": [
+          16.0,
+          -9.3
+        ],
+        "dist_m": 16.5,
+        "azimut": 180,
+        "elevacion": 30
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "captions desde el guion final: terminan con el cierre c1 (m495)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Tortugas Monterrico: nacen lejos del nido de su madre. De cada nido de parlama, el 20 % va a un tortugario. #Guatemala #Monterrico #tortugas #parlama",
+        "instagram": "En Monterrico, muchas tortugas nacen en un vivero, no en el nido que cavó su madre.\n\nLa ley permite consumir los huevos de parlama si de cada nido se entrega el 20 % a un tortugario. Los de baule se entregan todos.\n\n#Guatemala #Monterrico #tortugas #parlama #SantaRosa",
+        "facebook": "Las tortugas de Monterrico nacen lejos del nido que cavó su madre: en el tortugario de la reserva, que es de la USAC desde 1977. De cada nido de parlama, el 20 % de los huevos se entrega a un tortugario.",
+        "shorts": "Tortugas de Monterrico: por qué nacen lejos del nido de su madre\nDe cada nido de parlama, el 20 % va a un tortugario. #Shorts #Guatemala #Monterrico"
+      },
+      "cambios": {
+        "tiktok": "Tortugas Monterrico: nacen lejos del nido de su madre. De cada nido de parlama, el 20 % va a un tortugario. Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido. #Guatemala #Monterrico #tortugas #parlama",
+        "instagram": "En Monterrico, muchas tortugas nacen en un vivero, no en el nido que cavó su madre.\n\nLa ley permite consumir los huevos de parlama si de cada nido se entrega el 20 % a un tortugario. Los de baule se entregan todos.\n\nLas hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido.\n\n#Guatemala #Monterrico #tortugas #parlama #SantaRosa",
+        "facebook": "Las tortugas de Monterrico nacen lejos del nido que cavó su madre: en el tortugario de la reserva, que es de la USAC desde 1977. De cada nido de parlama, el 20 % de los huevos se entrega a un tortugario. Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido.",
+        "shorts": "Tortugas de Monterrico: por qué nacen lejos del nido de su madre\nDe cada nido de parlama, el 20 % va a un tortugario. Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido. #Shorts #Guatemala #Monterrico"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "mejora 3C6: crías aún en la arena al final, cámara más cerca",
+      "elemento": "eventos:0",
+      "antes": {
+        "a": 0.9
+      },
+      "cambios": {
+        "a": 0.8
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "mejora 3C6: crías aún en la arena al final, cámara más cerca",
+      "elemento": "eventos:1",
+      "antes": {
+        "de": 0.9,
+        "a": 0.95
+      },
+      "cambios": {
+        "de": 0.8,
+        "a": 0.88
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "mejora 3C6: crías aún en la arena al final, cámara más cerca",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          16.0,
+          -9.3
+        ],
+        "dist_m": 16.5,
+        "azimut": 180,
+        "elevacion": 30
+      },
+      "cambios": {
+        "mira": "playa.crias",
+        "dist_m": 11,
+        "azimut": 180,
+        "elevacion": 22
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "mejora 3C6: encuadre calculado sobre las crías (M3D15 con margen)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "playa.crias",
+        "dist_m": 11,
+        "azimut": 180,
+        "elevacion": 22
+      },
+      "cambios": {
+        "mira": [
+          16.0,
+          -9.3
+        ],
+        "dist_m": 16.5,
+        "azimut": 180,
+        "elevacion": 30
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido.",
+        "final": "Las que lleguen a adultas suelen volver a esta costa."
+      },
+      "cambios": {
+        "texto": "Las hembras que lleguen a adultas suelen volver a esta costa, a cavar su propio nido.",
+        "final": "Las que lleguen a adultas suelen volver a esta costa."
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico 3C6: el cierre termina cerca de las crías y al_mar no llega a 1",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          16.0,
+          -9.3
+        ],
+        "dist_m": 16.5,
+        "azimut": 180,
+        "elevacion": 30
+      },
+      "cambios": {
+        "mira": "playa.crias",
+        "dist_m": 10,
+        "azimut": 180,
+        "elevacion": 28
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico 3C6: el cierre termina cerca de las crías y al_mar no llega a 1",
+      "elemento": "eventos:1",
+      "antes": {
+        "a": 0.88
+      },
+      "cambios": {
+        "a": 0.85
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C6: el cierre termina cerca de las crías y al_mar no llega a 1",
+      "elemento": "mundos.playa-tarde.playa",
+      "antes": {
+        "cria_escala": null
+      },
+      "cambios": {
+        "cria_escala": 4
+      }
+    },
+    {
+      "por": "usuario: qué hace una casa en el corte del nido; quitar decoración ajena (retoque visual)",
+      "mundo": "nido-corte",
+      "cambio": "sin casa-1, arbol-1, cayuco ni ambiente; vegetacion false; horizonte llano"
+    },
+    {
+      "fecha": "2026-12-11",
+      "por": "usuario: el corte del nido explica el calor (retoque visual)",
+      "mundo": "nido-corte",
+      "cambio": "capas, sol, sensor, umbrales y escala encendidos en nidocorte"
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario: el mar de playa-noche tiene que verse (la parlama sale de las olas)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "playa.marea-alta",
+        "dist_m": 16,
+        "azimut": 345,
+        "elevacion": 18
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          -3.8
+        ],
+        "dist_m": 16,
+        "azimut": 180,
+        "elevacion": 18
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario: el mar de playa-noche tiene que verse (la parlama sale de las olas)",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 345,
+        "elevacion": 22
+      },
+      "cambios": {
+        "azimut": 180,
+        "elevacion": 22
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario: el mar de playa-noche tiene que verse (la parlama sale de las olas)",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 345
+      },
+      "cambios": {
+        "azimut": 185
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario: el mar de playa-noche tiene que verse (la parlama sale de las olas)",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 345
+      },
+      "cambios": {
+        "azimut": 185
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "retoque visual: cámara baja hacia la orilla en la escena 3 (3C14.5) y nido más cerca en 6-7 (3C11)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          0.0,
+          -3.8
+        ],
+        "dist_m": 16,
+        "elevacion": 18
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          -10.5
+        ],
+        "dist_m": 15.5,
+        "elevacion": 8
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "retoque visual: cámara baja hacia la orilla en la escena 3 (3C14.5) y nido más cerca en 6-7 (3C11)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          0.0,
+          -3.8
+        ],
+        "dist_m": 17.9,
+        "elevacion": 22
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          -10.5
+        ],
+        "dist_m": 15.5,
+        "elevacion": 14
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "retoque visual: cámara baja hacia la orilla en la escena 3 (3C14.5) y nido más cerca en 6-7 (3C11)",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 6.5
+      },
+      "cambios": {
+        "dist_m": 6
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "retoque visual: cámara baja hacia la orilla en la escena 3 (3C14.5) y nido más cerca en 6-7 (3C11)",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 6.5
+      },
+      "cambios": {
+        "dist_m": 6
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque visual: cámara baja hacia la orilla en la escena 3 (3C14.5) y nido más cerca en 6-7 (3C11)",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 6.5
+      },
+      "cambios": {
+        "dist_m": 6
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque visual: cámara baja hacia la orilla en la escena 3 (3C14.5) y nido más cerca en 6-7 (3C11)",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 6.5
+      },
+      "cambios": {
+        "dist_m": 6
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "retoque visual: el bloque del nido sube en el cuadro y llena el fondo vacío (3C14.5)",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 14
+      },
+      "cambios": {
+        "elevacion": 26
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "retoque visual: el bloque del nido sube en el cuadro y llena el fondo vacío (3C14.5)",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 10
+      },
+      "cambios": {
+        "elevacion": 22
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque visual: el bloque del nido sube en el cuadro y llena el fondo vacío (3C14.5)",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 10
+      },
+      "cambios": {
+        "elevacion": 22
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque visual: el bloque del nido sube en el cuadro y llena el fondo vacío (3C14.5)",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 12
+      },
+      "cambios": {
+        "elevacion": 24
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "retoque visual: piezas b1/b2 reconstruidas (oleaje; nido al centro-derecha, sensor y umbrales)",
+      "elemento": "mundos.nido-corte.nido",
+      "antes": {
+        "nido_l": null
+      },
+      "cambios": {
+        "nido_l": 0.35
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "retoque visual: piezas b1/b2 reconstruidas (oleaje; nido al centro-derecha, sensor y umbrales)",
+      "elemento": "mundos.playa-noche.playa",
+      "antes": {
+        "oleaje": null
+      },
+      "cambios": {
+        "oleaje": 0.7
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "retoque visual: piezas b1/b2 reconstruidas (oleaje; nido al centro-derecha, sensor y umbrales)",
+      "elemento": "mundos.playa-tarde.playa",
+      "antes": {
+        "oleaje": null
+      },
+      "cambios": {
+        "oleaje": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "retoque visual: piezas b1/b2 reconstruidas (oleaje; nido al centro-derecha, sensor y umbrales)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "nido.camara",
+        "azimut": 0,
+        "elevacion": 26,
+        "dist_m": 6
+      },
+      "cambios": {
+        "mira": "nido.vista",
+        "azimut": 0,
+        "elevacion": 24,
+        "dist_m": 6
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "retoque visual: piezas b1/b2 reconstruidas (oleaje; nido al centro-derecha, sensor y umbrales)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "nido.camara",
+        "azimut": 15,
+        "elevacion": 22,
+        "dist_m": 6
+      },
+      "cambios": {
+        "mira": "nido.vista",
+        "azimut": 12,
+        "elevacion": 22,
+        "dist_m": 6
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "retoque visual: piezas b1/b2 reconstruidas (oleaje; nido al centro-derecha, sensor y umbrales)",
+      "elemento": "eventos:1",
+      "antes": {
+        "de": 0,
+        "a": 0.6
+      },
+      "cambios": {
+        "de": 0,
+        "a": 0.3
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "retoque visual: piezas b1/b2 reconstruidas (oleaje; nido al centro-derecha, sensor y umbrales)",
+      "elemento": "eventos:2",
+      "antes": null,
+      "cambios": {
+        "dice": "por encima de unos 29 grados",
+        "dur": 1.6,
+        "tipo": "fase",
+        "pieza": "nido",
+        "nombre": "calentar",
+        "de": 0.3,
+        "a": 0.5
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque visual: piezas b1/b2 reconstruidas (oleaje; nido al centro-derecha, sensor y umbrales)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "nido.a-30cm",
+        "azimut": 0,
+        "elevacion": 22,
+        "dist_m": 6
+      },
+      "cambios": {
+        "mira": "nido.vista",
+        "azimut": 0,
+        "elevacion": 22,
+        "dist_m": 6
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque visual: piezas b1/b2 reconstruidas (oleaje; nido al centro-derecha, sensor y umbrales)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "nido.camara",
+        "azimut": -10,
+        "elevacion": 24,
+        "dist_m": 6
+      },
+      "cambios": {
+        "mira": "nido.vista",
+        "azimut": -10,
+        "elevacion": 24,
+        "dist_m": 6
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque visual: piezas b1/b2 reconstruidas (oleaje; nido al centro-derecha, sensor y umbrales)",
+      "elemento": "eventos:0",
+      "antes": {
+        "de": 0.6,
+        "a": 0.85
+      },
+      "cambios": {
+        "de": 0.5,
+        "a": 0.82
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque visual: piezas b1/b2 reconstruidas (oleaje; nido al centro-derecha, sensor y umbrales)",
+      "elemento": "marcas:0",
+      "antes": {
+        "lugar": "nido.a-30cm"
+      },
+      "cambios": {
+        "lugar": "nido.sensor"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          0.0,
+          -10.5
+        ],
+        "dist_m": 15.5,
+        "azimut": 180,
+        "elevacion": 8,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          -15.5
+        ],
+        "dist_m": 37,
+        "azimut": 180,
+        "elevacion": 14,
+        "mira_lev_m": 0.2
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          0.0,
+          -10.5
+        ],
+        "dist_m": 15.5,
+        "azimut": 180,
+        "elevacion": 14
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          -13.0
+        ],
+        "dist_m": 32,
+        "azimut": 182,
+        "elevacion": 15
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 4,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "playa.nido",
+        "dist_m": 6.5,
+        "azimut": 185,
+        "elevacion": 16
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          -7.0
+        ],
+        "dist_m": 22,
+        "azimut": 185,
+        "elevacion": 15
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 4,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "playa.nido",
+        "dist_m": 7,
+        "azimut": 185,
+        "elevacion": 12
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          -12.0
+        ],
+        "dist_m": 27,
+        "azimut": 185,
+        "elevacion": 13
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 8,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "playa.publico",
+        "dist_m": 15.5,
+        "azimut": 180,
+        "elevacion": 24,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          16.0,
+          -13.0
+        ],
+        "dist_m": 14,
+        "azimut": 180,
+        "elevacion": 13,
+        "mira_lev_m": 0.8
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 8,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "playa.liberacion",
+        "dist_m": 15.5,
+        "azimut": 190,
+        "elevacion": 22
+      },
+      "cambios": {
+        "mira": [
+          16.0,
+          -15.0
+        ],
+        "dist_m": 14,
+        "azimut": 190,
+        "elevacion": 13
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "playa.liberacion",
+        "dist_m": 14,
+        "azimut": 185,
+        "elevacion": 16
+      },
+      "cambios": {
+        "mira": [
+          16.0,
+          -14.0
+        ],
+        "dist_m": 10,
+        "azimut": 185,
+        "elevacion": 12
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "playa.crias",
+        "dist_m": 8,
+        "azimut": 185,
+        "elevacion": 40
+      },
+      "cambios": {
+        "mira": [
+          16.0,
+          -17.0
+        ],
+        "dist_m": 9,
+        "azimut": 180,
+        "elevacion": 14
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "playa.crias",
+        "dist_m": 16,
+        "azimut": 180,
+        "elevacion": 15
+      },
+      "cambios": {
+        "mira": [
+          16.0,
+          -19.0
+        ],
+        "dist_m": 9,
+        "azimut": 185,
+        "elevacion": 16
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "playa.crias",
+        "dist_m": 10,
+        "azimut": 180,
+        "elevacion": 28
+      },
+      "cambios": {
+        "mira": [
+          16.0,
+          -19.0
+        ],
+        "dist_m": 9,
+        "azimut": 185,
+        "elevacion": 16
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "nido.vista",
+        "dist_m": 6,
+        "azimut": 0,
+        "elevacion": 24,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          0.6,
+          0.1
+        ],
+        "dist_m": 6.5,
+        "azimut": 0,
+        "elevacion": 24,
+        "mira_lev_m": 0.2
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "nido.vista",
+        "dist_m": 6,
+        "azimut": 12,
+        "elevacion": 22,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          0.6,
+          0.1
+        ],
+        "dist_m": 6.5,
+        "azimut": 8,
+        "elevacion": 22,
+        "mira_lev_m": 0.2
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "nido.vista",
+        "dist_m": 6,
+        "azimut": 0,
+        "elevacion": 22,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          0.6,
+          0.1
+        ],
+        "dist_m": 6.5,
+        "azimut": 0,
+        "elevacion": 22,
+        "mira_lev_m": 0.2
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "nido.vista",
+        "dist_m": 6,
+        "azimut": -10,
+        "elevacion": 24,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          0.6,
+          0.1
+        ],
+        "dist_m": 6.6,
+        "azimut": -8,
+        "elevacion": 24,
+        "mira_lev_m": 0.2
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "marcas:1",
+      "antes": null,
+      "cambios": {
+        "lugar": "nido.umbral-29",
+        "texto": "29 °C",
+        "dice": "por encima de unos 29 grados"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque visual: el mar cercano en el tercio de arriba (3, 4, 8, 9, 10); el medidor entero y las marcas 29/35 °C (6, 7)",
+      "elemento": "marcas:1",
+      "antes": null,
+      "cambios": {
+        "lugar": "nido.umbral-35",
+        "texto": "35 °C",
+        "dice": "35 grados"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque visual: el bloque y el medidor enteros en la escena 7",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 0
+      },
+      "cambios": {
+        "azimut": 4
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque visual: el bloque y el medidor enteros en la escena 7",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": -8,
+        "dist_m": 6.6
+      },
+      "cambios": {
+        "azimut": 0,
+        "dist_m": 6.8
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "retoque visual: la suelta sin el público delante, el agua arriba",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 185,
+        "elevacion": 12
+      },
+      "cambios": {
+        "azimut": 155,
+        "elevacion": 16
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "retoque visual: la suelta por encima de las cabezas, el agua arriba",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 155,
+        "elevacion": 16,
+        "dist_m": 10
+      },
+      "cambios": {
+        "azimut": 150,
+        "elevacion": 20,
+        "dist_m": 10
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "retoque del usuario 2026-12-11: orilla de noche de cerca, sin pin 35 °C repetido, liberación sin nuca ni cubeta en primer plano",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          0.0,
+          -15.5
+        ],
+        "dist_m": 37,
+        "azimut": 180,
+        "elevacion": 14
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          -10.5
+        ],
+        "dist_m": 15.5,
+        "azimut": 180,
+        "elevacion": 8
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "retoque del usuario 2026-12-11: orilla de noche de cerca, sin pin 35 °C repetido, liberación sin nuca ni cubeta en primer plano",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          0.0,
+          -13.0
+        ],
+        "dist_m": 32,
+        "azimut": 182,
+        "elevacion": 15
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          -10.0
+        ],
+        "dist_m": 18,
+        "azimut": 182,
+        "elevacion": 10
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque del usuario 2026-12-11: orilla de noche de cerca, sin pin 35 °C repetido, liberación sin nuca ni cubeta en primer plano",
+      "elemento": "marcas:1",
+      "antes": {
+        "lugar": "nido.umbral-35",
+        "texto": "35 °C",
+        "dice": "35 grados"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "retoque del usuario 2026-12-11: orilla de noche de cerca, sin pin 35 °C repetido, liberación sin nuca ni cubeta en primer plano",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 10,
+        "elevacion": 20
+      },
+      "cambios": {
+        "dist_m": 13,
+        "elevacion": 30
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "retoque del usuario 2026-12-11: orilla de noche de cerca, sin pin 35 °C repetido, liberación sin nuca ni cubeta en primer plano",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          16.0,
+          -19.0
+        ],
+        "dist_m": 9,
+        "azimut": 185,
+        "elevacion": 16
+      },
+      "cambios": {
+        "mira": "playa.crias",
+        "dist_m": 12,
+        "azimut": 185,
+        "elevacion": 26
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "retoque del usuario 2026-12-11: orilla de noche de cerca, sin pin 35 °C repetido, liberación sin nuca ni cubeta en primer plano",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          16.0,
+          -19.0
+        ],
+        "dist_m": 9,
+        "azimut": 185,
+        "elevacion": 16
+      },
+      "cambios": {
+        "mira": "playa.crias",
+        "dist_m": 12,
+        "azimut": 185,
+        "elevacion": 26
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "liberación: cámara más alta, por encima de la gente, sin nucas en primer plano",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 13,
+        "elevacion": 30
+      },
+      "cambios": {
+        "dist_m": 15,
+        "elevacion": 40
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "liberación: cámara más alta, por encima de la gente, sin nucas en primer plano",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 9,
+        "elevacion": 14
+      },
+      "cambios": {
+        "dist_m": 14,
+        "elevacion": 36
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "liberación: cámara más alta, por encima de la gente, sin nucas en primer plano",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 12,
+        "elevacion": 26
+      },
+      "cambios": {
+        "dist_m": 15,
+        "elevacion": 36
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "liberación: cámara más alta, por encima de la gente, sin nucas en primer plano",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 12,
+        "elevacion": 26
+      },
+      "cambios": {
+        "dist_m": 15,
+        "elevacion": 36
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario",
+    "cola": "corta"
+  },
+  "id": "video3d-tortugas-monterrico",
+  "slug": "tortugas-monterrico",
+  "tema": "Las tortugas de Monterrico: del nido al mar",
+  "fecha": "2026-12-11",
+  "paleta": "jade",
+  "musica": "jade-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 75.6,
+  "creditos_voz": 1148
+}

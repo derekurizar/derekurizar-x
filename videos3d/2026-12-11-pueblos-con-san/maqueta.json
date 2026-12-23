@@ -1,0 +1,3416 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "jacaranda",
+  "fps": 30,
+  "duracion_s": 80.5,
+  "protagonista": "munis",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "GUATEMALA · 340 MUNICIPIOS",
+        "texto": "133 llevan nombre de santo",
+        "hasta": 4.3
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "133",
+        "rotulo": "de 340 municipios llevan nombre de santo",
+        "fuente": "INE",
+        "t": 0.5,
+        "hasta": 3.7
+      },
+      {
+        "valor": "98",
+        "rotulo": "con San",
+        "fuente": "INE",
+        "t": 4.3333,
+        "hasta": 6.6667
+      },
+      {
+        "valor": "29",
+        "rotulo": "con Santa",
+        "fuente": "INE",
+        "t": 6.6667,
+        "hasta": 8.5333
+      },
+      {
+        "valor": "7",
+        "rotulo": "nombres repetidos en dos departamentos",
+        "fuente": "INE",
+        "t": 8.7,
+        "hasta": 11.0
+      },
+      {
+        "valor": "1538",
+        "rotulo": "cédula real",
+        "fuente": "Anuario de Historia del Derecho Español",
+        "t": 25.4667,
+        "hasta": 30.9667
+      },
+      {
+        "valor": "1549",
+        "rotulo": "la reducción, sistemática",
+        "fuente": "Anuario de Historia del Derecho Español",
+        "t": 30.9667,
+        "hasta": 37.5667
+      },
+      {
+        "valor": "1547",
+        "rotulo": "los tz'utujiles, al pueblo nuevo",
+        "fuente": "Anuario de Historia del Derecho Español",
+        "t": 63.0667,
+        "hasta": 67.9333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.014
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.056,
+        "end": 0.686
+      },
+      {
+        "text": "ciento",
+        "start": 0.744,
+        "end": 1.087
+      },
+      {
+        "text": "treinta",
+        "start": 1.145,
+        "end": 1.545
+      },
+      {
+        "text": "y",
+        "start": 1.603,
+        "end": 1.66
+      },
+      {
+        "text": "tres",
+        "start": 1.717,
+        "end": 1.946
+      },
+      {
+        "text": "municipios",
+        "start": 2.004,
+        "end": 2.576
+      },
+      {
+        "text": "llevan",
+        "start": 2.634,
+        "end": 2.977
+      },
+      {
+        "text": "nombre",
+        "start": 3.035,
+        "end": 3.378
+      },
+      {
+        "text": "de",
+        "start": 3.435,
+        "end": 3.55
+      },
+      {
+        "text": "santo.",
+        "start": 3.607,
+        "end": 4.008
+      },
+      {
+        "text": "Noventa",
+        "start": 4.587,
+        "end": 4.946
+      },
+      {
+        "text": "y",
+        "start": 4.997,
+        "end": 5.049
+      },
+      {
+        "text": "ocho",
+        "start": 5.1,
+        "end": 5.305
+      },
+      {
+        "text": "empiezan",
+        "start": 5.356,
+        "end": 5.767
+      },
+      {
+        "text": "con",
+        "start": 5.818,
+        "end": 5.972
+      },
+      {
+        "text": "San;",
+        "start": 6.024,
+        "end": 6.28
+      },
+      {
+        "text": "veintinueve,",
+        "start": 6.904,
+        "end": 7.591
+      },
+      {
+        "text": "con",
+        "start": 7.644,
+        "end": 7.802
+      },
+      {
+        "text": "Santa.",
+        "start": 7.855,
+        "end": 8.225
+      },
+      {
+        "text": "Y",
+        "start": 8.842,
+        "end": 8.903
+      },
+      {
+        "text": "siete",
+        "start": 8.965,
+        "end": 9.272
+      },
+      {
+        "text": "nombres",
+        "start": 9.334,
+        "end": 9.764
+      },
+      {
+        "text": "se",
+        "start": 9.826,
+        "end": 9.949
+      },
+      {
+        "text": "repiten",
+        "start": 10.01,
+        "end": 10.441
+      },
+      {
+        "text": "en",
+        "start": 10.501,
+        "end": 10.625
+      },
+      {
+        "text": "dos",
+        "start": 10.686,
+        "end": 10.871
+      },
+      {
+        "text": "departamentos,",
+        "start": 10.932,
+        "end": 11.637
+      },
+      {
+        "text": "como",
+        "start": 11.699,
+        "end": 11.944
+      },
+      {
+        "text": "San",
+        "start": 12.006,
+        "end": 12.191
+      },
+      {
+        "text": "Pedro",
+        "start": 12.222,
+        "end": 12.502
+      },
+      {
+        "text": "Sacatepéquez.",
+        "start": 12.563,
+        "end": 13.424
+      },
+      {
+        "text": "¿De",
+        "start": 14.181,
+        "end": 14.285
+      },
+      {
+        "text": "dónde",
+        "start": 14.336,
+        "end": 14.593
+      },
+      {
+        "text": "salieron",
+        "start": 14.645,
+        "end": 15.056
+      },
+      {
+        "text": "tantos",
+        "start": 15.108,
+        "end": 15.416
+      },
+      {
+        "text": "santos?",
+        "start": 15.468,
+        "end": 15.879
+      },
+      {
+        "text": "En",
+        "start": 16.967,
+        "end": 17.074
+      },
+      {
+        "text": "el",
+        "start": 17.128,
+        "end": 17.236
+      },
+      {
+        "text": "siglo",
+        "start": 17.289,
+        "end": 17.558
+      },
+      {
+        "text": "dieciséis,",
+        "start": 17.612,
+        "end": 18.203
+      },
+      {
+        "text": "mucha",
+        "start": 18.257,
+        "end": 18.526
+      },
+      {
+        "text": "gente",
+        "start": 18.579,
+        "end": 18.849
+      },
+      {
+        "text": "del",
+        "start": 18.902,
+        "end": 19.063
+      },
+      {
+        "text": "altiplano",
+        "start": 19.117,
+        "end": 19.601
+      },
+      {
+        "text": "vivía",
+        "start": 19.655,
+        "end": 19.923
+      },
+      {
+        "text": "dispersa",
+        "start": 19.978,
+        "end": 20.408
+      },
+      {
+        "text": "por",
+        "start": 20.461,
+        "end": 20.622
+      },
+      {
+        "text": "montes",
+        "start": 20.676,
+        "end": 20.999
+      },
+      {
+        "text": "y",
+        "start": 21.052,
+        "end": 21.106
+      },
+      {
+        "text": "barrancos,",
+        "start": 21.16,
+        "end": 21.751
+      },
+      {
+        "text": "y",
+        "start": 22.079,
+        "end": 22.139
+      },
+      {
+        "text": "así",
+        "start": 22.199,
+        "end": 22.381
+      },
+      {
+        "text": "era",
+        "start": 22.442,
+        "end": 22.624
+      },
+      {
+        "text": "casi",
+        "start": 22.684,
+        "end": 22.927
+      },
+      {
+        "text": "imposible",
+        "start": 22.988,
+        "end": 23.533
+      },
+      {
+        "text": "cobrarle",
+        "start": 23.593,
+        "end": 24.079
+      },
+      {
+        "text": "tributo.",
+        "start": 24.139,
+        "end": 24.684
+      },
+      {
+        "text": "En",
+        "start": 25.574,
+        "end": 25.681
+      },
+      {
+        "text": "mil",
+        "start": 25.733,
+        "end": 25.891
+      },
+      {
+        "text": "quinientos",
+        "start": 25.945,
+        "end": 26.473
+      },
+      {
+        "text": "treinta",
+        "start": 26.527,
+        "end": 26.897
+      },
+      {
+        "text": "y",
+        "start": 26.95,
+        "end": 27.002
+      },
+      {
+        "text": "ocho,",
+        "start": 27.056,
+        "end": 27.373
+      },
+      {
+        "text": "una",
+        "start": 27.426,
+        "end": 27.584
+      },
+      {
+        "text": "cédula",
+        "start": 27.638,
+        "end": 27.955
+      },
+      {
+        "text": "real",
+        "start": 28.008,
+        "end": 28.22
+      },
+      {
+        "text": "aceptó",
+        "start": 28.272,
+        "end": 28.59
+      },
+      {
+        "text": "juntarla",
+        "start": 28.642,
+        "end": 29.066
+      },
+      {
+        "text": "en",
+        "start": 29.119,
+        "end": 29.224
+      },
+      {
+        "text": "pueblos",
+        "start": 29.277,
+        "end": 29.648
+      },
+      {
+        "text": "más",
+        "start": 29.701,
+        "end": 29.859
+      },
+      {
+        "text": "grandes.",
+        "start": 29.912,
+        "end": 30.388
+      },
+      {
+        "text": "Desde",
+        "start": 30.921,
+        "end": 31.172
+      },
+      {
+        "text": "mil",
+        "start": 31.223,
+        "end": 31.373
+      },
+      {
+        "text": "quinientos",
+        "start": 31.424,
+        "end": 31.926
+      },
+      {
+        "text": "cuarenta",
+        "start": 31.976,
+        "end": 32.378
+      },
+      {
+        "text": "y",
+        "start": 32.428,
+        "end": 32.478
+      },
+      {
+        "text": "nueve,",
+        "start": 32.529,
+        "end": 32.88
+      },
+      {
+        "text": "la",
+        "start": 33.144,
+        "end": 33.246
+      },
+      {
+        "text": "reducción",
+        "start": 33.297,
+        "end": 33.754
+      },
+      {
+        "text": "fue",
+        "start": 33.805,
+        "end": 33.958
+      },
+      {
+        "text": "sistemática:",
+        "start": 34.009,
+        "end": 34.67
+      },
+      {
+        "text": "los",
+        "start": 35.068,
+        "end": 35.209
+      },
+      {
+        "text": "frailes",
+        "start": 35.256,
+        "end": 35.585
+      },
+      {
+        "text": "la",
+        "start": 35.632,
+        "end": 35.726
+      },
+      {
+        "text": "buscaban",
+        "start": 35.773,
+        "end": 36.15
+      },
+      {
+        "text": "por",
+        "start": 36.197,
+        "end": 36.338
+      },
+      {
+        "text": "los",
+        "start": 36.385,
+        "end": 36.526
+      },
+      {
+        "text": "montes.",
+        "start": 36.573,
+        "end": 36.95
+      },
+      {
+        "text": "Los",
+        "start": 37.833,
+        "end": 37.99
+      },
+      {
+        "text": "pueblos",
+        "start": 38.041,
+        "end": 38.407
+      },
+      {
+        "text": "nuevos",
+        "start": 38.459,
+        "end": 38.771
+      },
+      {
+        "text": "se",
+        "start": 38.823,
+        "end": 38.928
+      },
+      {
+        "text": "trazaban",
+        "start": 38.98,
+        "end": 39.397
+      },
+      {
+        "text": "con",
+        "start": 39.449,
+        "end": 39.605
+      },
+      {
+        "text": "dos",
+        "start": 39.657,
+        "end": 39.813
+      },
+      {
+        "text": "calles",
+        "start": 39.866,
+        "end": 40.179
+      },
+      {
+        "text": "en",
+        "start": 40.231,
+        "end": 40.335
+      },
+      {
+        "text": "cruz",
+        "start": 40.387,
+        "end": 40.595
+      },
+      {
+        "text": "y",
+        "start": 40.648,
+        "end": 40.7
+      },
+      {
+        "text": "la",
+        "start": 40.751,
+        "end": 40.856
+      },
+      {
+        "text": "plaza",
+        "start": 40.908,
+        "end": 41.169
+      },
+      {
+        "text": "en",
+        "start": 41.221,
+        "end": 41.325
+      },
+      {
+        "text": "medio;",
+        "start": 41.377,
+        "end": 41.742
+      },
+      {
+        "text": "frente",
+        "start": 42.227,
+        "end": 42.55
+      },
+      {
+        "text": "a",
+        "start": 42.604,
+        "end": 42.658
+      },
+      {
+        "text": "ella,",
+        "start": 42.711,
+        "end": 43.034
+      },
+      {
+        "text": "la",
+        "start": 43.088,
+        "end": 43.196
+      },
+      {
+        "text": "iglesia,",
+        "start": 43.25,
+        "end": 43.734
+      },
+      {
+        "text": "el",
+        "start": 44.076,
+        "end": 44.19
+      },
+      {
+        "text": "convento",
+        "start": 44.247,
+        "end": 44.701
+      },
+      {
+        "text": "y",
+        "start": 44.758,
+        "end": 44.814
+      },
+      {
+        "text": "el",
+        "start": 44.871,
+        "end": 44.985
+      },
+      {
+        "text": "cabildo,",
+        "start": 45.041,
+        "end": 45.552
+      },
+      {
+        "text": "y",
+        "start": 46.041,
+        "end": 46.096
+      },
+      {
+        "text": "alrededor,",
+        "start": 46.151,
+        "end": 46.746
+      },
+      {
+        "text": "las",
+        "start": 47.011,
+        "end": 47.149
+      },
+      {
+        "text": "manzanas",
+        "start": 47.194,
+        "end": 47.561
+      },
+      {
+        "text": "de",
+        "start": 47.606,
+        "end": 47.697
+      },
+      {
+        "text": "las",
+        "start": 47.743,
+        "end": 47.881
+      },
+      {
+        "text": "familias.",
+        "start": 47.926,
+        "end": 48.383
+      },
+      {
+        "text": "Y",
+        "start": 49.022,
+        "end": 49.076
+      },
+      {
+        "text": "cada",
+        "start": 49.131,
+        "end": 49.349
+      },
+      {
+        "text": "uno",
+        "start": 49.404,
+        "end": 49.567
+      },
+      {
+        "text": "quedó",
+        "start": 49.622,
+        "end": 49.895
+      },
+      {
+        "text": "encomendado",
+        "start": 49.949,
+        "end": 50.549
+      },
+      {
+        "text": "a",
+        "start": 50.604,
+        "end": 50.658
+      },
+      {
+        "text": "un",
+        "start": 50.713,
+        "end": 50.822
+      },
+      {
+        "text": "santo,",
+        "start": 50.876,
+        "end": 51.258
+      },
+      {
+        "text": "muchas",
+        "start": 51.945,
+        "end": 52.256
+      },
+      {
+        "text": "veces",
+        "start": 52.308,
+        "end": 52.568
+      },
+      {
+        "text": "delante",
+        "start": 52.62,
+        "end": 52.985
+      },
+      {
+        "text": "de",
+        "start": 53.036,
+        "end": 53.14
+      },
+      {
+        "text": "su",
+        "start": 53.193,
+        "end": 53.296
+      },
+      {
+        "text": "nombre",
+        "start": 53.348,
+        "end": 53.661
+      },
+      {
+        "text": "indígena:",
+        "start": 53.713,
+        "end": 54.233
+      },
+      {
+        "text": "San",
+        "start": 54.835,
+        "end": 55.027
+      },
+      {
+        "text": "Juan",
+        "start": 55.092,
+        "end": 55.347
+      },
+      {
+        "text": "Sacatepéquez,",
+        "start": 55.412,
+        "end": 56.307
+      },
+      {
+        "text": "San",
+        "start": 56.779,
+        "end": 56.99
+      },
+      {
+        "text": "Juan",
+        "start": 57.06,
+        "end": 57.341
+      },
+      {
+        "text": "Ostuncalco,",
+        "start": 57.412,
+        "end": 58.255
+      },
+      {
+        "text": "San",
+        "start": 58.632,
+        "end": 58.831
+      },
+      {
+        "text": "Juan",
+        "start": 58.897,
+        "end": 59.162
+      },
+      {
+        "text": "La",
+        "start": 59.228,
+        "end": 59.36
+      },
+      {
+        "text": "Laguna.",
+        "start": 59.426,
+        "end": 59.956
+      },
+      {
+        "text": "Así",
+        "start": 60.733,
+        "end": 60.913
+      },
+      {
+        "text": "nació",
+        "start": 60.973,
+        "end": 61.273
+      },
+      {
+        "text": "Santiago",
+        "start": 61.332,
+        "end": 61.812
+      },
+      {
+        "text": "Atitlán:",
+        "start": 61.872,
+        "end": 62.412
+      },
+      {
+        "text": "en",
+        "start": 63.134,
+        "end": 63.251
+      },
+      {
+        "text": "mil",
+        "start": 63.31,
+        "end": 63.485
+      },
+      {
+        "text": "quinientos",
+        "start": 63.543,
+        "end": 64.129
+      },
+      {
+        "text": "cuarenta",
+        "start": 64.188,
+        "end": 64.656
+      },
+      {
+        "text": "y",
+        "start": 64.714,
+        "end": 64.773
+      },
+      {
+        "text": "siete,",
+        "start": 64.831,
+        "end": 65.241
+      },
+      {
+        "text": "los",
+        "start": 65.301,
+        "end": 65.476
+      },
+      {
+        "text": "tz'utujiles",
+        "start": 65.534,
+        "end": 66.12
+      },
+      {
+        "text": "fueron",
+        "start": 66.179,
+        "end": 66.53
+      },
+      {
+        "text": "llevados",
+        "start": 66.588,
+        "end": 67.057
+      },
+      {
+        "text": "ahí.",
+        "start": 67.115,
+        "end": 67.408
+      },
+      {
+        "text": "Hoy,",
+        "start": 68.2,
+        "end": 68.52
+      },
+      {
+        "text": "San",
+        "start": 68.584,
+        "end": 68.775
+      },
+      {
+        "text": "Juan",
+        "start": 68.84,
+        "end": 69.095
+      },
+      {
+        "text": "Sacatepéquez",
+        "start": 69.159,
+        "end": 69.927
+      },
+      {
+        "text": "celebra",
+        "start": 69.991,
+        "end": 70.439
+      },
+      {
+        "text": "cada",
+        "start": 70.503,
+        "end": 70.758
+      },
+      {
+        "text": "año",
+        "start": 70.823,
+        "end": 71.015
+      },
+      {
+        "text": "a",
+        "start": 71.078,
+        "end": 71.143
+      },
+      {
+        "text": "su",
+        "start": 71.206,
+        "end": 71.335
+      },
+      {
+        "text": "patrono,",
+        "start": 71.398,
+        "end": 71.974
+      },
+      {
+        "text": "San",
+        "start": 72.235,
+        "end": 72.369
+      },
+      {
+        "text": "Juan",
+        "start": 72.415,
+        "end": 72.594
+      },
+      {
+        "text": "Bautista.",
+        "start": 72.639,
+        "end": 73.088
+      },
+      {
+        "text": "El",
+        "start": 73.155,
+        "end": 73.245
+      },
+      {
+        "text": "santo",
+        "start": 73.291,
+        "end": 73.515
+      },
+      {
+        "text": "que",
+        "start": 74.021,
+        "end": 74.211
+      },
+      {
+        "text": "les",
+        "start": 74.276,
+        "end": 74.467
+      },
+      {
+        "text": "pusieron",
+        "start": 74.531,
+        "end": 75.042
+      },
+      {
+        "text": "en",
+        "start": 75.106,
+        "end": 75.233
+      },
+      {
+        "text": "el",
+        "start": 75.298,
+        "end": 75.425
+      },
+      {
+        "text": "siglo",
+        "start": 75.489,
+        "end": 75.809
+      },
+      {
+        "text": "dieciséis",
+        "start": 75.872,
+        "end": 76.447
+      },
+      {
+        "text": "sigue",
+        "start": 76.511,
+        "end": 76.831
+      },
+      {
+        "text": "ahí:",
+        "start": 76.894,
+        "end": 77.213
+      },
+      {
+        "text": "en",
+        "start": 77.756,
+        "end": 77.853
+      },
+      {
+        "text": "el",
+        "start": 77.902,
+        "end": 78.0
+      },
+      {
+        "text": "nombre",
+        "start": 78.049,
+        "end": 78.341
+      },
+      {
+        "text": "y",
+        "start": 78.39,
+        "end": 78.439
+      },
+      {
+        "text": "en",
+        "start": 78.488,
+        "end": 78.585
+      },
+      {
+        "text": "la",
+        "start": 78.634,
+        "end": 78.731
+      },
+      {
+        "text": "fiesta.",
+        "start": 78.781,
+        "end": 79.171
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        16.9667,
+        60.7333
+      ]
+    },
+    "seguir": {
+      "t": 40.2667,
+      "dur": 3.0
+    },
+    "pie": "Municipios: INE (lista de códigos) · Mapa: geoBoundaries · Relieve: Mapzen · Frontera: Natural Earth · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no es un lugar real",
+    "cierre": {
+      "t": 74.3333,
+      "frase": "El santo que les pusieron sigue ahí: en el nombre y en la fiesta.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-11",
+  "oficio": 3,
+  "mundos": {
+    "santos": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "noche",
+      "sonido": "ninguno",
+      "mapa_razon": "Lo contado es el territorio: 133 de 340 municipios con nombre de santo están repartidos por todo el país y solo desde arriba se ve cuántos son y que hay pares con el mismo nombre en departamentos lejanos.",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "munis",
+          "tipo": "municipiosnombre",
+          "grupo": "santo",
+          "lista": [
+            {
+              "codigo": "0101",
+              "nombre": "Guatemala"
+            },
+            {
+              "codigo": "0102",
+              "nombre": "Santa Catarina Pinula"
+            },
+            {
+              "codigo": "0103",
+              "nombre": "San José Pinula"
+            },
+            {
+              "codigo": "0104",
+              "nombre": "San José del Golfo"
+            },
+            {
+              "codigo": "0105",
+              "nombre": "Palencia"
+            },
+            {
+              "codigo": "0106",
+              "nombre": "Chinuautla",
+              "geo": "GT01-chinautla"
+            },
+            {
+              "codigo": "0107",
+              "nombre": "San Pedro Ayampuc"
+            },
+            {
+              "codigo": "0108",
+              "nombre": "Mixco"
+            },
+            {
+              "codigo": "0109",
+              "nombre": "San Pedro Sacatepéquez"
+            },
+            {
+              "codigo": "0110",
+              "nombre": "San Juan Sacatepéquez"
+            },
+            {
+              "codigo": "0111",
+              "nombre": "San Raymundo",
+              "geo": "GT01-san-raimundo"
+            },
+            {
+              "codigo": "0112",
+              "nombre": "Chuarrancho"
+            },
+            {
+              "codigo": "0113",
+              "nombre": "Fraijanes"
+            },
+            {
+              "codigo": "0114",
+              "nombre": "Amatitlán"
+            },
+            {
+              "codigo": "0115",
+              "nombre": "Villa Nueva"
+            },
+            {
+              "codigo": "0116",
+              "nombre": "Villa Canales"
+            },
+            {
+              "codigo": "0117",
+              "nombre": "Petapa"
+            },
+            {
+              "codigo": "0201",
+              "nombre": "Guastatoya"
+            },
+            {
+              "codigo": "0202",
+              "nombre": "Morazán"
+            },
+            {
+              "codigo": "0203",
+              "nombre": "San Agustín Acasagustlán",
+              "geo": "GT02-san-agustin-acasaguastlan"
+            },
+            {
+              "codigo": "0204",
+              "nombre": "San Cristobal Acasaguastlán"
+            },
+            {
+              "codigo": "0205",
+              "nombre": "El Jícaro"
+            },
+            {
+              "codigo": "0206",
+              "nombre": "Sansare"
+            },
+            {
+              "codigo": "0207",
+              "nombre": "Sanarate"
+            },
+            {
+              "codigo": "0208",
+              "nombre": "San Antonio la Paz"
+            },
+            {
+              "codigo": "0301",
+              "nombre": "Antigua Guatemala"
+            },
+            {
+              "codigo": "0302",
+              "nombre": "Jocotenango"
+            },
+            {
+              "codigo": "0303",
+              "nombre": "Pastores"
+            },
+            {
+              "codigo": "0304",
+              "nombre": "Sumpango"
+            },
+            {
+              "codigo": "0305",
+              "nombre": "Santo Domingo Xenacoj"
+            },
+            {
+              "codigo": "0306",
+              "nombre": "Santiago Sacatepéquez"
+            },
+            {
+              "codigo": "0307",
+              "nombre": "San Bartolomé",
+              "geo": "GT03-san-bartolome-milpas-altas"
+            },
+            {
+              "codigo": "0308",
+              "nombre": "San Lucas Sacatepéquez"
+            },
+            {
+              "codigo": "0309",
+              "nombre": "Santa Lucia Milpas Altas"
+            },
+            {
+              "codigo": "0310",
+              "nombre": "Magdalena Milpas Altas"
+            },
+            {
+              "codigo": "0311",
+              "nombre": "Santa María de Jesús"
+            },
+            {
+              "codigo": "0312",
+              "nombre": "Ciudad Vieja"
+            },
+            {
+              "codigo": "0313",
+              "nombre": "San Miguel Dueñas"
+            },
+            {
+              "codigo": "0314",
+              "nombre": "Alotenango"
+            },
+            {
+              "codigo": "0315",
+              "nombre": "San Antonio Aguas Calientes"
+            },
+            {
+              "codigo": "0316",
+              "nombre": "Santa Catarina Barahona"
+            },
+            {
+              "codigo": "0401",
+              "nombre": "Chimaltenango"
+            },
+            {
+              "codigo": "0402",
+              "nombre": "San José Poaquil"
+            },
+            {
+              "codigo": "0403",
+              "nombre": "San Martín Jilotepeque"
+            },
+            {
+              "codigo": "0404",
+              "nombre": "Comalapa"
+            },
+            {
+              "codigo": "0405",
+              "nombre": "Santa Apolonia"
+            },
+            {
+              "codigo": "0406",
+              "nombre": "Tecpán Guatemala"
+            },
+            {
+              "codigo": "0407",
+              "nombre": "Patzún"
+            },
+            {
+              "codigo": "0408",
+              "nombre": "Pochuta"
+            },
+            {
+              "codigo": "0409",
+              "nombre": "Patzicía"
+            },
+            {
+              "codigo": "0410",
+              "nombre": "Santa Cruz Balanyá"
+            },
+            {
+              "codigo": "0411",
+              "nombre": "Acatenango"
+            },
+            {
+              "codigo": "0412",
+              "nombre": "Yepocapa"
+            },
+            {
+              "codigo": "0413",
+              "nombre": "San Andrés Itzapa"
+            },
+            {
+              "codigo": "0414",
+              "nombre": "Parramos"
+            },
+            {
+              "codigo": "0415",
+              "nombre": "Zaragoza"
+            },
+            {
+              "codigo": "0416",
+              "nombre": "El Tejar"
+            },
+            {
+              "codigo": "0501",
+              "nombre": "Escuintla"
+            },
+            {
+              "codigo": "0502",
+              "nombre": "Santa Lucía Cotzumalguapa"
+            },
+            {
+              "codigo": "0503",
+              "nombre": "La Democracia"
+            },
+            {
+              "codigo": "0504",
+              "nombre": "Siquinalá"
+            },
+            {
+              "codigo": "0505",
+              "nombre": "Masagua"
+            },
+            {
+              "codigo": "0506",
+              "nombre": "Tiquisate"
+            },
+            {
+              "codigo": "0507",
+              "nombre": "La Gomera"
+            },
+            {
+              "codigo": "0508",
+              "nombre": "Guanagazapa"
+            },
+            {
+              "codigo": "0509",
+              "nombre": "San José"
+            },
+            {
+              "codigo": "0510",
+              "nombre": "Iztapa"
+            },
+            {
+              "codigo": "0511",
+              "nombre": "Palín"
+            },
+            {
+              "codigo": "0512",
+              "nombre": "San Vicente Pacaya"
+            },
+            {
+              "codigo": "0513",
+              "nombre": "Nueva Concepción"
+            },
+            {
+              "codigo": "0514",
+              "nombre": "Sipacate"
+            },
+            {
+              "codigo": "0601",
+              "nombre": "Cuilapa"
+            },
+            {
+              "codigo": "0602",
+              "nombre": "Barberena"
+            },
+            {
+              "codigo": "0603",
+              "nombre": "Santa Rosa de Lima"
+            },
+            {
+              "codigo": "0604",
+              "nombre": "Casillas"
+            },
+            {
+              "codigo": "0605",
+              "nombre": "San Rafael Las Flores"
+            },
+            {
+              "codigo": "0606",
+              "nombre": "Oratorio"
+            },
+            {
+              "codigo": "0607",
+              "nombre": "San Juan Tecuaco"
+            },
+            {
+              "codigo": "0608",
+              "nombre": "Chiquimulilla"
+            },
+            {
+              "codigo": "0609",
+              "nombre": "Taxisco"
+            },
+            {
+              "codigo": "0610",
+              "nombre": "Santa María Ixhuatán"
+            },
+            {
+              "codigo": "0611",
+              "nombre": "Guazacapán"
+            },
+            {
+              "codigo": "0612",
+              "nombre": "Santa Cruz Naranjo"
+            },
+            {
+              "codigo": "0613",
+              "nombre": "Pueblo Nuevo Viñas"
+            },
+            {
+              "codigo": "0614",
+              "nombre": "Nueva Santa Rosa"
+            },
+            {
+              "codigo": "0701",
+              "nombre": "Sololá"
+            },
+            {
+              "codigo": "0702",
+              "nombre": "San José Chacayá"
+            },
+            {
+              "codigo": "0703",
+              "nombre": "Santa María Visitación"
+            },
+            {
+              "codigo": "0704",
+              "nombre": "Santa Lucia Utatlán"
+            },
+            {
+              "codigo": "0705",
+              "nombre": "Nahualá"
+            },
+            {
+              "codigo": "0706",
+              "nombre": "Santa Catalina Ixtahuacán",
+              "geo": "GT07-santa-catarina-ixtahuacan"
+            },
+            {
+              "codigo": "0707",
+              "nombre": "Santa Clara La Laguna"
+            },
+            {
+              "codigo": "0708",
+              "nombre": "Concepción"
+            },
+            {
+              "codigo": "0709",
+              "nombre": "San Andres Semetabaj"
+            },
+            {
+              "codigo": "0710",
+              "nombre": "Panajachel"
+            },
+            {
+              "codigo": "0711",
+              "nombre": "Santa Catarina Palopó"
+            },
+            {
+              "codigo": "0712",
+              "nombre": "San Antonio Palopó"
+            },
+            {
+              "codigo": "0713",
+              "nombre": "San Lucas Tolimán"
+            },
+            {
+              "codigo": "0714",
+              "nombre": "Santa Cruz La Laguna"
+            },
+            {
+              "codigo": "0715",
+              "nombre": "San Pablo La Laguna"
+            },
+            {
+              "codigo": "0716",
+              "nombre": "San Marcos La Laguna"
+            },
+            {
+              "codigo": "0717",
+              "nombre": "San Juan La Laguna"
+            },
+            {
+              "codigo": "0718",
+              "nombre": "San Pedro La Laguna"
+            },
+            {
+              "codigo": "0719",
+              "nombre": "Santiago Atitlán"
+            },
+            {
+              "codigo": "0801",
+              "nombre": "Totonicapán"
+            },
+            {
+              "codigo": "0802",
+              "nombre": "San Cristóbal Totonicapán"
+            },
+            {
+              "codigo": "0803",
+              "nombre": "San Francisco el Alto"
+            },
+            {
+              "codigo": "0804",
+              "nombre": "San Andrés Xecul"
+            },
+            {
+              "codigo": "0805",
+              "nombre": "Momostenango"
+            },
+            {
+              "codigo": "0806",
+              "nombre": "Santa María Chiquimula"
+            },
+            {
+              "codigo": "0807",
+              "nombre": "Santa Lucía la Reforma"
+            },
+            {
+              "codigo": "0808",
+              "nombre": "San Bartolo"
+            },
+            {
+              "codigo": "0901",
+              "nombre": "Quetzaltenango"
+            },
+            {
+              "codigo": "0902",
+              "nombre": "Salcajá"
+            },
+            {
+              "codigo": "0903",
+              "nombre": "Olintepeque"
+            },
+            {
+              "codigo": "0904",
+              "nombre": "San Carlos Sija"
+            },
+            {
+              "codigo": "0905",
+              "nombre": "Sibilia"
+            },
+            {
+              "codigo": "0906",
+              "nombre": "Cabricán"
+            },
+            {
+              "codigo": "0907",
+              "nombre": "Cajolá"
+            },
+            {
+              "codigo": "0908",
+              "nombre": "San Miguel Siguilá"
+            },
+            {
+              "codigo": "0909",
+              "nombre": "San Juan Ostuncalco",
+              "geo": "GT09-ostuncalco"
+            },
+            {
+              "codigo": "0910",
+              "nombre": "San Mateo"
+            },
+            {
+              "codigo": "0911",
+              "nombre": "Concepción Chiquirichapa"
+            },
+            {
+              "codigo": "0912",
+              "nombre": "San Martín Sacatepéquez"
+            },
+            {
+              "codigo": "0913",
+              "nombre": "Almolonga"
+            },
+            {
+              "codigo": "0914",
+              "nombre": "Cantel"
+            },
+            {
+              "codigo": "0915",
+              "nombre": "Huitán"
+            },
+            {
+              "codigo": "0916",
+              "nombre": "Zuníl"
+            },
+            {
+              "codigo": "0917",
+              "nombre": "Colomba"
+            },
+            {
+              "codigo": "0918",
+              "nombre": "San Francisco la Unión"
+            },
+            {
+              "codigo": "0919",
+              "nombre": "El Palmar"
+            },
+            {
+              "codigo": "0920",
+              "nombre": "Coatepeque"
+            },
+            {
+              "codigo": "0921",
+              "nombre": "Génova"
+            },
+            {
+              "codigo": "0922",
+              "nombre": "Flores Costa Cuca"
+            },
+            {
+              "codigo": "0923",
+              "nombre": "La Esperanza"
+            },
+            {
+              "codigo": "0924",
+              "nombre": "Palestina de los Altos"
+            },
+            {
+              "codigo": "1001",
+              "nombre": "Mazatenango"
+            },
+            {
+              "codigo": "1002",
+              "nombre": "Cuyotenango"
+            },
+            {
+              "codigo": "1003",
+              "nombre": "San Francisco Zapotitlán"
+            },
+            {
+              "codigo": "1004",
+              "nombre": "San Bernardino"
+            },
+            {
+              "codigo": "1005",
+              "nombre": "San José el Idolo"
+            },
+            {
+              "codigo": "1006",
+              "nombre": "Santo Domingo Suchitepéquez"
+            },
+            {
+              "codigo": "1007",
+              "nombre": "San Lorenzo"
+            },
+            {
+              "codigo": "1008",
+              "nombre": "Samayac"
+            },
+            {
+              "codigo": "1009",
+              "nombre": "San Pablo Jocopilas"
+            },
+            {
+              "codigo": "1010",
+              "nombre": "San Antonio Suchitepéquez"
+            },
+            {
+              "codigo": "1011",
+              "nombre": "San Miguel Panán"
+            },
+            {
+              "codigo": "1012",
+              "nombre": "San Gabriel"
+            },
+            {
+              "codigo": "1013",
+              "nombre": "Chicacao"
+            },
+            {
+              "codigo": "1014",
+              "nombre": "Patulul"
+            },
+            {
+              "codigo": "1015",
+              "nombre": "Santa Bárbara"
+            },
+            {
+              "codigo": "1016",
+              "nombre": "San Juan Bautista"
+            },
+            {
+              "codigo": "1017",
+              "nombre": "Santo Tomás la Unión"
+            },
+            {
+              "codigo": "1018",
+              "nombre": "Zunilito"
+            },
+            {
+              "codigo": "1019",
+              "nombre": "Pueblo Nuevo"
+            },
+            {
+              "codigo": "1020",
+              "nombre": "Rio Bravo"
+            },
+            {
+              "codigo": "1021",
+              "nombre": "San José La Máquina"
+            },
+            {
+              "codigo": "1101",
+              "nombre": "Retalhuleu"
+            },
+            {
+              "codigo": "1102",
+              "nombre": "San Sebastián"
+            },
+            {
+              "codigo": "1103",
+              "nombre": "Santa Cruz Muluá"
+            },
+            {
+              "codigo": "1104",
+              "nombre": "San Martín Zapotitlán"
+            },
+            {
+              "codigo": "1105",
+              "nombre": "San Felipe"
+            },
+            {
+              "codigo": "1106",
+              "nombre": "San Andrés Villa Seca"
+            },
+            {
+              "codigo": "1107",
+              "nombre": "Champerico"
+            },
+            {
+              "codigo": "1108",
+              "nombre": "Nuevo San Carlos"
+            },
+            {
+              "codigo": "1109",
+              "nombre": "El Asintal"
+            },
+            {
+              "codigo": "1201",
+              "nombre": "San Marcos"
+            },
+            {
+              "codigo": "1202",
+              "nombre": "San Pedro Sacatepéquez"
+            },
+            {
+              "codigo": "1203",
+              "nombre": "San Antonio Sacatepéquez"
+            },
+            {
+              "codigo": "1204",
+              "nombre": "Comitancillo"
+            },
+            {
+              "codigo": "1205",
+              "nombre": "San Miguel Ixtahuacán"
+            },
+            {
+              "codigo": "1206",
+              "nombre": "Concepción Tutuapa"
+            },
+            {
+              "codigo": "1207",
+              "nombre": "Tacaná"
+            },
+            {
+              "codigo": "1208",
+              "nombre": "Sibinal"
+            },
+            {
+              "codigo": "1209",
+              "nombre": "Tajumulco"
+            },
+            {
+              "codigo": "1210",
+              "nombre": "Tejutla"
+            },
+            {
+              "codigo": "1211",
+              "nombre": "San Rafael Pie de La Cuesta"
+            },
+            {
+              "codigo": "1212",
+              "nombre": "Nuevo Progreso"
+            },
+            {
+              "codigo": "1213",
+              "nombre": "El Tumbador"
+            },
+            {
+              "codigo": "1214",
+              "nombre": "El Rodeo"
+            },
+            {
+              "codigo": "1215",
+              "nombre": "Malacatán"
+            },
+            {
+              "codigo": "1216",
+              "nombre": "Catarina"
+            },
+            {
+              "codigo": "1217",
+              "nombre": "Ayutla"
+            },
+            {
+              "codigo": "1218",
+              "nombre": "Ocós"
+            },
+            {
+              "codigo": "1219",
+              "nombre": "San Pablo"
+            },
+            {
+              "codigo": "1220",
+              "nombre": "El Quetzal"
+            },
+            {
+              "codigo": "1221",
+              "nombre": "La Reforma"
+            },
+            {
+              "codigo": "1222",
+              "nombre": "Pajapita"
+            },
+            {
+              "codigo": "1223",
+              "nombre": "Ixchiguán"
+            },
+            {
+              "codigo": "1224",
+              "nombre": "San José Ojetenam"
+            },
+            {
+              "codigo": "1225",
+              "nombre": "San Cristóbal Cucho"
+            },
+            {
+              "codigo": "1226",
+              "nombre": "Sipacapa"
+            },
+            {
+              "codigo": "1227",
+              "nombre": "Esquipulas Palo Gordo"
+            },
+            {
+              "codigo": "1228",
+              "nombre": "Río Blanco"
+            },
+            {
+              "codigo": "1229",
+              "nombre": "San Lorenzo"
+            },
+            {
+              "codigo": "1230",
+              "nombre": "La Blanca"
+            },
+            {
+              "codigo": "1301",
+              "nombre": "Huehuetenango"
+            },
+            {
+              "codigo": "1302",
+              "nombre": "Chiantla"
+            },
+            {
+              "codigo": "1303",
+              "nombre": "Malacatancito"
+            },
+            {
+              "codigo": "1304",
+              "nombre": "Cuilco"
+            },
+            {
+              "codigo": "1305",
+              "nombre": "Nentón"
+            },
+            {
+              "codigo": "1306",
+              "nombre": "San Pedro Necta"
+            },
+            {
+              "codigo": "1307",
+              "nombre": "Jacaltenango"
+            },
+            {
+              "codigo": "1308",
+              "nombre": "Soloma"
+            },
+            {
+              "codigo": "1309",
+              "nombre": "San Idelfonso Ixtahuacán",
+              "geo": "GT13-ixtahuacan"
+            },
+            {
+              "codigo": "1310",
+              "nombre": "Santa Bárbara"
+            },
+            {
+              "codigo": "1311",
+              "nombre": "La Libertad"
+            },
+            {
+              "codigo": "1312",
+              "nombre": "La Democracia"
+            },
+            {
+              "codigo": "1313",
+              "nombre": "San Miguel Acatán"
+            },
+            {
+              "codigo": "1314",
+              "nombre": "San Rafael la Independencia"
+            },
+            {
+              "codigo": "1315",
+              "nombre": "Todos Santos Cuchumatán"
+            },
+            {
+              "codigo": "1316",
+              "nombre": "San Juan Atitán"
+            },
+            {
+              "codigo": "1317",
+              "nombre": "Santa Eulalia"
+            },
+            {
+              "codigo": "1318",
+              "nombre": "San Mateo Ixtatán"
+            },
+            {
+              "codigo": "1319",
+              "nombre": "Colotenango"
+            },
+            {
+              "codigo": "1320",
+              "nombre": "San Sebastián Huehuetenango"
+            },
+            {
+              "codigo": "1321",
+              "nombre": "Tectitán"
+            },
+            {
+              "codigo": "1322",
+              "nombre": "Concepción",
+              "geo": "GT13-concepcion-huista"
+            },
+            {
+              "codigo": "1323",
+              "nombre": "San Juan Ixcoy"
+            },
+            {
+              "codigo": "1324",
+              "nombre": "San Antonio Huista"
+            },
+            {
+              "codigo": "1325",
+              "nombre": "San Sebastián Coatán"
+            },
+            {
+              "codigo": "1326",
+              "nombre": "Santa Cruz Barillas",
+              "geo": "GT13-barillas"
+            },
+            {
+              "codigo": "1327",
+              "nombre": "Aguacatán"
+            },
+            {
+              "codigo": "1328",
+              "nombre": "San Rafael Petzal"
+            },
+            {
+              "codigo": "1329",
+              "nombre": "San Gaspar Ixchil"
+            },
+            {
+              "codigo": "1330",
+              "nombre": "Santiago Chimaltenanango",
+              "geo": "GT13-santiago-chimaltenango"
+            },
+            {
+              "codigo": "1331",
+              "nombre": "Santa Ana Huista"
+            },
+            {
+              "codigo": "1332",
+              "nombre": "Unión Cantinil"
+            },
+            {
+              "codigo": "1333",
+              "nombre": "Petatán"
+            },
+            {
+              "codigo": "1401",
+              "nombre": "Santa Cruz del Quiché"
+            },
+            {
+              "codigo": "1402",
+              "nombre": "Chiché"
+            },
+            {
+              "codigo": "1403",
+              "nombre": "Chinique"
+            },
+            {
+              "codigo": "1404",
+              "nombre": "Zacualpa"
+            },
+            {
+              "codigo": "1405",
+              "nombre": "Chajul"
+            },
+            {
+              "codigo": "1406",
+              "nombre": "Chichicastenango"
+            },
+            {
+              "codigo": "1407",
+              "nombre": "Patzité"
+            },
+            {
+              "codigo": "1408",
+              "nombre": "San Antonio Ilotenango"
+            },
+            {
+              "codigo": "1409",
+              "nombre": "San Pedro Jocopilas"
+            },
+            {
+              "codigo": "1410",
+              "nombre": "Cunén"
+            },
+            {
+              "codigo": "1411",
+              "nombre": "San Juan Cotzal"
+            },
+            {
+              "codigo": "1412",
+              "nombre": "Joyabaj"
+            },
+            {
+              "codigo": "1413",
+              "nombre": "Nebaj"
+            },
+            {
+              "codigo": "1414",
+              "nombre": "San Andrés Sajcabajá"
+            },
+            {
+              "codigo": "1415",
+              "nombre": "Uspantán"
+            },
+            {
+              "codigo": "1416",
+              "nombre": "Sacapulas"
+            },
+            {
+              "codigo": "1417",
+              "nombre": "San Bartolomé Jocotenango"
+            },
+            {
+              "codigo": "1418",
+              "nombre": "Canillá"
+            },
+            {
+              "codigo": "1419",
+              "nombre": "Chicamán"
+            },
+            {
+              "codigo": "1420",
+              "nombre": "Ixcán"
+            },
+            {
+              "codigo": "1421",
+              "nombre": "Pachalum"
+            },
+            {
+              "codigo": "1501",
+              "nombre": "Salamá"
+            },
+            {
+              "codigo": "1502",
+              "nombre": "San Miguel Chicaj"
+            },
+            {
+              "codigo": "1503",
+              "nombre": "Rabinal"
+            },
+            {
+              "codigo": "1504",
+              "nombre": "Cubulco"
+            },
+            {
+              "codigo": "1505",
+              "nombre": "Granados"
+            },
+            {
+              "codigo": "1506",
+              "nombre": "El Chol"
+            },
+            {
+              "codigo": "1507",
+              "nombre": "San Jerónimo"
+            },
+            {
+              "codigo": "1508",
+              "nombre": "Purulhá"
+            },
+            {
+              "codigo": "1601",
+              "nombre": "Cobán"
+            },
+            {
+              "codigo": "1602",
+              "nombre": "Santa Cruz Verapaz"
+            },
+            {
+              "codigo": "1603",
+              "nombre": "San Cristóbal Verapaz"
+            },
+            {
+              "codigo": "1604",
+              "nombre": "Tactic"
+            },
+            {
+              "codigo": "1605",
+              "nombre": "Tamahú"
+            },
+            {
+              "codigo": "1606",
+              "nombre": "Tucurú"
+            },
+            {
+              "codigo": "1607",
+              "nombre": "Panzós"
+            },
+            {
+              "codigo": "1608",
+              "nombre": "Senahú"
+            },
+            {
+              "codigo": "1609",
+              "nombre": "San Pedro Carchá"
+            },
+            {
+              "codigo": "1610",
+              "nombre": "San Juan Chamelco"
+            },
+            {
+              "codigo": "1611",
+              "nombre": "Lanquín"
+            },
+            {
+              "codigo": "1612",
+              "nombre": "Cahabon"
+            },
+            {
+              "codigo": "1613",
+              "nombre": "Chisec"
+            },
+            {
+              "codigo": "1614",
+              "nombre": "Chahal"
+            },
+            {
+              "codigo": "1615",
+              "nombre": "Fray Bartolomé de las Casas"
+            },
+            {
+              "codigo": "1616",
+              "nombre": "Santa Catarina la Tinta",
+              "geo": "GT16-santa-catalina-la-tinta"
+            },
+            {
+              "codigo": "1617",
+              "nombre": "Raxruhá"
+            },
+            {
+              "codigo": "1701",
+              "nombre": "Flores"
+            },
+            {
+              "codigo": "1702",
+              "nombre": "San José"
+            },
+            {
+              "codigo": "1703",
+              "nombre": "San Benito"
+            },
+            {
+              "codigo": "1704",
+              "nombre": "San Andrés"
+            },
+            {
+              "codigo": "1705",
+              "nombre": "La Libertad"
+            },
+            {
+              "codigo": "1706",
+              "nombre": "San Francisco"
+            },
+            {
+              "codigo": "1707",
+              "nombre": "Santa Ana"
+            },
+            {
+              "codigo": "1708",
+              "nombre": "Dolores"
+            },
+            {
+              "codigo": "1709",
+              "nombre": "San Luis"
+            },
+            {
+              "codigo": "1710",
+              "nombre": "Sayaxché"
+            },
+            {
+              "codigo": "1711",
+              "nombre": "Melchor",
+              "geo": "GT17-melchor-de-mencos"
+            },
+            {
+              "codigo": "1712",
+              "nombre": "Poptún"
+            },
+            {
+              "codigo": "1713",
+              "nombre": "Las Cruces"
+            },
+            {
+              "codigo": "1714",
+              "nombre": "El Chal"
+            },
+            {
+              "codigo": "1801",
+              "nombre": "Puerto Barrios"
+            },
+            {
+              "codigo": "1802",
+              "nombre": "Livingston"
+            },
+            {
+              "codigo": "1803",
+              "nombre": "El Estor"
+            },
+            {
+              "codigo": "1804",
+              "nombre": "Morales"
+            },
+            {
+              "codigo": "1805",
+              "nombre": "Los Amates"
+            },
+            {
+              "codigo": "1901",
+              "nombre": "Zacapa"
+            },
+            {
+              "codigo": "1902",
+              "nombre": "Estanzuela",
+              "geo": "GT19-estanzuela"
+            },
+            {
+              "codigo": "1903",
+              "nombre": "Rio Hondo"
+            },
+            {
+              "codigo": "1904",
+              "nombre": "Gualán"
+            },
+            {
+              "codigo": "1905",
+              "nombre": "Teculután"
+            },
+            {
+              "codigo": "1906",
+              "nombre": "Usumatlán"
+            },
+            {
+              "codigo": "1907",
+              "nombre": "Cabañas"
+            },
+            {
+              "codigo": "1908",
+              "nombre": "San Diego"
+            },
+            {
+              "codigo": "1909",
+              "nombre": "La Unión"
+            },
+            {
+              "codigo": "1910",
+              "nombre": "Huité"
+            },
+            {
+              "codigo": "1911",
+              "nombre": "San Jorge"
+            },
+            {
+              "codigo": "2001",
+              "nombre": "Chiquimula"
+            },
+            {
+              "codigo": "2002",
+              "nombre": "San José La Arada"
+            },
+            {
+              "codigo": "2003",
+              "nombre": "San Juan Ermita"
+            },
+            {
+              "codigo": "2004",
+              "nombre": "Jocotán"
+            },
+            {
+              "codigo": "2005",
+              "nombre": "Camotán"
+            },
+            {
+              "codigo": "2006",
+              "nombre": "Olopa"
+            },
+            {
+              "codigo": "2007",
+              "nombre": "Esquipulas"
+            },
+            {
+              "codigo": "2008",
+              "nombre": "Concepción Las Minas"
+            },
+            {
+              "codigo": "2009",
+              "nombre": "Quezaltepeque"
+            },
+            {
+              "codigo": "2010",
+              "nombre": "San Jacinto"
+            },
+            {
+              "codigo": "2011",
+              "nombre": "Ipala"
+            },
+            {
+              "codigo": "2101",
+              "nombre": "Jalapa"
+            },
+            {
+              "codigo": "2102",
+              "nombre": "San Pedro Pinula"
+            },
+            {
+              "codigo": "2103",
+              "nombre": "San Luis Jilotepeque"
+            },
+            {
+              "codigo": "2104",
+              "nombre": "San Manuel Chaparrón"
+            },
+            {
+              "codigo": "2105",
+              "nombre": "San Carlos Alzatate"
+            },
+            {
+              "codigo": "2106",
+              "nombre": "Monjas",
+              "geo": "GT21-monjas"
+            },
+            {
+              "codigo": "2107",
+              "nombre": "Mataquescuintla"
+            },
+            {
+              "codigo": "2201",
+              "nombre": "Jutiapa"
+            },
+            {
+              "codigo": "2202",
+              "nombre": "El Progreso"
+            },
+            {
+              "codigo": "2203",
+              "nombre": "Santa Catarina Mita"
+            },
+            {
+              "codigo": "2204",
+              "nombre": "Agua Blanca"
+            },
+            {
+              "codigo": "2205",
+              "nombre": "Asunción Mita"
+            },
+            {
+              "codigo": "2206",
+              "nombre": "Yupiltepeque"
+            },
+            {
+              "codigo": "2207",
+              "nombre": "Atescatempa"
+            },
+            {
+              "codigo": "2208",
+              "nombre": "Jeréz"
+            },
+            {
+              "codigo": "2209",
+              "nombre": "El Adelanto"
+            },
+            {
+              "codigo": "2210",
+              "nombre": "Zapotitlán"
+            },
+            {
+              "codigo": "2211",
+              "nombre": "Comapa"
+            },
+            {
+              "codigo": "2212",
+              "nombre": "Jalpatagua",
+              "geo": "GT22-jalpatagua"
+            },
+            {
+              "codigo": "2213",
+              "nombre": "Conguaco"
+            },
+            {
+              "codigo": "2214",
+              "nombre": "Moyuta"
+            },
+            {
+              "codigo": "2215",
+              "nombre": "Pasaco"
+            },
+            {
+              "codigo": "2216",
+              "nombre": "San José Acatempa",
+              "geo": "GT22-san-jose-acatempa"
+            },
+            {
+              "codigo": "2217",
+              "nombre": "Quezada",
+              "geo": "GT22-quesada"
+            }
+          ],
+          "cuentas": {
+            "municipios": 340,
+            "santo": 133,
+            "San": 98,
+            "Santa": 29,
+            "repetidos": 7,
+            "repetidos_santo": 4
+          },
+          "encender": 0,
+          "separar_prefijo": 0,
+          "pares": 0,
+          "tamano_punto": 1,
+          "pares_solo": [
+            "San Pedro Sacatepéquez"
+          ]
+        }
+      ],
+      "protagonista": "munis",
+      "notas": "munis: los 340 municipios de la lista INE (2216 con su nombre completo, San José Acatempa, como en SEGEPLAN y el TSE). En la escena 3 solo se dibuja el arco del par que la voz nombra (pares_solo: San Pedro Sacatepéquez de Guatemala ↔ San Pedro Sacatepéquez de San Marcos), con sus dos marcas y su departamento; los otros 6 pares no se dibujan, la cifra 7 dice cuántos son (nota del usuario)."
+    },
+    "monte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "monte",
+          "tipo": "reduccionmonte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "ranchos": 14,
+          "familias": 8,
+          "frailes": 2,
+          "barrancos": 2,
+          "llegan": 0,
+          "juntar": 0,
+          "apagar_fogones": true,
+          "llano": true,
+          "estacas": false,
+          "semilla": 1
+        },
+        {
+          "id": "milpero",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "monte.ranchos",
+          "lado_m": 4,
+          "pose": "cosechar",
+          "tamano": 2.6
+        },
+        {
+          "id": "fogon",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "monte.ranchos",
+          "lado_m": -3,
+          "pose": "cuclillas",
+          "tamano": 2.6
+        },
+        {
+          "id": "milpero-2",
+          "tipo": "actor",
+          "objeto": "cosechador",
+          "lugar": "monte.monte",
+          "lado_m": 2,
+          "tamano": 2.6
+        },
+        {
+          "id": "casa-sola",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "monte.barranco",
+          "lado_m": 5
+        },
+        {
+          "id": "arbol-m1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "monte.vereda",
+          "lado_m": 5
+        }
+      ],
+      "protagonista": "monte",
+      "escena": {
+        "que_pasa": "la gente del altiplano vive dispersa por montes y barrancos, sin pueblos, con sus milpas apartadas; llegan frailes por la vereda y las familias bajan a juntarse en un llano",
+        "quien": "familias del altiplano y frailes",
+        "con_que": "casas pequeñas genéricas, milpas, veredas, bultos",
+        "se_mueve": "la gente que trabaja la milpa, los frailes que suben por la vereda y conversan, las columnas de familias que bajan al llano",
+        "sostiene": [
+          {
+            "que": "gente dispersa por montes y barrancos, sin pueblos",
+            "hecho": "visual-monte-h01"
+          },
+          {
+            "que": "barrancos como lugar de donde se saca a la gente",
+            "hecho": "visual-monte-h01"
+          },
+          {
+            "que": "frailes que recorren los montes y veredas buscando a los nativos",
+            "hecho": "visual-monte-h02"
+          },
+          {
+            "que": "milpas en lugares apartados",
+            "hecho": "visual-monte-h03"
+          },
+          {
+            "que": "familias que bajan a juntarse en un pueblo",
+            "hecho": "visual-monte-h08"
+          },
+          {
+            "que": "casas pequeñas sin afirmar material",
+            "generico": true
+          },
+          {
+            "que": "la ropa de las figuras y el hábito sobrio de los frailes",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "traza": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "traza",
+          "tipo": "trazanueva",
+          "variante": "pueblo_indios",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "manzana_m": 64,
+          "secundarias": 4,
+          "barranca": true,
+          "lado_barranca": "norte",
+          "personas": 60,
+          "llegan": 0.7,
+          "frailes": 3,
+          "tamano_gente": 2.6,
+          "trazado": 0,
+          "plazas_marcadas": 0,
+          "edificado": 0,
+          "poblado": 0,
+          "acento": 0,
+          "semilla": 1,
+          "medidores": 0,
+          "mulas": 0,
+          "carretas": 0,
+          "familias": 12,
+          "asiento": 1
+        },
+        {
+          "id": "gallina-1",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "traza.manzana",
+          "lado_m": 2
+        },
+        {
+          "id": "perro-1",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "traza.plaza",
+          "lado_m": -4
+        },
+        {
+          "id": "fam-1",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "desde": "traza.entrada",
+          "hacia": "traza.plaza",
+          "lado_m": -2,
+          "pose": "caminar",
+          "tamano": 3.2,
+          "claves": [
+            {
+              "t": 37.8333,
+              "s": "0%",
+              "vel_kmh": 3.5
+            }
+          ]
+        },
+        {
+          "id": "fam-2",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "desde": "traza.entrada",
+          "hacia": "traza.plaza",
+          "lado_m": 2,
+          "pose": "caminar",
+          "tamano": 3.2,
+          "claves": [
+            {
+              "t": 37.8333,
+              "s": "0%",
+              "vel_kmh": 3.5
+            }
+          ]
+        },
+        {
+          "id": "fam-3",
+          "tipo": "actor",
+          "objeto": "nina",
+          "desde": "traza.entrada",
+          "hacia": "traza.plaza",
+          "lado_m": -1,
+          "pose": "caminar",
+          "tamano": 2.9,
+          "claves": [
+            {
+              "t": 37.8333,
+              "s": "0%",
+              "vel_kmh": 3.5
+            }
+          ]
+        },
+        {
+          "id": "fam-4",
+          "tipo": "actor",
+          "objeto": "nino",
+          "desde": "traza.entrada",
+          "hacia": "traza.plaza",
+          "lado_m": 1,
+          "pose": "caminar",
+          "tamano": 2.9,
+          "claves": [
+            {
+              "t": 37.8333,
+              "s": "0%",
+              "vel_kmh": 3.5
+            }
+          ]
+        },
+        {
+          "id": "fam-5",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "traza.atrio",
+          "lado_m": -4,
+          "pose": "hablar",
+          "tamano": 3.2
+        },
+        {
+          "id": "fam-6",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "lugar": "traza.atrio",
+          "lado_m": -2,
+          "pose": "de_pie",
+          "tamano": 3.2
+        },
+        {
+          "id": "fam-7",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "traza.plaza",
+          "lado_m": 4,
+          "pose": "hablar",
+          "tamano": 3.2
+        },
+        {
+          "id": "fam-8",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": "traza.manzana",
+          "lado_m": -3,
+          "pose": "cuclillas",
+          "tamano": 3.2
+        },
+        {
+          "id": "fam-9",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "traza.manzana",
+          "lado_m": 3,
+          "pose": "caminar",
+          "tamano": 2.9
+        }
+      ],
+      "protagonista": "traza",
+      "escena": {
+        "que_pasa": "sobre un asiento antiguo se traza el pueblo nuevo: dos calles en cruz con la plaza al centro, la iglesia, el convento y el cabildo frente a ella, y las manzanas donde viven las familias que llegaron",
+        "quien": "frailes y las familias que llegan",
+        "con_que": "ranchos de troncos y paja, la iglesia en obra, la cruz de la plaza, milpa sembrada",
+        "se_mueve": "las calles que se dibujan, la plaza que se marca, los edificios que suben, la gente que entra a las manzanas",
+        "sostiene": [
+          {
+            "que": "dos calles en cruz con la plaza al centro",
+            "hecho": "reducciones-h10"
+          },
+          {
+            "que": "iglesia, convento y cabildo frente a la plaza",
+            "hecho": "reducciones-h11"
+          },
+          {
+            "que": "manzanas en damero donde vivían los indígenas",
+            "hecho": "reducciones-h12"
+          },
+          {
+            "que": "plaza marcada con las manzanas",
+            "hecho": "visual-traza-h07"
+          },
+          {
+            "que": "una cruz grande en la plaza",
+            "hecho": "visual-traza-h08"
+          },
+          {
+            "que": "ranchos de troncos con techo de paja",
+            "hecho": "visual-traza-h01"
+          },
+          {
+            "que": "iglesia y convento como un solo conjunto",
+            "hecho": "visual-traza-h06"
+          },
+          {
+            "que": "frailes en la construcción del pueblo",
+            "hecho": "visual-traza-h11"
+          },
+          {
+            "que": "milpa sembrada en el pueblo nuevo",
+            "hecho": "visual-traza-h09"
+          },
+          {
+            "que": "el sitio, un asiento antiguo",
+            "hecho": "visual-traza-h10"
+          },
+          {
+            "que": "la iglesia encomendada a un santo",
+            "hecho": "reducciones-h16"
+          },
+          {
+            "que": "perro, gallina y árboles",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "noche",
+      "sonido": "ninguno",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT07",
+          "tambien": [
+            "GT01",
+            "GT12"
+          ]
+        }
+      ],
+      "protagonista": "ubicacion",
+      "notas": "País → departamento → punto (C3D20): Sololá y Santiago Atitlán; luego Guatemala (san-pedro-sacatepequez-2, -90.64239, 14.68603) y San Marcos (san-pedro-sacatepequez, -91.77785, 14.96612). Coincide con nombres-lugar-sanpedrosac-gt/-sm. ≤ 8 s por momento."
+    },
+    "fiesta": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "fiesta",
+          "tipo": "fiestapatronal",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "publico": 90,
+          "puestos": 10,
+          "cargadores": 8,
+          "procesion": 0,
+          "municipal": true,
+          "personajes": true,
+          "semilla": 1
+        },
+        {
+          "id": "vendedora",
+          "tipo": "actor",
+          "objeto": "vendedora_mercado",
+          "lugar": "fiesta.plaza",
+          "lado_m": -4.5,
+          "pose": "atender"
+        },
+        {
+          "id": "vendedor",
+          "tipo": "actor",
+          "objeto": "vendedor_ambulante",
+          "lugar": "fiesta.plaza",
+          "lado_m": 5,
+          "pose": "caminar"
+        },
+        {
+          "id": "abuela",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "lugar": "fiesta.atrio",
+          "lado_m": -3,
+          "pose": "de_pie"
+        },
+        {
+          "id": "nina",
+          "tipo": "actor",
+          "objeto": "nina",
+          "lugar": "fiesta.atrio",
+          "lado_m": 3,
+          "pose": "de_pie"
+        },
+        {
+          "id": "nino",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "fiesta.salida",
+          "lado_m": 2,
+          "pose": "caminar"
+        }
+      ],
+      "protagonista": "fiesta",
+      "escena": {
+        "que_pasa": "un pueblo de hoy celebra a su santo patrono: tras la misa la imagen sale de la iglesia en andas y avanza por la plaza entre devotos y puestos",
+        "quien": "vecinos, devotos, cargadores de andas, vendedores, niños",
+        "con_que": "la iglesia, las andas con la imagen, incienso, puestos de feria, el edificio municipal",
+        "se_mueve": "la procesión que sale de la iglesia, el humo del incienso, la gente que camina y mira, los vendedores",
+        "sostiene": [
+          {
+            "que": "procesión con la imagen del santo y devotos",
+            "hecho": "visual-fiesta-h01"
+          },
+          {
+            "que": "imagen en andas cargadas a hombros",
+            "hecho": "visual-fiesta-h02"
+          },
+          {
+            "que": "humo de incienso",
+            "hecho": "visual-fiesta-h03"
+          },
+          {
+            "que": "gente reunida en feria patronal",
+            "hecho": "visual-fiesta-h04"
+          },
+          {
+            "que": "edificio municipal con torre",
+            "hecho": "visual-fiesta-h05"
+          },
+          {
+            "que": "luz de día",
+            "hecho": "visual-fiesta-h06"
+          },
+          {
+            "que": "la iglesia frente a la plaza",
+            "hecho": "reducciones-h11"
+          },
+          {
+            "que": "feria titular en honor al patrono",
+            "hecho": "reducciones-h18"
+          },
+          {
+            "que": "puestos de feria y ropa de los vecinos",
+            "generico": true
+          }
+        ]
+      },
+      "hora_razon": "la misa de la fiesta es a media mañana y la procesión sale después, de día"
+    }
+  },
+  "tramos": [
+    {
+      "id": "santos-1",
+      "mundo": "santos",
+      "desde": 0.0,
+      "hasta": 16.9667,
+      "camara": [
+        {
+          "mira": [
+            -90.9,
+            15.2
+          ],
+          "azimut": 0,
+          "elevacion": 84,
+          "dist_km": 880,
+          "t": 0.0
+        },
+        {
+          "mira": "munis.0110",
+          "azimut": 10,
+          "elevacion": 52,
+          "dist_km": 330,
+          "t": 4.0
+        },
+        {
+          "mira": "munis.0110",
+          "azimut": 0,
+          "elevacion": 60,
+          "dist_km": 420,
+          "t": 8.2333
+        },
+        {
+          "mira": [
+            -91.21,
+            14.826
+          ],
+          "azimut": 15,
+          "elevacion": 60,
+          "dist_km": 260,
+          "para": true,
+          "t": 11.7
+        },
+        {
+          "mira": [
+            -91.21,
+            14.826
+          ],
+          "azimut": 15,
+          "elevacion": 64,
+          "dist_km": 300,
+          "t": 15.8667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "munis",
+          "nombre": "encender",
+          "de": 0,
+          "a": 1,
+          "sfx": "pulso"
+        },
+        {
+          "t": 0.0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "munis"
+        },
+        {
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "munis",
+          "nombre": "separar_prefijo",
+          "de": 0,
+          "a": 1,
+          "t": 4.6
+        },
+        {
+          "dur": 1.6,
+          "tipo": "fase",
+          "pieza": "munis",
+          "nombre": "pares",
+          "de": 0,
+          "a": 1,
+          "sfx": "cuerda",
+          "t": 11.7
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "munis.0109",
+          "texto": "San Pedro Sacatepéquez",
+          "sub": "Guatemala",
+          "t": 11.4333,
+          "hasta": 16.2667
+        },
+        {
+          "lugar": "munis.1202",
+          "texto": "San Pedro Sacatepéquez",
+          "sub": "San Marcos",
+          "t": 11.4333,
+          "hasta": 16.2667
+        }
+      ]
+    },
+    {
+      "id": "monte-2",
+      "mundo": "monte",
+      "desde": 16.9667,
+      "hasta": 37.8333,
+      "camara": [
+        {
+          "mira": "monte.ranchos",
+          "azimut": 90,
+          "elevacion": 28,
+          "dist_m": 240,
+          "t": 16.9667
+        },
+        {
+          "mira": "monte.barranco",
+          "azimut": 120,
+          "elevacion": 24,
+          "dist_m": 275,
+          "t": 20.6667
+        },
+        {
+          "mira": "monte.ranchos",
+          "azimut": 60,
+          "elevacion": 30,
+          "dist_m": 240,
+          "t": 24.7
+        },
+        {
+          "mira": "monte.encuentro",
+          "azimut": 100,
+          "elevacion": 26,
+          "dist_m": 240,
+          "t": 27.4333
+        },
+        {
+          "mira": "monte.llano",
+          "azimut": 80,
+          "elevacion": 32,
+          "dist_m": 240,
+          "t": 36.9333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 6,
+          "tipo": "fase",
+          "pieza": "monte",
+          "nombre": "llegan",
+          "de": 0,
+          "a": 1,
+          "t": 27.4333
+        },
+        {
+          "dur": 2.766,
+          "tipo": "fase",
+          "pieza": "monte",
+          "nombre": "juntar",
+          "de": 0,
+          "a": 1,
+          "t": 35.0667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "monte.ranchos",
+          "texto": "El altiplano",
+          "sub": "siglo XVI",
+          "t": 17.2333,
+          "hasta": 23.9333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "traza-3",
+      "mundo": "traza",
+      "desde": 37.8333,
+      "hasta": 60.7333,
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            -111.0
+          ],
+          "azimut": 215,
+          "elevacion": 40,
+          "dist_m": 300,
+          "t": 37.8333
+        },
+        {
+          "mira": "traza.atrio",
+          "azimut": 250,
+          "elevacion": 28,
+          "dist_m": 340,
+          "t": 42.2333
+        },
+        {
+          "mira": "traza.plaza",
+          "azimut": 242,
+          "elevacion": 22,
+          "dist_m": 400,
+          "t": 48.3667
+        },
+        {
+          "mira": "traza.iglesia",
+          "azimut": 252,
+          "elevacion": 24,
+          "dist_m": 320,
+          "t": 49.6333
+        },
+        {
+          "mira": "traza.iglesia",
+          "azimut": 262,
+          "elevacion": 30,
+          "dist_m": 360,
+          "para": true,
+          "t": 54.8333
+        },
+        {
+          "mira": "traza.plaza",
+          "azimut": 255,
+          "elevacion": 34,
+          "dist_m": 240,
+          "t": 59.9667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "traza",
+          "nombre": "trazar",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh",
+          "t": 37.8333
+        },
+        {
+          "dur": 1.2,
+          "tipo": "fase",
+          "pieza": "traza",
+          "nombre": "plazas",
+          "de": 0,
+          "a": 1,
+          "t": 40.7667
+        },
+        {
+          "dur": 2.2,
+          "tipo": "fase",
+          "pieza": "traza",
+          "nombre": "edificios",
+          "de": 0,
+          "a": 1,
+          "t": 43.1
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "traza",
+          "nombre": "poblar",
+          "de": 0,
+          "a": 1,
+          "t": 47.0
+        },
+        {
+          "dur": 0.8,
+          "tipo": "fase",
+          "pieza": "traza",
+          "nombre": "acento",
+          "de": 0,
+          "a": 1,
+          "t": 49.9333
+        },
+        {
+          "dur": 3,
+          "tipo": "resaltar",
+          "lugar": "traza.iglesia",
+          "t": 54.8333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "traza.plaza",
+          "texto": "Reducción",
+          "sub": "siglo XVI",
+          "t": 38.1,
+          "hasta": 43.4333
+        },
+        {
+          "lugar": "traza.iglesia",
+          "texto": "Iglesia",
+          "t": 42.8333,
+          "hasta": 45.9667
+        },
+        {
+          "lugar": "traza.cabildo",
+          "texto": "Cabildo",
+          "t": 44.6333,
+          "hasta": 47.9667
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "donde-4",
+      "mundo": "donde",
+      "desde": 60.7333,
+      "hasta": 68.2,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 60.7333
+        },
+        {
+          "mira": [
+            -91.2,
+            14.75
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 68,
+          "para": true,
+          "t": 63.3
+        },
+        {
+          "mira": [
+            -91.23,
+            14.55
+          ],
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 67.4
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt07"
+          ],
+          "sfx": "alfiler",
+          "t": 61.3333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ubicacion.gt07",
+          "texto": "Sololá",
+          "t": 61.0667,
+          "hasta": 62.6667
+        },
+        {
+          "lugar": "santiago-atitlan",
+          "texto": "Santiago Atitlán",
+          "sub": "Sololá",
+          "alto": 190,
+          "t": 65.0667,
+          "hasta": 67.9333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "fiesta-5",
+      "mundo": "fiesta",
+      "desde": 68.2,
+      "hasta": 80.5,
+      "camara": [
+        {
+          "mira": [
+            -17.5,
+            0.0
+          ],
+          "azimut": 20,
+          "elevacion": 11,
+          "dist_m": 88,
+          "mira_lev_m": 1,
+          "t": 68.2
+        },
+        {
+          "mira": [
+            -19.5,
+            0.0
+          ],
+          "azimut": 92,
+          "elevacion": 15,
+          "dist_m": 51,
+          "mira_lev_m": 3.4,
+          "t": 73.1
+        },
+        {
+          "mira": [
+            -19.5,
+            0.0
+          ],
+          "azimut": 96,
+          "elevacion": 15,
+          "dist_m": 62,
+          "mira_lev_m": 3.4,
+          "t": 76.5
+        },
+        {
+          "mira": [
+            -19.5,
+            0.0
+          ],
+          "azimut": 88,
+          "elevacion": 20,
+          "dist_m": 99,
+          "mira_lev_m": 8.0,
+          "t": 79.1667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 9.433,
+          "tipo": "fase",
+          "pieza": "fiesta",
+          "nombre": "procesion",
+          "de": 0,
+          "a": 1,
+          "t": 71.0667
+        },
+        {
+          "dur": 2,
+          "tipo": "resaltar",
+          "pieza": "fiesta",
+          "t": 77.7667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "fiesta.plaza",
+          "texto": "Fiesta patronal",
+          "sub": "hoy",
+          "fuente": "Prensa Libre",
+          "t": 68.4667,
+          "hasta": 72.3667
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

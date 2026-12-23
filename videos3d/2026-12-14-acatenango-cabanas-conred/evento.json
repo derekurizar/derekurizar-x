@@ -1,0 +1,15 @@
+{
+  "tipo": "desastre",
+  "que": "Inguat pidió frenar las excursiones al volcán Acatenango tras el estudio de Conred que halló muy vulnerables las cabañas y campamentos informales",
+  "cuando": "2026-12-14T12:00",
+  "donde": {
+    "nombre": "volcán Acatenango",
+    "depto": "Chimaltenango"
+  },
+  "central": "nx-h01",
+  "personas": [],
+  "inicio": "2026-12-14T21:38",
+  "a_medida": true,
+  "fin": "2026-12-14T23:19",
+  "minutos": 101
+}

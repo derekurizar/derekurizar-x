@@ -294,6 +294,16 @@ class Mundo:
         self.cfg, self.col = R["estilo_cfg"], {k: a_lin(rgb(v)) for k, v in R["col"].items() if isinstance(v, str) and v.startswith("#")}
         self.modo = MODOS.get(R["estilo"], (0, False))[0]
         self.T = tonos(R)
+        # 2026-12-15 (cierre con luz): las piezas que pintan el suelo (mapadato: los departamentos encendidos) dicen su tono
+        # con `tono(pieza, eventos, t, colores, x, y)` de su maqueta_tipos; sin esto C3D10 medía solo el suelo del estilo
+        self.tonos_pieza = []
+        if not self.blender:
+            for pz in R.get("piezas") or []:
+                rg = M3.reglas(pz.get("tipo")) if hasattr(M3, "reglas") else None
+                if rg is not None and callable(getattr(rg, "tono", None)):
+                    self.tonos_pieza.append((pz, rg.tono))
+        self.col_tono = {"fondo": self.col.get("fondo", (0, 0, 0)), "acento": self.col.get("acento", self.col.get("fondo", (0, 0, 0))),
+                         "secundario": self.col.get("secundario", self.col.get("fondo", (0, 0, 0)))}
         self.tinte = tuple(self.cfg.get("tinte") or (1.0, 1.0, 1.0))
         self.niebla = R["mundo"]["camara"]["niebla"]
         self.caja = R["mundo"]["caja"]
@@ -471,6 +481,11 @@ class Mundo:
                 if d >= n1:
                     out.append((a_srgb(self.cielo(py)), "el horizonte", px, py)); continue
                 col, que = self.suelo(ex + dx * s, ey + dy * s)
+                for pz, fn in self.tonos_pieza:   # lo que una pieza pinta sobre el suelo (el relleno de un departamento)
+                    r_ = fn(pz, self.R.get("eventos") or [], t, self.col_tono, ex + dx * s, ey + dy * s)
+                    if r_:
+                        col, que = r_
+                        break
                 if self.escala == "esquema" and not self.liso and "exterior" not in que:
                     col = tuple(v * (1.08 if self.clara else 0.92) for v in col)      # la textura del suelo: manchas de ±8 %
                 vol = float(self.cfg.get("volumen") or 0)

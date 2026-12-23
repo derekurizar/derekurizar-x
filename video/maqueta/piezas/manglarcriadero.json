@@ -1,0 +1,227 @@
+{
+ "tipo": "manglarcriadero",
+ "clase": "pieza",
+ "cuando": "estero del Pacífico en corte a ras del agua: raíces de manglar, peces y camarones que entran del mar, crecen y vuelven; cayuco y boca",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del canal junto a la cara del corte (un lugar del mundo o [x, y] en metros en un esquema). El bloque va de 11 m hacia el manglar a 11 m hacia la boca y el mar (a lo largo de `rumbo`), y de 6 m delante (la cara del corte) a 22 m detrás (la barra y el mar); su espejo de agua queda 5 m × tamano sobre el suelo. Va mejor en un suelo liso sin `ambiente` en 30 m × tamano a la redonda. Publica los lugares vista (la cara del corte a ras del agua), raices, peces y fondo (delante de la cara, bajo el agua: ya llevan su altura), boca, mar, superficie, cayuco, barra, manglar (en las copas), lancha y, con `frente` lodo|agua, orilla (el lodo delante del corte)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va el bloque del manglar a la boca y el mar (grados; 0 = este, 90 = norte). La cara del corte se ve de frente con azimut = rumbo. Vista partida a ras del agua (arriba el manglar y el cayuco, abajo las raíces y los animales): mira «<id>.vista», elevación 4–6°, dist_m 20–24 × tamano; el bloque entero: mira «<id>.vista», elevación 8–15°, dist_m ≈ 42 × tamano; las raíces con los peces y los camarones de cerca: mira «<id>.raices», elevación 3–5°, dist_m 8–12 × tamano; la boca y el mar: mira «<id>.boca», elevación 10–20°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = bloque de 22 m × 28 m, canal de 3.6 m de hondo, mangles de 6–9 m; los peces de ≈ 0.6–0.8 m y los camarones de 0.18 m (poslarva) a 0.5 m (juvenil) van agrandados para leerse: esquema, no a escala)"
+  },
+  "peces": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "fase «peces» (la fase manda: si un evento `fase` la escribe, vale esa): los peces juveniles pasan, escalonados, del canal (0) al raicero (1) y se quedan meciéndose entre las raíces. Siluetas genéricas: ni especie ni cantidad afirmadas"
+  },
+  "camaron": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «camaron»: 0 = no hay camarones a la vista; 0–0.45 las poslarvas entran del mar por la boca y el canal en grupo suelto (no en fila), de lado y a golpes de cola (van de cola, la cabeza hacia atrás), y se meten entre las raíces; 0.42–0.7 crecen a camarón juvenil; 0.7–1 salen por el canal de vuelta al mar igual, a golpes de cola (en 1 ya no se ven). Con `flecha`, una flecha punteada en el acento acompaña la entrada y la salida (esquema: mar → estero → raíces → mar)"
+  },
+  "superficie": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "lo de arriba del agua con gente: el cayuco, la lancha, el trasmallo, los pescadores y las casas de la barra (false: solo el estero con el manglar, la barra vacía y el agua)"
+  },
+  "pescadores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 3,
+   "descripcion": "pescadores sentados (personaje `pescador` de la biblioteca), en este orden: la popa del cayuco, la lancha (si hay), la proa del cayuco. Ninguno lanza la atarraya: el arte que se ve es el trasmallo"
+  },
+  "n_peces": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    60
+   ],
+   "defecto": 22,
+   "descripcion": "cuántos peces juveniles (ilustrativo: no es una cifra)"
+  },
+  "n_camarones": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    60
+   ],
+   "defecto": 26,
+   "descripcion": "cuántos camarones (ilustrativo: no es una cifra)"
+  },
+  "camaron_escala": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto se agrandan los camarones para leerse a distancia (1 = poslarva de 0.18 m y juvenil de 0.5 m × tamano; 3 = de 0.54 m a 1.5 m, legibles como camarón de lado a 15–30 m; con más de 1 se reparten más altos y separados entre las raíces). Esquema, no a escala: el tamaño no es un dato"
+  },
+  "lancha": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la lancha de fibra de vidrio con motor fuera de borda (la flota de mar), fuera de la boca, en el mar detrás de la punta de la barra; nunca en el estero"
+  },
+  "trasmallo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un trasmallo genérico en el canal: la hilera de boyas sobre la ola y, bajo el agua, la red con su plomo"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "casas genéricas aisladas y dispersas en la barra (sin material afirmado); de noche, sus ventanas encendidas"
+  },
+  "frente": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "pasto",
+    "lodo",
+    "agua"
+   ],
+   "defecto": "pasto",
+   "descripcion": "lo que hay delante de la cara del corte, abajo del cuadro: «pasto» = el suelo del mundo (como antes); «lodo» = la orilla sigue hacia el frente: lodo de orilla con ondas, charcos y un caño somero, el lodo arrimado al pie del corte, plantones de mangle rojo (los mayores con sus primeras raíces zancudas), neumatóforos en manchas, propágulos caídos y conchas; «agua» = lo mismo bajo una lámina de agua somera de la que asoman bancos de lodo y los plantones. Ocupa 26 m × tamano hacia delante y 12 m × tamano más a cada lado; publica el lugar «orilla»"
+  },
+  "flecha": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la flecha punteada del esquema mientras los camarones entran y salen"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "los pescadores con el personaje `pescador` de la biblioteca (false: el muñeco `persona`)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: dónde van los mangles y los huecos entre sus tramos, sus raíces, las casas, los peces y los camarones"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente",
+  "animar"
+ ],
+ "usa": [
+  "pescador",
+  "persona"
+ ],
+ "nivel": "escenario",
+ "contiene": [
+  "el bloque del estero en corte: lodo y arena en capas en sus caras, el lodo fino retenido al pie de las raíces y el fondo del canal azolvado",
+  "el agua turbia (no cristalina) tras la cara del corte, más espesa abajo, con haces de luz que bajan y se mecen y partículas en suspensión",
+  "el espejo del agua con la ola chica que entra del mar por la boca y pierde altura en el estero y, pareja, entre las raíces",
+  "el manglar al borde del canal en tramos densos con huecos: mangle rojo con raíces zancudas en arco hasta el lodo, raíces que bajan de las ramas, propágulos colgando y la costra en la franja de la marea",
+  "hacia tierra, mangle negro con sus neumatóforos (lápices cortos) en el lodo que sale del agua",
+  "la barra de arena oscura con matas bajas y casas genéricas aisladas que acaba en una punta junto a la boca abierta al mar",
+  "un cayuco de madera con bancos y remo, y pescadores sentados (personaje de la biblioteca)",
+  "un trasmallo: boyas en hilera sobre la ola y la red con su plomo bajo el agua",
+  "una lancha de fibra con motor fuera de borda en el mar, fuera de la boca",
+  "peces juveniles genéricos que pasan del canal al raicero y se mecen entre las raíces batiendo la cola",
+  "camarones genéricos que se reconocen como camarón de lado: cuerpo curvo y segmentado, gris rosado translúcido con el borde más oscuro y el intestino que se transparenta, rostro aserrado, abdomen en seis segmentos que se flexiona, abanico de la cola, cinco pares de patas cortas, nadadoras, ojos pedunculados y antenas largas y finas; poslarvas que entran del mar en grupo suelto a golpes de cola, crecen entre las raíces a juveniles y salen al mar, con una flecha punteada de esquema (camaron_escala los agranda: el tamaño no es un dato)",
+  "con `frente`: la orilla delante del corte, lodo con ondas, charcos y un caño somero (o agua somera con bancos que asoman), plantones y matas jóvenes de mangle rojo con sus primeras raíces zancudas, neumatóforos en manchas, propágulos caídos y conchas"
+ ],
+ "animado": "la ola chica entra por la boca y los barcos suben, cabecean y se mecen con ella; las boyas y la red siguen la ola; las copas y los propágulos se mecen; los haces de luz y las partículas se mueven; los peces baten la cola y se mecen, y con su fase pasan escalonados del canal al raicero; con la fase camaron las poslarvas entran, crecen y salen nadando de cola a tirones: cada golpe cierra el abdomen bajo el cuerpo y lo lanza hacia atrás, luego planea estirado (el tirón sale del avance de la fase); quietos entre las raíces, el abdomen apenas se mece; con `frente`, las hojas de los plantones se mecen y los charcos o el agua somera brillan; de noche las ventanas de la barra se encienden (todo función de t; la fase manda: ctx.fase(id, nombre) si un evento la escribió, si no el parámetro)",
+ "gente": true,
+ "poses": [
+  "sentado"
+ ],
+ "distancia_m": [
+  6,
+  45
+ ],
+ "caja_m": [
+  22,
+  28,
+  16
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "vista",
+  "azimut": 0,
+  "elevacion": 5,
+  "dist": 22
+ },
+ "ejemplo": {
+  "id": "estero",
+  "tipo": "manglarcriadero",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "peces": 1,
+  "camaron": 0.55,
+  "camaron_escala": 2.5,
+  "superficie": true,
+  "pescadores": 3,
+  "n_peces": 22,
+  "n_camarones": 26,
+  "lancha": true,
+  "trasmallo": true,
+  "casas": 4,
+  "frente": "lodo",
+  "flecha": true,
+  "personajes": true,
+  "semilla": 1
+ }
+}

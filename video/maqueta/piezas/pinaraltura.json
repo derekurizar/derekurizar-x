@@ -1,0 +1,165 @@
+{
+ "tipo": "pinaraltura",
+ "clase": "pieza",
+ "cuando": "ladera alta de volcán de cerca: pinar de pino, pinabete y junípero, zacate entre rocas, cumbre pelada y nubes bajas bajo la cima",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del cuadro de ladera (un lugar del mundo o [x, y] en metros en un esquema)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde sube la ladera, hacia la cumbre (grados; 0 = este, 90 = norte); se ve de frente desde abajo con la cámara en azimut ≈ rumbo − 90"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    120,
+    400
+   ],
+   "defecto": 220,
+   "descripcion": "el lado del cuadro de ladera, en metros (los árboles guardan su tamaño; el desnivel y la cumbre crecen con él: ilustrativos, no una medida)"
+  },
+  "pinos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    300
+   ],
+   "defecto": 130,
+   "descripcion": "cuántos pinos de las alturas (fuste alto pardo rojizo, copa en penachos), abiertos y más ralos hacia arriba; el del lugar «pino» va siempre"
+  },
+  "pinabetes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    80
+   ],
+   "defecto": 36,
+   "descripcion": "cuántos pinabetes (copa piramidal; los adultos de punta más aplanada), en grupos o parches en la parte baja; el del lugar «pinabete» va siempre"
+  },
+  "cedros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    60
+   ],
+   "defecto": 26,
+   "descripcion": "cuántos juníperos (copa irregular gris azulada, tronco torcido), sueltos en la parte alta hasta el borde de la cumbre; en la voz, «junípero»; el del lugar «cedro» va siempre"
+  },
+  "zacate": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuánto zacate en macollas entre árboles y rocas (más en el claro y hacia arriba; nunca en la cima)"
+  },
+  "cumbre_cerca": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto se levanta la cumbre redondeada y pelada al fondo de la ladera (0 = la ladera sigue sin domo; la zona sin árboles queda igual)"
+  },
+  "nubes_bajas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuántas nubes bajas: bancos que cruzan la ladera por debajo de la cima y jirones pegados al pinar. La fase «nubes» (evento `fase`), si llega, manda"
+  },
+  "viento": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.4,
+   "descripcion": "cuánto se mecen las copas y el zacate y qué tan rápido corren las nubes. La fase «viento», si llega, manda"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo de árboles, rocas, zacate y nubes"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "pino",
+  "azimut": 0,
+  "elevacion": 16,
+  "dist": 230
+ },
+ "ejemplo": {
+  "id": "pinar",
+  "tipo": "pinaraltura",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 220,
+  "pinos": 130,
+  "pinabetes": 36,
+  "cedros": 26,
+  "zacate": 0.6,
+  "cumbre_cerca": 1,
+  "nubes_bajas": 0.6,
+  "viento": 0.4,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la ladera alta de un volcán que sube hacia la cumbre, con su talud de tierra en los bordes; suelo de pinocha y pasto abajo, zacate seco y escoria hacia arriba",
+  "pinos de las alturas grandes y abiertos: fuste alto de corteza parda rojiza con placas, ramas en el tercio alto y las hojas en penachos en la punta de cada rama (lugar «pino»)",
+  "pinabetes de copa piramidal en pisos de falda (los adultos de punta más aplanada), en grupos o parches en la parte baja y húmeda (lugar «pinabete»)",
+  "juníperos de tronco corto y torcido y copa irregular gris azulada, sueltos en la parte alta y seca hasta el borde de la cumbre (lugar «cedro»; en la voz, «junípero»)",
+  "zacate en macollas entre los árboles y las rocas, más en un claro de rocas (lugar «zacate»)",
+  "rocas sueltas en la ladera y terrones de escoria hacia la cima",
+  "la cumbre redondeada y pelada, de escoria y piedra, sin vegetación nombrada (lugar «cumbre»)",
+  "nubes bajas: bancos que cruzan la ladera por debajo de la cima y jirones pegados al pinar"
+ ],
+ "animado": "las copas, los penachos y el zacate se mecen con el viento; los bancos de nubes cruzan la ladera por debajo de la cima y los jirones corren entre los pinabetes (posición = función de t); fases «nubes» y «viento»; «resaltar» la pieza aviva los tres árboles con nombre",
+ "gente": false,
+ "distancia_m": [
+  20,
+  260
+ ],
+ "caja_m": [
+  220,
+  220,
+  110
+ ]
+}

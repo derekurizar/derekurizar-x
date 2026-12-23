@@ -1,0 +1,47 @@
+{
+ "tipo": "bocanada",
+ "clase": "objeto",
+ "cuando": "bocanada de ceniza de un cráter (actor aparte): destello, sube, se abre en hongo y el viento (rumbo) la deshace; ritmo irregular, ilustrativo",
+ "parametros": {},
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 140,
+  "ancho_m": 140,
+  "alto_m": 400
+ },
+ "poses": [
+  "erupcion"
+ ],
+ "pose_param": {
+  "periodo": "segundos entre una bocanada y la siguiente (3–20; el ritmo es irregular alrededor de ese valor). Defecto 7",
+  "alto": "metros del techo de la bocanada (100–1100; 1.1 km es el máximo verificado). Defecto 700",
+  "fase": "0–1: la semilla del ritmo y de la forma (dos bocanadas con fase distinta no salen a la vez)"
+ },
+ "ejemplo": {
+  "objeto": "bocanada"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "destello naranja en la boca",
+  "pie de ceniza teñido de fuego",
+  "columna de ceniza",
+  "sombrero en hongo",
+  "deriva con el viento"
+ ],
+ "animado": "cada bocanada sale con un destello, sube, se abre en hongo, el viento la inclina hacia +x (el rumbo del actor) y se deshace; se repite a ritmo irregular",
+ "gente": false,
+ "distancia_m": [
+  300,
+  3000
+ ],
+ "caja_m": [
+  900,
+  1100,
+  600
+ ]
+}

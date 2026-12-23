@@ -1,0 +1,135 @@
+{
+ "tipo": "olamanglar",
+ "clase": "evento",
+ "sfx": "crecida",
+ "cuando": "una ola chica (≤ 70 cm) en una manglarcosta: cruza el estero meciendo cayucos y rompe fila por fila en las raíces hasta acabarse; repetible",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "manglarcosta"
+   ],
+   "requerido": true,
+   "descripcion": "la manglarcosta sobre cuya agua corre la ola (con marea ≥ 0.4 hay agua entre las raíces). Cámaras: la ola que entra al bosque, de lado = mira <pieza>.borde, azimut = rumbo − 45 (± 20), elevación 18–32°, dist_m 55–90; las raíces de cerca cuando rompe = mira <pieza>.raices, azimut = rumbo − 70, elevación 8–14°, dist_m 10–16; desde arriba con la faja abierta (abrir 1) = mira <pieza>.corte, azimut = rumbo − 30, elevación 40–55°, dist_m 70–110"
+  },
+  "alto_inicial_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.1,
+    0.7
+   ],
+   "defecto": 0.5,
+   "descripcion": "alto de la cresta al cruzar el estero y al llegar al borde (m × tamano de la pieza). Los estudios miden olas de menos de 70 cm (visual-orilla-h09): el tope es 0.7. No dibuja la cifra: si la voz la dice, va como marca 2D con su respaldo"
+  },
+  "reduccion": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    0.66
+   ],
+   "descripcion": "cuánta altura pierde la ola por cada 100 m de bosque, pareja tramo a tramo (exp(−κ·d)). Sin él, la de la pieza: de 0.13 (densidad_raices 0) a 0.66 (densidad 1), el rango medido (mecanismo-h01). 0 = sin freno (para comparar)"
+  },
+  "desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    -100,
+    195
+   ],
+   "descripcion": "dónde arranca la cresta, en m sobre el corte de la pieza (0 = el borde del manglar; negativo = el estero, del lado de la barra). Defecto: −ancho_estero_m + 4 (la orilla de la barra), para que cruce el estero y meza los cayucos"
+  },
+  "hasta": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    5,
+    200
+   ],
+   "descripcion": "hasta dónde llega dentro del bosque (m desde el borde). Defecto: donde se acaba el agua entre las raíces con la marea de ese momento (la ola también se acaba ahí)"
+  },
+  "crestas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "1 = una ola; 2–3 = un tren corto (cada cresta 1.1 s detrás de la anterior y un poco más baja). Ilustrativo: no cuenta olas"
+  },
+  "abrir": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "abre las copas de la faja de la pieza (su fase «abrir») mientras pasa la ola, para ver el agua entre las raíces desde arriba; 0 = el bosque entero"
+  },
+  "mecer": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la ola agita el estero al cruzarlo (sube la fase «oleaje» de la pieza): los cayucos y los flotadores del trasmallo suben y bajan; luego se calma. false = solo la cresta"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "particulas"
+ ],
+ "usa": [
+  "manglarcosta"
+ ],
+ "necesita": [
+  {
+   "tipo": "manglarcosta",
+   "marea": 0.62,
+   "oleaje": 0
+  }
+ ],
+ "adelanto": {
+  "s": 1.2
+ },
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "manglar.borde",
+  "azimut": 25,
+  "elevacion": 13,
+  "dist": 38
+ },
+ "nivel": "evento",
+ "gente": false,
+ "distancia_m": [
+  10,
+  120
+ ],
+ "caja_m": [
+  140,
+  540,
+  3
+ ],
+ "animado": "la cresta (agua con su gorro de espuma) cruza el estero y el agua se agita (los cayucos y los flotadores suben y bajan); al llegar al borde choca con la primera fila de raíces zancudas, salpica y deja una línea de espuma; sigue fila por fila, cada vez más baja y más despacio, cada fila con su espuma que se queda un momento y se apaga; donde se acaba el agua entre las raíces se acaba la ola y el estero se calma (todo función de t)",
+ "contiene": [
+  "la cresta de la ola: agua sombreada con su gorro de espuma, a lo largo de todo el borde",
+  "la agitación del estero que mece los cayucos y los flotadores del trasmallo (fase «oleaje» de la pieza)",
+  "una línea de espuma por cada fila de raíces que la ola alcanza, en tramos con huecos",
+  "lo que salpica al chocar con las raíces, más en la primera fila",
+  "la ola que baja pareja, tramo a tramo, y se acaba con el agua"
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 8.0,
+  "tipo": "olamanglar",
+  "pieza": "manglar",
+  "alto_inicial_m": 0.5,
+  "sfx": "crecida"
+ }
+}

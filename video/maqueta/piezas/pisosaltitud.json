@@ -1,0 +1,214 @@
+{
+ "tipo": "pisosaltitud",
+ "clase": "pieza",
+ "cuando": "ladera volcánica en corte del mar a la cima con sus pisos de vegetación por altitud, que se encienden de abajo arriba y se tiñen de cálido a frío",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en la receta campo con horizonte llano. Publica los lugares mar, pie, cumbre y uno por piso (manglar, seco, cafetal, nuboso, pinar, cima), sobre la tapa"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "hacia dónde sube la ladera, del mar a la cima (grados; 0 = este, 90 = norte). La cara del corte se ve con azimut = rumbo (el mar a la izquierda, la cima a la derecha); elevación 15–30°",
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "escala de todo (1 = bloque de 3 km de largo y 0.9 km de fondo: una maqueta, no a escala). Para verlo entero en 9:16: dist_m ≈ 7000 × tamano mirando a «cafetal», azimut = rumbo, elevación ≈ 24°",
+   "rango": [
+    0.3,
+    3
+   ],
+   "defecto": 1
+  },
+  "exageracion": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "exageración vertical (1 = la cima de 4,200 m queda a ≈ 925 m de maqueta en un bloque de 3 km; ilustrativo, no una medida)",
+   "rango": [
+    0.5,
+    2
+   ],
+   "defecto": 1
+  },
+  "pisos": {
+   "tipo": "lista_objetos",
+   "requerido": false,
+   "min": 2,
+   "descripcion": "los pisos de abajo arriba: [{id, desde_m, hasta_m}]; donde dos se traslapan, el borde va en degradé (con ruido, nunca recto). La cima del bloque queda en el hasta_m más alto. Las altitudes deciden el dibujo; ninguna se ve como número",
+   "campos": {
+    "id": {
+     "tipo": "texto",
+     "requerido": true,
+     "valores": [
+      "manglar",
+      "seco",
+      "cafetal",
+      "nuboso",
+      "pinar",
+      "cima"
+     ],
+     "descripcion": "qué piso: manglar (mangle rojo con raíces zancudas al agua, los otros mangles detrás, estero y bocabarra), seco (tierras cálidas: árboles bajos y dispersos de copa rala con arbustos; genérico, no nombra un bosque seco), cafetal (cafetos bajos en hileras con cereza roja bajo árboles de sombra ralos), nuboso (dosel apretado en estratos, epífitas y musgo, helechos arborescentes, niebla), pinar (abierto: pinos de copa en penachos, pinabetes cónicos en parches más abajo, juníperos más arriba), cima (cumbre de tierra y roca, sin vegetación nombrada)"
+    },
+    "desde_m": {
+     "tipo": "numero",
+     "requerido": true,
+     "rango": [
+      0,
+      5000
+     ],
+     "descripcion": "altitud (m) donde empieza"
+    },
+    "hasta_m": {
+     "tipo": "numero",
+     "requerido": true,
+     "rango": [
+      1,
+      5000
+     ],
+     "descripcion": "altitud (m) donde acaba (traslapa con el siguiente para el degradé)"
+    }
+   },
+   "defecto": [
+    {
+     "id": "manglar",
+     "desde_m": 0,
+     "hasta_m": 15
+    },
+    {
+     "id": "seco",
+     "desde_m": 5,
+     "hasta_m": 800
+    },
+    {
+     "id": "cafetal",
+     "desde_m": 600,
+     "hasta_m": 1400
+    },
+    {
+     "id": "nuboso",
+     "desde_m": 1200,
+     "hasta_m": 2600
+    },
+    {
+     "id": "pinar",
+     "desde_m": 2400,
+     "hasta_m": 3700
+    },
+    {
+     "id": "cima",
+     "desde_m": 3600,
+     "hasta_m": 4200
+    }
+   ]
+  },
+  "niebla": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "la niebla pegada al bosque nuboso (y unos bancos chicos en el pinar): 0 = nada, 1 = espesa. Entra con su piso",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7
+  },
+  "encendido": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuántos pisos están encendidos sin evento (0 = el bloque gris y vacío, 1 = todos). La fase «encender» (evento `fase`, de 0 a 1) los enciende de abajo arriba, uno por cada 1/N: el suelo toma su color y su vegetación brota. Con el evento, pon 0 aquí",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1
+  },
+  "termica": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto se tiñe la ladera de cálido abajo a frío arriba (0 = nada). La fase «termica» (evento `fase`) manda sobre este valor. Convención de dibujo: la temperatura baja con la altitud, sin ninguna cifra",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0
+  },
+  "aldea": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "la aldea genérica de pescadores en la barra de arena (casas chicas, luz de noche) y una lancha a remo que va por el estero",
+   "defecto": true
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "el azar fijo: las quebradas, los bordes entre pisos, los árboles y la niebla",
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "animar"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "cafetal",
+  "azimut": 0,
+  "elevacion": 24,
+  "dist": 5000
+ },
+ "ejemplo": {
+  "id": "pisos",
+  "tipo": "pisosaltitud",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 0.7,
+  "exageracion": 1,
+  "niebla": 0.7,
+  "encendido": 1,
+  "termica": 0,
+  "aldea": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el mar translúcido con su fondo y la orilla de marea",
+  "el manglar: mangle rojo con raíces zancudas hacia el agua y, detrás, los otros mangles de copa más clara; el estero paralelo a la costa y la bocabarra que lo abre al mar",
+  "la barra de arena con una aldea genérica de pescadores y una lancha a remo en el estero",
+  "las tierras cálidas: árboles bajos y dispersos de copa rala con arbustos entre ellos",
+  "el cafetal: cafetos bajos en hileras con cereza roja bajo árboles de sombra altos y ralos",
+  "el bosque nuboso: dosel apretado en estratos, copas con musgo y epífitas, helechos arborescentes y la niebla pegada",
+  "el pinar abierto: pinos de copa en penachos, pinabetes cónicos en parches más abajo y juníperos más arriba, con zacate entre ellos",
+  "la cima de tierra y roca, con peñas sueltas",
+  "las caras del bloque: el suelo de cada piso arriba y la roca en capas abajo, el agua del mar en el corte"
+ ],
+ "animado": "la niebla se arrastra despacio por el bosque nuboso y respira ladera arriba y abajo; la lancha va y viene por el estero meciéndose; con la fase «encender» cada piso toma su color y su vegetación brota con un sobrepaso, de abajo arriba; con la fase «termica» la ladera y su vegetación se tiñen de cálido a frío (todo función de t); de noche, las ventanas de la aldea se encienden",
+ "gente": false,
+ "distancia_m": [
+  500,
+  8000
+ ],
+ "caja_m": [
+  3000,
+  900,
+  1050
+ ]
+}

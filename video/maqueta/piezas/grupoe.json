@@ -1,0 +1,164 @@
+{
+ "tipo": "grupoe",
+ "clase": "pieza",
+ "cuando": "Grupo E maya genérico (esquema): pirámide radial al poniente, plaza y plataforma al oriente con tres templos que suben por fase; selva de Petén",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la plaza (un lugar del mundo o [x, y] en metros en un esquema). Va mejor con `ambiente: false` (la selva la pone la pieza, hasta ≈ 1.7 km) y horizonte llano"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el ORIENTE del conjunto, de la pirámide a la plataforma (grados; 0 = este, 90 = norte). Con 0, la plataforma al este y su largo de norte a sur; para ver la plataforma desde la pirámide, el ojo al oeste: azimut 270"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    1.6
+   ],
+   "defecto": 1,
+   "descripcion": "escala en planta (genérica: ninguna medida del conjunto está afirmada). Las alturas no cambian: la plataforma queda a 5 m sobre la plaza"
+  },
+  "selva": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la selva baja alrededor (dosel hasta el horizonte llano, árboles de orilla, palmas) con sus guacamayas y el pavo ocelado; false: solo el claro de pasto, para la planta limpia"
+  },
+  "densidad_selva": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.9,
+   "descripcion": "qué tan cerrado está el dosel: 1 = copas que se tocan; menos abre claros más bajos y oscuros"
+  },
+  "epoca": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "preclasico",
+    "clasico"
+   ],
+   "defecto": "preclasico",
+   "descripcion": "preclasico: estuco fresco y parejo, sin templos (salvo la fase); clasico: estuco gastado con manchas y musgo, y los tres templos arriba por defecto"
+  },
+  "templos": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "cuánto han subido los tres templos sobre la plataforma (0–1; sin él, 0 en el Preclásico y 1 en el Clásico). La fase «templos» manda: con un evento `fase` {pieza, nombre: \"templos\", de: 0, a: 1}, suben uno tras otro (norte, central, sur) y nada sube antes de ese evento"
+  },
+  "desgaste": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "la plaza como estuco gastado y no como arena lisa (0–1; sin él, la plaza de siempre y el estuco de su `epoca`): con él, la plaza en losas con juntas, cuatrapeadas y algo levantadas; 0 = losas limpias, 1 = ruina cubierta a medias: grietas, losas que faltan, pasto y musgo en las juntas, piedras caídas al pie de la plataforma y de la pirámide (montones en sus esquinas), matas en sus terrazas y raíces y matas que cierran la orilla del claro. No cambia los lugares que publica. La sombra larga de la estela la da la `hora` del mundo (amanecer)"
+  },
+  "contraste": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "SOLO en el estilo plano: la piedra (plaza, plataforma, pirámide y templos) sube hacia la línea clara del estilo, la selva baja hacia el fondo y el contorno de la pirámide, la plaza, la plataforma y cada templo (cuando ya subió) va en línea; para que las líneas de visión y el disco del sol se separen del fondo. 0 = como siempre; en otro estilo no hace nada. No toca la geometría"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el dosel y sus claros, las copas, las manchas del estuco y las aves"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "animar"
+ ],
+ "usa": [
+  "guacamaya",
+  "pavo_ocelado"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "plaza",
+  "azimut": -62,
+  "elevacion": 26,
+  "dist": 190
+ },
+ "ejemplo": {
+  "id": "grupoe",
+  "tipo": "grupoe",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "selva": true,
+  "densidad_selva": 0.9,
+  "epoca": "preclasico",
+  "templos": 1,
+  "semilla": 1,
+  "desgaste": 0.7,
+  "contraste": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "pirámide radial al poniente en cuatro cuerpos de estuco claro sin pintura, con moldura y una escalinata remetida por lado (la muesca se lee en planta)",
+  "mascarones de estuco genéricos a los lados de cada escalinata (panel, ceja, ojos hundidos, nariz, boca y orejeras; sin iconografía)",
+  "cima plana como punto de vista (sin figura de observador)",
+  "plaza de estuco gastado con parches de pasto y su escalón",
+  "estela lisa en pie al pie de la escalinata del oriente",
+  "plataforma alargada de norte a sur, 5 m sobre la plaza, con su escalinata y alfardas hacia la plaza",
+  "tres templos genéricos (norte, central, sur) sobre la plataforma: basamento de dos cuerpos con escalinata al poniente, cuarto con vano y techo con remate; suben por la fase «templos»",
+  "selva baja de Petén hasta un horizonte llano, con claros, copas emergentes, árboles de orilla con el tronco a la vista, palmas y matas",
+  "guacamayas rojas que vuelan sobre el dosel (no sobre la plaza) y un pavo ocelado en la orilla del claro (nunca en la plaza)",
+  "de noche, luciérnagas en la orilla del claro; sin personas, antorchas ni rituales",
+  "con `desgaste`: losas de estuco con juntas y grietas, losas que faltan, pasto y musgo, piedras caídas y escombro al pie de la plataforma y de la pirámide, raíces y matas en la orilla del claro",
+  "en el estilo plano con `contraste`: plaza y piedra en tono claro, selva oscura y el contorno de la pirámide, la plataforma y los templos en línea"
+ ],
+ "animado": "los tres templos suben de la plataforma uno tras otro con su peso (fase «templos»); tres guacamayas vuelan en círculo sobre el dosel del norte aleteando; el pavo ocelado va y viene por la orilla sur del claro, se detiene y picotea (puro de t); de noche, luciérnagas que titilan",
+ "gente": false,
+ "poses": [
+  "volar",
+  "caminar",
+  "comer"
+ ],
+ "distancia_m": [
+  40,
+  900
+ ],
+ "caja_m": [
+  160,
+  110,
+  17
+ ]
+}

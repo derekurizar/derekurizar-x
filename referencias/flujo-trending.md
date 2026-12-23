@@ -13,6 +13,8 @@ Decisiones del usuario (2026-12-14):
   arrancar»**: tras la lista pregunta cuál producir y la arranca con su expediente.
 - **El formato no se cambia por la prisa:** el reporte dice en cuánto tiene que estar listo (§ 5b); decide el usuario.
 - **Corrida diaria:** manual, más un **pulso** sin Chrome que sí lee la web y da puntuación (§ 7c). Sin tarea programada.
+- **Sin deporte** (2026-12-20): «que se omita todo lo de deporte a menos que sea por algo de corrupción o político»
+  (TR7, § 6c).
 
 Lo propio vive en `scripts/trending.py` (único escritor de `ideas/trending.json`); los candidatos los escriben tres
 `ideas-explorador` con la sección «Modo tendencias» de `referencias/roles/explorador.md`. No hay Workflow.
@@ -38,7 +40,7 @@ Los frentes:
 |---|---|
 | `viene` | lo que tiene fecha en los próximos 7 días (§ 7d): va en su propia sección del reporte |
 | `poder` | política, Congreso, justicia, seguridad, corrupción, las elecciones |
-| `calle` | deportes, cultura y farándula, redes y virales, tecnología que afecta a la gente |
+| `calle` | cultura y farándula, redes y virales, tecnología que afecta a la gente (el deporte, solo por TR7) |
 | `territorio` | clima y desastres, volcanes, obras y movilidad, precios y economía, salud |
 
 ## 2. Fuentes (comprobadas el 2026-12-14)
@@ -256,7 +258,7 @@ en tendencia · 1 noticia, aún no tendencia · 1 tema propio»):
   Trends. El 2026-12-14 el estado de sitio ampliado fue una noticia en el pulso de las 17:54 (59 puntos, 2 grupos de
   medios) y una tendencia en la corrida de las 18:08 (n.º 1 de X en Guatemala, 78 puntos).
 
-## 6. Gates TR1–TR6 (`trending.py importar`)
+## 6. Gates TR1–TR7 (`trending.py importar`)
 
 | Gate | Qué exige |
 |---|---|
@@ -266,6 +268,28 @@ en tendencia · 1 noticia, aún no tendencia · 1 tema propio»):
 | TR4 | lo de fuera de Guatemala sin `angulo_gt` con su fuente se descarta |
 | TR5 | lo ya producido en 60 días no se propone (casa por tema **y** por alguna palabra del id del candidato: «acatenango-…» no repite «la erupción del volcán de Fuego»): sale en «ya lo tienes» (puede valer volver a subirlo), salvo un express de ≤ 48 h, que es un hecho nuevo y se queda con el aviso; lo descartado no vuelve en 14 días; lo propuesto en los últimos 3 días que sigue vivo sale como «sigue · día N» |
 | TR6 | el formato cumple lo suyo (§ 4) |
+| TR7 | sin deporte: un candidato de deporte se descarta salvo que su ángulo sea de corrupción o político y traiga `angulo_poder` {texto, url} con su fuente (§ 6c) |
+
+## 6c. Sin deporte (TR7)
+
+Usuario, 2026-12-20: «que se omita todo lo de deporte a menos que sea por algo de corrupción o político». La final del
+Apertura, un gol nominado o un técnico campeón fuera ya no son opciones aunque sean la tendencia n.º 1 de X; la CDAG y
+sus fondos, un amaño investigado por el MP o una ley del deporte en el Congreso, sí.
+
+- **Qué es deporte** (`es_deporte()`): palabras, prefijos y frases sobre el texto sin tildes (fútbol, gol, torneo,
+  campeón, Concacaf, estadio, jugador, Liga Nacional, Xelajú…), y las raíces cortas del `contexto` de una tendencia. No
+  cuentan las que chocan con otra cosa: «deportados», «estadística», «Municipal» (la municipalidad), «Comunicaciones»
+  (el ministerio), «tenis» (los zapatos).
+- **Qué lo vuelve político** (`es_poder()`): corrupción, soborno, lavado, fraude, fondos públicos, el MP, la FECI, un
+  juez, el Congreso, el gobierno, un ministro, una ley, una elección, la CDAG o el Comité Olímpico.
+- **El candidato** pasa solo si su ángulo (título, qué pasa, ángulo y tema) es político **y** trae `angulo_poder` con un
+  texto político y la url de su fuente; si no, sale en «Descartadas» con «TR7 deporte: …».
+- **Las señales:** el digesto marca «DEPORTE (TR7)» (el explorador lo ve por si hay un caso de corrupción detrás); el
+  deporte sin ángulo de poder no sale en «Tendencias que nadie cubrió» ni pide repesca, no se busca en TikTok, no entra
+  en las noticias nuevas ni en lo que subió del pulso, no sale en «ya lo tienes» y lo propuesto antes de TR7 no se
+  arrastra.
+- La lista de palabras vive en `DEPORTE_*` y `PODER_*` de `scripts/trending.py`: si algo se cuela o se pierde, se ajusta
+  ahí con su prueba.
 
 ## 6b. «Ya lo tienes»: volver a subir toma 0 minutos
 

@@ -10,7 +10,12 @@
   media falda), pueblo (entre las casas, detrás de la plaza), plaza (el centro) e iglesia.
 - Su CAMINO «<id>.cauce»: de la ladera alta por el fondo del barranco hasta la plaza (de arriba abajo).
 La misma cuenta del relieve vive en video/maqueta/piezas/faldavolcan.js (función `alto`).
-Resuelta: {x, y, rumbo, tamano, casas, lluvia, ventanas, personas, teja, traza, semilla, usa}."""
+- b3 (2026-12-11, todo opcional; sin ello, la falda de siempre): `canadas` (1–5: el cauce y hasta cuatro cañadas que
+  convergen hacia él al pie), `arroyos` (0–5: agua que corre por el fondo de las cañadas y por el llano hasta la aldea;
+  caminos «<id>.arroyo-N» y lugar «arroyos»), `conventos` (0–3: lugares «convento-N») y `plaza` (false: sin plaza, árbol
+  ni iglesia genérica; los lugares «plaza» e «iglesia» se publican igual, porque otros módulos los nombran).
+Resuelta: {x, y, rumbo, tamano, casas, lluvia, ventanas, personas, teja, traza, semilla, canadas, arroyos, conventos,
+plaza, usa}."""
 import math
 
 from maqueta_tipos import _relieve as RL
@@ -26,6 +31,27 @@ ANCHO_CAUCE = 12.0                          # medio ancho del corredor del cauce
 # los barrancos: (ángulo desde la cumbre, 0 = hacia el pueblo; hondo m; ancho m). El 0 es el cauce.
 BARRANCOS = ((0.08, 30.0, 1.0), (-0.58, 20.0, 0.85), (0.66, 22.0, 0.9), (-1.18, 18.0, 0.8), (1.28, 19.0, 0.85),
              (-1.92, 16.0, 0.8), (2.02, 17.0, 0.8), (2.72, 15.0, 0.75), (-2.62, 16.0, 0.75))
+
+
+# b3: las cañadas que convergen (desfase del ángulo en lo alto; hondo m) y los conventos (u, v de la nave; lado del patio)
+COFF = (-0.26, 0.3, -0.46, 0.5)
+CHON = (17.0, 18.0, 14.0, 15.0)
+CONV = ((-43.0, 34.0, 1), (-43.0, -34.0, -1), (-124.0, 34.0, 1))
+LLANO_FIN = (PLAZA * 0.5 + 2, PLAZA * 0.3)
+
+
+def _liso(a, b, x):
+    v = min(1.0, max(0.0, (x - a) / (b - a)))
+    return v * v * (3 - 2 * v)
+
+
+def eje_canada(j, x, ph):
+    return BARRANCOS[0][0] + COFF[j] * (1 - 0.8 * _liso(0.25, 0.98, x)) + 0.04 * math.sin(x * 8.0 + j * 2.3 + ph)
+
+
+def hondo_canada(j, x):
+    f = min(1.0, max(0.0, (x - 0.12) / 0.84))
+    return CHON[j] * math.sin(math.pi * f) ** 0.8
 
 
 def fase(semilla):
@@ -47,7 +73,7 @@ def ancho(k, x):
     return (9.0 + 24.0 * x) * BARRANCOS[k][2]
 
 
-def alto(u, v, ph):
+def alto(u, v, ph, nc=1):
     """La altura del terreno (m sobre el suelo del mundo) en (u, v) locales: el cono, su cráter, sus costillas y barrancos."""
     du = u - US
     r = math.hypot(du, v)
@@ -68,7 +94,48 @@ def alto(u, v, ph):
         m = dt * r / ancho(k, x)
         if abs(m) < 3.5:
             h -= d * math.exp(-m * m)
+    if nc > 1:
+        dm = 0.0
+        for j in range(min(4, nc - 1)):
+            d = hondo_canada(j, x)
+            if d <= 0:
+                continue
+            dt = (th - eje_canada(j, x, ph) + math.pi) % (2 * math.pi) - math.pi
+            m = dt * r / ((8.0 + 20.0 * x) * 0.85)
+            if abs(m) < 3.5:
+                dm = max(dm, d * math.exp(-m * m))
+        h -= dm
     return h
+
+
+def fuentes(nc):
+    f = [("b", 0)] + [("c", j) for j in range(min(4, nc - 1))]
+    return f + [("b", k) for k in (1, 2, 3, 4)]
+
+
+def arroyo_local(i, nc, ph):
+    """El arroyo i (u, v locales, de arriba abajo) y el índice donde empieza el llano: la cuenta de faldavolcan.js."""
+    cl, k = fuentes(nc)[i]
+
+    def pol(x):
+        th = eje_canada(k, x, ph) if cl == "c" else eje_barranco(k, x, ph)
+        return US - x * RB * math.cos(th), x * RB * math.sin(th)
+
+    pts = [pol(0.3 + 0.01 * s) for s in range(70)]
+    pie, ie = pol(1.0), len(pts)
+    t0 = eje_barranco(0, 1.0, ph)
+    p0 = (US - RB * math.cos(t0), RB * math.sin(t0))
+    if cl == "b" and k == 0:
+        fin = LLANO_FIN
+    elif cl == "c":
+        fin = (p0[0] + 0.45 * (LLANO_FIN[0] - p0[0]), p0[1] + 0.45 * (LLANO_FIN[1] - p0[1]))
+    else:
+        fin = (100.0, pie[1] * 0.28)
+    n = 6 if cl == "c" else 14
+    for s in range(n + 1):
+        f = s / n
+        pts.append((pie[0] + (fin[0] - pie[0]) * f, pie[1] + (fin[1] - pie[1]) * f + 4.0 * math.sin(math.pi * f)))
+    return pts, ie
 
 
 def visible(h):
@@ -99,7 +166,10 @@ def resolver(p, X, que):
     l = X.lugar(p["lugar"], que + " → lugar")
     r = {"x": round(l["x"], 2), "y": round(l["y"], 2), "rumbo": float(p["rumbo"]), "tamano": float(p["tamano"]),
          "casas": int(p["casas"]), "lluvia": float(p["lluvia"]), "ventanas": bool(p["ventanas"]),
-         "personas": int(p["personas"]), "teja": float(p["teja"]), "traza": float(p["traza"]), "semilla": int(p["semilla"])}
+         "personas": int(p["personas"]), "teja": float(p["teja"]), "traza": float(p["traza"]), "semilla": int(p["semilla"]),
+         "canadas": int(p.get("canadas", 1)), "arroyos": int(p.get("arroyos", 0)), "conventos": int(p.get("conventos", 0)),
+         "plaza": bool(p.get("plaza", True))}
+    nc = r["canadas"]
     r["usa"] = ["persona"] if r["personas"] else []
     S = X.S
     um = float(getattr(S, "unidad_m", 1.0) or 1.0)
@@ -151,13 +221,13 @@ def resolver(p, X, que):
 
     def f(x, y):
         u, v = local(x, y)
-        return visible(alto(u, v, ph)) * esc
+        return visible(alto(u, v, ph, nc)) * esc
 
     campos = [RL.malla([cx - R, cy - R, cx + R, cy + R], 65, 65, f, poligono)]
     perf = []
     for u, v in cl:
         x, y = mundo(u, v)
-        perf.append([x, y, visible(alto(u, v, ph)) * esc])
+        perf.append([x, y, visible(alto(u, v, ph, nc)) * esc])
     campos.append(RL.perfil(perf, ANCHO_CAUCE * k))
     r["_alturas"] = campos
 
@@ -173,6 +243,20 @@ def resolver(p, X, que):
     for i, (nombre, (u, v), peso) in lug.items():
         x, y = mundo(u, v)
         r["_lugares"][i] = {"nombre": nombre, "x": round(x, 2), "y": round(y, 2), "peso": peso}
+    # b3: los conventos, los arroyos (sus caminos y dónde se juntan a media falda)
+    for j in range(r["conventos"]):
+        x, y = mundo(CONV[j][0], CONV[j][1])
+        r["_lugares"]["convento-%d" % (j + 1)] = {"nombre": "Convento %d" % (j + 1), "x": round(x, 2), "y": round(y, 2), "peso": 0.5}
+    if r["arroyos"]:
+        medios = []
+        for i in range(r["arroyos"]):
+            pts, ie = arroyo_local(i, nc, ph)
+            r["_caminos"]["%s.arroyo-%d" % (p["id"], i + 1)] = cadena([mundo(u, v) for u, v in pts])
+            medios.append(pts[45])
+        u = sum(q[0] for q in medios) / len(medios)
+        v = sum(q[1] for q in medios) / len(medios)
+        x, y = mundo(u, v)
+        r["_lugares"]["arroyos"] = {"nombre": "Arroyos", "x": round(x, 2), "y": round(y, 2), "peso": 0.5}
     return r
 
 

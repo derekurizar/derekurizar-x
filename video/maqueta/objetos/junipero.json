@@ -1,0 +1,89 @@
+{
+ "tipo": "junipero",
+ "clase": "objeto",
+ "cuando": "junípero de altura suelto, de cerca: tronco torcido, copa irregular en matas gris azuladas de follaje en escamas; el sitio seco junto a los pinos",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 12.0,
+  "ancho_m": 12.0,
+  "alto_m": 12.5
+ },
+ "poses": [
+  "mecer",
+  "quieto"
+ ],
+ "variantes": "variante del actor = el color del follaje: 0 el gris azulado del junípero de la pieza pinaraltura, 1 más azul y hondo, 2 algo oliva (más seco). La FORMA (mata, arbolito o viejo) no es la variante: va en pose_param.alto",
+ "ejemplo": {
+  "objeto": "junipero",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "pose": "mecer",
+  "pose_param": {
+   "alto": 11
+  }
+ },
+ "camara_prueba": {
+  "mira": [
+   0,
+   5
+  ],
+  "azimut": 25,
+  "elevacion": 12,
+  "dist": 30
+ },
+ "uso": {
+  "id": "junipero-cerca",
+  "tipo": "actor",
+  "objeto": "junipero",
+  "lugar": "cedro",
+  "rumbo": 0,
+  "tamano": 1,
+  "variante": 0,
+  "pose": "mecer",
+  "pose_param": {
+   "alto": 11,
+   "periodo": 3.8
+  }
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "tronco corto y torcido en tramos, con nudos en las uniones y fibras de corteza que se enroscan",
+  "guías curvas que se abren del tronco y adelgazan, cada mata colgada de su ramilla",
+  "copa irregular en matas gris azuladas: cuerpo grumoso de abajo plano y en sombra, erizado de ramillas en escamas (cordones de borde en zigzag, más claros en la punta)",
+  "el pie: raíces que asoman y se meten al suelo, pedregal suelto y macollas de zacate seco",
+  "tres formas: mata baja de varios tallos (≈ 4.5 m), arbolito de tres guías (≈ 9 m) y viejo de tronco grueso con la copa cargada a un lado y una rama muerta pelada y gris (≈ 12 m)",
+  "cada instancia girada y con su porte por semilla; el viento hacia su rumbo, como el pinabete"
+ ],
+ "animado": "pose «mecer» (defecto): el tronco apenas cede con la ráfaga y cada mata cabecea desde su ramilla con retraso desde abajo (las de arriba más), con temblor corto de las escamas; «quieto»: casi inmóvil",
+ "gente": false,
+ "distancia_m": [
+  6,
+  200
+ ],
+ "caja_m": [
+  12,
+  12,
+  12.5
+ ],
+ "hechos": [
+  "visual-pinar-h01",
+  "visual-pinar-h07"
+ ],
+ "pose_param": {
+  "alto": "metros del árbol, 3–15: menos de 6 = mata de varios tallos, 6–10 = arbolito, 10 o más = viejo con la rama muerta; el árbol llega a esa altura. Sin él, la semilla elige la forma con su porte (± 10 %). Es solo el dibujo: si la voz o la pantalla dicen una altura, se respalda aparte",
+  "periodo": "segundos del cabeceo de las matas en «mecer», 2–8 (defecto 3.8; más corto = viento más fuerte)",
+  "fase": "0–1, desfase propio sumado al de la semilla",
+  "nota": "actor quieto: lugar + rumbo; el origen al pie del tronco; el viento sopla hacia el rumbo del actor (el mismo que pinabete): un grupo con el mismo rumbo se mece parejo. tamano 1 = tamaño real. Lo verificado: con el pino de las alturas forma el bosque de los sitios más secos, arriba de los 3,000 m: ponlo junto a pinoaltura, más arriba que los pinabetes. Sin rótulo «cedro» en pantalla"
+ },
+ "base_prueba": "esquema_liso"
+}

@@ -24,6 +24,16 @@
    "requerido": false,
    "descripcion": "la altura de cada cumbre en metros sobre el mar, {id de la cumbre o su índice desde 0: metros}; sin ella, lo más alto del relieve junto a la cumbre (que el modelo de elevación deja bajo)"
   },
+  "realce": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "exageración vertical propia de la pieza: multiplica lo que cada cono sube sobre su pie (alto_m sigue siendo el real); 1 = como siempre. Para que un volcán de referencia se lea más alto que el relieve que lo rodea en un plano de mapa; si pasa de 1, el mundo lleva el aviso «Maqueta · no a escala» en la capa 2D"
+  },
   "crater": {
    "tipo": "bool",
    "requerido": false,
@@ -79,7 +89,10 @@
   "blender"
  ],
  "camara_prueba": {
-  "mira": [-90.83, 14.48],
+  "mira": [
+   -90.83,
+   14.48
+  ],
   "elevacion": 22,
   "dist": 70
  },
@@ -105,7 +118,8 @@
    "0": 3760,
    "1": 3763,
    "2": 3976
-  }
+  },
+  "realce": 1.3
  },
  "nivel": "fondo",
  "contiene": [
@@ -117,7 +131,8 @@
   "su relieve publicado (_alturas): marcas, luces y cámara pisan el cono",
   "un lugar por cumbre: «volcan-<id>» o «volcan-<n>» (también «<pieza>.volcan-…»)",
   "forma «cono»: el cono liso, sin barrancas ni abanico radial",
-  "la cima a su nivel: `reposo` y, con `encendido`, al acento pleno cuando un cumbres la nombra; un resaltar de la pieza las aviva todas"
+  "la cima a su nivel: `reposo` y, con `encendido`, al acento pleno cuando un cumbres la nombra; un resaltar de la pieza las aviva todas",
+  "`realce`: el cono más alto que el relieve vecino (solo esta pieza, alto_m real), para que se lea como volcán en un plano de mapa"
  ],
  "animado": "con `encendido`, la cima de cada cumbre sube al acento cuando un evento cumbres la nombra (y con «solo» vuelve a su reposo al prender la siguiente); sin él, quieta",
  "gente": false,

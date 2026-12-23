@@ -1,0 +1,187 @@
+{
+ "tipo": "evacuacionbus",
+ "clase": "pieza",
+ "cuando": "evacuación preventiva junto a una aldea: buses con la puerta abierta, fila de familias con bultos que sube, rescatistas con linterna y pickups",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "la puerta del primer bus, a la orilla de la carretera (un lugar del mundo, p. ej. «aldea.salon» o «aldea.carretera» de aldeabarranca, o [x, y] en metros en un esquema)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde miran los buses (grados; 0 = este, 90 = norte). La fila, la explanada y las casas quedan a su DERECHA. Para ver la puerta y la fila de frente: mira = <id>.puerta, azimut = rumbo − 20 a rumbo + 10 (el ojo del lado de la fila), elevación 14–25°, dist_m 25–60 × tamano_gente; toda la escena de lejos: mira = <id>.escena, dist_m 120–400, elevación 15–30°"
+  },
+  "buses": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "buses de pasajeros genéricos detenidos uno tras otro en el carril derecho, cada uno con su puerta abierta y su fila (ningún modelo, color, empresa ni número afirmados)"
+  },
+  "familias": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "familias en la fila (2–4 personas cada una, por la semilla: una mujer con mochila y a veces su niño, un hombre con mochila o costal, niños, alguna abuela), repartidas entre los buses; ilustrativo, nunca una cifra"
+  },
+  "rescatistas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "rescatistas genéricos (casco, chaqueta oscura reflectiva, linterna; sin insignias ni colores de ningún cuerpo): el primero de cada bus en la puerta hace señas a la fila; los demás caminan a lo largo de ella alumbrando el suelo"
+  },
+  "pickups": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "pickups 4x4 de rescate detenidos delante de los buses (cabina doble y palangana con una camilla plegada; sin barra de luces ni rótulos)"
+  },
+  "luz": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "de noche, cuánto alumbran el vano de la puerta y su charco, el costado del bus, las linternas, los faros de los pickups y las ventanas de las casas (0 = apagado). De día no hace nada"
+  },
+  "tamano_gente": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 1.5,
+   "descripcion": "escala de TODA la escena (gente, buses, pickups, casas y explanada juntos, con sus proporciones) para que se lea de lejos: 1 = medidas reales (bus de 11.6 m, gente de 1.2–1.75 m); 1.5–2 a 120–200 m, 3–4 a 250–400 m"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente con personajes de la biblioteca (migrante_mujer, migrante_joven, migrante_mayor, nino, nina, anciana en la fila; rescatista; piloto_bus); false = el muñeco `persona` con mochila"
+  },
+  "entorno": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las casas genéricas de cuerpo simple con techo de lámina detrás de la explanada (de noche, alguna ventana con luz), árboles y un cerco de postes; false cuando va dentro de otra aldea que ya pone las suyas"
+  },
+  "calle": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "dibuja su tramo de carretera (calzada de 7.2 m con líneas y hombro de grava); false si va sobre la carretera de otra pieza"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: quién es quién en cada familia, el tono de los pickups, dónde van las casas y los árboles"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "buspasajeros",
+  "rescatista",
+  "piloto_bus",
+  "migrante_mujer",
+  "migrante_joven",
+  "migrante_mayor",
+  "nino",
+  "nina",
+  "anciana",
+  "persona"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "puerta",
+  "azimut": -25,
+  "elevacion": 18,
+  "dist": 70
+ },
+ "ejemplo": {
+  "id": "evacuacion",
+  "tipo": "evacuacionbus",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "buses": 2,
+  "familias": 8,
+  "rescatistas": 3,
+  "pickups": 1,
+  "luz": 1,
+  "tamano_gente": 1.5,
+  "personajes": true,
+  "entorno": true,
+  "calle": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la carretera: calzada de 7.2 m con línea de orilla y línea central, y su hombro de grava",
+  "los buses de pasajeros genéricos detenidos en el carril derecho, con la puerta abierta (hojas plegadas, pasamanos, escalón): el vano oscuro de día y encendido de noche, con las ventanas iluminadas",
+  "la fila de familias con mochilas, costales y algún niño a la cadera, que da un paso cada vez que alguien sube y entra por la puerta",
+  "los rescatistas genéricos con casco, chaqueta reflectiva y linterna: uno en la puerta hace señas, otros caminan junto a la fila alumbrando el suelo",
+  "el piloto de cada bus de pie junto al frente, hablando",
+  "pickups 4x4 de rescate de cabina doble con palangana, camilla plegada y caja de herramienta, sin barra de luces ni rótulos",
+  "bultos en el suelo junto a la puerta: costales, cajas amarradas con cuerda y una palangana",
+  "la explanada de tierra con la huella clara de la fila, casas genéricas de cuerpo simple con zócalo, puerta, ventanas y techo de lámina a dos aguas, árboles de copa redonda y un cerco de postes con dos hilos",
+  "de noche: el charco de luz de cada puerta, el resplandor del costado del bus, los conos de las linternas que se mueven con quien las lleva, los faros de los pickups y alguna ventana encendida"
+ ],
+ "animado": "cada ~2.6 s quien va adelante sube el escalón y entra por la puerta, y la fila entera da un paso caminando (vuelve a la cola desde lejos: la fila no se vacía ni cuenta a nadie); el rescatista de la puerta hace señas, los otros caminan de ida y vuelta junto a la fila con el cono de su linterna, el piloto habla; todo función pura de t",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie",
+  "gesticular",
+  "hablar"
+ ],
+ "distancia_m": [
+  20,
+  400
+ ],
+ "caja_m": [
+  90,
+  90,
+  9
+ ],
+ "notas": "Genérica: ningún bus, empresa, institución, aldea ni persona real; sin texto, rótulos, sirenas, balizas, cordones ni alumbrado público (ninguna fuente lo describe). La fila no dice cuántos se evacuaron. Junto a aldeabarranca: lugar «<aldea>.salon» o «<aldea>.carretera» con calle: false y entorno: false si la aldea ya pone su carretera y sus casas."
+}

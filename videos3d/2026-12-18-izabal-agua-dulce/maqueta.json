@@ -1,0 +1,2770 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "plano",
+  "paleta": "jade",
+  "fps": 30,
+  "duracion_s": 95.5667,
+  "protagonista": "estuario",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "RÍO DULCE · IZABAL",
+        "texto": "Llueve: el río es dulce. Seca: entra el mar",
+        "hasta": 10.1
+      },
+      {
+        "t": 44.0333,
+        "kicker": "EL GOLFETE · RÍO DULCE",
+        "texto": "Dulce arriba, salobre abajo",
+        "hasta": 52.6667
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "5 m",
+        "rotulo": "hondo del límite · marzo de 1972",
+        "fuente": "Brinson (1973), tesis doctoral, Univ. de Florida",
+        "t": 22.1667,
+        "hasta": 25.3667
+      },
+      {
+        "valor": "7.6 km",
+        "rotulo": "en 22 días · seca de 1972",
+        "fuente": "Brinson (1973), tesis doctoral, Univ. de Florida",
+        "t": 29.5,
+        "hasta": 33.1
+      },
+      {
+        "valor": "42 km",
+        "rotulo": "de río",
+        "fuente": "Brinson (1973), tesis doctoral, Univ. de Florida",
+        "t": 65.4333,
+        "hasta": 68.0333
+      },
+      {
+        "valor": "0.8 m",
+        "rotulo": "altura media del lago sobre el mar",
+        "fuente": "USAC (2003), citando a Machorro (1996)",
+        "t": 71.5333,
+        "hasta": 76.7667
+      },
+      {
+        "valor": "70 %",
+        "rotulo": "del agua que entra al lago",
+        "t": 79.5333,
+        "hasta": 83.0667
+      },
+      {
+        "valor": "6 meses",
+        "rotulo": "para renovar el lago",
+        "t": 83.0667,
+        "hasta": 85.3667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.126
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.169,
+        "end": 0.707
+      },
+      {
+        "text": "el",
+        "start": 0.749,
+        "end": 0.855
+      },
+      {
+        "text": "mar",
+        "start": 0.918,
+        "end": 1.055
+      },
+      {
+        "text": "se",
+        "start": 1.129,
+        "end": 1.214
+      },
+      {
+        "text": "mete",
+        "start": 1.277,
+        "end": 1.499
+      },
+      {
+        "text": "por",
+        "start": 1.541,
+        "end": 1.657
+      },
+      {
+        "text": "el",
+        "start": 1.689,
+        "end": 1.742
+      },
+      {
+        "text": "fondo",
+        "start": 1.826,
+        "end": 2.122
+      },
+      {
+        "text": "del",
+        "start": 2.175,
+        "end": 2.28
+      },
+      {
+        "text": "Río",
+        "start": 2.354,
+        "end": 2.575
+      },
+      {
+        "text": "Dulce",
+        "start": 2.617,
+        "end": 2.935
+      },
+      {
+        "text": "en",
+        "start": 2.976,
+        "end": 3.04
+      },
+      {
+        "text": "la",
+        "start": 3.103,
+        "end": 3.166
+      },
+      {
+        "text": "época",
+        "start": 3.24,
+        "end": 3.535
+      },
+      {
+        "text": "seca.",
+        "start": 3.588,
+        "end": 4.127
+      },
+      {
+        "text": "Entonces,",
+        "start": 4.393,
+        "end": 5.079
+      },
+      {
+        "text": "¿por",
+        "start": 5.142,
+        "end": 5.396
+      },
+      {
+        "text": "qué",
+        "start": 5.459,
+        "end": 5.575
+      },
+      {
+        "text": "el",
+        "start": 5.607,
+        "end": 5.659
+      },
+      {
+        "text": "Lago",
+        "start": 5.744,
+        "end": 5.966
+      },
+      {
+        "text": "de",
+        "start": 6.008,
+        "end": 6.071
+      },
+      {
+        "text": "Izabal,",
+        "start": 6.114,
+        "end": 6.641
+      },
+      {
+        "text": "de",
+        "start": 6.694,
+        "end": 6.779
+      },
+      {
+        "text": "donde",
+        "start": 6.82,
+        "end": 7.021
+      },
+      {
+        "text": "sale",
+        "start": 7.074,
+        "end": 7.369
+      },
+      {
+        "text": "ese",
+        "start": 7.422,
+        "end": 7.591
+      },
+      {
+        "text": "río,",
+        "start": 7.665,
+        "end": 8.035
+      },
+      {
+        "text": "sigue",
+        "start": 8.14,
+        "end": 8.425
+      },
+      {
+        "text": "siendo",
+        "start": 8.499,
+        "end": 8.858
+      },
+      {
+        "text": "de",
+        "start": 8.91,
+        "end": 8.974
+      },
+      {
+        "text": "agua",
+        "start": 9.038,
+        "end": 9.269
+      },
+      {
+        "text": "dulce?",
+        "start": 9.311,
+        "end": 9.871
+      },
+      {
+        "text": "El",
+        "start": 10.333,
+        "end": 10.48
+      },
+      {
+        "text": "río",
+        "start": 10.523,
+        "end": 10.681
+      },
+      {
+        "text": "funciona",
+        "start": 10.723,
+        "end": 11.219
+      },
+      {
+        "text": "como",
+        "start": 11.272,
+        "end": 11.43
+      },
+      {
+        "text": "un",
+        "start": 11.472,
+        "end": 11.535
+      },
+      {
+        "text": "tubo",
+        "start": 11.609,
+        "end": 11.884
+      },
+      {
+        "text": "de",
+        "start": 11.926,
+        "end": 11.989
+      },
+      {
+        "text": "dos",
+        "start": 12.042,
+        "end": 12.201
+      },
+      {
+        "text": "pisos:",
+        "start": 12.275,
+        "end": 12.855
+      },
+      {
+        "text": "arriba,",
+        "start": 13.15,
+        "end": 13.635
+      },
+      {
+        "text": "el",
+        "start": 13.678,
+        "end": 13.784
+      },
+      {
+        "text": "agua",
+        "start": 13.836,
+        "end": 14.005
+      },
+      {
+        "text": "dulce",
+        "start": 14.047,
+        "end": 14.375
+      },
+      {
+        "text": "corre",
+        "start": 14.438,
+        "end": 14.755
+      },
+      {
+        "text": "río",
+        "start": 14.86,
+        "end": 15.072
+      },
+      {
+        "text": "abajo.",
+        "start": 15.103,
+        "end": 15.663
+      },
+      {
+        "text": "Abajo,",
+        "start": 16.132,
+        "end": 16.755
+      },
+      {
+        "text": "el",
+        "start": 16.87,
+        "end": 16.975
+      },
+      {
+        "text": "agua",
+        "start": 17.028,
+        "end": 17.187
+      },
+      {
+        "text": "de",
+        "start": 17.218,
+        "end": 17.282
+      },
+      {
+        "text": "mar,",
+        "start": 17.324,
+        "end": 17.63
+      },
+      {
+        "text": "más",
+        "start": 17.704,
+        "end": 17.936
+      },
+      {
+        "text": "pesada,",
+        "start": 17.978,
+        "end": 18.516
+      },
+      {
+        "text": "entra",
+        "start": 18.654,
+        "end": 18.96
+      },
+      {
+        "text": "por",
+        "start": 19.002,
+        "end": 19.097
+      },
+      {
+        "text": "el",
+        "start": 19.129,
+        "end": 19.182
+      },
+      {
+        "text": "fondo",
+        "start": 19.255,
+        "end": 19.551
+      },
+      {
+        "text": "como",
+        "start": 19.615,
+        "end": 19.784
+      },
+      {
+        "text": "una",
+        "start": 19.836,
+        "end": 19.974
+      },
+      {
+        "text": "cuña,",
+        "start": 20.026,
+        "end": 20.533
+      },
+      {
+        "text": "con",
+        "start": 20.723,
+        "end": 20.86
+      },
+      {
+        "text": "un",
+        "start": 20.923,
+        "end": 20.965
+      },
+      {
+        "text": "límite",
+        "start": 21.007,
+        "end": 21.366
+      },
+      {
+        "text": "nítido",
+        "start": 21.472,
+        "end": 21.968
+      },
+      {
+        "text": "a",
+        "start": 22.074,
+        "end": 22.115
+      },
+      {
+        "text": "unos",
+        "start": 22.179,
+        "end": 22.401
+      },
+      {
+        "text": "5",
+        "start": 22.422,
+        "end": 22.781
+      },
+      {
+        "text": "metros",
+        "start": 22.844,
+        "end": 23.182
+      },
+      {
+        "text": "de",
+        "start": 23.224,
+        "end": 23.287
+      },
+      {
+        "text": "hondo.",
+        "start": 23.33,
+        "end": 23.953
+      },
+      {
+        "text": "En",
+        "start": 24.4,
+        "end": 24.622
+      },
+      {
+        "text": "la",
+        "start": 24.664,
+        "end": 24.706
+      },
+      {
+        "text": "época",
+        "start": 24.748,
+        "end": 25.034
+      },
+      {
+        "text": "seca",
+        "start": 25.086,
+        "end": 25.361
+      },
+      {
+        "text": "de",
+        "start": 25.414,
+        "end": 25.476
+      },
+      {
+        "text": "1972,",
+        "start": 25.561,
+        "end": 27.503
+      },
+      {
+        "text": "la",
+        "start": 27.64,
+        "end": 27.715
+      },
+      {
+        "text": "cuña",
+        "start": 27.756,
+        "end": 27.967
+      },
+      {
+        "text": "cruzó",
+        "start": 28.01,
+        "end": 28.432
+      },
+      {
+        "text": "El",
+        "start": 28.537,
+        "end": 28.622
+      },
+      {
+        "text": "Golfete:",
+        "start": 28.695,
+        "end": 29.445
+      },
+      {
+        "text": "7.6",
+        "start": 29.741,
+        "end": 30.765
+      },
+      {
+        "text": "kilómetros",
+        "start": 30.806,
+        "end": 31.345
+      },
+      {
+        "text": "en",
+        "start": 31.408,
+        "end": 31.461
+      },
+      {
+        "text": "22",
+        "start": 31.514,
+        "end": 31.999
+      },
+      {
+        "text": "días.",
+        "start": 32.063,
+        "end": 32.59
+      },
+      {
+        "text": "En",
+        "start": 32.941,
+        "end": 33.069
+      },
+      {
+        "text": "mayo,",
+        "start": 33.11,
+        "end": 33.459
+      },
+      {
+        "text": "el",
+        "start": 33.501,
+        "end": 33.596
+      },
+      {
+        "text": "agua",
+        "start": 33.649,
+        "end": 33.807
+      },
+      {
+        "text": "salobre",
+        "start": 33.839,
+        "end": 34.239
+      },
+      {
+        "text": "ya",
+        "start": 34.303,
+        "end": 34.388
+      },
+      {
+        "text": "llegaba",
+        "start": 34.409,
+        "end": 34.779
+      },
+      {
+        "text": "a",
+        "start": 34.809,
+        "end": 34.831
+      },
+      {
+        "text": "San",
+        "start": 34.884,
+        "end": 35.01
+      },
+      {
+        "text": "Felipe,",
+        "start": 35.063,
+        "end": 35.569
+      },
+      {
+        "text": "la",
+        "start": 35.675,
+        "end": 35.759
+      },
+      {
+        "text": "salida",
+        "start": 35.802,
+        "end": 36.224
+      },
+      {
+        "text": "del",
+        "start": 36.267,
+        "end": 36.393
+      },
+      {
+        "text": "lago.",
+        "start": 36.435,
+        "end": 36.899
+      },
+      {
+        "text": "Pero",
+        "start": 37.3,
+        "end": 37.49
+      },
+      {
+        "text": "volvieron",
+        "start": 37.522,
+        "end": 37.913
+      },
+      {
+        "text": "las",
+        "start": 37.955,
+        "end": 38.071
+      },
+      {
+        "text": "lluvias",
+        "start": 38.092,
+        "end": 38.525
+      },
+      {
+        "text": "y",
+        "start": 38.63,
+        "end": 38.705
+      },
+      {
+        "text": "el",
+        "start": 38.81,
+        "end": 38.884
+      },
+      {
+        "text": "agua",
+        "start": 38.937,
+        "end": 39.106
+      },
+      {
+        "text": "dulce",
+        "start": 39.148,
+        "end": 39.411
+      },
+      {
+        "text": "la",
+        "start": 39.464,
+        "end": 39.517
+      },
+      {
+        "text": "echó:",
+        "start": 39.559,
+        "end": 40.045
+      },
+      {
+        "text": "en",
+        "start": 40.446,
+        "end": 40.541
+      },
+      {
+        "text": "octubre,",
+        "start": 40.594,
+        "end": 41.079
+      },
+      {
+        "text": "solo",
+        "start": 41.111,
+        "end": 41.311
+      },
+      {
+        "text": "quedaba",
+        "start": 41.354,
+        "end": 41.723
+      },
+      {
+        "text": "sal",
+        "start": 41.808,
+        "end": 42.156
+      },
+      {
+        "text": "en",
+        "start": 42.229,
+        "end": 42.335
+      },
+      {
+        "text": "Livingston.",
+        "start": 42.399,
+        "end": 43.57
+      },
+      {
+        "text": "En",
+        "start": 44.033,
+        "end": 44.255
+      },
+      {
+        "text": "esa",
+        "start": 44.308,
+        "end": 44.455
+      },
+      {
+        "text": "mezcla",
+        "start": 44.498,
+        "end": 44.899
+      },
+      {
+        "text": "vive",
+        "start": 44.962,
+        "end": 45.258
+      },
+      {
+        "text": "el",
+        "start": 45.279,
+        "end": 45.352
+      },
+      {
+        "text": "manatí:",
+        "start": 45.427,
+        "end": 46.133
+      },
+      {
+        "text": "se",
+        "start": 46.429,
+        "end": 46.545
+      },
+      {
+        "text": "mueve",
+        "start": 46.598,
+        "end": 46.915
+      },
+      {
+        "text": "entre",
+        "start": 46.936,
+        "end": 47.189
+      },
+      {
+        "text": "el",
+        "start": 47.211,
+        "end": 47.273
+      },
+      {
+        "text": "agua",
+        "start": 47.379,
+        "end": 47.664
+      },
+      {
+        "text": "salobre",
+        "start": 47.717,
+        "end": 48.266
+      },
+      {
+        "text": "y",
+        "start": 48.287,
+        "end": 48.308
+      },
+      {
+        "text": "la",
+        "start": 48.371,
+        "end": 48.445
+      },
+      {
+        "text": "dulce,",
+        "start": 48.487,
+        "end": 49.11
+      },
+      {
+        "text": "y",
+        "start": 49.269,
+        "end": 49.321
+      },
+      {
+        "text": "los",
+        "start": 49.395,
+        "end": 49.501
+      },
+      {
+        "text": "científicos",
+        "start": 49.521,
+        "end": 50.123
+      },
+      {
+        "text": "creen",
+        "start": 50.281,
+        "end": 50.556
+      },
+      {
+        "text": "que",
+        "start": 50.609,
+        "end": 50.672
+      },
+      {
+        "text": "necesita",
+        "start": 50.714,
+        "end": 51.2
+      },
+      {
+        "text": "la",
+        "start": 51.252,
+        "end": 51.316
+      },
+      {
+        "text": "dulce",
+        "start": 51.369,
+        "end": 51.685
+      },
+      {
+        "text": "para",
+        "start": 51.738,
+        "end": 51.886
+      },
+      {
+        "text": "beber.",
+        "start": 51.928,
+        "end": 52.456
+      },
+      {
+        "text": "Su",
+        "start": 52.867,
+        "end": 53.004
+      },
+      {
+        "text": "refugio,",
+        "start": 53.078,
+        "end": 53.69
+      },
+      {
+        "text": "el",
+        "start": 53.743,
+        "end": 53.827
+      },
+      {
+        "text": "biotopo",
+        "start": 53.879,
+        "end": 54.419
+      },
+      {
+        "text": "Chocón",
+        "start": 54.481,
+        "end": 54.893
+      },
+      {
+        "text": "Machacas,",
+        "start": 54.946,
+        "end": 55.611
+      },
+      {
+        "text": "está",
+        "start": 55.717,
+        "end": 56.107
+      },
+      {
+        "text": "a",
+        "start": 56.159,
+        "end": 56.18
+      },
+      {
+        "text": "la",
+        "start": 56.234,
+        "end": 56.308
+      },
+      {
+        "text": "orilla",
+        "start": 56.36,
+        "end": 56.709
+      },
+      {
+        "text": "de",
+        "start": 56.772,
+        "end": 56.857
+      },
+      {
+        "text": "El",
+        "start": 56.899,
+        "end": 56.951
+      },
+      {
+        "text": "Golfete,",
+        "start": 57.025,
+        "end": 57.732
+      },
+      {
+        "text": "hasta",
+        "start": 57.838,
+        "end": 58.08
+      },
+      {
+        "text": "donde",
+        "start": 58.123,
+        "end": 58.355
+      },
+      {
+        "text": "llega",
+        "start": 58.376,
+        "end": 58.661
+      },
+      {
+        "text": "la",
+        "start": 58.703,
+        "end": 58.767
+      },
+      {
+        "text": "cuña",
+        "start": 58.83,
+        "end": 59.115
+      },
+      {
+        "text": "salada,",
+        "start": 59.157,
+        "end": 59.717
+      },
+      {
+        "text": "y",
+        "start": 59.822,
+        "end": 59.907
+      },
+      {
+        "text": "se",
+        "start": 60.012,
+        "end": 60.139
+      },
+      {
+        "text": "llega",
+        "start": 60.159,
+        "end": 60.539
+      },
+      {
+        "text": "en",
+        "start": 60.571,
+        "end": 60.624
+      },
+      {
+        "text": "lancha.",
+        "start": 60.699,
+        "end": 61.944
+      },
+      {
+        "text": "Esa",
+        "start": 62.4,
+        "end": 62.833
+      },
+      {
+        "text": "agua",
+        "start": 62.865,
+        "end": 63.086
+      },
+      {
+        "text": "dulce",
+        "start": 63.117,
+        "end": 63.487
+      },
+      {
+        "text": "sale",
+        "start": 63.572,
+        "end": 63.804
+      },
+      {
+        "text": "del",
+        "start": 63.846,
+        "end": 63.962
+      },
+      {
+        "text": "Lago",
+        "start": 64.046,
+        "end": 64.332
+      },
+      {
+        "text": "de",
+        "start": 64.385,
+        "end": 64.447
+      },
+      {
+        "text": "Izabal",
+        "start": 64.5,
+        "end": 64.985
+      },
+      {
+        "text": "y",
+        "start": 65.239,
+        "end": 65.324
+      },
+      {
+        "text": "baja",
+        "start": 65.387,
+        "end": 65.619
+      },
+      {
+        "text": "42",
+        "start": 65.672,
+        "end": 66.4
+      },
+      {
+        "text": "kilómetros",
+        "start": 66.464,
+        "end": 66.981
+      },
+      {
+        "text": "de",
+        "start": 67.023,
+        "end": 67.075
+      },
+      {
+        "text": "río",
+        "start": 67.16,
+        "end": 67.393
+      },
+      {
+        "text": "hasta",
+        "start": 67.414,
+        "end": 67.593
+      },
+      {
+        "text": "el",
+        "start": 67.614,
+        "end": 67.666
+      },
+      {
+        "text": "Caribe.",
+        "start": 67.719,
+        "end": 68.247
+      },
+      {
+        "text": "Y",
+        "start": 68.608,
+        "end": 68.681
+      },
+      {
+        "text": "la",
+        "start": 68.756,
+        "end": 68.809
+      },
+      {
+        "text": "superficie",
+        "start": 68.84,
+        "end": 69.326
+      },
+      {
+        "text": "del",
+        "start": 69.368,
+        "end": 69.473
+      },
+      {
+        "text": "lago",
+        "start": 69.537,
+        "end": 69.801
+      },
+      {
+        "text": "queda,",
+        "start": 69.864,
+        "end": 70.201
+      },
+      {
+        "text": "en",
+        "start": 70.244,
+        "end": 70.35
+      },
+      {
+        "text": "promedio,",
+        "start": 70.412,
+        "end": 71.131
+      },
+      {
+        "text": "apenas",
+        "start": 71.236,
+        "end": 71.742
+      },
+      {
+        "text": "0.8",
+        "start": 71.785,
+        "end": 72.756
+      },
+      {
+        "text": "metros",
+        "start": 72.809,
+        "end": 73.157
+      },
+      {
+        "text": "sobre",
+        "start": 73.178,
+        "end": 73.411
+      },
+      {
+        "text": "el",
+        "start": 73.431,
+        "end": 73.494
+      },
+      {
+        "text": "mar:",
+        "start": 73.548,
+        "end": 73.938
+      },
+      {
+        "text": "casi",
+        "start": 74.191,
+        "end": 74.497
+      },
+      {
+        "text": "todo",
+        "start": 74.603,
+        "end": 74.93
+      },
+      {
+        "text": "el",
+        "start": 74.993,
+        "end": 75.046
+      },
+      {
+        "text": "lago",
+        "start": 75.12,
+        "end": 75.415
+      },
+      {
+        "text": "está",
+        "start": 75.458,
+        "end": 75.68
+      },
+      {
+        "text": "por",
+        "start": 75.753,
+        "end": 75.87
+      },
+      {
+        "text": "debajo.",
+        "start": 75.932,
+        "end": 76.513
+      },
+      {
+        "text": "Lo",
+        "start": 76.999,
+        "end": 77.137
+      },
+      {
+        "text": "llena",
+        "start": 77.158,
+        "end": 77.527
+      },
+      {
+        "text": "otro",
+        "start": 77.632,
+        "end": 77.959
+      },
+      {
+        "text": "río:",
+        "start": 78.033,
+        "end": 78.456
+      },
+      {
+        "text": "el",
+        "start": 78.614,
+        "end": 78.73
+      },
+      {
+        "text": "Polochic",
+        "start": 78.783,
+        "end": 79.289
+      },
+      {
+        "text": "le",
+        "start": 79.395,
+        "end": 79.469
+      },
+      {
+        "text": "trae",
+        "start": 79.511,
+        "end": 79.743
+      },
+      {
+        "text": "7",
+        "start": 79.786,
+        "end": 80.102
+      },
+      {
+        "text": "de",
+        "start": 80.155,
+        "end": 80.219
+      },
+      {
+        "text": "cada",
+        "start": 80.271,
+        "end": 80.524
+      },
+      {
+        "text": "10",
+        "start": 80.577,
+        "end": 80.809
+      },
+      {
+        "text": "litros,",
+        "start": 80.883,
+        "end": 81.337
+      },
+      {
+        "text": "y",
+        "start": 81.474,
+        "end": 81.538
+      },
+      {
+        "text": "el",
+        "start": 81.59,
+        "end": 81.643
+      },
+      {
+        "text": "lago",
+        "start": 81.707,
+        "end": 81.981
+      },
+      {
+        "text": "se",
+        "start": 82.034,
+        "end": 82.108
+      },
+      {
+        "text": "renueva",
+        "start": 82.16,
+        "end": 82.488
+      },
+      {
+        "text": "entero",
+        "start": 82.509,
+        "end": 82.899
+      },
+      {
+        "text": "en",
+        "start": 82.93,
+        "end": 82.983
+      },
+      {
+        "text": "unos",
+        "start": 83.058,
+        "end": 83.269
+      },
+      {
+        "text": "6",
+        "start": 83.3,
+        "end": 83.596
+      },
+      {
+        "text": "meses.",
+        "start": 83.659,
+        "end": 84.345
+      },
+      {
+        "text": "Toda",
+        "start": 84.8,
+        "end": 85.18
+      },
+      {
+        "text": "esa",
+        "start": 85.254,
+        "end": 85.581
+      },
+      {
+        "text": "agua",
+        "start": 85.602,
+        "end": 85.824
+      },
+      {
+        "text": "dulce",
+        "start": 85.855,
+        "end": 86.256
+      },
+      {
+        "text": "sale",
+        "start": 86.341,
+        "end": 86.584
+      },
+      {
+        "text": "por",
+        "start": 86.636,
+        "end": 86.763
+      },
+      {
+        "text": "arriba",
+        "start": 86.795,
+        "end": 87.165
+      },
+      {
+        "text": "del",
+        "start": 87.206,
+        "end": 87.323
+      },
+      {
+        "text": "río.",
+        "start": 87.407,
+        "end": 87.818
+      },
+      {
+        "text": "Por",
+        "start": 88.167,
+        "end": 88.325
+      },
+      {
+        "text": "abajo",
+        "start": 88.367,
+        "end": 88.758
+      },
+      {
+        "text": "sube",
+        "start": 88.843,
+        "end": 89.095
+      },
+      {
+        "text": "el",
+        "start": 89.116,
+        "end": 89.191
+      },
+      {
+        "text": "mar;",
+        "start": 89.254,
+        "end": 89.697
+      },
+      {
+        "text": "por",
+        "start": 89.993,
+        "end": 90.151
+      },
+      {
+        "text": "arriba,",
+        "start": 90.183,
+        "end": 90.626
+      },
+      {
+        "text": "el",
+        "start": 90.668,
+        "end": 90.795
+      },
+      {
+        "text": "lago",
+        "start": 90.901,
+        "end": 91.206
+      },
+      {
+        "text": "lo",
+        "start": 91.281,
+        "end": 91.365
+      },
+      {
+        "text": "empuja",
+        "start": 91.407,
+        "end": 91.872
+      },
+      {
+        "text": "de",
+        "start": 91.914,
+        "end": 91.977
+      },
+      {
+        "text": "vuelta.",
+        "start": 92.019,
+        "end": 92.779
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        24.4,
+        62.4
+      ]
+    },
+    "seguir": {
+      "t": 53.5333,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: Brinson (1973), Duarte (2023), NOAA, CONAP, CECON · Mapa: Mapzen, geoBoundaries, Natural Earth, © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 90.6667,
+      "frase": "Por abajo sube el mar; por arriba, el lago lo empuja de vuelta.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-18",
+  "oficio": 6,
+  "mundos": {
+    "rio": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "plano",
+      "sonido": "amb-rio",
+      "piezas": [
+        {
+          "id": "estuario",
+          "tipo": "estuariocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "tramo": "rio",
+          "cuna": 0.05,
+          "crecida": 1,
+          "fluir": 0.6,
+          "renovar": 0,
+          "nivel": 1,
+          "selva": 0.9,
+          "ribera_alta": 0.7,
+          "semilla": 1,
+          "margen_oeste": 0.7,
+          "tono_dulce": 0.7,
+          "cauce_entrada": 0,
+          "peso_bloque": 0.5
+        },
+        {
+          "id": "mangle-ensanche",
+          "tipo": "actor",
+          "objeto": "mangle",
+          "lugar": [
+            -50,
+            -32
+          ],
+          "rumbo": 0,
+          "tamano": 4,
+          "variante": 0,
+          "pose": "franja",
+          "pose_param": {
+            "trecho": 40,
+            "pila": 16,
+            "alto": 6.5,
+            "alcance": 14
+          }
+        },
+        {
+          "id": "flotantes-ensanche",
+          "tipo": "actor",
+          "objeto": "plantaflotante",
+          "lugar": [
+            -95,
+            -62
+          ],
+          "rumbo": 10,
+          "tamano": 4,
+          "variante": 0,
+          "pose": "manchon",
+          "pose_param": {
+            "trecho": 30,
+            "alcance": 12,
+            "pila": 0.8
+          }
+        },
+        {
+          "id": "pradera-ensanche",
+          "tipo": "actor",
+          "objeto": "plantasumergida",
+          "lugar": [
+            -50,
+            -110.3
+          ],
+          "rumbo": 0,
+          "lev_m": 79.2,
+          "tamano": 2.5,
+          "variante": 0,
+          "pose": "pradera",
+          "pose_param": {
+            "trecho": 40,
+            "alcance": 1.2,
+            "alto": 2.4,
+            "pila": 60,
+            "dobla": 0.7,
+            "periodo": 5.5
+          }
+        },
+        {
+          "id": "lancha-rio",
+          "tipo": "actor",
+          "objeto": "lanchamotor",
+          "tamano": 6,
+          "variante": 1,
+          "pose_param": {
+            "carga": 3,
+            "periodo": 3.5
+          },
+          "puntos": [
+            [
+              -240,
+              -95
+            ],
+            [
+              120,
+              -95
+            ]
+          ]
+        },
+        {
+          "id": "ave-rio",
+          "tipo": "actor",
+          "objeto": "aveacuatica",
+          "puntos": [
+            [
+              -320,
+              110
+            ],
+            [
+              220,
+              110
+            ]
+          ],
+          "claves": [
+            {
+              "t": 0,
+              "s": 0,
+              "vel_kmh": 40
+            }
+          ],
+          "tamano": 8,
+          "pose": "volar_lejos",
+          "lev_m": 70
+        },
+        {
+          "id": "arbol-ribera",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -150,
+            -30
+          ],
+          "tamano": 4
+        },
+        {
+          "id": "manati-rio",
+          "tipo": "actor",
+          "objeto": "manati",
+          "puntos": [
+            [
+              -85,
+              -110.3
+            ],
+            [
+              -15,
+              -110.3
+            ]
+          ],
+          "claves": [
+            {
+              "t": 0,
+              "s": 0,
+              "vel_kmh": 4
+            }
+          ],
+          "lev_m": 83,
+          "tamano": 4,
+          "pose": "nadar"
+        },
+        {
+          "id": "ave-ensanche",
+          "tipo": "actor",
+          "objeto": "aveacuatica",
+          "junto_a": "mangle-ensanche",
+          "lado_m": 4,
+          "tamano": 8,
+          "pose": "pescar"
+        },
+        {
+          "id": "visitante-ribera",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": [
+            -20,
+            -30
+          ],
+          "rumbo": 180,
+          "tamano": 5,
+          "pose": "gesticular"
+        }
+      ],
+      "protagonista": "estuario",
+      "escena": {
+        "que_pasa": "El agua dulce del lago corre hacia el mar en la capa de arriba; el agua de mar, más densa, entra por el fondo en cuña bajo un límite nítido; en la seca la cuña avanza río arriba por el ensanche somero hasta la salida del lago y con las lluvias retrocede a la boca.",
+        "quien": "nadie",
+        "con_que": "las dos aguas, el fondo del cauce, el ensanche somero con manglar y plantas, y una lancha de motor genérica",
+        "se_mueve": "la capa dulce que corre hacia el mar, la cuña que avanza y retrocede pegada al fondo, la haloclina que ondula, la pradera del fondo que se dobla con la corriente, la lancha que baja por la capa de arriba, un ave que cruza y un manatí que nada en la mezcla",
+        "sostiene": [
+          {
+            "que": "capa dulce arriba y cuña salada al fondo con límite nítido y poca mezcla",
+            "hecho": "cuna-h11"
+          },
+          {
+            "que": "capa de arriba que corre al mar, capas de abajo casi quietas",
+            "hecho": "cuna-h04"
+          },
+          {
+            "que": "haloclina a unos 5 m",
+            "hecho": "cuna-h05"
+          },
+          {
+            "que": "la cuña avanza por el ensanche somero y llega a la salida en mayo de 1972; con las lluvias retrocede a la boca",
+            "hecho": "visual-rio-h01"
+          },
+          {
+            "que": "ribera plana con manglar bajo y bosque detrás",
+            "hecho": "visual-rio-h02"
+          },
+          {
+            "que": "bosque en la ribera",
+            "hecho": "cuna-h14"
+          },
+          {
+            "que": "el río se ensancha a medio camino en un área somera",
+            "hecho": "cuna-h02"
+          },
+          {
+            "que": "mangle rojo bajo en la orilla del ensanche",
+            "hecho": "visual-golfete-h02"
+          },
+          {
+            "que": "plantas acuáticas emergentes y sumergidas en la orilla y el fondo somero",
+            "hecho": "visual-golfete-h01"
+          },
+          {
+            "que": "lancha de motor genérica por el río (se llega en lancha)",
+            "hecho": "visual-rio-h03"
+          },
+          {
+            "que": "manatí en agua salobre y dulce",
+            "hecho": "manati-h05"
+          },
+          {
+            "que": "una visitante en la ribera del ensanche que mira el agua (avistamiento de manatíes en El Golfete)",
+            "hecho": "visual-golfete-h05"
+          },
+          {
+            "que": "el ave (sin especie), el árbol de la ribera, el tamaño del manatí y de la lancha (esquema), la profundidad del tramo bajo y el color de las aguas",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un mecanismo en corte longitudinal; el largo del río está comprimido y el tono de las aguas es ilustrativo"
+      },
+      "notas": "Esquema: nombres genéricos en la maqueta (salida del lago, ensanche somero, boca, mar); El Golfete, San Felipe y Livingston solo los dice la voz. Lancha genérica de motor, sin toldo ni color; sin cayucos. Manatí, lancha y ave agrandados para leerse de lejos (no a escala); un solo manatí. La cuña llega hasta la salida y no entra al lago (lago-h15 en disputa). Una visitante en la ribera del ensanche (avistamiento de manatíes, visual-golfete-h05, manati-h04), agrandada para leerse de lejos. El cierre vuelve a este mundo para cerrar el bucle con el gancho.",
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      }
+    },
+    "golfete": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "colinas",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-selva",
+      "piezas": [
+        {
+          "id": "golfete",
+          "tipo": "golfeteorilla",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "corte": true,
+          "capa_dulce": 0.7,
+          "lanchas": 1,
+          "visitantes": 6,
+          "llegada": 0,
+          "cayucos": 0,
+          "manglar": 1,
+          "jacinto": 0.6,
+          "manatis": 1,
+          "aves": 6,
+          "muelle": true,
+          "en_muelle": 4,
+          "personajes": true,
+          "semilla": 1,
+          "limite_capas": 0.8,
+          "fondo": "sedimento",
+          "muelle_v": -5,
+          "fondo_alto": 0.5,
+          "manati_escala": 1.4
+        },
+        {
+          "id": "visitante-1",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": "golfete.mirador",
+          "rumbo": 90,
+          "pose": "gesticular"
+        },
+        {
+          "id": "visitante-2",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "lugar": "golfete.mirador",
+          "lado_m": 1.2,
+          "rumbo": 90,
+          "pose": "hablar"
+        },
+        {
+          "id": "visitante-3",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "lugar": "golfete.muelle",
+          "rumbo": 90,
+          "pose": "de_pie"
+        },
+        {
+          "id": "arbol-orilla",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "golfete.selva",
+          "tamano": 1.2
+        }
+      ],
+      "protagonista": "golfete",
+      "escena": {
+        "que_pasa": "En el agua somera de la orilla norte del ensanche, un manatí pace en el fondo y sube a respirar; arriba, la capa dulce corre sobre la salobre; una lancha de visitantes llega despacio al muelle del biotopo y se detiene lejos del manatí.",
+        "quien": "visitantes del biotopo en el muelle y en la lancha",
+        "con_que": "lancha de motor genérica, muelle del biotopo",
+        "se_mueve": "el manatí que pace y sube a respirar, la capa dulce que corre, la lancha que llega y se detiene, las aves en las raíces, los visitantes que señalan",
+        "sostiene": [
+          {
+            "que": "orilla de selva inundable con mangle rojo bajo y plantas acuáticas",
+            "hecho": "visual-golfete-h01"
+          },
+          {
+            "que": "mangle rojo de 5 a 8 m con raíces zancudas",
+            "hecho": "visual-golfete-h02"
+          },
+          {
+            "que": "manatí voluminoso, sin dorsal, gris pardo, cola en pala",
+            "hecho": "visual-golfete-h03"
+          },
+          {
+            "que": "sube a respirar (ritmo ilustrativo)",
+            "hecho": "visual-golfete-h04"
+          },
+          {
+            "que": "muelle del biotopo y visitantes que llegan a ver manatíes",
+            "hecho": "visual-golfete-h05"
+          },
+          {
+            "que": "lancha que llega despacio y se detiene lejos del manatí",
+            "hecho": "visual-golfete-h06"
+          },
+          {
+            "que": "manatí en agua salobre y dulce",
+            "hecho": "manati-h05"
+          },
+          {
+            "que": "el rancho, las aves y la proporción entre mangle y selva",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Un solo manatí (sin grupos ni crías). La capa dulce sobre la salobre es ilustrativa de la especie (manati-h15, h16), no medida en El Golfete. Sin cayucos. Lancha genérica de motor, sin toldo ni rótulo.",
+      "hora_razon": "La visita en lancha al biotopo se cuenta de día por dirección; no hay hora verificada para ver manatíes."
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5,
+      "estilo": "color",
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT18"
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        },
+        {
+          "id": "rios",
+          "tipo": "rios"
+        }
+      ],
+      "lugares": {
+        "bahia-amatique": {
+          "nombre": "Bahía de Amatique",
+          "lon": -88.7395,
+          "lat": 15.9118,
+          "hecho": "cuna-lugar-amatique"
+        }
+      },
+      "protagonista": "rios",
+      "notas": "Momento de dónde (≤ 8 s, sin mapa_razon): país → Izabal (GT18) → del lago al Caribe. Pie: OpenStreetMap / Natural Earth."
+    },
+    "lago": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "plano",
+      "sonido": "amb-rio",
+      "piezas": [
+        {
+          "id": "estuario",
+          "tipo": "estuariocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "tramo": "todo",
+          "cuna": 0.05,
+          "crecida": 0,
+          "fluir": 0.8,
+          "renovar": 0,
+          "nivel": 0,
+          "selva": 0.9,
+          "margen_oeste": 1,
+          "ribera_alta": 1,
+          "semilla": 1,
+          "aves_delta": 18,
+          "flotantes": 0.8,
+          "tono_dulce": 0.7,
+          "cauce_entrada": 0.8,
+          "peso_bloque": 0.5
+        },
+        {
+          "id": "flotantes-delta",
+          "tipo": "actor",
+          "objeto": "plantaflotante",
+          "lugar": "estuario.delta",
+          "rumbo": 20,
+          "tamano": 4,
+          "variante": 1,
+          "pose": "manchon",
+          "pose_param": {
+            "trecho": 40,
+            "alcance": 14,
+            "pila": 0.8
+          }
+        },
+        {
+          "id": "pradera-delta",
+          "tipo": "actor",
+          "objeto": "plantasumergida",
+          "lugar": [
+            -385,
+            -110.3
+          ],
+          "rumbo": 0,
+          "lev_m": 92,
+          "tamano": 2.5,
+          "variante": 1,
+          "pose": "pradera",
+          "pose_param": {
+            "trecho": 40,
+            "alcance": 1.2,
+            "alto": 2.4,
+            "pila": 60,
+            "dobla": 0.6,
+            "periodo": 6,
+            "fase": 0.4
+          }
+        },
+        {
+          "id": "arbol-delta-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -440,
+            -25
+          ],
+          "tamano": 4
+        },
+        {
+          "id": "arbol-delta-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -345,
+            -20
+          ],
+          "tamano": 3.5
+        },
+        {
+          "id": "ave-delta",
+          "tipo": "actor",
+          "objeto": "aveacuatica",
+          "puntos": [
+            [
+              -620,
+              -30
+            ],
+            [
+              60,
+              -30
+            ]
+          ],
+          "claves": [
+            {
+              "t": 0,
+              "s": 0,
+              "vel_kmh": 40
+            }
+          ],
+          "tamano": 8,
+          "pose": "volar_lejos",
+          "lev_m": 45
+        },
+        {
+          "id": "lancha-lago",
+          "tipo": "actor",
+          "objeto": "lanchamotor",
+          "puntos": [
+            [
+              -300,
+              -70
+            ],
+            [
+              -80,
+              -90
+            ]
+          ],
+          "claves": [
+            {
+              "t": 0,
+              "s": 0,
+              "vel_kmh": 20
+            }
+          ],
+          "tamano": 6,
+          "variante": 2,
+          "pose": "navegar",
+          "pose_param": {
+            "carga": 2
+          }
+        },
+        {
+          "id": "mangle-ensanche",
+          "tipo": "actor",
+          "objeto": "mangle",
+          "lugar": [
+            150,
+            -32
+          ],
+          "rumbo": 0,
+          "tamano": 4,
+          "variante": 1,
+          "pose": "franja",
+          "pose_param": {
+            "trecho": 40,
+            "pila": 16,
+            "alto": 6.5,
+            "alcance": 14
+          }
+        },
+        {
+          "id": "manati-ensanche",
+          "tipo": "actor",
+          "objeto": "manati",
+          "puntos": [
+            [
+              120,
+              -110.3
+            ],
+            [
+              185,
+              -110.3
+            ]
+          ],
+          "claves": [
+            {
+              "t": 0,
+              "s": 0,
+              "vel_kmh": 4
+            }
+          ],
+          "lev_m": 83,
+          "tamano": 4,
+          "pose": "nadar"
+        },
+        {
+          "id": "ave-flotantes",
+          "tipo": "actor",
+          "objeto": "aveacuatica",
+          "junto_a": "flotantes-delta",
+          "lado_m": 5,
+          "tamano": 8,
+          "pose": "vadear"
+        }
+      ],
+      "protagonista": "estuario",
+      "escena": {
+        "que_pasa": "El río principal llena el lago por el oeste a través de un delta de humedal; el agua del lago se renueva y sale por el este al río, donde la capa dulce corre al mar por arriba y la cuña de mar sube por el fondo y vuelve a la boca.",
+        "quien": "nadie",
+        "con_que": "agua, el delta de humedal con bosque inundable y plantas, la línea del nivel del mar, el río de salida con su ensanche y una lancha de motor genérica",
+        "se_mueve": "la corriente del río que entra, el agua del lago que se renueva, la línea del nivel del mar que cruza el corte, la lancha que cruza el lago, un ave sobre el delta, la pradera del fondo, el manatí en el ensanche y, al final, la cuña que sube y retrocede",
+        "sostiene": [
+          {
+            "que": "superficie apenas sobre el mar",
+            "hecho": "lago-h02"
+          },
+          {
+            "que": "fondo plano, casi todo bajo el nivel del mar",
+            "hecho": "lago-h22"
+          },
+          {
+            "que": "el río principal entra por un delta bajo de humedal con bosque y plantas acuáticas",
+            "hecho": "visual-lago-h05"
+          },
+          {
+            "que": "plantas acuáticas en el fondo somero",
+            "hecho": "visual-lago-h03"
+          },
+          {
+            "que": "aporta cerca del 70 %",
+            "hecho": "lago-h04"
+          },
+          {
+            "que": "el agua se renueva en unos seis meses",
+            "hecho": "lago-h06"
+          },
+          {
+            "que": "la salida al río por el este",
+            "hecho": "lago-h03"
+          },
+          {
+            "que": "lancha de motor genérica, sin toldo ni color",
+            "hecho": "visual-lago-h04"
+          },
+          {
+            "que": "el delta como cuerpo que retiene (solo el cuerpo del delta)",
+            "hecho": "visual-lago-h06"
+          },
+          {
+            "que": "capa dulce arriba y cuña salada al fondo con límite nítido",
+            "hecho": "cuna-h11"
+          },
+          {
+            "que": "mangle rojo bajo en la orilla del ensanche",
+            "hecho": "visual-golfete-h02"
+          },
+          {
+            "que": "manatí en agua salobre y dulce",
+            "hecho": "manati-h05"
+          },
+          {
+            "que": "proporciones del corte, color del agua, el ave sin especie, los árboles del delta y el tamaño de la lancha y del manatí",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un mecanismo en corte del lago al mar: la forma es simplificada y no a escala"
+      },
+      "notas": "Las profundidades no llevan número salvo la cota 0.8 m (lago-c09). Nombres genéricos en la maqueta: «río que entra», «lago», «salida», «mar». Sin pueblos ni cayucos; la lancha es genérica de motor y sin toldo. La cuña se dibuja hasta la salida del lago y no adentro.",
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "rio-1",
+      "mundo": "rio",
+      "desde": 0.0,
+      "hasta": 44.0333,
+      "camara": [
+        {
+          "mira": "estuario.cuna",
+          "azimut": 36,
+          "elevacion": 12,
+          "dist_m": 470,
+          "fov": 60,
+          "t": 0.0
+        },
+        {
+          "mira": "estuario.cuna-punta",
+          "azimut": 42,
+          "elevacion": 11,
+          "dist_m": 420,
+          "fov": 60,
+          "t": 4.1333
+        },
+        {
+          "mira": [
+            -130.0,
+            -54.7
+          ],
+          "dist_m": 855,
+          "azimut": 43,
+          "elevacion": 13,
+          "mira_lev_m": -4.0,
+          "t": 6.7
+        },
+        {
+          "mira": "estuario.capa-dulce",
+          "dist_m": 620,
+          "azimut": 20,
+          "elevacion": 11,
+          "t": 10.1
+        },
+        {
+          "mira": [
+            -150,
+            -100
+          ],
+          "dist_m": 640,
+          "azimut": 12,
+          "elevacion": 12,
+          "mira_lev_m": -6,
+          "t": 13.1333
+        },
+        {
+          "mira": [
+            -78.3,
+            -54.7
+          ],
+          "dist_m": 790.0,
+          "azimut": 22,
+          "elevacion": 10,
+          "mira_lev_m": -23.0,
+          "t": 15.9
+        },
+        {
+          "mira": "estuario.haloclina",
+          "azimut": 16,
+          "elevacion": 9,
+          "dist_m": 400,
+          "t": 20.9333
+        },
+        {
+          "mira": "estuario.ensanche",
+          "azimut": 26,
+          "elevacion": 12,
+          "dist_m": 480,
+          "t": 24.4
+        },
+        {
+          "mira": [
+            -91.5,
+            -54.7
+          ],
+          "dist_m": 530.0,
+          "azimut": 30,
+          "elevacion": 12,
+          "mira_lev_m": -28.2,
+          "t": 32.6
+        },
+        {
+          "mira": "estuario.salida",
+          "dist_m": 1300.0,
+          "azimut": 24,
+          "elevacion": 12,
+          "t": 34.3
+        },
+        {
+          "mira": "estuario.salida",
+          "dist_m": 1300.0,
+          "azimut": 24,
+          "elevacion": 12,
+          "para": true,
+          "t": 37.3
+        },
+        {
+          "mira": "estuario.ensanche",
+          "azimut": 30,
+          "elevacion": 12,
+          "dist_m": 800,
+          "t": 38.8
+        },
+        {
+          "mira": "estuario.boca",
+          "azimut": 18,
+          "elevacion": 11,
+          "dist_m": 440,
+          "t": 43.5667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "crecida",
+          "de": 1,
+          "a": 0,
+          "sfx": "corriente"
+        },
+        {
+          "t": 0.0,
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "cuna",
+          "de": 0.05,
+          "a": 0.45
+        },
+        {
+          "t": 0.0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "estuario.cuna"
+        },
+        {
+          "dur": 4,
+          "tipo": "mover",
+          "actor": "lancha-rio",
+          "a": [
+            -150,
+            -95
+          ],
+          "t": 4.4
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "fluir",
+          "de": 0.6,
+          "a": 0.8,
+          "t": 5.1333
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "fluir",
+          "de": 0.8,
+          "a": 1,
+          "t": 14.4333
+        },
+        {
+          "dur": 4,
+          "tipo": "mover",
+          "actor": "lancha-rio",
+          "a": [
+            30,
+            -95
+          ],
+          "t": 14.4333
+        },
+        {
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "cuna",
+          "de": 0.45,
+          "a": 0.5,
+          "t": 18.6667
+        },
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "cuna",
+          "de": 0.5,
+          "a": 0.8,
+          "sfx": "filtracion",
+          "t": 27.6333
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "cuna",
+          "de": 0.8,
+          "a": 1,
+          "t": 34.3
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "crecida",
+          "de": 0,
+          "a": 1,
+          "sfx": "crecida",
+          "t": 37.5333
+        },
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "cuna",
+          "de": 1,
+          "a": 0.05,
+          "t": 38.8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "estuario.cuna",
+          "texto": "Agua de mar",
+          "t": 0.5,
+          "hasta": 3.0
+        },
+        {
+          "lugar": "estuario.salida",
+          "texto": "Salida del lago",
+          "t": 6.4333,
+          "hasta": 8.4333
+        },
+        {
+          "lugar": "estuario.capa-dulce",
+          "texto": "Agua dulce",
+          "t": 13.4333,
+          "hasta": 15.9
+        },
+        {
+          "lugar": "estuario.cuna",
+          "texto": "Agua de mar",
+          "alto": 230,
+          "t": 16.6333,
+          "hasta": 24.4
+        },
+        {
+          "lugar": "estuario.ensanche",
+          "texto": "Ensanche somero",
+          "t": 28.3,
+          "hasta": 32.7667
+        },
+        {
+          "lugar": "estuario.salida",
+          "texto": "Salida del lago",
+          "t": 34.6333,
+          "hasta": 38.9333
+        },
+        {
+          "lugar": "estuario.boca",
+          "texto": "Boca del río",
+          "t": 38.5667,
+          "hasta": 41.1667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "flecha",
+          "de": "estuario.salida",
+          "a": "estuario.ensanche",
+          "texto": "Agua dulce",
+          "t": 7.9,
+          "hasta": 10.1
+        },
+        {
+          "tipo": "foco",
+          "sobre": "estuario.capa-dulce",
+          "radio_m": 110,
+          "t": 12.9,
+          "hasta": 15.9
+        },
+        {
+          "tipo": "flecha",
+          "de": "estuario.capa-dulce",
+          "a": "estuario.ensanche",
+          "texto": "Hacia el mar",
+          "t": 14.2,
+          "hasta": 15.8
+        },
+        {
+          "tipo": "foco",
+          "sobre": "estuario.haloclina",
+          "radio_m": 150,
+          "t": 20.6667,
+          "hasta": 22.8667
+        },
+        {
+          "tipo": "flecha",
+          "de": "estuario.boca",
+          "a": "estuario.cuna-punta",
+          "curva": 0.06,
+          "dibuja_s": 1.2,
+          "t": 18.4,
+          "hasta": 24.4
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "estuario.cuna-punta",
+          "texto": "Punta de la cuña",
+          "t": 27.4,
+          "hasta": 32.7667
+        },
+        {
+          "tipo": "foco",
+          "sobre": "estuario.cuna-punta",
+          "radio_m": 150,
+          "t": 35.4333,
+          "hasta": 38.9333
+        }
+      ]
+    },
+    {
+      "id": "golfete-2",
+      "mundo": "golfete",
+      "desde": 44.0333,
+      "hasta": 62.4,
+      "camara": [
+        {
+          "mira": "golfete.manati",
+          "azimut": 90,
+          "elevacion": 8,
+          "dist_m": 44,
+          "t": 44.0333
+        },
+        {
+          "mira": "golfete.manati",
+          "azimut": 95,
+          "elevacion": 8,
+          "dist_m": 36,
+          "t": 52.4667
+        },
+        {
+          "mira": "golfete.agua",
+          "azimut": 90,
+          "elevacion": 12,
+          "dist_m": 70,
+          "t": 56.1667
+        },
+        {
+          "mira": "golfete.muelle",
+          "azimut": 95,
+          "elevacion": 12,
+          "dist_m": 90,
+          "t": 61.9333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "golfete",
+          "nombre": "capa",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh",
+          "t": 44.0333
+        },
+        {
+          "dur": 2.399,
+          "tipo": "fase",
+          "pieza": "golfete",
+          "nombre": "lancha",
+          "de": 0,
+          "a": 1,
+          "t": 60.0
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "golfete.salobre",
+          "texto": "Agua salobre",
+          "t": 46.9667,
+          "hasta": 49.5
+        },
+        {
+          "lugar": "golfete.capa-dulce",
+          "texto": "Agua dulce",
+          "alto": 12,
+          "t": 50.4667,
+          "hasta": 52.6667
+        },
+        {
+          "lugar": "golfete.orilla",
+          "texto": "Refugio del manatí",
+          "t": 55.9,
+          "hasta": 62.1333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "golfete.lancha",
+          "radio_m": 12,
+          "t": 59.7667,
+          "hasta": 62.1333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.5
+    },
+    {
+      "id": "mapa-3",
+      "mundo": "mapa",
+      "desde": 62.4,
+      "hasta": 68.4333,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 62.4
+        },
+        {
+          "para": true,
+          "dist_km": 805.0,
+          "mira": [
+            -89.248,
+            15.282
+          ],
+          "azimut": 0,
+          "elevacion": 70,
+          "t": 64.5
+        },
+        {
+          "mira": "bahia-amatique",
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 68.2333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt18"
+          ],
+          "sfx": "whoosh",
+          "t": 64.5
+        },
+        {
+          "dur": 1.4,
+          "tipo": "resaltar",
+          "pieza": "rios",
+          "t": 65.4
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ubicacion.gt18",
+          "texto": "Izabal",
+          "t": 64.2667,
+          "hasta": 66.0333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.5
+    },
+    {
+      "id": "lago-4",
+      "mundo": "lago",
+      "desde": 68.4333,
+      "hasta": 84.8,
+      "camara": [
+        {
+          "mira": "estuario.lago",
+          "azimut": 14,
+          "elevacion": 12,
+          "dist_m": 520,
+          "t": 68.4333
+        },
+        {
+          "mira": [
+            -100.0,
+            -54.7
+          ],
+          "dist_m": 550.0,
+          "azimut": 10,
+          "elevacion": 10,
+          "mira_lev_m": -45.0,
+          "t": 76.5
+        },
+        {
+          "mira": "estuario.delta-boca",
+          "dist_m": 550,
+          "azimut": 30,
+          "elevacion": 20,
+          "t": 78.6
+        },
+        {
+          "para": true,
+          "mira": "estuario.delta-boca",
+          "dist_m": 550,
+          "azimut": 30,
+          "elevacion": 20,
+          "t": 81.4667
+        },
+        {
+          "mira": "estuario.lago",
+          "dist_m": 900.0,
+          "azimut": 12,
+          "elevacion": 25,
+          "t": 82.9333
+        },
+        {
+          "mira": [
+            -110,
+            -54.7
+          ],
+          "dist_m": 900.0,
+          "azimut": 12,
+          "elevacion": 19,
+          "mira_lev_m": -4,
+          "t": 84.3333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "nivel",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh",
+          "t": 73.1667
+        },
+        {
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "estuario.cauce",
+          "sfx": "corriente",
+          "t": 78.6
+        },
+        {
+          "dur": 2.766,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "renovar",
+          "de": 0,
+          "a": 1,
+          "t": 82.0333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "estuario.lago",
+          "texto": "El lago",
+          "t": 68.7,
+          "hasta": 70.6333
+        },
+        {
+          "lugar": "estuario.nivel-mar",
+          "texto": "Nivel del mar",
+          "t": 72.9333,
+          "hasta": 76.7667
+        },
+        {
+          "lugar": "estuario.delta-boca",
+          "texto": "Río Polochic",
+          "alto": 230,
+          "t": 78.3667,
+          "hasta": 82.9
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "estuario.fondo-lago",
+          "radio_m": 180,
+          "t": 73.9333,
+          "hasta": 76.7667
+        },
+        {
+          "tipo": "flecha",
+          "de": "estuario.cauce",
+          "a": "estuario.lago",
+          "curva": 0.1,
+          "dibuja_s": 1.6,
+          "texto": "Entra al lago",
+          "t": 78.3667,
+          "hasta": 81.7333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.5
+    },
+    {
+      "id": "rio-5",
+      "mundo": "rio",
+      "desde": 84.8,
+      "hasta": 95.5667,
+      "camara": [
+        {
+          "mira": "estuario.capa-dulce",
+          "azimut": 24,
+          "elevacion": 12,
+          "dist_m": 700,
+          "t": 84.8
+        },
+        {
+          "mira": "estuario.cuna",
+          "azimut": 30,
+          "elevacion": 12,
+          "dist_m": 700,
+          "t": 88.1667
+        },
+        {
+          "mira": "estuario.cuna",
+          "azimut": 36,
+          "elevacion": 12,
+          "dist_m": 540,
+          "t": 90.0
+        },
+        {
+          "mira": "estuario.cuna",
+          "azimut": 36,
+          "elevacion": 12,
+          "dist_m": 470,
+          "t": 92.7667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "fluir",
+          "de": 0.6,
+          "a": 1,
+          "sfx": "corriente",
+          "t": 86.3333
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "crecida",
+          "de": 1,
+          "a": 0,
+          "t": 88.1667
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "cuna",
+          "de": 0.05,
+          "a": 0.45,
+          "t": 88.1667
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "crecida",
+          "de": 0,
+          "a": 1,
+          "t": 90.6667
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "estuario",
+          "nombre": "cuna",
+          "de": 0.45,
+          "a": 0.05,
+          "t": 90.6667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "estuario.capa-dulce",
+          "texto": "Agua dulce",
+          "t": 85.0667,
+          "hasta": 88.2333
+        },
+        {
+          "lugar": "estuario.cuna",
+          "texto": "Agua de mar",
+          "t": 88.6,
+          "hasta": 95.5667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "flecha",
+          "de": "estuario.boca",
+          "a": "estuario.cuna-punta",
+          "curva": 0.06,
+          "dibuja_s": 1.2,
+          "t": 87.9333,
+          "hasta": 95.5667
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

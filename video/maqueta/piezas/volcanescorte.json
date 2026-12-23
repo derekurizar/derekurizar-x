@@ -1,0 +1,198 @@
+{
+ "tipo": "volcanescorte",
+ "clase": "pieza",
+ "cuando": "dos volcanes vecinos en corte: el activo con el conducto abierto y el dormido con conductos viejos que retumba; con pueblos, milpas y bosque en sus faldas",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque en la cara del corte (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en un esquema liso y sin ambiente en 1.2 km × tamano a la redonda. Publica (con lev) activo-crater, activo-conducto, activo-camara, dormido-crater, dormido-conductos, suelo, dormido-falda, activo-falda, dormido-pueblos y pueblo-1…pueblo-N (el llano entre los dos, en la cara del corte): «<id>.activo-crater»…"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va el eje del corte, del activo al dormido (grados; 0 = este, 90 = norte). La cara del corte se ve de frente con azimut = rumbo; elevación 8–25°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = bloque de 2.1 km de cara, 0.65 km de fondo y 0.72 km de hondo, conos de 520–560 m; un esquema, no a escala). Todo el bloque en 9:16: mira «<id>.suelo», dist_m ≈ 5200 × tamano, elevación ≈ 12°; un volcán de cerca: mira «<id>.activo-conducto» o «<id>.dormido-conductos», dist_m ≈ 2200 × tamano"
+  },
+  "viento": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 30,
+   "descripcion": "hacia dónde se inclinan la ceniza y el hilo de gas (grados; 0 = este, 90 = norte). Es un parámetro de la escena, no un dato: el rumbo real varía"
+  },
+  "gas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto gas sube por el conducto del activo sin fase (0 = nada; 1 = burbujas sin parar y bocanadas). La fase «gas» manda sobre él"
+  },
+  "magma": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "qué tan encendidos están la cámara, el conducto y el cráter del activo sin fase. La fase «magma» manda sobre él"
+  },
+  "abrir": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true: la mitad del frente está puesta (los dos conos enteros) y la fase «abrir» la retira hacia el frente para dejar ver el corte; false: el corte se ve desde el cuadro cero"
+  },
+  "conductos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "cuántos conductos viejos se dibujan en el dormido (ilustrativo: «varios», nunca un conteo real)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el llano, los barrancos, los bloques, las cavidades y el ritmo irregular de las bocanadas"
+  },
+  "fondo": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "liso",
+    "campo"
+   ],
+   "defecto": "liso",
+   "descripcion": "reservado: el suelo alrededor lo pone el mundo"
+  },
+  "pueblos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 0,
+   "descripcion": "cuántos pueblos hay en la falda norte del dormido (la mitad de atrás): casas de block y techo de lámina, iglesia con torre frente a su plaza, calles de tierra y un camino que baja; genéricos, sin nombre ni gente. Se ven mejor desde el lado de las faldas: mira «<id>.dormido-pueblos», azimut ≈ rumbo + 180 ± 30, elevación 18–28°, dist_m 1500–2500 × tamano. La fase «pueblos» (0–1) los aviva y les pone un anillo del acento alrededor (para resaltarlos); cada uno publica «<id>.pueblo-N»"
+  },
+  "milpas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto de la falda norte baja del dormido y del llano de su pie va en parcelas con surcos (milpa verde, seca o arada; sin especie). 0 = nada"
+  },
+  "bosque": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánta vegetación genérica (pinos y copas, sin especie): en la falda media del dormido y en linderos; en el activo, solo en su falda baja, nunca cerca de la cumbre. 0 = nada"
+  },
+  "contraste": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto se separan las partes en los estilos de caras oscuras (plano, noche): 0 = como era; 1 = la cara del corte con trazo claro (perfil, cantos, base y juntas de los estratos), los conductos viejos del dormido en relleno claro y frío con su borde, las cavidades en hueco negro con ceja clara (un poco más grandes) y las faldas en colores del estilo (casas claras con techo de otro tono, parcelas en franjas, copas más oscuras). Para el plano, 1"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "suelo",
+  "azimut": 0,
+  "elevacion": 12,
+  "dist": 5200
+ },
+ "ejemplo": {
+  "id": "volcanes2",
+  "tipo": "volcanescorte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "viento": 30,
+  "gas": 1,
+  "magma": 1,
+  "conductos": 4,
+  "semilla": 1,
+  "pueblos": 3,
+  "milpas": 1,
+  "bosque": 1,
+  "contraste": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el bloque-diagrama con su llano arriba y la roca en estratos en la cara del corte, los cantos y la cara de atrás",
+  "el volcán activo: cono empinado con barrancos y material suelto arriba, cráter genérico encendido",
+  "en el corte del activo: sus capas de ceniza y lava, la cámara somera (una lente inclinada encendida) y el conducto casi vertical con un leve desvío, con el halo caliente de la roca",
+  "burbujas de gas que suben a tandas por el conducto y en la cámara; el tapón quebradizo de bloques arriba del conducto (fase tapar)",
+  "las bocanadas chicas: ceniza gris parda inclinada por el viento, proyectiles incandescentes que caen en las laderas y ruedan, y el hilo de gas claro entre una y otra",
+  "el volcán dormido: cono oscuro y simétrico de otro tono, sin humo ni brillo",
+  "en el corte del dormido: varios conductos viejos rellenos de bloques (cada uno con su tono y su junta) y cavidades oscuras, sin cámara",
+  "los anillos del retumbo que salen de las cavidades del dormido mientras vibra (fase retumbo)",
+  "la mitad del frente que se retira (con abrir)",
+  "con pueblos (0–4): en la falda norte del dormido, casas de block con techo de lámina de un agua (puerta y ventanas; de noche, encendidas), una iglesia encalada con torre y techo de dos aguas frente a su plaza, calles de tierra y un camino que baja al llano",
+  "con milpas: parcelas con surcos (verde, seca o arada) en la falda baja del dormido y el llano de su pie",
+  "con bosque: pinos y copas genéricos en la falda media del dormido y en linderos; en el activo, solo en su falda baja",
+  "el anillo del acento alrededor de cada pueblo (fase pueblos), para resaltarlos",
+  "con contraste: el trazo claro del bloque (el perfil de la cara, los cantos, la base y las juntas de los estratos), el borde claro de cada conducto viejo y la ceja clara de cada cavidad; casas claras con techo de otro tono, parcelas en franjas y copas oscuras en las faldas"
+ ],
+ "animado": "seek puro, todo de t: las burbujas suben a tandas por el conducto y en la cámara; las bocanadas salen del cráter con ritmo irregular (no es un dato): ceniza que sube y se inclina con el viento, proyectiles incandescentes que caen y ruedan por la ladera, el cráter late; el hilo de gas sube entre una y otra; la cámara y el conducto pulsan encendidos. Fases que mueve el evento `fase` (la fase manda): abrir (con abrir: true, la mitad del frente se va), gas (0–1; sin ella, el parámetro gas), magma (0–1; sin ella, el parámetro magma), tapar (el tapón se forma, el gas se junta debajo y cesan las bocanadas; al bajar vuelven) y retumbo (el dormido vibra y salen anillos de sus cavidades sin que suba nada). De noche lo encendido brilla. Con pueblos: la fase «pueblos» los aviva y enciende su anillo; de noche sus ventanas y la puerta de la iglesia brillan con un halo que tiembla; lo del dormido vibra con él en el retumbo",
+ "gente": false,
+ "distancia_m": [
+  1500,
+  6000
+ ],
+ "caja_m": [
+  2100,
+  650,
+  1300
+ ]
+}

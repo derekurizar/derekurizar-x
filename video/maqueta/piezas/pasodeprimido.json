@@ -1,0 +1,278 @@
+{
+ "tipo": "pasodeprimido",
+ "clase": "pieza",
+ "cuando": "paso deprimido bajo canchas junto a una autopista: excavar por sectores, la sección, el cajón por dentro bajo la losa (rayos X) y los carriles del plan",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del cajón (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en un esquema con suelo liso (receta plaza o campo) y sin ambiente en ≈ 400 m a la redonda. Publica los lugares canchas, cancha-1…n, cajon, fondo, boca, rampa, auxiliar, autopista, union, muro-a, muro-b, seccion, ancho-a, ancho-b, hondo-arriba, hondo-abajo (las cotas de la sección, para las cifras de la capa), losa, separador, carriles, carril-1…n y motos (cada carril del plan en el fondo del cajón, de −v a +v; motos solo con carril_motos) y monton (con su lev: negativo bajo la grama), y los caminos <id>.autopista-1…n (los del lado de las canchas van hacia −u) y <id>.auxiliar para un flujo"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre el cajón (grados; 0 = este, 90 = norte). La autopista queda a su derecha (−v), la boca en el extremo de atrás (−u) y la sección en el de adelante: la cara del corte se ve de frente con azimut ≈ rumbo + 70 (ojo del lado de la autopista) y elevación 15–30°"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    200,
+    600
+   ],
+   "defecto": 460,
+   "descripcion": "largo del cajón con su rampa (m)"
+  },
+  "ancho_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    40
+   ],
+   "defecto": 26,
+   "descripcion": "ancho exterior del cajón (m; los muros de 0.8 m van dentro)"
+  },
+  "hondo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    4,
+    12
+   ],
+   "defecto": 7.5,
+   "descripcion": "de la grama al fondo del cajón (m). La losa de arriba va de 0.85 a 1.5 m bajo la grama (60–70 cm de concreto) y la rampa sube al 8.5 %"
+  },
+  "carriles": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "carriles del PLAN dentro del cajón, repartidos a los dos lados del separador (la mitad por sentido); solo se ven con la fase «carriles»"
+  },
+  "carril_motos": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un carril de motos más, angosto y de raya corta, en el lado +v (ilustrativo: la fuente no dice dónde va)"
+  },
+  "canchas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 4,
+   "descripcion": "canchas de grama sobre el cajón cubierto, con el largo atravesado (100 m) y genéricas: líneas, porterías con red, banderines y bancas, sin número ni rótulo. Caben las que quepan (≈ 58 m cada una)"
+  },
+  "carriles_autopista": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    8
+   ],
+   "defecto": 6,
+   "descripcion": "carriles de la autopista, la mitad por sentido (genérico: no afirma cuántos tiene ninguna vía)"
+  },
+  "auxiliar": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el carril auxiliar pegado a las canchas, tras una isla con bordillo, en el sentido de los carriles de ese lado"
+  },
+  "vehiculos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 18,
+   "descripcion": "carros genéricos que pasan por la autopista y el auxiliar (nunca dentro del paso ni en la rampa)"
+  },
+  "jugadores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 14,
+   "descripcion": "gente que juega en las mitades de las canchas (fuera de la franja del cajón); con ≥ 4 por cancha, un portero en cada una. Ilustrativo"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "los jugadores son personajes de la biblioteca (joven_urbano, estudiante, universitario, nino); false = el muñeco `persona`"
+  },
+  "cubierta": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "losa",
+    "abierta"
+   ],
+   "defecto": "losa",
+   "descripcion": "losa: falso túnel (la losa de 60–70 cm bajo tierra y grama; las canchas siguen arriba) · abierta: zanja de muros a cielo abierto, sin losa"
+  },
+  "excavado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto va la obra cuando ningún evento escribe la fase «excavar» (1 = excavación terminada y la boca al descubierto). Para animarla con `fase` desde 0, pon excavado 0. Con losa: 0–0.5 los sectores (quitar ~1.5 m de tierra y grama, colar la losa, la membrana, tierra y grama encima), 0.5–0.6 la rampa, 0.6–1 el frente bajo la losa desde la boca"
+  },
+  "seccion": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto está abierta la sección cuando ningún evento escribe la fase «corte» (1 = lo de las canchas pasada la sección bajó y se lee el ancho y el hondo)"
+  },
+  "trazo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto del plan de carriles se ve cuando ningún evento escribe la fase «carriles» (de la unión con el auxiliar hacia el fondo del cajón). En el estilo plano, las rayas van en el acento puro, más gruesas y más largas (se leen a 200–300 m)"
+  },
+  "interior": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto se ve el cajón POR DENTRO cuando ningún evento escribe la fase «interior» (solo con cubierta losa; 0 = como siempre). Sin quitar la losa ni las canchas (rayos X): sobre los sectores ya cerrados la grama y sus líneas quedan traslúcidas, la losa con su membrana, su tierra y su grama se ve como canto en capas a los dos lados (y en la sección si hay «corte»), y el interior se aclara: muros con juntas, separador central y el fondo sin pavimento, con los carriles del plan si hay «carriles». Es dibujo: no pone lámparas. Para llenar el cuadro, úsalo con seccion 0 (el bloque entero) y la cámara a 150–250 m, elevación 30–40, mirando «carriles» o «fondo». En el estilo plano, el cajón lleva su propio contraste: muros y fondo claramente más claros que las canchas, la cubierta en capas que se distinguen (concreto claro, membrana oscura, relleno de tierra, grama) y la corona de los muros en línea"
+  },
+  "tamano_gente": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de los jugadores sobre la de siempre (1 = como siempre; 1.5–2 se leen en teléfono a 150–300 m; una maqueta, no a escala). Vale para toda la gente que la pieza pone (no pone obreros: la fuente no los afirma)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: tonos, árboles, jugadores y carros"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente",
+  "animar",
+  "particulas"
+ ],
+ "usa": [
+  "arbol",
+  "carro",
+  "estudiante",
+  "joven_urbano",
+  "nino",
+  "persona",
+  "universitario"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "carriles",
+  "azimut": 70,
+  "elevacion": 35,
+  "dist": 200
+ },
+ "ejemplo": {
+  "id": "paso",
+  "tipo": "pasodeprimido",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "largo_m": 460,
+  "ancho_m": 26,
+  "hondo_m": 7.5,
+  "carriles": 4,
+  "carril_motos": true,
+  "canchas": 4,
+  "carriles_autopista": 6,
+  "auxiliar": true,
+  "vehiculos": 18,
+  "jugadores": 14,
+  "personajes": true,
+  "cubierta": "losa",
+  "excavado": 1,
+  "seccion": 0,
+  "trazo": 1,
+  "interior": 1,
+  "tamano_gente": 1.6,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el bloque de tierra en corte: capas de grama, relleno, tierra y grava en sus caras, y la sección con el hueco del cajón",
+  "el cajón de concreto: losa de fondo sin pavimento terminado (paños de tono distinto), muros con juntas, separador central genérico y la losa de arriba (60–70 cm) con su membrana bajo ~0.85 m de tierra y grama",
+  "la boca con su muro de cabeza y la rampa que sube a la superficie entre muros con remate y un separador bajo",
+  "canchas de grama genéricas encima, con franjas de corte, líneas, porterías con red, banderines y bancas techadas; malla perimetral y árboles",
+  "la autopista: carriles en dos sentidos con rayas, mediana con barrera y luminarias de doble brazo, hombro, y el carril auxiliar tras su isla con bordillo",
+  "la obra en la boca: valla de lámina con franja, conos, balizas y el montón de tierra excavada (genéricos, sin marca ni rótulo)",
+  "el plan: los carriles dentro del cajón (dos sentidos y uno de motos) y la unión con el auxiliar, discontinuos en el acento",
+  "jugadores de la biblioteca de personajes y carros que pasan por la autopista",
+  "con «interior»: la cubierta traslúcida sobre el cajón, el canto de la losa en capas (concreto, membrana, relleno, grama), las coronas de los muros y el frente de tierra al fondo del cajón (en el estilo plano, con contraste propio: el cajón claro bajo las canchas y el plan en el acento grueso)"
+ ],
+ "animado": "carros que pasan por la autopista y el auxiliar en su sentido; jugadores que corren en óvalos por las mitades de las canchas y porteros de lado a lado; balizas que parpadean (de noche, más); de noche, las luminarias y sus charcos de luz y los faros. Fases (evento genérico «fase»; la fase manda sobre su parámetro): «excavar» quita la tierra y la grama por sectores, cuela la losa, tiende la membrana y devuelve tierra y grama, abre la rampa y el frente avanza bajo la losa desde la boca con polvo, mientras crece el montón; «corte» baja lo de las canchas pasada la sección y deja la cara del corte (ancho y hondo); «carriles» traza el plan de la unión hacia el fondo; «interior» aparta la cubierta (grama traslúcida, losa en canto) y aclara el cajón por dentro, sin quitar la losa ni las canchas. Todo función de t",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie",
+  "hablar"
+ ],
+ "distancia_m": [
+  80,
+  700
+ ],
+ "caja_m": [
+  605,
+  175,
+  14
+ ],
+ "fases": [
+  "excavar",
+  "corte",
+  "carriles",
+  "interior"
+ ]
+}

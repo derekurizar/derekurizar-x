@@ -1,0 +1,286 @@
+{
+ "tipo": "nidocorte",
+ "clase": "pieza",
+ "cuando": "nido de tortuga en corte, de frente a 6–8 m: huevos, regla, el calor que baja y la sombra; con sol, capas, sensor y medidor 29/35 explica el calor",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el pie del corte, al centro de la cara cortada (un lugar del mundo o [x, y] en metros en un esquema): el bloque va 2.4 m hacia atrás (contra `rumbo`) y ±1.8 m a los lados, por `tamano`. Va mejor sobre un suelo liso sin ambiente en 4 m a la redonda. Publica los lugares superficie, a-30cm (en la regla, a 30 cm bajo la superficie), camara (centro de la cámara de huevos), regla, rastro y vista (mirar ahí deja el nido arriba a la derecha del cuadro, libre de la cifra grande de la capa), con su lev medido desde el suelo que los sostiene: los de la cara del corte quedan EN la cara, 3 cm delante; con `sensor`, «sensor»; con `umbrales`, «umbral-29», «umbral-35» y «medidor»; y los del ENTORNO en el suelo: mar (lado del rastro), duna, fondo-izq y fondo-der (detrás del bloque): ahí van los actores de fondo (casa, árbol, cayuco). Un actor quieto sobre el bloque o delante del corte FALLA: lo tapa entero"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 270,
+   "descripcion": "hacia dónde mira el corte (grados; 0 = este, 90 = norte; 270 = al sur). De frente: azimut = rumbo + 90 (con 270, azimut 0), elevación 8–18°, dist_m 6–8 (el mínimo de un esquema es 6) con mira en «<id>.camara»; el bloque entero con dist_m ≈ 7.5"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = metros reales: bloque de 3.6 m de frente, 2.4 m de fondo y 1 m de corte)"
+  },
+  "profundidad_cm": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    30,
+    60
+   ],
+   "defecto": 45,
+   "descripcion": "profundidad del hoyo hasta el fondo de la cámara (cm; promedio CONAP 45, otras fuentes 40–60): el pie debe atribuirla"
+  },
+  "ancho_cm": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    25,
+    45
+   ],
+   "defecto": 30,
+   "descripcion": "ancho de la cámara (cm; promedio CONAP 30). El cuello es un hoyo simple algo más angosto, relleno de arena suelta (nunca forma de botella)"
+  },
+  "huevos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    120
+   ],
+   "defecto": 50,
+   "descripcion": "cuántos huevos caben como máximo en la media cámara que se ve (≈ 5 cm, separados para que se lean uno por uno; ILUSTRATIVO: no es un conteo ni un promedio)"
+  },
+  "nido_l": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    -0.6,
+    0.6
+   ],
+   "defecto": 0,
+   "descripcion": "dónde va el nido a lo largo del corte (m desde el centro; + = a la derecha vista de frente, hacia el mar y el medidor): el hoyo, los huevos, la regla, el sensor y la arena removida se corren juntos. Con 0.3–0.45 la cámara de huevos queda a la derecha del bloque, lejos de la cifra grande que la capa pone abajo a la izquierda"
+  },
+  "abierto": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "la tapa del corte (0 = una losa de arena tapa la cara, sin nido a la vista; 1 = el corte abierto). La fase «abrir» la mueve (evento `fase`) y manda"
+  },
+  "calor": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "el tinte de calor base (0 = arena fresca, tinte azul tenue; 1 = el rojo baja hasta envolver la cámara). Ilustrativo: sin grados ni perfil por capa. La fase «calentar» lo mueve y manda"
+  },
+  "sombra": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "el techo de sombra base (0 = sin techo; suben cuatro postes y luego la malla oscura se extiende del fondo hacia el corte; con techo el tinte se enfría y retrocede). La fase «sombra» lo mueve y manda"
+  },
+  "calentar_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que el tinte empieza a bajar solo (de `calor` a 1, en `calentar_s`); sin él, solo con la fase «calentar»"
+  },
+  "calentar_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    30
+   ],
+   "defecto": 4,
+   "descripcion": "cuántos segundos tarda el calor en llegar a la cámara"
+  },
+  "sombra_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que aparece el techo de sombra solo (de `sombra` a 1, en `sombra_s`); sin él, solo con la fase «sombra»"
+  },
+  "sombra_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    30
+   ],
+   "defecto": 3,
+   "descripcion": "cuántos segundos tarda el techo en armarse y el tinte en enfriarse"
+  },
+  "rastro": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el rastro de la hembra sobre la superficie (franja de 0.75 m con huellas de aleta alternadas y poco hondas, sin surco de cola), de ida y vuelta desde el lado l+ (el mar)"
+  },
+  "vegetacion": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "matas rastreras de vegetación de playa al fondo del bloque (genéricas, escasas)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: grano de la arena, huevos, huellas, matas y granos que vuelan"
+  },
+  "capas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "las capas de la arena en el corte y los costados: seca y clara arriba (≈ 16 cm, borde ondulado), el frente de humedad y la arena húmeda que oscurece hacia abajo, con láminas finas. Explica por dónde baja el calor"
+  },
+  "sol": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "un sol bajo y estilizado (disco y rayos) arriba a la izquierda, detrás del corte, y cinco cintas onduladas de calor que bajan de él hasta la superficie; se enciende con el calor (fase «calentar» o `calentar_desde`) y se apaga a medias con la sombra"
+  },
+  "sensor": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "una sonda de temperatura clavada junto a la cámara, a la altura de los huevos (a la derecha del nido), con su cable que sube por el corte y corre sobre la arena hasta el medidor (con `umbrales`) o hasta una cajita registradora. Publica el lugar «sensor»"
+  },
+  "umbrales": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "el medidor: una columna de vidrio sobre una estaca en la esquina derecha de la superficie cuyo líquido sube con el calor que llega (frío → tibio → caliente) y dos muescas gruesas y largas sin números (asoman hacia el nido y por detrás), la tibia y la caliente, a la altura de `umbral_29` y `umbral_35`. Publica «umbral-29», «umbral-35» (la punta de cada muesca: ahí ancla la capa 29 °C y 35 °C) y «medidor». Ilustrativo: la altura no es una escala de grados"
+  },
+  "umbral_29": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.05,
+    0.9
+   ],
+   "defecto": 0.45,
+   "descripcion": "con `umbrales`: el calor (0–1, el mismo de la fase «calentar») en que el líquido llega a la muesca tibia (29 °C en la capa); ponlo por debajo del `a` del evento de la frase que lo cruza"
+  },
+  "umbral_35": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.1,
+    0.98
+   ],
+   "defecto": 0.75,
+   "descripcion": "con `umbrales`: el calor en que el líquido llega a la muesca caliente (35 °C en la capa); > umbral_29 + 0.05"
+  },
+  "escala": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "la regla de profundidad LEGIBLE: más ancha, en tramos de 10 cm alternos (claro y madera, como una mira), una raya cada 10 cm que la cruza y asoma hacia el nido (la de 30 cm en el acento), sin números (las cifras van en la capa)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "nivel": "escenario",
+ "contiene": [
+  "un bloque de arena volcánica oscura cortado de frente, con grano y costados",
+  "la superficie con el rastro de la hembra: franja de 0.75 m, centro alisado, bordes levantados y huellas de aleta alternadas poco hondas, sin surco de cola; la arena removida sobre el nido",
+  "el hoyo simple en el corte: el cuello relleno de arena suelta y la cámara abierta en media cáscara, con su contorno: un óvalo de arena húmeda más oscura y un halo húmedo alrededor",
+  "los huevos blancos (≈ 5 cm) apilados y separados en la cámara (cantidad ilustrativa)",
+  "una regla de madera sin números: rayas cada 10 cm, la de 30 cm en el acento y un corchete a la altura de la cámara",
+  "matas rastreras de vegetación de playa al fondo (genéricas)",
+  "el tinte de calor sobre el corte, los costados y la superficie (de azul a rojo, sin grados)",
+  "el techo de sombra: cuatro postes de madera con su marco y una malla oscura que se extiende",
+  "la tapa de arena que cubre el corte antes de abrirlo",
+  "`capas`: la arena seca y clara arriba, el frente de humedad y la húmeda más oscura abajo",
+  "`sol`: un sol bajo y estilizado con sus rayos y las cintas de calor que bajan de él a la superficie",
+  "`sensor`: una sonda de temperatura a la altura de los huevos con su cable que sube a la superficie",
+  "`umbrales`: el medidor, una columna cuyo líquido sube con el calor, con la muesca tibia (29) y la caliente (35)",
+  "`escala`: la regla de profundidad en tramos alternos de 10 cm, con rayas que la cruzan"
+ ],
+ "animado": "granos de arena que el viento arrastra sobre la superficie y que se escurren por el borde del corte; el tinte respira apenas; con la fase «abrir» la tapa baja y se hunde; con «calentar» el tinte baja de la superficie a la cámara, de azul a rojo; con «sombra» suben los postes, la malla se extiende y el tinte se enfría y retrocede (la fase manda: lee ctx.fase(id, nombre) si un evento la escribió; si no, el parámetro y su _desde). Con `sol`, el sol se enciende con el calor y sus cintas de calor corren hacia abajo; con `umbrales`, el líquido del medidor sube con el calor y cambia de tono al pasar cada muesca. Sin luces propias: de noche la playa queda a oscuras",
+ "gente": false,
+ "distancia_m": [
+  6,
+  9
+ ],
+ "caja_m": [
+  3.6,
+  2.4,
+  2.25
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "azimut": 0,
+  "elevacion": 24,
+  "dist": 6,
+  "mira": "vista"
+ },
+ "ejemplo": {
+  "id": "nido",
+  "tipo": "nidocorte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "profundidad_cm": 45,
+  "ancho_cm": 30,
+  "huevos": 50,
+  "nido_l": 0.35,
+  "calentar_desde": 0.3,
+  "calentar_s": 3,
+  "sombra_desde": 3.6,
+  "sombra_s": 2,
+  "capas": true,
+  "sol": true,
+  "sensor": true,
+  "umbrales": true,
+  "escala": true,
+  "rastro": true,
+  "vegetacion": false
+ },
+ "detalle": {
+  "capas": "capas de arena",
+  "sol": "sol",
+  "sensor": "sensor de nido",
+  "umbrales": "medidor con umbrales",
+  "escala": "escala de profundidad",
+  "rastro": "rastro de la hembra",
+  "vegetacion": "vegetación de playa"
+ }
+}

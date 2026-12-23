@@ -1,0 +1,206 @@
+{
+ "tipo": "salidasol",
+ "clase": "evento",
+ "cuando": "el sol al amanecer: sobre un Grupo E (norte, centro, sur o el arco) o, sin pieza, tras los cerros de cualquier esquema con su reflejo en el lago quieto",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "grupoe"
+   ],
+   "requerido": false,
+   "descripcion": "el Grupo E sobre el que sale el sol: sus direcciones desde la cima (horizonte-norte por la esquina norte de la plataforma, horizonte-centro por el templo central, horizonte-sur por la esquina sur) dan los puntos de salida. Sin pieza, el sol sale por el horizonte del mundo (lo que haya dibujado: montañas, volcanes, el horizonte del esquema) en el rumbo de la luz del mundo, `rumbo` o `detras_de`"
+  },
+  "accion": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "asomar",
+    "recorrer",
+    "subir"
+   ],
+   "defecto": "asomar",
+   "descripcion": "asomar: el disco sale por `punto`, achatado y rojizo, y se queda recién salido; recorrer: asoma en `punto` y su punto de salida se desliza al norte (pausa), al sur (pausa) y vuelve, frenando al llegar a cada extremo; subir: asoma en `punto` y sigue subiendo, se aclara y el resplandor del horizonte se apaga"
+  },
+  "punto": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "norte",
+    "centro",
+    "sur"
+   ],
+   "defecto": "centro",
+   "descripcion": "por dónde asoma (en recorrer, de dónde sale y adónde vuelve). Es la dirección esquemática de la lectura clásica atribuida, no un azimut medido. Sin pieza: centro = el rumbo del sol; norte y sur lo corren 14° a lo largo del horizonte"
+  },
+  "pausa_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 0.8,
+   "descripcion": "en recorrer, cuánto se detiene el punto de salida en cada extremo (el sol «se para» en el solsticio); se acorta solo si no cabe en `dur`"
+  },
+  "vueltas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 1,
+   "descripcion": "en recorrer, cuántas idas norte → sur antes de volver a `punto` (cada vuelta es un año esquemático; no se dice en el 3D)"
+  },
+  "rastro": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "en recorrer, el arco tenue (punteado) que deja el punto de salida sobre el horizonte, solo lo ya recorrido, con un brillo en cada extremo donde se detuvo (solo con pieza)"
+  },
+  "disco": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "tamaño del disco (1 ≈ 9 veces el tamaño aparente real, para que se lea en el teléfono; maqueta, no a escala)"
+  },
+  "lejania": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    2,
+    10
+   ],
+   "defecto": 4.5,
+   "descripcion": "a qué distancia de la cima va el sol, en veces la distancia cima → horizonte que publica la pieza (4.5 ≈ el borde de la selva). Los puntos norte y sur quedan a ambos lados de la plataforma: en 9:16, para ver el arco entero, cámara desde el poniente (azimut rumbo + 270) con fov 68–72 y dist ≥ 450 (solo con pieza: sin ella el sol va casi en el plano lejano de la cámara)"
+  },
+  "horizonte": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "selva",
+    "plataforma"
+   ],
+   "defecto": "selva",
+   "descripcion": "por dónde asoma: selva = la línea lejana del dosel (el de siempre); plataforma = el horizonte artificial de la lectura clásica (el borde de la plataforma, atribuido a Kováč): el sol va justo detrás de la plataforma y delante de la selva, así que con la cámara baja del gancho (elevación 10–12, desde el poniente) sale entre los templos y la línea del dosel, en el tercio medio del 9:16 y no detrás del titular; su tamaño aparente se mantiene aunque la cámara se acerque (solo con pieza)"
+  },
+  "alto_asoma": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "en asomar y recorrer, cuánto más alto queda el disco al terminar de asomar (0 = recién salido, como siempre; 1 = unos 3 radios más arriba, ya despegado del horizonte)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    -360,
+    360
+   ],
+   "descripcion": "sin pieza: hacia dónde está el sol visto desde la cámara, en grados (0 = este, 90 = norte, 180 = oeste, 270 = sur). Sin él ni `detras_de`, el rumbo de la luz del mundo (con `hora: \"amanecer\"`, por donde llega la luz rasante). Para que se vea, la cámara mira hacia ese rumbo: azimut de la cámara ≈ 90 − rumbo"
+  },
+  "detras_de": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "sin pieza: el sol sale detrás de este lugar visto desde la cámara (p. ej. el muelle visto desde el agua, con los volcanes de tierra adentro detrás); manda sobre `rumbo`. Es una puesta en escena: el rumbo real del sol no se afirma"
+  },
+  "reflejo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "sin pieza: su reflejo sobre el agua quieta (una columna de destellos que titilan bajo el sol, donde la ley del espejo lo pone, y un brillo cálido ancho); solo si hay agua: `agua` o el primer lugar «agua…»/«lago…» que publique una pieza (orillalago: agua-lejos). Lo tapa lo que está sobre el agua y se apaga si el sol se esconde"
+  },
+  "agua": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "sin pieza: un punto sobre el agua del reflejo (su altura es la del agua); sin él, el primer lugar «agua…» o «lago…» publicado"
+  },
+  "resplandor": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "sin pieza: cuánta luz cálida abre el cielo del amanecer detrás de las siluetas y sobre el agua (1 = la de siempre; 0 = solo el disco y su halo)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "animar"
+ ],
+ "necesita": [
+  {
+   "tipo": "grupoe",
+   "id": "grupoe",
+   "lugar": [
+    0,
+    0
+   ],
+   "rumbo": 0,
+   "selva": true,
+   "epoca": "clasico",
+   "templos": 1,
+   "semilla": 1
+  }
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "grupoe.plataforma",
+  "azimut": 270,
+  "elevacion": 9,
+  "dist": 520
+ },
+ "adelanto": {
+  "s": 0.6
+ },
+ "nivel": "evento",
+ "contiene": [
+  "el disco del sol con borde nítido y limbo más cálido; achatado, rojizo y con el temblor del aire cuando está bajo",
+  "el halo y rayos tenues que giran despacio",
+  "la franja de luz sobre el horizonte a su lado, que se apaga cuando sube",
+  "el horizonte que lo corta: la plataforma, los templos y el dosel que tiene delante lo tapan de verdad",
+  "en recorrer, el rastro punteado del arco recorrido sobre el horizonte, con un brillo en cada extremo (los solsticios)",
+  "con horizonte plataforma, el disco que asoma tras el borde de la plataforma y entre los templos, delante de la selva lejana",
+  "sin pieza: el sol lejos, detrás de lo que hay en su rumbo (montañas, volcanes, techos, el horizonte del esquema): sube desde detrás del perfil que mide desde la cámara y lo que tiene delante lo tapa de verdad",
+  "sin pieza: el cielo del amanecer, una franja cálida ancha que baja hasta las siluetas de los cerros",
+  "sin pieza: el reflejo sobre el agua quieta, una columna de destellos horizontales bajo el sol y un brillo cálido ancho en el agua"
+ ],
+ "animado": "el disco sube desde detrás del horizonte; en recorrer el punto de salida se desliza al norte y al sur frenando al llegar, se detiene en cada extremo (el halo late un poco) y vuelve, mientras el rastro crece; en subir se aclara y el resplandor se apaga; los rayos giran despacio y el aire tiembla en el limbo bajo. Todo función de t. Sin pieza: el disco asoma desde detrás de las siluetas del horizonte medido en cada cuadro; los destellos del reflejo titilan y corren despacio sobre el agua (función de t)",
+ "gente": false,
+ "distancia_m": [
+  150,
+  900
+ ],
+ "caja_m": [
+  2600,
+  2600,
+  300
+ ],
+ "ejemplo": {
+  "t": 0.3,
+  "dur": 9,
+  "tipo": "salidasol",
+  "pieza": "grupoe",
+  "accion": "recorrer",
+  "punto": "centro",
+  "pausa_s": 0.9,
+  "vueltas": 1,
+  "rastro": true
+ }
+}

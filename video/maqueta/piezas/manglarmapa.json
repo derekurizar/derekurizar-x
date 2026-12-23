@@ -1,0 +1,116 @@
+{
+ "tipo": "manglarmapa",
+ "clase": "pieza",
+ "cuando": "dónde está el manglar: polígonos verificados (GMW o INAB 2012) en el Pacífico e Izabal, engrosados para leerse de lejos y dibujados de oeste a este",
+ "parametros": {
+  "fuente": {
+   "tipo": "texto",
+   "requerido": true,
+   "descripcion": "el GeoJSON VERIFICADO del manglar (Polygon o MultiPolygon; Feature o FeatureCollection): ruta desde la raíz del proyecto (sesiones/<slug>/geodatos/…) o absoluta. Es un geodato: se verifica como una cifra y el pie nombra su fuente (Global Mangrove Watch, INAB 2012). «_ejemplo» = manchas ilustrativas del catálogo (nunca en un video)"
+  },
+  "costa": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "pacifico",
+    "caribe",
+    "ambas"
+   ],
+   "defecto": "ambas",
+   "descripcion": "qué manglar se dibuja: el del Pacífico (al sur de 15° N), el del Caribe (Izabal, al norte) o ambos"
+  },
+  "color": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "acento",
+    "verde",
+    "secundario"
+   ],
+   "defecto": "acento",
+   "descripcion": "el color del manglar: el acento si es el protagonista; el verde del estilo (`bien`) o el secundario si acompaña"
+  },
+  "engrosar_px": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    8
+   ],
+   "defecto": 3.0,
+   "descripcion": "medio ancho en píxeles de la línea que rodea cada mancha (la tinta va debajo y el halo, más ancho): lo que deja leer una mancha de 1 km a 300–1000 km. «resaltar» la engruesa"
+  },
+  "dibujar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que el manglar empieza a dibujarse de oeste a este (hazlo coincidir con la frase); antes no se ve. Sin él ni un evento `fase` «dibujar», ya está entero"
+  },
+  "dibujar_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.2,
+    30
+   ],
+   "defecto": 3.5,
+   "descripcion": "cuántos segundos tarda el frente en cruzar del Pacífico occidental a Izabal"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "id": "manglar",
+  "tipo": "manglarmapa",
+  "fuente": "_ejemplo",
+  "costa": "ambas",
+  "color": "acento",
+  "engrosar_px": 3.0,
+  "dibujar": 0.4,
+  "dibujar_dur": 3.5
+ },
+ "camara_prueba": {
+  "mira": [
+   -90.2,
+   14.9
+  ],
+  "azimut": 0,
+  "elevacion": 55,
+  "dist": 780
+ },
+ "nivel": "fondo",
+ "contiene": [
+  "los polígonos de manglar del geodato, rellenos y pegados al relieve",
+  "grano de copas fijo en el mundo y tono que varía por mancha",
+  "engrosado de cada mancha: tinta oscura debajo, línea del color y halo",
+  "frente de dibujo de oeste a este con una punta clara",
+  "luz lenta que recorre la costa ya dibujada"
+ ],
+ "animado": "el manglar se dibuja de oeste a este con la fase «dibujar» (o `dibujar`/`dibujar_dur`) con una punta clara en el frente; ya dibujado, una luz lenta recorre la costa cada 8 s; «resaltar» lo aviva y engruesa la línea",
+ "gente": false,
+ "distancia_m": [
+  300000,
+  1000000
+ ],
+ "caja_m": [
+  480000,
+  260000,
+  300
+ ],
+ "fases": [
+  "dibujar"
+ ],
+ "publica": [
+  "pacifico",
+  "caribe",
+  "oeste",
+  "este"
+ ]
+}

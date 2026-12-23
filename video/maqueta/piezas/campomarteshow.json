@@ -1,0 +1,196 @@
+{
+ "tipo": "campomarteshow",
+ "clase": "pieza",
+ "cuando": "show gratuito en un campo abierto (Campo de Marte): escenario sin logos, público que se llena, torres de luz, vallas y zona de despegue de drones",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del campo (un lugar del mundo o [lon, lat]; en un esquema, [x, y] en metros). El piso de la pieza mide 160 × 130 m: el escenario queda 44 m detrás del centro (u = −44), el público delante de él (u −32…28), la zona de despegue a su izquierda (v 40…58), las canchas detrás del público (u 40…78) y la calzada del lado derecho (v −60). Forma y tamaño del campo son genéricos"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira el escenario (grados; 0 = este, 90 = norte): ahí queda el público. No es un dato: el rumbo real del escenario no está publicado. De frente, por encima del público: mira «<id>.publico», azimut = rumbo + 60…120, elevación 15–30°, dist_m 90–160; el escenario de cerca: mira «<id>.escenario», azimut = rumbo + 90, elevación 8–15°, dist_m 35–60; la zona de despegue: mira «<id>.despegue», azimut = rumbo + 150…200, elevación 20–35°, dist_m 40–70; todo el campo: elevación 40–55°, dist_m 200–260"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "defecto": 360,
+   "descripcion": "ILUSTRATIVO: cuántas personas de pie hay con `llenar` = 1 (no cuenta a nadie ni se lee como cifra). Las primeras filas son personajes de la biblioteca (familias con niños y jóvenes); las de atrás, el muñeco de multitud"
+  },
+  "llenar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "la fase llenar cuando ningún evento la escribe: cuánto del público ya llegó (0 = campo vacío; se llena de adelante hacia atrás, cada quien caminando desde la entrada). Con un evento `fase` (pieza: <id>, nombre: llenar) manda el evento: pon aquí su `de` para que nada cambie antes de que llegue"
+  },
+  "escenario": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "la fase escenario cuando ningún evento la escribe: 0 = escenario apagado; 1 = pantalla y luces encendidas y, de noche, los haces que barren al público y al cielo. Con un evento `fase` nombre escenario manda el evento (pon aquí su `de`)"
+  },
+  "despegar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase despegar cuando ningún evento la escribe: los drones de la zona de despegue suben del suelo hasta alto_m, cada uno a su tiempo (no en bloque ni en filas). Con un evento `fase` nombre despegar manda el evento (pon aquí su `de`)"
+  },
+  "drones": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    48
+   ],
+   "defecto": 24,
+   "descripcion": "ILUSTRATIVO: drones genéricos (cuerpo, cuatro brazos y rotores, una luz) posados sueltos en la zona de despegue, sin orden de filas; no cuenta los de ningún show. 0 = la zona vacía"
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    120
+   ],
+   "defecto": 40,
+   "descripcion": "hasta qué altura suben los drones con despegar = 1 (ilustrativo: el cielo y las figuras son de otro evento)"
+  },
+  "operadores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "personas genéricas de pie ante la mesa con la computadora bajo la carpa de control (esquema: ni ropa, ni pantallas, ni postura son dato)"
+  },
+  "agentes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 4,
+   "descripcion": "agentes genéricos sin insignia (personaje policia) de pie en las orillas: junto a la entrada y la calzada. Su posición no es dato"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true = las primeras filas, quienes caminan y los agentes con personajes de la biblioteca; false = todos con el muñeco `persona`"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: dónde se para cada quien y cuándo llega, el tono de la grama, los árboles, dónde se posa cada dron, los barridos de las luces"
+  }
+ },
+ "escalas": [
+  "ciudad",
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "usa": [
+  "persona",
+  "vecina_urbana",
+  "vecino_urbano",
+  "joven_urbano",
+  "universitaria",
+  "universitario",
+  "anciana",
+  "anciano",
+  "nino",
+  "nina",
+  "policia"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "publico",
+  "azimut": 62,
+  "elevacion": 24,
+  "dist": 150
+ },
+ "ejemplo": {
+  "id": "show",
+  "tipo": "campomarteshow",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "gente": 360,
+  "llenar": 1,
+  "escenario": 1,
+  "despegar": 0,
+  "drones": 24,
+  "alto_m": 40,
+  "operadores": 2,
+  "agentes": 4,
+  "personajes": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el campo: grama en franjas con el desgaste de tierra donde se para la gente, la calzada principal de asfalto con bordillo y su raya, y árboles genéricos en las orillas",
+  "las canchas del campo: una de fútbol con sus líneas y porterías detrás del público y dos de baloncesto de cemento con tableros",
+  "el escenario genérico sin logos: tarima con faldón y gradas, techo de truss sobre cuatro torres, pantalla de fondo sin texto, altavoces colgados a los lados y bajos apilados en el suelo, alas de andamio y cabezas de luz",
+  "la trastienda: remolques y una planta eléctrica detrás del escenario",
+  "la valla de contención frente al escenario y el cerco de vallas alrededor del público, con la entrada del lado de la calzada",
+  "el público de pie que se llena por fases (familias, niños y jóvenes en las primeras filas; multitud detrás)",
+  "la mesa de sonido bajo su carpa en medio del público y cuatro torres de luz genéricas con sus lámparas",
+  "la zona de despegue cercada (esquema): piso de lona, drones genéricos posados sin orden de filas y la carpa de control con la mesa, la computadora y los operadores",
+  "agentes genéricos sin insignia en las orillas"
+ ],
+ "animado": "el público llega por la entrada y camina a su sitio con la fase llenar (de adelante hacia atrás); con el escenario encendido, de noche, la pantalla cambia de tono y los haces de las cabezas de luz barren al público y al cielo, y algunos del público levantan los brazos; los drones suben del suelo cada uno a su tiempo con la fase despegar, con su luz encendida de noche; gente que camina por la calzada; de día la pantalla y las lámparas apagadas",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie",
+  "hablar",
+  "gesticular"
+ ],
+ "distancia_m": [
+  35,
+  260
+ ],
+ "caja_m": [
+  160,
+  130,
+  16
+ ]
+}

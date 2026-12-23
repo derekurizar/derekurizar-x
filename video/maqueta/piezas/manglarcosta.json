@@ -1,0 +1,291 @@
+{
+ "tipo": "manglarcosta",
+ "clase": "pieza",
+ "cuando": "costa del Pacífico con manglar: mar, barra con aldea, estero, mangle rojo con raíces zancudas, cangrejeros entre ellas (marea, oleaje)",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el BORDE del manglar (un lugar del mundo, o [x, y] en metros en un esquema): el estero queda hacia −rumbo (0 … −ancho_estero_m), la barra con la aldea detrás (70 m de ancho) y el mar más allá; el manglar hacia rumbo (0 … ancho_franja_m) y la tierra firme después"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde queda tierra adentro, del mar al manglar (grados; 0 = este, 90 = norte). Cámaras: el borde con las raíces desde el estero: mira = <id>.borde, azimut = rumbo − 90 (± 30), elevación 8–20°, dist_m 25–70; las raíces del mangle rojo (y la cangrejera) desde el estero, por fuera de la copa: mira = <id>.raices (o <id>.cangrejera), azimut = rumbo − 90 (± 30; con rumbo 90, azimut 0: el ojo sobre el estero), elevación 6–14°, dist_m 15–40 (de cerca, 7–14 con azimut rumbo − 70). Nunca azimut entre rumbo + 30 y rumbo + 150: el ojo queda dentro del bosque y solo se ven copas; la ola que entra y baja en el bosque, de lado y desde arriba (mejor con abrir 1): mira = <id>.corte, azimut = rumbo − 30, elevación 30–55°, dist_m 60–110; todo el corte mar-barra-estero-manglar: mira = <id>.estero, azimut = rumbo − 150, elevación 20–35°, dist_m 160–260; la aldea y el muelle: mira = <id>.aldea o <id>.muelle, azimut = rumbo + 150, elevación 12–25°, dist_m 30–70"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: mangle rojo de 7–12 m con su tronco sobre raíces zancudas de 1.5–2.6 m, casas de 2.6 m de muro, cayuco de 5.2 m, lancha de 7 m, gente de 1.7 m); con `lectura`, la gente y los cayucos van además a escala de lectura"
+  },
+  "ancho_franja_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    30,
+    200
+   ],
+   "defecto": 90,
+   "descripcion": "ancho del bosque de mangle, del borde del estero a la tierra firme (m × tamano; esquema: ninguna fuente da el ancho de cada franja). La zonación va rotulable por lugares: rojo hasta 0.38 de la franja, blanco hasta 0.62, negro hasta 0.85 y botoncillo hacia tierra (el orden del INAB)"
+  },
+  "ancho_estero_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    25,
+    100
+   ],
+   "defecto": 45,
+   "descripcion": "ancho del estero (canal) entre la barra y el manglar (m × tamano; ilustrativo)"
+  },
+  "densidad_raices": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuántas raíces zancudas por mangle rojo (de 6 a 15, con raíces de segundo orden y raíces aéreas desde las ramas) y lo apretado del bosque. También cuánto frena el bosque a la ola chica: pierde 13 % de su altura en 100 m con densidad 0 y 66 % con densidad 1 (el rango medido de mecanismo-h01), pareja tramo a tramo (no más en el borde)"
+  },
+  "aldea": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las casas de la aldea en la barra: aisladas y dispersas (no trama urbana), genéricas (sin material afirmado), con árboles, cercas de palos, ventanas que se encienden de noche y, con `redes`, redes tendidas en palos"
+  },
+  "redes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "redes de pesca tendidas a secar en palos junto a las casas y un trasmallo (línea de flotadores) cruzando parte del estero; nadie lanza una atarraya (ninguna fuente dice desde dónde)"
+  },
+  "pescadores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 4,
+   "descripcion": "pescadores (personaje `pescador`) en este orden: 1 de pie en el muelle mirando el estero, 2 en cuclillas en el muelle, 3 con las redes junto a las casas, 4 que camina por la barra, 5 junto a la lancha en la playa, 6 que camina por la playa, 7 sentado a la sombra de una casa, 8 que camina por la barra"
+  },
+  "vecinos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "gente de la aldea junto a las casas (campesina, niña, niño, alternados): de pie, hablando o caminando; solo con aldea"
+  },
+  "cayucos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "embarcaciones del estero: de madera, sin motor, con un remero (objeto `cayuco`). El primero, amarrado al muelle y quieto; los demás reman despacio a lo largo del estero y se mecen con la ola"
+  },
+  "lanchas_mar": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "lanchas genéricas de fibra con motor fuera de borda, solo del lado del MAR (nunca en el estero): las dos primeras varadas en la arena arriba de la marea alta, la tercera navega lejos de la rompiente (con su luz de noche)"
+  },
+  "marea": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "fase «marea» si ningún evento la mueve: el nivel del estero y del mar (ilustrativo, sin cota). 0 = marea baja: el lodo del borde al aire y a la vista la costra clara de las raíces que el agua deja; 1 = marea alta: el agua entra entre las raíces hasta casi el fondo de la franja"
+  },
+  "oleaje": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «oleaje» si ningún evento la mueve: olas chicas (menos de 70 cm de alto con 1) que entran del lado de la bocabarra, cruzan el estero y se meten entre las raíces, cada una con su línea de espuma que se apaga y baja pareja, tramo a tramo, según densidad_raices; donde el agua se acaba (el lodo seco), la ola también. 0 = estero quieto. La rompiente del mar está siempre (más fuerte con oleaje)"
+  },
+  "abrir": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase «abrir» (esquema): las copas de una faja del bosque (36 m a lo ancho, centrada en <id>.corte) se desvanecen para ver desde arriba las raíces, el agua entre ellas y la ola que baja; 0 = el bosque entero"
+  },
+  "boca": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la bocabarra: a un lado (v 170–215 m) la barra se corta y el estero se abre al mar (lugar <id>.boca)"
+  },
+  "cangrejeros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 0,
+   "descripcion": "quienes sacan cangrejo a mano en el barro del borde (visual-manglar-h06), entre las zancudas del mangle rojo y de cara a ellas (personajes pescador, campesina, pescador): con el lodo al aire, en cuclillas con las manos en el barro; con el agua arriba de los tobillos, de pie e inclinados, las manos al ras del agua (la pose sigue a la marea). Cada uno con su canasto tejido al lado y los cangrejos que ya sacó; unos cangrejos sueltos corren de lado por el barro y se esconden cuando el agua los tapa. El primero está en <id>.cangrejera. 0 = como siempre"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente con personajes de la biblioteca (pescador, campesina, nina, nino); false = `persona`"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: árboles, casas, gente, cayucos"
+  },
+  "lectura": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto se lee la escena a media distancia (esquema), sin cambiar la densidad: con 1, las raíces zancudas del borde salen más altas (el tronco arranca 0.7 m más arriba y los arcos suben hasta 3–4 m sobre el lodo), más abiertas (+0.9 m), casi el doble de gruesas y más oscuras que el agua del estero (la costra clara, más tenue), y cada cresta deja un collar de espuma al pie de cada zancuda del borde; la gente y los cayucos crecen 35 % (escala de lectura, no real) y las redes tendidas salen más grandes, claras sobre la arena negra y con su relinga y sus plomos. 0 = como siempre. Para el borde a 30–60 m y la aldea a 60–90 m, 0.8–1"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "usa": [
+  "cayuco",
+  "persona",
+  "pescador",
+  "campesina",
+  "nina",
+  "nino"
+ ],
+ "fases": [
+  "marea",
+  "oleaje",
+  "abrir"
+ ],
+ "publica": [
+  "mar",
+  "playa",
+  "aldea",
+  "muelle",
+  "estero",
+  "borde",
+  "raices",
+  "cangrejera",
+  "interior",
+  "corte",
+  "boca",
+  "tierra"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "estero",
+  "azimut": 15,
+  "elevacion": 20,
+  "dist": 125
+ },
+ "ejemplo": {
+  "id": "manglar",
+  "tipo": "manglarcosta",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 1,
+  "ancho_franja_m": 90,
+  "ancho_estero_m": 45,
+  "densidad_raices": 0.75,
+  "aldea": true,
+  "redes": true,
+  "pescadores": 6,
+  "vecinos": 3,
+  "cayucos": 3,
+  "lanchas_mar": 3,
+  "marea": 0.35,
+  "oleaje": 0.8,
+  "abrir": 0,
+  "boca": true,
+  "personajes": true,
+  "semilla": 1,
+  "lectura": 1,
+  "cangrejeros": 2
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el mar hasta el horizonte con su rompiente: olas que avanzan, rompen en líneas de espuma y suben por la playa",
+  "la playa de arena negra volcánica y la barra estrecha de arena entre el mar y el estero, con la bocabarra a un lado",
+  "la aldea: casas genéricas aisladas y dispersas en la barra, con árboles, cercas de palos y ventanas encendidas de noche",
+  "redes tendidas a secar en palos y un trasmallo (línea de flotadores) en el estero",
+  "lanchas de fibra con motor fuera de borda varadas en la arena del mar y una que navega lejos",
+  "el estero de agua turbia con su muelle de palos (pilotes torcidos, largueros, tablas) y cayucos de madera con su remero",
+  "el borde del manglar en tramos densos con huecos: mangle rojo con raíces zancudas en arco hasta el lodo, raíces aéreas desde las ramas y propágulos colgando",
+  "la costra clara en la parte de las raíces que la marea deja al aire y el lodo del borde con marea baja",
+  "más adentro, mangle blanco de tronco limpio, mangle negro con sus neumatóforos y botoncillo hacia la tierra firme",
+  "con cangrejeros: gente en el barro entre las zancudas del borde, sacando cangrejo a mano, con su canasto tejido lleno y cangrejos sueltos que corren de lado",
+  "la tierra firme con pasto y árboles sueltos detrás del bosque",
+  "pescadores y vecinos de la biblioteca de personajes en el muelle, la barra y la playa",
+  "con lectura: zancudas del borde altas, gruesas y oscuras, collares de espuma al pie de cada una cuando pasa la cresta, y redes claras con relinga y plomos"
+ ],
+ "animado": "la rompiente del mar avanza y sube por la playa; con oleaje, olas chicas cruzan el estero y entran entre las raíces con su línea de espuma que baja y se apaga tramo a tramo (con lectura, un collar de espuma al pie de cada zancuda del borde que crece con la cresta y se apaga con ella); la marea sube y baja el agua del estero y del bosque (cubre o deja al aire el lodo y la costra); los cayucos reman y se mecen, los flotadores del trasmallo suben con la ola, la lancha del mar navega con su estela, los pescadores caminan por la barra y la playa, y con abrir las copas de una faja se desvanecen; con cangrejeros, las manos trabajan en el barro y los cangrejos sueltos corren de lado y se esconden bajo el agua cuando sube la marea",
+ "gente": true,
+ "poses": [
+  "de_pie",
+  "caminar",
+  "cuclillas",
+  "sentado",
+  "hablar",
+  "clasificar"
+ ],
+ "distancia_m": [
+  7,
+  300
+ ],
+ "caja_m": [
+  520,
+  620,
+  14
+ ]
+}

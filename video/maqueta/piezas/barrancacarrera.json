@@ -1,0 +1,200 @@
+{
+ "tipo": "barrancacarrera",
+ "clase": "pieza",
+ "cuando": "la carrera de un flujo piroclástico: barranca recta bajo un volcán con carretera paralela; el frente baja en km/h y quien corre se queda atrás",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del tramo recto, sobre el eje de la barranca (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en la receta campo con horizonte llano (el volcán lo pone la pieza), en un mundo de ≥ 5000 m y sin otra pieza en 2 km a la redonda"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el volcán (cuesta arriba) desde el centro (grados; 0 = este, 90 = norte). La barranca baja en sentido contrario; la carretera corre a la DERECHA de quien mira al volcán y cerca del cono se dobla hacia afuera. La carrera vista desde abajo, con el volcán al fondo: mira «frente», azimut ≈ rumbo + 300 (desde abajo y del lado de la carretera), dist_m 180–350, elevación 10–18°; de lado: azimut ≈ rumbo + 180… (el ojo al lado de la carretera), dist_m 200–400"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    600,
+    3000
+   ],
+   "defecto": 1500,
+   "descripcion": "el largo del tramo recto de la barranca (m). La carrera va de la salida (120 m bajo el pie del cono) hasta 80 m antes del final: el frente recorre todo eso con la fase 1. El cono crece con él (base de 0.55 × largo, entre 450 y 1400 m de radio): esquema, no a escala"
+  },
+  "ancho_barranca_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    20,
+    150
+   ],
+   "defecto": 50,
+   "descripcion": "el ancho de la barranca de orilla a orilla en el tramo recto (m; más angosta arriba, en el cono). Del esquema: ninguna fuente da el ancho de una barranca real. Su fondo queda ≈ 12 m bajo el llano"
+  },
+  "vel_flujo_kmh": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    20,
+    200
+   ],
+   "defecto": 80,
+   "descripcion": "la velocidad del frente del flujo (km/h). Manda la PROPORCIÓN con las otras: con la fase 1 el frente llega al final del tramo y los demás han recorrido su parte. La cifra que se diga va por la capa 2D con su respaldo"
+  },
+  "vel_corredor_kmh": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    45
+   ],
+   "defecto": 20,
+   "descripcion": "la velocidad de la persona que corre por el hombro de la carretera (km/h; 0 = se queda de pie en la salida). Sale junto al frente y, si es más lenta, se queda atrás. Ilustrativa: no es nadie real"
+  },
+  "vel_carro_kmh": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    130
+   ],
+   "defecto": 0,
+   "descripcion": "un carro por el carril del lado de la barranca a esa velocidad (km/h), con la misma regla (0 = sin carro; de noche, con faros). Para un carro que haga otra cosa, un `actor` por el camino «<id>.carretera»"
+  },
+  "carrera": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase de la carrera cuando ningún evento la escribe (0 = todos en la salida y el frente asomando; 1 = el frente al final del tramo). Con la voz se mueve con un evento `fase` {pieza: <id>, nombre: \"carrera\", de: 0, a: 1, dur}: la fase manda (fase «carrera»)"
+  },
+  "volcan": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el cono del volcán arriba del tramo, con vapor gris claro saliendo del cráter (false = solo el llano y la barranca)"
+  },
+  "tamano_gente": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 1,
+   "descripcion": "escala del corredor para que se lea de lejos (1 = tamaño real; 1.5–2.5 a 250–400 m). No toca el carro (ese es tamano_carro)"
+  },
+  "tamano_carro": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    6
+   ],
+   "defecto": 1,
+   "descripcion": "escala SOLO del carro de vel_carro_kmh para que se lea como carro junto al frente (1 = tamaño real; ≈ 3 a 450 m, 4–6 a 700–1100 m). Crece hacia el carril de afuera, lejos del corredor; no cambia su velocidad ni su lugar en la carrera. Esquema, no a escala"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true = el corredor es un personaje genérico de la biblioteca (joven_urbano: ropa lisa, ningún traje de un pueblo); false = `persona`"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el relieve suave, las crestas de bloques, los árboles, la nube y el color del carro"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "joven_urbano",
+  "persona",
+  "carro"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "frente",
+  "azimut": 285,
+  "elevacion": 13,
+  "dist": 320
+ },
+ "ejemplo": {
+  "id": "carrera",
+  "tipo": "barrancacarrera",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "largo_m": 1500,
+  "ancho_barranca_m": 50,
+  "vel_flujo_kmh": 80,
+  "vel_corredor_kmh": 30,
+  "vel_carro_kmh": 80,
+  "carrera": 0.2,
+  "tamano_gente": 2,
+  "semilla": 1,
+  "tamano_carro": 3
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el cono del volcán arriba del tramo con su cráter y costillas: ceniza y roca arriba, zacate, bosque de pinos y latifoliadas, potrero abajo; vapor gris claro a blanco que sale del cráter y se lo lleva el viento (de noche, un resplandor apenas en el fondo del cráter)",
+  "la barranca recta: fondo de arena gris oscura con crestas de bloques a lo largo, piedras y bloques sueltos, paredes de roca con vetas",
+  "árboles secos y chamuscados en la orilla alta de la barranca; árboles verdes en la orilla baja y sueltos por el llano",
+  "la carretera de dos carriles paralela a la barranca: asfalto con raya central discontinua y orillas pintadas, hombros de grava; cerca del cono se dobla hacia afuera",
+  "baranda metálica con postes del lado de la barranca (genérica) y delineadores del otro lado que reflejan de noche",
+  "cerca de postes de madera con dos hilos y el tendido eléctrico (postes, crucetas y cables) junto al potrero",
+  "el flujo: base densa gris oscura pegada al fondo, con oleadas que la recorren (pulsos sucesivos) y bloques que ruedan en la cabeza; sin brillo",
+  "la nube del flujo: gris, más oscura que el vapor del cráter, más ancha que el cauce, pegada al suelo, que se enrosca en el frente y se queda atrás",
+  "la persona que corre por el hombro (personaje genérico) y, con vel_carro_kmh, un carro en el carril (de noche, con faros)"
+ ],
+ "animado": "con la fase «carrera» el frente del flujo baja por el cauce y el corredor (y el carro) por la carretera, cada uno a su velocidad, todos desde la misma salida; la nube se enrosca y se queda atrás, los bloques ruedan en la cabeza, las oleadas recorren la base y el vapor del cráter sube y se lo lleva el viento (todo función de t y de la fase)",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie"
+ ],
+ "distancia_m": [
+  60,
+  3000
+ ],
+ "caja_m": [
+  3900,
+  2300,
+  620
+ ],
+ "publica": [
+  "volcan",
+  "cauce",
+  "carretera",
+  "salida",
+  "meta",
+  "frente",
+  "corredor",
+  "carro"
+ ],
+ "fases": [
+  "carrera"
+ ]
+}

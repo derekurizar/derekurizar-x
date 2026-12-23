@@ -1,0 +1,2162 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "terracota",
+  "fps": 30,
+  "duracion_s": 94.3667,
+  "protagonista": "mapa",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "EL MAPA DE · 6",
+        "texto": "Izabal: la tasa más alta de homicidios de mujeres",
+        "hasta": 10.7
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "9.2",
+        "rotulo": "tasa de homicidios de mujeres · Izabal",
+        "fuente": "Diálogos con datos de la PNC, 2025",
+        "t": 0.5667,
+        "hasta": 3.4667
+      },
+      {
+        "valor": "9.2",
+        "rotulo": "por cada cien mil mujeres · Izabal",
+        "fuente": "Diálogos con datos de la PNC, 2025",
+        "t": 5.0333,
+        "hasta": 8.9667
+      },
+      {
+        "valor": "4.1",
+        "rotulo": "el país entero · por cada cien mil",
+        "fuente": "Diálogos con datos de la PNC, 2025",
+        "t": 8.9667,
+        "hasta": 12.9667
+      },
+      {
+        "valor": "389",
+        "rotulo": "mujeres víctimas de homicidio · Guatemala, 2025",
+        "fuente": "Diálogos con datos de la PNC, 2025",
+        "t": 12.9667,
+        "hasta": 17.3333
+      },
+      {
+        "valor": "8.9",
+        "rotulo": "Escuintla · por cada cien mil",
+        "fuente": "Diálogos con datos de la PNC, 2025",
+        "t": 19.9,
+        "hasta": 23.0667
+      },
+      {
+        "valor": "8.7",
+        "rotulo": "Guatemala · por cada cien mil",
+        "fuente": "Diálogos con datos de la PNC, 2025",
+        "t": 23.0667,
+        "hasta": 25.9667
+      },
+      {
+        "valor": "0",
+        "rotulo": "mujeres víctimas de homicidio · Baja Verapaz",
+        "fuente": "Diálogos con datos de la PNC, 2025",
+        "t": 51.5333,
+        "hasta": 55.5667
+      },
+      {
+        "valor": "0.4",
+        "rotulo": "Totonicapán",
+        "fuente": "Diálogos con datos de la PNC, 2025",
+        "t": 55.5667,
+        "hasta": 57.9333
+      },
+      {
+        "valor": "0.8",
+        "rotulo": "Alta Verapaz",
+        "fuente": "Diálogos con datos de la PNC, 2025",
+        "t": 57.9333,
+        "hasta": 61.1333
+      },
+      {
+        "valor": "22",
+        "rotulo": "mujeres · Izabal",
+        "fuente": "Diálogos con datos de la PNC, 2025",
+        "t": 82.9,
+        "hasta": 84.9333
+      },
+      {
+        "valor": "+97.7 %",
+        "rotulo": "la tasa · en un año",
+        "fuente": "Diálogos con datos de la PNC, 2025",
+        "t": 84.9333,
+        "hasta": 87.8333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.126
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.169,
+        "end": 0.771
+      },
+      {
+        "text": "Izabal",
+        "start": 0.824,
+        "end": 1.256
+      },
+      {
+        "text": "tiene",
+        "start": 1.319,
+        "end": 1.499
+      },
+      {
+        "text": "la",
+        "start": 1.541,
+        "end": 1.615
+      },
+      {
+        "text": "tasa",
+        "start": 1.667,
+        "end": 1.985
+      },
+      {
+        "text": "más",
+        "start": 2.058,
+        "end": 2.312
+      },
+      {
+        "text": "alta",
+        "start": 2.395,
+        "end": 2.617
+      },
+      {
+        "text": "de",
+        "start": 2.66,
+        "end": 2.723
+      },
+      {
+        "text": "homicidios",
+        "start": 2.755,
+        "end": 3.398
+      },
+      {
+        "text": "de",
+        "start": 3.441,
+        "end": 3.483
+      },
+      {
+        "text": "mujeres.",
+        "start": 3.525,
+        "end": 4.148
+      },
+      {
+        "text": "Izabal",
+        "start": 4.447,
+        "end": 4.89
+      },
+      {
+        "text": "marca",
+        "start": 4.954,
+        "end": 5.217
+      },
+      {
+        "text": "9.2",
+        "start": 5.27,
+        "end": 6.115
+      },
+      {
+        "text": "por",
+        "start": 6.178,
+        "end": 6.295
+      },
+      {
+        "text": "cada",
+        "start": 6.347,
+        "end": 6.579
+      },
+      {
+        "text": "cien",
+        "start": 6.621,
+        "end": 6.854
+      },
+      {
+        "text": "mil",
+        "start": 6.927,
+        "end": 7.117
+      },
+      {
+        "text": "mujeres;",
+        "start": 7.17,
+        "end": 7.814
+      },
+      {
+        "text": "el",
+        "start": 8.067,
+        "end": 8.173
+      },
+      {
+        "text": "país",
+        "start": 8.225,
+        "end": 8.458
+      },
+      {
+        "text": "entero,",
+        "start": 8.521,
+        "end": 9.091
+      },
+      {
+        "text": "4.1.",
+        "start": 9.228,
+        "end": 10.41
+      },
+      {
+        "text": "En",
+        "start": 10.975,
+        "end": 11.101
+      },
+      {
+        "text": "2025,",
+        "start": 11.144,
+        "end": 12.146
+      },
+      {
+        "text": "la",
+        "start": 12.178,
+        "end": 12.241
+      },
+      {
+        "text": "Policía",
+        "start": 12.294,
+        "end": 12.674
+      },
+      {
+        "text": "registró",
+        "start": 12.737,
+        "end": 13.159
+      },
+      {
+        "text": "389",
+        "start": 13.202,
+        "end": 14.595
+      },
+      {
+        "text": "mujeres",
+        "start": 14.637,
+        "end": 15.123
+      },
+      {
+        "text": "víctimas",
+        "start": 15.313,
+        "end": 15.809
+      },
+      {
+        "text": "de",
+        "start": 15.862,
+        "end": 15.915
+      },
+      {
+        "text": "homicidio.",
+        "start": 15.945,
+        "end": 16.865
+      },
+      {
+        "text": "Detrás",
+        "start": 17.333,
+        "end": 17.702
+      },
+      {
+        "text": "de",
+        "start": 17.745,
+        "end": 17.798
+      },
+      {
+        "text": "Izabal",
+        "start": 17.851,
+        "end": 18.315
+      },
+      {
+        "text": "vienen",
+        "start": 18.389,
+        "end": 18.705
+      },
+      {
+        "text": "Escuintla,",
+        "start": 18.811,
+        "end": 19.676
+      },
+      {
+        "text": "con",
+        "start": 19.835,
+        "end": 20.035
+      },
+      {
+        "text": "8.9,",
+        "start": 20.141,
+        "end": 21.333
+      },
+      {
+        "text": "y",
+        "start": 21.523,
+        "end": 21.587
+      },
+      {
+        "text": "el",
+        "start": 21.629,
+        "end": 21.671
+      },
+      {
+        "text": "departamento",
+        "start": 21.724,
+        "end": 22.294
+      },
+      {
+        "text": "de",
+        "start": 22.336,
+        "end": 22.389
+      },
+      {
+        "text": "Guatemala,",
+        "start": 22.431,
+        "end": 23.001
+      },
+      {
+        "text": "con",
+        "start": 23.032,
+        "end": 23.222
+      },
+      {
+        "text": "8.7.",
+        "start": 23.307,
+        "end": 24.658
+      },
+      {
+        "text": "Les",
+        "start": 25.041,
+        "end": 25.189
+      },
+      {
+        "text": "siguen",
+        "start": 25.21,
+        "end": 25.559
+      },
+      {
+        "text": "Santa",
+        "start": 25.643,
+        "end": 25.991
+      },
+      {
+        "text": "Rosa,",
+        "start": 26.066,
+        "end": 26.657
+      },
+      {
+        "text": "Zacapa",
+        "start": 26.762,
+        "end": 27.321
+      },
+      {
+        "text": "y",
+        "start": 27.406,
+        "end": 27.459
+      },
+      {
+        "text": "Petén;",
+        "start": 27.543,
+        "end": 28.166
+      },
+      {
+        "text": "después,",
+        "start": 28.419,
+        "end": 29.042
+      },
+      {
+        "text": "Chiquimula,",
+        "start": 29.148,
+        "end": 30.002
+      },
+      {
+        "text": "El",
+        "start": 30.119,
+        "end": 30.245
+      },
+      {
+        "text": "Progreso",
+        "start": 30.298,
+        "end": 30.868
+      },
+      {
+        "text": "y",
+        "start": 31.058,
+        "end": 31.174
+      },
+      {
+        "text": "Suchitepéquez.",
+        "start": 31.279,
+        "end": 32.356
+      },
+      {
+        "text": "Varios",
+        "start": 32.832,
+        "end": 33.159
+      },
+      {
+        "text": "de",
+        "start": 33.201,
+        "end": 33.265
+      },
+      {
+        "text": "ellos",
+        "start": 33.328,
+        "end": 33.528
+      },
+      {
+        "text": "también",
+        "start": 33.571,
+        "end": 33.845
+      },
+      {
+        "text": "encabezan",
+        "start": 33.887,
+        "end": 34.373
+      },
+      {
+        "text": "los",
+        "start": 34.415,
+        "end": 34.51
+      },
+      {
+        "text": "homicidios",
+        "start": 34.563,
+        "end": 35.144
+      },
+      {
+        "text": "en",
+        "start": 35.207,
+        "end": 35.26
+      },
+      {
+        "text": "general.",
+        "start": 35.313,
+        "end": 35.872
+      },
+      {
+        "text": "En",
+        "start": 36.125,
+        "end": 36.263
+      },
+      {
+        "text": "2023,",
+        "start": 36.315,
+        "end": 37.413
+      },
+      {
+        "text": "según",
+        "start": 37.455,
+        "end": 37.866
+      },
+      {
+        "text": "InSight",
+        "start": 37.941,
+        "end": 38.384
+      },
+      {
+        "text": "Crime,",
+        "start": 38.447,
+        "end": 38.912
+      },
+      {
+        "text": "en",
+        "start": 39.102,
+        "end": 39.217
+      },
+      {
+        "text": "Escuintla,",
+        "start": 39.281,
+        "end": 40.009
+      },
+      {
+        "text": "Zacapa",
+        "start": 40.146,
+        "end": 40.653
+      },
+      {
+        "text": "e",
+        "start": 40.727,
+        "end": 40.78
+      },
+      {
+        "text": "Izabal",
+        "start": 40.833,
+        "end": 41.202
+      },
+      {
+        "text": "grupos",
+        "start": 41.255,
+        "end": 41.54
+      },
+      {
+        "text": "criminales",
+        "start": 41.582,
+        "end": 42.046
+      },
+      {
+        "text": "armados",
+        "start": 42.099,
+        "end": 42.574
+      },
+      {
+        "text": "se",
+        "start": 42.711,
+        "end": 42.827
+      },
+      {
+        "text": "disputaban",
+        "start": 42.87,
+        "end": 43.397
+      },
+      {
+        "text": "rutas",
+        "start": 43.482,
+        "end": 43.798
+      },
+      {
+        "text": "del",
+        "start": 43.83,
+        "end": 43.925
+      },
+      {
+        "text": "narcotráfico.",
+        "start": 43.978,
+        "end": 44.991
+      },
+      {
+        "text": "Al",
+        "start": 45.467,
+        "end": 45.709
+      },
+      {
+        "text": "otro",
+        "start": 45.762,
+        "end": 45.931
+      },
+      {
+        "text": "lado",
+        "start": 45.973,
+        "end": 46.163
+      },
+      {
+        "text": "del",
+        "start": 46.206,
+        "end": 46.311
+      },
+      {
+        "text": "mapa,",
+        "start": 46.364,
+        "end": 46.68
+      },
+      {
+        "text": "el",
+        "start": 46.723,
+        "end": 46.818
+      },
+      {
+        "text": "occidente",
+        "start": 46.881,
+        "end": 47.429
+      },
+      {
+        "text": "y",
+        "start": 47.472,
+        "end": 47.504
+      },
+      {
+        "text": "las",
+        "start": 47.567,
+        "end": 47.672
+      },
+      {
+        "text": "Verapaces",
+        "start": 47.715,
+        "end": 48.327
+      },
+      {
+        "text": "casi",
+        "start": 48.464,
+        "end": 48.77
+      },
+      {
+        "text": "no",
+        "start": 48.834,
+        "end": 48.929
+      },
+      {
+        "text": "se",
+        "start": 48.981,
+        "end": 49.055
+      },
+      {
+        "text": "encienden.",
+        "start": 49.077,
+        "end": 49.805
+      },
+      {
+        "text": "Baja",
+        "start": 50.153,
+        "end": 50.417
+      },
+      {
+        "text": "Verapaz",
+        "start": 50.449,
+        "end": 50.881
+      },
+      {
+        "text": "no",
+        "start": 50.987,
+        "end": 51.124
+      },
+      {
+        "text": "registró",
+        "start": 51.188,
+        "end": 51.694
+      },
+      {
+        "text": "ni",
+        "start": 51.799,
+        "end": 51.884
+      },
+      {
+        "text": "un",
+        "start": 51.958,
+        "end": 52.053
+      },
+      {
+        "text": "homicidio",
+        "start": 52.084,
+        "end": 52.633
+      },
+      {
+        "text": "de",
+        "start": 52.676,
+        "end": 52.729
+      },
+      {
+        "text": "mujeres",
+        "start": 52.77,
+        "end": 53.171
+      },
+      {
+        "text": "en",
+        "start": 53.235,
+        "end": 53.288
+      },
+      {
+        "text": "todo",
+        "start": 53.34,
+        "end": 53.551
+      },
+      {
+        "text": "el",
+        "start": 53.594,
+        "end": 53.657
+      },
+      {
+        "text": "año;",
+        "start": 53.699,
+        "end": 54.164
+      },
+      {
+        "text": "Totonicapán",
+        "start": 54.712,
+        "end": 55.399
+      },
+      {
+        "text": "marcó",
+        "start": 55.462,
+        "end": 55.737
+      },
+      {
+        "text": "0.4",
+        "start": 55.81,
+        "end": 56.855
+      },
+      {
+        "text": "y",
+        "start": 57.109,
+        "end": 57.171
+      },
+      {
+        "text": "Alta",
+        "start": 57.225,
+        "end": 57.404
+      },
+      {
+        "text": "Verapaz,",
+        "start": 57.436,
+        "end": 58.037
+      },
+      {
+        "text": "0.8.",
+        "start": 58.196,
+        "end": 59.472
+      },
+      {
+        "text": "Les",
+        "start": 60.041,
+        "end": 60.199
+      },
+      {
+        "text": "siguen",
+        "start": 60.221,
+        "end": 60.622
+      },
+      {
+        "text": "Huehuetenango,",
+        "start": 60.812,
+        "end": 61.678
+      },
+      {
+        "text": "Quiché",
+        "start": 61.73,
+        "end": 62.195
+      },
+      {
+        "text": "y",
+        "start": 62.279,
+        "end": 62.353
+      },
+      {
+        "text": "Sololá;",
+        "start": 62.459,
+        "end": 63.07
+      },
+      {
+        "text": "luego,",
+        "start": 63.366,
+        "end": 63.736
+      },
+      {
+        "text": "San",
+        "start": 63.789,
+        "end": 63.989
+      },
+      {
+        "text": "Marcos",
+        "start": 64.052,
+        "end": 64.453
+      },
+      {
+        "text": "y",
+        "start": 64.559,
+        "end": 64.601
+      },
+      {
+        "text": "Quetzaltenango.",
+        "start": 64.707,
+        "end": 65.962
+      },
+      {
+        "text": "Sololá,",
+        "start": 66.433,
+        "end": 67.045
+      },
+      {
+        "text": "Totonicapán,",
+        "start": 67.067,
+        "end": 68.08
+      },
+      {
+        "text": "Baja",
+        "start": 68.238,
+        "end": 68.576
+      },
+      {
+        "text": "Verapaz",
+        "start": 68.618,
+        "end": 69.114
+      },
+      {
+        "text": "y",
+        "start": 69.199,
+        "end": 69.231
+      },
+      {
+        "text": "Quiché",
+        "start": 69.336,
+        "end": 69.716
+      },
+      {
+        "text": "tienen,",
+        "start": 69.853,
+        "end": 70.339
+      },
+      {
+        "text": "históricamente,",
+        "start": 70.381,
+        "end": 71.521
+      },
+      {
+        "text": "pocos",
+        "start": 71.658,
+        "end": 71.985
+      },
+      {
+        "text": "homicidios.",
+        "start": 72.038,
+        "end": 72.798
+      },
+      {
+        "text": "En",
+        "start": 73.266,
+        "end": 73.381
+      },
+      {
+        "text": "2016,",
+        "start": 73.424,
+        "end": 74.49
+      },
+      {
+        "text": "autoridades",
+        "start": 74.596,
+        "end": 75.271
+      },
+      {
+        "text": "locales",
+        "start": 75.324,
+        "end": 75.757
+      },
+      {
+        "text": "lo",
+        "start": 75.799,
+        "end": 75.872
+      },
+      {
+        "text": "atribuían",
+        "start": 75.894,
+        "end": 76.421
+      },
+      {
+        "text": "a",
+        "start": 76.463,
+        "end": 76.485
+      },
+      {
+        "text": "que",
+        "start": 76.527,
+        "end": 76.601
+      },
+      {
+        "text": "sus",
+        "start": 76.643,
+        "end": 76.77
+      },
+      {
+        "text": "comunidades",
+        "start": 76.812,
+        "end": 77.435
+      },
+      {
+        "text": "se",
+        "start": 77.456,
+        "end": 77.519
+      },
+      {
+        "text": "organizaban",
+        "start": 77.561,
+        "end": 78.427
+      },
+      {
+        "text": "y a que la gente se comunicaba bien con la policía.",
+        "start": 78.748,
+        "end": 81.788
+      },
+      {
+        "text": "En",
+        "start": 82.233,
+        "end": 82.371
+      },
+      {
+        "text": "Izabal",
+        "start": 82.423,
+        "end": 82.814
+      },
+      {
+        "text": "fueron",
+        "start": 82.877,
+        "end": 83.099
+      },
+      {
+        "text": "22",
+        "start": 83.151,
+        "end": 83.648
+      },
+      {
+        "text": "mujeres,",
+        "start": 83.711,
+        "end": 84.228
+      },
+      {
+        "text": "y",
+        "start": 84.333,
+        "end": 84.408
+      },
+      {
+        "text": "su",
+        "start": 84.461,
+        "end": 84.555
+      },
+      {
+        "text": "tasa",
+        "start": 84.608,
+        "end": 84.841
+      },
+      {
+        "text": "subió",
+        "start": 84.882,
+        "end": 85.146
+      },
+      {
+        "text": "97.7 %.",
+        "start": 85.199,
+        "end": 87.781
+      },
+      {
+        "text": "¿Dónde",
+        "start": 88.077,
+        "end": 88.447
+      },
+      {
+        "text": "quedó",
+        "start": 88.5,
+        "end": 88.711
+      },
+      {
+        "text": "tu",
+        "start": 88.752,
+        "end": 88.816
+      },
+      {
+        "text": "departamento",
+        "start": 88.869,
+        "end": 89.481
+      },
+      {
+        "text": "en",
+        "start": 89.512,
+        "end": 89.555
+      },
+      {
+        "text": "el",
+        "start": 89.597,
+        "end": 89.65
+      },
+      {
+        "text": "mapa",
+        "start": 89.702,
+        "end": 89.935
+      },
+      {
+        "text": "de",
+        "start": 89.967,
+        "end": 90.02
+      },
+      {
+        "text": "homicidios",
+        "start": 90.041,
+        "end": 90.642
+      },
+      {
+        "text": "de",
+        "start": 90.684,
+        "end": 90.726
+      },
+      {
+        "text": "mujeres?",
+        "start": 90.769,
+        "end": 91.561
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        17.3333,
+        73.0333
+      ]
+    },
+    "seguir": {
+      "t": 47.2,
+      "dur": 3.0
+    },
+    "pie": "Fuente: Diálogos con datos de la PNC y proyecciones del INE · Límites: geoBoundaries · Relieve: Mapzen · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · ilustración",
+    "cierre": {
+      "t": 88.7667,
+      "frase": "¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ],
+      "velo": 0.4
+    }
+  },
+  "fecha": "2026-12-18",
+  "oficio": 6,
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "noche",
+      "mapa_razon": "Lo contado es el territorio: un dato por departamento que cubre el país entero, y solo desde arriba se ve que el oriente y el Pacífico arden mientras el occidente y las Verapaces quedan apagados.",
+      "sonido": "ninguno",
+      "protagonista": "mapa",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 8.7,
+            "gt02": 4.9,
+            "gt03": 1.4,
+            "gt04": 1.4,
+            "gt05": 8.9,
+            "gt06": 7.1,
+            "gt07": 1.1,
+            "gt08": 0.4,
+            "gt09": 1.2,
+            "gt10": 4.9,
+            "gt11": 3.9,
+            "gt12": 1.2,
+            "gt13": 0.9,
+            "gt14": 1.0,
+            "gt15": 0.0,
+            "gt16": 0.8,
+            "gt17": 6.3,
+            "gt18": 9.2,
+            "gt19": 6.9,
+            "gt20": 6.1,
+            "gt21": 4.5,
+            "gt22": 3.7
+          }
+        }
+      ],
+      "notas": "Pie: «Fuente: Diálogos con datos de la PNC y proyecciones del INE · Límites: geoBoundaries». Valores crudos de forma.json (RL2). Kicker «EL MAPA DE · 6». Los 8 de arriba son 9 por el empate de El Progreso y Suchitepéquez (4.9): se nombran los dos. Cámara cenital (elevación 70–89, 900–1100 km) para leer el país; se inclina (45–60) y baja a 250–450 km cuando Izabal se levanta. Ninguna ruta, flecha ni línea sobre el mapa: el hecho de InSight Crime no da trazados."
+    },
+    "plaza": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "horizonte": "montanas",
+      "semilla": 1218,
+      "tamano_m": 600,
+      "estilo": "contorno",
+      "sonido": "amb-pueblo",
+      "protagonista": "reunion",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "reunion",
+          "tipo": "reunioncomunitaria",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "asistentes": 24,
+          "policias": 2,
+          "patrulla": true,
+          "llegada": 0,
+          "personajes": true,
+          "montanas": true,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 0.6,
+          "radio_m": 140,
+          "semilla": 4
+        },
+        {
+          "id": "vecina-llega",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "desde": [
+            14,
+            -15
+          ],
+          "hacia": [
+            8.2,
+            -4.6
+          ],
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 73.2667,
+              "s": 0
+            },
+            {
+              "t": 80.9,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "nina",
+          "tipo": "actor",
+          "objeto": "nina",
+          "junto_a": "vecina-llega",
+          "lado_m": 0.9,
+          "pose": "caminar"
+        },
+        {
+          "id": "abuela",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "lugar": [
+            9.6,
+            -8.0
+          ],
+          "rumbo": 270,
+          "pose": "hablar"
+        },
+        {
+          "id": "vecino-charla",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "lugar": [
+            9.6,
+            -9.3
+          ],
+          "rumbo": 90,
+          "pose": "gesticular"
+        },
+        {
+          "id": "vendedora",
+          "tipo": "actor",
+          "objeto": "vendedora_mercado",
+          "desde": [
+            16.4,
+            -16
+          ],
+          "hacia": [
+            16.4,
+            4
+          ],
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 74.6,
+              "s": 0
+            },
+            {
+              "t": 80.9,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "gallina-1",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": [
+            11.2,
+            -11.0
+          ],
+          "rumbo": 90,
+          "pose": "comer"
+        },
+        {
+          "id": "gallina-2",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": [
+            11.9,
+            -10.3
+          ],
+          "rumbo": 300,
+          "pose": "caminar"
+        }
+      ],
+      "escena": {
+        "que_pasa": "una comunidad del altiplano organizada: los vecinos se reúnen con su comité frente al salón comunal y dos agentes de la policía llegan a conversar con ellos",
+        "quien": "vecinos y vecinas del pueblo, el comité en su mesa, una vecina que habla de pie y dos agentes de policía",
+        "con_que": "la mesa del comité, sillas en filas, el corredor del salón comunal, una patrulla estacionada en la calle",
+        "se_mueve": "la vecina habla y gesticula, los vecinos escuchan y asienten, los dos agentes caminan de la patrulla a la mesa y se quedan conversando con el comité; alrededor, una vecina llega con su niña por la plaza, dos vecinos conversan en la orilla, una vendedora pasa por la banqueta y dos gallinas picotean",
+        "sostiene": [
+          {
+            "que": "la comunidad organizada: vecinos y su comité de coordinación",
+            "hecho": "visual-plaza-h03"
+          },
+          {
+            "que": "los vecinos que conversan con los agentes de policía",
+            "hecho": "visual-plaza-h01"
+          },
+          {
+            "que": "agentes de la PNC sentados a conversar con líderes comunitarios, como práctica (no ubicada en el altiplano)",
+            "hecho": "visual-plaza-h02"
+          },
+          {
+            "que": "el salón comunal, la mesa del comité, las sillas y la patrulla",
+            "generico": true
+          },
+          {
+            "que": "los uniformes y la patrulla, sin insignias ni texto",
+            "generico": true
+          },
+          {
+            "que": "la ropa de los vecinos, sin traje de ningún pueblo",
+            "generico": true
+          },
+          {
+            "que": "los vecinos que llegan, conversan y pasan, y las gallinas (ropa genérica, sin traje de ningún pueblo)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "rz-h09 sostiene la razón (organización comunitaria y comunicación con la policía) pero no una reunión ni un pueblo concretos: la escena es un ejemplo genérico, en contorno y con el aviso «Esquema · ilustración»"
+      },
+      "notas": "Entra con fundido desde el mapa (no acercamiento: no es un punto real del mapa). Titular al entrar: «Una comunidad del altiplano · ilustración» (C3D16). Ningún traje de pueblo (P4: la escena no es un pueblo concreto). Personajes de la biblioteca de cerca (C3D22). Sin hora: contorno va siempre de día."
+    }
+  },
+  "tramos": [
+    {
+      "id": "mapa-1",
+      "mundo": "mapa",
+      "desde": 0.0,
+      "hasta": 73.0333,
+      "camara": [
+        {
+          "mira": [
+            -89.6,
+            16.6
+          ],
+          "azimut": 0,
+          "elevacion": 86,
+          "dist_km": 1000,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            -89.6,
+            16.6
+          ],
+          "azimut": 10,
+          "elevacion": 55,
+          "dist_km": 720,
+          "t": 4.1333
+        },
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 9.1
+        },
+        {
+          "mira": [
+            -90.3,
+            15.3
+          ],
+          "dist_km": 960,
+          "azimut": -6,
+          "elevacion": 76,
+          "t": 16.8667
+        },
+        {
+          "mira": "escuintla",
+          "dist_km": 870,
+          "azimut": 0,
+          "elevacion": 66,
+          "para": true,
+          "t": 18.8
+        },
+        {
+          "mira": [
+            -90.6,
+            14.1
+          ],
+          "dist_km": 870,
+          "azimut": 0,
+          "elevacion": 66,
+          "t": 24.6667
+        },
+        {
+          "mira": [
+            -90.2,
+            15.3
+          ],
+          "dist_km": 980,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 32.3667
+        },
+        {
+          "mira": [
+            -90.2,
+            15.2
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 72,
+          "t": 36.1333
+        },
+        {
+          "mira": [
+            -89.9,
+            15.0
+          ],
+          "dist_km": 570,
+          "azimut": 10,
+          "elevacion": 52,
+          "t": 45.0
+        },
+        {
+          "mira": [
+            -90.9,
+            15.3
+          ],
+          "dist_km": 760,
+          "azimut": 0,
+          "elevacion": 74,
+          "t": 47.5667
+        },
+        {
+          "mira": [
+            -90.8,
+            15.2
+          ],
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 70,
+          "t": 59.4667
+        },
+        {
+          "mira": [
+            -91.3,
+            15.1
+          ],
+          "dist_km": 620,
+          "azimut": 0,
+          "elevacion": 72,
+          "t": 65.9667
+        },
+        {
+          "mira": [
+            -90.9,
+            15.0
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 66,
+          "t": 72.8
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "peores": 1,
+          "km": 10,
+          "sfx": "grave"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dur": 3.0,
+          "orden": "peor-al-final",
+          "sfx": "whoosh",
+          "t": 4.4333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dur": 1.0,
+          "t": 10.9667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt18"
+          ],
+          "sfx": "tic",
+          "t": 17.3333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt18",
+            "gt05"
+          ],
+          "t": 18.8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01"
+          ],
+          "t": 21.6333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01",
+            "gt06"
+          ],
+          "t": 25.6333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01",
+            "gt06",
+            "gt19"
+          ],
+          "t": 26.7667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01",
+            "gt06",
+            "gt19",
+            "gt17"
+          ],
+          "t": 27.5333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01",
+            "gt06",
+            "gt19",
+            "gt17",
+            "gt20"
+          ],
+          "t": 29.1333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01",
+            "gt06",
+            "gt19",
+            "gt17",
+            "gt20",
+            "gt02"
+          ],
+          "t": 30.1333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01",
+            "gt06",
+            "gt19",
+            "gt17",
+            "gt20",
+            "gt02",
+            "gt10"
+          ],
+          "t": 31.2667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dur": 1.4,
+          "unidades": [
+            "gt01",
+            "gt05",
+            "gt17",
+            "gt20",
+            "gt18"
+          ],
+          "km": 7,
+          "sfx": "grave",
+          "t": 33.9
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dur": 0.8,
+          "t": 36.1333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt05",
+            "gt19",
+            "gt18"
+          ],
+          "t": 39.1
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dur": 1.4,
+          "unidades": [
+            "gt05",
+            "gt19",
+            "gt18"
+          ],
+          "km": 10,
+          "t": 41.2667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dur": 0.8,
+          "t": 45.4667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.2,
+          "mejores": 8,
+          "sfx": "apagon",
+          "t": 46.7333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt15"
+          ],
+          "sfx": "tic",
+          "t": 50.1667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt15",
+            "gt08"
+          ],
+          "t": 54.7
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt15",
+            "gt08",
+            "gt16"
+          ],
+          "t": 57.2333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt15",
+            "gt08",
+            "gt16",
+            "gt13"
+          ],
+          "t": 60.8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt15",
+            "gt08",
+            "gt16",
+            "gt13",
+            "gt14"
+          ],
+          "t": 61.7333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt15",
+            "gt08",
+            "gt16",
+            "gt13",
+            "gt14",
+            "gt07"
+          ],
+          "t": 62.4667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt15",
+            "gt08",
+            "gt16",
+            "gt13",
+            "gt14",
+            "gt07",
+            "gt12"
+          ],
+          "t": 63.8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt15",
+            "gt08",
+            "gt16",
+            "gt13",
+            "gt14",
+            "gt07",
+            "gt12",
+            "gt09"
+          ],
+          "t": 64.7
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt07",
+            "gt08",
+            "gt15",
+            "gt14"
+          ],
+          "orden": "juntos",
+          "sfx": "tic",
+          "t": 66.4333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "mapa.gt19",
+          "texto": "Zacapa",
+          "alto": 200,
+          "sub": "6.9",
+          "t": 26.5,
+          "hasta": 30.4
+        },
+        {
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "alto": 40,
+          "sub": "6.1",
+          "t": 28.9,
+          "hasta": 32.7667
+        },
+        {
+          "lugar": "mapa.gt02",
+          "texto": "El Progreso",
+          "alto": 110,
+          "sub": "4.9",
+          "t": 29.8667,
+          "hasta": 32.6
+        },
+        {
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "alto": 60,
+          "t": 38.8667,
+          "hasta": 45.4667
+        },
+        {
+          "lugar": "mapa.gt19",
+          "texto": "Zacapa",
+          "alto": 60,
+          "t": 39.9,
+          "hasta": 45.4667
+        },
+        {
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "alto": 60,
+          "t": 54.4667,
+          "hasta": 59.7667
+        },
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 150,
+          "sub": "0.9",
+          "t": 60.5667,
+          "hasta": 64.1333
+        },
+        {
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "alto": 40,
+          "sub": "1.1",
+          "t": 62.2,
+          "hasta": 66.3667
+        },
+        {
+          "lugar": "mapa.gt12",
+          "texto": "San Marcos",
+          "alto": 200,
+          "sub": "1.2",
+          "t": 63.5333,
+          "hasta": 66.4333
+        },
+        {
+          "lugar": "mapa.gt09",
+          "texto": "Quetzaltenango",
+          "alto": 120,
+          "sub": "1.2",
+          "t": 64.4667,
+          "hasta": 66.4333
+        },
+        {
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "alto": 60,
+          "t": 66.4333,
+          "hasta": 72.6
+        },
+        {
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "alto": 60,
+          "t": 66.8333,
+          "hasta": 72.6
+        }
+      ],
+      "anotaciones": [
+        {
+          "t": 0.0,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal",
+          "hasta": 4.3
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal",
+          "t": 4.3,
+          "hasta": 9.5
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal",
+          "t": 17.3333,
+          "hasta": 24.8667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt01",
+          "texto": "Guatemala",
+          "t": 21.3667,
+          "hasta": 24.8667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt05",
+          "texto": "Escuintla",
+          "t": 18.5667,
+          "hasta": 24.8667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt06",
+          "texto": "Santa Rosa",
+          "sub": "7.1",
+          "t": 25.4,
+          "hasta": 32.6
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt17",
+          "texto": "Petén",
+          "sub": "6.3",
+          "t": 27.3,
+          "hasta": 32.6
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt10",
+          "texto": "Suchitepéquez",
+          "sub": "4.9",
+          "t": 31.0333,
+          "hasta": 32.8333
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt17",
+          "texto": "Homicidios en general",
+          "sub": "CIEN con datos de la PNC",
+          "t": 33.6333,
+          "hasta": 37.8
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal",
+          "t": 39.9,
+          "hasta": 45.4667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt15",
+          "texto": "Baja Verapaz",
+          "t": 49.9,
+          "hasta": 59.7667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "t": 56.9667,
+          "hasta": 59.7667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt14",
+          "texto": "Quiché",
+          "sub": "1.0",
+          "t": 61.4667,
+          "hasta": 66.4333
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt15",
+          "texto": "Baja Verapaz",
+          "t": 68.0,
+          "hasta": 72.6
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt14",
+          "texto": "Quiché",
+          "t": 69.1,
+          "hasta": 72.6
+        }
+      ]
+    },
+    {
+      "id": "plaza-2",
+      "mundo": "plaza",
+      "desde": 73.0333,
+      "hasta": 82.2333,
+      "camara": [
+        {
+          "mira": [
+            2.0,
+            -1.0
+          ],
+          "dist_m": 20,
+          "azimut": 20,
+          "elevacion": 16,
+          "mira_lev_m": 1.8,
+          "t": 73.0333
+        },
+        {
+          "mira": [
+            -0.5,
+            0.0
+          ],
+          "dist_m": 19,
+          "azimut": 25,
+          "elevacion": 12,
+          "mira_lev_m": 1.2,
+          "t": 77.4667
+        },
+        {
+          "mira": [
+            -2.0,
+            1.5
+          ],
+          "dist_m": 15,
+          "azimut": 42,
+          "elevacion": 14,
+          "mira_lev_m": 0.8,
+          "t": 78.7333
+        },
+        {
+          "mira": [
+            -3.3,
+            1.3
+          ],
+          "dist_m": 8.5,
+          "azimut": 85,
+          "elevacion": 20,
+          "mira_lev_m": 0.0,
+          "t": 80.3667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "reunion",
+          "nombre": "llegada",
+          "de": 0,
+          "a": 0.6,
+          "dur": 5.0,
+          "t": 73.2667
+        },
+        {
+          "tipo": "fase",
+          "pieza": "reunion",
+          "nombre": "llegada",
+          "de": 0.6,
+          "a": 1,
+          "dur": 2.0,
+          "t": 78.7333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "reunion.asistentes",
+          "texto": "Una comunidad organizada",
+          "sub": "Esquema · ilustración",
+          "alto": 5,
+          "t": 73.4333,
+          "hasta": 77.8333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "reunion.comite",
+              "texto": "Comité"
+            },
+            {
+              "en": "reunion.asistentes",
+              "texto": "Vecinos",
+              "hacia": "arriba-der"
+            }
+          ],
+          "cada_s": 1.0,
+          "t": 76.4,
+          "hasta": 78.6
+        },
+        {
+          "tipo": "foco",
+          "sobre": "reunion.policias",
+          "radio_m": 6,
+          "fuerza": 0.45,
+          "t": 80.1333,
+          "hasta": 81.8
+        },
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": [
+                -2.95,
+                2.15
+              ],
+              "texto": "La policía"
+            }
+          ],
+          "cada_s": 0.6,
+          "t": 80.1333,
+          "hasta": 81.8
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "mapa-3",
+      "mundo": "mapa",
+      "desde": 82.2333,
+      "hasta": 94.3667,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 82.2333
+        },
+        {
+          "mira": "mapa.gt18",
+          "dist_km": 600,
+          "azimut": 4,
+          "elevacion": 66,
+          "t": 84.4667
+        },
+        {
+          "mira": [
+            -89.6,
+            15.6
+          ],
+          "azimut": 0,
+          "elevacion": 78,
+          "dist_km": 860,
+          "t": 91.5667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt18"
+          ],
+          "t": 82.2333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dur": 1.4,
+          "unidades": [
+            "gt18"
+          ],
+          "km": 10,
+          "sfx": "grave",
+          "t": 84.4667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dur": 1.2,
+          "sfx": "tic",
+          "orden": "juntos",
+          "t": 88.7667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "dur": 1.0,
+          "t": 89.5
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal",
+          "t": 82.6333,
+          "hasta": 89.1
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "mapa.gt18"
+          ],
+          "radio_m": 40000,
+          "periodo_s": 1.6,
+          "anillos": 2,
+          "t": 87.8333,
+          "hasta": 94.3667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

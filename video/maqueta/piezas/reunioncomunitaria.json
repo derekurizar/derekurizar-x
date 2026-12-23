@@ -1,0 +1,152 @@
+{
+ "tipo": "reunioncomunitaria",
+ "clase": "pieza",
+ "cuando": "comunidad que se organiza (ilustrativo): salón comunal y plaza, mesa del comité, vecinos en sillas, una vecina habla y dos agentes llegan a conversar",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el origen de la escena, en la plaza (un lugar del mundo, o [x, y] en metros en un esquema). El salón queda en u −17 a −7.5 con su corredor hasta −0.8; las sillas desde u = 2.7; la calle de la patrulla en u 15.7–21.7; casas hasta u = 32 y v ±40; montañas a 175–325 m. Va mejor en una receta llana sin `ambiente` en 45 m a la redonda"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira el salón (grados; 0 = este, 90 = norte): el salón en −u, la plaza y la calle en +u; la patrulla queda a la izquierda (+v). Toda la reunión con el salón al fondo: mira «<id>.centro», azimut = rumbo + 118 ± 20, elevación 12–22°, dist 28–45; la mesa y la oradora: mira «<id>.mesa», azimut = rumbo + 100 ± 25, elevación 10–18°, dist 10–18; los agentes en la mesa: mira «<id>.policias»"
+  },
+  "asistentes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    10,
+    40
+   ],
+   "defecto": 24,
+   "descripcion": "cuántos vecinos escuchan (ilustrativo: no cuenta a nadie ni se rotula): ≈ 80 % sentados en filas de 8 (pasillo al centro, algunas sillas vacías), el resto de pie atrás, más la vecina que habla"
+  },
+  "policias": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "cuántos agentes (objeto `policia`, genérico, sin insignia) van de la patrulla a la mesa, de dos en dos (ilustrativo: el número no está verificado)"
+  },
+  "patrulla": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la patrulla pick-up genérica estacionada en la calle de enfrente (sin insignias, letras ni colores de institución; la barra de luces apagada; los faros encendidos de noche)"
+  },
+  "llegada": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase llegada cuando ningún evento la nombra (0 = los agentes de pie junto a la patrulla; 0.5 ≈ cruzando la plaza por la orilla; 1 = junto a la mesa, conversando con el comité). Con un evento `fase` (pieza: <id>, nombre: llegada, de, a) caminan; la fase manda"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true = los vecinos y el comité con personajes genéricos de la biblioteca (vecina_urbana, vecino_urbano, mujer; ningún traje de un pueblo); false = `persona`"
+  },
+  "montanas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las montañas genéricas alrededor, a lo lejos (dos cordilleras en anillo); false si el mundo ya trae su horizonte"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: casas, sillas, quién se sienta dónde y qué personaje es"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente",
+  "animar"
+ ],
+ "usa": [
+  "persona",
+  "vecina_urbana",
+  "vecino_urbano",
+  "mujer",
+  "policia",
+  "perro"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "centro",
+  "azimut": 118,
+  "elevacion": 15,
+  "dist": 34
+ },
+ "ejemplo": {
+  "id": "reunion",
+  "tipo": "reunioncomunitaria",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "asistentes": 24,
+  "policias": 2,
+  "patrulla": true,
+  "llegada": 0.55,
+  "personajes": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el salón comunal genérico: muros de adobe encalado con zócalo y desconchados que dejan ver el adobe, puerta abierta con su marco, ventanas con barrotes y contraventanas, un tablero de avisos con papeles sin letras y bancas",
+  "el corredor: piso de ladrillo de barro con juntas alzado sobre la plaza, orilla de piedra, tres gradas, pilares de madera sobre basas de piedra con zapatas y viga, alfardas bajo el techo de teja a dos aguas y dos focos colgados",
+  "la mesa del comité con mantel (el acento), papeles, cuaderno, jarra y vasos; tres sentados detrás, uno escribe",
+  "las sillas de madera en filas (8 por fila, pasillo al centro) con los vecinos que escuchan, unos de pie atrás y la vecina que habla de pie junto a la primera fila",
+  "la patrulla pick-up genérica (sin insignias ni texto) en la calle y los agentes (`policia`) que caminan de ella a la mesa",
+  "la plaza de tierra con andadores de losa, bordillo, calles empedradas con banquetas, árboles en su arriate y faroles",
+  "casas bajas de teja a dos aguas en tres lados, con zócalo, puerta y ventanas con marco; dos con chimenea y humo",
+  "dos perros (uno echado junto a la grada, otro que ronda la plaza), vecinos que pasan por la banqueta y montañas a lo lejos",
+  "de noche: ventanas, la puerta del salón, los focos del corredor, los faroles y los faros de la patrulla encendidos"
+ ],
+ "animado": "fase llegada (la escribe el evento `fase`): los agentes dejan la patrulla, caminan por la orilla de la plaza, suben la grada y se quedan de pie junto a la mesa mirando al comité; siempre: la vecina gesticula al hablar, una del comité escribe, los sentados respiran y miran alrededor, dos de pie cuchichean, un perro ronda, dos vecinos pasan por la banqueta, las copas de los árboles se mecen y las chimeneas echan humo",
+ "gente": true,
+ "distancia_m": [
+  8,
+  90
+ ],
+ "caja_m": [
+  52,
+  84,
+  7
+ ],
+ "poses": [
+  "sentado",
+  "sentado_escribir",
+  "gesticular",
+  "hablar",
+  "de_pie",
+  "caminar",
+  "echado"
+ ]
+}

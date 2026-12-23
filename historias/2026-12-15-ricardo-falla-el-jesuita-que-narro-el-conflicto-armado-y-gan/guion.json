@@ -1,0 +1,385 @@
+{
+ "id": "2026-12-15-ricardo-falla-el-jesuita-que-narro-el-conflicto-armado-y-gan",
+ "tipo": "historia",
+ "slug": "ricardo-falla-el-jesuita-que-narro-el-conflicto-armado-y-gan",
+ "tema": "Ricardo Falla, el jesuita que narró el conflicto armado y gana el Premio Asturias",
+ "fecha": "2026-12-15",
+ "pregunta": "¿Qué escribió Ricardo Falla en la selva del Ixcán que hoy le vale el premio más alto de las letras de Guatemala?",
+ "arco": "biografía de un testigo: del aula a la selva y de la selva al premio",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "1983",
+   "titulo": "Entrar al Ixcán",
+   "escena": 6
+  },
+  {
+   "numero": 3,
+   "anio": "1992",
+   "titulo": "Lo que quedó escrito",
+   "escena": 12
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "En Guatemala, un jesuita ganó el Premio Asturias. Es Ricardo Falla. ¿Qué anotó este cura en la selva para ganarlo? Es el Premio Nacional de Literatura Miguel Ángel Asturias, y lo otorga el Ministerio de Cultura y Deportes. Nació en 1932, en la capital. En 1951 entró a la Compañía de Jesús, la orden religiosa de los jesuitas. Años después, en 1967, se fue a Texas a estudiar antropología. Quince años después, en 1982, fue a Chiapas a oír a los refugiados. Allí, en La Gloria, Mateo Ramos Paiz, un sobreviviente, le contó la masacre de la finca San Francisco, en Nentón. Falla lo recordó así: Al terminar aquel día sentí como si me hubieran empapado con una cubeta llena de sangre."
+  },
+  {
+   "acto": 2,
+   "texto": "En septiembre de 1983 logró entrar al Ixcán, en Quiché. Allí acompañó a las Comunidades de Población en Resistencia, aldeas que huyeron a la selva. Falla dijo a qué iba: Yo llevaba dos fines, uno de acompañamiento pastoral y otro de investigación. Su nombre en la selva fue otro: Marcos. Para escribir cargaba poco, y Falla dijo por qué: Nunca llevé grabadora porque las pilas pesan y se acaban. Por eso llenó 5 cuadernos a mano. Pero lo que escribía no iba a quedar solo en sus manos. El Ejército, la fuerza armada del Estado, encontró el buzón donde guardaba sus materiales, cuenta Falla, y empezó a decir que era guerrillero. Lo que anotaba eran relatos como el de Cuarto Pueblo, una aldea del Ixcán, donde, cuenta Falla, mataron a trescientas y tantas personas. Y recuerda: la gente escupía, hablaba y hablaba, porque necesitaban platicar y sacar el sufrimiento que acababan de pasar."
+  },
+  {
+   "acto": 3,
+   "texto": "De lo que anotó nació «Masacres de la selva», que en 1992 publicó la Editorial Universitaria de San Carlos: las masacres del Ixcán contadas por quienes las sobrevivieron. En cambio, dos libros que escribió a mediados de los ochenta tardaron 30 años en salir. Por lo que escribió, este diciembre de 2026 el jurado del Ministerio de Cultura le dio el premio, porque su obra entrelaza narrativa testimonial, historia y reflexión filosófica para rescatar las voces de comunidades que sobrevivieron al conflicto armado interno. Falla llenó cuadernos en la selva y los volvió libros. Hoy, los guatemaltecos leen en ellos las voces de los sobrevivientes."
+  }
+ ],
+ "hilos": [
+  {
+   "id": "h1",
+   "escena": 7
+  },
+  {
+   "id": "h2",
+   "escena": 9
+  },
+  {
+   "id": "h3",
+   "escena": 11
+  },
+  {
+   "id": "h4",
+   "fuera": "ninguna fuente da la causa de la demora"
+  },
+  {
+   "id": "h5",
+   "fuera": "sin fuente que lo vincule a un informe o tribunal"
+  },
+  {
+   "id": "h6",
+   "escena": 14
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7,
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12,
+   13,
+   14
+  ]
+ ],
+ "paleta": "jade",
+ "musica": "corrupcion-desenlace",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 1194,
+ "duracion_s": 160.5,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 3,
+   "claridad": 3,
+   "flujo": 3,
+   "precision": 4,
+   "cierre": 4,
+   "recompensa": 3
+  }
+ },
+ "gancho": {
+  "familia": "resultado",
+  "visual": "foto",
+  "pantalla": "Falla gana el Asturias",
+  "linea": "Un jesuita ganó el Premio Asturias",
+  "id": "g1",
+  "elegido_por": "usuario",
+  "recomendado": "g1"
+ },
+ "promesa": {
+  "texto": "¿Qué anotó este cura en la selva para ganarlo?",
+  "forma": "pregunta",
+  "en": 2,
+  "pago": 12,
+  "revela": 2,
+  "pregunta": "¿Qué anotó Falla en la selva?"
+ },
+ "bisagra": {
+  "texto": "Pero lo que escribía no iba a quedar solo en sus manos.",
+  "forma": "presagio",
+  "en": 9,
+  "pago": 10
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "En Guatemala, un jesuita ganó el Premio Asturias. Es Ricardo Falla.",
+   "voz": "En Guatemala, un jesuita ganó el Premio Asturias. Es Ricardo Falla.",
+   "dur": 5.395,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "foto",
+   "pantalla": "¿Qué anotó este cura en la selva para ganarlo? Es el Premio Nacional de Literatura Miguel Ángel Asturias, y lo otorga el Ministerio de Cultura y Deportes.",
+   "voz": "¿Qué anotó este cura en la selva para ganarlo? Es el Premio Nacional de Literatura Miguel Ángel Asturias, y lo otorga el Ministerio de Cultura y Deportes.",
+   "dur": 9.495,
+   "hechos": [
+    "obra-h01"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: AlbertRA · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "explica",
+   "pantalla": "Nació en 1932, en la capital. En 1951 entró a la Compañía de Jesús, la orden religiosa de los jesuitas. Años después, en 1967, se fue a Texas a estudiar antropología.",
+   "voz": "Nació en mil novecientos treinta y dos, en la capital. En mil novecientos cincuenta y uno entró a la Compañía de Jesús, la orden religiosa de los jesuitas. Años después, en mil novecientos sesenta y siete, se fue a Texas a estudiar antropología.",
+   "dur": 16.368,
+   "hechos": [
+    "ori-h01",
+    "ori-h02",
+    "ori-h03"
+   ],
+   "fotos": [],
+   "animacion": "cronologia",
+   "mecanismo": "cronologia"
+  },
+  {
+   "n": 4,
+   "tipo": "golpe",
+   "pantalla": "Quince años después, en 1982, fue a Chiapas a oír a los refugiados.",
+   "voz": "Quince años después, en mil novecientos ochenta y dos, fue a Chiapas a oír a los refugiados.",
+   "dur": 6.029,
+   "hechos": [
+    "ori-h07"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "cita",
+   "pantalla": "Allí, en La Gloria, Mateo Ramos Paiz, un sobreviviente, le contó la masacre de la finca San Francisco, en Nentón. Falla lo recordó así: Al terminar aquel día sentí como si me hubieran empapado con una cubeta llena de sangre.",
+   "voz": "Allí, en La Gloria, Mateo Ramos Paiz, un sobreviviente, le contó la masacre de la finca San Francisco, en Nentón. Falla lo recordó así: Al terminar aquel día sentí como si me hubieran empapado con una cubeta llena de sangre.",
+   "dur": 15.921,
+   "hechos": [
+    "ori-h08"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "foto",
+   "pantalla": "En septiembre de 1983 logró entrar al Ixcán, en Quiché. Allí acompañó a las Comunidades de Población en Resistencia, aldeas que huyeron a la selva.",
+   "voz": "En septiembre de mil novecientos ochenta y tres logró entrar al Ixcán, en Quiché. Allí acompañó a las Comunidades de Población en Resistencia, aldeas que huyeron a la selva.",
+   "dur": 11.378,
+   "hechos": [
+    "selva-h03",
+    "obra-h05"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: AlbertRA · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "cita",
+   "pantalla": "Falla dijo a qué iba: Yo llevaba dos fines, uno de acompañamiento pastoral y otro de investigación.",
+   "voz": "Falla dijo a qué iba: Yo llevaba dos fines, uno de acompañamiento pastoral y otro de investigación.",
+   "dur": 7.557,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "golpe",
+   "pantalla": "Su nombre en la selva fue otro: Marcos.",
+   "voz": "Su nombre en la selva fue otro: Marcos.",
+   "dur": 4.44,
+   "hechos": [
+    "selva-h20"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "cita",
+   "pantalla": "Para escribir cargaba poco, y Falla dijo por qué: Nunca llevé grabadora porque las pilas pesan y se acaban. Por eso llenó 5 cuadernos a mano. Pero lo que escribía no iba a quedar solo en sus manos.",
+   "voz": "Para escribir cargaba poco, y Falla dijo por qué: Nunca llevé grabadora porque las pilas pesan y se acaban. Por eso llenó cinco cuadernos a mano. Pero lo que escribía no iba a quedar solo en sus manos.",
+   "dur": 14.45,
+   "hechos": [
+    "selva-h06"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "foto",
+   "pantalla": "El Ejército, la fuerza armada del Estado, encontró el buzón donde guardaba sus materiales, cuenta Falla, y empezó a decir que era guerrillero.",
+   "voz": "El Ejército, la fuerza armada del Estado, encontró el buzón donde guardaba sus materiales, cuenta Falla, y empezó a decir que era guerrillero.",
+   "dur": 8.72,
+   "hechos": [
+    "selva-h16"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: AlbertRA · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "cita",
+   "pantalla": "Lo que anotaba eran relatos como el de Cuarto Pueblo, una aldea del Ixcán, donde, cuenta Falla, mataron a trescientas y tantas personas. Y recuerda: la gente escupía, hablaba y hablaba, porque necesitaban platicar y sacar el sufrimiento que acababan de pasar.",
+   "voz": "Lo que anotaba eran relatos como el de Cuarto Pueblo, una aldea del Ixcán, donde, cuenta Falla, mataron a trescientas y tantas personas. Y recuerda: la gente escupía, hablaba y hablaba, porque necesitaban platicar y sacar el sufrimiento que acababan de pasar.",
+   "dur": 17.868,
+   "hechos": [
+    "selva-h08",
+    "selva-h09"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "foto",
+   "pantalla": "De lo que anotó nació «Masacres de la selva», que en 1992 publicó la Editorial Universitaria de San Carlos: las masacres del Ixcán contadas por quienes las sobrevivieron.",
+   "voz": "De lo que anotó nació «Masacres de la selva», que en mil novecientos noventa y dos publicó la Editorial Universitaria de San Carlos: las masacres del Ixcán contadas por quienes las sobrevivieron.",
+   "dur": 12.334,
+   "hechos": [
+    "obra-h03",
+    "ori-h12"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 13,
+   "tipo": "golpe",
+   "pantalla": "En cambio, dos libros que escribió a mediados de los ochenta tardaron 30 años en salir.",
+   "voz": "En cambio, dos libros que escribió a mediados de los ochenta tardaron treinta años en salir.",
+   "dur": 6.205,
+   "hechos": [
+    "obra-h07"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 14,
+   "tipo": "cita",
+   "pantalla": "Por lo que escribió, este diciembre de 2026 el jurado del Ministerio de Cultura le dio el premio, porque su obra entrelaza narrativa testimonial, historia y reflexión filosófica para rescatar las voces de comunidades que sobrevivieron al conflicto armado interno.",
+   "voz": "Por lo que escribió, este diciembre de dos mil veintiséis el jurado del Ministerio de Cultura le dio el premio, porque su obra entrelaza narrativa testimonial, historia y reflexión filosófica para rescatar las voces de comunidades que sobrevivieron al conflicto armado interno.",
+   "dur": 17.646,
+   "hechos": [
+    "obra-h02",
+    "ori-h20"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 15,
+   "tipo": "cierre",
+   "pantalla": "Falla llenó cuadernos en la selva y los volvió libros. Hoy, los guatemaltecos leen en ellos las voces de los sobrevivientes.",
+   "voz": "Falla llenó cuadernos en la selva y los volvió libros. Hoy, los guatemaltecos leen en ellos las voces de los sobrevivientes.",
+   "dur": 10.318,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que dejó",
+  "resumen": [
+   "Falla llenó cuadernos en la selva",
+   "y los volvió libros"
+  ],
+  "texto": "Falla llenó cuadernos en la selva y los volvió libros. Hoy, los guatemaltecos leen en ellos las voces de los sobrevivientes.",
+  "tipo": "remate",
+  "forma": "legado",
+  "final": "Hoy, los guatemaltecos leen en ellos las voces de los sobrevivientes.",
+  "consecuencia": {
+   "quien": "guatemaltecos",
+   "verbo": "leen"
+  },
+  "id": "c1",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Ricardo Falla, jesuita y antropólogo, ganó el Premio Nacional de Literatura Miguel Ángel Asturias 2026. En la selva del Ixcán anotó a mano lo que contaban los sobrevivientes de las masacres, y en 1992 lo publicó en «Masacres de la selva». #Guatemala #RicardoFalla #historia",
+  "instagram": "Ricardo Falla: el jesuita que llenó cuadernos en la selva del Ixcán y hoy gana el Premio Nacional de Literatura Miguel Ángel Asturias 2026. Sus libros recogen las voces de quienes sobrevivieron a las masacres. #Guatemala #RicardoFalla #historia",
+  "facebook": "Ricardo Falla, sacerdote jesuita y antropólogo, recibe el Premio Nacional de Literatura Miguel Ángel Asturias 2026. Acompañó a las Comunidades de Población en Resistencia en el Ixcán, anotó a mano los relatos de los sobrevivientes y en 1992 publicó «Masacres de la selva». Fuentes en el primer comentario.",
+  "shorts": "Ricardo Falla, el jesuita que ganó el Premio Asturias #Shorts\nDe los cuadernos de la selva del Ixcán a «Masacres de la selva». #Guatemala"
+ }
+}

@@ -1,0 +1,2083 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "atitlan",
+  "fps": 30,
+  "duracion_s": 74.6333,
+  "protagonista": "ladera",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "CORREDOR VERDE · MIXCO",
+        "texto": "¿Por qué cortan en gradas la ladera junto a MegaFrater?",
+        "hasta": 11.1
+      },
+      {
+        "t": 49.3333,
+        "kicker": "ZONA 11 · ANILLO PERIFÉRICO",
+        "texto": "Campos del Cejusa",
+        "hasta": 62.7333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "20",
+        "rotulo": "de diciembre · domingo",
+        "t": 7.3,
+        "hasta": 11.1
+      },
+      {
+        "valor": "50",
+        "rotulo": "metros, el puente curvo (plan)",
+        "fuente": "Prensa Libre",
+        "t": 35.7,
+        "hasta": 38.3
+      },
+      {
+        "valor": "460",
+        "rotulo": "metros de largo",
+        "t": 54.0667,
+        "hasta": 56.9333
+      },
+      {
+        "valor": "26",
+        "rotulo": "metros de ancho",
+        "fuente": "Prensa Libre",
+        "t": 56.9333,
+        "hasta": 59.5667
+      },
+      {
+        "valor": "4",
+        "rotulo": "carriles y otro para motos",
+        "t": 59.5667,
+        "hasta": 62.7333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "¿Por",
+        "start": 0.0,
+        "end": 0.159
+      },
+      {
+        "text": "qué",
+        "start": 0.212,
+        "end": 0.37
+      },
+      {
+        "text": "cortan",
+        "start": 0.424,
+        "end": 0.741
+      },
+      {
+        "text": "en",
+        "start": 0.794,
+        "end": 0.9
+      },
+      {
+        "text": "gradas",
+        "start": 0.953,
+        "end": 1.27
+      },
+      {
+        "text": "esta",
+        "start": 1.323,
+        "end": 1.535
+      },
+      {
+        "text": "ladera",
+        "start": 1.587,
+        "end": 1.905
+      },
+      {
+        "text": "de",
+        "start": 1.958,
+        "end": 2.064
+      },
+      {
+        "text": "Guatemala",
+        "start": 2.116,
+        "end": 2.593
+      },
+      {
+        "text": "junto",
+        "start": 2.646,
+        "end": 2.911
+      },
+      {
+        "text": "a",
+        "start": 2.964,
+        "end": 3.016
+      },
+      {
+        "text": "MegaFrater?",
+        "start": 3.069,
+        "end": 3.705
+      },
+      {
+        "text": "Arriba",
+        "start": 4.467,
+        "end": 4.816
+      },
+      {
+        "text": "se",
+        "start": 4.874,
+        "end": 4.991
+      },
+      {
+        "text": "abre",
+        "start": 5.049,
+        "end": 5.282
+      },
+      {
+        "text": "la",
+        "start": 5.34,
+        "end": 5.457
+      },
+      {
+        "text": "tierra;",
+        "start": 5.515,
+        "end": 5.981
+      },
+      {
+        "text": "abajo,",
+        "start": 6.577,
+        "end": 6.939
+      },
+      {
+        "text": "el",
+        "start": 6.989,
+        "end": 7.093
+      },
+      {
+        "text": "domingo",
+        "start": 7.145,
+        "end": 7.506
+      },
+      {
+        "text": "20",
+        "start": 7.558,
+        "end": 7.868
+      },
+      {
+        "text": "de",
+        "start": 7.919,
+        "end": 8.022
+      },
+      {
+        "text": "diciembre,",
+        "start": 8.074,
+        "end": 8.641
+      },
+      {
+        "text": "se",
+        "start": 8.693,
+        "end": 8.796
+      },
+      {
+        "text": "trabó",
+        "start": 8.848,
+        "end": 9.106
+      },
+      {
+        "text": "la",
+        "start": 9.158,
+        "end": 9.26
+      },
+      {
+        "text": "ruta",
+        "start": 9.312,
+        "end": 9.519
+      },
+      {
+        "text": "a",
+        "start": 9.57,
+        "end": 9.622
+      },
+      {
+        "text": "Ciudad",
+        "start": 9.674,
+        "end": 9.983
+      },
+      {
+        "text": "San",
+        "start": 10.035,
+        "end": 10.189
+      },
+      {
+        "text": "Cristóbal.",
+        "start": 10.241,
+        "end": 10.809
+      },
+      {
+        "text": "El",
+        "start": 11.401,
+        "end": 11.515
+      },
+      {
+        "text": "paso",
+        "start": 11.574,
+        "end": 11.804
+      },
+      {
+        "text": "se",
+        "start": 11.862,
+        "end": 11.977
+      },
+      {
+        "text": "cortaba",
+        "start": 12.035,
+        "end": 12.438
+      },
+      {
+        "text": "unos",
+        "start": 12.495,
+        "end": 12.726
+      },
+      {
+        "text": "minutos",
+        "start": 12.785,
+        "end": 13.187
+      },
+      {
+        "text": "y",
+        "start": 13.245,
+        "end": 13.303
+      },
+      {
+        "text": "luego",
+        "start": 13.361,
+        "end": 13.649
+      },
+      {
+        "text": "se",
+        "start": 13.706,
+        "end": 13.822
+      },
+      {
+        "text": "abría,",
+        "start": 13.879,
+        "end": 14.283
+      },
+      {
+        "text": "y",
+        "start": 14.341,
+        "end": 14.398
+      },
+      {
+        "text": "detrás",
+        "start": 14.456,
+        "end": 14.802
+      },
+      {
+        "text": "crecían",
+        "start": 14.859,
+        "end": 15.263
+      },
+      {
+        "text": "las",
+        "start": 15.321,
+        "end": 15.494
+      },
+      {
+        "text": "filas.",
+        "start": 15.551,
+        "end": 15.955
+      },
+      {
+        "text": "Se",
+        "start": 16.781,
+        "end": 16.884
+      },
+      {
+        "text": "habilitó",
+        "start": 16.935,
+        "end": 17.348
+      },
+      {
+        "text": "un",
+        "start": 17.399,
+        "end": 17.503
+      },
+      {
+        "text": "carril",
+        "start": 17.555,
+        "end": 17.864
+      },
+      {
+        "text": "reversible",
+        "start": 17.915,
+        "end": 18.431
+      },
+      {
+        "text": "junto",
+        "start": 18.483,
+        "end": 18.74
+      },
+      {
+        "text": "al",
+        "start": 18.792,
+        "end": 18.895
+      },
+      {
+        "text": "muro",
+        "start": 18.946,
+        "end": 19.153
+      },
+      {
+        "text": "del",
+        "start": 19.205,
+        "end": 19.359
+      },
+      {
+        "text": "estacionamiento.",
+        "start": 19.411,
+        "end": 20.287
+      },
+      {
+        "text": "Las",
+        "start": 21.032,
+        "end": 21.17
+      },
+      {
+        "text": "máquinas",
+        "start": 21.216,
+        "end": 21.583
+      },
+      {
+        "text": "trabajan",
+        "start": 21.629,
+        "end": 21.996
+      },
+      {
+        "text": "aquí",
+        "start": 22.042,
+        "end": 22.225
+      },
+      {
+        "text": "desde",
+        "start": 22.271,
+        "end": 22.5
+      },
+      {
+        "text": "principios",
+        "start": 22.547,
+        "end": 23.005
+      },
+      {
+        "text": "de",
+        "start": 23.051,
+        "end": 23.143
+      },
+      {
+        "text": "noviembre:",
+        "start": 23.189,
+        "end": 23.693
+      },
+      {
+        "text": "retiran",
+        "start": 24.006,
+        "end": 24.369
+      },
+      {
+        "text": "tierra",
+        "start": 24.422,
+        "end": 24.734
+      },
+      {
+        "text": "y",
+        "start": 24.786,
+        "end": 24.838
+      },
+      {
+        "text": "dejan",
+        "start": 24.89,
+        "end": 25.15
+      },
+      {
+        "text": "la",
+        "start": 25.202,
+        "end": 25.306
+      },
+      {
+        "text": "ladera",
+        "start": 25.358,
+        "end": 25.67
+      },
+      {
+        "text": "en",
+        "start": 25.722,
+        "end": 25.826
+      },
+      {
+        "text": "taludes.",
+        "start": 25.879,
+        "end": 26.347
+      },
+      {
+        "text": "Por",
+        "start": 26.971,
+        "end": 27.138
+      },
+      {
+        "text": "el",
+        "start": 27.193,
+        "end": 27.304
+      },
+      {
+        "text": "polvo,",
+        "start": 27.359,
+        "end": 27.748
+      },
+      {
+        "text": "piden",
+        "start": 27.803,
+        "end": 28.08
+      },
+      {
+        "text": "no",
+        "start": 28.135,
+        "end": 28.246
+      },
+      {
+        "text": "bajar",
+        "start": 28.301,
+        "end": 28.579
+      },
+      {
+        "text": "los",
+        "start": 28.634,
+        "end": 28.8
+      },
+      {
+        "text": "vidrios",
+        "start": 28.856,
+        "end": 29.244
+      },
+      {
+        "text": "y",
+        "start": 29.299,
+        "end": 29.355
+      },
+      {
+        "text": "moderar",
+        "start": 29.41,
+        "end": 29.798
+      },
+      {
+        "text": "la",
+        "start": 29.853,
+        "end": 29.964
+      },
+      {
+        "text": "velocidad.",
+        "start": 30.019,
+        "end": 30.629
+      },
+      {
+        "text": "Por",
+        "start": 31.251,
+        "end": 31.404
+      },
+      {
+        "text": "aquí",
+        "start": 31.455,
+        "end": 31.658
+      },
+      {
+        "text": "entrarán",
+        "start": 31.709,
+        "end": 32.115
+      },
+      {
+        "text": "los",
+        "start": 32.166,
+        "end": 32.319
+      },
+      {
+        "text": "conductores:",
+        "start": 32.37,
+        "end": 33.03
+      },
+      {
+        "text": "un",
+        "start": 33.521,
+        "end": 33.636
+      },
+      {
+        "text": "paso",
+        "start": 33.693,
+        "end": 33.923
+      },
+      {
+        "text": "a",
+        "start": 33.981,
+        "end": 34.039
+      },
+      {
+        "text": "desnivel",
+        "start": 34.096,
+        "end": 34.557
+      },
+      {
+        "text": "con",
+        "start": 34.614,
+        "end": 34.787
+      },
+      {
+        "text": "un",
+        "start": 34.845,
+        "end": 34.96
+      },
+      {
+        "text": "puente",
+        "start": 35.018,
+        "end": 35.363
+      },
+      {
+        "text": "curvo",
+        "start": 35.421,
+        "end": 35.709
+      },
+      {
+        "text": "de",
+        "start": 35.766,
+        "end": 35.881
+      },
+      {
+        "text": "unos",
+        "start": 35.939,
+        "end": 36.17
+      },
+      {
+        "text": "50",
+        "start": 36.227,
+        "end": 36.745
+      },
+      {
+        "text": "metros.",
+        "start": 36.802,
+        "end": 37.263
+      },
+      {
+        "text": "¿Y",
+        "start": 38.367,
+        "end": 38.417
+      },
+      {
+        "text": "por",
+        "start": 38.466,
+        "end": 38.615
+      },
+      {
+        "text": "qué",
+        "start": 38.664,
+        "end": 38.813
+      },
+      {
+        "text": "las",
+        "start": 38.862,
+        "end": 39.011
+      },
+      {
+        "text": "gradas?",
+        "start": 39.061,
+        "end": 39.458
+      },
+      {
+        "text": "Porque",
+        "start": 39.757,
+        "end": 40.087
+      },
+      {
+        "text": "ahí",
+        "start": 40.141,
+        "end": 40.306
+      },
+      {
+        "text": "preparan",
+        "start": 40.361,
+        "end": 40.8
+      },
+      {
+        "text": "el",
+        "start": 40.855,
+        "end": 40.965
+      },
+      {
+        "text": "acceso",
+        "start": 41.019,
+        "end": 41.349
+      },
+      {
+        "text": "del",
+        "start": 41.404,
+        "end": 41.569
+      },
+      {
+        "text": "Corredor",
+        "start": 41.623,
+        "end": 42.062
+      },
+      {
+        "text": "Verde,",
+        "start": 42.118,
+        "end": 42.501
+      },
+      {
+        "text": "una",
+        "start": 42.916,
+        "end": 43.114
+      },
+      {
+        "text": "vía",
+        "start": 43.179,
+        "end": 43.378
+      },
+      {
+        "text": "privada",
+        "start": 43.444,
+        "end": 43.907
+      },
+      {
+        "text": "que",
+        "start": 43.972,
+        "end": 44.17
+      },
+      {
+        "text": "busca",
+        "start": 44.237,
+        "end": 44.567
+      },
+      {
+        "text": "unir",
+        "start": 44.633,
+        "end": 44.898
+      },
+      {
+        "text": "Ciudad",
+        "start": 44.963,
+        "end": 45.359
+      },
+      {
+        "text": "San",
+        "start": 45.426,
+        "end": 45.602
+      },
+      {
+        "text": "Cristóbal,",
+        "start": 45.602,
+        "end": 46.163
+      },
+      {
+        "text": "en",
+        "start": 46.394,
+        "end": 46.498
+      },
+      {
+        "text": "Mixco,",
+        "start": 46.55,
+        "end": 46.915
+      },
+      {
+        "text": "con",
+        "start": 46.968,
+        "end": 47.124
+      },
+      {
+        "text": "el",
+        "start": 47.176,
+        "end": 47.28
+      },
+      {
+        "text": "Anillo",
+        "start": 47.332,
+        "end": 47.646
+      },
+      {
+        "text": "Periférico,",
+        "start": 47.698,
+        "end": 48.025
+      },
+      {
+        "text": "en",
+        "start": 48.078,
+        "end": 48.181
+      },
+      {
+        "text": "la",
+        "start": 48.234,
+        "end": 48.339
+      },
+      {
+        "text": "zona",
+        "start": 48.39,
+        "end": 48.599
+      },
+      {
+        "text": "11.",
+        "start": 48.651,
+        "end": 48.964
+      },
+      {
+        "text": "En",
+        "start": 49.676,
+        "end": 49.778
+      },
+      {
+        "text": "ese",
+        "start": 49.829,
+        "end": 49.982
+      },
+      {
+        "text": "extremo,",
+        "start": 50.033,
+        "end": 50.493
+      },
+      {
+        "text": "bajo",
+        "start": 50.544,
+        "end": 50.748
+      },
+      {
+        "text": "los",
+        "start": 50.8,
+        "end": 50.952
+      },
+      {
+        "text": "campos",
+        "start": 51.003,
+        "end": 51.31
+      },
+      {
+        "text": "del",
+        "start": 51.361,
+        "end": 51.514
+      },
+      {
+        "text": "Cejusa,",
+        "start": 51.565,
+        "end": 51.974
+      },
+      {
+        "text": "ya",
+        "start": 52.204,
+        "end": 52.328
+      },
+      {
+        "text": "se",
+        "start": 52.39,
+        "end": 52.513
+      },
+      {
+        "text": "excavó",
+        "start": 52.575,
+        "end": 52.946
+      },
+      {
+        "text": "un",
+        "start": 53.008,
+        "end": 53.131
+      },
+      {
+        "text": "paso",
+        "start": 53.193,
+        "end": 53.441
+      },
+      {
+        "text": "deprimido",
+        "start": 53.502,
+        "end": 54.058
+      },
+      {
+        "text": "de",
+        "start": 54.12,
+        "end": 54.243
+      },
+      {
+        "text": "460",
+        "start": 54.305,
+        "end": 55.603
+      },
+      {
+        "text": "metros.",
+        "start": 55.664,
+        "end": 56.159
+      },
+      {
+        "text": "Tendrá",
+        "start": 56.784,
+        "end": 57.113
+      },
+      {
+        "text": "26",
+        "start": 57.168,
+        "end": 57.717
+      },
+      {
+        "text": "metros",
+        "start": 57.772,
+        "end": 58.101
+      },
+      {
+        "text": "de",
+        "start": 58.156,
+        "end": 58.266
+      },
+      {
+        "text": "ancho,",
+        "start": 58.321,
+        "end": 58.705
+      },
+      {
+        "text": "y",
+        "start": 58.911,
+        "end": 58.967
+      },
+      {
+        "text": "en",
+        "start": 59.024,
+        "end": 59.137
+      },
+      {
+        "text": "su",
+        "start": 59.193,
+        "end": 59.307
+      },
+      {
+        "text": "fondo,",
+        "start": 59.363,
+        "end": 59.761
+      },
+      {
+        "text": "4",
+        "start": 59.817,
+        "end": 60.157
+      },
+      {
+        "text": "carriles",
+        "start": 60.213,
+        "end": 60.666
+      },
+      {
+        "text": "y",
+        "start": 60.723,
+        "end": 60.78
+      },
+      {
+        "text": "otro",
+        "start": 60.836,
+        "end": 61.063
+      },
+      {
+        "text": "exclusivo",
+        "start": 61.12,
+        "end": 61.63
+      },
+      {
+        "text": "para",
+        "start": 61.686,
+        "end": 61.912
+      },
+      {
+        "text": "motos.",
+        "start": 61.97,
+        "end": 62.366
+      },
+      {
+        "text": "En",
+        "start": 63.104,
+        "end": 63.203
+      },
+      {
+        "text": "su",
+        "start": 63.252,
+        "end": 63.351
+      },
+      {
+        "text": "boca,",
+        "start": 63.401,
+        "end": 63.697
+      },
+      {
+        "text": "la",
+        "start": 64.0,
+        "end": 64.112
+      },
+      {
+        "text": "vía",
+        "start": 64.169,
+        "end": 64.339
+      },
+      {
+        "text": "se",
+        "start": 64.395,
+        "end": 64.508
+      },
+      {
+        "text": "unirá",
+        "start": 64.564,
+        "end": 64.847
+      },
+      {
+        "text": "al",
+        "start": 64.903,
+        "end": 65.017
+      },
+      {
+        "text": "carril",
+        "start": 65.073,
+        "end": 65.412
+      },
+      {
+        "text": "auxiliar",
+        "start": 65.469,
+        "end": 65.921
+      },
+      {
+        "text": "del",
+        "start": 65.977,
+        "end": 66.147
+      },
+      {
+        "text": "Periférico",
+        "start": 66.203,
+        "end": 66.769
+      },
+      {
+        "text": "Sur.",
+        "start": 66.825,
+        "end": 67.108
+      },
+      {
+        "text": "¿Por",
+        "start": 67.933,
+        "end": 68.103
+      },
+      {
+        "text": "dónde",
+        "start": 68.16,
+        "end": 68.443
+      },
+      {
+        "text": "entras",
+        "start": 68.5,
+        "end": 68.84
+      },
+      {
+        "text": "tú",
+        "start": 68.896,
+        "end": 69.01
+      },
+      {
+        "text": "a",
+        "start": 69.066,
+        "end": 69.122
+      },
+      {
+        "text": "Ciudad",
+        "start": 69.18,
+        "end": 69.52
+      },
+      {
+        "text": "San",
+        "start": 69.576,
+        "end": 69.746
+      },
+      {
+        "text": "Cristóbal",
+        "start": 69.802,
+        "end": 70.312
+      },
+      {
+        "text": "desde",
+        "start": 70.369,
+        "end": 70.652
+      },
+      {
+        "text": "la",
+        "start": 70.709,
+        "end": 70.822
+      },
+      {
+        "text": "zona",
+        "start": 70.879,
+        "end": 71.105
+      },
+      {
+        "text": "11?",
+        "start": 71.161,
+        "end": 71.501
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        20.6667,
+        38.3667
+      ]
+    },
+    "seguir": {
+      "t": 37.3,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Lugares: © OpenStreetMap · Límites: geoBoundaries (CC BY 3.0 IGO)",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 69.1333,
+      "frase": "¿Por dónde entras tú a Ciudad San Cristóbal desde la zona 11?",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-21",
+  "oficio": 6,
+  "mundos": {
+    "ladera": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "protagonista": "ladera",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ladera",
+          "tipo": "laderaacceso",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "alto_ladera_m": 30,
+          "largo_m": 120,
+          "carriles": 3,
+          "muro_m": 3.5,
+          "templo": true,
+          "estacionamiento": true,
+          "excavadoras": 2,
+          "volteos": 2,
+          "obreros": 6,
+          "agentes": 1,
+          "conos": 16,
+          "polvo": 0.3,
+          "personajes": true,
+          "vehiculos": 0,
+          "avance": 1,
+          "plan": 0,
+          "largo_puente_m": 50,
+          "semilla": 1,
+          "tamano_gente": 1.6,
+          "tamano_maquinas": 1.5,
+          "trabajar_al_final": true,
+          "carga_s": 21.2
+        },
+        {
+          "id": "trafico",
+          "tipo": "flujo",
+          "carriles": [
+            "ladera.carril-1",
+            "ladera.carril-2",
+            "ladera.reversible"
+          ],
+          "vel_kmh": 30,
+          "densidad": 40,
+          "tipos": {
+            "carro": 0.85,
+            "camion": 0.15
+          },
+          "semilla": 3
+        },
+        {
+          "id": "agente",
+          "tipo": "actor",
+          "objeto": "policia",
+          "lugar": "ladera.pie",
+          "rumbo": 90,
+          "pose": "vigilar",
+          "tamano": 1.6
+        },
+        {
+          "id": "obrero-1",
+          "tipo": "actor",
+          "objeto": "albanil",
+          "lugar": "ladera.obra",
+          "rumbo": 200,
+          "pose": "hablar",
+          "tamano": 1.6
+        },
+        {
+          "id": "obrero-2",
+          "tipo": "actor",
+          "objeto": "albanil",
+          "lugar": "ladera.acceso",
+          "rumbo": 30,
+          "pose": "rastrillar",
+          "tamano": 1.6
+        },
+        {
+          "id": "volteo-obra",
+          "tipo": "actor",
+          "objeto": "volteo",
+          "lugar": "ladera.acceso",
+          "rumbo": 0,
+          "pose": "rodar_tierra"
+        },
+        {
+          "id": "excavadora-cima",
+          "tipo": "actor",
+          "objeto": "excavadora",
+          "lugar": "ladera.cima",
+          "rumbo": 200,
+          "pose": "cortar",
+          "pose_desde": 0
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "ladera.cima",
+          "rumbo": 0,
+          "lado_m": 3
+        },
+        {
+          "id": "carro-parqueo",
+          "tipo": "actor",
+          "objeto": "carro",
+          "lugar": "ladera.estacionamiento",
+          "rumbo": 90
+        },
+        {
+          "id": "peaton-1",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": "ladera.muro",
+          "rumbo": 90,
+          "pose": "caminar",
+          "tamano": 1.6
+        },
+        {
+          "id": "peaton-2",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "lugar": "ladera.pie",
+          "rumbo": 270,
+          "pose": "hablar",
+          "tamano": 1.6
+        },
+        {
+          "id": "excavadora-obra",
+          "tipo": "actor",
+          "objeto": "excavadora",
+          "lugar": "ladera.obra",
+          "rumbo": 150,
+          "pose": "cargar",
+          "pose_desde": 0
+        },
+        {
+          "id": "obrero-3",
+          "tipo": "actor",
+          "objeto": "albanil",
+          "lugar": "ladera.taludes",
+          "rumbo": 200,
+          "pose": "rastrillar",
+          "tamano": 1.6
+        },
+        {
+          "id": "agente-2",
+          "tipo": "actor",
+          "objeto": "policia",
+          "lugar": "ladera.muro",
+          "rumbo": 270,
+          "pose": "vigilar",
+          "tamano": 1.6
+        }
+      ],
+      "notas": "Piezas previstas: la pieza del brief b1 (laderaacceso: ladera, muro del estacionamiento, templo genérico, taludes, máquinas, agentes, la vía al pie con sus carriles publicados), un flujo sobre esos carriles (carros, motos, buses) con frenar/acelerar y el evento del brief b2 (carril reversible); rafaga de polvo desde los taludes; cota de unos 50 m sobre el plan del puente (fase «plan» de b1). Esquema: marcas genéricas («el muro», «el acceso», «los taludes»); el lugar real lo dice el titular de entrada y la voz. Aviso «Esquema · no a escala». La transición al mapa es «acercamiento» (sube sobre el acceso).",
+      "escena": {
+        "que_pasa": "Obra junto a MegaFrater: se retira tierra y se corta la ladera en taludes (gradas) para preparar un acceso vehicular junto al estacionamiento; abajo, el paso de Las Charcas a Ciudad San Cristóbal se interrumpe unos minutos y se habilita por turnos en un carril reversible en el perímetro del muro, y se forman filas.",
+        "quien": "obreros y operadores de la obra; agentes de tránsito que dan el paso; conductores en fila",
+        "con_que": "excavadoras y volteos genéricos (sin marca), conos y barreras de obra, carros y camiones",
+        "se_mueve": "las excavadoras que cortan y cargan, el volteo que sale con tierra, el polvo, la fila que frena y avanza por turnos, los conos que cierran un sentido y las flechas del carril prestado que giran",
+        "sostiene": [
+          {
+            "que": "el muro que rodea el estacionamiento y el carril reversible en su perímetro",
+            "hecho": "visual-ladera-h01"
+          },
+          {
+            "que": "el muro de concreto, sin cifras de alto ni largo",
+            "hecho": "visual-ladera-h02"
+          },
+          {
+            "que": "tierra que se retira, el muro al fondo y la ciudad más allá",
+            "hecho": "visual-ladera-h03"
+          },
+          {
+            "que": "la ladera cortada en taludes (gradas), sin bermas ni revestimiento",
+            "hecho": "visual-ladera-h04"
+          },
+          {
+            "que": "la obra fuera de los carriles, con barreras de obra",
+            "hecho": "visual-ladera-h05"
+          },
+          {
+            "que": "movimiento de tierra con maquinaria y trabajadores",
+            "hecho": "visual-ladera-h06"
+          },
+          {
+            "que": "el paso por turnos y las filas",
+            "hecho": "visual-ladera-h09"
+          },
+          {
+            "que": "el polvo que baja la visibilidad",
+            "hecho": "visual-ladera-h10"
+          },
+          {
+            "que": "agentes de tránsito con conos coordinando el paso",
+            "hecho": "visual-ladera-h11"
+          },
+          {
+            "que": "un domingo de diciembre (la época, no la hora)",
+            "hecho": "visual-ladera-h12"
+          },
+          {
+            "que": "la ladera sin árboles donde se corta",
+            "hecho": "visual-ladera-h13"
+          },
+          {
+            "que": "el plan del puente curvo de unos 50 m, discontinuo, tenue y sin carros",
+            "hecho": "visual-ladera-h14"
+          },
+          {
+            "que": "el tipo y el número de máquinas",
+            "generico": true
+          },
+          {
+            "que": "el volumen del templo, sin símbolos ni rótulo",
+            "generico": true
+          },
+          {
+            "que": "el número de carriles de la vía y cuál sentido es el reversible",
+            "generico": true
+          },
+          {
+            "que": "los carros y camiones de la fila (ilustrativos)",
+            "generico": true
+          },
+          {
+            "que": "la luz de día (elección de dibujo, no una hora)",
+            "generico": true
+          }
+        ]
+      },
+      "hora_razon": "la obra y el paso por turnos ocurren de día; la hora exacta no consta y la luz es elección de dibujo"
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "sonido": "ninguno",
+      "protagonista": "ubicacion",
+      "lugares": {
+        "san-cristobal": {
+          "nombre": "Ciudad San Cristóbal",
+          "lon": -90.5815976,
+          "lat": 14.6033404,
+          "hecho": "lugar-lugar-sancristobal"
+        },
+        "megafrater": {
+          "nombre": "MegaFrater",
+          "lon": -90.5794017,
+          "lat": 14.5918547,
+          "hecho": "lugar-lugar-megafrater"
+        },
+        "cejusa": {
+          "nombre": "Campos del Cejusa",
+          "lon": -90.5561674,
+          "lat": 14.6119803,
+          "hecho": "lugar-lugar-cejusa"
+        }
+      },
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT01"
+        }
+      ],
+      "notas": "Momento de mapa ≤ 8 s, una oración: país entero → mapear encender gt01 cuando la voz dice el lugar → baja al punto (dist_km mínima 15) con dos marcas: «Ciudad San Cristóbal · Mixco» (en megafrater o san-cristobal) y «Campos del Cejusa · Anillo Periférico, zona 11». Sin línea ni ruta entre ellas: la traza no está verificada y la longitud está en disputa (6 o 7 km). Coordenadas aproximadas (Nominatim/OSM). Transiciones «acercamiento» de entrada y de salida."
+    },
+    "cejusa": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "estilo": "plano",
+      "sonido": "amb-ciudad",
+      "protagonista": "paso",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "paso",
+          "tipo": "pasodeprimido",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 460,
+          "ancho_m": 26,
+          "hondo_m": 7.5,
+          "carriles": 4,
+          "carril_motos": true,
+          "canchas": 4,
+          "carriles_autopista": 6,
+          "auxiliar": true,
+          "vehiculos": 0,
+          "jugadores": 30,
+          "personajes": true,
+          "cubierta": "losa",
+          "excavado": 0,
+          "seccion": 0,
+          "trazo": 0,
+          "semilla": 1,
+          "interior": 0,
+          "tamano_gente": 1.6
+        },
+        {
+          "id": "autopista",
+          "tipo": "flujo",
+          "carriles": [
+            "paso.autopista-1",
+            "paso.autopista-2",
+            "paso.autopista-3",
+            "paso.autopista-4",
+            "paso.autopista-5",
+            "paso.autopista-6",
+            "paso.auxiliar"
+          ],
+          "vel_kmh": 50,
+          "densidad": 41,
+          "tipos": {
+            "carro": 0.8,
+            "camion": 0.1,
+            "moto": 0.1
+          },
+          "semilla": 5,
+          "tamano": 1.6
+        },
+        {
+          "id": "joven-1",
+          "tipo": "actor",
+          "objeto": "estudiante",
+          "lugar": "paso.canchas",
+          "rumbo": 90,
+          "pose": "caminar",
+          "tamano": 2
+        },
+        {
+          "id": "joven-2",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "lugar": "paso.losa",
+          "rumbo": 270,
+          "pose": "hablar",
+          "tamano": 2
+        },
+        {
+          "id": "arbol-cejusa",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "parque",
+          "rumbo": 0
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 1,
+          "radio_m": 450,
+          "semilla": 3
+        },
+        {
+          "id": "jugador-1",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "lugar": "paso.canchas",
+          "rumbo": 0,
+          "lado_m": 4,
+          "pose": "correr",
+          "tamano": 2
+        },
+        {
+          "id": "jugador-2",
+          "tipo": "actor",
+          "objeto": "universitario",
+          "lugar": "paso.canchas",
+          "rumbo": 180,
+          "lado_m": -4,
+          "pose": "caminar",
+          "tamano": 2
+        }
+      ],
+      "notas": "Pieza prevista: la del brief b3 (pasodeprimido: canchas encima, cajón excavado, autopista con carril auxiliar y la boca), con `fase` excavar → interior → carriles (sin «corte»: con él el cajón deja un vacío; cámara en paso.carriles, az 70, elevación 35, a 200 m); cota 460 m (largo), cota 26 m (ancho) y 7–8 m (hondo) con su fuente; partes para los cuatro carriles y el de motos; flecha de la boca al carril auxiliar. Esquema: marcas genéricas («las canchas», «la boca», «el carril auxiliar»); el titular de entrada dice el lugar real. Aviso «Esquema · no a escala». Los carriles del plan se dibujan discontinuos y sin carros: la vía no está abierta (H38).",
+      "escena": {
+        "que_pasa": "Bajo los campos del Cejusa, junto al Anillo Periférico, se hizo el paso deprimido del Corredor Verde por sectores (losa, impermeabilización, tierra y grama encima, excavación por debajo); la excavación concluyó y su boca quedó al descubierto junto al puente del Cejusa, donde se unirá al carril auxiliar del Periférico Sur.",
+        "quien": "jugadores genéricos en las canchas, que siguen en uso arriba; conductores del Periférico",
+        "con_que": "el cajón de concreto bajo la losa, las canchas de grama, el tráfico de la autopista",
+        "se_mueve": "la tierra que sale del cajón con la fase excavar, el cajón que se ve por dentro bajo la losa (fase interior, rayos X), los carriles del plan que se trazan discontinuos y sin carros en el fondo, los jugadores en las canchas y el tráfico del Periférico",
+        "ilustrativa": "un mecanismo en corte (qué hay bajo las canchas y cómo se une a la autopista); la forma de las canchas, del cajón y del separador es genérica",
+        "sostiene": [
+          {
+            "que": "la secuencia constructiva por sectores: losa, membrana, tierra y grama, excavación por debajo",
+            "hecho": "visual-cejusa-h01"
+          },
+          {
+            "que": "las canchas siguen arriba sobre la losa; el paso va bajo el terreno",
+            "hecho": "visual-cejusa-h04"
+          },
+          {
+            "que": "los campos deportivos del Cejusa, genéricos y sin marcas",
+            "hecho": "visual-cejusa-h05"
+          },
+          {
+            "que": "la boca al descubierto junto al carril auxiliar del Periférico Sur (la unión es plan)",
+            "hecho": "visual-cejusa-h08"
+          },
+          {
+            "que": "el separador central y dos carriles por sentido, discontinuos y sin carros",
+            "hecho": "visual-cejusa-h09"
+          },
+          {
+            "que": "el fondo del cajón sin pavimento terminado ni rayas",
+            "hecho": "visual-cejusa-h12"
+          },
+          {
+            "que": "las medidas: 460 m de largo, 26 m de ancho, 7 a 8 m de hondo",
+            "hecho": "visual-cejusa-c02"
+          },
+          {
+            "que": "el número de canchas, su orientación y los jugadores",
+            "generico": true
+          },
+          {
+            "que": "el número de carriles del Periférico y la forma del carril auxiliar",
+            "generico": true
+          },
+          {
+            "que": "el tráfico de la autopista (ilustrativo)",
+            "generico": true
+          }
+        ]
+      },
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "ladera-1",
+      "mundo": "ladera",
+      "desde": 0.0,
+      "hasta": 42.9,
+      "camara": [
+        {
+          "mira": [
+            15.8,
+            -40.0
+          ],
+          "dist_m": 295,
+          "azimut": 150,
+          "elevacion": 20,
+          "mira_lev_m": 26.2,
+          "fov": 50,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            15.8,
+            -40.0
+          ],
+          "dist_m": 235,
+          "azimut": 158,
+          "elevacion": 22,
+          "mira_lev_m": 26.2,
+          "fov": 50,
+          "t": 3.7
+        },
+        {
+          "mira": "ladera.via",
+          "azimut": 215,
+          "elevacion": 26,
+          "dist_m": 110,
+          "t": 6.5667
+        },
+        {
+          "mira": [
+            8.4,
+            7.0
+          ],
+          "dist_m": 155,
+          "azimut": 205,
+          "elevacion": 30,
+          "t": 11.1
+        },
+        {
+          "mira": "ladera.muro",
+          "dist_m": 135,
+          "azimut": 220,
+          "elevacion": 36,
+          "t": 20.3
+        },
+        {
+          "mira": "ladera.obra",
+          "azimut": 140,
+          "elevacion": 18,
+          "dist_m": 125,
+          "t": 24.0
+        },
+        {
+          "mira": [
+            -15.5,
+            35.0
+          ],
+          "dist_m": 110,
+          "azimut": 210,
+          "elevacion": 26,
+          "mira_lev_m": 15.0,
+          "t": 26.3333
+        },
+        {
+          "mira": "ladera.via",
+          "dist_m": 125,
+          "azimut": 175,
+          "elevacion": 20,
+          "t": 30.6333
+        },
+        {
+          "mira": "ladera.acceso",
+          "azimut": 190,
+          "elevacion": 28,
+          "dist_m": 305,
+          "t": 33.5333
+        },
+        {
+          "mira": "ladera.puente-plan",
+          "azimut": 180,
+          "elevacion": 34,
+          "dist_m": 185,
+          "t": 37.2667
+        },
+        {
+          "mira": "ladera.acceso",
+          "azimut": 160,
+          "elevacion": 28,
+          "dist_m": 130,
+          "t": 39.7667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "ladera",
+          "nombre": "cortar",
+          "de": 0,
+          "a": 1,
+          "sfx": "derrumbe"
+        },
+        {
+          "t": 0.0,
+          "dur": 2.4,
+          "tipo": "rafaga",
+          "lugar": "ladera.taludes",
+          "de": "polvo",
+          "radio_m": 20,
+          "alto_m": 10,
+          "cuantas": 120
+        },
+        {
+          "t": 0.0,
+          "dur": 4.5,
+          "tipo": "resaltar",
+          "lugar": "ladera.taludes"
+        },
+        {
+          "dur": 1.2,
+          "tipo": "rafaga",
+          "lugar": "ladera.acceso",
+          "de": "polvo",
+          "radio_m": 14,
+          "alto_m": 8,
+          "cuantas": 90,
+          "t": 4.8667
+        },
+        {
+          "dur": 1.6,
+          "tipo": "frenar",
+          "flujo": "trafico",
+          "en": "60%",
+          "longitud_m": 90,
+          "vel_kmh": 3,
+          "sfx": "frenazo",
+          "t": 6.5667
+        },
+        {
+          "dur": 1.0,
+          "tipo": "acelerar",
+          "flujo": "trafico",
+          "vel_kmh": 25,
+          "t": 13.3667
+        },
+        {
+          "dur": 9,
+          "tipo": "carrilreversible",
+          "pieza": "ladera",
+          "flujo": "trafico",
+          "sentido": "subida",
+          "carril": "reversible",
+          "espera_s": 0.5,
+          "tramo_m": 50,
+          "t": 14.8667
+        },
+        {
+          "dur": 1.8,
+          "tipo": "rafaga",
+          "lugar": "ladera.obra",
+          "de": "polvo",
+          "radio_m": 10,
+          "alto_m": 6,
+          "cuantas": 70,
+          "sfx": "turbina",
+          "t": 24.0
+        },
+        {
+          "dur": 3.2,
+          "tipo": "rafaga",
+          "lugar": "ladera.via",
+          "de": "polvo",
+          "radio_m": 28,
+          "alto_m": 12,
+          "cuantas": 220,
+          "t": 26.9667
+        },
+        {
+          "dur": 1.5,
+          "tipo": "acelerar",
+          "flujo": "trafico",
+          "vel_kmh": 15,
+          "t": 29.4
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "ladera",
+          "nombre": "plan",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh",
+          "t": 33.5333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ladera.muro",
+          "texto": "Carril reversible",
+          "t": 16.7,
+          "hasta": 20.7
+        },
+        {
+          "lugar": "ladera.estacionamiento",
+          "texto": "Estacionamiento",
+          "t": 18.9667,
+          "hasta": 20.6667
+        },
+        {
+          "lugar": "ladera.puente-plan",
+          "texto": "Puente curvo",
+          "sub": "plan",
+          "t": 34.6,
+          "hasta": 38.3667
+        },
+        {
+          "lugar": "ladera.acceso",
+          "texto": "Acceso · Corredor Verde",
+          "t": 40.1,
+          "hasta": 42.6333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "lupa",
+          "sobre": "ladera.pie",
+          "radio_m": 6,
+          "tam_px": 280,
+          "hacia": "arriba-der",
+          "t": 16.5333,
+          "hasta": 19.5667
+        },
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "ladera.ladera",
+              "texto": "Ladera"
+            },
+            {
+              "en": "ladera.taludes",
+              "texto": "Taludes"
+            }
+          ],
+          "cada_s": 0.9,
+          "t": 24.6333,
+          "hasta": 27.0333
+        },
+        {
+          "tipo": "lupa",
+          "sobre": "ladera.excavadora-1",
+          "radio_m": 9,
+          "tam_px": 320,
+          "hacia": "arriba-der",
+          "t": 24.6333,
+          "hasta": 26.6667
+        },
+        {
+          "tipo": "lupa",
+          "sobre": "ladera.via",
+          "radio_m": 10,
+          "tam_px": 300,
+          "hacia": "arriba-der",
+          "t": 27.9,
+          "hasta": 30.2
+        },
+        {
+          "tipo": "foco",
+          "sobre": "ladera.acceso",
+          "radio_m": 25,
+          "sale_s": 0,
+          "t": 31.0,
+          "hasta": 34.9667
+        },
+        {
+          "tipo": "foco",
+          "sobre": "ladera.acceso",
+          "radio_m": 25,
+          "t": 40.6,
+          "hasta": 42.6333
+        }
+      ]
+    },
+    {
+      "id": "donde-2",
+      "mundo": "donde",
+      "desde": 42.9,
+      "hasta": 49.3333,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 42.9
+        },
+        {
+          "para": true,
+          "mira": [
+            -90.58,
+            14.62
+          ],
+          "dist_km": 300,
+          "azimut": 0,
+          "elevacion": 66,
+          "t": 44.9667
+        },
+        {
+          "mira": [
+            -90.568,
+            14.59
+          ],
+          "dist_km": 45,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 48.9667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt01"
+          ],
+          "sfx": "whoosh",
+          "t": 42.9
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ubicacion.gt01",
+          "texto": "Guatemala",
+          "t": 43.2,
+          "hasta": 44.5333
+        },
+        {
+          "lugar": "san-cristobal",
+          "texto": "Ciudad San Cristóbal",
+          "sub": "Mixco",
+          "t": 44.7,
+          "hasta": 49.0667
+        },
+        {
+          "lugar": "cejusa",
+          "texto": "Anillo Periférico",
+          "sub": "zona 11",
+          "alto": 190,
+          "t": 47.0667,
+          "hasta": 49.0667
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "cejusa-3",
+      "mundo": "cejusa",
+      "desde": 49.3333,
+      "hasta": 67.9333,
+      "camara": [
+        {
+          "mira": "paso.cajon",
+          "azimut": 60,
+          "elevacion": 34,
+          "dist_m": 320,
+          "t": 49.3333
+        },
+        {
+          "mira": [
+            40.6,
+            0.0
+          ],
+          "azimut": 70,
+          "elevacion": 35,
+          "dist_m": 140,
+          "para": true,
+          "mira_lev_m": -7.5,
+          "t": 56.8
+        },
+        {
+          "mira": [
+            40.6,
+            0.0
+          ],
+          "dist_m": 215,
+          "azimut": 115,
+          "elevacion": 42,
+          "mira_lev_m": -7.5,
+          "t": 62.3667
+        },
+        {
+          "mira": "paso.union",
+          "dist_m": 300,
+          "azimut": 110,
+          "elevacion": 24,
+          "t": 67.1
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "paso",
+          "nombre": "excavar",
+          "de": 0,
+          "a": 1,
+          "sfx": "derrumbe",
+          "t": 52.2
+        },
+        {
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "paso",
+          "nombre": "interior",
+          "de": 0,
+          "a": 1,
+          "t": 53.0
+        },
+        {
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "paso.cajon",
+          "tinte": "acento",
+          "t": 53.0
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "paso",
+          "nombre": "carriles",
+          "de": 0,
+          "a": 1,
+          "t": 59.8333
+        },
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "paso.auxiliar",
+          "tinte": "acento",
+          "t": 65.0667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "paso.union",
+          "texto": "Carril auxiliar",
+          "sub": "Periférico Sur",
+          "alto": 40,
+          "t": 64.8333,
+          "hasta": 67.6667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "cota",
+          "de": "paso.ancho-a",
+          "a": "paso.ancho-b",
+          "rotulo": "26 m",
+          "t": 56.9333,
+          "hasta": 61.0667
+        },
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "paso.cajon",
+              "texto": "Paso deprimido"
+            }
+          ],
+          "t": 52.7667,
+          "hasta": 56.5667
+        },
+        {
+          "tipo": "lupa",
+          "sobre": "paso.canchas",
+          "radio_m": 22,
+          "tam_px": 300,
+          "hacia": "arriba-der",
+          "t": 50.3,
+          "hasta": 53.3333
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "paso.carril-1",
+            "paso.carril-2",
+            "paso.carril-3",
+            "paso.carril-4"
+          ],
+          "radio_m": 8,
+          "anillos": 2,
+          "t": 58.7667,
+          "hasta": 62.7667
+        },
+        {
+          "tipo": "foco",
+          "sobre": "paso.boca",
+          "radio_m": 20,
+          "sale_s": 0,
+          "t": 62.8667,
+          "hasta": 66.3333
+        },
+        {
+          "tipo": "flecha",
+          "de": "paso.boca",
+          "a": "paso.union",
+          "texto": "Plan",
+          "t": 64.8333,
+          "hasta": 67.6667
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "ladera-4",
+      "mundo": "ladera",
+      "desde": 67.9333,
+      "hasta": 74.6333,
+      "camara": [
+        {
+          "mira": "ladera.via",
+          "azimut": 200,
+          "elevacion": 30,
+          "dist_m": 90,
+          "t": 67.9333
+        },
+        {
+          "mira": [
+            15.8,
+            -40.0
+          ],
+          "dist_m": 295,
+          "azimut": 150,
+          "elevacion": 20,
+          "mira_lev_m": 26.2,
+          "fov": 50,
+          "t": 71.5
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 5.0,
+          "tipo": "carrilreversible",
+          "pieza": "ladera",
+          "flujo": "trafico",
+          "sentido": "bajada",
+          "carril": "reversible",
+          "espera_s": 0.5,
+          "tramo_m": 50,
+          "t": 67.9333
+        },
+        {
+          "dur": 2.0,
+          "tipo": "rafaga",
+          "lugar": "ladera.taludes",
+          "de": "polvo",
+          "radio_m": 14,
+          "alto_m": 8,
+          "cuantas": 90,
+          "t": 69.1667
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+ "tipo": "parquemall",
+ "clase": "pieza",
+ "cuando": "parque al aire libre de un centro comercial, de cerca: jardines, fuente que baila, juegos con niños, pet park, fire pits, terrazas y la fachada de vidrio",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del parque (un lugar del mundo o [lon, lat]; en un esquema, [x, y] en metros): el lote ocupa 104 × 64 m (u −52…52, v −34…30) y el edificio de la fachada sigue de v 30 a 50 (23 m de alto)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre el frente (grados; 0 = este, 90 = norte): la fachada queda a la izquierda de ese rumbo (norte con 0), los juegos adelante a la derecha (sureste con 0), el pet park adelante a la izquierda (suroeste con 0). Todo el parque con la fachada detrás: mira «<id>.parque», azimut = rumbo, elevación 18–30°, dist_m 90–140; la fuente que baila: mira «<id>.fuente», azimut = rumbo ± 20, elevación 10–18°, dist_m 25–40; los juegos: mira «<id>.juegos», azimut = rumbo + 20…40, dist_m 20–35; el pet park: mira «<id>.petpark», azimut = rumbo − 30, dist_m 20–35 (su puerta: «<id>.petpark-puerta»; el camino «<id>.sendero-pet» sale de la plaza de la fuente, sigue el lazo, cruza la puerta y termina adentro, en «<id>.petpark-dentro»: el que sigue un actor con su perro); las terrazas: mira «<id>.terrazas», azimut = rumbo, elevación 10–16°, dist_m 25–40"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.8,
+    1.5
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: la gente 1.7 m, las mesas 0.74 m, los chorros hasta 6.4 m). El tamaño del parque está en disputa entre fuentes: no lo afirma"
+  },
+  "bailar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto bailan los chorros sin evento (0 = apenas burbujean; 1 = suben y bajan por turnos: ola, pares y nones, todos juntos, cada 9 s). La fase «bailar» (evento `fase` {pieza, nombre: \"bailar\", de, a, dur}) manda cuando llega"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    40
+   ],
+   "defecto": 16,
+   "descripcion": "quienes pasean por el sendero en lazo (cada cuarto es un niño junto a un adulto: familias); con gente > 0 también los quietos: frente a la fuente, mirando los juegos, los dueños del pet park y los sentados en los fire pits. ILUSTRATIVO: no cuenta visitantes"
+  },
+  "ninos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    16
+   ],
+   "defecto": 8,
+   "descripcion": "niños en los juegos: dos en los columpios, dos en el sube y baja, los demás corren entre los juegos. ILUSTRATIVO"
+  },
+  "perros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 5,
+   "descripcion": "perros: uno de cada tres pasea por el sendero junto a su dueño (hasta 2); los demás trotan en el pet park entre los obstáculos, uno bebe del bebedero y alguno se echa; dentro, dos dueñas y un dueño los miran (con gente > 0). ILUSTRATIVO"
+  },
+  "mesas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 16,
+   "descripcion": "mesas en las terrazas de los cuatro restaurantes (sin marcas ni rótulos), con 2 o 4 sillas, comensales que sorben y algunas sombrillas. ILUSTRATIVO: no cuenta mesas reales"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true = la gente con personajes de la biblioteca (adultos urbanos, niños, comensales); false = `persona`"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: árboles, arbustos, toldos, sombrillas, quién se sienta dónde, quién pasea y hacia dónde"
+  }
+ },
+ "escalas": [
+  "ciudad",
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "usa": [
+  "persona",
+  "perro",
+  "vecina_urbana",
+  "vecino_urbano",
+  "joven_urbano",
+  "universitaria",
+  "universitario",
+  "ejecutiva",
+  "ejecutivo",
+  "anciana",
+  "anciano",
+  "oficinista",
+  "nino",
+  "nina"
+ ],
+ "ejemplo": {
+  "id": "park",
+  "tipo": "parquemall",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "bailar": 1,
+  "gente": 16,
+  "ninos": 8,
+  "perros": 5,
+  "mesas": 16,
+  "personajes": true,
+  "semilla": 1
+ },
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "fuente",
+  "azimut": 15,
+  "elevacion": 17,
+  "dist": 62
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "lote de césped con acera y seto al frente, senderos en lazo, el eje del acceso y un paseo al pie de la fachada",
+  "árboles de copa y palmas chicas de varias alturas, macizos de arbustos, bancas de madera y faroles",
+  "fuente redonda con borde de piedra, boquillas y 23 chorros (anillo, anillo chico y centro) que bailan, con su espuma",
+  "plaza de losa alrededor de la fuente con bancas",
+  "juegos infantiles genéricos: piso blando con borde, torre con techo, resbaladero y escalera, columpios, sube y baja, carrusel, arenero y bancas",
+  "pet park cercado con malla y zócalo de madera, puerta doble con hojas abiertas hacia dentro y el sendero que entra por ella, piso de gravilla con pasto sintético de otro tono, bebedero de piedra, caseta de bolsas, basurero, dos bancas y la pista de agilidad: aro, rampa en A, postes de zigzag, salto y troncos",
+  "dos fire pits: cazo de piedra con su fuego y cuatro bancas alrededor",
+  "cuatro restaurantes sin marcas con vidrieras, puertas y toldos, y sus terrazas de duela con jardineras, mesas, sillas, sombrillas y guirnaldas",
+  "fachada de vidrio genérica: muro cortina con montantes y franjas por nivel, acceso de doble altura con marquesina, pretil y tragaluces",
+  "gente de la biblioteca: familias que pasean, comensales, quienes miran la fuente y los juegos, sentados junto al fuego; niños jugando; perros"
+ ],
+ "animado": "los chorros de la fuente suben y bajan por turnos (ola, pares y nones, todos juntos; el del centro aparte) con la fase «bailar»; los columpios se mecen con dos niños, el sube y baja sube y baja, el carrusel gira; otros niños corren entre los juegos; familias y gente con su perro pasean por el lazo; los perros trotan en el pet park entre el aro, la rampa y los postes, uno bebe y otro descansa, y sus dueños los miran; los comensales sorben; el fuego de los fire pits se aviva; de noche vidrieras, tramos del muro cortina, faroles, guirnaldas y fuego encendidos con luz cálida genérica",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie",
+  "hablar",
+  "sentado",
+  "sentado_sorber"
+ ],
+ "distancia_m": [
+  15,
+  140
+ ],
+ "caja_m": [
+  106,
+  86,
+  25
+ ]
+}

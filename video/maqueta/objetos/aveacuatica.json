@@ -1,0 +1,57 @@
+{
+ "tipo": "aveacuatica",
+ "clase": "objeto",
+ "cuando": "ave acuática genérica (zancuda, sin especie): posada, vadea, pesca o vuela bajo sobre río, lago o humedal; de lejos (300–720 m), tamano 8 y volar_lejos",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 0.7,
+  "ancho_m": 0.24,
+  "alto_m": 1.05
+ },
+ "ejemplo": {
+  "objeto": "aveacuatica"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "tronco largo alzado adelante, de un solo tono neutro (gris o crudo por instancia)",
+  "cuello largo en S suave y cabeza chica con su ojo",
+  "pico largo, recto y en punta, más oscuro",
+  "patas largas de dos tramos con cuatro dedos, más oscuras",
+  "alas anchas (≈ 1.6 m abiertas) que se pliegan contra el cuerpo y cola corta",
+  "anillos de agua al pisar y al lanzar el pico"
+ ],
+ "animado": "según la pose: posado respira, mira a ratos y se encoge; caminar es un paso lento que alza y dobla la pata y cabecea; vadear camina con el agua a media pata y abre un anillo en cada pisada; pescar espera con el cuello recogido y cada 5–7 s lanza el pico al agua (anillo); volar aletea lento con el cuello estirado y las patas atrás y planea ≈ 1.5 s cada 5–7 s",
+ "gente": false,
+ "distancia_m": [
+  5,
+  720
+ ],
+ "caja_m": [
+  0.7,
+  1.05,
+  0.24
+ ],
+ "poses": [
+  "posado",
+  "posada",
+  "caminar",
+  "vadear",
+  "pescar",
+  "volar",
+  "volar_lejos"
+ ],
+ "usa": [],
+ "kits": [
+  "forma",
+  "tela",
+  "fauna"
+ ],
+ "notas": "GENÉRICA: no es una especie (ni garza, ni garceta, ni cigüeña); el tono neutro y las medidas de una zancuda mediana (≈ 1 m de pie, ≈ 1.6 m de envergadura) no afirman ninguna. Va con un actor: `pose` posado (alias `posada`; en las raíces o una rama con `lev_m`), caminar, vadear (con `puntos` o `desde`/`hacia` sobre agua baja: el origen es la superficie del agua y el cuerpo baja `pose_param.alto` m, 0.2 por defecto, así las patas quedan bajo el agua; sobre tierra usa `caminar`), pescar (quieta en el agua, con `lugar`) y volar (con `lev_m` para la altura y `pose_param.periodo` para el aleteo, 0.8 s por defecto; sin pose, una velocidad > 2.5 m/s ya vuela). `tamano`: 1–3 de cerca (5–60 m); en vuelo lejano, `tamano` 8 con `pose` volar_lejos (la silueta ×2.5 más, ≈ 40 m de envergadura: se lee a 300–720 m; con `volar` y tamano 8 la silueta mide pocos píxeles más allá de ≈ 300 m). volar_lejos solo en tomas lejanas: de cerca se ve desproporcionada. Cuántas aves se dibujan es ilustrativo: no cuenta una población. Sin luces de noche."
+}

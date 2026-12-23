@@ -1,0 +1,96 @@
+{
+ "tipo": "banconiebla",
+ "clase": "objeto",
+ "cuando": "niebla baja translúcida que cruza entre troncos y copas: bosque nuboso, pinar; de cerca (15–60 m), pose «cerca»: jirones entre los fustes",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 70,
+  "ancho_m": 36,
+  "alto_m": 9
+ },
+ "poses": [
+  "cruzar",
+  "quieto",
+  "cerca"
+ ],
+ "pose_param": {
+  "periodo": "segundos en que el banco avanza su propio largo en «cruzar» (10–600, defecto 50 ≈ 1.4 m/s a tamano 1); con `tamano` el banco es más grande y va igual de lento a la vista",
+  "fase": "0–1: desfasa los jirones de este banco de los de otro",
+  "quieto": "1 = como la pose «quieto»: respira y se deshilacha en su sitio",
+  "nota": "el banco mide 70 × 36 × 9 m a tamano 1 (largo a lo largo del rumbo); `tamano` lo agranda entero (tamano 4 = 280 × 144 m). `lev_m` = altura de su base sobre el suelo (0 = niebla a ras; 10–30 = entre las copas). Sigue el relieve bajo él. «cruzar» lo hace avanzar por sí solo hacia el `rumbo` (entra y sale por sus puntas); con un camino el actor además lo lleva. Pose «cerca»: la niebla que se lee de cerca, con la cámara a 15–60 m: jirones densos de 4–16 m de largo y 1–2 m de alto que cruzan a la altura de los troncos (entre `sobre` y `alto`), sin tapar la cámara (se apagan a < 4 m del ojo); va con `lev_m` 0 y `tamano` 1–1.5 para que el banco quede en el claro; con `quieto: 1` respira en su sitio",
+  "sobre": "en la pose «cerca»: metros sobre la base del actor donde empiezan los jirones (0–24, defecto 2)",
+  "alto": "en la pose «cerca»: metros sobre la base del actor donde terminan los jirones (hasta 60, defecto 10)"
+ },
+ "variantes": "variante del actor = la densidad: 0 rala (jirones), 1 media, 2 densa",
+ "ejemplo": {
+  "objeto": "banconiebla"
+ },
+ "uso": {
+  "id": "niebla-nuboso",
+  "tipo": "actor",
+  "objeto": "banconiebla",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1.8,
+  "lev_m": 10,
+  "variante": 2,
+  "pose": "cruzar",
+  "pose_param": {
+   "periodo": 45
+  }
+ },
+ "camara_prueba": {
+  "azimut": 10,
+  "elevacion": 14,
+  "dist": 190
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "jirones de neblina translúcidos con el borde deshilachado (ruido), más largos cuanto más viejos",
+  "el banco en forma de lente: denso al centro, ralo en las puntas",
+  "cara de arriba más clara (la luz) y base más gris",
+  "se pega al relieve bajo él (la altura del suelo en 5 × 5)",
+  "tres densidades (variante 0 rala, 1 media, 2 densa)",
+  "de cerca (pose «cerca»): hebras densas de 4–16 m entre los troncos, a 2–10 m del suelo, que se apagan antes de tocar la cámara"
+ ],
+ "animado": "cada jirón nace, se estira en una hebra horizontal y se deshace en su propio ciclo de 8–18 s y renace en otro lugar del banco; en «cruzar» el banco avanza hacia el rumbo y entra y sale por sus puntas sin trabarse; en «quieto» respira en su sitio",
+ "gente": false,
+ "distancia_m": [
+  15,
+  900
+ ],
+ "caja_m": [
+  70,
+  36,
+  9
+ ],
+ "uso_cerca": {
+  "id": "niebla-claro",
+  "tipo": "actor",
+  "objeto": "banconiebla",
+  "lugar": [
+   62,
+   12
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "lev_m": 0,
+  "variante": 2,
+  "pose": "cerca",
+  "pose_param": {
+   "periodo": 60,
+   "sobre": 2,
+   "alto": 10
+  }
+ }
+}

@@ -1,0 +1,1409 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "En Guatemala, el catorce punto noventa y tres por ciento no sabe leer.",
+      "titular": {
+        "kicker": "EL MAPA DE · ANALFABETISMO",
+        "texto": "14.93 % no sabe leer ni escribir",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": "mapa.gt14",
+          "azimut": 0,
+          "elevacion": 86,
+          "dist_km": 1000
+        },
+        {
+          "al": "fin",
+          "mira": "mapa.gt14",
+          "azimut": 8,
+          "elevacion": 80,
+          "dist_km": 920
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 3.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "orden": "peor-al-final",
+          "sfx": "riser"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "catorce punto noventa y tres",
+          "valor": "14.93 %",
+          "rotulo": "de 15 años y más, todo el país",
+          "cifra": "an-c23",
+          "dura": 3.5,
+          "fuente": "Conalfa, proyección 2025"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "Pero no se reparte parejo, ni por lugar ni entre hombres y mujeres: en Quiché llega al 29.06 %, el más alto del país.",
+      "camara": [
+        {
+          "dice": "29.06 %",
+          "mira": "mapa.gt14",
+          "dist_km": 520,
+          "azimut": 10,
+          "elevacion": 55,
+          "para": true
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "en Quiché",
+          "unidades": [
+            "gt14"
+          ],
+          "dur": 1.0,
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "29.06 %",
+          "peores": 1,
+          "km": 10,
+          "dur": 1.6
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "29.06 %",
+          "valor": "29.06 %",
+          "rotulo": "Quiché, 15 años y más",
+          "cifra": "an-c14",
+          "fuente": "Conalfa, proyección 2025"
+        }
+      ],
+      "marcas": [
+        {
+          "texto": "Quiché",
+          "dice": "en Quiché",
+          "lugar": "mapa.gt14"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Le sigue Alta Verapaz, con 27.96 %, y Huehuetenango, con 23.48 %.",
+      "camara": [
+        {
+          "mira": [
+            -90.85,
+            15.4
+          ],
+          "dist_km": 820,
+          "azimut": 0,
+          "elevacion": 72
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.95,
+            15.35
+          ],
+          "dist_km": 800,
+          "azimut": -4,
+          "elevacion": 70
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dice": "Le sigue",
+          "dur": 0.8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Alta Verapaz",
+          "unidades": [
+            "gt14",
+            "gt16"
+          ],
+          "dur": 1.0,
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Huehuetenango",
+          "unidades": [
+            "gt14",
+            "gt16",
+            "gt13"
+          ],
+          "dur": 1.0,
+          "sfx": "tic"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "27.96 %",
+          "valor": "27.96 %",
+          "rotulo": "Alta Verapaz",
+          "cifra": "an-c16",
+          "fuente": "Conalfa, proyección 2025",
+          "hasta_dice": "23.48 %"
+        },
+        {
+          "dice": "23.48 %",
+          "valor": "23.48 %",
+          "rotulo": "Huehuetenango",
+          "cifra": "an-c13",
+          "fuente": "Conalfa, proyección 2025"
+        }
+      ],
+      "marcas": [
+        {
+          "texto": "Alta Verapaz",
+          "dice": "Alta Verapaz",
+          "lugar": "mapa.gt16",
+          "alto": 190
+        },
+        {
+          "texto": "Huehuetenango",
+          "dice": "Huehuetenango",
+          "lugar": "mapa.gt13",
+          "alto": 110
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Después vienen Sololá, Chiquimula y Totonicapán. Y Petén y Baja Verapaz completan los de arriba.",
+      "camara": [
+        {
+          "mira": [
+            -90.4,
+            15.3
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 76,
+          "dice": "Sololá"
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.3,
+            15.5
+          ],
+          "dist_km": 980,
+          "azimut": 0,
+          "elevacion": 80
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Sololá",
+          "dur": 0.8,
+          "sfx": "tic",
+          "unidades": [
+            "gt14",
+            "gt16",
+            "gt13",
+            "gt07"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Chiquimula",
+          "dur": 0.8,
+          "sfx": "tic",
+          "unidades": [
+            "gt14",
+            "gt16",
+            "gt13",
+            "gt07",
+            "gt20"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Totonicapán",
+          "dur": 0.8,
+          "sfx": "tic",
+          "unidades": [
+            "gt14",
+            "gt16",
+            "gt13",
+            "gt07",
+            "gt20",
+            "gt08"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Petén",
+          "dur": 0.8,
+          "sfx": "tic",
+          "unidades": [
+            "gt14",
+            "gt16",
+            "gt13",
+            "gt07",
+            "gt20",
+            "gt08",
+            "gt17"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Baja Verapaz",
+          "dur": 0.8,
+          "sfx": "tic",
+          "peores": 8
+        }
+      ],
+      "cifras": [],
+      "marcas": [
+        {
+          "dice": "Sololá",
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "sub": "21.44",
+          "alto": 40,
+          "dura": 1.5
+        },
+        {
+          "dice": "Chiquimula",
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "sub": "22.34",
+          "alto": 110,
+          "dura": 1.5
+        },
+        {
+          "dice": "Totonicapán",
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "sub": "21.0",
+          "alto": 190,
+          "dura": 1.5
+        },
+        {
+          "dice": "Petén",
+          "lugar": "mapa.gt17",
+          "texto": "Petén",
+          "sub": "18.08",
+          "alto": 110,
+          "dura": 1.5
+        },
+        {
+          "dice": "Baja Verapaz",
+          "lugar": "mapa.gt15",
+          "texto": "Baja Verapaz",
+          "sub": "19.63",
+          "alto": 40
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Conalfa lo atribuyó a la poca cobertura educativa en Huehuetenango, en 2014, y a la barrera de la diversidad lingüística en el altiplano, en 2017.",
+      "hechos": [
+        "rz-h03",
+        "rz-h04"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -91.45,
+            15.5
+          ],
+          "dist_km": 480,
+          "azimut": -10,
+          "elevacion": 55,
+          "dice": "en Huehuetenango"
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.5,
+            15.55
+          ],
+          "dist_km": 400,
+          "azimut": -14,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Conalfa",
+          "unidades": [
+            "gt13"
+          ],
+          "dur": 1.0,
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "Huehuetenango",
+          "unidades": [
+            "gt13"
+          ],
+          "dur": 1.4,
+          "km": 7,
+          "sfx": "pulso"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Huehuetenango",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 110
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Al otro lado del mapa, el departamento de Guatemala tiene el índice más bajo: 4.72 %.",
+      "camara": [
+        {
+          "mira": [
+            -90.4,
+            15.0
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 78,
+          "dice": "el departamento de Guatemala"
+        },
+        {
+          "dice": "4.72 %",
+          "mira": "mapa.gt01",
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 62,
+          "para": true
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dice": "Al otro lado",
+          "dur": 0.8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "el departamento de Guatemala",
+          "unidades": [
+            "gt01"
+          ],
+          "dur": 1.0,
+          "sfx": "whoosh"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "4.72 %",
+          "valor": "4.72 %",
+          "rotulo": "departamento de Guatemala",
+          "cifra": "an-c01",
+          "fuente": "Conalfa, proyección 2025"
+        }
+      ],
+      "marcas": [
+        {
+          "texto": "Departamento de Guatemala",
+          "dice": "el departamento de Guatemala",
+          "lugar": "mapa.gt01"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Le siguen Sacatepéquez, con 7.65 %, y El Progreso, con 9.52 %.",
+      "camara": [
+        {
+          "mira": [
+            -90.5,
+            14.75
+          ],
+          "dist_km": 560,
+          "azimut": 0,
+          "elevacion": 66
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.3,
+            14.8
+          ],
+          "dist_km": 600,
+          "azimut": 4,
+          "elevacion": 66
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Sacatepéquez",
+          "unidades": [
+            "gt01",
+            "gt03"
+          ],
+          "dur": 1.0,
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "El Progreso",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02"
+          ],
+          "dur": 1.0,
+          "sfx": "tic"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "7.65 %",
+          "valor": "7.65 %",
+          "rotulo": "Sacatepéquez",
+          "cifra": "an-c03",
+          "fuente": "Conalfa, proyección 2025",
+          "hasta_dice": "9.52 %"
+        },
+        {
+          "dice": "9.52 %",
+          "valor": "9.52 %",
+          "rotulo": "El Progreso",
+          "cifra": "an-c02",
+          "fuente": "Conalfa, proyección 2025"
+        }
+      ],
+      "marcas": [
+        {
+          "texto": "Sacatepéquez",
+          "dice": "Sacatepéquez",
+          "lugar": "mapa.gt03"
+        },
+        {
+          "texto": "El Progreso",
+          "dice": "El Progreso",
+          "lugar": "mapa.gt02"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Luego, Chimaltenango, Santa Rosa y Quetzaltenango. Y Escuintla y Retalhuleu cierran los de abajo.",
+      "camara": [
+        {
+          "mira": [
+            -90.7,
+            14.7
+          ],
+          "dist_km": 700,
+          "azimut": 0,
+          "elevacion": 70,
+          "dice": "Chimaltenango"
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.9,
+            14.8
+          ],
+          "dist_km": 760,
+          "azimut": -6,
+          "elevacion": 72
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Chimaltenango",
+          "dur": 0.8,
+          "sfx": "tic",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt04"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Santa Rosa",
+          "dur": 0.8,
+          "sfx": "tic",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt04",
+            "gt06"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Quetzaltenango",
+          "dur": 0.8,
+          "sfx": "tic",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt04",
+            "gt06",
+            "gt09"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Escuintla",
+          "dur": 0.8,
+          "sfx": "tic",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt04",
+            "gt06",
+            "gt09",
+            "gt05"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Retalhuleu",
+          "dur": 0.8,
+          "sfx": "tic",
+          "mejores": 8
+        }
+      ],
+      "cifras": [],
+      "marcas": [
+        {
+          "dice": "Chimaltenango",
+          "lugar": "mapa.gt04",
+          "texto": "Chimaltenango",
+          "sub": "10.93",
+          "alto": 110,
+          "dura": 1.5
+        },
+        {
+          "dice": "Santa Rosa",
+          "lugar": "mapa.gt06",
+          "texto": "Santa Rosa",
+          "sub": "9.93",
+          "alto": 110,
+          "dura": 1.5
+        },
+        {
+          "dice": "Quetzaltenango",
+          "lugar": "mapa.gt09",
+          "texto": "Quetzaltenango",
+          "sub": "12.07",
+          "alto": 110,
+          "dura": 1.5
+        },
+        {
+          "dice": "Escuintla",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "sub": "10.05",
+          "alto": 40,
+          "dura": 1.5
+        },
+        {
+          "dice": "Retalhuleu",
+          "lugar": "mapa.gt11",
+          "texto": "Retalhuleu",
+          "sub": "12.17",
+          "alto": 190
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Guatemala, Sacatepéquez y Escuintla fueron también los de menos pobreza en 2023.",
+      "hechos": [
+        "rz-h13"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -90.6,
+            14.6
+          ],
+          "dist_km": 560,
+          "azimut": 8,
+          "elevacion": 55,
+          "dice": "fueron también"
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.75,
+            14.3
+          ],
+          "dist_km": 460,
+          "azimut": 12,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "Guatemala",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt05"
+          ],
+          "km": 7,
+          "dur": 1.4,
+          "sfx": "pulso"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "los de menos pobreza",
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt05"
+          ],
+          "dur": 1.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Guatemala",
+          "lugar": "mapa.gt01",
+          "texto": "Depto. de Guatemala",
+          "hasta_dice": "en 2023",
+          "alto": 190
+        },
+        {
+          "dice": "Sacatepéquez",
+          "lugar": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "hasta_dice": "en 2023",
+          "alto": 110
+        },
+        {
+          "dice": "Escuintla",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "hasta_dice": "en 2023",
+          "alto": 40
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "texto": "Y en todo el país, el analfabetismo es más alto entre las mujeres: 18.51 %, frente a 11.1 % de los hombres.",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 80,
+          "dice": "más alto entre las mujeres"
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.4,
+            15.3
+          ],
+          "dist_km": 940,
+          "azimut": -4,
+          "elevacion": 78
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dice": "en todo el país",
+          "dur": 0.8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "dice": "en todo el país",
+          "dur": 1.4,
+          "sfx": "pulso"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "18.51 %",
+          "valor": "18.51 %",
+          "rotulo": "mujeres, todo el país",
+          "cifra": "an-c25",
+          "fuente": "Conalfa, proyección 2025",
+          "hasta_dice": "11.1 %"
+        },
+        {
+          "dice": "11.1 %",
+          "valor": "11.1 %",
+          "rotulo": "hombres, todo el país",
+          "cifra": "an-c24",
+          "fuente": "Conalfa, proyección 2025"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "texto": "En Quiché, el censo de 2018 contó que el 42.6 % de las mujeres no sabía leer ni escribir.",
+      "hechos": [
+        "rz-h11"
+      ],
+      "camara": [
+        {
+          "mira": "mapa.gt14",
+          "dist_km": 800,
+          "azimut": 4,
+          "elevacion": 76,
+          "dice": "el censo de 2018"
+        },
+        {
+          "al": "fin",
+          "mira": "mapa.gt14",
+          "dist_km": 560,
+          "azimut": 10,
+          "elevacion": 60
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "En Quiché",
+          "unidades": [
+            "gt14"
+          ],
+          "dur": 1.0,
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "42.6 %",
+          "peores": 1,
+          "km": 10,
+          "dur": 1.6
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "42.6 %",
+          "valor": "42.6 %",
+          "rotulo": "mujeres de 15 años y más, Quiché, censo 2018",
+          "cifra": "rz-c17",
+          "fuente": "INE, Censo 2018"
+        }
+      ],
+      "marcas": [
+        {
+          "texto": "Quiché",
+          "dice": "En Quiché",
+          "lugar": "mapa.gt14"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "texto": "Donde menos se lee, las que más se quedan fuera son ellas.",
+      "final": "Donde menos se lee, las que más se quedan fuera son ellas.",
+      "hechos": [
+        "rz-h11"
+      ],
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "mapa.gt14",
+          "dist_km": 900,
+          "azimut": 2,
+          "elevacion": 80
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "t": 0,
+          "dur": 1.4
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "son ellas",
+          "unidades": [
+            "gt14"
+          ],
+          "dur": 1.0
+        }
+      ],
+      "consecuencia": {
+        "mecanismo": "quien",
+        "quien": "ellas",
+        "verbo": "se quedan"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "contorno",
+    "confianza": "alta",
+    "elegido_por_usuario": true,
+    "candidatos": [
+      "contorno"
+    ],
+    "razon": "El usuario eligió contorno: la lámina de escuela en tinta, lo encendido en el morado de la paleta sobre el papel claro."
+  },
+  "idea_visual": "El mapa de Guatemala como una lámina de escuela, dibujada en tinta: Quiché se levanta oscuro del papel y, departamento por departamento, se lee dónde la gente no aprendió a leer: el norte y el occidente de un lado, la capital y el sur del otro.",
+  "protagonista": "mapa",
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "contorno",
+      "mapa_razon": "Lo contado es un dato por departamento que cubre todo el país: solo desde arriba se ve que el analfabetismo se concentra en el norte y el occidente y es más bajo en la capital y el centro-sur.",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 4.72,
+            "gt02": 9.52,
+            "gt03": 7.65,
+            "gt04": 10.93,
+            "gt05": 10.05,
+            "gt06": 9.93,
+            "gt07": 21.44,
+            "gt08": 21.0,
+            "gt09": 12.07,
+            "gt10": 14.98,
+            "gt11": 12.17,
+            "gt12": 16.0,
+            "gt13": 23.48,
+            "gt14": 29.06,
+            "gt15": 19.63,
+            "gt16": 27.96,
+            "gt17": 18.08,
+            "gt18": 14.68,
+            "gt19": 14.08,
+            "gt20": 22.34,
+            "gt21": 17.17,
+            "gt22": 13.17
+          }
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        }
+      ],
+      "protagonista": "mapa",
+      "sonido": "ninguno",
+      "notas": "Pie: «Fuente: Conalfa, proyección 2025 (15 años y más) · Límites: geoBoundaries». Las razones: pobreza de la Encovi 2023 (rz-h06 arriba, rz-h13 abajo), con su año en la voz. Sin serie de otro año en el mismo indicador: no hay R5 (cambio). Kicker «EL MAPA DE · ANALFABETISMO». Pieza lagos: en contorno el lago de Izabal salía pintado como tierra; con ella se ve como agua."
+    }
+  },
+  "pie": "Fuente: Conalfa 2025 (proyección); INE, Encovi 2023 y Censo 2018 · Límites: geoBoundaries · Relieve: Mapzen · © OpenStreetMap",
+  "gancho": {
+    "id": "g3",
+    "familia": "escala",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, el catorce punto noventa y tres por ciento no sabe leer. Pero no se reparte parejo, ni por lugar ni entre hombres y mujeres: en Quiché llega al 29.06 %, el más alto del país. Le sigue Alta Verapaz, con 27.96 %, y Huehuetenango, con 23.48 %. Después vienen Sololá, Chiquimula y Totonicapán. Y Petén y Baja Verapaz completan los de arriba. Conalfa lo atribuyó a la poca cobertura educativa en Huehuetenango, en 2014, y a la barrera de la diversidad lingüística en el altiplano, en 2017. Al otro lado del mapa, el departamento de Guatemala tiene el índice más bajo: 4.72 %. Le siguen Sacatepéquez, con 7.65 %, y El Progreso, con 9.52 %. Luego, Chimaltenango, Santa Rosa y Quetzaltenango. Y Escuintla y Retalhuleu cierran los de abajo. Guatemala, Sacatepéquez y Escuintla fueron también los de menos pobreza en 2023. Y en todo el país, el analfabetismo es más alto entre las mujeres: 18.51 %, frente a 11.1 % de los hombres. En Quiché, el censo de 2018 contó que el 42.6 % de las mujeres no sabía leer ni escribir. Donde menos se lee, las que más se quedan fuera son ellas.",
+  "no_afirmar": [
+    "Que ser indígena o hablar un idioma maya cause el analfabetismo: el mapa no lo dice y la razón elegida es la pobreza, que va pegada a los departamentos sin decir que la causa",
+    "Una causa deducida del mapa (la cercanía a la capital, la montaña, la distancia)",
+    "El cambio entre 2018 y 2025: son series distintas (censo y proyección de Conalfa); no hay mapear cambio",
+    "Analfabetismo por municipio: no hay datos municipales verificados; el mapa no baja a municipios",
+    "Proporciones derivadas («el doble», «casi tres de cada diez», «seis veces») sin cálculo verificado",
+    "Programas, escuelas o maestros dibujados: no hay mundo de cerca verificado"
+  ],
+  "portada_t": "evento",
+  "palabra_clave": "analfabetismo en Guatemala",
+  "caption": {
+    "tiktok": "El analfabetismo en Guatemala por departamento, según la proyección 2025 de Conalfa: en Quiché, 29.06 % de quienes tienen 15 años o más no sabe leer ni escribir; en el departamento de Guatemala, 4.72 %. En todo el país, 14.93 %.\n\nDonde menos se lee, las que más se quedan fuera son ellas.\n\n#Guatemala #analfabetismo #Quiché #educación",
+    "instagram": "Analfabetismo en Guatemala por departamento (15 años y más, proyección 2025 de Conalfa).\n\nQuiché: 29.06 %\nAlta Verapaz: 27.96 %\nHuehuetenango: 23.48 %\nEl Progreso: 9.52 %\nSacatepéquez: 7.65 %\nDepartamento de Guatemala: 4.72 %\nTodo el país: 14.93 %\n\nMujeres: 18.51 % · hombres: 11.1 % (todo el país).\n\nDonde menos se lee, las que más se quedan fuera son ellas.\n\n#Guatemala #analfabetismo #Quiché #datos",
+    "facebook": "En Guatemala, el 14.93 % de quienes tienen 15 años o más no sabe leer ni escribir, según la proyección 2025 de Conalfa. Pero el mapa no se reparte parejo: en Quiché, 29.06 %; en el departamento de Guatemala, 4.72 %. Y entre las mujeres es más alto: 18.51 %, frente a 11.1 % de los hombres.\n\nDonde menos se lee, las que más se quedan fuera son ellas.\n\n#Guatemala #analfabetismo",
+    "shorts": "Analfabetismo en Guatemala por departamento: Quiché 29.06 % (Conalfa 2025)\n\nTodo el país, 14.93 %; el departamento de Guatemala, 4.72 % (proyección 2025 de Conalfa, 15 años y más).\n\nDonde menos se lee, las que más se quedan fuera son ellas.\n\n#Shorts #Guatemala #analfabetismo"
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-12-13",
+      "escena": 1,
+      "elemento": "titular",
+      "antes": {
+        "hasta": null
+      },
+      "cambios": {
+        "hasta": 2
+      },
+      "quita": [],
+      "por": "aviso titular lectura"
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": null
+      },
+      "cambios": {
+        "acercar": 0.6
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 2,
+      "quita": [],
+      "por": "corrección del crítico (C3, 3C14, 3C5, 3C12)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Pero no se reparte parejo:"
+      },
+      "cambios": {
+        "frase": "Pero no se reparte parejo, ni por lugar ni entre hombres y mujeres:"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 10,
+      "quita": [],
+      "por": "corrección del crítico (C3, 3C14, 3C5, 3C12)",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "pulso"
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección del crítico (C3, 3C14, 3C5, 3C12)",
+      "elemento": "eventos:1",
+      "antes": {
+        "km": 12
+      },
+      "cambios": {
+        "km": 10
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección del crítico (C3, 3C14, 3C5, 3C12)",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "mujeres de Quiché, censo 2018"
+      },
+      "cambios": {
+        "rotulo": "mujeres de 15 años y más, Quiché, censo 2018"
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 12,
+      "quita": [],
+      "por": "Corrección del usuario (razón de arriba de Conalfa, rz-h03/rz-h04), cierre c1 y recorte a ≤ 100 s",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Donde menos se lee, las que más se quedan fuera son ellas.",
+        "final": "Donde menos se lee, las que más se quedan fuera son ellas."
+      },
+      "cambios": {
+        "texto": "Donde menos se lee, las que más se quedan fuera son ellas.",
+        "final": "Donde menos se lee, las que más se quedan fuera son ellas."
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 5,
+      "quita": [],
+      "por": "Corrección del usuario (razón de arriba de Conalfa, rz-h03/rz-h04), cierre c1 y recorte a ≤ 100 s",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Alta Verapaz, Quiché y Huehuetenango también están entre los más pobres: en 2023, la pobreza llegó al 90.3 % en Alta Verapaz."
+      },
+      "cambios": {
+        "frase": "Conalfa lo atribuyó a la poca cobertura educativa en Huehuetenango, en 2014, y a la barrera de la diversidad lingüística en el altiplano, en 2017."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 5,
+      "quita": [],
+      "por": "Corrección del usuario (razón de arriba de Conalfa, rz-h03/rz-h04), cierre c1 y recorte a ≤ 100 s",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "90.3 %",
+        "valor": "90.3 %",
+        "rotulo": "pobreza, Alta Verapaz 2023",
+        "cifra": "rz-c34",
+        "fuente": "INE, Encovi 2023"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 5,
+      "quita": [],
+      "por": "Corrección del usuario (razón de arriba de Conalfa, rz-h03/rz-h04), cierre c1 y recorte a ≤ 100 s",
+      "elemento": "marcas:2",
+      "antes": {
+        "dice": "Huehuetenango",
+        "lugar": "mapa.gt13",
+        "texto": "Huehuetenango",
+        "hasta_dice": "la pobreza llegó",
+        "alto": 110
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 5,
+      "quita": [],
+      "por": "Corrección del usuario (razón de arriba de Conalfa, rz-h03/rz-h04), cierre c1 y recorte a ≤ 100 s",
+      "elemento": "marcas:1",
+      "antes": {
+        "dice": "Quiché",
+        "lugar": "mapa.gt14",
+        "texto": "Quiché",
+        "hasta_dice": "la pobreza llegó",
+        "alto": 40
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 5,
+      "quita": [
+        "hasta_dice"
+      ],
+      "por": "Corrección del usuario (razón de arriba de Conalfa, rz-h03/rz-h04), cierre c1 y recorte a ≤ 100 s",
+      "elemento": "marcas:0",
+      "antes": {
+        "dice": "Alta Verapaz",
+        "lugar": "mapa.gt16",
+        "texto": "Alta Verapaz",
+        "alto": 190,
+        "hasta_dice": "la pobreza llegó"
+      },
+      "cambios": {
+        "dice": "Huehuetenango",
+        "lugar": "mapa.gt13",
+        "texto": "Huehuetenango",
+        "alto": 110
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 5,
+      "quita": [
+        "km"
+      ],
+      "por": "Corrección del usuario (razón de arriba de Conalfa, rz-h03/rz-h04), cierre c1 y recorte a ≤ 100 s",
+      "elemento": "eventos:0",
+      "antes": {
+        "accion": "levantar",
+        "dice": "Alta Verapaz",
+        "unidades": [
+          "gt16",
+          "gt14",
+          "gt13"
+        ],
+        "dur": 1.4,
+        "sfx": "pulso",
+        "km": 7
+      },
+      "cambios": {
+        "accion": "encender",
+        "dice": "Conalfa",
+        "unidades": [
+          "gt13"
+        ],
+        "dur": 1.0,
+        "sfx": "tic"
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 5,
+      "quita": [],
+      "por": "Corrección del usuario (razón de arriba de Conalfa, rz-h03/rz-h04), cierre c1 y recorte a ≤ 100 s",
+      "elemento": "eventos:1",
+      "antes": {
+        "accion": "encender",
+        "dice": "los más pobres",
+        "unidades": [
+          "gt16",
+          "gt14",
+          "gt13"
+        ],
+        "km": null,
+        "dur": 1.0,
+        "sfx": null
+      },
+      "cambios": {
+        "accion": "levantar",
+        "dice": "Huehuetenango",
+        "unidades": [
+          "gt13"
+        ],
+        "km": 7,
+        "dur": 1.4,
+        "sfx": "pulso"
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 5,
+      "quita": [],
+      "por": "Corrección del usuario (razón de arriba de Conalfa, rz-h03/rz-h04), cierre c1 y recorte a ≤ 100 s",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": "también están",
+        "mira": [
+          -90.8,
+          15.25
+        ],
+        "dist_km": 620,
+        "azimut": -10,
+        "elevacion": 55
+      },
+      "cambios": {
+        "dice": "en Huehuetenango",
+        "mira": [
+          -91.45,
+          15.5
+        ],
+        "dist_km": 480,
+        "azimut": -10,
+        "elevacion": 55
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 9,
+      "quita": [],
+      "por": "Corrección del usuario (razón de arriba de Conalfa, rz-h03/rz-h04), cierre c1 y recorte a ≤ 100 s",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Guatemala, Sacatepéquez y Escuintla son también los de menos pobreza: en 2023, 21.6 % en el departamento de Guatemala."
+      },
+      "cambios": {
+        "frase": "Guatemala, Sacatepéquez y Escuintla fueron también los de menos pobreza en 2023."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 9,
+      "quita": [],
+      "por": "Corrección del usuario (razón de arriba de Conalfa, rz-h03/rz-h04), cierre c1 y recorte a ≤ 100 s",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "21.6 %",
+        "valor": "21.6 %",
+        "rotulo": "pobreza, depto. de Guatemala 2023",
+        "cifra": "rz-c36",
+        "fuente": "INE, Encovi 2023"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 9,
+      "quita": [],
+      "por": "Corrección del usuario (razón de arriba de Conalfa, rz-h03/rz-h04), cierre c1 y recorte a ≤ 100 s",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": "son también"
+      },
+      "cambios": {
+        "dice": "fueron también"
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 5,
+      "quita": [],
+      "por": "Corrección del usuario (razón de arriba de Conalfa, rz-h03/rz-h04), cierre c1 y recorte a ≤ 100 s",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -90.85,
+          15.3
+        ],
+        "dist_km": 580,
+        "azimut": -12,
+        "elevacion": 52
+      },
+      "cambios": {
+        "mira": [
+          -91.5,
+          15.55
+        ],
+        "dist_km": 400,
+        "azimut": -14,
+        "elevacion": 52
+      }
+    }
+  ],
+  "portada_encuadre": {
+    "acercar": 0.6
+  },
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-analfabetismo-por-departamento",
+  "slug": "analfabetismo-por-departamento",
+  "tema": "Analfabetismo por departamento",
+  "fecha": "2026-12-13",
+  "paleta": "jacaranda",
+  "musica": "jacaranda-1",
+  "desde": null,
+  "modo": "relieve",
+  "motor": "three",
+  "duracion_s": 93.1,
+  "creditos_voz": 706.93
+}

@@ -1119,6 +1119,14 @@ def validar_noticias(paletas):
                 err("M9 noticieros[%d].noticias[%d] sin titular o sin urls" % (i, k))
 
 
+def validar_hashtags():
+    """V5h (usuario, 2026-12-13): en todo caption.md entregado, los hashtags cierran el bloque de cada app."""
+    import hashtags as HT
+    for ruta in HT.entregados():
+        for f in HT.revisar_md(ruta):
+            err(f)
+
+
 def main():
     if "--huerfanas" in sys.argv:
         return huerfanas("--borrar" in sys.argv)
@@ -1146,6 +1154,7 @@ def main():
     validar_series()
     validar_youtube()
     validar_agendas()
+    validar_hashtags()
     for a in AVISOS:
         print("AVISO  " + a)
     for e in ERRORES:

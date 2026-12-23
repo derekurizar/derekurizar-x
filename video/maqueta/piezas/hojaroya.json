@@ -1,0 +1,257 @@
+{
+ "tipo": "hojaroya",
+ "clase": "pieza",
+ "cuando": "la roya de cerca: hoja de cafeto agrandada en su bandola con vecinas, cerezas y esporas; gota, estoma, manchas y polvo naranja",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la hoja (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en un esquema liso. Publica enves, estoma, gota, espora, lesion, punta, base y hoja-sana (si `sana`), con su lev; con `rama`, además bandola, cerezas y vecina"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde apunta la punta (grados; 0 = este, 90 = norte). Con 90, la hoja entera en 9:16: azimut 0, elevación 45–60°, dist_m ≈ 22 × tamano mirando «<id>.enves»; el estoma de cerca: mira «<id>.estoma», dist_m ≈ 4–6 × tamano, elevación 35–50°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.3,
+    5
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = hoja de 12 m de largo y ≈ 4.8 m de ancho sobre una platina: agrandada, no a escala; ni la voz ni la pantalla dan medidas)"
+  },
+  "mojar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase: cae una gota sobre el estoma y se asienta (salpica), brotan gotitas por la hoja (agua libre) y la espora cae dentro de la gota. Con la voz: evento `fase` {pieza, nombre: «mojar», de: 0, a: 1}. La fase manda"
+  },
+  "germinar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase: de la espora sale un tubo que avanza por la superficie hasta el estoma (la espora late mientras)"
+  },
+  "entrar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase: el tubo se mete por el estoma (un poro al ras, que se abre un poco) y dentro de la hoja crecen hebras finas y casi transparentes que se ramifican planas bajo la epidermis, a trasluz (genéricas); se apagan cuando salen las manchas"
+  },
+  "hifas_grosor": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.35,
+   "descripcion": "qué tan gruesas se ven las hebras dentro de la hoja (0 = un hilo, 1 = más visibles a lo lejos); ilustrativo"
+  },
+  "hifas_opacidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.55,
+   "descripcion": "cuánto se notan las hebras a trasluz (0 = invisibles, 1 = marcadas); nunca tapan la hoja"
+  },
+  "manchar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase: el agua se seca y salen manchas pálidas (la primera donde entró) que crecen y se juntan; la espora y el tubo quedan bajo la mancha"
+  },
+  "esporular": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase: las manchas se cubren de polvo naranja (las más viejas primero, granos en relieve) y el polvo se suelta en tandas que se lleva el aire"
+  },
+  "secar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase opcional: el centro de la mancha vieja se seca y oscurece y el polvo queda en el margen"
+  },
+  "manchas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    10
+   ],
+   "defecto": 8,
+   "descripcion": "cuántas manchas (ilustrativo, no un dato): la primera en el estoma y las demás cerca, para que se junten"
+  },
+  "sana": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "una hoja sana verde (por el haz) y un brote de hojas tiernas verdes: con `rama`, la vecina de la punta de la bandola y el brote en su punta; sin rama, al lado sobre la platina"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: estomas, gotitas, granos de polvo y tandas"
+  },
+  "rama": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la hoja cuelga de su bandola (rama de cafeto con nudos) sobre un suelo de tierra con hojarasca, con hojas vecinas, cerezas y esporas en el aire: un escenario; false = la hoja sola sobre su platina, como antes. Con rama publica además bandola, cerezas y vecina"
+  },
+  "vecinas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "cuántas hojas vecinas en pares cruzados en los nudos de la bandola (la primera, por el envés, con roya vieja; la segunda, la de la punta, sana por el haz; la tercera, el par de la central hacia la cámara)"
+  },
+  "roya_vecina": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuánta roya vieja tiene la vecina: manchas secas en el centro y polvo naranja en el margen que se suelta en tandas (ilustrativo)"
+  },
+  "cerezas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un racimo de cerezas verdes alrededor de un nudo de la bandola, en la axila de las hojas (sin variedad)"
+  },
+  "esporas_aire": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "esporas sueltas que salen de la vecina enferma, flotan y se posan sobre la hoja central (ilustrativas, nunca un dato; 0 = ninguna)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "animar",
+  "particulas"
+ ],
+ "nivel": "escenario",
+ "contiene": [
+  "una hoja de cafeto elíptica y acuminada por el envés, verde pálido y áspera (sin lustre), con la nervadura central y nueve pares de secundarias en relieve y el borde ondulado",
+  "la bandola: una rama de cafeto que cruza el cuadro con sus nudos engrosados, el pecíolo de cada hoja y cicatrices de hojas viejas",
+  "hojas vecinas en pares cruzados por el haz, verde oscuro y ásperas, que caen un poco",
+  "una hoja vecina con roya vieja: manchas secas y oscuras en el centro, polvo naranja en el margen que se suelta en tandas",
+  "un racimo de cerezas verdes en la axila de un nudo, con su cáliz",
+  "esporas agrandadas en forma de riñón que flotan desde la vecina y se posan sobre la hoja",
+  "unos 380 estomas agrandados entre las venas y uno mayor por donde entra la espora",
+  "una gota de agua transparente sobre ese estoma y gotitas repartidas por el envés (agua libre)",
+  "la espora con su tubo germinativo y, dentro de la hoja, hebras finas y casi transparentes que se ramifican planas a trasluz (genéricas)",
+  "manchas pálidas con borde clorótico que crecen y se juntan, cubiertas de granos de polvo naranja en relieve",
+  "el suelo de tierra bajo la rama, con la sombra de las hojas, hojarasca seca y terrones",
+  "con sana: la vecina de la punta sana y un brote de dos hojas tiernas verdes; sin rama: la hoja sola sobre una platina"
+ ],
+ "detalle": {
+  "mojar": "gota de agua sobre el estoma",
+  "germinar": "espora con su tubo germinativo",
+  "entrar": "estoma por donde entra el tubo",
+  "esporular": "lesión con polvo naranja",
+  "sana": "hoja sana al lado",
+  "rama": "la hoja central en su bandola",
+  "vecina": "hoja vecina con roya vieja",
+  "cerezas": "racimo de cerezas verdes"
+ },
+ "animado": "mojar: la gota cae, salpica y se asienta, brotan las gotitas y cae la espora; germinar: el tubo avanza y la espora late; entrar: el tubo se mete, el estoma se abre y las hebras se ramifican a trasluz bajo la epidermis y se apagan al salir las manchas; manchar: el agua se seca y las manchas crecen y se juntan; esporular: el polvo cubre las manchas y se suelta en tandas. Siempre (de t): la vecina enferma suelta polvo en tandas, las esporas sueltas flotan y se posan sobre la hoja central, el agua brilla y respira, el poro y el filamento laten. La fase manda; sin evento, los parámetros",
+ "gente": false,
+ "distancia_m": [
+  4,
+  45
+ ],
+ "caja_m": [
+  24,
+  26,
+  3.6
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "hoja.enves",
+  "azimut": 0,
+  "elevacion": 50,
+  "dist": 28
+ },
+ "ejemplo": {
+  "id": "hoja",
+  "tipo": "hojaroya",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 1,
+  "mojar": 1,
+  "germinar": 1,
+  "entrar": 1,
+  "manchar": 0.75,
+  "esporular": 0.7,
+  "secar": 0,
+  "manchas": 8,
+  "sana": true,
+  "semilla": 1,
+  "rama": true,
+  "vecinas": 3,
+  "roya_vecina": 0.8,
+  "cerezas": true,
+  "esporas_aire": 0.5
+ }
+}

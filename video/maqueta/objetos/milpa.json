@@ -1,0 +1,64 @@
+{
+ "tipo": "milpa",
+ "clase": "objeto",
+ "cuando": "una parcela de milpa genérica (surcos de maíz y lindero, sin gente): el campo junto a un pueblo, la falda cultivada vista de lejos o de cerca",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 60.0,
+  "ancho_m": 40.0,
+  "alto_m": 2.6
+ },
+ "poses": [
+  "parcela"
+ ],
+ "variantes": "variante del actor = el verdor: 0 verde pleno, 1, 2 (pintonea), 3, 4 seca (paja); sin variante, una al azar por id: pásala siempre",
+ "ejemplo": {
+  "objeto": "milpa"
+ },
+ "uso": {
+  "id": "milpa-1",
+  "tipo": "actor",
+  "objeto": "milpa",
+  "lugar": "parcela-1",
+  "rumbo": 30,
+  "variante": 0,
+  "pose_param": {
+   "trecho": 120,
+   "alcance": 80,
+   "pila": 24
+  },
+  "pose": "parcela"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "surcos de maíz con caña, corona de hojas y espiga",
+  "lomo de tierra y canal entre surcos",
+  "bordo del lindero",
+  "postes y dos hilos de cerco",
+  "arbustos del lindero"
+ ],
+ "animado": "el viento mece los surcos en una ola que cruza la parcela",
+ "gente": false,
+ "distancia_m": [
+  30,
+  2500
+ ],
+ "caja_m": [
+  60,
+  40,
+  2.6
+ ],
+ "pose_param": {
+  "trecho": "largo de la parcela, a lo largo de los surcos: 20–200 m (defecto 60)",
+  "alcance": "ancho de la parcela: 20–200 m (defecto 40)",
+  "pila": "cuántos surcos: 6–40 (defecto 16)",
+  "nota": "actor quieto: lugar + rumbo (hacia dónde corren los surcos); pose «parcela» opcional; el viento los mece siempre"
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "tipo": "bosqueseco",
+ "clase": "pieza",
+ "cuando": "bosque seco de tierras bajas de cerca: árboles bajos de copa rala, muchos pelones, arbustos, hojarasca, camino y lindero; una racha tira hojas",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del cuadro de bosque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor sobre un suelo liso sin `ambiente` encima: la pieza trae su propio suelo"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre el camino (grados; 0 = este, 90 = norte); el lindero y el potrero quedan a su derecha (rumbo − 90), el bosque a su izquierda. Cámaras (rumbo 0): desde el potrero, con el cerco y el camino delante y el bosque detrás: azimut 0, elevación 12–22°, dist_m 40–90; un árbol de cerca: mira «<id>.arbol», elevación 8–15°, dist_m 15–30; desde arriba: elevación 50–70°, dist_m 110–150"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    40,
+    160
+   ],
+   "defecto": 90,
+   "descripcion": "el lado del cuadro, en metros (los árboles guardan su tamaño, bajos de ≈ 4.5–10 m, ilustrativo: ninguna altura es un dato; más grande = más árboles). El monte sigue un cuarto del lado más allá a lo largo del camino y casi medio lado hacia el fondo, para que la cámara baja no vea el borde"
+  },
+  "hojas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.35,
+   "descripcion": "cuánta hoja les queda a los árboles y arbustos (0 = todos pelones, 1 = copa rala pero verde). Los que la van perdiendo se ven amarillos; ilustrativo, no es una medida"
+  },
+  "racha": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "el viento: 0 = calma (las copas apenas se mecen y cae una hoja de vez en cuando), 1 = la racha sacude las copas a favor del viento, tira muchas hojas que caen girando y levanta polvo del camino. La fase «racha» (evento `fase`, 0–1), si llega, manda sobre este valor: de 0 a 1 en la frase que la nombra"
+  },
+  "camino": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el camino de tierra con sus rodadas y el lomo con zacate que cruza el cuadro (genérico); sin él, el bosque llega hasta el lindero"
+  },
+  "ganado": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 0,
+   "descripcion": "reses genéricas (vaca de la biblioteca) que pastan y caminan un trecho en la franja de potrero al otro lado del lindero, nunca dentro del bosque. Su número no es un dato"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo de árboles, arbustos, hojarasca, piedras, la curva del camino y el andar del ganado"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "vaca"
+ ],
+ "kits": [
+  "particulas"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "arbol",
+  "azimut": 0,
+  "elevacion": 12,
+  "dist": 32
+ },
+ "ejemplo": {
+  "id": "seco",
+  "tipo": "bosqueseco",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 90,
+  "hojas": 0.35,
+  "racha": 0.7,
+  "camino": true,
+  "ganado": 3,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "suelo de tierra clara con manchas, más hojarasca bajo los árboles",
+  "árboles bajos y dispersos de tronco gris, corto y torcido: en paraguas, de varios tallos o erguidos, con ramillas finas en escoba",
+  "copas ralas: pocos manojos chicos de hojas, verdes, amarillos o ninguno según `hojas`",
+  "arbustos de varios tallos finos, unos con hojas y otros pelones",
+  "hojas secas sueltas sobre el suelo (la hojarasca)",
+  "piedras medio enterradas",
+  "matas de zacate seco, espesas en el potrero y a la orilla del camino",
+  "un camino de tierra con dos rodadas, el lomo del medio con zacate y piedritas sueltas",
+  "un lindero de postes torcidos con tres hilos de alambre de púas con su comba",
+  "una franja de potrero al otro lado del cerco con reses genéricas que pastan",
+  "hojas que caen girando y polvo que levanta la racha"
+ ],
+ "animado": "las copas, las ramillas, los arbustos y el zacate se mecen con el viento; con la racha (parámetro o fase «racha») se sacuden a favor del viento, caen muchas hojas girando que el viento lleva y quedan en el suelo, y el camino levanta polvo; en calma cae una hoja de vez en cuando; las reses pastan y a ratos caminan un trecho (todo función de t)",
+ "gente": false,
+ "distancia_m": [
+  15,
+  150
+ ],
+ "caja_m": [
+  135,
+  144,
+  11
+ ],
+ "poses": [
+  "comer",
+  "caminar"
+ ]
+}

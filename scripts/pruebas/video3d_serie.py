@@ -73,7 +73,9 @@ def main():
     g["escenas"][0].setdefault("titular", {})["kicker"] = "Parte 2 de 3"
     g["escenas"][-1]["invitacion"] = "Sígueme: en la tercera parte, por qué cayeron las casas de adobe."
     for k in g["caption"]:
-        g["caption"][k] = g["caption"][k].rstrip() + "\nSerie · Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil."
+        # V5h: la línea de la serie va antes de los hashtags, que cierran el caption
+        g["caption"][k] = V.HT.al_final(g["caption"][k].rstrip() + "\nSerie · Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.",
+                                        titulo=(k == "shorts"))
     f, _, loc = V.revisar_guion(g, st, t)
     ok(not f, "el guion de la parte 2 pasa C3D y S3D (%s)" % "; ".join(f[:3]))
     ok(isinstance(loc, dict) and loc["escenas"][-1]["voz"].endswith("casas de adobe."), "la invitación es la última oración de la voz del cierre")

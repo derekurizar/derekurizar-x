@@ -1,0 +1,200 @@
+{
+ "tipo": "rooftopplaza",
+ "clase": "pieza",
+ "cuando": "plaza genérica al aire libre en lo alto: áreas verdes, terrazas de restaurantes con gente, techo retráctil que se cierra, elevadores y gradas eléctricas",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la plaza (un lugar del mundo o [lon, lat]; en un esquema, [x, y] en metros): la losa ocupa 88 × 74 m alrededor (u −44…44, v −36…38), la plaza abierta 56 × 44 m (más de 2,000 m2)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre el frente sur (grados; 0 = este, 90 = norte). Los restaurantes quedan a la izquierda de ese rumbo (norte con 0) y al fondo (oeste con 0); los elevadores y las gradas, adelante (este con 0); el mirador, a la derecha (sur con 0). Toda la plaza con las terrazas: mira «<id>.plaza», azimut = rumbo + 20…40, elevación 14–25°, dist_m 60–95; las terrazas de cerca: mira «<id>.terrazas», azimut = rumbo, elevación 10–16°, dist_m 18–30; los elevadores y las gradas: mira «<id>.elevadores», azimut = rumbo + 60…80, dist_m 25–40; el techo que se cierra: elevación 30–45°, dist_m 90–130"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.8,
+    1.5
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: la gente 1.7 m, las mesas 0.74 m, cada nivel 5.2–5.6 m)"
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    8,
+    80
+   ],
+   "defecto": 26,
+   "descripcion": "a qué altura sobre la calle queda la losa (ILUSTRATIVO: no afirma cuántos pisos ni qué hay abajo; la fachada hacia abajo va en franjas genéricas)"
+  },
+  "cerrar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto está cerrado el techo retráctil sin evento (0 = abierto, los 8 paneles apilados al este; 1 = cerrado sobre toda la plaza). La fase «cerrar» (evento `fase` {pieza, nombre: \"cerrar\", de, a, dur}) manda cuando llega. Forma, material y mecanismo genéricos: paneles en arco de vidrio claro (ver `opacidad_techo`) que corren sobre dos vigas carril: cerrado deja ver la plaza, los elevadores y las gradas debajo"
+  },
+  "opacidad_techo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.15,
+   "descripcion": "cuánto tapa el vidrio del techo retráctil (0 = solo los montantes y las costillas; 0.15 = vidrio claro con reflejos tenues; 0.4 = vidrio ahumado). Material y color genéricos: ninguna fuente los dice"
+  },
+  "mesas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    36
+   ],
+   "defecto": 22,
+   "descripcion": "cuántas mesas redondas en las terrazas (se llenan: la fila norte de adelante, la columna oeste, la fila de atrás, la columna de afuera); cada una con 2 o 4 sillas, comensales sentados que sorben y algunas con sombrilla. ILUSTRATIVO: no cuenta restaurantes ni mesas reales"
+  },
+  "meseros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "meseros que salen de la puerta de un restaurante, atienden una mesa cercana y vuelven (ciclo de unos 20 s)"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 12,
+   "descripcion": "gente que LLEGA: sube por las gradas eléctricas desde abajo o sale de un elevador, camina por la plaza (algunos se detienen a platicar) y entra a un local. ILUSTRATIVO: no cuenta visitantes"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true = la gente con personajes de la biblioteca (comensales, meseros con delantal y quienes llegan, también niños); false = `persona`"
+  },
+  "entorno": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "edificios vecinos genéricos alrededor (sin marcas), para que se lea que la plaza está en lo alto de una ciudad densa"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: árboles, toldos, sombrillas, quién se sienta dónde, adónde va cada quien y los vecinos"
+  }
+ },
+ "escalas": [
+  "ciudad",
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "usa": [
+  "persona",
+  "ejecutiva",
+  "ejecutivo",
+  "vecina_urbana",
+  "vecino_urbano",
+  "joven_urbano",
+  "universitaria",
+  "universitario",
+  "oficinista",
+  "anciana",
+  "anciano",
+  "comerciante",
+  "nina",
+  "nino"
+ ],
+ "ejemplo": {
+  "id": "rooftop",
+  "tipo": "rooftopplaza",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "alto_m": 26,
+  "cerrar": 1,
+  "mesas": 22,
+  "meseros": 3,
+  "gente": 12,
+  "personajes": true,
+  "entorno": true,
+  "semilla": 1,
+  "opacidad_techo": 0.15
+ },
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "plaza",
+  "azimut": 28,
+  "elevacion": 38,
+  "dist": 115
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "losa en lo alto con la fachada del edificio hacia abajo en franjas genéricas y una baranda de vidrio en el borde",
+  "plaza abierta de 56 × 44 m con piso de losas, andador en cruz, bancas de madera y faroles",
+  "cuatro arriates de césped con árboles (tronco y copa) y arbustos",
+  "restaurantes sin marcas en L: vidrieras con montantes, puertas, toldos, pilastras y equipos en la azotea",
+  "segundo nivel de ventanales con su balcón y baranda de vidrio",
+  "terrazas de duela con mesas redondas, sillas, platos, sombrillas y jardineras bajas",
+  "comensales sentados que sorben y meseros que van de la puerta a las mesas",
+  "techo retráctil: columnas, vigas carril y 8 paneles en arco de vidrio claro con montantes y reflejos tenues que se apilan o se extienden (cerrado deja ver la plaza, los elevadores y las gradas)",
+  "4 elevadores de vidrio con su cabina que sube y baja, y su pasillo del segundo nivel",
+  "gradas eléctricas con peldaños que corren: unas suben desde abajo por un hueco en la losa, otras al segundo nivel",
+  "gente que llega por las gradas y los elevadores y camina a los locales",
+  "mirador al sur con jardineras y tumbonas",
+  "edificios vecinos genéricos alrededor"
+ ],
+ "animado": "los peldaños de las gradas corren; la gente sube por ellas desde abajo o sale de un elevador, cruza la plaza (algunos se detienen a platicar) y entra a un local; las cabinas suben y bajan con su ciclo; los comensales suben la taza y la regresan; los meseros salen, atienden una mesa y vuelven; el techo se extiende panel sobre panel con la fase «cerrar»; de noche vidrieras, ventanales, cabinas, faroles y guirnaldas encendidos con luz cálida genérica",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie",
+  "hablar",
+  "atender",
+  "sentado_sorber"
+ ],
+ "distancia_m": [
+  18,
+  130
+ ],
+ "caja_m": [
+  88,
+  74,
+  42
+ ]
+}

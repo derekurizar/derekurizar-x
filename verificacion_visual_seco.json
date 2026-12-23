@@ -1,0 +1,249 @@
+{
+ "eje": "visual-seco",
+ "hechos": [
+  {
+   "id": "visual-seco-h01",
+   "fecha": "2020",
+   "precision": "anio",
+   "texto": "El bosque seco de Guatemala está sobre todo en valles interiores (Nentón y Cuilco, Chixoy, Motagua); en la costa sur solo quedan algunos remanentes junto al manglar.",
+   "actores": [
+    "INAB"
+   ],
+   "lugar": "Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "Un técnico del INAB lo dijo en una charla institucional. Consecuencia para el dibujo: el «bosque seco» NO es una franja continua de 0 a 800 m entre el manglar y el cafetal; en la costa es un remanente. Ninguna fuente leída lo ubica en el transecto Champerico-Tajumulco como piso propio.",
+   "fuentes": [
+    {
+     "medio": "INAB, boletín «Bosque seco y su riqueza» (oct 2020)",
+     "url": "https://www.inab.gob.gt/images/boletines/2020/octubre/boletinBOSQUEseco.pdf",
+     "archivo": "sesiones/_descargas/historia/inab-gob-gt-90df153ec6.txt",
+     "fecha": "2020-10",
+     "cita": "existe bosque seco en el Valle del Motagua, desde el norte de Chimaltenango, rumbo a Zacapa colindando con Chiquimula, así como algunos remanentes en la costa sur en zonas aledañas al bosque"
+    }
+   ]
+  },
+  {
+   "id": "visual-seco-h02",
+   "fecha": "2021",
+   "precision": "anio",
+   "texto": "Un bosque seco son árboles de estructura pequeña y dispersos que pierden las hojas en la época seca, con plantas arbustivas entre ellos.",
+   "actores": [
+    "INAB"
+   ],
+   "lugar": "El Progreso (valle del Motagua)",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "Descripción general del INAB, escrita para El Progreso; el INAB dice que el clima, la altitud y el suelo limitan el desarrollo de los árboles. Sirve como regla de dibujo (copas ralas, árboles bajos, sin hojas en estiaje), no como retrato del Pacífico.",
+   "fuentes": [
+    {
+     "medio": "INAB, boletín «Bosque seco en El Progreso» (ago 2021)",
+     "url": "https://inab.gob.gt/images/boletines/2021/agosto/Bolet%C3%ADn%20Bosque%20seco.pdf",
+     "archivo": "sesiones/_descargas/historia/inab-gob-gt-a60f4ecab0.txt",
+     "fecha": "2021-08",
+     "cita": "árboles de estructuras pequeñas, dispersos, que pierden sus hojas durante la época seca del año"
+    }
+   ]
+  },
+  {
+   "id": "visual-seco-h03",
+   "fecha": "2020",
+   "precision": "anio",
+   "texto": "El bosque seco se define por la estacionalidad: la lluvia cae solo cinco o seis meses al año.",
+   "actores": [
+    "INAB"
+   ],
+   "lugar": "Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "Voz del técnico del INAB. Respalda la escena (hojas secas, viento caliente) como época seca; no fija mes.",
+   "fuentes": [
+    {
+     "medio": "INAB, boletín «Bosque seco y su riqueza» (oct 2020)",
+     "url": "https://www.inab.gob.gt/images/boletines/2020/octubre/boletinBOSQUEseco.pdf",
+     "archivo": "sesiones/_descargas/historia/inab-gob-gt-90df153ec6.txt",
+     "fecha": "2020-10",
+     "cita": "estacionalidad en la lluvia que solamente se da entre cinco y seis meses al año"
+    }
+   ]
+  },
+  {
+   "id": "visual-seco-h04",
+   "fecha": "2022",
+   "precision": "aprox",
+   "texto": "El humedal costero Manchón-Guamuchal, entre San Marcos y Retalhuleu, tiene bosque seco además de manglar.",
+   "actores": [
+    "Convención de Ramsar"
+   ],
+   "lugar": "Manchón-Guamuchal, San Marcos y Retalhuleu",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "Concuerda con el INAB 2020 (remanentes de bosque seco junto al manglar en la costa sur). El gate no cuenta a rsis.ramsar.org (secretaría de la Convención de Ramsar, organismo intergubernamental: conviene añadirlo a la lista); la fuente que cuenta es el INAB, con la que Ramsar coincide. El bosque seco aquí es un parche de la costa pegado al manglar, no un piso de ladera.",
+   "fuentes": [
+    {
+     "medio": "Convención de Ramsar, ficha del sitio 725 Manchón-Guamuchal",
+     "url": "https://rsis.ramsar.org/ris/725",
+     "archivo": "sesiones/_descargas/historia/rsis-ramsar-org-8058339053.txt",
+     "fecha": "2023-03",
+     "cita": "It is characterized by a combination of different plant communities including coastal dune flora, dry forest, mangrove forest, palm forest and freshwater marsh"
+    },
+    {
+     "medio": "INAB, boletín «Bosque seco y su riqueza» (oct 2020)",
+     "url": "https://www.inab.gob.gt/images/boletines/2020/octubre/boletinBOSQUEseco.pdf",
+     "archivo": "sesiones/_descargas/historia/inab-gob-gt-90df153ec6.txt",
+     "fecha": "2020-10",
+     "cita": "así como algunos remanentes en la costa sur en zonas aledañas al bosque"
+    }
+   ]
+  },
+  {
+   "id": "visual-seco-h05",
+   "fecha": "2022",
+   "precision": "aprox",
+   "texto": "En el humedal Manchón-Guamuchal se cría ganado.",
+   "actores": [
+    "Convención de Ramsar"
+   ],
+   "lugar": "Manchón-Guamuchal",
+   "estado": "no_confirmado",
+   "tipo_hecho": "acto",
+   "nota": "La ficha de Ramsar (no cuenta para el gate: secretaría intergubernamental no clasificada) lo dice del sitio entero, no del bosque seco. Un vaquero con ganado puede dibujarse como genérico de la costa; no se afirma que el ganado pasta en el bosque seco.",
+   "fuentes": [
+    {
+     "medio": "Convención de Ramsar, ficha del sitio 725 Manchón-Guamuchal",
+     "url": "https://rsis.ramsar.org/ris/725",
+     "archivo": "sesiones/_descargas/historia/rsis-ramsar-org-8058339053.txt",
+     "fecha": "2023-03",
+     "cita": "Human activities inside the Site include shrimp farming, ranching, and cattle grazing"
+    }
+   ]
+  },
+  {
+   "id": "visual-seco-h06",
+   "fecha": "2021",
+   "precision": "anio",
+   "texto": "Árboles y arbustos típicos del bosque seco del Motagua según el INAB: Bursera simaruba (jiote), Bursera graveolens, Guaiacum sanctum, Haematoxylon brasiletto, Leucaena diversifolia, Caesalpinia velutina, Acacia deamii, Tecoma stans.",
+   "actores": [
+    "INAB"
+   ],
+   "lugar": "El Progreso (valle del Motagua)",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "nota": "Son del Motagua, no de la costa. No dibujar con nombre de especie en la costa; el palo de jiote y las acacias que cita Ramsar para el Manchón (visto solo en un resumen de búsqueda, no leído) quedan sin respaldo guardado.",
+   "fuentes": [
+    {
+     "medio": "INAB, boletín «Bosque seco en El Progreso» (ago 2021)",
+     "url": "https://inab.gob.gt/images/boletines/2021/agosto/Bolet%C3%ADn%20Bosque%20seco.pdf",
+     "archivo": "sesiones/_descargas/historia/inab-gob-gt-a60f4ecab0.txt",
+     "fecha": "2021-08",
+     "cita": "Bursera simaruba, Bursera bipinnata,"
+    }
+   ]
+  },
+  {
+   "id": "visual-seco-h07",
+   "fecha": "2020",
+   "precision": "anio",
+   "texto": "El bosque seco es el 4 % del territorio nacional.",
+   "actores": [
+    "INAB"
+   ],
+   "lugar": "Guatemala",
+   "estado": "una_fuente",
+   "tipo_hecho": "estimacion",
+   "nota": "Cifra dicha en charla por un técnico del INAB. No mezclar con el 19.21 % de bs-T de IARNA (otra clasificación, ya marcado no afirmar). Si la voz la usa, atribuida.",
+   "fuentes": [
+    {
+     "medio": "INAB, boletín «Bosque seco y su riqueza» (oct 2020)",
+     "url": "https://www.inab.gob.gt/images/boletines/2020/octubre/boletinBOSQUEseco.pdf",
+     "archivo": "sesiones/_descargas/historia/inab-gob-gt-90df153ec6.txt",
+     "fecha": "2020-10",
+     "cita": "el 4% del territorio nacional"
+    }
+   ]
+  },
+  {
+   "id": "visual-seco-h08",
+   "fecha": "2026",
+   "precision": "anio",
+   "texto": "El bosque seco es un piso de ladera continuo de 0 a 800 m entre el manglar y el cafetal en la vertiente de San Marcos y Retalhuleu.",
+   "actores": [],
+   "lugar": "Champerico-Tajumulco",
+   "estado": "no_confirmado",
+   "tipo_hecho": "acto",
+   "nota": "Ninguna fuente lo sostiene; el INAB lo ubica en valles interiores y solo remanentes en la costa sur. El 0-800 m es el rango de «tierras cálidas» (clima), no de bosque seco.",
+   "fuentes": []
+  }
+ ],
+ "cifras": [
+  {
+   "id": "visual-seco-c01",
+   "texto": "lluvia solo cinco o seis meses al año",
+   "valor": [
+    5,
+    6
+   ],
+   "unidad": "meses con lluvia",
+   "anio": 2020,
+   "alcance": "nacional",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "fuentes": [
+    {
+     "medio": "INAB, boletín «Bosque seco y su riqueza» (oct 2020)",
+     "url": "https://www.inab.gob.gt/images/boletines/2020/octubre/boletinBOSQUEseco.pdf",
+     "archivo": "sesiones/_descargas/historia/inab-gob-gt-90df153ec6.txt",
+     "fecha": "2020-10",
+     "cita": "estacionalidad en la lluvia que solamente se da entre cinco y seis meses al año"
+    }
+   ]
+  },
+  {
+   "id": "visual-seco-c02",
+   "texto": "4 % del territorio nacional",
+   "valor": 4,
+   "unidad": "%",
+   "anio": 2020,
+   "alcance": "nacional",
+   "estado": "una_fuente",
+   "tipo_hecho": "estimacion",
+   "fuentes": [
+    {
+     "medio": "INAB, boletín «Bosque seco y su riqueza» (oct 2020)",
+     "url": "https://www.inab.gob.gt/images/boletines/2020/octubre/boletinBOSQUEseco.pdf",
+     "archivo": "sesiones/_descargas/historia/inab-gob-gt-90df153ec6.txt",
+     "fecha": "2020-10",
+     "cita": "el 4% del territorio nacional"
+    }
+   ]
+  }
+ ],
+ "citas": [],
+ "fotos": [],
+ "videos": [],
+ "casos": [],
+ "huecos": [
+  "No se encontró fuente leída sobre cómo se ve el bosque seco de la costa del Pacífico (especies, altura, sotobosque) ni sobre si ocupa un piso entre manglar y cafetal.",
+  "CONAP ficha Manchón-Guamuchal (PDF) no se pudo leer (solo 250 caracteres); su mención de mezquite, palo de jiote y acacias quedó solo en un resumen de búsqueda."
+ ],
+ "descartados": [
+  {
+   "texto": "En el humedal Manchón-Guamuchal se cría ganado.",
+   "motivo": "solo la ficha de Ramsar, que el gate no cuenta; el vaquero va genérico sin afirmarlo"
+  },
+  {
+   "texto": "El bosque seco es un piso de ladera continuo de 0 a 800 m entre el manglar y el cafetal en la vertiente de San Marcos y Retalhuleu.",
+   "motivo": "sin fuente; contradice al INAB (valles interiores, solo remanentes en la costa)"
+  }
+ ],
+ "no_afirmar": [
+  "que el bosque seco sea un piso continuo de 0 a 800 m entre el manglar y el cafetal",
+  "que 0-800 m (tierras cálidas) sea el rango del bosque seco",
+  "nombres de especies en el bosque seco de la costa (las listas leídas son del Motagua)",
+  "altura exacta de los árboles",
+  "fauna del bosque seco en la escena (lagarto escorpión, toroboj: son del Motagua)",
+  "que el ganado pasta en el bosque seco",
+  "mezclar 3.64 % (bs-S, USAC), 4 % (INAB) y 19.21 % (bs-T, IARNA)",
+  "un mes concreto de la época seca"
+ ]
+}

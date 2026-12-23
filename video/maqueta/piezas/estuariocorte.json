@@ -1,0 +1,261 @@
+{
+ "tipo": "estuariocorte",
+ "clase": "pieza",
+ "cuando": "corte de un lago unido al mar por un río: el cauce que entra por un delta, lago con orilla y vida, estrecho; capa dulce clara arriba y cuña de mar al fondo",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en la receta campo con suelo liso y sin ambiente en 550 m × tamano a la redonda. Publica, con su `lev` (lo que queda sobre la tapa en ese punto: en la cara del corte, negativo = a su profundidad), los lugares rio-entra (sobre el agua del cauce que entra), lago (sobre el agua), fondo-lago, nivel-mar, salida, ensanche (sobre el agua), boca y mar, en la cara del corte capa-dulce (el centro de la capa dulce sobre la cuña; en el tramo lago, la columna dulce bajo la superficie), cuna (a media cuña), capa-dulce, cuna-punta y haloclina (siguen a los eventos `fase` «cuna» y «crecida»), delta (el humedal entre los canales, para anclar objetos y marcas), cauce (sobre el agua del río que entra, en medio del delta) y delta-boca (la boca del cauce en el lago, sobre el agua: para la marca del río), entrada (la boca del cauce en el lago, sobre el agua: con cauce_entrada > 0, de lejos se lee a dist_m ≈ 500–900 × tamano y elevación 16–30°; de cerca, mira «<id>.delta» o «<id>.entrada» a dist_m ≈ 450–550 × tamano, azimut = rumbo + 20–40, elevación 12–20°), orilla (la orilla de enfrente del lago) y, con margen_oeste > 0, humedal-oeste (el bosque inundable) y, con ribera_alta > 0, ribera (la selva de atrás); los del perfil, solo si caen dentro del `tramo`"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre el agua, del río que entra al mar (grados; 0 = este, 90 = norte). La cara del corte (las dos aguas) se ve de frente con azimut = rumbo; de lado, azimut = rumbo ± 25–40; elevación 10–25°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = bloque de 1000 m con tramo todo, 220 m de fondo y 100 m bajo el mar: una maqueta, no a escala; lo hondo va exagerado). Para verlo entero en 9:16 (tramo todo): mira el centro, azimut = rumbo + 40, elevación ≈ 15°, dist_m ≈ 2050 × tamano; la cuña de cerca: mira «<id>.cuna», dist_m ≈ 500 × tamano; el lago: tramo lago y mira «<id>.lago»"
+  },
+  "tramo": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "lago",
+    "rio",
+    "todo"
+   ],
+   "defecto": "todo",
+   "descripcion": "qué parte del perfil se dibuja: lago (el río que entra, el delta, el lago, la salida y el arranque del estrecho: 520 m), rio (del final del lago al mar: la salida, el estrecho, el ensanche, el tramo bajo, la boca y el mar: 600 m) o todo (1000 m)"
+  },
+  "cuna": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "dónde está la punta de la cuña de agua de mar (fase `cuna`, 0–1; la fase manda): 1 = la punta toca la salida del lago y NO entra; 0 = solo queda sal en la boca. Ilustrativo: no es una distancia"
+  },
+  "crecida": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "las lluvias (fase `crecida`, 0–1): sube el agua del lago y del río aguas arriba (inunda el delta), la corriente se aviva y la cuña retrocede hacia la boca (la cuña que se ve = cuna × (1 − crecida))"
+  },
+  "fluir": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "la corriente de la capa dulce hacia el mar (fase `fluir`, 0–1): cuánto se ven las partículas y las flechas. Las de la cuña quedan casi quietas"
+  },
+  "renovar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "el agua nueva que entra por el delta y cruza el lago hasta la salida (fase `renovar`, 0–1): 0 = nada; 1 = ya llegó a la salida. Un tono más claro en la cara, ilustrativo (sin tiempo de renovación)"
+  },
+  "nivel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "la línea del nivel del mar (fase `nivel`, 0–1): rayas a cota 0 en la cara, que se dibujan del mar hacia el lago; en el lago quedan casi a ras de la superficie. 0 = sin línea"
+  },
+  "selva": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuánta selva baja hay en las orillas (el manglar bajo del ensanche y el humedal del delta van siempre)"
+  },
+  "margen_oeste": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "alarga el bloque aguas arriba, más allá del canto oeste del tramo (1 = 400 m × tamano): el río que entra sigue entre humedal con charcas, carrizo, hojas flotantes y bosque inundable de raíces tablares. Para que en un tramo lago o todo no se vea el canto izquierdo ni el vacío fuera del mundo; 0 = el bloque de siempre. No mueve el centro ni los lugares"
+  },
+  "ribera_alta": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "alarga el bloque hacia atrás, detrás de la orilla del fondo (1 = 650 m × tamano), con la ribera que sube en lomas bajas (hasta 60 m) cubiertas de selva tupida, más alta lejos: llena la mitad de arriba del cuadro cuando la cámara mira la cara de frente y baja (elevación 8–15°); 0 = el bloque de siempre"
+  },
+  "aves_delta": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    24
+   ],
+   "defecto": 12,
+   "descripcion": "aves zancudas claras genéricas (sin especie) posadas cerca de la entrada del río: ≈ 2 de cada 3 en el lodo de la orilla del lago y de los canales del delta, picoteando; las demás en colonia, de 1 a 3 por copa del bosque inundable, girando la cabeza. Van a ≈ 3 veces su tamaño para leerse a 500 m (maqueta, no a escala). 0 = ninguna"
+  },
+  "flotantes": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuántos manchones flotantes de plantas acuáticas genéricas (matas de hojas, sin flor ni especie) hay en el lago: la mitad frente a la entrada del río, la otra junto a la orilla; se mecen y derivan apenas y suben con la crecida (1 ≈ 16 manchones). 0 = ninguno"
+  },
+  "tono_dulce": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuánto color propio lleva el agua dulce: un agua clara y fría, sacada del tono del agua del estilo, que se distingue de la cuña de mar (el acento) y del suelo oscuro, en la cara del corte y en la superficie del lago y del río. En plano manda del todo (allí el agua del estilo es casi negra); en los demás estilos, a medias. 0 = el gris de antes. Tono ilustrativo (no es el color real del agua)"
+  },
+  "cauce_entrada": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "el cauce del río que entra, abierto y ancho (1 = 60 m × tamano más ancho hasta el lago): con más de 0, sin árboles a ≈ 6 + 34 × cauce_entrada m de su orilla en todo el delta (humedal bajo con carrizo en matas, arbustos sueltos, hojas flotantes y manchones a los lados), el agua del cauce más clara que el lago (tono ilustrativo) y rayas de corriente a todo lo largo que bajan y se abren en abanico al entrar al lago (más visibles con fluir), además de las partículas y la pluma más clara. Publica cauce (sobre el agua del cauce, en medio del delta) y delta-boca (su boca en el lago, para la marca del río). Se lee de lejos a dist_m ≈ 500–900 × tamano, mira «<id>.delta-boca» o «<id>.entrada», azimut = rumbo + 20–40, elevación 16–30°. 0 = el cauce angosto de siempre, pegado a la cara"
+  },
+  "peso_bloque": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "cuánto pesan las caras del bloque bajo el agua y el terreno (suelo y roca en capas): 1 = las bandas oscuras de siempre; menos = lo hondo se funde con el fondo del cuadro (en plano del todo, con vetas en línea clara; en los demás estilos a medias), para que en 9:16 no llenen media pantalla"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: las orillas, los árboles, el carrizo, las hojas flotantes, las plantas del fondo y las partículas"
+  }
+ },
+ "fases": [
+  "cuna",
+  "crecida",
+  "fluir",
+  "renovar",
+  "nivel"
+ ],
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": [
+   -120,
+   -40
+  ],
+  "azimut": 40,
+  "elevacion": 15,
+  "dist": 2300
+ },
+ "ejemplo": {
+  "id": "estuario",
+  "tipo": "estuariocorte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "tramo": "todo",
+  "cuna": 0.75,
+  "crecida": 0,
+  "fluir": 0.7,
+  "renovar": 0,
+  "nivel": 1,
+  "selva": 0.8,
+  "semilla": 1,
+  "margen_oeste": 0.6,
+  "ribera_alta": 0.6,
+  "aves_delta": 12,
+  "flotantes": 0.6,
+  "tono_dulce": 0.7,
+  "cauce_entrada": 0.8,
+  "peso_bloque": 0.5
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el río que entra por un delta bajo de humedal: canales, carrizo, hojas flotantes y bosque inundable de hoja ancha",
+  "el lago de fondo plano, con su superficie apenas sobre la línea del nivel del mar (rayas a cota 0 en la cara)",
+  "la salida del lago a un estrecho hondo",
+  "el ensanche somero con manglar bajo (5–8 m) de raíces zancudas en la orilla y plantas sumergidas en el fondo",
+  "el tramo bajo, la boca con su playa y el mar",
+  "selva baja en silueta en las orillas",
+  "en la cara del corte: la capa dulce arriba en un agua clara y fría propia (tono_dulce) y la cuña de agua de mar en el acento pegada al fondo, con la haloclina nítida y la punta en tono salobre",
+  "la corriente de la capa dulce hacia el mar: partículas y flechas; en la cuña, partículas casi quietas",
+  "las caras del bloque: sedimento bajo el agua, suelo y roca en capas que se funden con el fondo hacia lo hondo (peso_bloque)",
+  "con margen_oeste: el río que entra sigue al oeste entre humedal con charcas, carrizo, hojas flotantes y bosque inundable de hoja ancha con raíces tablares",
+  "con ribera_alta: la ribera de atrás sube en lomas bajas cubiertas de selva tupida que llena el fondo del cuadro",
+  "la entrada del río al lago: el cauce (ancho y abierto con cauce_entrada, desde el humedal del oeste: sin árboles en su orilla, humedal bajo con carrizo, hojas flotantes y manchones a los lados, el agua más clara que el lago) y los canales del delta desembocan con su corriente (rayas claras a todo lo largo del cauce y partículas que bajan y se abren en abanico, flechas planas sobre el agua) y la pluma del agua que llega, más clara",
+  "la orilla del lago que se lee: franja mojada clara de lodo y arena, fondo somero claro bajo el agua, un cinturón de carrizo en matas con claros, hojas flotantes y el borde del agua que brilla",
+  "manchones flotantes de plantas acuáticas genéricas frente a la entrada y junto a la orilla (flotantes)",
+  "aves zancudas claras genéricas posadas en el lodo del delta y en las copas del bosque inundable (aves_delta)",
+  "la superficie del lago y del río en el mismo tono claro de la capa dulce (tono_dulce), más clara en la orilla somera"
+ ],
+ "animado": "la corriente de la capa dulce corre al mar (partículas y flechas, más rápidas en lo angosto y lentas en el lago); la cuña casi quieta con una onda lenta en la haloclina; las plantas del fondo se mecen; el espejo ondula; en la entrada del río la corriente baja por el cauce y se abre en abanico en el lago (rayas claras a todo lo largo del cauce con cauce_entrada, partículas y flechas planas), los manchones flotantes se mecen y derivan, las aves del lodo picotean y las de las copas giran la cabeza, y el borde del agua brilla y tiembla. Por fases: la punta de la cuña avanza hasta la salida del lago o retrocede a la boca (cuna), la crecida sube el agua e inunda el delta y empuja la cuña, el agua nueva cruza el lago (renovar) y la línea del nivel del mar se dibuja del mar al lago (nivel). Todo función de t",
+ "gente": false,
+ "distancia_m": [
+  400,
+  2600
+ ],
+ "caja_m": [
+  1000,
+  220,
+  110
+ ]
+}

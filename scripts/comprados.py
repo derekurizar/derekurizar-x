@@ -1,0 +1,1260 @@
+#!/usr/bin/env python3
+"""Videos 3D por encargo (videos-comprados/): proyectos por fases, cotización en PDF y control de rondas y pagos.
+
+Un cliente compra un video 3D; no va a las redes de @DerekUrizar. Cada proyecto vive en
+videos-comprados/proyectos/<AAAA-MM-DD>-<cliente>-<slug>/ con su proyecto.json y una carpeta por fase. Los precios, las
+rondas, los plazos, los pagos (50/30/20) y los términos salen SOLO de videos-comprados/tarifas.json; los datos del emisor,
+de videos-comprados/emisor.json (fuera de git; sin él, la cotización sale como BORRADOR). Guía: videos-comprados/README.md.
+
+Subcomandos:
+  nuevo CLIENTE SLUG --duracion S --formato 16:9[,9:16] [--tema …] [--objetivo …] [--uso …] [--contacto …]
+        crea la carpeta, proyecto.json (fase «descubrimiento») y las carpetas de las fases
+  cotizar PROYECTO [--extra ID[:N] …] [--urgente] [--descuento Q] [--sin-pdf]
+        calcula el precio, numera (COT-AAAA-NNN), llena plantillas/cotizacion.html y exporta
+        01-propuesta/cotizacion-con-empresa-vN.pdf (+ png/) con scripts/render_informe.js --check; pasa el proyecto a «propuesta»
+  general [--fecha AAAA-MM-DD] [--sin-pdf]
+        la propuesta de servicios, sin cliente: tarifas, forma de pago, con qué cuenta el cliente, proceso, extras, términos y
+        cómo empezar → videos-comprados/propuesta-de-servicios/propuesta-de-servicios.pdf (+ png/). Con el nombre del
+        cliente y su video ya es una cotización: eso es `cotizar`
+  estado [PROYECTO]
+        la fase, rondas usadas/incluidas, días hábiles corridos/plazo, pagos y lo que falta; sin PROYECTO, el tablero
+  avanzar PROYECTO (--aprobar | --ronda [--extra-cobrada] | --pago anticipo|storyboard|final | --pausa | --reanudar)
+        [--fecha AAAA-MM-DD] [--nota …]
+        anota el paso con su fecha. Niega (exit 1): una ronda de más sin --extra-cobrada, salir de la propuesta sin el
+        anticipo, salir del storyboard sin el 30 %, pasar a la entrega final sin el 20 %
+  check [PROYECTO]
+        valida tarifas.json (pagos = 100 %, tramos en orden, fases y extras) y los proyecto.json
+
+Opciones comunes: --dir DIR (otra carpeta videos-comprados, para pruebas).
+Salida: 0 ok · 1 fallo o paso negado · 2 uso incorrecto.
+Los días hábiles cuentan de lunes a viernes (sin feriados).
+"""
+import argparse
+import datetime as dt
+import glob
+import html
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIR_DEF = os.path.join(RAIZ, "videos-comprados")
+CARPETAS = {"propuesta": "01-propuesta", "insumos": "02-insumos", "guion": "03-guion",
+            "storyboard": "04-storyboard", "video": "05-video", "entrega": "06-entrega"}
+PALETA = "cielo"   # el acento de la cotización (design/tokens.json → paletas)
+RE_SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+
+class Negado(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- utilidades
+def leer_json(ruta):
+    with open(ruta, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def escribir_json(ruta, obj):
+    tmp = ruta + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp, ruta)
+
+
+def hoy(fecha=None):
+    return dt.date.fromisoformat(fecha) if fecha else dt.date.today()
+
+
+def dias_habiles(desde, hasta):
+    """Días hábiles (lun–vie) transcurridos desde `desde` (exclusivo) hasta `hasta` (inclusive)."""
+    if not desde:
+        return 0
+    d, h = dt.date.fromisoformat(desde), dt.date.fromisoformat(hasta)
+    n = 0
+    while d < h:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5:
+            n += 1
+    return n
+
+
+def sumar_habiles(desde, n):
+    d = dt.date.fromisoformat(desde)
+    while n > 0:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5:
+            n -= 1
+    return d.isoformat()
+
+
+def q(monto):
+    """Q3,500.00"""
+    return "Q" + format(round(monto + 1e-9, 2), ",.2f")
+
+
+def esc(s):
+    return html.escape(str(s if s is not None else ""))
+
+
+def slugify(s):
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def duracion_texto(s):
+    m, r = divmod(int(s), 60)
+    if m and r:
+        return f"{m} min {r} s"
+    return f"{m} min" if m else f"{r} s"
+
+
+# ---------------------------------------------------------------- tarifas y precio
+def cargar_tarifas(base):
+    return leer_json(os.path.join(base, "tarifas.json"))
+
+
+def fase_def(T, fid):
+    for f in T["fases"]:
+        if f["id"] == fid:
+            return f
+    raise KeyError(fid)
+
+
+def orden_fases(T):
+    return [f["id"] for f in T["fases"]] + ["cerrado"]
+
+
+def plazo_fase(T, fid, duracion_s, urgente=False):
+    f = fase_def(T, fid)
+    dias = f.get("plazo_dias")
+    if dias and urgente:
+        dias = max(1, math.ceil(dias / 2))
+    return dias
+
+
+def precio(T, duracion_s, formatos, extras=None, urgente=False, descuento=0.0):
+    """Devuelve el desglose: líneas, subtotal, impuesto, total y los pagos 50/30/20 (con y sin impuesto)."""
+    lineas = []
+    tramo = None
+    for t in T["tramos"]:
+        if duracion_s <= t["hasta_s"]:
+            tramo = t
+            break
+    if tramo:
+        lineas.append({"concepto": tramo["etiqueta"], "detalle": duracion_texto(duracion_s), "cantidad": 1, "monto": float(tramo["precio"])})
+    else:
+        ultimo = T["tramos"][-1]
+        extra_min = math.ceil((duracion_s - ultimo["hasta_s"]) / 60)
+        lineas.append({"concepto": ultimo["etiqueta"], "detalle": "", "cantidad": 1, "monto": float(ultimo["precio"])})
+        lineas.append({"concepto": "Minuto adicional", "detalle": f"{extra_min} × {q(T['minuto_adicional'])}", "cantidad": extra_min,
+                       "monto": float(extra_min * T["minuto_adicional"])})
+    n_form = len(formatos) - T["formatos_incluidos"]
+    if n_form > 0:
+        e = T["extras"]["formato_extra"]
+        lineas.append({"concepto": e["descripcion"], "detalle": ", ".join(formatos[T["formatos_incluidos"]:]), "cantidad": n_form,
+                       "monto": float(n_form * e["precio"])})
+    for ident, cant in (extras or []):
+        if ident == "formato_extra":
+            raise ValueError("formato_extra se cobra solo con --formato; no se pide con --extra")
+        if ident not in T["extras"]:
+            raise ValueError(f"extra desconocido: {ident} (válidos: {', '.join(sorted(T['extras']))})")
+        e = T["extras"][ident]
+        if e["precio"] is None:
+            raise ValueError(f"{ident} no tiene precio fijo ({e['unidad']}): cotízalo aparte")
+        lineas.append({"concepto": e["descripcion"], "detalle": e["unidad"], "cantidad": cant, "monto": float(cant * e["precio"])})
+    base = sum(l["monto"] for l in lineas)
+    if urgente:
+        r = T["urgencia"]["recargo"]
+        lineas.append({"concepto": T["urgencia"]["descripcion"], "detalle": f"+{round(r * 100)} %", "cantidad": 1, "monto": round(base * r, 2)})
+    if descuento:
+        lineas.append({"concepto": "Descuento", "detalle": "", "cantidad": 1, "monto": -float(descuento)})
+    subtotal = round(sum(l["monto"] for l in lineas), 2)
+    if subtotal <= 0:
+        raise ValueError("el subtotal quedó en cero o negativo")
+    tasa = T["impuesto"]["tasa"]
+    impuesto = round(subtotal * tasa, 2)
+    pagos, acum, acum_t = [], 0.0, 0.0
+    for k, p in enumerate(T["pagos"]):
+        if k < len(T["pagos"]) - 1:
+            m = round(subtotal * p["porcentaje"] / 100, 2)
+            mt = round((subtotal + impuesto) * p["porcentaje"] / 100, 2)
+        else:   # el último cuadra los centavos
+            m, mt = round(subtotal - acum, 2), round(subtotal + impuesto - acum_t, 2)
+        acum += m
+        acum_t += mt
+        pagos.append({"id": p["id"], "porcentaje": p["porcentaje"], "cuando": p["cuando"], "monto": m, "con_impuesto": mt})
+    return {"lineas": lineas, "subtotal": subtotal, "impuesto": impuesto, "total": round(subtotal + impuesto, 2), "pagos": pagos}
+
+
+# ---------------------------------------------------------------- proyectos
+def dir_proyectos(base):
+    return os.path.join(base, "proyectos")
+
+
+def resolver_proyecto(base, ref):
+    """Acepta una carpeta, un id completo o un sufijo único (cliente-slug o slug)."""
+    if os.path.isfile(os.path.join(ref, "proyecto.json")):
+        return os.path.abspath(ref)
+    cands = [d for d in sorted(glob.glob(os.path.join(dir_proyectos(base), "*"))) if os.path.isfile(os.path.join(d, "proyecto.json"))]
+    exactos = [d for d in cands if os.path.basename(d) == ref]
+    if exactos:
+        return exactos[0]
+    sufijo = [d for d in cands if os.path.basename(d).endswith("-" + ref)]
+    if len(sufijo) == 1:
+        return sufijo[0]
+    if len(sufijo) > 1:
+        raise SystemExit(f"ERROR: «{ref}» es ambiguo: {', '.join(os.path.basename(d) for d in sufijo)}")
+    raise SystemExit(f"ERROR: no encuentro el proyecto «{ref}» en {os.path.relpath(dir_proyectos(base), RAIZ)}")
+
+
+def todos(base):
+    return [d for d in sorted(glob.glob(os.path.join(dir_proyectos(base), "*"))) if os.path.isfile(os.path.join(d, "proyecto.json"))]
+
+
+def anotar(P, fecha, evento, nota=None):
+    h = {"fecha": fecha, "evento": evento}
+    if nota:
+        h["nota"] = nota
+    P.setdefault("historial", []).append(h)
+
+
+def cmd_nuevo(a, base):
+    T = cargar_tarifas(base)
+    cliente, slug = slugify(a.cliente), a.slug
+    if not RE_SLUG.match(slug):
+        raise SystemExit("ERROR: el slug va en minúsculas, sin tildes, con guiones y sin fecha")
+    formatos = [f.strip() for f in a.formato.split(",") if f.strip()]
+    malos = [f for f in formatos if f not in T["formatos_validos"]]
+    if not formatos or malos:
+        raise SystemExit(f"ERROR: formato inválido {malos or ''} (válidos: {', '.join(T['formatos_validos'])})")
+    if a.duracion < 15:
+        raise SystemExit("ERROR: --duracion va en segundos (≥ 15)")
+    fecha = hoy(a.fecha).isoformat()
+    pid = f"{fecha}-{cliente}-{slug}"
+    carpeta = os.path.join(dir_proyectos(base), pid)
+    if os.path.exists(carpeta):
+        raise SystemExit(f"ERROR: ya existe {os.path.relpath(carpeta, RAIZ)}")
+    for sub in CARPETAS.values():
+        os.makedirs(os.path.join(carpeta, sub), exist_ok=True)
+    P = {
+        "id": pid,
+        "cliente": {"nombre": a.cliente, "contacto": a.contacto or "", "empresa": a.empresa or ""},
+        "video": {"tema": a.tema or "", "objetivo": a.objetivo or "", "uso": a.uso or "", "duracion_s": a.duracion,
+                  "formatos": formatos, "voz": "sintetica", "idioma": "español"},
+        "fase": "descubrimiento",
+        "fases": {f["id"]: {"inicio": None, "aprobada": None, "rondas": 0, "rondas_extra": 0} for f in T["fases"]},
+        "insumos_completos": None,
+        "pagos": {p["id"]: None for p in T["pagos"]},
+        "pausa": None,
+        "cotizacion": None,
+        "historial": [],
+    }
+    P["fases"]["descubrimiento"]["inicio"] = fecha
+    anotar(P, fecha, "nuevo")
+    escribir_json(os.path.join(carpeta, "proyecto.json"), P)
+    shutil.copy(os.path.join(base, "plantillas", "brief.md"), os.path.join(carpeta, "brief.md"))
+    shutil.copy(os.path.join(base, "plantillas", "insumos.md"), os.path.join(carpeta, CARPETAS["insumos"], "insumos.md"))
+    print(f"OK -> {os.path.relpath(carpeta, RAIZ)} · {duracion_texto(a.duracion)} · {', '.join(formatos)}")
+    print("Siguiente: llena brief.md con la llamada y corre `comprados.py cotizar " + pid + "`")
+    return 0
+
+
+# ---------------------------------------------------------------- cotización
+def siguiente_numero(base, anio, propio=None):
+    n = 0
+    for d in todos(base):
+        c = leer_json(os.path.join(d, "proyecto.json")).get("cotizacion") or {}
+        m = re.match(r"COT-(\d{4})-(\d{3})$", c.get("numero") or "")
+        if m and int(m.group(1)) == anio and os.path.basename(d) != propio:
+            n = max(n, int(m.group(2)))
+    return f"COT-{anio}-{n + 1:03d}"
+
+
+def emisor(base):
+    ruta = os.path.join(base, "emisor.json")
+    if os.path.isfile(ruta):
+        return leer_json(ruta), False
+    return leer_json(os.path.join(base, "emisor.ejemplo.json")), True
+
+
+def css_raiz():
+    tk = leer_json(os.path.join(RAIZ, "design", "tokens.json"))
+    doc, pal = tk["documento"], tk["paletas"][PALETA]
+
+    def rgb(h):
+        h = h.lstrip("#")
+        return ",".join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
+    t = rgb(doc["tinta"])
+    ac = rgb(pal["papel_tinta"])
+    # papel casi blanco (el del informe, aclarado): un documento técnico, no un cartel
+    return (":root { --papel: color-mix(in srgb, %s 30%%, white); --tinta: %s; --acento: %s; --acento-medio: rgba(%s,.55); "
+            "--acento-suave: rgba(%s,.12); --acento-tenue: rgba(%s,.05); --gris: rgba(%s,.68); --tinta-suave: rgba(%s,.86); "
+            "--regla: rgba(%s,.18); --regla-fuerte: rgba(%s,.55); --fondo-pantalla: rgba(%s,.16); --sombra: rgba(0,0,0,.18); }"
+            % (doc["papel"], doc["tinta"], pal["papel_tinta"], ac, ac, ac, t, t, t, t, t))
+
+
+def variables(T):
+    """Las variables que pueden usar los términos y la lista «a favor» de tarifas.json."""
+    vals = dict(T["plazos"])
+    vals["validez_dias"] = T["validez_dias"]
+    for f in T["fases"]:
+        vals[f"rondas_{f['id']}"] = f["rondas"]
+    for pg in T["pagos"]:
+        vals[f"pago_{pg['id']}"] = pg["porcentaje"]
+    for k, e in T["extras"].items():
+        if e["precio"] is not None:
+            vals[k] = q(e["precio"]).replace(".00", "")
+    vals["total_ejemplo"] = cronograma(T, 180)[2]
+    return vals
+
+
+def texto_termino(T, s):
+    return s.format(**variables(T))
+
+
+# ---------------------------------------------------------------- el documento (propuesta técnica)
+# Dos documentos con la misma base: la propuesta general (sin cliente) y la propuesta con empresa. Cada hoja es una
+# <section class="pagina"> Letter; las secciones se numeran (1, 1.1…) y el índice se llena al final con su página.
+
+def plazo_texto(T, fid, duracion_s=None, urgente=False):
+    """Texto del plazo de una fase; sin duración (propuesta general), el del video va como rango."""
+    if fid == "insumos":
+        return "Inicia el cronograma"
+    if fid == "garantia":
+        return f'{T["plazos"]["garantia_dias_naturales"]} días naturales'
+    if fid == "descubrimiento":
+        return "Antes de cotizar"
+    plazo = plazo_fase(T, fid, duracion_s or 60, urgente)
+    if not plazo:
+        return "—"
+    return f'{plazo} día{"s" if plazo > 1 else ""} hábil{"es" if plazo > 1 else ""}'
+
+
+def nombre_pago(T, pid):
+    return {"anticipo": "Anticipo", "storyboard": "Segundo desembolso", "final": "Desembolso final"}.get(pid, pid)
+
+
+def cronograma(T, duracion_s, urgente=False):
+    """Ejemplo: el cliente devuelve sus correcciones el mismo día (plazos.ejemplo_revision_dias) y un ajuste de la mitad del plazo.
+    Devuelve las filas (fase, [(desde, hasta, tipo)]), los hitos (día, texto, pago) y el total en días hábiles."""
+    resp = T["plazos"].get("ejemplo_revision_dias", 0)
+    filas, hitos, d = [], [(0, "Información completa", None)], 0
+    aprob = {"guion": "Guion aprobado", "storyboard": "Storyboard aprobado", "video": "Video aprobado"}
+    for fid in ("guion", "storyboard", "video"):
+        p = plazo_fase(T, fid, duracion_s, urgente)
+        aj = max(1, (p + 1) // 2)
+        tramos = [(d, d + p, "elab")] + ([(d + p, d + p + resp, "rev")] if resp else []) + [(d + p + resp, d + p + resp + aj, "aj")]
+        filas.append((fid, tramos))
+        d += p + resp + aj
+        hitos.append((d, aprob[fid], fase_def(T, fid).get("pago")))
+    p = plazo_fase(T, "entrega", duracion_s, urgente)
+    filas.append(("entrega", [(d, d + p, "elab")]))
+    d += p
+    hitos.append((d, "Entrega final", "final"))
+    filas.append(("garantia", [(d, d + 5, "gar")]))
+    return filas, hitos, d
+
+
+def svg_gantt(T, duracion_s, urgente=False):
+    filas, hitos, total = cronograma(T, duracion_s, urgente)
+    span = total + 5
+    semanas = -(-span // 5)
+    span = semanas * 5
+    W, L, top, alto = 672, 150, 30, 34
+    ancho = W - L - 4
+    x = lambda dia: L + dia * ancho / span
+    H = top + alto * len(filas) + 8
+    s = [f'<svg class="gantt" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Cronograma">',
+         '<defs><pattern id="rayas" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+         '<rect class="g-rev" width="6" height="6"/><line class="g-raya" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>']
+    for k in range(semanas):
+        x0, x1 = x(k * 5), x(k * 5 + 5)
+        if k % 2 == 0:
+            s.append(f'<rect class="g-banda" x="{x0:.1f}" y="{top - 4}" width="{x1 - x0:.1f}" height="{H - top}"/>')
+        s.append(f'<text class="g-eje" x="{(x0 + x1) / 2:.1f}" y="16" text-anchor="middle">Semana {k + 1}</text>')
+    s.append(f'<line class="g-base" x1="{L}" y1="{top - 4}" x2="{W - 4}" y2="{top - 4}"/>')
+    for i, (fid, tramos) in enumerate(filas):
+        y = top + i * alto
+        s.append(f'<text class="g-fila" x="0" y="{y + 21}">{esc(fase_def(T, fid)["nombre_largo"])}</text>')
+        s.append(f'<line class="g-guia" x1="{L}" y1="{y + alto}" x2="{W - 4}" y2="{y + alto}"/>')
+        for a, b, tipo in tramos:
+            clase = {"elab": "g-elab", "aj": "g-aj", "gar": "g-gar"}.get(tipo)
+            fill = ' fill="url(#rayas)"' if tipo == "rev" else ""
+            s.append(f'<rect class="{clase or "g-rev-borde"}"{fill} x="{x(a):.1f}" y="{y + 9}" width="{x(b) - x(a):.1f}" height="16"/>')
+    for dia, _txt, _pago in hitos:
+        cx = x(dia)
+        s.append(f'<line class="g-hito-linea" x1="{cx:.1f}" y1="{top - 4}" x2="{cx:.1f}" y2="{H - 8}"/>')
+        s.append(f'<path class="g-hito" d="M{cx:.1f},{top - 10} l6,6 l-6,6 l-6,-6 z"/>')
+    s.append("</svg>")
+    leyenda = ('<div class="leyenda"><span><i class="l-elab"></i>Elaboración</span>'
+               + ('<span><i class="l-rev"></i>Revisión del cliente</span>' if T["plazos"].get("ejemplo_revision_dias", 0) else '')
+               + '<span><i class="l-aj"></i>Ajustes</span><span><i class="l-gar"></i>Garantía</span><span><i class="l-hito"></i>Hito</span></div>')
+    return "".join(s) + leyenda, hitos, total
+
+
+def svg_flujo(T):
+    fases = T["fases"]
+    W, w, h, gap, fila2 = 672, 150, 64, 24, 104
+    s = [f'<svg class="flujo" viewBox="0 0 {W} {fila2 + h + 2}" width="{W}" height="{fila2 + h + 2}" role="img" aria-label="Fases del proyecto">']
+    pos = []
+    for i, f in enumerate(fases):
+        col, row = i % 4, i // 4
+        x0, y0 = col * (w + gap), 1 + row * fila2
+        pos.append((x0, y0))
+        clase = "f-caja f-cliente" if f["id"] in ("insumos",) else "f-caja"
+        s.append(f'<rect class="{clase}" x="{x0 + .5}" y="{y0}" width="{w - 1}" height="{h}"/>')
+        s.append(f'<text class="f-num" x="{x0 + 12}" y="{y0 + 22}">{i + 1}</text>')
+        s.append(f'<text class="f-nom" x="{x0 + 30}" y="{y0 + 22}">{esc(f["nombre_corto"])}</text>')
+        pago = next((p for p in T["pagos"] if p["id"] == f.get("pago")), None)
+        if pago:
+            sub = f'Pago {pago["porcentaje"]} %'
+        elif f["id"] == "insumos":
+            sub = "Inicia el cronograma"
+        elif f["id"] == "garantia":
+            sub = plazo_texto(T, "garantia")
+        elif f["rondas"]:
+            sub = f'{f["rondas"]} rondas incluidas'
+        else:
+            sub = "Resumen del proyecto"
+        if sub:
+            s.append(f'<text class="f-sub" x="{x0 + 12}" y="{y0 + 48}">{esc(sub)}</text>')
+    for i in range(len(fases) - 1):
+        (xa, ya), (xb, yb) = pos[i], pos[i + 1]
+        if ya == yb:
+            s.append(f'<path class="f-flecha" d="M{xa + w + 3},{ya + h / 2} H{xb - 5}"/><path class="f-punta" d="M{xb - 2},{ya + h / 2} l-7,-4 v8 z"/>')
+        else:
+            ym = ya + h + (fila2 - h) / 2
+            s.append(f'<path class="f-flecha" d="M{xa + w / 2},{ya + h + 1} V{ym} H{xb + w / 2} V{yb - 5}"/>'
+                     f'<path class="f-punta" d="M{xb + w / 2},{yb - 1} l-4,-7 h8 z"/>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+class Doc:
+    """Arma las hojas y lleva la numeración de secciones para el índice."""
+
+    def __init__(self, T, E, codigo, titulo_corto, borrador):
+        self.T, self.E, self.codigo, self.corto, self.borrador = T, E, codigo, titulo_corto, borrador
+        self.paginas, self.secciones, self.n1, self.n2, self.tablas, self.figuras = [], [], 0, 0, 0, 0
+
+    def h1(self, titulo):
+        self.n1 += 1
+        self.n2 = 0
+        self.secciones.append((str(self.n1), titulo, len(self.paginas) + 1))
+        return f'<h2 class="h1"><span class="num">{self.n1}</span>{esc(titulo)}</h2>'
+
+    def h2(self, titulo, derecha="", indice=True):
+        self.n2 += 1
+        num = f"{self.n1}.{self.n2}"
+        if indice:
+            self.secciones.append((num, titulo, len(self.paginas) + 1))
+        d = f'<span class="h2-meta">{derecha}</span>' if derecha else ""
+        return f'<h3 class="h2"><span class="num">{num}</span><span class="t">{esc(titulo)}</span>{d}</h3>'
+
+    def num(self, titulo):
+        return next(n for n, t, _p in self.secciones if t == titulo)
+
+    def tabla(self, titulo):
+        self.tablas += 1
+        return f'<p class="leyenda-t">Tabla {self.tablas}. {esc(titulo)}</p>'
+
+    def figura(self, titulo):
+        self.figuras += 1
+        return f'<p class="leyenda-t">Figura {self.figuras}. {esc(titulo)}</p>'
+
+    def hoja(self, cuerpo, portada=False):
+        if portada:
+            self.paginas.append(f'<section class="pagina portada">{cuerpo}' + "{PIE}</section>")
+        else:
+            cab = (f'<header class="cabeza"><span>{esc(self.corto)}</span><span>{esc(self.codigo)}</span></header>')
+            self.paginas.append(f'<section class="pagina">{cab}<div class="cuerpo">{cuerpo}</div>' + "{PIE}</section>")
+
+    def html(self):
+        n = len(self.paginas)
+        indice = "".join(
+            f'<div class="ind {"ind1" if "." not in num else "ind2"}"><span class="num">{num}</span><span class="t">{esc(t)}</span>'
+            f'<span class="puntos"></span><span class="pag">{pag}</span></div>' for num, t, pag in self.secciones)
+        out = []
+        for k, p in enumerate(self.paginas, 1):
+            pie = (f'<footer class="pie"><span>{esc(self.E["nombre"])}</span><span>Página {k} de {n}</span></footer>')
+            out.append(p.replace("{PIE}", "" if k == 1 else pie).replace("{INDICE}", indice))
+        return "\n".join(out)
+
+
+def bloque_contacto(E):
+    filas = [("Nombre", E["nombre"]), ("NIT", E.get("nit")), ("Correo", E.get("correo")), ("Teléfono y WhatsApp", E.get("telefono")),
+             ("Ciudad", E.get("ciudad"))]
+    return "".join(f'<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>' for k, v in filas if v)
+
+
+def portada(D, sobre, titulo, subtitulo, meta, para=None):
+    E = D.E
+    b = '<div class="borrador">BORRADOR</div>' if D.borrador else ""
+    meta_h = "".join(f'<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>' for k, v in meta)
+    para_h = (f'<div class="para"><p class="rotulo">Preparado para</p><p class="quien">{esc(para[0])}</p>'
+              + (f'<p class="det">{esc(para[1])}</p>' if para[1] else "") + "</div>") if para else ""
+    D.hoja(f'{b}<div class="port-arriba"><span class="port-nombre">{esc(E["nombre"])}</span><span>{esc(E.get("oficio", ""))}</span></div>'
+           f'<div class="port-centro"><p class="rotulo">{esc(sobre)}</p><h1 class="port-titulo">{esc(titulo)}</h1>'
+           f'<p class="port-sub">{esc(subtitulo)}</p>{para_h}</div>'
+           f'<div class="port-abajo"><div class="port-doc"><p class="rotulo">Documento</p><table class="meta-doc">{meta_h}</table></div>'
+           f'<div class="port-de"><p class="rotulo">Preparado por</p><table class="meta-doc">{bloque_contacto(E)}</table></div></div>',
+           portada=True)
+
+
+def hoja_indice(D):
+    D.hoja('<h2 class="h1 sin-num">Contenido</h2><div class="indice">{INDICE}</div>')
+
+
+def sec_alcance(D, intro):
+    T = D.T
+    v = variables(T)
+    incl = "".join(f"<li>{esc(x)}</li>" for x in T["incluye"])
+    fuera = "".join(f"<li>{esc(x)}</li>" for x in T["fuera_alcance"])
+    sup = "".join(f"<li>{esc(x.format(**v))}</li>" for x in T["supuestos"])
+    return (intro + D.h2("Alcance", "Lo que incluye el servicio y lo que queda fuera, salvo que se cotice aparte")
+            + f'<div class="dos alcance"><div><p class="rotulo">Incluido</p><ul class="vineta">{incl}</ul></div>'
+            + f'<div><p class="rotulo">Fuera del alcance</p><ul class="vineta">{fuera}</ul></div></div>'
+            + D.h2("Supuestos") + '<p>Los plazos y precios de este documento parten de estos supuestos:</p>' + f'<ol class="numerada">{sup}</ol>')
+
+
+def sec_metodologia(D):
+    T = D.T
+    filas = ""
+    for i, f in enumerate(T["fases"], 1):
+        pago = next((p for p in T["pagos"] if p["id"] == f.get("pago")), None)
+        filas += (f'<tr><td class="c">{i}</td><td>{esc(f["nombre_largo"])}</td><td>{esc(f["entregable"])}</td>'
+                  f'<td class="c">{f["rondas"] or "—"}</td><td class="c">{str(pago["porcentaje"]) + " %" if pago else "—"}</td></tr>')
+    return (D.h1("Metodología")
+            + '<p>El proyecto avanza en ocho fases. Cada una termina con un entregable que usted revisa y aprueba por escrito antes de '
+              'pasar a la siguiente, de modo que el trabajo siempre se construye sobre decisiones ya tomadas. Los pagos están '
+              'ligados a esos hitos y no a fechas.</p>'
+            + D.h2("Flujo del proyecto") + svg_flujo(T) + D.figura("Fases del proyecto y pagos asociados.")
+            + D.h2("Resumen de fases")
+            + '<table class="tabla"><thead><tr><th class="c">#</th><th>Fase</th><th>Entregable</th><th class="c">Rondas incluidas</th>'
+              f'<th class="c">Pago</th></tr></thead><tbody>{filas}</tbody></table>'
+            + D.tabla("Entregable, rondas de revisión y pago de cada fase."))
+
+
+def bloque_fase(D, i, f, duracion_s=None, urgente=False):
+    T = D.T
+    pago = next((p for p in T["pagos"] if p["id"] == f.get("pago")), None)
+    meta = [("Plazo", plazo_texto(T, f["id"], duracion_s, urgente)), ("Rondas", str(f["rondas"]) if f["rondas"] else "—"),
+            ("Pago", f'{pago["porcentaje"]} %' if pago else "—")]
+    meta_h = "".join(f'<div><span class="k">{k}</span><span>{esc(v)}</span></div>' for k, v in meta)
+    act = "".join(f"<li>{esc(x)}</li>" for x in f["actividades"])
+    filas = [("Objetivo", esc(f["objetivo"])), ("Por qué importa", esc(f["por_que"])), ("Actividades", f'<ul class="vineta">{act}</ul>'),
+             ("Usted aporta", esc(f["cliente"])), ("Entregable", esc(f["entregable"])), ("Criterio de aceptación", esc(f["aceptacion"]))]
+    det = "".join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in filas)
+    return (f'<div class="fase">' + D.h2(f["nombre_largo"], f"Fase {i} de {len(T['fases'])}", indice=False)
+            + f'<div class="fase-meta">{meta_h}</div><table class="det">{det}</table></div>')
+
+
+def hojas_fases(D, duracion_s=None, urgente=False):
+    fases = D.T["fases"]
+    grupos = [fases[0:2], fases[2:4], fases[4:6], fases[6:8]]
+    k = 1
+    for g, grupo in enumerate(grupos):
+        cuerpo = D.h1("Descripción de las fases") if g == 0 else ""
+        if g == 0:
+            cuerpo += '<p>Para cada fase: qué busca, por qué es importante, qué se hace, qué se necesita de usted y cuándo se da por terminada.</p>'
+        for f in grupo:
+            cuerpo += bloque_fase(D, k, f, duracion_s, urgente)
+            k += 1
+        D.hoja(cuerpo)
+    D.hoja(sec_compromisos(D))
+
+
+def sec_compromisos(D):
+    """Lo que el cliente tiene asegurado (tarifas.json → a_favor), dicho con claridad y sin letra chica."""
+    v = variables(D.T)
+    filas = "".join(f'<tr><th>{esc(x["titulo"].format(**v))}</th><td>{esc(x["texto"].format(**v))}</td></tr>' for x in D.T["a_favor"])
+    T = D.T
+    sin = ["Las rondas incluidas en guion, storyboard y video", "Los ajustes al video con marca de agua, antes de la entrega final",
+           f'La corrección de errores técnicos durante {T["plazos"]["garantia_dias_naturales"]} días después de la entrega']
+    con = ["Una ronda adicional a las incluidas", "Volver a una fase ya aprobada", "Cambios de texto después del storyboard (requieren grabar la voz)",
+           f'Cambios pedidos después de la entrega final ({v["ronda_video"]} por ronda)']
+    li = lambda xs: "".join(f"<li>{esc(x)}</li>" for x in xs)
+    return (D.h1("Compromisos con el cliente")
+            + '<p>Lo que usted tiene asegurado durante todo el proyecto:</p>' + f'<table class="det compromisos">{filas}</table>'
+            + D.h2("Qué no tiene costo y qué sí")
+            + f'<div class="dos"><div><p class="rotulo">Sin costo</p><ul class="vineta">{li(sin)}</ul></div>'
+              f'<div><p class="rotulo">Con costo, siempre avisado antes</p><ul class="vineta">{li(con)}</ul></div></div>')
+
+
+def sec_cronograma(D, duracion_s, urgente, general):
+    T = D.T
+    gantt, hitos, total = svg_gantt(T, duracion_s, urgente)
+    resp = T["plazos"]["respuesta_cliente_dias"]
+    hit = "".join(f'<tr><td>{esc(t)}</td><td class="n">{d}</td><td>{esc(nombre_pago(T, p) + " " + str(fase_def_pago(T, p)) + " %") if p else "—"}</td></tr>'
+                  for d, t, p in hitos)
+    cuerpo = (D.h1("Cronograma")
+              + f'<p>El cronograma cuenta días hábiles desde que la información del proyecto está completa (día 0). La propuesta, '
+                f'la aprobación y el anticipo ocurren antes. Es un ejemplo: en cada fase el productor entrega en su plazo, usted '
+                f'envía todas sus correcciones el mismo día y el productor las aplica en una ronda de ajustes. Usted tiene hasta '
+                f'{resp} días hábiles para responder; cada día que use, y cada ronda adicional, corre el calendario.</p>'
+              + D.h2("Cronograma de referencia" if general else "Cronograma del proyecto") + gantt
+              + D.figura(f"Diagrama de Gantt, ejemplo con correcciones el mismo día: {total} días hábiles hasta la entrega final"
+                         + (", con entrega urgente." if urgente else (", para cualquier duración del video." if general else ".")))
+              + D.h2("Hitos") + '<table class="tabla"><thead><tr><th>Hito</th><th class="n">Día hábil</th><th>Pago</th></tr></thead>'
+              + f'<tbody>{hit}</tbody></table>' + D.tabla("Hitos del proyecto y pagos asociados."))
+    D.hoja(cuerpo)
+
+
+def fase_def_pago(T, pid):
+    return next(p["porcentaje"] for p in T["pagos"] if p["id"] == pid)
+
+
+def sec_pagos(D, montos=None):
+    T = D.T
+    tasa = round(T["impuesto"]["tasa"] * 100)
+    filas = ""
+    for p in (montos or T["pagos"]):
+        m = (f'<td class="n">{q(p["monto"])}</td><td class="n">{q(p["con_impuesto"])}</td>' if montos else "")
+        filas += f'<tr><td>{esc(nombre_pago(T, p["id"]))}</td><td>{esc(p["cuando"])}</td><td class="n">{p["porcentaje"]} %</td>{m}</tr>'
+    cab = f'<th class="n">Monto</th><th class="n">Con {tasa} %</th>' if montos else ""
+    return (D.h2("Forma de pago") + ("" if montos else '<p>El pago se divide en tres desembolsos ligados a hitos del proyecto.</p>')
+            + f'<table class="tabla"><thead><tr><th>Desembolso</th><th>Momento</th><th class="n">%</th>{cab}</tr></thead><tbody>{filas}</tbody></table>'
+            + D.tabla("Desembolsos y el hito que los activa."))
+
+
+def sec_extras(D):
+    T = D.T
+    filas = "".join(f'<tr><td>{esc(e["descripcion"])}</td><td class="n">{q(e["precio"]) if e["precio"] is not None else "A cotizar"}</td>'
+                    f'<td>{esc(e["unidad"])}</td></tr>' for e in T["extras"].values())
+    filas += (f'<tr><td>{esc(T["urgencia"]["descripcion"])}</td><td class="n">+{round(T["urgencia"]["recargo"] * 100)} %</td><td>sobre el subtotal</td></tr>')
+    return (D.h2("Servicios adicionales") + '<table class="tabla"><thead><tr><th>Concepto</th><th class="n">Precio</th><th>Unidad</th></tr></thead>'
+            + f'<tbody>{filas}</tbody></table>' + D.tabla("Servicios adicionales, a solicitud del cliente."))
+
+
+def sec_cambios(D):
+    T = D.T
+    v = variables(T)
+    filas = "".join(f'<tr><td>{esc(f["nombre_largo"])}</td><td class="c">{f["rondas"]}</td><td class="n">{v.get("ronda_" + f["id"], "—")}</td></tr>'
+                    for f in T["fases"] if f["rondas"] and f["id"] != "propuesta")
+    return (D.h1("Gestión de cambios")
+            + '<p>Las revisiones son parte del proceso y están incluidas en el precio. Esta sección explica cómo se administran para '
+              'que cada cambio se atienda completo y el calendario se mantenga.</p>'
+            + D.h2("Rondas incluidas")
+            + '<table class="tabla"><thead><tr><th>Fase</th><th class="c">Rondas incluidas</th><th class="n">Ronda adicional</th></tr></thead>'
+            + f'<tbody>{filas}</tbody></table>' + D.tabla("Rondas de revisión por fase.")
+            + D.h2("Qué es una ronda")
+            + '<p>Una ronda es una lista con todos los comentarios de una revisión, enviada de una sola vez. Reunirlos en un mismo '
+              'envío permite atenderlos juntos, sin contradicciones, y que el plazo de la fase se mantenga. Si un cambio modifica '
+              'el tema, la estructura o la duración del video, se trata como un nuevo alcance y se prepara una cotización para él.</p>'
+            )
+
+
+def paginar(D, bloques, alto=900):
+    """Reparte bloques (fn, alto estimado en px) en hojas. fn se llama justo al colocar el bloque, así los h1/h2
+    quedan en el índice con la página correcta."""
+    cuerpo, usado = "", 0
+    for fn, h in bloques:
+        if cuerpo and usado + h > alto:
+            D.hoja(cuerpo)
+            cuerpo, usado = "", 0
+        cuerpo += fn()
+        usado += h
+    if cuerpo:
+        D.hoja(cuerpo)
+
+
+def _lineas(texto, por_linea):
+    return max(1, math.ceil(len(texto) / por_linea))
+
+
+def hoja_terminos(D):
+    """Los términos, agrupados (tarifas.json → terminos[*].grupo) y numerados N.1…N.k, en las hojas que hagan falta."""
+    T = D.T
+    bloques = [(lambda: D.h1("Términos y condiciones")
+                + '<p>Estas condiciones buscan que el proyecto avance claro para las dos partes: qué se incluye, cómo se decide y '
+                  'qué pasa si algo cambia.</p>', 110)]
+    n1 = D.n1 + 1
+    grupo = None
+    for k, t in enumerate(T["terminos"], 1):
+        g = t.get("grupo")
+        if g != grupo:
+            grupo = g
+            bloques.append((lambda g=g: f'<p class="grupo-t">{esc(g)}</p>', 40))
+        texto = texto_termino(T, t["texto"])
+        h = max(_lineas(t["titulo"], 24), _lineas(texto, 78)) * 18 + 16
+        bloques.append((lambda k=k, t=t, texto=texto:
+                        f'<div class="termino"><h4><span class="num">{n1}.{k}</span>{esc(t["titulo"])}</h4><p>{esc(texto)}</p></div>', h))
+    paginar(D, bloques)
+    D.n2 = len(T["terminos"])
+
+
+def hojas_preguntas(D):
+    T = D.T
+    v = variables(T)
+    bloques = [(lambda: D.h1("Preguntas frecuentes")
+                + '<p>Las dudas más comunes antes de empezar un proyecto. El detalle de cada respuesta está en los términos y condiciones.</p>', 90)]
+    for x in T["preguntas"]:
+        r = x["r"].format(**v)
+        h = _lineas(x["p"], 90) * 20 + _lineas(r, 118) * 19 + 24
+        bloques.append((lambda x=x, r=r: f'<div class="pregunta"><h4>{esc(x["p"])}</h4><p>{esc(r)}</p></div>', h))
+    paginar(D, bloques)
+
+
+def svg_formatos(T):
+    """El mismo cuadro en los cuatro formatos, a la misma altura: se ve cómo cambia el encuadre."""
+    H, gap, top = 116, 22, 2
+    medidas = [(f, H * a / b) for f in T["formatos"] for a, b in [tuple(int(n) for n in f["id"].split(":"))]]
+    total = sum(w for _f, w in medidas) + gap * (len(medidas) - 1)
+    W = 672
+    x = (W - total) / 2
+    s = [f'<svg class="formatos" viewBox="0 0 {W} {H + 62}" width="{W}" height="{H + 62}" role="img" aria-label="Formatos de entrega">']
+    for f, w in medidas:
+        vert = w < H
+        y = top
+        s.append(f'<rect class="fx-cielo" x="{x:.1f}" y="{y}" width="{w:.1f}" height="{H}"/>')
+        s.append(f'<circle class="fx-sol" cx="{x + w * .78:.1f}" cy="{y + H * .22:.1f}" r="{min(w, H) * .07:.1f}"/>')
+        g = y + H * .72
+        bw = min(w * .78, H * .9)
+        cx = x + w / 2
+        pk = g - bw * .5
+        s.append(f'<polygon class="fx-volcan" points="{cx - bw / 2:.1f},{g:.1f} {cx - bw * .07:.1f},{pk:.1f} {cx + bw * .07:.1f},{pk:.1f} {cx + bw / 2:.1f},{g:.1f}"/>')
+        s.append(f'<rect class="fx-suelo" x="{x:.1f}" y="{g:.1f}" width="{w:.1f}" height="{y + H - g:.1f}"/>')
+        tw = w * (.8 if vert else .42)
+        s.append(f'<rect class="fx-titulo" x="{x + w * .08:.1f}" y="{y + H * (.14 if f["id"] == "9:16" else .08):.1f}" width="{tw:.1f}" height="{max(5, H * .04):.1f}" rx="1"/>')
+        sy = y + H * (.8 if f["id"] == "9:16" else .86)
+        s.append(f'<rect class="fx-sub" x="{x + w * .2:.1f}" y="{sy:.1f}" width="{w * .6:.1f}" height="{max(4, H * .03):.1f}" rx="1"/>')
+        if f["id"] == "9:16":
+            s.append(f'<rect class="fx-segura" x="{x + w * .05:.1f}" y="{y + H * .1:.1f}" width="{w * .78:.1f}" height="{H * .76:.1f}"/>')
+            for j in range(3):
+                s.append(f'<circle class="fx-ui" cx="{x + w * .91:.1f}" cy="{y + H * (.5 + j * .1):.1f}" r="{w * .045:.1f}"/>')
+        s.append(f'<rect class="fx-marco" x="{x:.1f}" y="{y}" width="{w:.1f}" height="{H}"/>')
+        c = x + w / 2
+        s.append(f'<text class="fx-id" x="{c:.1f}" y="{H + 22}" text-anchor="middle">{esc(f["id"])}</text>')
+        s.append(f'<text class="fx-px" x="{c:.1f}" y="{H + 40}" text-anchor="middle">{esc(f["nombre"])}</text>')
+        s.append(f'<text class="fx-px" x="{c:.1f}" y="{H + 56}" text-anchor="middle">{esc(f["pixeles"])}</text>')
+        x += w + gap
+    s.append("</svg>")
+    return "".join(s)
+
+
+def hoja_formatos(D):
+    T = D.T
+    v = variables(T)
+    filas = "".join(f'<tr><td class="nw"><b>{esc(f["id"])}</b><br><span class="gris">{esc(f["nombre"])}</span></td><td>{esc(f["donde"])}</td>'
+                    f'<td>{esc(f["mejor"])}</td><td>{esc(f["ojo"])}</td></tr>' for f in T["formatos"])
+    rec = "".join(f"<li>{esc(x)}</li>" for x in T["formatos_recomendacion"])
+    D.hoja(D.h1("Formatos de entrega")
+           + f'<p>El formato es la proporción entre el ancho y el alto del video, y conviene elegirlo según dónde se verá. El precio incluye '
+             f'uno; cada formato adicional cuesta {v["formato_extra"]}. No es un recorte: cada escena se vuelve a encuadrar y los textos '
+             f'se acomodan al nuevo espacio.</p>'
+           + D.h2("Cómo se ve cada formato") + svg_formatos(T)
+           + D.figura("La misma escena en los cuatro formatos. En 9:16, la línea punteada marca la zona segura que no tapan los botones de las aplicaciones.")
+           + D.h2("Dónde funciona mejor cada uno")
+           + '<table class="tabla formatos-t"><thead><tr><th>Formato</th><th>Dónde se usa</th><th>Funciona mejor para</th><th>A tomar en cuenta</th></tr></thead>'
+           + f'<tbody>{filas}</tbody></table>' + D.tabla("Formatos y su uso recomendado. Entrega: " + T["especificaciones"])
+           + D.h2("Recomendación", indice=False) + f'<ul class="vineta">{rec}</ul>')
+
+
+def sec_productor(D):
+    E = D.E
+    return (D.h2("Sobre el productor") + f'<p>{esc(E.get("perfil", ""))}</p>'
+            + D.h2("Datos de contacto") + f'<table class="meta-doc ancha">{bloque_contacto(E)}</table>')
+
+
+def paginas_general(T, E, fecha, borrador):
+    """La propuesta general: servicio, metodología, fases, cronograma, inversión y condiciones, sin cliente."""
+    codigo = f"PS-{fecha.replace('-', '')}"
+    D = Doc(T, E, codigo, "Propuesta de servicios · Video 3D narrado", borrador)
+    portada(D, "Propuesta de servicios", "Producción de video 3D narrado",
+            "Alcance, metodología, cronograma, inversión y condiciones del servicio.",
+            [("Código", codigo), ("Versión", "1.0"), ("Fecha", fecha), ("Vigencia", f'{T["validez_dias"]} días')])
+    hoja_indice(D)
+    D.hoja(sec_alcance(D, D.h1("Introducción")
+                       + '<p>Este documento describe el servicio de producción de video 3D narrado: qué incluye, cómo se trabaja, '
+                         'cuánto tarda y cuánto cuesta. Es la base de cada cotización: la propuesta para un proyecto concreto '
+                         'conserva estas condiciones y agrega el video descrito, el monto exacto y su calendario.</p>'
+                       + D.h2("El servicio")
+                       + '<p>Un video en 3D con narración que explica un lugar, un proceso, un producto o una historia mostrándolo '
+                         'en movimiento. Se usa para presentar un proyecto, explicar cómo funciona algo, capacitar o comunicar '
+                         'resultados. Cada video se escribe y se diseña a partir de la información que usted entrega.</p>'))
+    D.hoja(sec_metodologia(D))
+    hojas_fases(D)
+    hoja_formatos(D)
+    sec_cronograma(D, 180, False, True)
+    tasa = round(T["impuesto"]["tasa"] * 100)
+    precios = "".join(f'<tr><td>{esc(t["etiqueta"])}</td><td class="n">{q(t["precio"] / (t["hasta_s"] / 60))}</td><td class="n"><b>{q(t["precio"])}</b></td></tr>'
+                      for t in T["tramos"])
+    precios += (f'<tr><td>Minuto adicional, después de {round(T["tramos"][-1]["hasta_s"] / 60)} minutos</td><td class="n">—</td>'
+                f'<td class="n"><b>{q(T["minuto_adicional"])}</b></td></tr>')
+    D.hoja(D.h1("Inversión")
+           + f'<p>El precio depende de la duración del video e incluye todo lo descrito en la sección {D.num("Alcance")}, en un formato de entrega. '
+             f'{esc(T["impuesto"]["nota"])} Una duración intermedia toma el precio del tramo siguiente.</p>'
+           + D.h2("Precios por duración") + '<table class="tabla"><thead><tr><th>Duración</th><th class="n">Equivale por minuto</th>'
+           + f'<th class="n">Precio</th></tr></thead><tbody>{precios}</tbody></table>'
+           + D.tabla(f"Precios por duración, en quetzales, sin el {tasa} % del {T['impuesto']['nombre']}.") + sec_pagos(D))
+    D.hoja(sec_extras(D) + sec_cambios(D).replace('class="h1"', 'class="h1 aparte"', 1))
+    hoja_terminos(D)
+    hojas_preguntas(D)
+    pasos = ["Una reunión de 20 a 30 minutos para conocer el tema, el objetivo, la duración y el formato.",
+             "Una propuesta con su nombre, el video descrito, el monto exacto y el calendario.",
+             f'Con su aprobación por escrito y el anticipo del {T["pagos"][0]["porcentaje"]} %, el proyecto inicia.']
+    D.hoja(D.h1("Información del productor") + sec_productor(D)
+           + D.h2("Próximos pasos") + '<ol class="numerada">' + "".join(f"<li>{esc(x)}</li>" for x in pasos) + "</ol>")
+    return D.html()
+
+
+def paginas_html(T, P, C, E, borrador):
+    """La propuesta con empresa: la misma base, dirigida a un cliente, con su video, su monto y su calendario."""
+    V, cli = P["video"], P["cliente"]
+    Dg = C["desglose"]
+    urg = C.get("urgente")
+    D = Doc(T, E, f'{C["numero"]} · v{C["version"]}', f'Propuesta técnica y económica · {cli.get("empresa") or cli["nombre"]}', borrador)
+    portada(D, "Propuesta técnica y económica", V.get("tema") or "Video 3D narrado",
+            "Producción de video 3D narrado: alcance, metodología, cronograma, inversión y condiciones.",
+            [("Cotización", C["numero"]), ("Versión", f'{C["version"]}.0'), ("Fecha", C["fecha"]), ("Válida hasta", C["valida_hasta"])],
+            para=(cli.get("empresa") or cli["nombre"], cli["nombre"] if cli.get("empresa") else cli.get("contacto")))
+    hoja_indice(D)
+    ficha = [("Cliente", cli["nombre"] + (f' · {cli["empresa"]}' if cli.get("empresa") else "")), ("Contacto", cli.get("contacto")),
+             ("Tema", V.get("tema")), ("Objetivo", V.get("objetivo")), ("Uso previsto", V.get("uso")),
+             ("Duración", f'hasta {duracion_texto(V["duracion_s"])}'), ("Formato", ", ".join(V["formatos"])),
+             ("Narración", "Voz sintética (IA) en " + V.get("idioma", "español")), ("Entrega", "Urgente" if urg else None)]
+    largos = [(k, v) for k, v in ficha if v and k in ("Tema", "Objetivo", "Uso previsto")]
+    cortos = [(k, v) for k, v in ficha if v and k not in ("Tema", "Objetivo", "Uso previsto")]
+    ficha_h = "".join(f'<tr><th>{esc(k)}</th><td colspan="3">{esc(v)}</td></tr>' for k, v in largos)
+    for j in range(0, len(cortos), 2):
+        par = cortos[j:j + 2]
+        ficha_h += "<tr>" + "".join(f'<th>{esc(k)}</th><td>{esc(v)}</td>' for k, v in par) + ("<th></th><td></td>" if len(par) == 1 else "") + "</tr>"
+    D.hoja(sec_alcance(D, D.h1("Resumen del proyecto")
+                       + D.h2("Datos del proyecto") + f'<table class="det ficha">{ficha_h}</table>'))
+    D.hoja(sec_metodologia(D))
+    hojas_fases(D, V["duracion_s"], urg)
+    hoja_formatos(D)
+    sec_cronograma(D, V["duracion_s"], urg, False)
+    tasa = round(T["impuesto"]["tasa"] * 100)
+
+    def det(l):
+        return f' <span class="gris">({esc(l["detalle"])})</span>' if l["detalle"] else ""
+    filas = "".join(f'<tr><td>{esc(l["concepto"])}{det(l)}</td><td class="n">{q(l["monto"])}</td></tr>' for l in Dg["lineas"])
+    filas += (f'<tr class="sub"><td>Subtotal</td><td class="n">{q(Dg["subtotal"])}</td></tr>'
+              f'<tr><td>{tasa} % {esc(T["impuesto"]["nombre"])}</td><td class="n">{q(Dg["impuesto"])}</td></tr>'
+              f'<tr class="tot"><td>Total</td><td class="n">{q(Dg["total"])}</td></tr>')
+    D.hoja(D.h1("Inversión") + D.h2("Detalle")
+           + f'<table class="tabla"><thead><tr><th>Concepto</th><th class="n">Monto</th></tr></thead><tbody>{filas}</tbody></table>'
+           + D.tabla("Inversión del proyecto, en quetzales; el impuesto se suma al facturar.")
+           + sec_pagos(D, Dg["pagos"]) + sec_extras(D))
+    D.hoja(sec_cambios(D))
+    hoja_terminos(D)
+    hojas_preguntas(D)
+    D.hoja(D.h1("Aceptación")
+           + '<p>Con su firma, o con su aprobación por escrito y el pago del anticipo, el cliente acepta esta propuesta, su alcance '
+             'y sus términos. El cronograma inicia cuando la información del proyecto está completa.</p>'
+           + f'<div class="firmas"><div class="firma"><span class="quien">{esc(cli["nombre"])}</span><span>Cliente</span><span>Firma y fecha</span></div>'
+             f'<div class="firma"><span class="quien">{esc(E["nombre"])}</span><span>Productor · NIT {esc(E.get("nit", ""))}</span><span>Firma y fecha</span></div></div>'
+           + D.h1("Información del productor").replace('class="h1"', 'class="h1 aparte"', 1) + sec_productor(D))
+    return D.html()
+
+
+def armar_documento(base, titulo, paginas):
+    plantilla = open(os.path.join(base, "plantillas", "cotizacion.html"), encoding="utf-8").read()
+    doc = (plantilla.replace("{{TITULO}}", esc(titulo)).replace("{{RAIZ_CSS}}", css_raiz()).replace("{{PAGINAS}}", paginas))
+    if re.search(r"#[0-9A-Fa-f]{3,8}\b", re.sub(r":root \{[^}]*\}", "", doc).split("<body", 1)[0].split("<style>", 1)[-1]):
+        raise SystemExit("ERROR: hay un color hex fuera de :root en la plantilla (regla 4: colores solo por variables)")
+    return doc
+
+
+def exportar_pdf(html_ruta, pdf, png):
+    """render_informe.js --check (P1–P5); devuelve True si pasa."""
+    r = subprocess.run(["node", os.path.join(RAIZ, "scripts", "render_informe.js"), html_ruta, "--pdf", pdf, "--png", png, "--check"],
+                       cwd=RAIZ, capture_output=True, text=True)
+    sys.stdout.write(r.stdout)
+    sys.stderr.write(r.stderr)
+    if r.returncode != 0:
+        print("FALLO: el PDF no pasó render_informe.js --check (P1–P5)", file=sys.stderr)
+    return r.returncode == 0
+
+
+def cmd_general(a, base):
+    T = cargar_tarifas(base)
+    E, borrador = emisor(base)
+    if borrador:
+        print("AVISO: falta videos-comprados/emisor.json: la propuesta de servicios sale como BORRADOR")
+    fecha = hoy(a.fecha).isoformat()
+    doc = armar_documento(base, f"Propuesta de servicios · videos 3D · {E['nombre']}", paginas_general(T, E, fecha, borrador))
+    salida = os.path.join(base, "propuesta-de-servicios")
+    os.makedirs(salida, exist_ok=True)
+    html_ruta = os.path.join(salida, "propuesta-de-servicios.html")
+    with open(html_ruta, "w", encoding="utf-8") as fh:
+        fh.write(doc)
+    if a.sin_pdf:
+        print(f"OK -> {os.path.relpath(html_ruta, RAIZ)} (sin PDF)")
+        return 0
+    if os.path.isdir(os.path.join(salida, "png")):
+        shutil.rmtree(os.path.join(salida, "png"))
+    return 0 if exportar_pdf(html_ruta, os.path.join(salida, "propuesta-de-servicios.pdf"), os.path.join(salida, "png")) else 1
+
+
+def parse_extras(lista):
+    out = []
+    for x in lista or []:
+        ident, _, n = x.partition(":")
+        try:
+            cant = int(n) if n else 1
+        except ValueError:
+            raise SystemExit(f"ERROR: --extra {x}: la cantidad va como ID:N")
+        if cant < 1:
+            raise SystemExit(f"ERROR: --extra {x}: cantidad ≥ 1")
+        out.append((ident, cant))
+    return out
+
+
+def cmd_cotizar(a, base):
+    T = cargar_tarifas(base)
+    carpeta = resolver_proyecto(base, a.proyecto)
+    ruta = os.path.join(carpeta, "proyecto.json")
+    P = leer_json(ruta)
+    if P["fase"] not in ("descubrimiento", "propuesta"):
+        raise SystemExit(f"ERROR: el proyecto ya está en «{P['fase']}»: la cotización quedó aceptada")
+    extras = parse_extras(a.extra)
+    try:
+        D = precio(T, P["video"]["duracion_s"], P["video"]["formatos"], extras, a.urgente, a.descuento or 0)
+    except ValueError as e:
+        raise SystemExit(f"ERROR: {e}")
+    f = hoy(a.fecha)
+    previa = P.get("cotizacion") or {}
+    numero = previa.get("numero") or siguiente_numero(base, f.year, os.path.basename(carpeta))
+    version = (previa.get("version") or 0) + 1
+    if version > 1:
+        rondas = P["fases"]["propuesta"]["rondas"] + 1
+        P["fases"]["propuesta"]["rondas"] = rondas
+        if rondas > fase_def(T, "propuesta")["rondas"]:
+            print(f"AVISO: es el ajuste {rondas} a la cotización (incluido: {fase_def(T, 'propuesta')['rondas']})")
+    C = {"numero": numero, "version": version, "fecha": f.isoformat(),
+         "valida_hasta": (f + dt.timedelta(days=T["validez_dias"])).isoformat(),
+         "extras": [list(e) for e in extras], "urgente": bool(a.urgente), "descuento": a.descuento or 0, "desglose": D}
+    E, borrador = emisor(base)
+    if borrador:
+        print("AVISO: falta videos-comprados/emisor.json (copia emisor.ejemplo.json y llénalo): la cotización sale como BORRADOR")
+    doc = armar_documento(base, f"Cotización {numero} · {E['nombre']}", paginas_html(T, P, C, E, borrador))
+    dprop = os.path.join(carpeta, CARPETAS["propuesta"])
+    os.makedirs(dprop, exist_ok=True)
+    html_ruta = os.path.join(dprop, f"cotizacion-con-empresa-v{version}.html")
+    with open(html_ruta, "w", encoding="utf-8") as fh:
+        fh.write(doc)
+    C["html"] = os.path.relpath(html_ruta, RAIZ)
+    if not a.sin_pdf:
+        pdf = os.path.join(dprop, f"cotizacion-con-empresa-v{version}.pdf")
+        png = os.path.join(dprop, "png", f"v{version}")
+        if not exportar_pdf(html_ruta, pdf, png):
+            return 1
+        C["pdf"] = os.path.relpath(pdf, RAIZ)
+        C["png"] = os.path.relpath(png, RAIZ)
+    P["cotizacion"] = C
+    if P["fase"] == "descubrimiento":
+        P["fases"]["descubrimiento"]["aprobada"] = f.isoformat()
+        P["fase"] = "propuesta"
+        P["fases"]["propuesta"]["inicio"] = f.isoformat()
+    anotar(P, f.isoformat(), f"cotizacion v{version}", f"{numero} · subtotal {q(D['subtotal'])}")
+    escribir_json(ruta, P)
+    print(f"OK {numero} v{version} · subtotal {q(D['subtotal'])} + {round(T['impuesto']['tasa'] * 100)} % {q(D['impuesto'])} = {q(D['total'])}")
+    print("   pagos: " + " · ".join(f"{p['porcentaje']} % {q(p['monto'])}" for p in D["pagos"]))
+    return 0
+
+
+# ---------------------------------------------------------------- avanzar
+def pagado(P, pid):
+    return bool(P["pagos"].get(pid))
+
+
+def avanzar(T, P, accion, fecha, nota=None, valor=None, extra_cobrada=False):
+    """Aplica un paso sobre P (en memoria). Levanta Negado si no se permite."""
+    orden = orden_fases(T)
+    fase = P["fase"]
+    if P.get("pausa") and accion not in ("reanudar", "pago"):
+        raise Negado(f"el proyecto está en pausa desde {P['pausa']}: usa --reanudar")
+    if accion == "pago":
+        if valor not in P["pagos"]:
+            raise Negado(f"pago desconocido: {valor} (válidos: {', '.join(P['pagos'])})")
+        if P["pagos"][valor]:
+            raise Negado(f"el pago «{valor}» ya está anotado ({P['pagos'][valor]})")
+        P["pagos"][valor] = fecha
+        anotar(P, fecha, f"pago {valor}", nota)
+        return f"pago «{valor}» anotado"
+    if accion == "pausa":
+        if P.get("pausa"):
+            raise Negado("ya está en pausa")
+        P["pausa"] = fecha
+        anotar(P, fecha, "pausa", nota)
+        return "proyecto en pausa"
+    if accion == "reanudar":
+        if not P.get("pausa"):
+            raise Negado("el proyecto no está en pausa")
+        anotar(P, fecha, "reanudar", f"pausa desde {P['pausa']}")
+        P["pausa"] = None
+        return "proyecto reanudado"
+    if fase == "cerrado":
+        raise Negado("el proyecto ya está cerrado")
+    F = P["fases"][fase]
+    if accion == "ronda":
+        incl = fase_def(T, fase)["rondas"]
+        if fase in ("descubrimiento", "insumos", "entrega", "garantia") or (incl == 0 and fase != "propuesta"):
+            raise Negado(f"la fase «{fase}» no lleva rondas de cambios")
+        if F["rondas"] + 1 > incl and not extra_cobrada:
+            raise Negado(f"«{fase}» ya usó sus {incl} ronda(s) incluidas: una más se cobra (ronda_{fase} en tarifas.json); "
+                         "repite con --extra-cobrada cuando el cliente la acepte")
+        F["rondas"] += 1
+        F["ultima_ronda"] = fecha   # el plazo vuelve a correr desde cada lista de cambios consolidada
+        if F["rondas"] > incl:
+            F["rondas_extra"] += 1
+        anotar(P, fecha, f"ronda {fase} {F['rondas']}" + (" (extra cobrada)" if F["rondas"] > incl else ""), nota)
+        return f"ronda {F['rondas']} de «{fase}» (incluidas: {incl})"
+    if accion == "aprobar":
+        if fase == "propuesta":
+            if not P.get("cotizacion"):
+                raise Negado("no hay cotización: corre `cotizar` primero")
+            if not pagado(P, "anticipo"):
+                raise Negado("la propuesta se acepta con el anticipo: anota --pago anticipo")
+        if fase == "insumos":
+            P["insumos_completos"] = fecha
+        if fase == "storyboard" and not pagado(P, "storyboard"):
+            raise Negado("el storyboard aprobado lleva el segundo pago: anota --pago storyboard")
+        if fase == "video" and not pagado(P, "final"):
+            raise Negado("la entrega final va contra el último pago: anota --pago final")
+        F["aprobada"] = fecha
+        siguiente = orden[orden.index(fase) + 1]
+        P["fase"] = siguiente
+        if siguiente in P["fases"]:
+            P["fases"][siguiente]["inicio"] = fecha
+        anotar(P, fecha, f"aprobada {fase} → {siguiente}", nota)
+        return f"«{fase}» aprobada → «{siguiente}»"
+    raise Negado(f"acción desconocida: {accion}")
+
+
+def cmd_avanzar(a, base):
+    T = cargar_tarifas(base)
+    carpeta = resolver_proyecto(base, a.proyecto)
+    ruta = os.path.join(carpeta, "proyecto.json")
+    P = leer_json(ruta)
+    acciones = [x for x in ("aprobar", "ronda", "pausa", "reanudar") if getattr(a, x)] + (["pago"] if a.pago else [])
+    if len(acciones) != 1:
+        print("ERROR: una sola acción: --aprobar | --ronda | --pago X | --pausa | --reanudar", file=sys.stderr)
+        return 2
+    try:
+        msg = avanzar(T, P, acciones[0], hoy(a.fecha).isoformat(), a.nota, a.pago, a.extra_cobrada)
+    except Negado as e:
+        print(f"NEGADO: {e}", file=sys.stderr)
+        return 1
+    escribir_json(ruta, P)
+    print(f"OK {P['id']}: {msg}")
+    return 0
+
+
+# ---------------------------------------------------------------- estado
+def resumen(T, P, fecha):
+    fase = P["fase"]
+    lineas = [f"{P['id']} · {P['cliente']['nombre']} · {duracion_texto(P['video']['duracion_s'])} · {', '.join(P['video']['formatos'])}"]
+    est = f"  fase: {fase}"
+    if P.get("pausa"):
+        est += f" (EN PAUSA desde {P['pausa']})"
+    lineas.append(est)
+    C = P.get("cotizacion")
+    if C:
+        lineas.append(f"  cotización: {C['numero']} v{C['version']} · subtotal {q(C['desglose']['subtotal'])} · total {q(C['desglose']['total'])}")
+    if fase in P["fases"]:
+        F = P["fases"][fase]
+        incl = fase_def(T, fase)["rondas"]
+        if incl or F["rondas"]:
+            lineas.append(f"  rondas: {F['rondas']} de {incl} incluidas" + (f" ({F['rondas_extra']} extra cobradas)" if F["rondas_extra"] else ""))
+        C2 = P.get("cotizacion") or {}
+        plazo = plazo_fase(T, fase, P["video"]["duracion_s"], C2.get("urgente"))
+        desde = max(x for x in (F.get("inicio"), F.get("ultima_ronda")) if x) if F.get("inicio") else None
+        if desde and plazo:
+            corridos = dias_habiles(desde, fecha)
+            vence = sumar_habiles(desde, plazo)
+            marca = "  ← VENCIDO" if corridos > plazo else ""
+            lineas.append(f"  plazo: {corridos} de {plazo} días hábiles desde {desde} (vence {vence}){marca}")
+        if fase == "insumos" and F.get("inicio"):
+            espera = dias_habiles(F["inicio"], fecha)
+            lineas.append(f"  esperando insumos hace {espera} días hábiles (el reloj de producción no corre)")
+            if espera >= T["plazos"]["pausa_dias"]:
+                lineas.append("  ← pasa el umbral de pausa: considera --pausa")
+    pagos = " · ".join(f"{p['id']} {p['porcentaje']} %: {'✓ ' + P['pagos'][p['id']] if P['pagos'].get(p['id']) else 'pendiente'}" for p in T["pagos"])
+    lineas.append(f"  pagos: {pagos}")
+    falta = siguiente_paso(P)
+    if falta:
+        lineas.append(f"  siguiente: {falta}")
+    return "\n".join(lineas)
+
+
+def siguiente_paso(P):
+    f = P["fase"]
+    if P.get("pausa"):
+        return "--reanudar cuando el cliente responda"
+    return {
+        "descubrimiento": "llenar brief.md y `cotizar`",
+        "propuesta": "que el cliente acepte: --pago anticipo y --aprobar",
+        "insumos": "completar 02-insumos/insumos.md y --aprobar (arranca el reloj)",
+        "guion": "entregar el guion; --ronda por cada lista de cambios; --aprobar",
+        "storyboard": "entregar el storyboard; --ronda; --pago storyboard y --aprobar",
+        "video": "entregar la preliminar con marca de agua; --ronda; --pago final y --aprobar",
+        "entrega": "entregar el MP4 final y el .srt en 06-entrega/; --aprobar abre la garantía",
+        "garantia": "--aprobar al vencer la garantía para cerrar",
+        "cerrado": "",
+    }.get(f, "")
+
+
+def cmd_estado(a, base):
+    T = cargar_tarifas(base)
+    fecha = hoy(a.fecha).isoformat()
+    carpetas = [resolver_proyecto(base, a.proyecto)] if a.proyecto else todos(base)
+    if not carpetas:
+        print("Sin proyectos en videos-comprados/proyectos/ (empieza con `comprados.py nuevo`).")
+        return 0
+    for d in carpetas:
+        print(resumen(T, leer_json(os.path.join(d, "proyecto.json")), fecha))
+    return 0
+
+
+# ---------------------------------------------------------------- check
+def revisar_tarifas(T):
+    f = []
+    if sum(p["porcentaje"] for p in T["pagos"]) != 100:
+        f.append("los pagos no suman 100 %")
+    hs = [t["hasta_s"] for t in T["tramos"]]
+    ps = [t["precio"] for t in T["tramos"]]
+    if hs != sorted(hs) or len(set(hs)) != len(hs):
+        f.append("los tramos no van en orden de duración")
+    if ps != sorted(ps):
+        f.append("un tramo más largo cuesta menos que uno más corto")
+    ids = [x["id"] for x in T["fases"]]
+    for need in ("propuesta", "insumos", "guion", "storyboard", "video", "entrega"):
+        if need not in ids:
+            f.append(f"falta la fase {need}")
+    pagos_ids = {p["id"] for p in T["pagos"]}
+    for x in T["fases"]:
+        if x.get("pago") and x["pago"] not in pagos_ids:
+            f.append(f"la fase {x['id']} cobra un pago que no existe ({x['pago']})")
+    for need in ("ronda_guion", "ronda_storyboard", "ronda_video", "formato_extra"):
+        if need not in T["extras"]:
+            f.append(f"falta el extra {need}")
+    if not 0 < T["impuesto"]["tasa"] < 1:
+        f.append("tasa de impuesto inválida")
+    for t in T["terminos"]:
+        try:
+            texto_termino(T, t["texto"])
+        except KeyError as e:
+            f.append(f"el término «{t['titulo']}» usa una variable que no existe: {e}")
+    for x in T.get("a_favor", []):
+        try:
+            (x["titulo"] + x["texto"]).format(**variables(T))
+        except KeyError as e:
+            f.append(f"«{x['titulo']}» (a_favor) usa una variable que no existe: {e}")
+    for x in T.get("preguntas", []):
+        try:
+            x["r"].format(**variables(T))
+        except (KeyError, IndexError) as e:
+            f.append(f"la pregunta «{x['p']}» usa una variable que no existe: {e}")
+    if {x["id"] for x in T.get("formatos", [])} != set(T.get("formatos_validos", [])):
+        f.append("formatos (la sección del documento) no coincide con formatos_validos")
+    if not T.get("a_favor"):
+        f.append("falta la lista a_favor (con qué cuenta el cliente)")
+    return f
+
+
+def revisar_proyecto(T, P):
+    f = []
+    if P.get("fase") not in orden_fases(T):
+        f.append(f"fase desconocida: {P.get('fase')}")
+    for fmt in P["video"].get("formatos", []):
+        if fmt not in T["formatos_validos"]:
+            f.append(f"formato inválido: {fmt}")
+    orden = orden_fases(T)
+    k = orden.index(P["fase"]) if P.get("fase") in orden else 0
+    if k > orden.index("propuesta") and not P["pagos"].get("anticipo"):
+        f.append("pasó la propuesta sin anticipo")
+    if k > orden.index("storyboard") and not P["pagos"].get("storyboard"):
+        f.append("pasó el storyboard sin el segundo pago")
+    if k > orden.index("video") and not P["pagos"].get("final"):
+        f.append("llegó a la entrega final sin el último pago")
+    for fid, F in P["fases"].items():
+        try:
+            incl = fase_def(T, fid)["rondas"]
+        except KeyError:
+            f.append(f"fase desconocida en fases: {fid}")
+            continue
+        if F["rondas"] - F["rondas_extra"] > incl and fid != "propuesta":
+            f.append(f"«{fid}» tiene más rondas sin cobrar ({F['rondas'] - F['rondas_extra']}) que las incluidas ({incl})")
+    return f
+
+
+def cmd_check(a, base):
+    T = cargar_tarifas(base)
+    fallas = ["tarifas.json: " + x for x in revisar_tarifas(T)]
+    carpetas = [resolver_proyecto(base, a.proyecto)] if a.proyecto else todos(base)
+    fx = os.path.join(base, "_fixture", "proyecto.json")
+    rutas = [os.path.join(d, "proyecto.json") for d in carpetas] + ([fx] if not a.proyecto and os.path.isfile(fx) else [])
+    for r in rutas:
+        fallas += [f"{os.path.relpath(r, RAIZ)}: {x}" for x in revisar_proyecto(T, leer_json(r))]
+    for x in fallas:
+        print("FALLA  " + x, file=sys.stderr)
+    if fallas:
+        return 1
+    print(f"OK tarifas.json + {len(rutas)} proyecto(s)")
+    return 0
+
+
+# ---------------------------------------------------------------- main
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument("--dir", default=DIR_DEF, help="carpeta videos-comprados (por defecto la del repo)")
+    sub = ap.add_subparsers(dest="cmd")
+
+    n = sub.add_parser("nuevo", help="crea un proyecto")
+    n.add_argument("cliente")
+    n.add_argument("slug")
+    n.add_argument("--duracion", type=int, required=True, help="segundos")
+    n.add_argument("--formato", required=True, help="16:9, 9:16, 4:5 o 1:1; varios separados por coma (el primero va incluido)")
+    for x in ("tema", "objetivo", "uso", "contacto", "empresa", "fecha"):
+        n.add_argument("--" + x)
+
+    c = sub.add_parser("cotizar", help="cotización en PDF")
+    c.add_argument("proyecto")
+    c.add_argument("--extra", action="append", help="ID[:N] de tarifas.json → extras (repetible)")
+    c.add_argument("--urgente", action="store_true")
+    c.add_argument("--descuento", type=float, default=0)
+    c.add_argument("--sin-pdf", action="store_true", help="solo el HTML (pruebas)")
+    c.add_argument("--fecha")
+
+    g = sub.add_parser("general", help="la propuesta de servicios (sin cliente): tarifas, proceso y reglas")
+    g.add_argument("--sin-pdf", action="store_true")
+    g.add_argument("--fecha")
+
+    e = sub.add_parser("estado", help="tablero o estado de un proyecto")
+    e.add_argument("proyecto", nargs="?")
+    e.add_argument("--fecha")
+
+    v = sub.add_parser("avanzar", help="anota un paso del proyecto")
+    v.add_argument("proyecto")
+    v.add_argument("--aprobar", action="store_true")
+    v.add_argument("--ronda", action="store_true")
+    v.add_argument("--extra-cobrada", action="store_true")
+    v.add_argument("--pago", choices=["anticipo", "storyboard", "final"])
+    v.add_argument("--pausa", action="store_true")
+    v.add_argument("--reanudar", action="store_true")
+    v.add_argument("--nota")
+    v.add_argument("--fecha")
+
+    k = sub.add_parser("check", help="valida tarifas y proyectos")
+    k.add_argument("proyecto", nargs="?")
+
+    a = ap.parse_args(argv)
+    if not a.cmd:
+        ap.print_help()
+        return 2
+    base = os.path.abspath(a.dir)
+    return {"nuevo": cmd_nuevo, "cotizar": cmd_cotizar, "general": cmd_general, "estado": cmd_estado, "avanzar": cmd_avanzar, "check": cmd_check}[a.cmd](a, base)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

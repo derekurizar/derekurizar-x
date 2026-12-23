@@ -129,6 +129,11 @@ video es **la previa** (qué se juega, cómo funciona, qué mirar), para que est
    sobre el hecho** (con su `fecha`, de los últimos 7 días): una nota de fondo de hace meses es un antecedente.
 3. **Alcance** (usuario, 2026-12-14): Guatemala. Lo de fuera entra solo con un ángulo guatemalteco que se pueda
    verificar (`de_guatemala: false` y `angulo_gt` con su texto y su url); sin eso, no lo propongas.
+   **Sin deporte** (usuario, 2026-12-20; TR7): no propongas partidos, finales, fichajes, goles ni técnicos, aunque sean
+   la tendencia n.º 1 (en el digesto salen marcados «DEPORTE (TR7)»). Solo entra el deporte **por corrupción o
+   política** (fondos públicos de la CDAG, un amaño que investiga el MP, una ley del deporte en el Congreso): el ángulo
+   lo dice y el candidato trae `angulo_poder` con su texto y la url de su fuente. Al descartar una señal de deporte no
+   hace falta escribir su motivo: el script ya no la cuenta.
 4. **La tendencia es el gancho; el video contesta la pregunta que deja abierta.** `angulo` es esa pregunta («¿qué
    decidió hoy la corte y qué cambia?»), no el titular. Un tema, un video: nunca un resumen de varias noticias.
 5. **Formato** (`formato.flujo`) y lo que exige cada uno:
@@ -166,6 +171,7 @@ Cada candidato:
 {"id": "slug-sin-tildes", "titulo": "≤ 80 caracteres", "frente": "poder|calle|territorio|enfoque|viene|repesca",
  "que_pasa": "el hecho en una oración", "cuando": "AAAA-MM-DD[THH:MM]",
  "de_guatemala": true, "angulo_gt": {"texto": "solo si de_guatemala es false", "url": "https://…"},
+ "angulo_poder": {"texto": "solo si es deporte: la corrupción o la política detrás", "url": "https://…"},
  "senales": ["g4", "x9", "h5", "t2"],
  "fuentes": [{"medio": "…", "url": "https://…", "fecha": "AAAA-MM-DD", "cita": "lo que viste en esa url"}],
  "angulo": "la pregunta que contesta el video", "gancho": "frase de trabajo",

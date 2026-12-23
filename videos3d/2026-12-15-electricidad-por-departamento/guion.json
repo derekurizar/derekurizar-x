@@ -1,0 +1,1791 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "En el norte de Guatemala, la luz de las casas se va apagando.",
+      "titular": {
+        "kicker": "EL MAPA DE · LA LUZ",
+        "texto": "Del centro al norte, cada vez menos casas con luz",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": "mapa.gt03",
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_km": 420
+        },
+        {
+          "al": "fin",
+          "mira": "mapa.gt16",
+          "azimut": 0,
+          "elevacion": 50,
+          "dist_km": 450
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4.5,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "orden": "peor-al-final",
+          "sfx": "corriente"
+        }
+      ],
+      "anotaciones": [
+        {
+          "t": 0.4,
+          "hasta": 2.6,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt03",
+          "texto": "Sacatepéquez"
+        },
+        {
+          "t": 3.0,
+          "hasta": 5.5,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "Ahí, en Alta Verapaz, solo el 51.79 % de los hogares tiene electricidad; en el país entero, el 89.94 %.",
+      "camara": [
+        {
+          "dice": "en el país entero",
+          "al": "fin",
+          "mira": [
+            -90.25,
+            15.2
+          ],
+          "dist_km": 980,
+          "azimut": 0,
+          "elevacion": 76
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "Ahí, en Alta Verapaz",
+          "dur": 1.6,
+          "unidades": [
+            "gt16"
+          ],
+          "km": 10,
+          "sfx": "grave"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "51.79 %",
+          "valor": "51.79 %",
+          "rotulo": "de los hogares con electricidad · Alta Verapaz",
+          "cifra": "cob-c16",
+          "fuente": "MEM, Índice de Cobertura Eléctrica 2022",
+          "hasta_dice": "89.94 %"
+        },
+        {
+          "dice": "89.94 %",
+          "valor": "89.94 %",
+          "rotulo": "de los hogares · todo el país",
+          "cifra": "cob-c23",
+          "fuente": "MEM, Índice de Cobertura Eléctrica 2022"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "Alta Verapaz",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "hasta_dice": "en el país entero"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Es el Índice de Cobertura Eléctrica de 2022: usuarios conectados frente a hogares.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.3,
+            15.3
+          ],
+          "dist_km": 940,
+          "azimut": -6,
+          "elevacion": 74
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dice": "Es el Índice",
+          "dur": 0.8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "neutro",
+          "dice": "usuarios conectados",
+          "dur": 0.6
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dice": "frente a hogares",
+          "dur": 2.4,
+          "orden": "oeste-este"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "Índice de Cobertura Eléctrica",
+          "sigue": "mapa.gt01",
+          "texto": "Índice de Cobertura Eléctrica",
+          "sub": "usuarios ÷ hogares · MEM"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Arriba está Sacatepéquez, con 99.99 %; luego, el departamento de Guatemala, con 99.74 %, y Escuintla, con 98.52 %.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.7,
+            14.0
+          ],
+          "dist_km": 560,
+          "azimut": 0,
+          "elevacion": 66
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Sacatepéquez",
+          "dur": 1.0,
+          "unidades": [
+            "gt03"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "el departamento de Guatemala",
+          "dur": 1.0,
+          "unidades": [
+            "gt03",
+            "gt01"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Escuintla",
+          "dur": 1.0,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05"
+          ]
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "99.99 %",
+          "valor": "99.99 %",
+          "rotulo": "Sacatepéquez",
+          "cifra": "cob-c03",
+          "fuente": "MEM, Índice de Cobertura Eléctrica 2022",
+          "hasta_dice": "99.74 %"
+        },
+        {
+          "dice": "99.74 %",
+          "valor": "99.74 %",
+          "rotulo": "Guatemala",
+          "cifra": "cob-c01",
+          "fuente": "MEM, Índice de Cobertura Eléctrica 2022",
+          "hasta_dice": "98.52 %"
+        },
+        {
+          "dice": "98.52 %",
+          "valor": "98.52 %",
+          "rotulo": "Escuintla",
+          "cifra": "cob-c05",
+          "fuente": "MEM, Índice de Cobertura Eléctrica 2022"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "Sacatepéquez",
+          "sigue": "mapa.gt03",
+          "texto": "Sacatepéquez"
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "el departamento de Guatemala",
+          "sigue": "mapa.gt01",
+          "texto": "Guatemala"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Escuintla",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "alto": 40
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Siguen Chimaltenango, Quetzaltenango y Sololá; después, Totonicapán y Suchitepéquez.",
+      "camara": [
+        {
+          "dice": "Quetzaltenango",
+          "mira": [
+            -91.15,
+            14.8
+          ],
+          "dist_km": 260,
+          "azimut": 0,
+          "elevacion": 70
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.2,
+            14.75
+          ],
+          "dist_km": 260,
+          "azimut": -4,
+          "elevacion": 68
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Siguen Chimaltenango",
+          "dur": 1.0,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt04"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Quetzaltenango",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt04",
+            "gt09"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Sololá",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt04",
+            "gt09",
+            "gt07"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Totonicapán",
+          "dur": 1.0,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt04",
+            "gt09",
+            "gt07",
+            "gt08",
+            "gt10"
+          ]
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "Suchitepéquez",
+          "sigue": "mapa.gt10",
+          "texto": "Suchitepéquez",
+          "sub": "94.39 %",
+          "dura": 1.8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Chimaltenango",
+          "lugar": "mapa.gt04",
+          "texto": "Chimaltenango",
+          "alto": 110,
+          "hasta_dice": "Quetzaltenango"
+        },
+        {
+          "dice": "Quetzaltenango",
+          "lugar": "mapa.gt09",
+          "texto": "Quetzaltenango",
+          "alto": 200,
+          "hasta_dice": "y Sololá"
+        },
+        {
+          "dice": "Sololá",
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "alto": 40,
+          "hasta_dice": "después"
+        },
+        {
+          "dice": "Totonicapán",
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "alto": 190,
+          "hasta_dice": "Suchitepéquez"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Los tres primeros comparten distribuidora: la Empresa Eléctrica de Guatemala, la de usuarios más juntos.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.6,
+            14.4
+          ],
+          "dist_km": 330,
+          "azimut": 8,
+          "elevacion": 54
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Los tres primeros",
+          "dur": 1.0,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05"
+          ],
+          "sfx": "whoosh"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "la Empresa Eléctrica de Guatemala",
+          "sigue": "mapa.gt01",
+          "texto": "Empresa Eléctrica de Guatemala",
+          "sub": "Guatemala · Sacatepéquez · Escuintla"
+        }
+      ],
+      "hechos": [
+        "rz-h14",
+        "rz-h15"
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "texto": "Abajo están Jalapa, Huehuetenango y Chiquimula; luego, Quiché e Izabal.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.4,
+            15.3
+          ],
+          "dist_km": 960,
+          "azimut": 0,
+          "elevacion": 76
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Abajo están",
+          "dur": 1.2,
+          "unidades": [
+            "gt21",
+            "gt13",
+            "gt20",
+            "gt14",
+            "gt18",
+            "gt15",
+            "gt17",
+            "gt16"
+          ],
+          "orden": "juntos"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "Quiché",
+          "sigue": "mapa.gt14",
+          "texto": "Quiché",
+          "sub": "82.17 %",
+          "dura": 1.8
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "Izabal",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal",
+          "sub": "81.7 %",
+          "dura": 1.8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Jalapa",
+          "lugar": "mapa.gt21",
+          "texto": "Jalapa",
+          "alto": 110,
+          "sub": "88 %"
+        },
+        {
+          "dice": "Huehuetenango",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 40,
+          "sub": "83.76 %"
+        },
+        {
+          "dice": "Chiquimula",
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "alto": 200,
+          "sub": "82.43 %"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "texto": "Baja Verapaz llega a 80.84 %, y Petén, a 76.59 %. Alta Verapaz se queda sola, con 51.79 %.",
+      "camara": [
+        {
+          "dice": "Alta Verapaz se queda sola",
+          "al": "fin",
+          "mira": "mapa.gt16",
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Baja Verapaz",
+          "dur": 0.8,
+          "unidades": [
+            "gt15",
+            "gt17",
+            "gt16"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Alta Verapaz se queda sola",
+          "dur": 0.8,
+          "unidades": [
+            "gt16"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "se queda sola",
+          "dur": 1.6,
+          "unidades": [
+            "gt16"
+          ],
+          "km": 10,
+          "sfx": "grave"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "80.84 %",
+          "valor": "80.84 %",
+          "rotulo": "Baja Verapaz",
+          "cifra": "cob-c15",
+          "fuente": "MEM, Índice de Cobertura Eléctrica 2022",
+          "hasta_dice": "76.59 %"
+        },
+        {
+          "dice": "76.59 %",
+          "valor": "76.59 %",
+          "rotulo": "Petén",
+          "cifra": "cob-c17",
+          "fuente": "MEM, Índice de Cobertura Eléctrica 2022",
+          "hasta_dice": "51.79 %"
+        },
+        {
+          "dice": "51.79 %",
+          "valor": "51.79 %",
+          "rotulo": "Alta Verapaz",
+          "cifra": "cob-c16",
+          "fuente": "MEM, Índice de Cobertura Eléctrica 2022"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "Baja Verapaz",
+          "sigue": "mapa.gt15",
+          "texto": "Baja Verapaz",
+          "hasta_dice": "Alta Verapaz se queda sola"
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "Petén",
+          "sigue": "mapa.gt17",
+          "texto": "Petén",
+          "hasta_dice": "Alta Verapaz se queda sola"
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "Alta Verapaz",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 5,
+      "mundo": "aldea",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Según el Ministerio de Energía y Minas, las comunidades que faltan están dispersas, entre montañas y sin caminos.",
+      "camara": [
+        {
+          "mira": "aldea.vereda",
+          "dist_m": 45,
+          "azimut": 20,
+          "elevacion": 22
+        },
+        {
+          "dice": "dispersas",
+          "mira": "aldea.ultimo-poste",
+          "dist_m": 160,
+          "azimut": 10,
+          "elevacion": 24
+        },
+        {
+          "al": "fin",
+          "mira": "aldea.ultimo-poste",
+          "dist_m": 140,
+          "azimut": 0,
+          "elevacion": 20
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "aldea.vereda",
+          "texto": "Esquema · una comunidad dispersa",
+          "hasta_dice": "entre montañas",
+          "alto": 230
+        }
+      ],
+      "hechos": [
+        "rz-h01"
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "dice": "dispersas",
+          "hasta_dice": "sin caminos.",
+          "de": [
+            {
+              "en": "aldea.casa-lejana",
+              "texto": "Casas sueltas"
+            },
+            {
+              "en": "aldea.vereda",
+              "texto": "Solo vereda",
+              "hacia": "arriba-der"
+            }
+          ],
+          "cada_s": 1.8
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 5,
+      "mundo": "aldea",
+      "texto": "La línea sube de poste en poste y se acaba antes de las últimas casas.",
+      "camara": [
+        {
+          "dice": "se acaba",
+          "mira": [
+            -1.0,
+            14.0
+          ],
+          "dist_m": 80,
+          "azimut": -20,
+          "elevacion": 18,
+          "mira_lev_m": 8,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": "aldea.ultimo-poste",
+          "dist_m": 120,
+          "azimut": -30,
+          "elevacion": 22
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "aldea",
+          "nombre": "red",
+          "de": 0,
+          "a": 1,
+          "dice": "La línea sube",
+          "hasta_dice": "se acaba"
+        }
+      ],
+      "hechos": [
+        "rz-h04",
+        "rz-h20"
+      ],
+      "anotaciones": [
+        {
+          "tipo": "flecha",
+          "de": "aldea.transformador",
+          "a": "aldea.ultimo-poste",
+          "texto": "La línea",
+          "dibuja_s": 1.5,
+          "dice": "sube",
+          "hasta_dice": "se acaba"
+        },
+        {
+          "tipo": "foco",
+          "sobre": "aldea.ultimo-poste",
+          "dice": "se acaba",
+          "radio_m": 12,
+          "hasta_dice": "antes de las últimas casas"
+        },
+        {
+          "tipo": "partes",
+          "dice": "se acaba",
+          "de": [
+            {
+              "en": "aldea.ultimo-poste",
+              "texto": "Último poste"
+            },
+            {
+              "en": "aldea.casa-lejana",
+              "texto": "Sin cable",
+              "hacia": "arriba-izq"
+            }
+          ],
+          "cada_s": 1.4
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "aldea",
+      "texto": "Conectar un hogar así puede costar hasta 3,000 dólares. Ahí, la noche se alumbra con velas.",
+      "camara": [
+        {
+          "dice": "puede costar",
+          "mira": "aldea.casa-lejana",
+          "dist_m": 55,
+          "azimut": 8,
+          "elevacion": 22,
+          "para": true
+        },
+        {
+          "dice": "Ahí, la noche",
+          "mira": "aldea.fogon",
+          "dist_m": 14,
+          "azimut": 72,
+          "elevacion": 14
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "3,000 dólares",
+          "valor": "3,000",
+          "rotulo": "dólares por hogar · según el MEM",
+          "cifra": "rz-c13",
+          "fuente": "MEM"
+        }
+      ],
+      "hechos": [
+        "rz-h02",
+        "rz-h11"
+      ],
+      "anotaciones": [
+        {
+          "tipo": "flecha",
+          "de": "aldea.ultimo-poste",
+          "a": "aldea.casa-lejana",
+          "texto": "Falta conectar",
+          "dice": "Conectar",
+          "hasta_dice": "puede costar"
+        },
+        {
+          "tipo": "foco",
+          "sobre": "aldea.casa-lejana",
+          "dice": "puede costar",
+          "hasta_dice": "Ahí, la noche",
+          "radio_m": 14
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "mapa",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "De 2021 a 2022, todos los departamentos subieron. Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?",
+      "final": "Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "Pero Alta Verapaz",
+          "mira": "mapa.gt16",
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 60
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.05,
+            15.95
+          ],
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_km": 250
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "cambio",
+          "dice": "De 2021 a 2022",
+          "dur": 3.0,
+          "sfx": "corriente"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Alta Verapaz",
+          "dur": 0.8,
+          "unidades": [
+            "gt16"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "sigue sola abajo",
+          "dur": 1.4,
+          "unidades": [
+            "gt16"
+          ],
+          "km": 10
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dice": "Pero Alta Verapaz",
+          "dur": 0.6,
+          "orden": "juntos"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "¿Y tu departamento",
+          "dur": 0.8,
+          "unidades": [
+            "gt16"
+          ]
+        }
+      ],
+      "hechos": [
+        "rz-h01",
+        "rz-h04"
+      ],
+      "velo_dice": "¿Y tu departamento",
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "De 2021 a 2022",
+          "hasta_dice": "Pero Alta Verapaz",
+          "sigue": "mapa.gt14",
+          "texto": "2021 → 2022",
+          "sub": "todos subieron"
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "mapa.gt16"
+          ],
+          "dice": "¿Y tu departamento",
+          "radio_m": 45000,
+          "periodo_s": 1.6,
+          "anillos": 2
+        }
+      ],
+      "velo": 0.45
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual es la luz: en noche el país está a oscuras y el gradiente del mapa se lee como lo que tiene corriente y lo que no, con Alta Verapaz como lo único en acento; y la aldea, de noche, cuenta sola la diferencia entre el foco de las casas junto al poste y la vela de las de arriba. El segundo mejor es contorno (el último episodio de la saga, analfabetismo): pinta el gradiente limpio como lámina, pero de día y sin luz no dice nada de un dato que ES luz, y en la aldea no podría mostrar ventanas encendidas contra casas a oscuras. color lee el gradiente pero se funde en el país claro; plano serviría a la red en corte, no al mapa.",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "contorno",
+      "color"
+    ],
+    "propuesta_por_mundo": {
+      "mapa": "noche",
+      "aldea": "noche"
+    }
+  },
+  "idea_visual": "El país de noche pintado por su luz: el centro encendido y, en el norte, Alta Verapaz como un bloque en acento que se levanta solo, el hueco más grande del mapa; y de cerca, la ladera donde la red se acaba en un último poste y las casas de arriba siguen con vela.",
+  "protagonista": "mapa",
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "noche",
+      "mapa_razon": "Lo contado es un dato por departamento que cubre todo el país: solo desde arriba se ve que la cobertura eléctrica está casi completa en el centro y cae hacia el norte, con Alta Verapaz muy por debajo de todos.",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "menos_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 99.74,
+            "gt02": 93.57,
+            "gt03": 99.99,
+            "gt04": 98.24,
+            "gt05": 98.52,
+            "gt06": 92.31,
+            "gt07": 96.61,
+            "gt08": 95.83,
+            "gt09": 96.85,
+            "gt10": 94.39,
+            "gt11": 94.25,
+            "gt12": 91.21,
+            "gt13": 83.76,
+            "gt14": 82.17,
+            "gt15": 80.84,
+            "gt16": 51.79,
+            "gt17": 76.59,
+            "gt18": 81.7,
+            "gt19": 89.52,
+            "gt20": 82.43,
+            "gt21": 88.0,
+            "gt22": 93.18
+          },
+          "antes": {
+            "gt01": 99.45,
+            "gt02": 93.04,
+            "gt03": 99.62,
+            "gt04": 97.48,
+            "gt05": 97.44,
+            "gt06": 91.79,
+            "gt07": 96.01,
+            "gt08": 95.5,
+            "gt09": 96.51,
+            "gt10": 94.06,
+            "gt11": 93.89,
+            "gt12": 90.57,
+            "gt13": 82.69,
+            "gt14": 81.47,
+            "gt15": 78.34,
+            "gt16": 50.89,
+            "gt17": 74.7,
+            "gt18": 80.46,
+            "gt19": 89.2,
+            "gt20": 81.73,
+            "gt21": 87.54,
+            "gt22": 92.18
+          }
+        }
+      ],
+      "protagonista": "mapa",
+      "sonido": "ninguno",
+      "notas": "Pie: «Fuente: MEM, Índice de Cobertura Eléctrica 2021 y 2022 · Límites: geoBoundaries». sentido menos_es_peor: el peor (acento pleno) es el de MENOS cobertura; forma.json lista «peores» como los más altos (lo calculó con mas_es_peor): con este sentido, `peores: 1` debe dar Alta Verapaz y `peores: 8` los 8 de abajo; si el storyboard muestra otra cosa, se usa `unidades` explícitas. Los 8 de arriba (mejores 8): gt03, gt01, gt05, gt04, gt09, gt07, gt08, gt10. Los 8 de abajo: gt21, gt13, gt20, gt14, gt18, gt15, gt17, gt16. Razón arriba: rz-h14 + rz-h15 (EEGSA, densidad de usuarios); razón abajo: rz-h01 (dispersión, topografía, falta de vías) en el mundo aldea, con rz-h02/rz-c13 (costo) y rz-h11 (velas, queroseno, baterías). R5: los 22 suben de 2021 a 2022 (cálculo sobre cob-c01..c22 y cob-c24..c45). Kicker «EL MAPA DE · LA LUZ». C3D13: el mapa se deja a mitad para la aldea y vuelve solo para el cierre (bucle al peor)."
+    },
+    "aldea": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 1622,
+      "tamano_m": 1600,
+      "estilo": "noche",
+      "sonido": "amb-noche",
+      "protagonista": "aldea",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "aldea",
+          "tipo": "aldeasinred",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "casas_red": 7,
+          "casas_lejos": 6,
+          "separacion": 0.8,
+          "postes": 6,
+          "red": 0,
+          "personas": 8,
+          "personajes": true,
+          "vela_s": 15.0,
+          "semilla": 1,
+          "tamano_gente": 1.4,
+          "vela_brillo": 0.9
+        },
+        {
+          "id": "vecino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "camino": "aldea.vereda",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "35%",
+              "vel_kmh": 3
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "hijo",
+          "tipo": "actor",
+          "objeto": "nino",
+          "junto_a": "vecino",
+          "lado_m": 0.9,
+          "pose": "caminar",
+          "tamano": 1.6
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "camino": "aldea.vereda",
+          "pose": "trotar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "10%",
+              "vel_kmh": 3.5
+            }
+          ]
+        },
+        {
+          "id": "madre",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": "aldea.fogon",
+          "rumbo": 200,
+          "pose": "cuclillas"
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "camino": "aldea.vereda",
+          "pose": "comer",
+          "claves": [
+            {
+              "t": 0,
+              "s": "88%",
+              "vel_kmh": 0
+            }
+          ]
+        },
+        {
+          "id": "lenador",
+          "tipo": "actor",
+          "objeto": "anciano",
+          "camino": "aldea.vereda",
+          "pose": "hachar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "96%",
+              "vel_kmh": 0
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "cargadora",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "camino": "aldea.vereda",
+          "pose": "cargar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "40%",
+              "vel_kmh": 0
+            },
+            {
+              "t": 5.0,
+              "dice": "entre montañas",
+              "s": "40%",
+              "vel_kmh": 2.5
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "nina",
+          "tipo": "actor",
+          "objeto": "nina",
+          "junto_a": "madre",
+          "lado_m": 0.8,
+          "pose": "sentado",
+          "tamano": 1.2
+        }
+      ],
+      "escena": {
+        "que_pasa": "Escenario (así sería, esquema): una comunidad rural dispersa en una ladera de montaña, de noche; la línea de distribución sube en postes y alimenta las casas de abajo hasta un último poste; las casas más lejanas, sueltas entre el bosque, quedan sin cable y se alumbran con vela.",
+        "quien": "vecinos de las casas de abajo en su puerta y una familia de una casa lejana junto a su vela y su fogón; un vecino con su hijo y una vecina que carga leña suben la vereda; un abuelo raja leña junto a la casa lejana",
+        "con_que": "postes con su línea y un transformador de poste, vela, fogón de leña para cocinar, casas de madera con techo de lámina",
+        "se_mueve": "la línea que se enciende poste por poste hasta el último y se detiene; las ventanas de abajo que prenden su foco; la llama de la vela; la gente que camina por la vereda y conversa en su puerta; el abuelo que raja leña; la vecina que sube con su carga; la mujer que enciende la vela",
+        "sostiene": [
+          {
+            "que": "la gente vive dispersa entre montañas y sin vías, lo que complica llevar la red",
+            "hecho": "rz-h01"
+          },
+          {
+            "que": "en muchas comunidades no es posible llegar con redes de distribución",
+            "hecho": "rz-h04"
+          },
+          {
+            "que": "en áreas remotas la red no es viable",
+            "hecho": "rz-h20"
+          },
+          {
+            "que": "casas de madera con techo de lámina",
+            "hecho": "visual-aldea-h01"
+          },
+          {
+            "que": "la vela como luz de noche de las casas sin red",
+            "hecho": "visual-aldea-h02"
+          },
+          {
+            "que": "el transformador monofásico en el poste",
+            "hecho": "visual-aldea-h04"
+          },
+          {
+            "que": "el fogón de leña para cocinar",
+            "hecho": "rz-h09"
+          },
+          {
+            "que": "el material de los postes, la acometida, el número de casas y postes y la distancia del último poste",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema genérico de una comunidad dispersa: no es un lugar real ni Alta Verapaz en particular; ilustra la razón que da el MEM (dispersión, montaña, sin vías) sin afirmar distancias ni cantidades."
+      },
+      "notas": "Aviso «Esquema». Entra con fundido desde el bloque de Alta Verapaz. Sin linterna (visual-aldea-h08 no confirmado) ni fogón como luz: la luz de las casas lejanas es la vela."
+    }
+  },
+  "pie": "Fuente: MEM, Índice de Cobertura Eléctrica 2021 y 2022 · Límites: geoBoundaries · Relieve: Mapzen · Lugares: © OpenStreetMap",
+  "gancho": {
+    "id": "g4",
+    "familia": "recorrido",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En el norte de Guatemala, la luz de las casas se va apagando. Ahí, en Alta Verapaz, solo el 51.79 % de los hogares tiene electricidad; en el país entero, el 89.94 %. Es el Índice de Cobertura Eléctrica de 2022: usuarios conectados frente a hogares. Arriba está Sacatepéquez, con 99.99 %; luego, el departamento de Guatemala, con 99.74 %, y Escuintla, con 98.52 %. Siguen Chimaltenango, Quetzaltenango y Sololá; después, Totonicapán y Suchitepéquez. Los tres primeros comparten distribuidora: la Empresa Eléctrica de Guatemala, la de usuarios más juntos. Abajo están Jalapa, Huehuetenango y Chiquimula; luego, Quiché e Izabal. Baja Verapaz llega a 80.84 %, y Petén, a 76.59 %. Alta Verapaz se queda sola, con 51.79 %. Según el Ministerio de Energía y Minas, las comunidades que faltan están dispersas, entre montañas y sin caminos. La línea sube de poste en poste y se acaba antes de las últimas casas. Conectar un hogar así puede costar hasta 3,000 dólares. Ahí, la noche se alumbra con velas. De 2021 a 2022, todos los departamentos subieron. Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?",
+  "segundo_golpe_alt": "¿Y dónde se queda más a oscuras?",
+  "no_afirmar": [
+    "Ninguna causa deducida del mapa: la única razón de arriba es EEGSA (rz-h14, rz-h15) y la de abajo, la del MEM (rz-h01, rz-h02, rz-h04).",
+    "«Casi la mitad» o «uno de cada tres» como redondeos: se dicen las cifras como las da la fuente (51.79 %, 32.7 %).",
+    "El año de cob-c80/cob-c81 (hogares sin luz en Alta Verapaz) si la cifra no lo trae: no se dice «en 2022» sin verificarlo.",
+    "Los 380 mil hogares con velas (BID) y las 344 mil familias (2025): no son cifras verificadas de este trabajo; no se dicen.",
+    "Que la aldea sea Alta Verapaz o un lugar real: es un esquema genérico.",
+    "Distancias del último poste a las casas, número de casas sin red o de postes: ilustrativos, sin número en pantalla.",
+    "Las cifras recientes (cob-c71 a c77, 2026) no se mezclan con el mapa 2022: el mapa es del ICE 2022.",
+    "Que el ICE sea un censo: es usuarios con red sobre hogares (MEM).",
+    "Que EEGSA sea la causa de la cobertura alta: es lo que tienen en común los tres primeros.",
+    "Cifras de Alta Verapaz de otros años (rz-c01, rz-c03, rz-c04, cob-c72): el mapa es 2022.",
+    "Que la aldea sea de Alta Verapaz, de Zona Reina o de cualquier lugar real; distancias, número de casas, postes o metros de línea.",
+    "El material del poste y la acometida exacta (visual-aldea-h07); la linterna como luz de la familia (visual-aldea-h08); que el fogón alumbre la casa.",
+    "Los papeles de la familia son ilustrativos; que sea el último poste lo que deja sin luz a esas casas (la razón es la del MEM, rz-h01); que todas las casas sean de madera y lámina."
+  ],
+  "palabra_clave": "cobertura eléctrica",
+  "caption": {
+    "tiktok": "Cobertura eléctrica en Guatemala por departamento, según el Índice de Cobertura Eléctrica 2022 del MEM (usuarios con red sobre hogares): Sacatepéquez 99.99 %, Alta Verapaz 51.79 %. Todo el país, 89.94 %.\n\nDe 2021 a 2022, todos los departamentos subieron. Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?\n\n#Guatemala #electricidad #AltaVerapaz #energía",
+    "instagram": "Hogares con electricidad en Guatemala por departamento (Índice de Cobertura Eléctrica 2022 del MEM: usuarios con red sobre hogares).\n\nSacatepéquez: 99.99 %\nGuatemala: 99.74 %\nEscuintla: 98.52 %\nBaja Verapaz: 80.84 %\nPetén: 76.59 %\nAlta Verapaz: 51.79 %\nTodo el país: 89.94 %\n\nDe 2021 a 2022, todos los departamentos subieron y el país avanzó 0.68 puntos. Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?\n\n#Guatemala #electricidad #AltaVerapaz #datos",
+    "facebook": "En Guatemala, el 89.94 % de los hogares tiene electricidad según el Índice de Cobertura Eléctrica 2022 del Ministerio de Energía y Minas. Pero el mapa no es parejo: Sacatepéquez llega a 99.99 % y Alta Verapaz se queda en 51.79 %. Según el MEM, conectar un hogar disperso en la montaña puede costar hasta 3,000 dólares.\n\nDe 2021 a 2022, todos los departamentos subieron. Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?\n\n#Guatemala #electricidad",
+    "shorts": "Electricidad en Guatemala por departamento: Alta Verapaz 51.79 % (MEM 2022)\n\nSacatepéquez, 99.99 %; todo el país, 89.94 % (Índice de Cobertura Eléctrica 2022 del MEM).\n\nDe 2021 a 2022, todos los departamentos subieron. Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?\n\n#Shorts #Guatemala #electricidad"
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "mapa.gt16",
+        "elevacion": 50,
+        "dist_km": 450
+      },
+      "cambios": {
+        "mira": "mapa.gt03",
+        "elevacion": 55,
+        "dist_km": 420
+      },
+      "quita": [],
+      "por": "C3D10: el cierre vuelve al encuadre del gancho"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": null
+      },
+      "cambios": {
+        "acercar": 0.7
+      },
+      "quita": [],
+      "por": "PORTADA media portada vacía"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 4,
+      "quita": [],
+      "por": "3C14: la marca de Escuintla tapaba los rótulos de Guatemala y Sacatepéquez",
+      "elemento": "marcas:0",
+      "antes": {
+        "alto": 150
+      },
+      "cambios": {
+        "alto": 40
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico: 3C14 esc 8, 3C6 bucle, 3C12 captions",
+      "elemento": "eventos:2",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "grave"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "quita": [],
+      "por": "crítico: 3C14 esc 8, 3C6 bucle, 3C12 captions",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "mapa.gt16",
+        "elevacion": 50,
+        "dist_km": 450
+      },
+      "cambios": {
+        "mira": "mapa.gt03",
+        "elevacion": 55,
+        "dist_km": 420
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": null,
+      "quita": [],
+      "por": "crítico: 3C14 esc 8, 3C6 bucle, 3C12 captions",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Cobertura eléctrica en Guatemala por departamento, según el Índice de Cobertura Eléctrica 2022 del MEM (usuarios con red sobre hogares): Sacatepéquez 99.99 %, Alta Verapaz 51.79 %. Todo el país, 89.94 %.\n\nLa red que llega al centro todavía no sube la montaña.\n\n#Guatemala #electricidad #AltaVerapaz #energía",
+        "instagram": "Hogares con electricidad en Guatemala por departamento (Índice de Cobertura Eléctrica 2022 del MEM: usuarios con red sobre hogares).\n\nSacatepéquez: 99.99 %\nGuatemala: 99.74 %\nEscuintla: 98.52 %\nBaja Verapaz: 80.84 %\nPetén: 76.59 %\nAlta Verapaz: 51.79 %\nTodo el país: 89.94 %\n\nDe 2021 a 2022, el país avanzó 0.68 puntos.\n\nLa red que llega al centro todavía no sube la montaña.\n\n#Guatemala #electricidad #AltaVerapaz #datos",
+        "facebook": "En Guatemala, el 89.94 % de los hogares tiene electricidad según el Índice de Cobertura Eléctrica 2022 del Ministerio de Energía y Minas. Pero el mapa no es parejo: Sacatepéquez llega a 99.99 % y Alta Verapaz se queda en 51.79 %. Según el MEM, conectar un hogar disperso en la montaña puede costar hasta 3,000 dólares.\n\nLa red que llega al centro todavía no sube la montaña.\n\n#Guatemala #electricidad",
+        "shorts": "Electricidad en Guatemala por departamento: Alta Verapaz 51.79 % (MEM 2022)\n\nSacatepéquez, 99.99 %; todo el país, 89.94 % (Índice de Cobertura Eléctrica 2022 del MEM).\n\nLa red que llega al centro todavía no sube la montaña.\n\n#Shorts #Guatemala #electricidad"
+      },
+      "cambios": {
+        "tiktok": "Cobertura eléctrica en Guatemala por departamento, según el Índice de Cobertura Eléctrica 2022 del MEM (usuarios con red sobre hogares): Sacatepéquez 99.99 %, Alta Verapaz 51.79 %. Todo el país, 89.94 %.\n\nLa red avanza, pero no sube la montaña.\n\n#Guatemala #electricidad #AltaVerapaz #energía",
+        "instagram": "Hogares con electricidad en Guatemala por departamento (Índice de Cobertura Eléctrica 2022 del MEM: usuarios con red sobre hogares).\n\nSacatepéquez: 99.99 %\nGuatemala: 99.74 %\nEscuintla: 98.52 %\nBaja Verapaz: 80.84 %\nPetén: 76.59 %\nAlta Verapaz: 51.79 %\nTodo el país: 89.94 %\n\nDe 2021 a 2022, el país avanzó 0.68 puntos.\n\nLa red avanza, pero no sube la montaña.\n\n#Guatemala #electricidad #AltaVerapaz #datos",
+        "facebook": "En Guatemala, el 89.94 % de los hogares tiene electricidad según el Índice de Cobertura Eléctrica 2022 del Ministerio de Energía y Minas. Pero el mapa no es parejo: Sacatepéquez llega a 99.99 % y Alta Verapaz se queda en 51.79 %. Según el MEM, conectar un hogar disperso en la montaña puede costar hasta 3,000 dólares.\n\nLa red avanza, pero no sube la montaña.\n\n#Guatemala #electricidad",
+        "shorts": "Electricidad en Guatemala por departamento: Alta Verapaz 51.79 % (MEM 2022)\n\nSacatepéquez, 99.99 %; todo el país, 89.94 % (Índice de Cobertura Eléctrica 2022 del MEM).\n\nLa red avanza, pero no sube la montaña.\n\n#Shorts #Guatemala #electricidad"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "De 2021 a 2022, todos los departamentos subieron. Pero Alta Verapaz sigue sola abajo: la red avanza, pero no sube la montaña.",
+        "final": "Pero Alta Verapaz sigue sola abajo: la red avanza, pero no sube la montaña."
+      },
+      "cambios": {
+        "texto": "De 2021 a 2022, todos los departamentos subieron. Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?",
+        "final": "Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección antes de la voz: cierre con luz sobre Alta Verapaz, vela visible en el fogón (3C11), cargadora que sube con «entre montañas», Totonicapán escalonada (3C14), captions con el cierre c4",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "mapa.gt03",
+        "dist_km": 420,
+        "azimut": 0,
+        "elevacion": 55
+      },
+      "cambios": {
+        "mira": "mapa.gt16",
+        "dist_km": 450,
+        "azimut": 0,
+        "elevacion": 50
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 11,
+      "quita": [
+        "al"
+      ],
+      "por": "corrección antes de la voz: cierre con luz sobre Alta Verapaz, vela visible en el fogón (3C11), cargadora que sube con «entre montañas», Totonicapán escalonada (3C14), captions con el cierre c4",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "la noche se alumbra",
+        "dist_m": 12,
+        "elevacion": 14,
+        "al": "fin"
+      },
+      "cambios": {
+        "dice": "Ahí, la noche",
+        "dist_m": 18,
+        "elevacion": 18
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": null,
+      "quita": [],
+      "por": "corrección antes de la voz: cierre con luz sobre Alta Verapaz, vela visible en el fogón (3C11), cargadora que sube con «entre montañas», Totonicapán escalonada (3C14), captions con el cierre c4",
+      "elemento": "mundos.aldea.cargadora",
+      "antes": {
+        "claves": [
+          {
+            "t": 0,
+            "s": "55%",
+            "vel_kmh": 2.5
+          }
+        ]
+      },
+      "cambios": {
+        "claves": [
+          {
+            "t": 0,
+            "s": "40%",
+            "vel_kmh": 0
+          },
+          {
+            "t": 5.0,
+            "dice": "entre montañas",
+            "s": "40%",
+            "vel_kmh": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 5,
+      "quita": [],
+      "por": "corrección antes de la voz: cierre con luz sobre Alta Verapaz, vela visible en el fogón (3C11), cargadora que sube con «entre montañas», Totonicapán escalonada (3C14), captions con el cierre c4",
+      "elemento": "marcas:3",
+      "antes": {
+        "hasta_dice": null
+      },
+      "cambios": {
+        "hasta_dice": "Suchitepéquez"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección antes de la voz: cierre con luz sobre Alta Verapaz, vela visible en el fogón (3C11), cargadora que sube con «entre montañas», Totonicapán escalonada (3C14), captions con el cierre c4",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 70
+      },
+      "cambios": {
+        "dist_m": 55
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección antes de la voz: cierre con luz sobre Alta Verapaz, vela visible en el fogón (3C11), cargadora que sube con «entre montañas», Totonicapán escalonada (3C14), captions con el cierre c4",
+      "elemento": "anotaciones:1",
+      "antes": {
+        "hasta_dice": "Ahí, la noche"
+      },
+      "cambios": {
+        "hasta_dice": "Ahí, la noche"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": null,
+      "quita": [],
+      "por": "corrección antes de la voz: cierre con luz sobre Alta Verapaz, vela visible en el fogón (3C11), cargadora que sube con «entre montañas», Totonicapán escalonada (3C14), captions con el cierre c4",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Cobertura eléctrica en Guatemala por departamento, según el Índice de Cobertura Eléctrica 2022 del MEM (usuarios con red sobre hogares): Sacatepéquez 99.99 %, Alta Verapaz 51.79 %. Todo el país, 89.94 %.\n\nLa red avanza, pero no sube la montaña.\n\n#Guatemala #electricidad #AltaVerapaz #energía",
+        "instagram": "Hogares con electricidad en Guatemala por departamento (Índice de Cobertura Eléctrica 2022 del MEM: usuarios con red sobre hogares).\n\nSacatepéquez: 99.99 %\nGuatemala: 99.74 %\nEscuintla: 98.52 %\nBaja Verapaz: 80.84 %\nPetén: 76.59 %\nAlta Verapaz: 51.79 %\nTodo el país: 89.94 %\n\nDe 2021 a 2022, el país avanzó 0.68 puntos.\n\nLa red avanza, pero no sube la montaña.\n\n#Guatemala #electricidad #AltaVerapaz #datos",
+        "facebook": "En Guatemala, el 89.94 % de los hogares tiene electricidad según el Índice de Cobertura Eléctrica 2022 del Ministerio de Energía y Minas. Pero el mapa no es parejo: Sacatepéquez llega a 99.99 % y Alta Verapaz se queda en 51.79 %. Según el MEM, conectar un hogar disperso en la montaña puede costar hasta 3,000 dólares.\n\nLa red avanza, pero no sube la montaña.\n\n#Guatemala #electricidad",
+        "shorts": "Electricidad en Guatemala por departamento: Alta Verapaz 51.79 % (MEM 2022)\n\nSacatepéquez, 99.99 %; todo el país, 89.94 % (Índice de Cobertura Eléctrica 2022 del MEM).\n\nLa red avanza, pero no sube la montaña.\n\n#Shorts #Guatemala #electricidad"
+      },
+      "cambios": {
+        "tiktok": "Cobertura eléctrica en Guatemala por departamento, según el Índice de Cobertura Eléctrica 2022 del MEM (usuarios con red sobre hogares): Sacatepéquez 99.99 %, Alta Verapaz 51.79 %. Todo el país, 89.94 %.\n\nDe 2021 a 2022, todos los departamentos subieron. Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?\n\n#Guatemala #electricidad #AltaVerapaz #energía",
+        "instagram": "Hogares con electricidad en Guatemala por departamento (Índice de Cobertura Eléctrica 2022 del MEM: usuarios con red sobre hogares).\n\nSacatepéquez: 99.99 %\nGuatemala: 99.74 %\nEscuintla: 98.52 %\nBaja Verapaz: 80.84 %\nPetén: 76.59 %\nAlta Verapaz: 51.79 %\nTodo el país: 89.94 %\n\nDe 2021 a 2022, todos los departamentos subieron y el país avanzó 0.68 puntos. Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?\n\n#Guatemala #electricidad #AltaVerapaz #datos",
+        "facebook": "En Guatemala, el 89.94 % de los hogares tiene electricidad según el Índice de Cobertura Eléctrica 2022 del Ministerio de Energía y Minas. Pero el mapa no es parejo: Sacatepéquez llega a 99.99 % y Alta Verapaz se queda en 51.79 %. Según el MEM, conectar un hogar disperso en la montaña puede costar hasta 3,000 dólares.\n\nDe 2021 a 2022, todos los departamentos subieron. Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?\n\n#Guatemala #electricidad",
+        "shorts": "Electricidad en Guatemala por departamento: Alta Verapaz 51.79 % (MEM 2022)\n\nSacatepéquez, 99.99 %; todo el país, 89.94 % (Índice de Cobertura Eléctrica 2022 del MEM).\n\nDe 2021 a 2022, todos los departamentos subieron. Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?\n\n#Shorts #Guatemala #electricidad"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 11,
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": -50,
+        "dist_m": 18,
+        "elevacion": 18
+      },
+      "cambios": {
+        "azimut": -90,
+        "dist_m": 14,
+        "elevacion": 14
+      },
+      "quita": [],
+      "por": "prueba vela"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 11,
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": -90,
+        "dist_m": 14,
+        "elevacion": 14
+      },
+      "cambios": {
+        "azimut": 30,
+        "dist_m": 14,
+        "elevacion": 14
+      },
+      "quita": [],
+      "por": "prueba vela"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 11,
+      "quita": [],
+      "por": "3C11: el fogón y la vela de frente",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": -30
+      },
+      "cambios": {
+        "azimut": 0
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 11,
+      "quita": [],
+      "por": "3C11: el fogón y la vela de frente",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 30,
+        "dist_m": 14,
+        "elevacion": 14
+      },
+      "cambios": {
+        "azimut": 55,
+        "dist_m": 14,
+        "elevacion": 14
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 11,
+      "quita": [],
+      "por": "3C11: la vela de la banca a la vista",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 0
+      },
+      "cambios": {
+        "azimut": 8
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 11,
+      "quita": [],
+      "por": "3C11: la vela de la banca a la vista",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 55
+      },
+      "cambios": {
+        "azimut": 72
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 5,
+      "quita": [],
+      "por": "VOZ±: 4 marcas a la vez con voz rápida; ventanas escalonadas",
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": "y Sololá"
+      },
+      "cambios": {
+        "hasta_dice": "Quetzaltenango"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 5,
+      "quita": [],
+      "por": "VOZ±: 4 marcas a la vez con voz rápida; ventanas escalonadas",
+      "elemento": "marcas:1",
+      "antes": {
+        "hasta_dice": "después"
+      },
+      "cambios": {
+        "hasta_dice": "y Sololá"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 5,
+      "quita": [],
+      "por": "VOZ±: 4 marcas a la vez con voz rápida; ventanas escalonadas",
+      "elemento": "marcas:2",
+      "antes": {
+        "hasta_dice": "Totonicapán"
+      },
+      "cambios": {
+        "hasta_dice": "después"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "elemento": "camara:2",
+      "antes": {
+        "dist_km": 450,
+        "elevacion": 50
+      },
+      "cambios": {
+        "dist_km": 250,
+        "elevacion": 55
+      },
+      "quita": [],
+      "por": "nota del usuario: el cierre termina encuadrando Alta Verapaz encendida, de cerca"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "quita": [],
+      "por": "nota del usuario: el velo del texto final no tapa a Alta Verapaz encendida (entra con la última pregunta)",
+      "elemento": "escena",
+      "antes": {},
+      "cambios": {
+        "velo_dice": "¿Y tu departamento"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "quita": [],
+      "por": "nota del usuario: tras el cambio, el mapa vuelve a su gradiente y Alta Verapaz se enciende en acento como en el gancho",
+      "elemento": "eventos:3",
+      "antes": null,
+      "cambios": {
+        "tipo": "mapear",
+        "pieza": "mapa",
+        "accion": "restaurar",
+        "dice": "Pero Alta Verapaz",
+        "dur": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "quita": [],
+      "por": "nota del usuario: tras el cambio, el mapa vuelve a su gradiente y Alta Verapaz se enciende en acento como en el gancho",
+      "elemento": "eventos:1",
+      "antes": {
+        "dice": "Pero Alta Verapaz"
+      },
+      "cambios": {
+        "dice": "Alta Verapaz"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "elemento": "eventos:3",
+      "antes": {
+        "accion": "restaurar",
+        "orden": null,
+        "dur": 0.6
+      },
+      "cambios": {
+        "accion": "pintar",
+        "orden": "juntos",
+        "dur": 0.6
+      },
+      "quita": [],
+      "por": "nota del usuario: el tramo del cierre arranca neutro; tras el cambio el mapa se pinta con su gradiente para que Alta Verapaz se encienda en acento como en el gancho"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "quita": [],
+      "por": "retoque del crítico: 3C9 marca 2021→2022, 3C14 pulso y encender al cierre con el bloque en la franja baja",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "tipo": "etiqueta",
+        "dice": "De 2021 a 2022",
+        "hasta_dice": "Pero Alta Verapaz",
+        "sigue": "mapa.gt14",
+        "texto": "2021 → 2022",
+        "sub": "todos subieron"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "quita": [],
+      "por": "retoque del crítico: 3C9 marca 2021→2022, 3C14 pulso y encender al cierre con el bloque en la franja baja",
+      "elemento": "eventos:4",
+      "antes": null,
+      "cambios": {
+        "tipo": "mapear",
+        "pieza": "mapa",
+        "accion": "encender",
+        "dice": "¿Y tu departamento",
+        "dur": 0.8,
+        "unidades": [
+          "gt16"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "quita": [],
+      "por": "retoque del crítico: 3C9 marca 2021→2022, 3C14 pulso y encender al cierre con el bloque en la franja baja",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "mapa.gt16",
+        "dist_km": 250,
+        "azimut": 0,
+        "elevacion": 55
+      },
+      "cambios": {
+        "mira": [
+          -90.05,
+          15.95
+        ],
+        "dist_km": 250,
+        "azimut": 0,
+        "elevacion": 55
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "quita": [],
+      "por": "retoque del crítico: 3C9 marca 2021→2022, 3C14 pulso y encender al cierre con el bloque en la franja baja",
+      "elemento": "anotaciones:1",
+      "antes": null,
+      "cambios": {
+        "tipo": "pulso",
+        "sobre": [
+          "mapa.gt16"
+        ],
+        "dice": "¿Y tu departamento",
+        "radio_m": 45000,
+        "periodo_s": 1.6,
+        "anillos": 2
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 12,
+      "elemento": "velo",
+      "antes": {
+        "velo": null
+      },
+      "cambios": {
+        "velo": 0.45
+      },
+      "quita": [],
+      "por": "cierre con luz: el velo del estilo (0.66) tapa Alta Verapaz encendida (C3D10)"
+    }
+  ],
+  "portada_encuadre": {
+    "acercar": 0.7
+  },
+  "cierre_elegido": {
+    "id": "c4",
+    "por": "usuario"
+  },
+  "id": "video3d-electricidad-por-departamento",
+  "slug": "electricidad-por-departamento",
+  "tema": "Hogares con electricidad por departamento en Guatemala: el gradiente (R1) y cómo cambió entre dos años (R5)",
+  "fecha": "2026-12-15",
+  "paleta": "atitlan",
+  "musica": "atitlan-1",
+  "desde": null,
+  "modo": "relieve",
+  "motor": "three",
+  "duracion_s": 103.8,
+  "creditos_voz": 738.94
+}

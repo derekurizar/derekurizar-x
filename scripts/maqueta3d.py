@@ -82,8 +82,10 @@ ESCALAS = ("pais", "ciudad", "esquema")
 # `maqueta.oficio` (entero; ausente = 1): la versión del OFICIO VISUAL con que se dibuja. Todo cambio que altere la imagen de
 # una maqueta ya entregada (motor, capa, estilos, objetos) va detrás de `oficio >= N`: una maqueta sin la clave se ve como
 # siempre. video3d.construir la pone en los TRABAJOS nuevos (OFICIO_DESDE). 2 = auditoría 2026-12-01 (m596–m609).
-OFICIO_MAX = 5   # 5 = el mapa de /relieve sin ruido (2026-12-13): límites por arco compartido, relieve por píxel bajo el color, bordes una vez, pintar desde el centro. 3 = pasada del 2026-12-10 (m819). 4 = el estándar de lo 3D (2026-12-12): `aparecer` y `desaparecer` entran y salen con el kit «animar» (peso, sobrepaso, preparación); todo cambio nuevo de imagen o de audio va detrás de `oficio >= 4`
+OFICIO_MAX = 6   # 6 = /relieve: lo que se levanta o se enciende por nombre antes de pintar el mapa ya va a color (2026-12-16; maqueta_tipos/mapadato.py OFICIO_MARCA). 5 = el mapa de /relieve sin ruido (2026-12-13): límites por arco compartido, relieve por píxel bajo el color, bordes una vez, pintar desde el centro. 3 = pasada del 2026-12-10 (m819). 4 = el estándar de lo 3D (2026-12-12): `aparecer` y `desaparecer` entran y salen con el kit «animar» (peso, sobrepaso, preparación); todo cambio nuevo de imagen o de audio va detrás de `oficio >= 4`
 
+
+VELO_CIERRE = (0.4, 0.9)   # 2026-12-15: el rango del `cierre.velo` del guion (más bajo, la frase final no se lee; más alto, el mundo no se ve)
 
 def oficio(m):
     """El oficio visual de una maqueta (o de una sub-maqueta de tramo): 1 si no lo trae."""
@@ -1237,6 +1239,8 @@ def resolver(m, formato, avisos=None):
         capa["cierre"] = {"t": t0, "frase": ci.get("frase") or "", "palabras": pal_c, "redes": ci.get("redes") or [],
                           "t_redes": round(float(ci.get("t_redes", fin_frase + 0.35)), 3), "sfx": ci.get("sfx"),
                           "nota": str(ci.get("nota") or "").strip()}   # una serie 3D, desde la parte 2: «Empieza por la Parte 1 · …»
+        if isinstance(ci.get("velo"), (int, float)):   # 2026-12-15: el velo propio del cierre (deja ver lo encendido); si no, el del estilo
+            capa["cierre"]["velo"] = round(min(VELO_CIERRE[1], max(VELO_CIERRE[0], float(ci["velo"]))), 3)
     cfg = cfg_de(est, of)   # m597–m603: con oficio ≥ 2 rige `cfg.oficio` del estilo
     # LA HORA (mundo.hora, sobre un estilo que declare `horas`): el cielo, la luz, el tinte, las luces encendidas, las estrellas
     hora = mundo.get("hora")

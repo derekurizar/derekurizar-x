@@ -1,0 +1,1978 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "grupoe",
+      "texto": "¿Sabías que desde Guatemala el sol parece detenerse dos veces al año?",
+      "titular": {
+        "kicker": "GRUPO E · UAXACTÚN",
+        "texto": "¿Por qué el sol parece detenerse en el horizonte?",
+        "dura": 5.2
+      },
+      "camara": [
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 266,
+          "elevacion": 10,
+          "dist_m": 210,
+          "fov": 70
+        },
+        {
+          "dice": "el sol parece",
+          "mira": "grupoe.plataforma",
+          "dist_m": 130,
+          "azimut": 268,
+          "elevacion": 11,
+          "fov": 70
+        },
+        {
+          "al": "fin",
+          "mira": "grupoe.plataforma",
+          "dist_m": 90,
+          "azimut": 270,
+          "elevacion": 12,
+          "fov": 70
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 8,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "recorrer",
+          "punto": "centro",
+          "pausa_s": 0.9,
+          "vueltas": 1,
+          "rastro": true,
+          "sfx": "whoosh",
+          "horizonte": "plataforma",
+          "alto_asoma": 0.3
+        }
+      ],
+      "hechos": [
+        "astronomia-h31",
+        "siembra-h06"
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "donde",
+      "transicion": "fundido",
+      "fundido_s": 0.5,
+      "texto": "¿Y qué tienen que ver unos templos mayas? Estos están en Uaxactún, Petén, al norte de Tikal.",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "Petén",
+          "para": true,
+          "mira": [
+            -89.9,
+            16.6
+          ],
+          "dist_km": 500,
+          "azimut": 0,
+          "elevacion": 70
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -89.62,
+            17.05
+          ],
+          "dist_km": 220,
+          "azimut": 0,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Petén",
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt17"
+          ],
+          "sfx": "tic"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Petén",
+          "lugar": "ubicacion.gt17",
+          "texto": "Petén",
+          "hasta_dice": "al norte de Tikal",
+          "alto": 60
+        },
+        {
+          "dice": "al norte de Tikal",
+          "lugar": "uaxactun",
+          "texto": "Uaxactún"
+        },
+        {
+          "dice": "al norte de Tikal",
+          "lugar": "tikal",
+          "texto": "Tikal"
+        }
+      ],
+      "hechos": [
+        "lugar-h01",
+        "lugar-h02"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "siembra",
+      "transicion": "oscuro",
+      "fundido_s": 0.6,
+      "texto": "Hoy, en Petén, la milpa aguarda las primeras lluvias. Un año, el pronóstico oficial las puso del 25 de mayo al 5 de junio. Quien no ve señales de invierno, no siembra.",
+      "camara": [
+        {
+          "mira": "milpa.rancho",
+          "azimut": -45,
+          "elevacion": 26,
+          "dist_m": 32
+        },
+        {
+          "dice": "Un año",
+          "mira": "milpa.surco",
+          "azimut": -40,
+          "elevacion": 20,
+          "dist_m": 34
+        },
+        {
+          "al": "fin",
+          "mira": "milpa.surco",
+          "azimut": -20,
+          "elevacion": 34,
+          "dist_m": 46
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "las primeras lluvias",
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "milpa",
+          "nombre": "lluvia",
+          "de": 0,
+          "a": 1,
+          "sfx": "trueno"
+        },
+        {
+          "dice": "Un año",
+          "dur": 11,
+          "tipo": "fase",
+          "pieza": "milpa",
+          "nombre": "siembra",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Hoy, en Petén",
+          "lugar": "milpa.rancho",
+          "texto": "Una milpa de Petén, hoy",
+          "hasta_dice": "25 de mayo"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "25 de mayo",
+          "valor": "25 de mayo",
+          "rotulo": "al 5 de junio: inicio previsto de las lluvias en el norte",
+          "cifra": "siembra-c08",
+          "fuente": "INSIVUMEH vía MAGA",
+          "hasta_dice": "de invierno"
+        }
+      ],
+      "hechos": [
+        "siembra-h19",
+        "siembra-h24",
+        "siembra-h20",
+        "visual-siembra-h09"
+      ],
+      "anotaciones": [
+        {
+          "dice": "no siembra",
+          "tipo": "foco",
+          "sobre": "milpa.surco",
+          "radio_m": 14
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "cuenta",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Lo firme de los mayas es su cuenta: un año de 365 días, en 18 meses de 20, más 5.",
+      "camara": [
+        {
+          "mira": "anio.centro",
+          "azimut": 200,
+          "elevacion": 34,
+          "dist_m": 75
+        },
+        {
+          "dice": "18 meses",
+          "mira": "anio.centro",
+          "azimut": 190,
+          "elevacion": 30,
+          "dist_m": 62
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Lo firme de los mayas",
+          "dur": 4.6,
+          "tipo": "fase",
+          "pieza": "anio",
+          "nombre": "llenar",
+          "de": 0,
+          "a": 1,
+          "sfx": "tic"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "anio.base",
+          "texto": "La cuenta del año",
+          "hasta_dice": "es su cuenta"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "365 días",
+          "valor": "365",
+          "rotulo": "días tiene el año",
+          "cifra": "siembra-c01",
+          "hasta_dice": "18 meses"
+        },
+        {
+          "dice": "18 meses",
+          "valor": "18",
+          "rotulo": "meses de 20 días, más 5 aparte",
+          "cifra": "siembra-c10",
+          "dura": 2.9
+        }
+      ],
+      "hechos": [
+        "siembra-h07"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "cuenta",
+      "texto": "Que esa cuenta y esos templos marcaran las fechas del campo es solo una hipótesis: la de Ricketson en 1928 y, después, la de Aveni, Dowd y Vining.",
+      "camara": [
+        {
+          "mira": [
+            17.0,
+            0.0
+          ],
+          "azimut": 235,
+          "elevacion": 30,
+          "dist_m": 78,
+          "mira_lev_m": 5.0
+        },
+        {
+          "al": "fin",
+          "mira": [
+            17.0,
+            0.0
+          ],
+          "azimut": 255,
+          "elevacion": 32,
+          "dist_m": 84,
+          "mira_lev_m": 5.0
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "marcaran las fechas del campo",
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "anio",
+          "nombre": "encender",
+          "de": 0,
+          "a": 1,
+          "sfx": "foco"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "es solo una hipótesis",
+          "lugar": "anio.columna-9",
+          "texto": "Hipótesis",
+          "hasta_dice": "en 1928"
+        },
+        {
+          "dice": "después, la de Aveni",
+          "lugar": "plazae.templo-central",
+          "texto": "Aveni, Dowd y Vining",
+          "sub": "la misma hipótesis",
+          "dura": 2.6
+        },
+        {
+          "dice": "Aveni, Dowd y Vining",
+          "lugar": "anio.columna-9",
+          "texto": "Aveni, Dowd y Vining"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "en 1928",
+          "valor": "1928",
+          "rotulo": "la hipótesis de Ricketson",
+          "cifra": "anio-1928",
+          "fuente": "Ricketson, 1928",
+          "hasta_dice": "Aveni, Dowd y Vining"
+        }
+      ],
+      "hechos": [
+        "siembra-h03",
+        "astronomia-h25",
+        "astronomia-h15"
+      ],
+      "anotaciones": [
+        {
+          "dice": "esos templos",
+          "hasta_dice": "es solo una hipótesis",
+          "tipo": "foco",
+          "sobre": "plazae.plataforma",
+          "radio_m": 40
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "horizonte",
+      "transicion": "oscuro",
+      "fundido_s": 0.6,
+      "texto": "Frans Blom levantó el plano del Grupo E en 1924: la pirámide al poniente y, enfrente, la plataforma.",
+      "camara": [
+        {
+          "mira": "grupoe.plaza",
+          "azimut": 250,
+          "elevacion": 60,
+          "dist_m": 148
+        },
+        {
+          "dice": "la pirámide al poniente",
+          "mira": "grupoe.plaza",
+          "azimut": 260,
+          "elevacion": 26,
+          "dist_m": 210
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Frans Blom",
+          "dur": 3,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "asomar",
+          "punto": "centro",
+          "sfx": "ninguno"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "grupoe.plaza",
+          "texto": "Plano del Grupo E",
+          "sub": "esquema",
+          "hasta_dice": "en 1924"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "la pirámide al poniente",
+          "tipo": "partes",
+          "cada_s": 0.9,
+          "de": [
+            {
+              "en": "grupoe.piramide",
+              "texto": "Pirámide",
+              "hacia": "arriba-izq"
+            },
+            {
+              "en": "grupoe.plataforma",
+              "texto": "Plataforma",
+              "hacia": "arriba-der"
+            }
+          ]
+        },
+        {
+          "dice": "enfrente, la plataforma",
+          "tipo": "flecha",
+          "de": "grupoe.cima",
+          "a": "grupoe.plataforma",
+          "texto": "Enfrente"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "en 1924",
+          "valor": "1924",
+          "rotulo": "Frans Blom levanta el plano",
+          "cifra": "lugar-c07",
+          "fuente": "Carnegie Institution",
+          "hasta_dice": "la pirámide al poniente"
+        }
+      ],
+      "hechos": [
+        "lugar-h05",
+        "astronomia-h01",
+        "astronomia-h31"
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "horizonte",
+      "texto": "Él, y después Ricketson, lo leyeron así: desde la pirámide, el sol de junio salía hacia el templo del norte; el de diciembre, hacia el del sur; y en los equinoccios, detrás del central.",
+      "camara": [
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 265,
+          "elevacion": 24,
+          "dist_m": 210,
+          "fov": 68
+        },
+        {
+          "dice": "en los equinoccios",
+          "mira": "grupoe.plataforma",
+          "azimut": 270,
+          "elevacion": 20,
+          "dist_m": 220,
+          "fov": 68
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el sol de junio",
+          "dur": 2.2,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "asomar",
+          "punto": "norte",
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "el sol de junio",
+          "dur": 2,
+          "tipo": "trazar",
+          "trazo": "vista-norte"
+        },
+        {
+          "dice": "el de diciembre",
+          "dur": 2.2,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "asomar",
+          "punto": "sur",
+          "sfx": "ninguno"
+        },
+        {
+          "dice": "el de diciembre",
+          "dur": 2,
+          "tipo": "trazar",
+          "trazo": "vista-sur"
+        },
+        {
+          "dice": "en los equinoccios",
+          "dur": 2.2,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "asomar",
+          "punto": "centro",
+          "sfx": "ninguno"
+        },
+        {
+          "dice": "en los equinoccios",
+          "dur": 2,
+          "tipo": "trazar",
+          "trazo": "vista-centro"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "lo leyeron así",
+          "lugar": "grupoe.cima",
+          "texto": "Lectura de Blom y Ricketson",
+          "sub": "atribuida",
+          "hasta_dice": "el sol de junio"
+        },
+        {
+          "dice": "el sol de junio",
+          "lugar": "grupoe.templo-norte",
+          "texto": "Templo norte · junio",
+          "hacia": "arriba-izq",
+          "hasta_dice": "el de diciembre",
+          "alto": 110
+        },
+        {
+          "dice": "el de diciembre",
+          "lugar": "grupoe.templo-sur",
+          "texto": "Templo sur · diciembre",
+          "hacia": "arriba-der",
+          "hasta_dice": "en los equinoccios",
+          "alto": 190
+        },
+        {
+          "dice": "en los equinoccios",
+          "lugar": "grupoe.templo-central",
+          "texto": "Central · equinoccios",
+          "alto": 270
+        }
+      ],
+      "hechos": [
+        "astronomia-h33",
+        "astronomia-h04",
+        "visual-horizonte-h07"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "horizonte",
+      "texto": "Pero Aveni y Kováč dudan de que fuera un observatorio preciso, sobre todo en el equinoccio.",
+      "camara": [
+        {
+          "mira": "grupoe.templo-central",
+          "azimut": 262,
+          "elevacion": 28,
+          "dist_m": 135,
+          "fov": 60
+        },
+        {
+          "dice": "sobre todo en el equinoccio",
+          "mira": "grupoe.templo-central",
+          "azimut": 258,
+          "elevacion": 24,
+          "dist_m": 108,
+          "fov": 60
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "dudan",
+          "hasta_dice": "sobre todo en el equinoccio",
+          "tipo": "foco",
+          "sobre": "grupoe.templo-central",
+          "radio_m": 30,
+          "late_s": 1.2
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Pero Aveni",
+          "dur": 2.5,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "subir",
+          "punto": "centro",
+          "sfx": "foco"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "un observatorio preciso",
+          "lugar": "grupoe.templo-central",
+          "texto": "¿Equinoccio?",
+          "sub": "La duda de Aveni y Kováč"
+        }
+      ],
+      "hechos": [
+        "astronomia-h12",
+        "astronomia-h22",
+        "lugar-h19"
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "horizonte",
+      "texto": "Y para Susan Milbrath funcionó antes, en el Preclásico Tardío: los templos que se añadieron después taparon la línea del sol.",
+      "camara": [
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 240,
+          "elevacion": 30,
+          "dist_m": 117,
+          "fov": 60
+        },
+        {
+          "dice": "taparon la línea del sol",
+          "mira": "grupoe.plataforma",
+          "azimut": 250,
+          "elevacion": 24,
+          "dist_m": 108,
+          "fov": 60
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "funcionó antes",
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "grupoe",
+          "nombre": "templos",
+          "de": 1,
+          "a": 0,
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "los templos que se añadieron después",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "grupoe",
+          "nombre": "templos",
+          "de": 0,
+          "a": 1,
+          "sfx": "impacto"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "en el Preclásico Tardío",
+          "lugar": "grupoe.plataforma",
+          "texto": "Preclásico Tardío",
+          "sub": "según Milbrath",
+          "hasta_dice": "los templos que se añadieron después",
+          "alto": 100
+        },
+        {
+          "dice": "taparon la línea del sol",
+          "lugar": "grupoe.templo-central",
+          "texto": "Clásico Temprano",
+          "sub": "templos añadidos",
+          "alto": 230
+        }
+      ],
+      "hechos": [
+        "astronomia-h20",
+        "astronomia-h21",
+        "astronomia-h09",
+        "siembra-h09"
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "horizonte",
+      "texto": "En los solsticios el sol llega a su punto más al norte o más al sur del horizonte y parece hacer una pausa antes de volver.",
+      "camara": [
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 270,
+          "elevacion": 20,
+          "dist_m": 180,
+          "fov": 70
+        },
+        {
+          "al": "fin",
+          "mira": "grupoe.plataforma",
+          "azimut": 270,
+          "elevacion": 16,
+          "dist_m": 260,
+          "fov": 70
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "En los solsticios",
+          "dur": 8,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "recorrer",
+          "punto": "centro",
+          "pausa_s": 1.2,
+          "rastro": true,
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "más al norte",
+          "lugar": "grupoe.templo-norte",
+          "texto": "Más al norte",
+          "hacia": "arriba-izq",
+          "alto": 120
+        },
+        {
+          "dice": "más al sur",
+          "lugar": "grupoe.templo-sur",
+          "texto": "Más al sur",
+          "hacia": "arriba-der",
+          "alto": 200
+        }
+      ],
+      "hechos": [
+        "siembra-h06",
+        "visual-horizonte-h08"
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "grupoe",
+      "transicion": "oscuro",
+      "fundido_s": 0.8,
+      "texto": "El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.",
+      "final": "El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.",
+      "camara": [
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 270,
+          "elevacion": 12,
+          "dist_m": 90,
+          "fov": 70
+        },
+        {
+          "al": "fin",
+          "mira": "grupoe.plataforma",
+          "azimut": 266,
+          "elevacion": 10,
+          "dist_m": 210,
+          "fov": 70
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "subir",
+          "punto": "centro",
+          "dur": 5,
+          "sfx": "ninguno"
+        }
+      ],
+      "hechos": [
+        "siembra-h06",
+        "visual-siembra-h01"
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "El global es el del mundo que lleva la idea visual (grupoe): lo que cuenta es la luz rasante del amanecer, el disco del sol asomando tras los templos y las sombras largas sobre la plaza; `dia` con hora amanecer lo dibuja. El segundo mejor era `contorno` (dice «reconstrucción de un tiempo que ya no existe», justo un Grupo E del Preclásico), pero va siempre de día y sin `hora`: pierde el amanecer, que es el video. Cada mundo lleva el suyo: horizonte en `plano` (líneas de visión y arco sobre retícula, como el plano que levantó Blom en 1924; el segundo, `contorno`, se lee como lámina pero no como medición), cuenta en `voxel` (365 días que se apilan en cubos; el segundo, `plano`, no da la idea de cantidad), donde en `color` (mapa de día amable; `noche` domina los últimos videos y aquí nada se enciende de noche; los de Blender no dibujan la pieza ubicacion ni mapear) y siembra en `dia` (la lluvia de hoy sobre la parcela; `contorno` diría época y es el presente).",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "contorno"
+    ],
+    "propuesta_por_mundo": {
+      "grupoe": "dia",
+      "donde": "color",
+      "horizonte": "plano",
+      "cuenta": "voxel",
+      "siembra": "dia"
+    }
+  },
+  "idea_visual": "Desde lo alto de una pirámide de Petén, el sol del amanecer asoma detrás de una fila de tres templos y su punto de salida corre por el horizonte: hacia el templo del norte en junio, hacia el del sur en diciembre (la lectura de Blom y Ricketson, atribuida).",
+  "protagonista": "sol",
+  "mundos": {
+    "grupoe": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "tamano_m": 1600,
+      "semilla": 17,
+      "estilo": "dia",
+      "hora": "amanecer",
+      "sonido": "amb-selva",
+      "piezas": [
+        {
+          "id": "grupoe",
+          "tipo": "grupoe",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "selva": true,
+          "densidad_selva": 0.9,
+          "epoca": "clasico",
+          "templos": 1,
+          "semilla": 1,
+          "desgaste": 0.7
+        },
+        {
+          "id": "ceiba",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "grupoe.esquina-sur"
+        },
+        {
+          "id": "guaca",
+          "tipo": "actor",
+          "objeto": "guacamaya",
+          "lugar": "grupoe.esquina-norte",
+          "pose": "volar",
+          "lev_m": 16
+        },
+        {
+          "id": "montes",
+          "tipo": "selvaruinas",
+          "lugar": [
+            -520,
+            -640
+          ],
+          "rumbo": 20,
+          "tamano_m": 500,
+          "estado": "cubierta",
+          "calzada": false,
+          "aguada": false,
+          "viviendas": 0,
+          "semilla": 3
+        },
+        {
+          "id": "pavo-g",
+          "tipo": "actor",
+          "objeto": "pavo_ocelado",
+          "lugar": "grupoe.esquina-sur",
+          "pose": "comer"
+        },
+        {
+          "id": "arbol-g1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -10,
+            78
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-g2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -10,
+            -78
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-g3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -90,
+            62
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "arbol-g4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -90,
+            -62
+          ],
+          "tamano": 1.6
+        }
+      ],
+      "notas": "Grupo E genérico (pieza grupoe) al amanecer; nombres genéricos y aviso «Esquema».",
+      "hora_razon": "Lo que se cuenta pasa al salir el sol: la lectura clásica es dónde asoma el sol visto desde la pirámide del poniente (astronomia-h33, astronomia-h04).",
+      "escena": {
+        "que_pasa": "Amanece sobre una plaza maya de Petén: el sol asoma en el horizonte del oriente detrás de la plataforma de tres templos, vista desde la pirámide del poniente.",
+        "quien": "nadie",
+        "con_que": "la pirámide del poniente con su escalinata, la plaza, la plataforma alargada de norte a sur con tres templos, la selva baja alrededor",
+        "se_mueve": "el disco del sol que asoma, recorre el horizonte y sube; su luz rasante alarga las sombras de los templos; guacamayas que vuelan sobre el dosel; el pavo ocelado en la orilla del claro; copas que se mecen",
+        "sostiene": [
+          {
+            "que": "pirámide al poniente y plataforma al oriente con tres templos (norte, central, sur)",
+            "hecho": "astronomia-h31"
+          },
+          {
+            "que": "el arreglo tipo Grupo E",
+            "hecho": "lugar-h07"
+          },
+          {
+            "que": "sitio arqueológico en Petén",
+            "hecho": "lugar-h01"
+          },
+          {
+            "que": "el sol de junio hacia el templo del norte y el de diciembre hacia el del sur (lectura clásica, atribuida)",
+            "hecho": "astronomia-h33"
+          },
+          {
+            "que": "la vista de la pirámide a los tres templos mezcla épocas",
+            "hecho": "astronomia-h40"
+          },
+          {
+            "que": "pirámide radial con mascarones de estuco claro, genéricos",
+            "hecho": "visual-grupoe-h01"
+          },
+          {
+            "que": "estela lisa al pie de la escalinata del oriente",
+            "hecho": "visual-grupoe-h04"
+          },
+          {
+            "que": "guacamayas rojas sobre el dosel",
+            "hecho": "visual-grupoe-h11"
+          },
+          {
+            "que": "la selva alrededor, el pavo ocelado en la orilla y la forma de cada templo",
+            "generico": true
+          },
+          {
+            "que": "otros montículos del sitio cubiertos de selva, a lo lejos",
+            "hecho": "lugar-h16"
+          }
+        ]
+      },
+      "protagonista": "grupoe"
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "color",
+      "lugares": {
+        "uaxactun": {
+          "lon": -89.6294686,
+          "lat": 17.3912708,
+          "nombre": "Uaxactún",
+          "hecho": "lugar-h01"
+        },
+        "tikal": {
+          "lon": -89.6148911,
+          "lat": 17.1910467,
+          "nombre": "Tikal",
+          "hecho": "lugar-h02"
+        }
+      },
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT17"
+        }
+      ],
+      "protagonista": "ubicacion",
+      "notas": "Momento de mapa ≤ 8 s (C3D20): país entero (mira [-90.25, 15.25], dist_km 1000, elevacion 78) → mapear encender gt17 cuando la voz dice «Petén» → baja a ≈ 150 km de Uaxactún con su marca y la de Tikal al sur (lugar-h02: al norte de Tikal). Sin mapa_razon."
+    },
+    "horizonte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "tamano_m": 1600,
+      "semilla": 17,
+      "estilo": "plano",
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      },
+      "sonido": "ninguno",
+      "protagonista": "grupoe",
+      "piezas": [
+        {
+          "id": "grupoe",
+          "tipo": "grupoe",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "selva": true,
+          "densidad_selva": 0.5,
+          "epoca": "clasico",
+          "templos": 1,
+          "semilla": 1,
+          "contraste": 1
+        },
+        {
+          "id": "plaza-tinte",
+          "tipo": "zona",
+          "puntos": [
+            [
+              -40,
+              -35
+            ],
+            [
+              40,
+              -35
+            ],
+            [
+              40,
+              35
+            ],
+            [
+              -40,
+              35
+            ]
+          ],
+          "tono": "secundario",
+          "opacidad": 0.15,
+          "borde": false
+        },
+        {
+          "id": "arbol-h",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "grupoe.esquina-sur"
+        },
+        {
+          "id": "guaca-h",
+          "tipo": "actor",
+          "objeto": "guacamaya",
+          "lugar": "grupoe.esquina-norte",
+          "pose": "comer"
+        },
+        {
+          "id": "pavo-h",
+          "tipo": "actor",
+          "objeto": "pavo_ocelado",
+          "lugar": "grupoe.esquina-sur",
+          "pose": "comer"
+        },
+        {
+          "id": "montes-h",
+          "tipo": "selvaruinas",
+          "lugar": [
+            -520,
+            -640
+          ],
+          "rumbo": 20,
+          "tamano_m": 500,
+          "estado": "cubierta",
+          "calzada": false,
+          "aguada": false,
+          "viviendas": 0,
+          "semilla": 3
+        },
+        {
+          "id": "vista-norte",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -55,
+              0
+            ],
+            [
+              50,
+              42
+            ],
+            [
+              300,
+              142
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 3,
+          "lev_m": 2
+        },
+        {
+          "id": "vista-sur",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -55,
+              0
+            ],
+            [
+              50,
+              -42
+            ],
+            [
+              300,
+              -142
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 3,
+          "lev_m": 2
+        },
+        {
+          "id": "vista-centro",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -55,
+              0
+            ],
+            [
+              50,
+              0
+            ],
+            [
+              330,
+              0
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3,
+          "raya_m": 8,
+          "lev_m": 2
+        }
+      ],
+      "notas": "La pieza grupoe en planta oblicua con sus tres líneas de visión (esquemáticas, sin grados): norte y sur por las esquinas, la central discontinua (atribuida y en duda). La fase templos baja y vuelve a subir con Milbrath.",
+      "escena": {
+        "que_pasa": "El mecanismo: el punto por donde sale el sol avanza por el horizonte a lo largo del año y se detiene en los extremos; desde la pirámide, tres líneas de visión a los tres templos; luego los templos crecen y tapan la línea.",
+        "quien": "nadie",
+        "con_que": "la planta del Grupo E (pirámide, plaza, plataforma con tres templos), el arco del horizonte oriental, las tres líneas de visión",
+        "se_mueve": "el sol que recorre el arco y hace pausa en sus dos extremos; las líneas que se trazan una a una; los templos que suben en la fase del Clásico",
+        "ilustrativa": "es un mecanismo en planta: no afirma ángulos medidos ni fechas exactas, solo la lectura atribuida y el recorrido del sol",
+        "sostiene": [
+          {
+            "que": "planta del Grupo E",
+            "hecho": "visual-horizonte-h01"
+          },
+          {
+            "que": "el sol sale más al norte en junio y más al sur en diciembre",
+            "hecho": "visual-horizonte-h08"
+          },
+          {
+            "que": "las tres líneas de la lectura clásica",
+            "hecho": "astronomia-h33"
+          },
+          {
+            "que": "las líneas de solsticio por las esquinas, la central por el templo del medio",
+            "hecho": "visual-horizonte-h07"
+          },
+          {
+            "que": "la línea central discontinua: la duda sobre el equinoccio",
+            "hecho": "astronomia-h12"
+          },
+          {
+            "que": "la línea parte de la cima sin figura de observador",
+            "hecho": "visual-horizonte-h05"
+          },
+          {
+            "que": "los templos añadidos en el Clásico Temprano cortan la línea",
+            "hecho": "astronomia-h21"
+          },
+          {
+            "que": "los templos son posteriores a la pirámide",
+            "hecho": "astronomia-h09"
+          }
+        ]
+      }
+    },
+    "cuenta": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "tamano_m": 1600,
+      "semilla": 5,
+      "estilo": "voxel",
+      "sonido": "ninguno",
+      "piezas": [
+        {
+          "id": "plazae",
+          "tipo": "grupoe",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "selva": true,
+          "densidad_selva": 0.9,
+          "epoca": "clasico",
+          "templos": 1,
+          "semilla": 4,
+          "desgaste": 0.6
+        },
+        {
+          "id": "anio",
+          "tipo": "cuentadias",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "columnas": 18,
+          "por_columna": 20,
+          "sueltos": 5,
+          "tamano_cubo_m": 1,
+          "llenar": 0,
+          "encender": 0,
+          "semilla": 1
+        },
+        {
+          "id": "ceiba-c",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "plazae.esquina-sur",
+          "tamano": 1.5
+        },
+        {
+          "id": "pavo-c",
+          "tipo": "actor",
+          "objeto": "pavo_ocelado",
+          "lugar": "plazae.esquina-sur",
+          "pose": "comer"
+        },
+        {
+          "id": "tapir-c",
+          "tipo": "actor",
+          "objeto": "tapir",
+          "lugar": "plazae.esquina-norte",
+          "pose": "comer"
+        }
+      ],
+      "notas": "Las cifras 365, 18, 20 y 5 van en la capa, nunca dentro del 3D. La cuenta se arma en la plaza de un Grupo E genérico (pieza grupoe): la pirámide al poniente y los tres templos detrás dicen de quién es la cuenta y son «esos templos» de la escena 5; sin pavo en la plaza (no_afirmar).",
+      "escena": {
+        "que_pasa": "Un año se cuenta en días: caen cubos que forman 18 columnas de 20 y quedan 5 aparte.",
+        "quien": "nadie",
+        "con_que": "365 cubos en la plaza de un Grupo E genérico, con la pirámide y la plataforma de tres templos alrededor",
+        "se_mueve": "los cubos caen con su peso columna por columna; las columnas de 20 se encienden de una en una cuando la voz dice «de veinte en veinte»",
+        "ilustrativa": "es la aritmética del calendario, no un lugar",
+        "sostiene": [
+          {
+            "que": "365 cubos: 18 columnas de 20 y 5 aparte",
+            "hecho": "visual-cuenta-h01"
+          },
+          {
+            "que": "los 5 días aparte como periodo propio",
+            "hecho": "visual-cuenta-h02"
+          },
+          {
+            "que": "las columnas que se encienden: la hipótesis atribuida",
+            "hecho": "visual-cuenta-h04"
+          },
+          {
+            "que": "el Grupo E alrededor (pirámide al poniente, tres templos al oriente)",
+            "hecho": "astronomia-h31"
+          },
+          {
+            "que": "el árbol, el tapir y el pavo ocelado en la orilla del claro (nunca en la plaza), y la forma de cada templo",
+            "generico": true
+          }
+        ]
+      },
+      "protagonista": "anio"
+    },
+    "siembra": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "tamano_m": 1200,
+      "semilla": 23,
+      "estilo": "dia",
+      "sonido": "amb-lluvia",
+      "piezas": [
+        {
+          "id": "milpa",
+          "tipo": "milpaselva",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "surcos": 12,
+          "personas": 4,
+          "rancho": true,
+          "selva": 0.85,
+          "personajes": true,
+          "lluvia": 0,
+          "siembra": 0,
+          "tramo_m": 9,
+          "semilla": 1
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "milpa.rancho",
+          "pose": "echado"
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "milpa.rancho",
+          "pose": "comer"
+        },
+        {
+          "id": "arbol-s",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "milpa.lindero"
+        },
+        {
+          "id": "campesina",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": "milpa.rancho",
+          "pose": "hablar"
+        },
+        {
+          "id": "campesino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "milpa.rancho",
+          "pose": "gesticular"
+        },
+        {
+          "id": "pavo-s",
+          "tipo": "actor",
+          "objeto": "pavo_ocelado",
+          "lugar": "milpa.lindero",
+          "pose": "comer"
+        },
+        {
+          "id": "guaca-s1",
+          "tipo": "actor",
+          "objeto": "guacamaya",
+          "lugar": "milpa.lindero",
+          "pose": "volar",
+          "lev_m": 14
+        }
+      ],
+      "notas": "Parcela genérica de Petén hoy; gente del catálogo, sin trajes de un pueblo concreto.",
+      "escena": {
+        "que_pasa": "Hoy, en Petén, una parcela limpia junto a la selva baja espera la lluvia; llegan las nubes y la primera lluvia, y la familia sale a sembrar maíz.",
+        "quien": "agricultores genéricos de Petén que esperan bajo el rancho y luego siembran a lo largo del surco",
+        "con_que": "la parcela, el rancho, morral de semilla, el lindero de selva baja",
+        "se_mueve": "las nubes que llegan y la lluvia que oscurece la tierra; los agricultores que salen del rancho y siembran a lo largo del surco; guacamayas que cruzan sobre el lindero y un pavo ocelado que picotea en la orilla",
+        "sostiene": [
+          {
+            "que": "primera siembra de maíz con el inicio de las lluvias",
+            "hecho": "visual-siembra-h01"
+          },
+          {
+            "que": "parcela con tocones y árboles en pie",
+            "hecho": "visual-siembra-h05"
+          },
+          {
+            "que": "rancho junto a la milpa",
+            "hecho": "visual-siembra-h07"
+          },
+          {
+            "que": "esperar la lluvia para sembrar",
+            "hecho": "visual-siembra-h08"
+          },
+          {
+            "que": "quien no ve señales de invierno no siembra",
+            "hecho": "visual-siembra-h09"
+          },
+          {
+            "que": "la previsión de lluvias de la Región Norte",
+            "hecho": "visual-siembra-h10"
+          },
+          {
+            "que": "la ropa, el gesto de sembrar, el perro y la gallina",
+            "generico": true
+          },
+          {
+            "que": "guacamayas rojas sobre el dosel de Petén",
+            "hecho": "visual-grupoe-h11"
+          },
+          {
+            "que": "el pavo ocelado en el lindero (fauna de Petén)",
+            "generico": true
+          }
+        ]
+      },
+      "protagonista": "milpa",
+      "hora": "dia",
+      "hora_razon": "La primera lluvia y la siembra se cuentan de día: se ve la parcela, las nubes que llegan y la gente que sale a sembrar."
+    }
+  },
+  "aviso": "Esquema · reconstrucción, no a escala",
+  "gancho": {
+    "id": "g2",
+    "familia": "recorrido",
+    "elegido_por": "usuario",
+    "respuesta": {
+      "dato": "siembra-h06",
+      "texto": "En los solsticios el sol llega a su punto más al norte o más al sur del horizonte y parece hacer una pausa antes de volver."
+    },
+    "pista_en": 2,
+    "pago_en": 10
+  },
+  "narracion": "¿Sabías que desde Guatemala el sol parece detenerse dos veces al año? ¿Y qué tienen que ver unos templos mayas? Estos están en Uaxactún, Petén, al norte de Tikal. Hoy, en Petén, la milpa aguarda las primeras lluvias. Un año, el pronóstico oficial las puso del 25 de mayo al 5 de junio. Quien no ve señales de invierno, no siembra. Lo firme de los mayas es su cuenta: un año de 365 días, en 18 meses de 20, más 5. Que esa cuenta y esos templos marcaran las fechas del campo es solo una hipótesis: la de Ricketson en 1928 y, después, la de Aveni, Dowd y Vining. Frans Blom levantó el plano del Grupo E en 1924: la pirámide al poniente y, enfrente, la plataforma. Él, y después Ricketson, lo leyeron así: desde la pirámide, el sol de junio salía hacia el templo del norte; el de diciembre, hacia el del sur; y en los equinoccios, detrás del central. Pero Aveni y Kováč dudan de que fuera un observatorio preciso, sobre todo en el equinoccio. Y para Susan Milbrath funcionó antes, en el Preclásico Tardío: los templos que se añadieron después taparon la línea del sol. En los solsticios el sol llega a su punto más al norte o más al sur del horizonte y parece hacer una pausa antes de volver. El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.",
+  "segundo_golpe_alt": "En cambio, en Petén hay una pirámide que mira al oriente, hacia tres templos en fila.",
+  "no_afirmar": [
+    "Que el Grupo E fuera un observatorio exacto o preciso (Aveni 1989/2001, Kováč 2015/2018 lo dudan): ni «exacto» ni «perfecto» en voz ni en pantalla",
+    "Fechas de día para las salidas del sol en Uaxactún; azimuts o ángulos medidos dentro del dibujo",
+    "Que el Grupo E de Uaxactún sirviera para saber cuándo sembrar: solo hipótesis atribuida (Ricketson 1928; Aveni, Dowd y Vining 2003)",
+    "Profecías o cualquier lectura mística del sitio",
+    "Personas observando el sol desde la pirámide (la práctica de observación está en disputa); sacerdotes, rituales o trajes",
+    "Postes o piedras de mira sobre la plataforma del Preclásico (Rice: posibles, sin evidencia en Uaxactún)",
+    "Mascarones con significado Sol–Venus (una sola fuente vía Kováč) dibujados como hecho",
+    "La herramienta exacta de siembra en Petén y el clima de un año que no sea el boletín de 2018",
+    "Que los mayas no tuvieran calendario escrito en esa época: la voz dice «sin un calendario de papel» como pregunta, no afirma cuándo empezó la escritura",
+    "Personas, sacerdotes, rituales o figuras de observador en la plaza o sobre la pirámide",
+    "Tucán en Uaxactún; pavo ocelado dentro de la plaza",
+    "Que los mayas contaran con cubos o columnas: es una representación del video",
+    "Que los agricultores sean una familia o un número de personas: dramatización genérica",
+    "Que los mayas no tuvieran papel ni códices"
+  ],
+  "caption": {
+    "tiktok": "Uaxactún, Petén: desde una pirámide del Grupo E, el sol salía hacia un templo distinto según la época del año, en la lectura de Blom y Ricketson. ¿Por qué parece detenerse dos veces al año? El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.\n\n#Guatemala #Uaxactun #Peten #mayas #astronomia",
+    "instagram": "Uaxactún, Petén. Una pirámide mira al oriente, hacia tres templos en fila: el Grupo E.\n\nEn la lectura clásica (Blom, 1924; Ricketson), el sol de junio salía hacia el templo del norte y el de diciembre hacia el del sur. Aveni y Kováč dudan de que fuera un observatorio preciso, y que marcara las fechas del campo es solo una hipótesis.\n\nLo firme: un año de 365 días, en 18 meses de 20, más 5. El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.\n\n#Guatemala #Uaxactun #Peten #mayas #astronomia #milpa",
+    "facebook": "¿Por qué el sol parece detenerse dos veces al año? En Uaxactún, Petén, una pirámide mira hacia tres templos en fila: el Grupo E.\n\nLa lectura clásica de Blom (1924) y Ricketson: el sol de junio salía hacia el templo del norte, el de diciembre hacia el del sur. Otros arqueólogos lo dudan, y que marcara las fechas del campo es una hipótesis. El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.\n\n#Guatemala #Uaxactun #Peten",
+    "shorts": "Uaxactún: el sol que parece detenerse detrás de tres templos mayas\n\nEl Grupo E de Petén, la lectura de Blom (1924) y Ricketson y la duda de Aveni y Kováč. El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.\n\n#Guatemala #Uaxactun #mayas #Shorts"
+  },
+  "palabra_clave": "Uaxactún",
+  "portada_t": 2.5,
+  "portada_encuadre": {
+    "acercar": 0.85
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-12-15",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": null
+      },
+      "cambios": {
+        "acercar": 0.85
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": {
+          "acercar": 0.85
+        }
+      },
+      "cambios": {
+        "acercar": 0.85
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": {
+          "acercar": 0.85
+        }
+      },
+      "cambios": {
+        "acercar": 0.85
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": {
+          "acercar": 0.85
+        }
+      },
+      "cambios": {
+        "acercar": 0.85
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": {
+          "acercar": 0.85
+        }
+      },
+      "cambios": {
+        "acercar": 0.85
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 5,
+      "quita": [],
+      "por": "3C12 crítico: la hipótesis de Ricketson dice fechas, no cuándo sembrar",
+      "elemento": "voz",
+      "antes": {
+        "frase": "avisaran cuándo sembrar"
+      },
+      "cambios": {
+        "frase": "marcaran las fechas del campo"
+      },
+      "anclas": [
+        "eventos:0.dice"
+      ]
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 3,
+      "quita": [],
+      "por": "enriquecer: crítico 3D (siembra, horizonte)",
+      "elemento": "cifras:0",
+      "antes": {
+        "hasta_dice": null
+      },
+      "cambios": {
+        "hasta_dice": "de invierno"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 3,
+      "quita": [],
+      "por": "enriquecer: crítico 3D (siembra, horizonte)",
+      "elemento": "camara:2",
+      "antes": {
+        "elevacion": 24,
+        "dist_m": 40
+      },
+      "cambios": {
+        "elevacion": 34,
+        "dist_m": 46
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 3,
+      "quita": [],
+      "por": "enriquecer: crítico 3D (siembra, horizonte)",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "dice": "no siembra",
+        "tipo": "foco",
+        "sobre": "milpa.surco",
+        "radio_m": 14
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 6,
+      "quita": [],
+      "por": "enriquecer: crítico 3D (siembra, horizonte)",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 48,
+        "dist_m": 153
+      },
+      "cambios": {
+        "elevacion": 26,
+        "dist_m": 210
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 6,
+      "quita": [],
+      "por": "enriquecer: crítico 3D (siembra, horizonte)",
+      "elemento": "anotaciones:1",
+      "antes": null,
+      "cambios": {
+        "dice": "enfrente, la plataforma",
+        "tipo": "flecha",
+        "de": "grupoe.cima",
+        "a": "grupoe.plataforma",
+        "texto": "Enfrente"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 7,
+      "quita": [],
+      "por": "enriquecer: crítico 3D (siembra, horizonte)",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 40
+      },
+      "cambios": {
+        "elevacion": 24
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 7,
+      "quita": [],
+      "por": "enriquecer: crítico 3D (siembra, horizonte)",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 34
+      },
+      "cambios": {
+        "elevacion": 20
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer: crítico 3D (siembra, horizonte)",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 42
+      },
+      "cambios": {
+        "elevacion": 28
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer: crítico 3D (siembra, horizonte)",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 46
+      },
+      "cambios": {
+        "elevacion": 24
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: crítico 3D (siembra, horizonte)",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 30
+      },
+      "cambios": {
+        "elevacion": 20
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: crítico 3D (siembra, horizonte)",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 26
+      },
+      "cambios": {
+        "elevacion": 16
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 5,
+      "quita": [],
+      "por": "enriquecer: cuenta en la plaza del Grupo E, los templos señalados",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "anio.centro",
+        "dist_m": 70,
+        "azimut": 175,
+        "elevacion": 26,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          17.0,
+          0.0
+        ],
+        "dist_m": 78,
+        "azimut": 235,
+        "elevacion": 30,
+        "mira_lev_m": 5.0
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 5,
+      "quita": [],
+      "por": "enriquecer: cuenta en la plaza del Grupo E, los templos señalados",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "anio.centro",
+        "dist_m": 76,
+        "azimut": 160,
+        "elevacion": 30,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          17.0,
+          0.0
+        ],
+        "dist_m": 84,
+        "azimut": 255,
+        "elevacion": 32,
+        "mira_lev_m": 5.0
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 5,
+      "quita": [],
+      "por": "enriquecer: cuenta en la plaza del Grupo E, los templos señalados",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "dice": "esos templos",
+        "hasta_dice": "es solo una hipótesis",
+        "tipo": "foco",
+        "sobre": "plazae.plataforma",
+        "radio_m": 40
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 5,
+      "quita": [],
+      "por": "enriquecer: cuenta en la plaza del Grupo E, los templos señalados",
+      "elemento": "marcas:1",
+      "antes": null,
+      "cambios": {
+        "dice": "después, la de Aveni",
+        "lugar": "plazae.templo-central",
+        "texto": "Aveni, Dowd y Vining",
+        "sub": "la misma hipótesis",
+        "dura": 2.6
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 2,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C11, 3C2, 3C12)",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_km": 160
+      },
+      "cambios": {
+        "dist_km": 220
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 5,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C11, 3C2, 3C12)",
+      "elemento": "cifras:0",
+      "antes": {
+        "hasta_dice": null
+      },
+      "cambios": {
+        "hasta_dice": "Aveni, Dowd y Vining"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 5,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C11, 3C2, 3C12)",
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": "en 1928"
+      },
+      "cambios": {
+        "hasta_dice": "en 1928"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 5,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C11, 3C2, 3C12)",
+      "elemento": "marcas:2",
+      "antes": null,
+      "cambios": {
+        "dice": "Aveni, Dowd y Vining",
+        "lugar": "anio.columna-9",
+        "texto": "Aveni, Dowd y Vining"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 5,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C11, 3C2, 3C12)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "foco"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C11, 3C2, 3C12)",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 24
+      },
+      "cambios": {
+        "elevacion": 24
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C11, 3C2, 3C12)",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 20
+      },
+      "cambios": {
+        "elevacion": 20
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": null,
+      "quita": [],
+      "por": "corrección del crítico (3C14, 3C11, 3C2, 3C12)",
+      "elemento": "caption",
+      "antes": {
+        "instagram": "Uaxactún, Petén. Una pirámide mira al oriente, hacia tres templos en fila: el Grupo E.\n\nEn la lectura clásica (Blom, 1924; Ricketson), el sol de junio salía hacia el templo del norte y el de diciembre hacia el del sur. Aveni y Kováč dudan de que fuera un observatorio preciso, y que sirviera para saber cuándo sembrar es solo una hipótesis.\n\nLo firme: un año de 365 días, en 18 meses de 20, más 5. Y hoy, en Petén, la milpa aguarda las primeras lluvias.\n\n#Guatemala #Uaxactun #Peten #mayas #astronomia #milpa",
+        "facebook": "¿Por qué el sol parece detenerse dos veces al año? En Uaxactún, Petén, una pirámide mira hacia tres templos en fila: el Grupo E.\n\nLa lectura clásica de Blom (1924) y Ricketson: el sol de junio salía hacia el templo del norte, el de diciembre hacia el del sur. Otros arqueólogos lo dudan, y que avisara la siembra es una hipótesis. Hoy la milpa de Petén aguarda la lluvia.\n\n#Guatemala #Uaxactun #Peten"
+      },
+      "cambios": {
+        "instagram": "Uaxactún, Petén. Una pirámide mira al oriente, hacia tres templos en fila: el Grupo E.\n\nEn la lectura clásica (Blom, 1924; Ricketson), el sol de junio salía hacia el templo del norte y el de diciembre hacia el del sur. Aveni y Kováč dudan de que fuera un observatorio preciso, y que marcara las fechas del campo es solo una hipótesis.\n\nLo firme: un año de 365 días, en 18 meses de 20, más 5. El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.\n\n#Guatemala #Uaxactun #Peten #mayas #astronomia #milpa",
+        "facebook": "¿Por qué el sol parece detenerse dos veces al año? En Uaxactún, Petén, una pirámide mira hacia tres templos en fila: el Grupo E.\n\nLa lectura clásica de Blom (1924) y Ricketson: el sol de junio salía hacia el templo del norte, el de diciembre hacia el del sur. Otros arqueólogos lo dudan, y que marcara las fechas del campo es una hipótesis. El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.\n\n#Guatemala #Uaxactun #Peten"
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 11,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.",
+        "final": "El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia."
+      },
+      "cambios": {
+        "texto": "El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.",
+        "final": "El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia."
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": null,
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Uaxactún, Petén: desde una pirámide del Grupo E, el sol sale hacia un templo distinto según la época del año, en la lectura de Blom y Ricketson. ¿Por qué parece detenerse dos veces al año?\n\n#Guatemala #Uaxactun #Peten #mayas #astronomia",
+        "shorts": "Uaxactún: el sol que parece detenerse detrás de tres templos mayas\n\nEl Grupo E de Petén, la lectura de Blom (1924) y Ricketson, la duda de Aveni y Kováč, y la milpa que hoy aguarda la lluvia.\n\n#Guatemala #Uaxactun #mayas #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Uaxactún, Petén: desde una pirámide del Grupo E, el sol salía hacia un templo distinto según la época del año, en la lectura de Blom y Ricketson. ¿Por qué parece detenerse dos veces al año? El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.\n\n#Guatemala #Uaxactun #Peten #mayas #astronomia",
+        "shorts": "Uaxactún: el sol que parece detenerse detrás de tres templos mayas\n\nEl Grupo E de Petén, la lectura de Blom (1924) y Ricketson y la duda de Aveni y Kováč. El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.\n\n#Guatemala #Uaxactun #mayas #Shorts"
+      },
+      "quita": [],
+      "por": "m495: captions terminan con el cierre elegido c1"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 11,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.",
+        "final": "El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia."
+      },
+      "cambios": {
+        "texto": "El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.",
+        "final": "El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia."
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 1,
+      "elemento": "eventos:0",
+      "antes": {
+        "horizonte": null,
+        "alto_asoma": null
+      },
+      "cambios": {
+        "horizonte": "plataforma",
+        "alto_asoma": 0.3
+      },
+      "quita": [],
+      "por": "3C14: el sol del gancho asoma por el horizonte de la plataforma (b1 salidasol)"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 2,
+      "elemento": "marcas:0",
+      "antes": {
+        "alto": null
+      },
+      "cambios": {
+        "alto": 60
+      },
+      "quita": [],
+      "por": "M3D4: Petén y Tikal se pisaban en 4:5 (alto sugerido)"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-uaxactun-grupo-e",
+  "slug": "uaxactun-grupo-e",
+  "tema": "¿Cómo sabían los mayas cuándo sembrar sin calendario de papel? El Grupo E de Uaxactún: el sol que sale detrás de un templo distinto en solsticios y equinoccios. Función astronómica según la arqueología publicada; nada de profecías.",
+  "fecha": "2026-12-15",
+  "paleta": "jacaranda",
+  "musica": "jacaranda-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 97.3,
+  "creditos_voz": 1355
+}

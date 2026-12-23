@@ -53,6 +53,24 @@
    "requerido": false,
    "defecto": true,
    "descripcion": "dibuja la losa de la plaza debajo"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "la gente con personajes de la biblioteca (C3D22, para verla de cerca, 12–60 m): vecinos de ropa urbana genérica variada (vecino_urbano, vecina_urbana, joven_urbano; rostro mínimo), sin trajes de pueblo ni oficios; las camisas marcadas siguen en el acento y las sin marcar en el gris con un poco del color propio de cada uno. Solo con objeto persona. Por defecto false: los muñecos sin rostro de los episodios ya entregados"
+  },
+  "vida": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "gestos de espera desfasados por persona (con personas; mejor con `personajes: true`): un tercio de las parejas de una fila se voltean una hacia la otra y una le habla, otras se balancean despacio, otras voltean a un lado un momento y vuelven, el resto respira y mira alrededor; quien da el paso de `marcar` hace un ademán corto al llegar (1.1 s). No cambia marcar, repartir ni las demás acciones ni el tono de las camisas. Por defecto false: los episodios entregados no cambian"
+  },
+  "separar": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "`marcar` SEPARA los grupos en vez de solo pintarlos (usuario, 2026-12-13; obligatorio en /pueblo-100 desde ese día, PB5): los marcados caminan a su bloque a la izquierda y los demás al suyo a la derecha, con una calle en medio; los bloques tienen las mismas filas, así que el ancho de cada uno es su cantidad (66 contra 34 = 7 columnas contra 4). Con `dentro`, los nuevos forman un bloque aparte junto a los marcados. Publica con tramos «<id>.marcados», «<id>.resto» y «<id>.tu» (donde esté) para marcas, cifras y cámara. Por defecto false: los episodios entregados no cambian"
   }
  },
  "escalas": [
@@ -63,17 +81,20 @@
  ],
  "usa": [
   "persona",
-  "casa"
+  "casa",
+  "vecino_urbano",
+  "vecina_urbana",
+  "joven_urbano"
  ],
  "nivel": "escenario",
  "contiene": [
   "plaza de losas con juntas",
-  "cien personas de pie (camisa en el tono de su marca) o cien casas de dos aguas (techo, paredes, zócalo, cumbrera, aleros, puerta y ventanas, todo en el tono de su marca; las sin marcar en un neutro)",
+  "cien personas de pie (camisa en el tono de su marca; con `personajes: true`, vecinos de la biblioteca con ropa urbana variada y rostro mínimo, girados un poco cada uno) o cien casas de dos aguas (techo, paredes, zócalo, cumbrera, aleros, puerta y ventanas, todo en el tono de su marca; las sin marcar en un neutro)",
   "barrios o filas de un reparto, con su calle entre grupos",
   "montones de monedas (en filas)",
   "quien llega o se va caminando por el borde"
  ],
- "animado": "las personas dan un paso al frente y su camisa se enciende, caminan a su barrio o a su fila, se van caminando o llegan; los montones crecen; las casas cambian de tono en ola y se mudan de barrio. Con casas, los gates miden cada casa (8 × 7 × 6 m) y, si hay `cocinas`, su humo (vida mientras la señal sigue) y su cilindro (quieto)",
+ "animado": "las personas dan un paso al frente y su camisa se enciende (con `separar`, caminan a su propio bloque y los demás al suyo, con una calle en medio), caminan a su barrio o a su fila, se van caminando o llegan; los montones crecen; las casas cambian de tono en ola y se mudan de barrio. Con casas, los gates miden cada casa (8 × 7 × 6 m) y, si hay `cocinas`, su humo (vida mientras la señal sigue) y su cilindro (quieto). Con `vida: true`, la gente que espera no se queda rígida: habla en parejas, se balancea o voltea, cada quien a su ritmo, y quien da el paso hace un ademán al llegar",
  "gente": true,
  "distancia_m": [
   20,
@@ -89,6 +110,17 @@
   "tipo": "pueblo",
   "lugar": "centro",
   "n": 100,
-  "objeto": "casa"
+  "objeto": "persona",
+  "personajes": true,
+  "vida": true,
+  "separar": true
+ },
+ "kits": [
+  "gente"
+ ],
+ "camara_prueba": {
+  "azimut": 12,
+  "elevacion": 20,
+  "dist": 30
  }
 }

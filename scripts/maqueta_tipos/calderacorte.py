@@ -4,9 +4,14 @@ v: hacia el fondo del bloque; la cara del corte es v = 0). METROS de maqueta × 
 del lago × exageracion_vertical / 2; el bloque baja hasta ZB y se apoya en el suelo del mundo.
 
 La pieza PUBLICA sus lugares (con `lev` sobre el suelo del mundo): centro (el lago, sobre el agua), rio-1…n (la boca de cada
-cauce), cono-1…n (la cima de cada cono del sur), piso (el piso viejo en la cara del corte) y fondo (el fondo del lago de hoy
-en la cara del corte). La misma cuenta vive en video/maqueta/piezas/calderacorte.js (`terrR`, `rhoEn`).
-Resuelta: {x, y, rumbo, tamano, conos_sur, exageracion_vertical, relleno, rios, ceniza, semilla, columna_tono, contraste}."""
+cauce), cono-1…n (la cima de cada cono del sur), piso (el piso viejo en la cara del corte), fondo (el fondo del lago de hoy
+en la cara del corte) y, sobre la superficie del agua y a su altura (para que una cota o una flecha midan el agua),
+orilla-norte y orilla-sur (las dos orillas en la cara del corte: la cota entre ellas va sobre la línea del agua del corte),
+orilla-oeste (la orilla del fondo del bloque, en el eje) y orilla-este (la del frente, en la mitad que el corte quita: con
+«abrir» queda sobre el agua; sin él, en el aire delante de la cara). Norte y sur son los del eje de la pieza (los conos al
+sur, los ríos al norte); este y oeste, los de ese eje girado: ninguno afirma un rumbo geográfico. La misma cuenta vive en video/maqueta/piezas/calderacorte.js (`terrR`, `rhoEn`).
+Resuelta: {x, y, rumbo, tamano, conos_sur, exageracion_vertical, relleno, rios, ceniza, semilla, columna_tono, contraste,
+lanchas_escala, estela, orilla_escala}."""
 import math
 
 L, WV, RU, RV, RHO0, PW = 1150.0, 1250.0, 780.0, 720.0, 0.42, 1.6
@@ -59,7 +64,8 @@ def rho_en(zr, th, ph, rel):
     return RHO0 + (1 - RHO0) * min(1.0, (zr - zo) / (rim_n(th, ph) - zo)) ** (1 / PW)
 
 
-NOMBRES = {"centro": "El lago", "piso": "Piso viejo", "fondo": "Fondo del lago"}
+NOMBRES = {"centro": "El lago", "piso": "Piso viejo", "fondo": "Fondo del lago", "orilla-norte": "Orilla norte",
+           "orilla-sur": "Orilla sur", "orilla-este": "Orilla este", "orilla-oeste": "Orilla oeste"}
 
 
 def resolver(p, X, que):
@@ -68,7 +74,10 @@ def resolver(p, X, que):
          "conos_sur": int(p["conos_sur"]), "exageracion_vertical": float(p["exageracion_vertical"]),
          "relleno": float(p["relleno"]), "rios": int(p["rios"]), "ceniza": float(p["ceniza"]), "semilla": int(p["semilla"]),
          "columna_tono": "oscuro" if p.get("columna_tono") == "oscuro" else "claro",
-         "contraste": min(1.0, max(0.0, float(p.get("contraste", 1.0))))}
+         "contraste": min(1.0, max(0.0, float(p.get("contraste", 1.0)))),
+         "lanchas_escala": min(4.0, max(1.0, float(p.get("lanchas_escala", 1.0)))),
+         "estela": "larga" if p.get("estela") == "larga" else "puntos",
+         "orilla_escala": min(3.0, max(1.0, float(p.get("orilla_escala", 1.0))))}
     um = float(getattr(X.S, "unidad_m", 1.0) or 1.0)
     k = r["tamano"] / um
     a = math.radians(r["rumbo"])
@@ -88,6 +97,13 @@ def resolver(p, X, que):
     L_ = {"centro": lugar(NOMBRES["centro"], 0.0, RV * 0.45, 0.0, 0.8),
           "piso": lugar(NOMBRES["piso"], 0.0, 0.0, z_old(rel) * ex, 0.5),
           "fondo": lugar(NOMBRES["fondo"], 0.0, 0.0, ZFL * ex, 0.5)}
+    # las orillas sobre el agua (a la altura de la superficie dibujada: 0.3·ex), un poco adentro de la línea de la orilla
+    za = 0.5 * ex
+    for nom, th, v_cara in (("orilla-norte", 0.0, True), ("orilla-sur", math.pi, True),
+                            ("orilla-oeste", math.pi / 2, False), ("orilla-este", -math.pi / 2, False)):
+        rw = rho_en(0.0, th, ph, rel) * 0.985
+        u, v = RU * rw * math.cos(th), RV * rw * math.sin(th)
+        L_[nom] = lugar(NOMBRES[nom], u, 2.0 if v_cara else v, za, 0.5)
     for i in range(max(0, min(3, r["rios"]))):
         ang, _ = RIOS[i]
         th = math.radians(ang)

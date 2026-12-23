@@ -1,6 +1,6 @@
 # Banco de ideas · /video-3d
 
-Diez formatos de mucho volumen para la maqueta que vuela, más las **series 3D de hasta 3 partes** (§ 11). Cada formato
+Doce formatos de mucho volumen para la maqueta que vuela, más las **series 3D de hasta 3 partes** (§ 11). Cada formato
 es una **plantilla fija**: el mismo tipo de gancho, la misma estructura y la misma clase de movimiento de cámara. Lo que
 cambia en cada video es el lugar o el caso. Si el nombre del formato se repite, la audiencia reconoce la serie.
 
@@ -9,7 +9,8 @@ la verificación de `/video-3d` (geodatos incluidos) antes de llevar una cifra o
 sostengan va a `no_afirmar` o la idea se descarta.
 
 Convención: `[ ]` pendiente · `[~]` empezada (sesión sin entrega) · `[x]` hecha (con la ruta de la entrega).
-Revisado el 2026-11-27: se marcaron las 22 entregas, se fundieron o quitaron las ideas que repetían una entrega o
+Revisado el 2026-12-11: se marcaron las entregas hasta esa fecha, se agregaron «Qué engancha», los formatos 12 y 13,
+ideas nuevas por sección y las series 36–41. Antes, el 2026-11-27: se marcaron las 22 entregas, se fundieron o quitaron las ideas que repetían una entrega o
 otra idea (mismo dato, mismo lugar o misma respuesta) y se agregaron ideas nuevas y los formatos 9 y 10.
 
 ## Estado al 2026-11-27
@@ -28,6 +29,32 @@ otra idea (mismo dato, mismo lugar o misma respuesta) y se agregaron ideas nueva
 
 **Para rotar:** `noche` lleva 10 de 22; `papel`, `voxel`, `arquitecto`, `diorama` y `contorno` no se han usado
 nunca. Formatos con hambre: **¿Qué pasaría si…?**, **El mapa de**, **¿Cuánto es eso?** y **Lo que hay debajo**.
+
+## Qué engancha (medido el 2026-12-11)
+
+Revisado con `memoria/metricas.json` (TikTok, vistas a la captura) y una búsqueda web de tendencias. Las cifras de
+vistas son las nuestras; las de la web son pistas, no datos.
+
+| Lo que más rindió | Vistas | Qué lo explica |
+|---|---|---|
+| `volcanes-en-fila` (¿Por qué…?) | 647,000 · 6,155 compartidos | una rareza del mapa que todos ven y la respuesta volando sobre el país entero |
+| `pobreza-por-departamento` (`/relieve`) | 271,000 · 517 comentarios | cada quien busca su departamento y lo comenta; la saga con más vistas por día (≈ 28,000) |
+| `atitlan-la-caldera` (Lo que hay debajo) | 199,000 | un lugar querido y algo que nadie ha visto de él |
+| `capital-zonas-en-espiral` | 87,000 · 1,058 compartidos | la capital contada a quien vive en ella |
+| `/pueblo-100` (dos episodios) | ≈ 3,500 | la saga más floja: bajarle la frecuencia |
+
+En 2D, los **casos** (La Línea 252,000; Bancafé 196,000) y el **origen de marcas** (Pollo Pinulito, Banco Industrial)
+son lo que más se ve: los dos tienen versión 3D en este banco (§ 6 y series 39–40).
+
+**Lo que dice la web:** en Google 2026 dominó el Mundial; en las noticias, El Niño y la sequía (alerta roja en
+municipios, 3.2 millones en inseguridad alimentaria según el IPC), la actividad de Fuego y Santiaguito, las obras de
+movilidad (el Aerometro Mixco–zona 9 en construcción desde enero de 2026, el teleférico Plaza España–El Trébol, el
+Metro Riel con presupuesto recortado) y la campaña hacia 2027. En formatos, los mapas 3D de relieve, el «tamaño real»
+(un lugar puesto encima de otro) y las historias con un sujeto concreto.
+
+**Prioridad para las próximas semanas:** `/relieve` (dos a la semana), «¿Por qué…?» de geografía, el formato nuevo
+«A escala» (§ 13) y «Lo que viene» (§ 12) con fecha de publicación atada a la obra. Estilos sin estrenar: `voxel` y
+`arquitecto`.
 
 ---
 
@@ -54,7 +81,7 @@ volando sobre el mapa, y la gente comparte el video porque le dio algo que conta
 ### Ciudades y dónde están
 - [x] ¿Por qué Guatemala tuvo cuatro capitales? (`videos3d/2026-11-16-cuatro-capitales`)
 - [ ] ¿Por qué la capital está entre barrancos? (la pómez que dejó una erupción antigua)
-- [ ] ¿Por qué las zonas de la capital van en espiral y no existen la 20, la 22 ni la 23?
+- [x] ¿Por qué las zonas de la capital van en espiral y no existen la 20, la 22 ni la 23? (`videos3d/2026-12-06-capital-zonas-en-espiral`)
 - [ ] ¿Por qué el aeropuerto La Aurora quedó en medio de la ciudad?
 - [ ] ¿Por qué el Periférico es un anillo que no cierra?
 - [ ] ¿Por qué Xela es la segunda ciudad y no Escuintla?
@@ -62,7 +89,7 @@ volando sobre el mapa, y la gente comparte el video porque le dio algo que conta
 - [ ] ¿Por qué Puerto Barrios y Santo Tomás están uno al lado del otro?
 - [ ] ¿Por qué Puerto Barrios tiene calles en cuadrícula perfecta?
 - [ ] ¿Por qué los pueblos del altiplano tienen todos una plaza con iglesia en el centro?
-- [ ] ¿Por qué hay tantos pueblos que empiezan con «San» (y con el mismo nombre en varios departamentos)?
+- [x] ¿Por qué hay tantos pueblos que empiezan con «San» (y con el mismo nombre en varios departamentos)? (`videos3d/2026-12-11-pueblos-con-san`)
 - [ ] ¿Por qué Flores es una isla?
 - [ ] ¿Por qué Livingston no tiene carretera?
 
@@ -70,9 +97,9 @@ volando sobre el mapa, y la gente comparte el video porque le dio algo que conta
 - [x] ¿Por qué casi todos los volcanes están en una sola fila? (`videos3d/2026-11-16-volcanes-en-fila`)
 - [x] ¿Por qué tiembla tanto en Guatemala? (`videos3d/2026-11-24-por-que-tiembla`)
 - [x] ¿Por qué el Corredor Seco es seco si está al lado de zonas lluviosas? (`videos3d/2026-11-19-corredor-seco-sombra`)
-- [ ] ¿Por qué Petén casi no tiene montañas y Huehuetenango casi no tiene llanos?
+- [x] ¿Por qué Petén casi no tiene montañas y Huehuetenango casi no tiene llanos? (`videos3d/2026-12-07-peten-plano-huehue-montanas`)
 - [ ] ¿Por qué el Pacífico tiene arena negra y el Caribe arena clara?
-- [ ] ¿Por qué Fuego está siempre activo y Agua no?
+- [x] ¿Por qué Fuego está siempre activo y Agua no? (`videos3d/2026-12-11-fuego-activo-agua-no`)
 - [ ] ¿Por qué el Pacaya se puede subir y Fuego no?
 - [ ] ¿Por qué el Pacaya tiene un cono nuevo dentro de otro?
 - [ ] ¿Por qué Santiaguito creció al lado del Santa María?
@@ -92,13 +119,22 @@ volando sobre el mapa, y la gente comparte el video porque le dio algo que conta
 - [ ] ¿Por qué el café se siembra en las laderas de los volcanes?
 - [ ] ¿Por qué la caña de azúcar está toda en la costa sur?
 - [ ] ¿Por qué la palma africana avanza hacia el norte?
-- [ ] ¿Por qué hay más idiomas mayas en el occidente que en el oriente?
+- [x] ¿Por qué hay más idiomas mayas en el occidente que en el oriente? (`videos3d/2026-12-07-idiomas-mayas-occidente-oriente`)
 - [ ] ¿Por qué el Puerto Quetzal está donde está (si el Pacífico no tiene bahía)?
 - [ ] ¿Por qué no hay tren en Guatemala?
 - [ ] ¿Por qué la CA-1 se llama Interamericana?
 - [ ] ¿Por qué hay tantos túmulos? (y cuántos tiene la capital)
 - [ ] ¿Por qué la Franja Transversal del Norte se llama así?
 - [ ] ¿Por qué un diputado de un distrito necesita muchos más votos que otro?
+
+### Nuevas (2026-12-11)
+- [ ] ¿Por qué se llama Guatemala? (el nombre y lo que describía; solo con la etimología que sostengan las fuentes)
+- [ ] ¿Por qué en Guatemala amanece casi a la misma hora todo el año y no hay horario de verano? (el globo, la latitud
+  y el intento de 2006)
+- [ ] ¿Por qué no hay rascacielos cerca de La Aurora? (la ruta de aproximación y la altura que permite)
+- [ ] ¿Por qué la Antigua no tiene edificios altos ni rótulos luminosos? (la ley que la protege)
+- [ ] ¿Por qué la ceniza de Fuego unos días cierra La Aurora y otros no? (el viento en altura)
+- [ ] ¿Por qué en diciembre hace frío y sopla tanto en la capital? (el frente frío y el norte)
 
 ---
 
@@ -115,7 +151,7 @@ abre y aparece lo que había.
 
 ### Arqueología
 - [x] Debajo de la selva de Petén hay ciudades más grandes que Tikal (El Mirador, lidar). (`videos3d/2026-11-24-mirador-lidar`)
-- [ ] Debajo de la zona 7 hay una ciudad maya (Kaminaljuyú).
+- [x] Debajo de la zona 7 hay una ciudad maya (Kaminaljuyú). (`videos3d/2026-12-04-kaminaljuyu`)
 - [ ] Debajo de los templos de Tikal hay otros templos (construidos encima).
 - [ ] Debajo de Ciudad Vieja hay otra ciudad (la capital destruida en 1541).
 - [ ] Debajo del lago de Atitlán hay un pueblo sumergido (Samabaj).
@@ -125,7 +161,7 @@ abre y aparece lo que había.
 - [ ] Debajo de la Plaza de la Constitución: lo que hubo antes de la plaza.
 
 ### Volcanes y tierra
-- [ ] Debajo de Atitlán hay un volcán que explotó (la caldera, y por qué el lago no tiene salida al mar).
+- [x] Debajo de Atitlán hay un volcán que explotó (la caldera, y por qué el lago no tiene salida al mar). (`videos3d/2026-12-04-atitlan-la-caldera`)
 - [ ] Debajo de Amatitlán: otra caldera y décadas de lodo.
 - [ ] Debajo de Fuego y del Pacaya: el camino del magma.
 - [ ] Debajo de Zunil: las aguas termales y la planta geotérmica que saca el calor.
@@ -142,10 +178,10 @@ abre y aparece lo que había.
 
 ### Lo construido y lo que falla
 - [ ] Los agujeros de la capital: zona 6 (2007) y zona 2 (2010).
-- [ ] Debajo del Libramiento de Chimaltenango: por qué se hundió.
-- [ ] Debajo del Puente Belice.
-- [ ] Debajo de una calle de la capital: tuberías, drenajes y cables.
-- [ ] Debajo de un edificio en zona sísmica: cómo se construye para aguantar.
+- [x] Debajo del Libramiento de Chimaltenango: por qué se hundió. (`videos3d/2026-11-29-libramiento-chimaltenango`)
+- [x] Debajo del Puente Belice. (`videos3d/2026-11-29-debajo-del-puente-belice`)
+- [x] Debajo de una calle de la capital: tuberías, drenajes y cables. (`videos3d/2026-11-29-debajo-de-la-calle`)
+- [x] Debajo de un edificio en zona sísmica: cómo se construye para aguantar. (`videos3d/2026-11-29-edificios-que-aguantan`)
 - [ ] Debajo de El Estor: el níquel junto al Lago de Izabal.
 - [ ] Debajo de San Marcos: la mina Marlin que ya cerró.
 - [ ] Debajo de Rubelsanto: el petróleo de la Franja Transversal.
@@ -172,7 +208,7 @@ Periférico, la CA-1, un bus extraurbano, una cancha de fútbol, la zona 1 compl
 - [x] El plástico que llega al lago de Amatitlán. (`videos3d/2026-11-17-plastico-amatitlan`)
 - [ ] La basura que produce la capital en un día, apilada en la Plaza de la Constitución.
 - [ ] El agua que se pierde por fugas en la capital, llenando el estadio.
-- [ ] Las aguas negras sin tratar que van a los ríos cada día.
+- [x] Las aguas negras sin tratar que van a los ríos cada día. (`videos3d/2026-12-02-aguas-negras`)
 - [ ] El agua que gasta una finca de caña frente a un pueblo.
 - [ ] La lluvia de un año en Cobán frente a la de Zacapa (dos tanques).
 - [ ] La lluvia que cayó con Agatha en un día.
@@ -199,10 +235,10 @@ Periférico, la CA-1, un bus extraurbano, una cancha de fútbol, la zona 1 compl
 - [ ] La tierra sembrada de palma africana.
 - [ ] El combustible que importa el país en un año, en cisternas.
 - [ ] La ceniza del Pacaya de 2010 sobre la capital.
-- [ ] Las tortillas que se comen en un día.
+- [x] Las tortillas que se comen en un día. (`videos3d/2026-12-07-tortillas-un-dia`)
 
 ### Tránsito
-- [ ] Los carros y motos nuevos de un año, en fila por el Periférico.
+- [x] Los carros y motos nuevos de un año, en fila por el Periférico. (`videos3d/2026-12-07-carros-motos-en-fila-periferico`)
 - [ ] Las horas perdidas en el tráfico al año.
 - [ ] Los kilómetros de carretera sin asfaltar, puestos en fila.
 
@@ -227,7 +263,7 @@ nostalgia o indignación, las dos emociones que más se comparten.
 - [ ] La Laguna del Tigre: de selva a potreros.
 - [ ] El nivel del lago de Atitlán: los muelles bajo el agua.
 - [ ] El Lago Petén Itzá que sube.
-- [ ] Los manglares de la costa sur.
+- [x] Los manglares de la costa sur. (`videos3d/2026-12-18-manglar-defensa-costa`)
 - [ ] El río Las Vacas.
 - [ ] El Santa María en 1902 y el Santiaguito: un volcán que no existía hace un siglo (y Xela antes y después).
 - [ ] El cráter del Pacaya antes y después de 2010.
@@ -235,13 +271,13 @@ nostalgia o indignación, las dos emociones que más se comparten.
 ### Ciudades
 - [x] La Avenida Reforma. (`videos3d/2026-11-17-avenida-reforma`)
 - [x] El Trébol. (`videos3d/2026-11-17-el-trebol`)
-- [ ] La capital de 1776 a hoy: la Nueva Guatemala recién trazada y lo que creció.
+- [x] La capital de 1776 a hoy: la Nueva Guatemala recién trazada y lo que creció. (`videos3d/2026-12-06-capital-1776-el-trazo`)
 - [ ] La Antigua antes del terremoto de 1773.
 - [ ] La Antigua abandonada y la restaurada (por qué se ve igual que hace siglos).
 - [ ] La Sexta Avenida: del tranvía al Paseo de la Sexta.
-- [ ] Mixco y Villa Nueva: de pueblos a ciudad.
+- [x] Mixco y Villa Nueva: de pueblos a ciudad. (`videos3d/2026-12-06-capital-mixco-villa-nueva`)
 - [ ] La Carretera a El Salvador: del bosque a los condominios.
-- [ ] Cayalá: de finca a ciudad.
+- [x] Cayalá: de finca a ciudad. (`videos3d/2026-12-04-cayala-de-finca-a-ciudad`)
 - [ ] La zona 4: de bodegas a torres.
 - [ ] La zona 10 y la Zona Viva.
 - [ ] La Calzada Roosevelt y la Avenida de las Américas.
@@ -288,7 +324,7 @@ cuadro cero.
 - [ ] Si Fuego hiciera hoy otra erupción como la de 2018 (y lahares por el Achiguate).
 - [ ] Si el Pacaya hiciera erupción hacia la capital (la ceniza sobre la ciudad y el aeropuerto).
 - [ ] Si el Santiaguito colapsara.
-- [ ] Si el Volcán de Agua soltara una avalancha de lodo como en 1541.
+- [x] Si el Volcán de Agua soltara una avalancha de lodo como en 1541. (`videos3d/2026-12-05-volcan-de-agua-lahar`)
 - [ ] Si el Tacaná despertara.
 
 ### Terremotos
@@ -346,7 +382,7 @@ cámara ya sobre el punto de salida.
 - [ ] La sal de Sacapulas.
 
 ### Gente
-- [x] Un migrante de San Marcos hasta la frontera de Estados Unidos. (`videos3d/2026-11-18-migrante-san-marcos`)
+- [x] Un migrante de San Marcos hasta la frontera de Estados Unidos. (`videos3d/2026-11-18-migrante-san-marcos`; versión larga: `videos3d/2026-12-11-migrante-san-marcos-ruta-norte`)
 - [x] La embarazada de una aldea hasta el hospital más cercano. (`videos3d/2026-11-25-embarazada-al-hospital`)
 - [ ] El vuelo de un deportado de regreso a La Aurora.
 - [ ] Un trabajador de Totonicapán que va a la capital cada semana.
@@ -379,7 +415,7 @@ cámara ya sobre el punto de salida.
 - [ ] Tu voto: de la urna al resultado en pantalla.
 
 ### Naturaleza
-- [ ] El quetzal: la ruta del ave entre el bosque nuboso y las tierras bajas.
+- [x] El quetzal: la ruta del ave entre el bosque nuboso y las tierras bajas. (`videos3d/2026-12-06-quetzal-ruta-bosque-nuboso`)
 - [ ] Las tortugas de Monterrico: del nido al mar.
 - [ ] Las ballenas jorobadas frente a la costa del Pacífico.
 
@@ -390,6 +426,14 @@ cámara ya sobre el punto de salida.
 - [ ] El recorrido de la antorcha del 15 de septiembre.
 - [ ] Las rutas mayas de la jadeíta del Motagua y la obsidiana de El Chayal.
 - [ ] La ruta de la procesión de Jesús de la Merced en Antigua.
+
+### Nuevas (2026-12-11)
+- [ ] El pollo frito que viaja en avión: la caja que los guatemaltecos llevan a Estados Unidos (origen de marca + ruta;
+  ★ el público de `pollo-pinulito` y `como-se-creo-pollo-campero`)
+- [ ] La ruta de un contenedor en La Línea: de la aduana al soborno, según el expediente y la sentencia (★ serie
+  `el-caso-la-linea`)
+- [ ] Hasta dónde vuela la ceniza de Fuego: del cráter a los techos de Escuintla, Antigua y la capital
+- [ ] Un garrafón de agua: del pozo a tu casa y lo que cuesta el litro frente al de la tubería
 
 ---
 
@@ -430,33 +474,8 @@ Sin tema, `/pueblo-100` busca uno solo.
 
 ## 8. «El mapa de» (`/relieve`, una saga)
 
-**Por qué engancha:** cada quien busca su departamento. El mapa visto desde arriba en un gradiente, con los nombres, y
-el peor que se levanta; por municipio, UN departamento en grande (nunca los 340).
-
-**Gancho:** el país apagado y un departamento que se levanta con su nombre enorme: «[Departamento] es el que más…».
-
-**Escenas:** R1 gradiente · R2 peor que el país · R3 uno por uno · R4 el peor se levanta · R5 mejoró o empeoró · R6 un
-departamento por dentro. Sin tema, `/relieve` busca un indicador con los 22.
-
-- [ ] Pobreza por departamento (y su cambio entre dos ENCOVI) (R1, R5)
-- [ ] Desnutrición crónica en niños menores de 5 (R2)
-- [ ] Remesas por habitante (R1)
-- [ ] Homicidios por cada 100,000 (R3)
-- [ ] Cobertura de secundaria (R2)
-- [ ] Madres adolescentes · embarazos de niñas de 10 a 14 (R4)
-- [ ] Hogares sin agua entubada (R1, y por municipio en el peor: R6)
-- [ ] Médicos por habitante (R3)
-- [ ] Hablantes de un idioma maya (R1)
-- [ ] Participación en la última elección · votos nulos y blancos (R2)
-- [ ] Pérdida de bosque (R5)
-- [ ] Retornados por departamento de origen (R3)
-- [ ] Analfabetismo por municipio en Alta Verapaz, Quiché o Huehuetenango (R6)
-- [ ] Hogares con electricidad (R1, R5)
-- [ ] Personas por kilómetro cuadrado (R1)
-- [ ] Edad mediana: el departamento más joven y el más viejo (R4)
-- [ ] Los que viven en un departamento distinto al que nacieron (R3)
-- [ ] Lluvia de un año (INSIVUMEH) (R1)
-- [ ] Pobreza por municipio dentro de Huehuetenango (R6)
+**Las ideas de esta saga viven en `ideas/relieve.md`** (separadas el 2026-12-18): las entregas, lo que pide la saga, las
+listas con cifras ya verificadas (`--desde`), los temas por sección, los pares para la misma semana y el calendario.
 
 ---
 
@@ -471,9 +490,9 @@ maqueta se abre como un juguete y cada pieza se mueve cuando la voz la nombra.
 
 **Estilos que le van:** `arquitecto`, `diorama`, `voxel`.
 
-- [ ] Un ingenio de azúcar: de la caña al saco.
+- [x] Un ingenio de azúcar: de la caña al saco. (`videos3d/2026-11-29-ingenio-por-dentro`)
 - [ ] Un beneficio de café: del grano rojo al pergamino.
-- [ ] La geotérmica de Zunil: el calor de la tierra hecho luz.
+- [x] La geotérmica de Zunil: el calor de la tierra hecho luz. (`videos3d/2026-11-29-geotermica-zunil`)
 - [ ] Una planta de tratamiento de aguas negras (y por qué casi no hay).
 - [ ] Un relleno sanitario bien hecho frente al de la zona 3.
 - [ ] Una casa de adobe frente a una de block en un terremoto (por qué cayeron tantas en 1976).
@@ -485,6 +504,14 @@ maqueta se abre como un juguete y cada pieza se mueve cuando la voz la nombra.
 - [ ] Un barco portacontenedores en Puerto Quetzal: cómo se carga.
 - [ ] Una mina de níquel a cielo abierto.
 - [ ] El Transmetro: por qué un carril exclusivo mueve más gente.
+
+### Nuevas (2026-12-11)
+- [ ] El Niño por dentro: cómo un mar caliente frente a Sudamérica le quita la lluvia al oriente de Guatemala (escala
+  `esquema`, el océano y el país)
+- [ ] La canícula: por qué deja de llover a mitad de la temporada y qué le pasa a la milpa
+- [ ] Una cárcel por dentro: celdas, camas y presos (★ hilo `carceles-hacinamiento-por-penal`)
+- [ ] Cómo se reparten los 160 diputados: listado nacional, distritos y la cifra repartidora (D'Hondt)
+- [ ] Un teleférico urbano por dentro: cables, torres y cabinas (antes de que se tienda el cable del de El Trébol)
 
 ---
 
@@ -503,15 +530,66 @@ morbo.
 - [x] El terremoto del 4 de febrero de 1976. (`videos3d/2026-11-14-terremoto-1976`)
 - [ ] El Santa María, 24 de octubre de 1902.
 - [ ] Los terremotos de 1917 y 1918 en la capital.
-- [ ] Mitch, octubre de 1998.
+- [x] Mitch, octubre de 1998. (`videos3d/2026-11-29-mitch-1998`)
 - [x] Stan y Panabaj, octubre de 2005. (`videos3d/2026-11-29-stan-panabaj`)
 - [ ] El Pacaya y Agatha, mayo de 2010 (y el agujero de la zona 2).
 - [ ] El terremoto de San Marcos, 7 de noviembre de 2012.
 - [ ] El Cambray II, 1 de octubre de 2015.
 - [ ] Eta e Iota y Quejá, noviembre de 2020.
-- [ ] El Libramiento de Chimaltenango, 2022.
+- [x] El Libramiento de Chimaltenango, 2022. (`videos3d/2026-11-29-libramiento-chimaltenango`)
+
+### Nuevas (2026-12-11)
+- [ ] La tragedia del estadio Mateo Flores, 16 de octubre de 1996 (sensible: cifras con su fuente, sin morbo; el
+  estadio y las puertas, no las víctimas)
+- [ ] La fuga de Fraijanes II, octubre de 2025 (verificar fechas y número con el Ministerio de Gobernación)
+- [ ] El día que se fue el agua en la capital: el corte más largo que registre EMPAGUA o la prensa (si no hay registro
+  sólido, se descarta)
 
 ---
+
+## 12. «Lo que viene»: la obra antes de que exista
+
+**Por qué engancha:** la gente oye de la obra en las noticias y nunca la ha visto entera. La maqueta la levanta sobre la
+ciudad real, por donde va a pasar, y el video sale cuando la obra es noticia (un hito, un recorte, una inauguración).
+
+**Gancho:** «Por aquí va a pasar [obra]», con la ciudad ya en pantalla y la obra trazándose en el cuadro cero.
+
+**Estructura:** el problema de hoy (el tráfico, el puente) → la obra según sus planos → lo que cambia para quien la use →
+en qué va y cuánto cuesta.
+
+**Regla:** solo lo que traen los planos, estudios o contratos públicos; chip «Proyecto · puede cambiar»; lo que no está
+diseñado no se dibuja. Nunca se muestra como terminado lo que está en obra.
+
+**Estilos que le van:** `arquitecto` (sin estrenar), `plano`, `dia`.
+
+- [ ] El Aerometro: la línea de cabinas de Mixco a la zona 9, en construcción desde enero de 2026.
+- [ ] El teleférico de Plaza España a El Trébol (publicar con el tendido del cable, previsto a finales de enero de 2027).
+- [ ] El Metro Riel: la ruta, lo que aprobó el Congreso (Decreto 24-2026) y el presupuesto que perdió.
+- [ ] El Puente Chutbal (Belice II) junto al viejo (★ `debajo-del-puente-belice`).
+- [ ] La Vía Exprés Metropolitana.
+- [ ] La ampliación de Puerto Quetzal (el estudio del Cuerpo de Ingenieros de Estados Unidos).
+- [ ] El teleférico del aeropuerto a la Antigua: lo que hay es un estudio (el video dice eso).
+
+## 13. «A escala»: un lugar encima de otro
+
+**Por qué engancha:** el «tamaño real» es un género que ya funciona en redes; aquí siempre hay un lugar de Guatemala
+que el espectador conoce. La comparación se entiende sin números y la gente discute si es cierto.
+
+**Gancho:** el objeto conocido ya flotando sobre el otro en el cuadro cero: «Esto es [A] puesto sobre [B]».
+
+**Estructura:** A sola → B al lado o encima, a la misma escala → la medida que lo prueba → lo que eso dice.
+
+**Regla:** las medidas son geodatos y se verifican como cifras; la misma escala para los dos, sin trucos de cámara.
+
+**Estilos que le van:** `plano`, `voxel` (sin estrenar), `color`.
+
+- [ ] La Danta de El Mirador junto a la Gran Pirámide de Giza (volumen frente a altura).
+- [ ] El lago de Atitlán puesto sobre la capital.
+- [ ] Petén frente a El Salvador y Belice juntos.
+- [ ] Cuántas Guatemalas caben en Texas, en México y en Brasil.
+- [ ] El Templo IV de Tikal junto a la Torre del Reformador y la torre más alta de la capital.
+- [ ] La fosa del Pacífico frente a la costa sur junto al Tajumulco al revés.
+- [ ] El relleno de la zona 3 junto al Estadio Nacional.
 
 ## 11. Series 3D de hasta 3 partes
 
@@ -681,6 +759,32 @@ Ninguna repite una entrega ni otra serie del banco; los estilos cargan a los men
 35. **«Guatemala en órbita»** · estilo `noche` (es espacio) · 2 partes
     - P1 El Quetzal-1: el primer satélite guatemalteco, hecho en la UVG.
     - P2 Su vuelta a la Tierra: qué midió y cómo terminó.
+
+
+### Nuevas (2026-12-11)
+
+36. **«Lo que viene»** · estilo `arquitecto` · formato § 12
+    - P1 El Aerometro: de Mixco a la zona 9.
+    - P2 El teleférico de Plaza España a El Trébol.
+    - P3 El Metro Riel: la ruta y el presupuesto que perdió.
+37. **«El Niño 2026»** · estilo `contorno` · mecanismo + `/relieve`
+    - P1 Por dentro: el mar caliente y la lluvia que no llega.
+    - P2 La canícula y la milpa.
+    - P3 El mapa: dónde pegó más (IPC por departamento).
+38. **«Tu voto 2027»** · estilo `plano` · publicar con la campaña
+    - P1 Cómo se cuenta un voto en la junta receptora.
+    - P2 Cómo se reparten los 160 diputados (y por qué un distrito pide más votos que otro).
+    - P3 El mapa de 2023: quién votó y dónde.
+39. **«A escala»** · estilo `voxel` · formato § 13
+    - P1 La Danta frente a Giza.
+    - P2 Atitlán sobre la capital.
+    - P3 Cuántas Guatemalas caben en Texas.
+40. **«La Línea en 3D»** · estilo `noche` · 2 partes · ★ serie 2D `el-caso-la-linea`
+    - P1 La ruta de un contenedor por la aduana.
+    - P2 La ruta del dinero, según la sentencia.
+41. **«Las cárceles»** · estilo `arquitecto` · 2 partes
+    - P1 Por dentro: celdas, camas y presos.
+    - P2 El día de la fuga de Fraijanes II.
 
 ---
 

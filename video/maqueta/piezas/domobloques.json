@@ -1,0 +1,252 @@
+{
+ "tipo": "domobloques",
+ "clase": "pieza",
+ "cuando": "domo de lava de cerca: bloques que asoman, se apilan y el frente se derrumba; flujos por los flancos, sendero o corte con el tapón",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el respiradero del domo (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en la receta campo sin `ambiente` en 2.5 km a la redonda: la falda (2.4 km de radio) la pone la pieza"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira el FRENTE del domo (grados; 0 = este, 90 = norte): por ahí se apila y se derrumba la avalancha de bloques. El frente de cerca: mira «frente», azimut ≈ rumbo + 60…120, elevación 10–20°, dist 700–1400"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = domo de ≈ 170 m sobre una falda de 520 m y 2.4 km de radio: una maqueta, no a escala; el esquema no afirma la forma ni la altura del domo real)"
+  },
+  "corte": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "bloque-diagrama cortado por el respiradero (se ve la mitad de atrás, 1.5 × 0.6 km), leído como una REBANADA: la falda en estratos de roca paralelos a la ladera (lavas oscuras, tobas y ceniza claras, capas pardas, con su contacto oscuro y su grano) en la cara, los cantos y el fondo; el cuerpo del domo en bandas de flujo con su costra de bloques y el contacto con la falda vieja. Un SOLO conducto esquemático y ancho, de la base del corte al respiradero (sin pasar de la superficie), con paredes irregulares, una muesca por paso y su resalte en el acento que sube de abajo arriba con `extruir` y termina en la base del corte (resalte de esquema, no brillo); el tapón endurecido de dacita, grande (≈ 300 m: 1/5 del corte), de cabeza redonda, en columnas con juntas que no se alinean (diaclasas) y su borde, que sube a 6 pasos con `extruir` y empuja a los bloques angulares del conducto: suben con él y, al pasar la superficie, se vuelcan a los lados; las lenguas de lava solidificada de los costados del domo y de su pie con textura propia (bandas de flujo onduladas, costra de bloques arriba y abajo, vesículas, contacto claro), que `solidificar` engruesa; grietas del anillo. Delante del corte queda la falda baja con bosque y ceniza (abierta frente al conducto) y alrededor un piso de ceniza y bosque que tapa el suelo liso del mundo. El corte no brilla. Cámara: azimut ≈ rumbo + 0, elevación 8–15°, mira «respiradero», dist 1200–2200. La capa lleva «Esquema» y «un solo conducto: ilustrativo»"
+  },
+  "extruir": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.35,
+   "descripcion": "sin evento, cuánto ha asomado la lava por el respiradero (a 6 pasos: bloques encendidos que empujan a los de arriba; pasada una columna de 4 niveles se vuelcan sobre la cumbre). Con un evento `fase` {nombre: \"extruir\"} manda la fase En el corte, el tapón sube a los mismos 6 pasos y el resalte del conducto sube con él"
+  },
+  "apilar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.3,
+   "descripcion": "sin evento, cuánto ha crecido la pila inestable de bloques en lo alto, hacia el frente. Fase «apilar»"
+  },
+  "derrumbar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "sin evento, dónde va el derrumbe del frente (0 = nada; 1 = la avalancha de bloques quieta al pie, ≈ 640 m, con su lengua). Fase «derrumbar»: la nube baja de ceniza acompaña la cabeza"
+  },
+  "solidificar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "sin evento, cuánto se ha enfriado todo (1 = nada brilla: roca gris parda y depósito gris). Fase «solidificar» En el corte, engruesa las lenguas solidificadas de los costados"
+  },
+  "flujo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "sin evento, dónde van los flujos largos por los flancos (avanzan en pulsos hasta `flujo_km`; 1 = quietos, depósito). Fase «flujo»: con ella, la nube de ceniza fina envuelve el edificio"
+  },
+  "flancos": {
+   "tipo": "lista_numeros",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "min": 1,
+   "defecto": [
+    270,
+    225
+   ],
+   "descripcion": "rumbos del mundo (0 = este, 90 = norte: sur = 270, suroeste = 225) de los barrancos por donde bajan los flujos largos; hasta 3. Publica los caminos «<id>.flujo-N»"
+  },
+  "flujo_km": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "largo de las lenguas de flujo desde el borde del domo (km de maqueta; ilustrativo: la cifra va en la capa). Más allá de 2.1 km siguen por el llano"
+  },
+  "sendero": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "un camino de tierra sin marcar (sin letreros, escalones ni construcciones) de la falda baja a un mirador a ≈ 380 m del respiradero, por el lado lejos del frente y de los flancos. Publica los caminos «<id>.sendero» (de abajo hacia el final: s = 0 en la falda baja, 100 % en el final) y «<id>.sendero-bajada» (el mismo al revés: un actor que huye camino abajo corre con `vel_kmh`), y los lugares «sendero», «mirador» y «fin-sendero» (el final)"
+  },
+  "sendero_fin_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    60,
+    400
+   ],
+   "descripcion": "con `sendero`: a cuántos metros del respiradero termina el sendero (sin él, el mirador de siempre a ≈ 380 m). Con 100–150 el final sube al flanco de atrás del domo, entre sus bloques: gente cerca del cráter y que corre camino abajo dentro de un cuadro de ≤ 300 m (cámara: mira «fin-sendero», azimut ≈ rumbo + 0…40 —el ojo detrás de la gente, mirando al domo—, elevación 10–18°, dist 180–300). Ilustrativo: no afirma la ruta ni la distancia real"
+  },
+  "bosque": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "bosque genérico (sin especie) en la falda media y baja (0 = zacate ralo con pocos árboles; 1 = ≈ 1,100 árboles). Las lenguas y el sendero no lo pisan ni lo queman"
+  },
+  "viento_rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 250,
+   "descripcion": "hacia dónde se lleva el viento la ceniza (grados; 0 = este, 90 = norte). Es un parámetro, no un hecho"
+  },
+  "bocanadas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 1.5,
+   "descripcion": "bocanadas de gas y ceniza oscura por minuto del video desde el anillo de grietas, a ritmo irregular (ilustrativo: NO es el ritmo real; la cifra va en la capa). 0 = ninguna"
+  },
+  "caidas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 2,
+   "descripcion": "rocas por minuto que se desprenden del frente y ruedan al pie (ilustrativo). 0 = ninguna"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    9999
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: forma del domo y de los barrancos, bloques, espinas, lajas, bosque y calendario de las bocanadas"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "fases": [
+  "extruir",
+  "apilar",
+  "derrumbar",
+  "solidificar",
+  "flujo"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "frente",
+  "azimut": 300,
+  "elevacion": 16,
+  "dist": 1900
+ },
+ "ejemplo": {
+  "id": "domo",
+  "tipo": "domobloques",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 225,
+  "tamano": 1,
+  "corte": false,
+  "extruir": 0.6,
+  "apilar": 0.6,
+  "derrumbar": 0.55,
+  "solidificar": 0,
+  "flujo": 0.6,
+  "flancos": [
+   270,
+   225
+  ],
+  "flujo_km": 2,
+  "sendero": true,
+  "bosque": 0.8,
+  "viento_rumbo": 250,
+  "bocanadas": 2,
+  "caidas": 3,
+  "semilla": 3
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la falda del volcán: un cono ancho y cóncavo con barrancos (uno por cada flanco de los flujos), escoria y ceniza arriba, matas de zacate y bosque genérico (coníferas y copas, sin especie) abajo",
+  "el domo: un montículo achatado de bordes empinados cubierto de bloques angulares de dacita gris parda (forma genérica: no la del domo real)",
+  "espinas y lajas genéricas en la cumbre, sin tamaño afirmado",
+  "un anillo de grietas alrededor del respiradero y un cráter chico con la lava rebosando (brilla de noche)",
+  "el talud de bloques al pie del frente, más hacia donde mira el frente",
+  "extruir: bloques encendidos que asoman a pasos por el respiradero, empujan a los de arriba y se vuelcan sobre la cumbre",
+  "apilar: una pila inestable de bloques en lo alto, hacia el frente",
+  "derrumbar: el frente cede; bloques y pila bajan en avalancha hasta el pie, con su lengua y una nube baja de ceniza",
+  "flujo: lenguas largas que bajan en pulsos por los barrancos de los flancos, con cabeza de bloques y ceniza fina que envuelve el edificio; quedan como depósito gris",
+  "bocanadas de gas y ceniza oscura desde el anillo de grietas y rocas que caen del frente (vida, ritmo ilustrativo)",
+  "con `sendero`: un camino de tierra sin marcar hasta un mirador (sin letreros, escalones ni construcciones); con `sendero_fin_m`, el final sube hasta el flanco de atrás del domo, cerca del respiradero (los bloques, espinas y lajas le dejan paso)",
+  "con `corte`: una rebanada del volcán: estratos de roca (lavas, tobas, ceniza) con su contacto y su grano en la cara, los cantos y el fondo; el cuerpo del domo en bandas de flujo con su costra; las lenguas de lava solidificada de los costados con textura propia (bandas onduladas, costra de bloques, vesículas, contacto claro; se engruesan con `solidificar`); un solo conducto ancho de la base del corte al respiradero, con muescas por paso y su resalte que sube de abajo arriba; el tapón de dacita grande, de cabeza redonda y con juntas, que sube a pasos y empuja los bloques angulares, que se vuelcan; delante, la falda baja con bosque y ceniza; alrededor, piso de ceniza y bosque (≈ 2,600 árboles genéricos); el corte no brilla",
+  "lugares que se nombran: respiradero, cumbre, frente, pie, flanco-sur, flanco-suroeste, sendero, mirador, fin-sendero, fin-flujo",
+  "nadie: sin personas, vehículos, construcciones ni herramientas"
+ ],
+ "animado": "seek puro, todo de t: bocanadas de gas y ceniza desde el anillo de grietas que suben y el viento inclina; rocas que se desprenden del frente, ruedan al pie y levantan polvo. Las fases (evento `fase`; la fase manda): extruir (a 6 pasos, la columna de bloques encendidos sube por el respiradero y los de arriba se vuelcan; en el corte, el tapón sube con ella, empuja a los bloques del conducto, que suben y se vuelcan a los lados, y el resalte del conducto sube de abajo arriba), apilar (los bloques llegan del respiradero y se apilan; los de arriba se mecen inestables), derrumbar (la pila y el frente bajan rebotando con la nube baja hasta quedar quietos al pie), solidificar (se apaga el brillo; en el corte, las lenguas de los costados se engruesan) y flujo (las lenguas avanzan en pulsos y se quedan). De noche brillan los bloques frescos, el cráter, las cabezas de las lenguas y su halo; de día apenas se nota",
+ "gente": false,
+ "distancia_m": [
+  400,
+  5000
+ ],
+ "caja_m": [
+  4800,
+  4800,
+  760
+ ]
+}

@@ -1,0 +1,2288 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "cielo",
+  "fps": 30,
+  "duracion_s": 104.6667,
+  "protagonista": "mapa",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "EL MAPA DE · 8",
+        "texto": "¿Por qué tantos retornados viven en el occidente?",
+        "hasta": 13.5333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "362.6",
+        "rotulo": "retornados por cada cien mil · todo el país",
+        "fuente": "IGM e INE · enero a noviembre de 2026",
+        "t": 4.9,
+        "hasta": 10.2333
+      },
+      {
+        "valor": "838.3",
+        "rotulo": "retornados por cada cien mil · un departamento",
+        "fuente": "IGM e INE · enero a noviembre de 2026",
+        "t": 10.2333,
+        "hasta": 13.8333
+      },
+      {
+        "valor": "66,396",
+        "rotulo": "personas retornadas · todo el país",
+        "fuente": "IGM e INE · enero a noviembre de 2026",
+        "t": 16.4,
+        "hasta": 21.9667
+      },
+      {
+        "valor": "65.9",
+        "rotulo": "Sacatepéquez",
+        "fuente": "IGM e INE · enero a noviembre de 2026",
+        "t": 25.3,
+        "hasta": 29.5
+      },
+      {
+        "valor": "98.6",
+        "rotulo": "Guatemala",
+        "fuente": "IGM e INE · enero a noviembre de 2026",
+        "t": 29.5,
+        "hasta": 32.0667
+      },
+      {
+        "valor": "218",
+        "rotulo": "Escuintla",
+        "fuente": "IGM e INE · enero a noviembre de 2026",
+        "t": 32.0667,
+        "hasta": 33.8667
+      },
+      {
+        "valor": "596.5",
+        "rotulo": "Quiché",
+        "fuente": "IGM e INE · enero a noviembre de 2026",
+        "t": 59.3667,
+        "hasta": 62.9333
+      },
+      {
+        "valor": "737.3",
+        "rotulo": "San Marcos",
+        "fuente": "IGM e INE · enero a noviembre de 2026",
+        "t": 62.9333,
+        "hasta": 66.8
+      },
+      {
+        "valor": "838.3",
+        "rotulo": "Huehuetenango",
+        "fuente": "IGM e INE · enero a noviembre de 2026",
+        "t": 66.8,
+        "hasta": 69.5
+      },
+      {
+        "valor": "12,858",
+        "rotulo": "retornados que viven en Huehuetenango",
+        "fuente": "IGM e INE · enero a noviembre de 2026",
+        "t": 94.1,
+        "hasta": 96.5
+      }
+    ],
+    "palabras": [
+      {
+        "text": "¿Por",
+        "start": 0.0,
+        "end": 0.155
+      },
+      {
+        "text": "qué",
+        "start": 0.207,
+        "end": 0.364
+      },
+      {
+        "text": "tantos",
+        "start": 0.415,
+        "end": 0.726
+      },
+      {
+        "text": "retornados",
+        "start": 0.779,
+        "end": 1.298
+      },
+      {
+        "text": "de",
+        "start": 1.35,
+        "end": 1.454
+      },
+      {
+        "text": "Guatemala",
+        "start": 1.505,
+        "end": 1.973
+      },
+      {
+        "text": "viven",
+        "start": 2.025,
+        "end": 2.285
+      },
+      {
+        "text": "en",
+        "start": 2.336,
+        "end": 2.44
+      },
+      {
+        "text": "el",
+        "start": 2.492,
+        "end": 2.595
+      },
+      {
+        "text": "occidente?",
+        "start": 2.647,
+        "end": 3.218
+      },
+      {
+        "text": "En",
+        "start": 3.845,
+        "end": 3.958
+      },
+      {
+        "text": "todo",
+        "start": 4.014,
+        "end": 4.24
+      },
+      {
+        "text": "el",
+        "start": 4.296,
+        "end": 4.409
+      },
+      {
+        "text": "país",
+        "start": 4.465,
+        "end": 4.69
+      },
+      {
+        "text": "fueron",
+        "start": 4.746,
+        "end": 5.084
+      },
+      {
+        "text": "362.6",
+        "start": 5.141,
+        "end": 7.168
+      },
+      {
+        "text": "por",
+        "start": 7.224,
+        "end": 7.393
+      },
+      {
+        "text": "cada",
+        "start": 7.45,
+        "end": 7.675
+      },
+      {
+        "text": "cien",
+        "start": 7.731,
+        "end": 7.957
+      },
+      {
+        "text": "mil.",
+        "start": 8.013,
+        "end": 8.295
+      },
+      {
+        "text": "En",
+        "start": 8.741,
+        "end": 8.841
+      },
+      {
+        "text": "uno",
+        "start": 8.891,
+        "end": 9.039
+      },
+      {
+        "text": "solo",
+        "start": 9.089,
+        "end": 9.287
+      },
+      {
+        "text": "del",
+        "start": 9.337,
+        "end": 9.485
+      },
+      {
+        "text": "occidente,",
+        "start": 9.535,
+        "end": 10.081
+      },
+      {
+        "text": "838.3.",
+        "start": 10.479,
+        "end": 12.704
+      },
+      {
+        "text": "De",
+        "start": 13.533,
+        "end": 13.651
+      },
+      {
+        "text": "enero",
+        "start": 13.711,
+        "end": 14.006
+      },
+      {
+        "text": "a",
+        "start": 14.065,
+        "end": 14.124
+      },
+      {
+        "text": "noviembre",
+        "start": 14.183,
+        "end": 14.714
+      },
+      {
+        "text": "de",
+        "start": 14.773,
+        "end": 14.891
+      },
+      {
+        "text": "2026",
+        "start": 14.951,
+        "end": 16.014
+      },
+      {
+        "text": "volvieron",
+        "start": 16.073,
+        "end": 16.604
+      },
+      {
+        "text": "66,396",
+        "start": 16.663,
+        "end": 19.321
+      },
+      {
+        "text": "desde",
+        "start": 19.381,
+        "end": 19.676
+      },
+      {
+        "text": "Estados",
+        "start": 19.735,
+        "end": 20.148
+      },
+      {
+        "text": "Unidos",
+        "start": 20.207,
+        "end": 20.561
+      },
+      {
+        "text": "y",
+        "start": 20.621,
+        "end": 20.68
+      },
+      {
+        "text": "México.",
+        "start": 20.739,
+        "end": 21.211
+      },
+      {
+        "text": "Uno",
+        "start": 21.967,
+        "end": 22.144
+      },
+      {
+        "text": "por",
+        "start": 22.203,
+        "end": 22.38
+      },
+      {
+        "text": "uno,",
+        "start": 22.439,
+        "end": 22.735
+      },
+      {
+        "text": "de",
+        "start": 22.794,
+        "end": 22.912
+      },
+      {
+        "text": "menos",
+        "start": 22.971,
+        "end": 23.266
+      },
+      {
+        "text": "a",
+        "start": 23.325,
+        "end": 23.384
+      },
+      {
+        "text": "más:",
+        "start": 23.443,
+        "end": 23.739
+      },
+      {
+        "text": "Sacatepéquez,",
+        "start": 24.111,
+        "end": 25.023
+      },
+      {
+        "text": "con",
+        "start": 25.332,
+        "end": 25.489
+      },
+      {
+        "text": "65.9.",
+        "start": 25.54,
+        "end": 27.049
+      },
+      {
+        "text": "El",
+        "start": 27.818,
+        "end": 27.929
+      },
+      {
+        "text": "departamento",
+        "start": 27.984,
+        "end": 28.649
+      },
+      {
+        "text": "de",
+        "start": 28.705,
+        "end": 28.816
+      },
+      {
+        "text": "Guatemala,",
+        "start": 28.871,
+        "end": 29.482
+      },
+      {
+        "text": "con",
+        "start": 29.538,
+        "end": 29.704
+      },
+      {
+        "text": "98.6,",
+        "start": 29.759,
+        "end": 31.257
+      },
+      {
+        "text": "y",
+        "start": 31.312,
+        "end": 31.368
+      },
+      {
+        "text": "Escuintla,",
+        "start": 31.423,
+        "end": 32.033
+      },
+      {
+        "text": "con",
+        "start": 32.089,
+        "end": 32.255
+      },
+      {
+        "text": "218.",
+        "start": 32.31,
+        "end": 33.53
+      },
+      {
+        "text": "Les",
+        "start": 34.182,
+        "end": 34.353
+      },
+      {
+        "text": "siguen",
+        "start": 34.409,
+        "end": 34.751
+      },
+      {
+        "text": "Alta",
+        "start": 34.809,
+        "end": 35.036
+      },
+      {
+        "text": "Verapaz,",
+        "start": 35.093,
+        "end": 35.605
+      },
+      {
+        "text": "Zacapa",
+        "start": 35.885,
+        "end": 36.337
+      },
+      {
+        "text": "e",
+        "start": 36.412,
+        "end": 36.488
+      },
+      {
+        "text": "Izabal.",
+        "start": 36.563,
+        "end": 37.166
+      },
+      {
+        "text": "Luego,",
+        "start": 37.726,
+        "end": 38.109
+      },
+      {
+        "text": "Chimaltenango",
+        "start": 38.163,
+        "end": 38.873
+      },
+      {
+        "text": "y",
+        "start": 38.928,
+        "end": 38.983
+      },
+      {
+        "text": "Santa",
+        "start": 39.038,
+        "end": 39.31
+      },
+      {
+        "text": "Rosa.",
+        "start": 39.365,
+        "end": 39.693
+      },
+      {
+        "text": "En",
+        "start": 40.467,
+        "end": 40.586
+      },
+      {
+        "text": "2005,",
+        "start": 40.646,
+        "end": 41.542
+      },
+      {
+        "text": "la",
+        "start": 41.602,
+        "end": 41.721
+      },
+      {
+        "text": "OIM",
+        "start": 41.781,
+        "end": 42.199
+      },
+      {
+        "text": "ya",
+        "start": 42.259,
+        "end": 42.379
+      },
+      {
+        "text": "ponía",
+        "start": 42.439,
+        "end": 42.738
+      },
+      {
+        "text": "a",
+        "start": 42.798,
+        "end": 42.857
+      },
+      {
+        "text": "Sacatepéquez,",
+        "start": 42.917,
+        "end": 43.753
+      },
+      {
+        "text": "Chimaltenango",
+        "start": 43.813,
+        "end": 44.59
+      },
+      {
+        "text": "y",
+        "start": 44.649,
+        "end": 44.709
+      },
+      {
+        "text": "Alta",
+        "start": 44.769,
+        "end": 45.009
+      },
+      {
+        "text": "Verapaz",
+        "start": 45.068,
+        "end": 45.487
+      },
+      {
+        "text": "entre",
+        "start": 45.546,
+        "end": 45.845
+      },
+      {
+        "text": "los",
+        "start": 45.905,
+        "end": 46.084
+      },
+      {
+        "text": "que",
+        "start": 46.144,
+        "end": 46.323
+      },
+      {
+        "text": "menos",
+        "start": 46.383,
+        "end": 46.681
+      },
+      {
+        "text": "migraban.",
+        "start": 46.741,
+        "end": 47.339
+      },
+      {
+        "text": "En",
+        "start": 48.1,
+        "end": 48.211
+      },
+      {
+        "text": "medio,",
+        "start": 48.266,
+        "end": 48.655
+      },
+      {
+        "text": "seis",
+        "start": 48.712,
+        "end": 48.934
+      },
+      {
+        "text": "más.",
+        "start": 48.989,
+        "end": 49.267
+      },
+      {
+        "text": "Arriba",
+        "start": 49.972,
+        "end": 50.296
+      },
+      {
+        "text": "quedan",
+        "start": 50.351,
+        "end": 50.675
+      },
+      {
+        "text": "ocho,",
+        "start": 50.73,
+        "end": 51.055
+      },
+      {
+        "text": "desde",
+        "start": 51.108,
+        "end": 51.379
+      },
+      {
+        "text": "Jalapa.",
+        "start": 51.434,
+        "end": 51.866
+      },
+      {
+        "text": "Le",
+        "start": 52.37,
+        "end": 52.482
+      },
+      {
+        "text": "siguen",
+        "start": 52.538,
+        "end": 52.873
+      },
+      {
+        "text": "Chiquimula",
+        "start": 52.929,
+        "end": 53.487
+      },
+      {
+        "text": "y",
+        "start": 53.543,
+        "end": 53.599
+      },
+      {
+        "text": "Baja",
+        "start": 53.655,
+        "end": 53.878
+      },
+      {
+        "text": "Verapaz;",
+        "start": 53.934,
+        "end": 54.436
+      },
+      {
+        "text": "después,",
+        "start": 54.89,
+        "end": 55.341
+      },
+      {
+        "text": "Quetzaltenango",
+        "start": 55.576,
+        "end": 56.475
+      },
+      {
+        "text": "y",
+        "start": 56.54,
+        "end": 56.604
+      },
+      {
+        "text": "Petén.",
+        "start": 56.668,
+        "end": 57.118
+      },
+      {
+        "text": "Quiché",
+        "start": 58.771,
+        "end": 59.116
+      },
+      {
+        "text": "llega",
+        "start": 59.174,
+        "end": 59.46
+      },
+      {
+        "text": "a",
+        "start": 59.518,
+        "end": 59.576
+      },
+      {
+        "text": "596.5.",
+        "start": 59.633,
+        "end": 61.872
+      },
+      {
+        "text": "San",
+        "start": 62.298,
+        "end": 62.472
+      },
+      {
+        "text": "Marcos,",
+        "start": 62.529,
+        "end": 62.993
+      },
+      {
+        "text": "a",
+        "start": 63.051,
+        "end": 63.109
+      },
+      {
+        "text": "737.3.",
+        "start": 63.168,
+        "end": 65.486
+      },
+      {
+        "text": "Y",
+        "start": 65.927,
+        "end": 65.984
+      },
+      {
+        "text": "Huehuetenango,",
+        "start": 66.041,
+        "end": 66.895
+      },
+      {
+        "text": "a",
+        "start": 66.951,
+        "end": 67.009
+      },
+      {
+        "text": "838.3.",
+        "start": 67.066,
+        "end": 69.285
+      },
+      {
+        "text": "Porque,",
+        "start": 69.718,
+        "end": 70.215
+      },
+      {
+        "text": "según",
+        "start": 70.276,
+        "end": 70.586
+      },
+      {
+        "text": "el",
+        "start": 70.649,
+        "end": 70.773
+      },
+      {
+        "text": "PNUD,",
+        "start": 70.835,
+        "end": 71.331
+      },
+      {
+        "text": "el",
+        "start": 71.394,
+        "end": 71.517
+      },
+      {
+        "text": "occidente,",
+        "start": 71.579,
+        "end": 72.262
+      },
+      {
+        "text": "con",
+        "start": 72.325,
+        "end": 72.51
+      },
+      {
+        "text": "Huehuetenango,",
+        "start": 72.573,
+        "end": 73.504
+      },
+      {
+        "text": "San",
+        "start": 73.824,
+        "end": 73.985
+      },
+      {
+        "text": "Marcos",
+        "start": 74.04,
+        "end": 74.364
+      },
+      {
+        "text": "y",
+        "start": 74.417,
+        "end": 74.472
+      },
+      {
+        "text": "Quetzaltenango,",
+        "start": 74.525,
+        "end": 75.389
+      },
+      {
+        "text": "concentra",
+        "start": 75.444,
+        "end": 75.929
+      },
+      {
+        "text": "históricamente",
+        "start": 75.983,
+        "end": 76.739
+      },
+      {
+        "text": "los",
+        "start": 76.793,
+        "end": 76.955
+      },
+      {
+        "text": "niveles",
+        "start": 77.009,
+        "end": 77.386
+      },
+      {
+        "text": "más",
+        "start": 77.441,
+        "end": 77.603
+      },
+      {
+        "text": "altos",
+        "start": 77.656,
+        "end": 77.926
+      },
+      {
+        "text": "de",
+        "start": 77.981,
+        "end": 78.088
+      },
+      {
+        "text": "migración.",
+        "start": 78.143,
+        "end": 78.736
+      },
+      {
+        "text": "En",
+        "start": 79.5,
+        "end": 79.608
+      },
+      {
+        "text": "los",
+        "start": 79.663,
+        "end": 79.825
+      },
+      {
+        "text": "municipios",
+        "start": 79.879,
+        "end": 80.42
+      },
+      {
+        "text": "que",
+        "start": 80.475,
+        "end": 80.637
+      },
+      {
+        "text": "más",
+        "start": 80.691,
+        "end": 80.854
+      },
+      {
+        "text": "migran,",
+        "start": 80.907,
+        "end": 81.341
+      },
+      {
+        "text": "la",
+        "start": 81.395,
+        "end": 81.503
+      },
+      {
+        "text": "gente",
+        "start": 81.557,
+        "end": 81.828
+      },
+      {
+        "text": "vive",
+        "start": 81.882,
+        "end": 82.098
+      },
+      {
+        "text": "sobre",
+        "start": 82.153,
+        "end": 82.424
+      },
+      {
+        "text": "todo",
+        "start": 82.477,
+        "end": 82.694
+      },
+      {
+        "text": "en",
+        "start": 82.748,
+        "end": 82.856
+      },
+      {
+        "text": "el",
+        "start": 82.911,
+        "end": 83.019
+      },
+      {
+        "text": "campo,",
+        "start": 83.073,
+        "end": 83.452
+      },
+      {
+        "text": "con",
+        "start": 83.675,
+        "end": 83.826
+      },
+      {
+        "text": "menos",
+        "start": 83.876,
+        "end": 84.127
+      },
+      {
+        "text": "desarrollo",
+        "start": 84.177,
+        "end": 84.68
+      },
+      {
+        "text": "humano.",
+        "start": 84.73,
+        "end": 85.132
+      },
+      {
+        "text": "El",
+        "start": 85.721,
+        "end": 85.836
+      },
+      {
+        "text": "analista",
+        "start": 85.893,
+        "end": 86.353
+      },
+      {
+        "text": "Fernando",
+        "start": 86.411,
+        "end": 86.871
+      },
+      {
+        "text": "Castro",
+        "start": 86.928,
+        "end": 87.273
+      },
+      {
+        "text": "atribuye",
+        "start": 87.331,
+        "end": 87.791
+      },
+      {
+        "text": "que",
+        "start": 87.848,
+        "end": 88.021
+      },
+      {
+        "text": "tantos",
+        "start": 88.078,
+        "end": 88.339
+      },
+      {
+        "text": "se",
+        "start": 88.397,
+        "end": 88.511
+      },
+      {
+        "text": "vayan",
+        "start": 88.569,
+        "end": 88.856
+      },
+      {
+        "text": "a",
+        "start": 88.914,
+        "end": 88.971
+      },
+      {
+        "text": "la",
+        "start": 89.029,
+        "end": 89.144
+      },
+      {
+        "text": "falta",
+        "start": 89.201,
+        "end": 89.489
+      },
+      {
+        "text": "de",
+        "start": 89.546,
+        "end": 89.661
+      },
+      {
+        "text": "empleo",
+        "start": 89.719,
+        "end": 90.063
+      },
+      {
+        "text": "formal",
+        "start": 90.121,
+        "end": 90.466
+      },
+      {
+        "text": "y",
+        "start": 90.725,
+        "end": 90.781
+      },
+      {
+        "text": "a",
+        "start": 90.837,
+        "end": 90.893
+      },
+      {
+        "text": "la",
+        "start": 90.949,
+        "end": 91.061
+      },
+      {
+        "text": "pobreza",
+        "start": 91.117,
+        "end": 91.508
+      },
+      {
+        "text": "crónica.",
+        "start": 91.564,
+        "end": 92.067
+      },
+      {
+        "text": "En",
+        "start": 92.867,
+        "end": 92.995
+      },
+      {
+        "text": "Huehuetenango",
+        "start": 93.059,
+        "end": 93.891
+      },
+      {
+        "text": "viven",
+        "start": 93.956,
+        "end": 94.276
+      },
+      {
+        "text": "12,858",
+        "start": 94.339,
+        "end": 96.709
+      },
+      {
+        "text": "retornados.",
+        "start": 96.774,
+        "end": 97.542
+      },
+      {
+        "text": "A",
+        "start": 98.147,
+        "end": 98.2
+      },
+      {
+        "text": "ningún",
+        "start": 98.254,
+        "end": 98.575
+      },
+      {
+        "text": "otro",
+        "start": 98.629,
+        "end": 98.843
+      },
+      {
+        "text": "departamento",
+        "start": 98.897,
+        "end": 99.54
+      },
+      {
+        "text": "regresan",
+        "start": 99.594,
+        "end": 100.022
+      },
+      {
+        "text": "tantos",
+        "start": 100.076,
+        "end": 100.398
+      },
+      {
+        "text": "vecinos",
+        "start": 100.451,
+        "end": 100.827
+      },
+      {
+        "text": "deportados.",
+        "start": 100.88,
+        "end": 101.523
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        21.9667,
+        57.9667
+      ]
+    },
+    "seguir": {
+      "t": 52.3333,
+      "dur": 3.0
+    },
+    "pie": "Fuente: IGM (retornados) e INE (población proyectada) · Límites: geoBoundaries · Relieve: Mapzen · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no es un lugar real",
+    "cierre": {
+      "t": 98.1333,
+      "frase": "A ningún otro departamento regresan tantos vecinos deportados.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ],
+      "velo": 0.4
+    }
+  },
+  "fecha": "2026-12-20",
+  "oficio": 6,
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "noche",
+      "protagonista": "mapa",
+      "mapa_razon": "Lo contado es el territorio: un dato por cada uno de los 22 departamentos, que se encienden uno por uno de menos a más; solo desde arriba se ve que lo más alto se junta en el occidente.",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "pintado",
+          "valores": {
+            "gt01": 98.6,
+            "gt02": 264.9,
+            "gt03": 65.9,
+            "gt04": 252.8,
+            "gt05": 218.0,
+            "gt06": 256.2,
+            "gt07": 283.9,
+            "gt08": 358.9,
+            "gt09": 482.1,
+            "gt10": 333.9,
+            "gt11": 367.8,
+            "gt12": 737.3,
+            "gt13": 838.3,
+            "gt14": 596.5,
+            "gt15": 462.2,
+            "gt16": 226.3,
+            "gt17": 525.5,
+            "gt18": 251.1,
+            "gt19": 237.9,
+            "gt20": 416.3,
+            "gt21": 381.2,
+            "gt22": 316.3
+          }
+        }
+      ],
+      "notas": "Pie: IGM (retornados) e INE (población) · límites: geoBoundaries. Arriba 8: gt13, gt12, gt14, gt17, gt09, gt15, gt20, gt21; abajo 8: gt03, gt01, gt05, gt16, gt19, gt18, gt04, gt06. Gancho sin pintar: el occidente se levanta a color sobre el país en gris (la hoja del g3 mostraba manchas del relleno en el cuadro 0).",
+      "sonido": "ninguno"
+    },
+    "aldea": {
+      "escala": "esquema",
+      "receta": "campo",
+      "hora": "dia",
+      "estilo": "dia",
+      "sonido": "amb-campo",
+      "protagonista": "ladera",
+      "piezas": [
+        {
+          "id": "ladera",
+          "tipo": "laderaaldea",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "casas": 30,
+          "parcelas": 26,
+          "hortalizas": 0.35,
+          "pinos": 0.6,
+          "ovejas": 14,
+          "pastor": true,
+          "personas": 10,
+          "personajes": true,
+          "perros": 3,
+          "gallinas": 20,
+          "pendiente": 0.9,
+          "semilla": 7,
+          "personas_patio": 4,
+          "terrazas": 0.9,
+          "personas_parcela": 4,
+          "vereda_vestida": 1
+        },
+        {
+          "id": "campesina",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "pose": "cargar",
+          "tamano": 1.8,
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%",
+              "vel_kmh": 0
+            }
+          ],
+          "camino": "ladera.bajada"
+        },
+        {
+          "id": "campesino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "ladera.parcela",
+          "rumbo": 160,
+          "pose": "rastrillar",
+          "tamano": 1.5
+        },
+        {
+          "id": "nino",
+          "tipo": "actor",
+          "objeto": "nino",
+          "junto_a": "campesina",
+          "lado_m": -1.2,
+          "rumbo": 200,
+          "pose": "de_pie",
+          "tamano": 1.6
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "junto_a": "campesina",
+          "lado_m": 2.5,
+          "rumbo": 90,
+          "pose": "trotar",
+          "tamano": 1.6
+        },
+        {
+          "id": "abuela",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "lugar": "ladera.patio",
+          "lado_m": 3.5,
+          "rumbo": 220,
+          "pose": "sentado",
+          "tamano": 1.5
+        },
+        {
+          "id": "cerdo",
+          "tipo": "actor",
+          "objeto": "cerdo",
+          "lugar": "ladera.patio",
+          "lado_m": -4.5,
+          "rumbo": 120,
+          "pose": "comer",
+          "tamano": 1.3
+        }
+      ],
+      "escena": {
+        "que_pasa": "una aldea dispersa de ladera trabaja su día: la gente cosecha y rastrilla sus parcelas de milpa, carga costales hacia la casa y el rebaño pasta con su pastor",
+        "quien": "campesinos y campesinas de la aldea, una abuela, un niño y un pastor",
+        "con_que": "parcelas de milpa y hortalizas, costales, rastrillo, ovejas, perros, gallinas, casas, cercos de varas y linderos de piedra",
+        "se_mueve": "la gente cosecha y rastrilla en las parcelas, una campesina baja con su costal por la vereda entre las parcelas cercadas, el rebaño avanza con su pastor y el perro; la abuela descansa sentada en el patio y un cerdo come junto a la casa",
+        "sostiene": [
+          {
+            "que": "una aldea rural en ladera",
+            "hecho": "visual-aldea-h01"
+          },
+          {
+            "que": "parcelas de milpa en ladera",
+            "hecho": "visual-aldea-h02"
+          },
+          {
+            "que": "milpa en la parte alta",
+            "hecho": "visual-aldea-h03"
+          },
+          {
+            "que": "rebaño de ovejas",
+            "hecho": "visual-aldea-h04"
+          },
+          {
+            "que": "pastor a pie",
+            "hecho": "visual-aldea-h05"
+          },
+          {
+            "que": "casas, perros, gallinas, un cerdo de patio y la abuela, sin material ni traje afirmado; cercos de varas y linderos de piedra genéricos",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: aldea genérica sin nombre ni traje; sin retornado dibujado (no_afirmar). Cámara 14–160 m.",
+      "horizonte": "montanas"
+    }
+  },
+  "tramos": [
+    {
+      "id": "mapa-1",
+      "mundo": "mapa",
+      "desde": 0.0,
+      "hasta": 79.5,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "azimut": 0,
+          "elevacion": 86,
+          "dist_km": 1050,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            -91.55,
+            15.2
+          ],
+          "azimut": 8,
+          "elevacion": 58,
+          "dist_km": 420,
+          "t": 3.2333
+        },
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 80,
+          "para": true,
+          "t": 5.1333
+        },
+        {
+          "mira": [
+            -91.5,
+            15.3
+          ],
+          "dist_km": 520,
+          "azimut": 6,
+          "elevacion": 66,
+          "t": 9.3
+        },
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1050,
+          "azimut": 0,
+          "elevacion": 84,
+          "t": 13.5333
+        },
+        {
+          "mira": [
+            -90.25,
+            15.2
+          ],
+          "dist_km": 980,
+          "azimut": -4,
+          "elevacion": 80,
+          "t": 21.2
+        },
+        {
+          "mira": [
+            -90.75,
+            14.5
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 70,
+          "para": true,
+          "t": 24.1
+        },
+        {
+          "mira": [
+            -90.75,
+            14.45
+          ],
+          "dist_km": 600,
+          "azimut": 4,
+          "elevacion": 70,
+          "t": 33.5333
+        },
+        {
+          "mira": [
+            -90.1,
+            15.0
+          ],
+          "dist_km": 820,
+          "azimut": 0,
+          "elevacion": 76,
+          "para": true,
+          "t": 34.8
+        },
+        {
+          "mira": [
+            -90.25,
+            15.1
+          ],
+          "dist_km": 900,
+          "azimut": 2,
+          "elevacion": 78,
+          "t": 39.7
+        },
+        {
+          "mira": [
+            -90.5,
+            15.0
+          ],
+          "dist_km": 640,
+          "azimut": 0,
+          "elevacion": 72,
+          "para": true,
+          "t": 42.9333
+        },
+        {
+          "mira": [
+            -90.35,
+            15.2
+          ],
+          "dist_km": 900,
+          "azimut": -2,
+          "elevacion": 78,
+          "t": 47.3333
+        },
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 80,
+          "para": true,
+          "t": 48.7
+        },
+        {
+          "mira": [
+            -90.5,
+            15.7
+          ],
+          "dist_km": 960,
+          "azimut": -4,
+          "elevacion": 78,
+          "t": 57.1333
+        },
+        {
+          "mira": [
+            -91.2,
+            15.3
+          ],
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 72,
+          "para": true,
+          "t": 59.6333
+        },
+        {
+          "mira": [
+            -91.5,
+            15.2
+          ],
+          "dist_km": 435,
+          "azimut": 10,
+          "elevacion": 62,
+          "t": 66.9
+        },
+        {
+          "mira": [
+            -91.6,
+            15.0
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 62,
+          "para": true,
+          "t": 71.4
+        },
+        {
+          "mira": [
+            -91.6,
+            15.0
+          ],
+          "dist_km": 460,
+          "azimut": -6,
+          "elevacion": 64,
+          "t": 78.7333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt12",
+            "gt09"
+          ],
+          "orden": "juntos",
+          "sfx": "whoosh"
+        },
+        {
+          "t": 0.0,
+          "dur": 1.6,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "unidades": [
+            "gt13",
+            "gt12",
+            "gt09"
+          ],
+          "km": 8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dur": 1.0,
+          "t": 3.8333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt13"
+          ],
+          "sfx": "tic",
+          "t": 8.7333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dur": 2.4,
+          "orden": "juntos",
+          "t": 16.0667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "neutro",
+          "dur": 1.0,
+          "t": 19.7333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03"
+          ],
+          "sfx": "tic",
+          "t": 24.1
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01"
+          ],
+          "t": 27.8333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05"
+          ],
+          "t": 31.4333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16"
+          ],
+          "t": 34.8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19"
+          ],
+          "t": 35.9
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18"
+          ],
+          "t": 36.5667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04"
+          ],
+          "t": 38.1667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06"
+          ],
+          "t": 39.0333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt03",
+            "gt04",
+            "gt16"
+          ],
+          "sfx": "whoosh",
+          "t": 40.4667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06"
+          ],
+          "t": 48.1
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.6,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11"
+          ],
+          "orden": "peor-al-final",
+          "t": 48.7
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21"
+          ],
+          "sfx": "tic",
+          "t": 51.1
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20"
+          ],
+          "t": 52.9333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20",
+            "gt15"
+          ],
+          "t": 53.6667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20",
+            "gt15",
+            "gt09"
+          ],
+          "t": 55.5667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20",
+            "gt15",
+            "gt09",
+            "gt17"
+          ],
+          "t": 56.6667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20",
+            "gt15",
+            "gt09",
+            "gt17",
+            "gt14"
+          ],
+          "t": 58.7667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20",
+            "gt15",
+            "gt09",
+            "gt17",
+            "gt14",
+            "gt12"
+          ],
+          "t": 62.3
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20",
+            "gt15",
+            "gt09",
+            "gt17",
+            "gt14",
+            "gt12",
+            "gt13"
+          ],
+          "t": 65.9333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dur": 1.4,
+          "peores": 1,
+          "km": 10,
+          "sfx": "grave",
+          "t": 67.0667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dur": 0.8,
+          "t": 69.7333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt13",
+            "gt12",
+            "gt09"
+          ],
+          "sfx": "whoosh",
+          "t": 71.4
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dur": 1.2,
+          "unidades": [
+            "gt13",
+            "gt12",
+            "gt09"
+          ],
+          "km": 8,
+          "t": 75.4333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "alto": 40,
+          "t": 23.8667,
+          "hasta": 29.8667
+        },
+        {
+          "lugar": "mapa.gt01",
+          "texto": "Guatemala",
+          "alto": 190,
+          "t": 27.5667,
+          "hasta": 32.4333
+        },
+        {
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "alto": 40,
+          "t": 31.1667,
+          "hasta": 33.8667
+        },
+        {
+          "lugar": "mapa.gt19",
+          "texto": "Zacapa",
+          "sub": "237.9",
+          "alto": 40,
+          "t": 35.6333,
+          "hasta": 37.4333
+        },
+        {
+          "lugar": "mapa.gt04",
+          "texto": "Chimaltenango",
+          "sub": "252.8",
+          "alto": 40,
+          "t": 37.9,
+          "hasta": 39.7
+        },
+        {
+          "lugar": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "alto": 230,
+          "t": 42.6667,
+          "hasta": 48.1
+        },
+        {
+          "lugar": "mapa.gt04",
+          "texto": "Chimaltenango",
+          "alto": 80,
+          "t": 43.5667,
+          "hasta": 48.1
+        },
+        {
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "alto": 200,
+          "t": 44.5333,
+          "hasta": 48.1
+        },
+        {
+          "lugar": "mapa.gt21",
+          "texto": "Jalapa",
+          "sub": "381.2",
+          "alto": 40,
+          "t": 50.8667,
+          "hasta": 52.6667
+        },
+        {
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "sub": "416.3",
+          "alto": 190,
+          "t": 52.6667,
+          "hasta": 54.4667
+        },
+        {
+          "lugar": "mapa.gt09",
+          "texto": "Quetzaltenango",
+          "sub": "482.1",
+          "alto": 40,
+          "t": 55.3333,
+          "hasta": 57.1333
+        },
+        {
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "alto": 40,
+          "t": 58.5333,
+          "hasta": 63.4
+        },
+        {
+          "lugar": "mapa.gt12",
+          "texto": "San Marcos",
+          "alto": 40,
+          "t": 62.0333,
+          "hasta": 67.3
+        },
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 120,
+          "t": 65.6667,
+          "hasta": 69.5
+        },
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 120,
+          "t": 72.0667,
+          "hasta": 79.1
+        },
+        {
+          "lugar": "mapa.gt12",
+          "texto": "San Marcos",
+          "alto": 40,
+          "t": 73.5667,
+          "hasta": 79.1
+        },
+        {
+          "lugar": "mapa.gt09",
+          "texto": "Quetzaltenango",
+          "alto": 40,
+          "t": 74.2667,
+          "hasta": 79.1
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "mapa.gt13"
+          ],
+          "radio_m": 40000,
+          "periodo_s": 1.4,
+          "anillos": 2,
+          "t": 8.5,
+          "hasta": 13.5333
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "sub": "226.3",
+          "t": 34.5667,
+          "hasta": 40.4667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal",
+          "sub": "251.1",
+          "t": 36.3,
+          "hasta": 40.4667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt06",
+          "texto": "Santa Rosa",
+          "sub": "256.2",
+          "t": 38.8,
+          "hasta": 40.7
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "mapa.gt21"
+          ],
+          "radio_m": 30000,
+          "periodo_s": 1.4,
+          "anillos": 2,
+          "t": 50.8667,
+          "hasta": 53.2667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt15",
+          "texto": "Baja Verapaz",
+          "sub": "462.2",
+          "t": 53.4,
+          "hasta": 57.9667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt17",
+          "texto": "Petén",
+          "sub": "525.5",
+          "t": 56.4333,
+          "hasta": 58.2333
+        }
+      ]
+    },
+    {
+      "id": "aldea-2",
+      "mundo": "aldea",
+      "desde": 79.5,
+      "hasta": 92.8667,
+      "camara": [
+        {
+          "mira": "ladera.parcela",
+          "dist_m": 130,
+          "azimut": -10,
+          "elevacion": 34,
+          "t": 79.5
+        },
+        {
+          "mira": "ladera.parcela",
+          "dist_m": 50,
+          "azimut": 0,
+          "elevacion": 32,
+          "para": true,
+          "t": 81.4
+        },
+        {
+          "mira": "ladera.patio",
+          "dist_m": 106,
+          "azimut": 12,
+          "elevacion": 30,
+          "t": 85.1333
+        },
+        {
+          "mira": {
+            "actor": "campesina"
+          },
+          "dist_m": 40,
+          "azimut": -20,
+          "elevacion": 16,
+          "mira_lev_m": 1.2,
+          "t": 87.3333
+        },
+        {
+          "mira": {
+            "actor": "campesina"
+          },
+          "dist_m": 40,
+          "azimut": 24,
+          "elevacion": 22,
+          "mira_lev_m": 1.2,
+          "t": 92.0667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mover",
+          "actor": "campesina",
+          "a": "ladera.vereda",
+          "dur": 5.533,
+          "t": 87.3333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ladera.parcela",
+          "texto": "Esquema · una aldea de ladera",
+          "alto": 30,
+          "t": 79.9,
+          "hasta": 82.5
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": {
+            "actor": "campesina"
+          },
+          "radio_m": 7,
+          "fuerza": 0.45,
+          "t": 88.7667,
+          "hasta": 92.4667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "mapa-3",
+      "mundo": "mapa",
+      "desde": 92.8667,
+      "hasta": 104.6667,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 82,
+          "t": 92.8667
+        },
+        {
+          "mira": "mapa.gt13",
+          "dist_km": 560,
+          "azimut": 6,
+          "elevacion": 68,
+          "t": 101.5333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt13"
+          ],
+          "sfx": "grave",
+          "t": 92.8667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dur": 1.2,
+          "unidades": [
+            "gt13"
+          ],
+          "km": 10,
+          "t": 98.1333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 40,
+          "t": 93.3,
+          "hasta": 104.6667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

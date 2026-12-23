@@ -1,0 +1,214 @@
+{
+  "id": "express-estado-de-sitio-escuintla-san-marcos",
+  "slug": "estado-de-sitio-escuintla-san-marcos",
+  "hilo": "sesiones/express-estado-de-sitio-escuintla-san-marcos/base",
+  "paleta": "cielo",
+  "duracion": "express_historia",
+  "duracion_s": 52.2,
+  "n_escenas": 5,
+  "musica": "corrupcion-poder",
+  "voz": {
+    "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+    "nombre": "El Faraon 4",
+    "modelo": "eleven_multilingual_v2",
+    "idioma": "es"
+  },
+  "velocidad": 1.1,
+  "creditos_voz": 768,
+  "contexto_superior": "Estado de sitio · 14 dic 2026",
+  "gancho": {
+    "familia": "lugar",
+    "visual": "foto",
+    "pantalla": "Estado de sitio crece",
+    "linea": "Llega a Escuintla y San Marcos"
+  },
+  "ganchos": {
+    "elegido": null,
+    "segundo": null,
+    "candidatos": [
+      {
+        "id": "g1",
+        "familia": "lugar",
+        "visual": "foto",
+        "pantalla": "Estado de sitio crece"
+      },
+      {
+        "id": "g2",
+        "familia": "contraste",
+        "visual": "foto",
+        "pantalla": "Estado de sitio sigue"
+      },
+      {
+        "id": "g3",
+        "familia": "resultado",
+        "visual": "foto",
+        "pantalla": "Estado de sitio: 168"
+      },
+      {
+        "id": "g4",
+        "familia": "pregunta",
+        "visual": "foto",
+        "pantalla": "¿Hasta cuándo el sitio?"
+      },
+      {
+        "id": "g5",
+        "familia": "tu",
+        "visual": "foto",
+        "pantalla": "Escuintla, en sitio"
+      }
+    ],
+    "puntajes": null,
+    "version_b": false
+  },
+  "promesa": null,
+  "bisagra": null,
+  "critica": {
+    "veredicto": "corregir",
+    "vuelta": 1,
+    "puntajes": {
+      "gancho": 4,
+      "bucle": null,
+      "ritmo": null,
+      "flujo": 3,
+      "escala_humana": null,
+      "pago": null,
+      "cierre": 3
+    }
+  },
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "tuit": null,
+      "plantilla": "gancho",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "Estado de sitio crece",
+        "linea": "Llega a Escuintla y San Marcos"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "El estado de sitio en Guatemala llega a Escuintla y a dos municipios de San Marcos.",
+      "voz": "El estado de sitio en Guatemala llega a Escuintla y a dos municipios de San Marcos.",
+      "dur": 5.516
+    },
+    {
+      "n": 2,
+      "tipo": "golpe",
+      "tuit": null,
+      "plantilla": "golpe",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "30 días más",
+        "linea": "Sigue en Zacapa e Izabal"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Sigue en Zacapa e Izabal y suma Ixchiguán y Tajumulco. Hasta la una y veintiocho de la tarde, el comunicado dice que la nueva etapa dura 30 días.",
+      "voz": "Sigue en Zacapa e Izabal y suma Ixchiguán y Tajumulco. Hasta la una y veintiocho de la tarde, el comunicado dice que la nueva etapa dura treinta días.",
+      "dur": 10.582
+    },
+    {
+      "n": 3,
+      "tipo": "golpe",
+      "tuit": null,
+      "plantilla": "golpe",
+      "enlace": "pero",
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "Qué permite",
+        "linea": "Restringe circulación, reuniones y manifestaciones"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Permite restringir la circulación, las reuniones y las manifestaciones. Pero el Gobierno aclaró que no suspende partidos ni afecta derechos electorales, y las ferias siguen.",
+      "voz": "Permite restringir la circulación, las reuniones y las manifestaciones. Pero el Gobierno aclaró que no suspende partidos ni afecta derechos electorales, y las ferias siguen.",
+      "dur": 10.84
+    },
+    {
+      "n": 4,
+      "tipo": "golpe",
+      "tuit": null,
+      "plantilla": "golpe",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "168 capturas",
+        "linea": "Zacapa e Izabal, desde noviembre"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "En Zacapa e Izabal rige desde noviembre: el Congreso lo ratificó con 148 votos y hubo 168 capturas hasta el 8 de diciembre.",
+      "voz": "En Zacapa e Izabal rige desde noviembre: el Congreso lo ratificó con ciento cuarenta y ocho votos y hubo ciento sesenta y ocho capturas hasta el ocho de diciembre.",
+      "dur": 10.607
+    },
+    {
+      "n": 5,
+      "tipo": "golpe",
+      "tuit": null,
+      "plantilla": "golpe",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "Pleno, el jueves",
+        "linea": "El pleno se reuniría a ratificarlo"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Según el diputado Gerson Barragán, la Comisión Permanente convocará al pleno el jueves para ratificar la ampliación.",
+      "voz": "Según el diputado Gerson Barragán, la Comisión Permanente convocará al pleno el jueves para ratificar la ampliación.",
+      "dur": 7.207
+    },
+    {
+      "n": 6,
+      "tipo": "cierre",
+      "tuit": null,
+      "plantilla": "cierre",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": null,
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Vecinos de cinco territorios quedan en estado de sitio: pueden limitarles circular.",
+      "voz": "Vecinos de cinco territorios quedan en estado de sitio: pueden limitarles circular.",
+      "dur": 8.382
+    }
+  ],
+  "cierre": {
+    "texto": "Vecinos de cinco territorios quedan en estado de sitio: pueden limitarles circular.",
+    "final": "Vecinos de cinco territorios quedan en estado de sitio: pueden limitarles circular.",
+    "resumen": [],
+    "tipo": "remate",
+    "forma": "consecuencia",
+    "consecuencia": {
+      "mecanismo": "quien",
+      "quien": "vecinos",
+      "verbo": "quedan"
+    }
+  },
+  "caption": {
+    "tiktok": "El estado de sitio sigue en Zacapa e Izabal y llega a Escuintla, Ixchiguán y Tajumulco: 30 días más, según el Ejecutivo. Datos a las 13:28. #Guatemala #EstadoDeSitio #Escuintla #SanMarcos",
+    "instagram": "El Gobierno prorrogó el estado de sitio en Zacapa e Izabal y lo extendió a Escuintla y a Ixchiguán y Tajumulco, en San Marcos. La nueva etapa dura 30 días y el Congreso tendría que ratificarla. Datos a las 13:28. #Guatemala #EstadoDeSitio #Escuintla #SanMarcos",
+    "facebook": "El estado de sitio se prorroga en Zacapa e Izabal y se amplía a Escuintla, Ixchiguán y Tajumulco. Qué permite, qué no suspende y cuándo lo votaría el Congreso. Datos a las 13:28. #Guatemala #EstadoDeSitio",
+    "shorts": "Estado de sitio llega a Escuintla y San Marcos\nEl Gobierno lo prorroga en Zacapa e Izabal y lo amplía por 30 días. Datos a las 13:28. #Guatemala #EstadoDeSitio #Shorts"
+  },
+  "tipo": "express_historia",
+  "modo": "express",
+  "fecha": "2026-12-14",
+  "tema": "el estado de sitio se prorroga en Zacapa e Izabal y se extiende a Escuintla, Ixchiguán y Tajumulco",
+  "aviso": "Preliminar · datos a las 13:28",
+  "fixture": false,
+  "evento": {
+    "tipo": "politica",
+    "que": "El Ejecutivo anunció que prorroga 30 días el estado de sitio en Zacapa e Izabal y que lo extiende a Escuintla y a Ixchiguán y Tajumulco, en San Marcos",
+    "cuando": "2026-12-14T13:28",
+    "donde": {
+      "nombre": "Escuintla",
+      "depto": "Escuintla"
+    },
+    "corte": "2026-12-14T13:28",
+    "minutos": 47
+  }
+}

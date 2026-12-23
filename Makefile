@@ -7,7 +7,7 @@ PALETAS ?= cielo
 ESTILO ?= noche
 PALETA ?= cielo
 
-.PHONY: help nuevo render visual catalogo validate tabla pdf ensamblar limpiar test doctor costo contacto digesto fuentes ideas calendario informe informe-ejemplo informe-catalogo informe-fixture verificacion auditoria-rehacer podar podar-intermedios video-fixture video-fixture-4x5 historia-fixture explica-fixture sabias-fixture congreso-fixture express-historia-fixture carrusel-fixture departamento-fixture analisis-fixture agenda-fixture serie-fixture serie-explica-fixture youtube-fixture video-fixture-mesa video-fixture-maqueta video3d-fixture relieve-fixture express-fixture regresion-3d regresion-3d-base musica whisper iconos
+.PHONY: help nuevo render visual catalogo validate tabla pdf ensamblar limpiar test doctor costo contacto digesto fuentes ideas calendario informe informe-ejemplo informe-catalogo informe-fixture verificacion auditoria-rehacer podar podar-intermedios video-fixture video-fixture-4x5 historia-fixture explica-fixture sabias-fixture congreso-fixture express-historia-fixture carrusel-fixture departamento-fixture analisis-fixture agenda-fixture serie-fixture serie-explica-fixture youtube-fixture video-fixture-mesa video-fixture-maqueta video3d-fixture relieve-fixture express-fixture regresion-3d regresion-3d-base musica whisper iconos cotizacion comprados-fixture
 
 help:
 	@echo "make nuevo T=<plantilla> OUT=<ruta.html> [PALETA=cielo]  ensambla una tarjeta (base + plantilla)"
@@ -28,6 +28,8 @@ help:
 	@echo "make calendario [DIAS=30]                                calendario editorial (ideas/calendario.json): próximas ocasiones para /fecha"
 	@echo "make informe DIR=<carpeta con informe.json> [PAL=x]    informe de investigación: gates I1-I6, PDF Letter y checks P1-P5 (salida en DIR/salida)"
 	@echo "make informe-ejemplo                                     construye investigacion/ejemplos/dengue-2026 (21 páginas)"
+	@echo "make cotizacion P=<proyecto> [EXTRA=id] [URGENTE=1]       videos-comprados/: cotización en PDF de un video 3D por encargo (comprados.py cotizar)"
+	@echo "make comprados-fixture                                   pruebas de videos-comprados/ (precio, ciclo de fases, PDF P1-P5)"
 	@echo "make informe-catalogo [PAL=x]                            genera y renderiza investigacion/ejemplos/catalogo (todos los G.* en papel, panel y media página; PNG por página)"
 	@echo "make informe-fixture                                     informe de prueba (8 páginas) sobre sesiones/_fixture/salida, sin agentes (requiere el fixture ensamblado)"
 	@echo "make video-fixture [FPS=10]                              /video de prueba sin créditos (voz falsa) sobre sesiones/_fixture/salida → sesiones/_fixture_video/salida"
@@ -167,6 +169,14 @@ auditoria-rehacer:
 
 informe-ejemplo:
 	python3 scripts/informe.py investigacion/ejemplos/dengue-2026 --check
+
+# videos-comprados/: videos 3D por encargo (scripts/comprados.py; guía en videos-comprados/README.md)
+cotizacion:
+	@test -n "$(P)" || (echo "uso: make cotizacion P=<proyecto> [EXTRA=id] [URGENTE=1]" && exit 2)
+	python3 scripts/comprados.py cotizar $(P) $(if $(EXTRA),--extra $(EXTRA),) $(if $(URGENTE),--urgente,)
+
+comprados-fixture:
+	python3 scripts/pruebas/comprados.py
 
 informe-fixture:
 	python3 scripts/informe.py sesiones/_fixture --check --salida sesiones/_fixture/informe --png sesiones/_fixture/informe/png

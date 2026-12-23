@@ -91,6 +91,27 @@ def main():
     ok(all(all(0 <= i < len(r5["unidades"]) for i in a["lados"]) for a in r5["arcos"]), "oficio 5: los lados son índices de unidad")
     ok(r5["unidades"][0]["anillos"] != crudo, "oficio 5: los anillos llegan suavizados")
 
+    # ---- oficio 6 (usuario, 2026-12-16): lo marcado antes de pintar va a color ----
+    p["inicio"] = "neutro"
+    r5n, r6 = resolver(5), resolver(6)
+    ok("marca_pinta" not in r5n and r6.get("marca_pinta") is True, "oficio 6: la pieza lleva `marca_pinta` (con 5, no)")
+    peor = min(r6["unidades"], key=lambda u: u["puesto"])
+    otro = max(r6["unidades"], key=lambda u: u["puesto"])
+    xy = {u["id"]: (u["rx"], u["ry"]) for u in r6["unidades"]}
+    cols = {"fondo": (0.01, 0.01, 0.02), "acento": (0.9, 0.3, 0.05), "secundario": (0.8, 0.78, 0.7)}
+    en, _ = MD.gradiente5(cols["fondo"], cols["acento"])
+    gris = tuple(f + (c - f) * 0.2 for f, c in zip(cols["fondo"], cols["secundario"]))
+    dist = lambda a, b: sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5   # noqa: E731
+    for acc in ("levantar", "encender"):
+        ev = [{"tipo": "mapear", "pieza": "mapa", "accion": acc, "t": 0, "dur": 1, "km": 8, "unidades": [peor["id"]]}]
+        c6 = MD.tono(dict(r6, id="mapa"), ev, 1.5, cols, *xy[peor["id"]])
+        c5 = MD.tono(dict(r5n, id="mapa"), ev, 1.5, cols, *xy[peor["id"]])
+        c_otro = MD.tono(dict(r6, id="mapa"), ev, 1.5, cols, *xy[otro["id"]])
+        ok(c6 and dist(c6[0], en(peor["t"])) < dist(c6[0], gris) and dist(c6[0], gris) > 0.3, "oficio 6: %s del peor antes de pintar lo deja en su color: %r" % (acc, c6))
+        ok(c5 and c5[0] != c6[0], "oficio 5: %s antes de pintar lo deja en gris (los entregados no cambian)" % acc)
+        ok(c_otro and c_otro == MD.tono(dict(r5n, id="mapa"), ev, 1.5, cols, *xy[otro["id"]]), "oficio 6: %s no pinta a los que no nombra" % acc)
+    p["inicio"] = "pintado"
+
     # ---- gradiente (espejo de gradiente5 en mapadato.js, evaluado con node sobre el mismo archivo) ----
     tokens = json.load(open(os.path.join(RAIZ, "design", "tokens.json")))
     est = json.load(open(os.path.join(RAIZ, "design", "sets3d", "estilos.json")))["estilos"]
@@ -131,6 +152,8 @@ def main():
     ok(M3.OFICIO_MAX >= 5, "OFICIO_MAX llega a 5")
     import video3d as V3
     ok(V3.OFICIOS_DESDE.get(5) == "2026-12-13", "video3d.OFICIOS_DESDE[5] es 2026-12-13")
+    ok(M3.OFICIO_MAX >= MD.OFICIO_MARCA and V3.OFICIOS_DESDE.get(MD.OFICIO_MARCA) == "2026-12-16", "oficio 6 (lo marcado a color) desde 2026-12-16")
+    ok("p.marca_pinta && !s.pint" in v5, "mapadato.js pinta lo marcado antes de pintar solo con `marca_pinta`")
 
     print("maqueta_mapadato_oficio: %s" % ("OK" if not F else "%d fallas" % len(F)))
     return 1 if F else 0

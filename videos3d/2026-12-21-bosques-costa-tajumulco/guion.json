@@ -1,0 +1,2400 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "corte",
+      "texto": "¿Por qué Guatemala tiene tantos bosques distintos en tan poco espacio?",
+      "titular": {
+        "kicker": "DEL MAR A LA CUMBRE",
+        "texto": "¿Por qué tantos bosques en tan poco espacio?",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": "pisos.cafetal",
+          "azimut": 0,
+          "elevacion": 22,
+          "dist_m": 5000,
+          "fov": 60
+        },
+        {
+          "al": "fin",
+          "mira": "pisos.nuboso",
+          "azimut": 8,
+          "elevacion": 24,
+          "dist_m": 4600,
+          "fov": 60
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "pisos",
+          "nombre": "encender",
+          "de": 0,
+          "a": 0.6,
+          "sfx": "riser"
+        },
+        {
+          "t": 0,
+          "dur": 1.2,
+          "tipo": "resaltar",
+          "pieza": "pisos"
+        }
+      ],
+      "hechos": [
+        "pisos-h01"
+      ],
+      "portada_encuadre": {
+        "acercar": 0.7
+      }
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "corte",
+      "texto": "Del mar a la cumbre del Tajumulco hay unos 83 kilómetros, pero en ese tramo el suelo sube más de 4,200 metros.",
+      "camara": [
+        {
+          "dice": "hay unos 83 kilómetros",
+          "mira": [
+            -862.8,
+            0.0
+          ],
+          "dist_m": 4370,
+          "azimut": -10,
+          "elevacion": 20,
+          "fov": 60
+        },
+        {
+          "al": "fin",
+          "mira": "pisos.pinar",
+          "azimut": 8,
+          "elevacion": 22,
+          "dist_m": 4600,
+          "fov": 60
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Del mar a la cumbre",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "pisos",
+          "nombre": "encender",
+          "de": 0.6,
+          "a": 1
+        },
+        {
+          "dice": "la cumbre del Tajumulco",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "pisos",
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [],
+      "cifras": [
+        {
+          "dice": "83 kilómetros",
+          "valor": "83 km",
+          "rotulo": "en línea recta (estimación)",
+          "cifra": "geo-c02",
+          "fuente": "Cálculo con coordenadas de Champerico y la cumbre",
+          "hasta_dice": "más de 4,200 metros"
+        },
+        {
+          "dice": "más de 4,200 metros",
+          "valor": "+4,200 m",
+          "rotulo": "de altura en la cumbre",
+          "cifra": "faltantes-c01",
+          "dura": 2.6
+        }
+      ],
+      "hechos": [
+        "geo-h03"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "donde",
+      "transicion": "corte",
+      "texto": "Esa ladera va de Champerico, en Retalhuleu, hasta el volcán Tajumulco, en San Marcos.",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "Retalhuleu",
+          "para": true,
+          "mira": [
+            -91.7,
+            14.75
+          ],
+          "dist_km": 450,
+          "azimut": 0,
+          "elevacion": 70
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.85,
+            14.7
+          ],
+          "dist_km": 240,
+          "azimut": 0,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Retalhuleu",
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt11"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "dice": "San Marcos",
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt11",
+            "gt12"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Champerico",
+          "lugar": "champerico",
+          "texto": "Champerico",
+          "sub": "Retalhuleu"
+        },
+        {
+          "dice": "el volcán Tajumulco",
+          "lugar": "tajumulco",
+          "texto": "Tajumulco",
+          "sub": "San Marcos",
+          "alto": 20
+        }
+      ],
+      "hechos": [
+        "geo-h03"
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "manglar",
+      "transicion": "fundido",
+      "fundido_s": 0.5,
+      "texto": "Abajo, donde sube y baja la marea, crece el manglar, con el mangle rojo de cara al agua.",
+      "camara": [
+        {
+          "mira": "manglar.borde",
+          "azimut": 0,
+          "elevacion": 26,
+          "dist_m": 120
+        },
+        {
+          "dice": "el mangle rojo",
+          "mira": "manglar.raices",
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 23,
+          "para": true
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "manglar.borde",
+          "texto": "Manglar",
+          "sub": "A nivel del mar",
+          "dura": 2.4
+        },
+        {
+          "dice": "el mangle rojo",
+          "lugar": "manglar.raices",
+          "texto": "Mangle rojo",
+          "alto": 190
+        }
+      ],
+      "hechos": [
+        "pisos-h08",
+        "pisos-h09"
+      ],
+      "anotaciones": [
+        {
+          "dice": "el mangle rojo",
+          "tipo": "foco",
+          "sobre": "manglar.raices",
+          "radio_m": 14
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "manglar",
+      "texto": "Ahí el promedio va de 25 a 30 grados a la sombra, el calor de la costa.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "manglar.aldea",
+          "azimut": 160,
+          "elevacion": 22,
+          "dist_m": 70
+        }
+      ],
+      "eventos": [],
+      "cifras": [
+        {
+          "dice": "de 25 a 30 grados",
+          "valor": "25–30 °C",
+          "rotulo": "de temperatura media en la costa, a la sombra",
+          "cifra": "pisos-c15",
+          "fuente": "FAO (1996)",
+          "dura": 4.6
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "seco",
+      "transicion": "corte",
+      "texto": "Junto al manglar quedan parches de bosque seco, de árboles bajos que pierden las hojas en la época seca.",
+      "camara": [
+        {
+          "mira": "seco.potrero",
+          "azimut": 0,
+          "elevacion": 18,
+          "dist_m": 80
+        },
+        {
+          "dice": "pierden las hojas",
+          "mira": [
+            0.0,
+            -11.7
+          ],
+          "dist_m": 47,
+          "azimut": 30,
+          "elevacion": 12
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "pierden las hojas",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "seco",
+          "nombre": "racha",
+          "de": 0,
+          "a": 1,
+          "sfx": "hojas"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "seco.arbol",
+          "texto": "Bosque seco",
+          "sub": "Junto al manglar"
+        }
+      ],
+      "hechos": [
+        "visual-seco-h01",
+        "visual-seco-h04",
+        "visual-seco-h02"
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "cafetal",
+      "transicion": "fundido",
+      "fundido_s": 0.5,
+      "texto": "Más arriba, la ladera es de café, un cultivo y no un bosque: en esta costa, el Catuaí se da de {600:m} a 1,370 metros de altura.",
+      "camara": [
+        {
+          "mira": "ladera",
+          "azimut": 320,
+          "elevacion": 30,
+          "dist_m": 80
+        },
+        {
+          "mira": {
+            "actor": "recolectora"
+          },
+          "azimut": 320,
+          "elevacion": 12,
+          "dist_m": 18.0,
+          "mira_lev_m": 0.8,
+          "dice": "el Catuaí"
+        },
+        {
+          "dice": "metros de altura",
+          "al": "fin",
+          "mira": {
+            "actor": "recolectora"
+          },
+          "dist_m": 24,
+          "azimut": 335,
+          "elevacion": 14,
+          "mira_lev_m": 0.9
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el Catuaí",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "cafetal",
+          "sfx": "lampara"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ladera",
+          "texto": "Cafetal",
+          "sub": "Un cultivo bajo sombra",
+          "hasta_dice": "un cultivo"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "de {600:m} a 1,370 metros",
+          "valor": "600–1,370 m",
+          "rotulo": "de altura del café Catuaí en la costa sur",
+          "cifra": "pisos-c19",
+          "fuente": "Anacafé",
+          "dura": 4.6
+        }
+      ],
+      "hechos": [
+        "pisos-h17",
+        "pisos-h18"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "nuboso",
+      "transicion": "corte",
+      "texto": "Después, la montaña se mete en las nubes y aparece el bosque nuboso: musgo, orquídeas y helechos gigantes.",
+      "camara": [
+        {
+          "mira": [
+            28,
+            10
+          ],
+          "azimut": 80,
+          "elevacion": 18,
+          "dist_m": 46,
+          "mira_lev_m": 6
+        },
+        {
+          "dice": "musgo",
+          "mira": [
+            29,
+            10.5
+          ],
+          "azimut": 84,
+          "elevacion": 15,
+          "dist_m": 40,
+          "mira_lev_m": 5
+        },
+        {
+          "dice": "helechos gigantes",
+          "mira": [
+            28.5,
+            13.5
+          ],
+          "azimut": 90,
+          "elevacion": 9,
+          "dist_m": 30,
+          "para": true,
+          "mira_lev_m": 3.8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "dosel",
+          "texto": "Bosque nuboso",
+          "sub": "Dentro de la nube",
+          "hasta_dice": "nuboso",
+          "dice": "las nubes",
+          "alto": 230
+        },
+        {
+          "texto": "Musgo y orquídeas",
+          "sub": "Sobre las ramas",
+          "lugar": "epifitas",
+          "dice": "musgo, orquídeas",
+          "alto": 110,
+          "dura": 2.6
+        }
+      ],
+      "hechos": [
+        "visual-nuboso-h01",
+        "visual-nuboso-h02",
+        "visual-nuboso-h03",
+        "visual-nuboso-h05"
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "dice": "helechos gigantes",
+          "cada_s": 0.7,
+          "de": [
+            {
+              "en": "helechos",
+              "texto": "Helechos gigantes",
+              "hacia": "arriba-izq"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "nuboso",
+      "texto": "Cubre apenas el 5 % del país y vive de la neblina que atrapan sus hojas.",
+      "camara": [
+        {
+          "dice": "Cubre apenas",
+          "mira": "epifitas",
+          "azimut": 100,
+          "elevacion": 16,
+          "dist_m": 22,
+          "mira_lev_m": 10
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "el 5 % del país",
+          "valor": "5 %",
+          "rotulo": "del país es bosque nuboso",
+          "cifra": "pisos-c25",
+          "fuente": "INAB (2021)"
+        }
+      ],
+      "eventos": []
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "pinar",
+      "transicion": "corte",
+      "texto": "Sobre los 3,000 metros crece un bosque mixto con coníferas: el pino de las alturas, el pinabete y el junípero.",
+      "camara": [
+        {
+          "mira": "pinar.pino",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 200
+        },
+        {
+          "dice": "el pino de las alturas",
+          "mira": "pinar.pino",
+          "dist_m": 120,
+          "azimut": 0,
+          "elevacion": 14
+        },
+        {
+          "al": "fin",
+          "mira": "pinar.pinabete",
+          "azimut": 10,
+          "elevacion": 14,
+          "dist_m": 80
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "un bosque mixto",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "pinar",
+          "nombre": "nubes",
+          "de": 0.3,
+          "a": 1,
+          "sfx": "whoosh"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "el pino de las alturas",
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "pinar.pino",
+              "texto": "Pino de altura"
+            },
+            {
+              "en": "pinar.pinabete",
+              "texto": "Pinabete",
+              "hacia": "arriba-der"
+            }
+          ],
+          "cada_s": 1.0
+        },
+        {
+          "dice": "el junípero",
+          "tipo": "foco",
+          "sobre": "pinar.cedro",
+          "radio_m": 10
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Sobre los 3,000 metros",
+          "valor": "3,000 m",
+          "rotulo": "y hasta 4,000 m: bosque mixto con coníferas",
+          "cifra": "clima-c03",
+          "fuente": "Islebe et al. (1994)",
+          "hasta_dice": "el pino de las alturas"
+        }
+      ],
+      "hechos": [
+        "visual-pinar-h01",
+        "visual-pinar-h06"
+      ],
+      "marcas": [
+        {
+          "lugar": "bosque",
+          "texto": "Bosque mixto",
+          "sub": "Con coníferas",
+          "hasta_dice": "un bosque mixto",
+          "alto": 230
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "pinar",
+      "texto": "Porque el país sube muy rápido del mar a sus volcanes, y el aire se enfría unos 6.5 grados por cada kilómetro: cada altura tiene su clima y su bosque.",
+      "camara": [
+        {
+          "dice": "el aire se enfría",
+          "mira": "pinar.pinabete",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 120
+        },
+        {
+          "al": "fin",
+          "mira": "pinar.cumbre",
+          "azimut": 10,
+          "elevacion": 20,
+          "dist_m": 200
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el aire se enfría",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "pinar",
+          "nombre": "viento",
+          "de": 0.4,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "unos 6.5 grados por cada kilómetro",
+          "valor": "6.5 °C",
+          "rotulo": "menos por km de altura (atmósfera estándar)",
+          "cifra": "clima-c13",
+          "fuente": "OACI"
+        }
+      ],
+      "hechos": [
+        "clima-h10",
+        "clima-h13",
+        "pisos-h01",
+        "zonas-h10"
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "corte",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "El mapa oficial cuenta 14 zonas de vida con el método de Holdridge. En una ladera, Guatemala va del calor del mar al frío de la cumbre.",
+      "final": "En una ladera, Guatemala va del calor del mar al frío de la cumbre.",
+      "camara": [
+        {
+          "mira": "pisos.nuboso",
+          "azimut": 8,
+          "elevacion": 24,
+          "dist_m": 4600,
+          "fov": 60
+        },
+        {
+          "dice": "En una ladera",
+          "mira": "pisos.cafetal",
+          "azimut": 4,
+          "elevacion": 21,
+          "dist_m": 4900,
+          "fov": 60
+        },
+        {
+          "al": "fin",
+          "mira": "pisos.cafetal",
+          "azimut": 0,
+          "elevacion": 22,
+          "dist_m": 5000,
+          "fov": 60
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "El mapa oficial",
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "pisos",
+          "nombre": "termica",
+          "de": 0,
+          "a": 0.85,
+          "sfx": "riser"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "pisos.cafetal",
+          "texto": "Del mar a la cumbre",
+          "hasta_dice": "método de Holdridge"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "14 zonas de vida",
+          "valor": "14",
+          "rotulo": "zonas de vida (Holdridge)",
+          "cifra": "zonas-c01",
+          "fuente": "MAGA, mapa de De la Cruz",
+          "dura": 2.2
+        }
+      ],
+      "hechos": [
+        "zonas-h01",
+        "pisos-h01"
+      ],
+      "velo_dice": "En una ladera",
+      "consecuencia": {
+        "mecanismo": "quien",
+        "quien": "Guatemala",
+        "verbo": "va"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "contorno",
+    "razon": "el video es una lámina: la ladera cortada en pisos que se leen como un dibujo de libro, cada franja con su silueta en tinta y su color plano; contorno separa las seis franjas por línea y no solo por tono, y marca que el corte es un esquema frente a las escenas de cerca, que van en dia (sol, sombra y niebla para ver cada bosque como es). No dia como global porque domina los últimos videos y en el corte de lejos sus verdes se funden en una mancha; no plano porque su línea sobre azul borra el color de cada bosque, que es lo que el espectador tiene que distinguir. El mapa va en color: relieve teñido por altura, que es el mismo argumento del video.",
+    "confianza": "alta",
+    "candidatos": [
+      "contorno",
+      "dia"
+    ]
+  },
+  "idea_visual": "La montaña cortada como un pastel: del mar a la cumbre del Tajumulco, seis pisos de vegetación apilados en una sola ladera se encienden uno sobre otro, y el frío que sube con la altura es lo que los separa.",
+  "protagonista": "pisos",
+  "mundos": {
+    "corte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "ninguno",
+      "piezas": [
+        {
+          "id": "pisos",
+          "tipo": "pisosaltitud",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.6,
+          "exageracion": 1,
+          "niebla": 0.7,
+          "encendido": 1,
+          "termica": 0,
+          "aldea": false,
+          "semilla": 1,
+          "pisos": [
+            {
+              "id": "manglar",
+              "desde_m": 0,
+              "hasta_m": 15
+            },
+            {
+              "id": "seco",
+              "desde_m": 5,
+              "hasta_m": 800
+            },
+            {
+              "id": "cafetal",
+              "desde_m": 600,
+              "hasta_m": 1400
+            },
+            {
+              "id": "nuboso",
+              "desde_m": 1200,
+              "hasta_m": 2600
+            },
+            {
+              "id": "pinar",
+              "desde_m": 2400,
+              "hasta_m": 3700
+            },
+            {
+              "id": "cima",
+              "desde_m": 3600,
+              "hasta_m": 4200
+            }
+          ]
+        },
+        {
+          "id": "casa-orilla",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "pisos.manglar",
+          "lado_m": 5,
+          "tamano": 6
+        },
+        {
+          "id": "camion-cafe",
+          "tipo": "actor",
+          "objeto": "camion",
+          "lugar": "pisos.cafetal",
+          "tamano": 6,
+          "lado_m": -5
+        },
+        {
+          "id": "vaca-tierras",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": "pisos.seco",
+          "tamano": 8,
+          "pose": "comer"
+        },
+        {
+          "id": "niebla-nuboso",
+          "tipo": "actor",
+          "objeto": "banconiebla",
+          "lugar": "pisos.nuboso",
+          "tamano": 8,
+          "pose": "cruzar"
+        },
+        {
+          "id": "pino-pinar",
+          "tipo": "actor",
+          "objeto": "pinoaltura",
+          "lugar": "pisos.pinar",
+          "tamano": 8,
+          "pose": "mecer",
+          "lado_m": 4
+        }
+      ],
+      "protagonista": "pisos",
+      "escena": {
+        "que_pasa": "una ladera continua que sube del mar a una cima volcánica; la vegetación cambia por franjas de altitud",
+        "quien": "nadie",
+        "con_que": "nada: es un corte",
+        "se_mueve": "los pisos se encienden de abajo arriba con la voz; la niebla pasa por la franja nubosa; en el cierre la ladera se tiñe de cálido abajo a frío arriba",
+        "sostiene": [
+          {
+            "que": "manglar con mangle rojo hacia el agua",
+            "hecho": "visual-corte-h03"
+          },
+          {
+            "que": "el manglar en la zona de mareas",
+            "hecho": "visual-corte-h04"
+          },
+          {
+            "que": "cafetal en la franja media-baja",
+            "hecho": "visual-corte-h05"
+          },
+          {
+            "que": "franja nubosa con niebla",
+            "hecho": "visual-corte-h06"
+          },
+          {
+            "que": "coníferas arriba",
+            "hecho": "visual-corte-h01"
+          },
+          {
+            "que": "la ladera se tiñe de cálido a frío",
+            "hecho": "visual-corte-h07"
+          },
+          {
+            "que": "tierras cálidas abajo, sin nombrarlas bosque seco",
+            "hecho": "visual-corte-h08"
+          },
+          {
+            "que": "bordes en degradé, esquema no a escala",
+            "hecho": "visual-corte-h09"
+          },
+          {
+            "que": "casa, camión y vaca al margen",
+            "generico": true
+          },
+          {
+            "que": "la cima sin vegetación nombrada",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "es un esquema del mecanismo (la altitud ordena la vegetación); no a escala y sin nombres de lugares en la maqueta"
+      },
+      "notas": "aviso: «Esquema · no a escala». Nombres genéricos en la maqueta; Tajumulco solo en la voz. El piso «seco» se rotula «Tierras cálidas» (visual-corte-h10 y visual-seco-h08 no confirmados: no se afirma un bosque seco continuo en la ladera). Sin rótulos ni números en el 3D. Detalle (C3D23): al margen, una casa al pie de la orilla, una vaca genérica en las tierras cálidas y un camión en el piso del café (visual-cafetal-h04); la gente se ve de cerca en sus mundos propios. Sin aldea de la pieza (aldea:false): las figuras chicas del corte se quitaron porque a esta distancia eran puntos (M3D18).",
+      "tamano_m": 6000
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT11",
+          "tambien": [
+            "GT12"
+          ]
+        }
+      ],
+      "protagonista": "ubicacion",
+      "notas": "momento de mapa ≤ 8 s: país → Retalhuleu (Champerico) → San Marcos (Tajumulco). Sin línea a la cumbre: no hay coordenadas verificadas de la cumbre; el pin de Tajumulco es la cabecera del municipio donde está el volcán (geo-h03)."
+    },
+    "manglar": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-costa",
+      "piezas": [
+        {
+          "id": "manglar",
+          "tipo": "manglarcosta",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "densidad_raices": 0.8,
+          "aldea": true,
+          "redes": true,
+          "pescadores": 4,
+          "vecinos": 3,
+          "cayucos": 0,
+          "lanchas_mar": 2,
+          "marea": 0.5,
+          "oleaje": 0,
+          "boca": true,
+          "personajes": true,
+          "semilla": 3,
+          "lectura": 0.8,
+          "cangrejeros": 2
+        },
+        {
+          "id": "pescador-playa",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "lugar": "manglar.playa",
+          "pose": "cargar",
+          "tamano": 1.4
+        },
+        {
+          "id": "pescador-muelle",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "lugar": "manglar.muelle",
+          "pose": "cuclillas",
+          "tamano": 1.4,
+          "variante": 2
+        },
+        {
+          "id": "cangrejera",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": "manglar.cangrejera",
+          "pose": "cuclillas",
+          "tamano": 1.4
+        },
+        {
+          "id": "perro-aldea",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "manglar.aldea",
+          "pose": "trotar"
+        },
+        {
+          "id": "gallina-aldea",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "manglar.aldea",
+          "pose": "comer",
+          "lado_m": 2
+        }
+      ],
+      "protagonista": "manglar",
+      "escena": {
+        "que_pasa": "la orilla del Pacífico en la zona de mareas: el manglar entre el mar y la tierra, con su estero y la aldea de la barra",
+        "quien": "pescadores y vecinos de la aldea",
+        "con_que": "redes y lanchas pequeñas genéricas",
+        "se_mueve": "la rompiente del mar sube por la playa; dos cangrejeros recogen cangrejo entre las raíces; pescadores y vecinos trabajan en la orilla",
+        "sostiene": [
+          {
+            "que": "mangle rojo con raíces hacia el agua y otros mangles detrás",
+            "hecho": "visual-corte-h03"
+          },
+          {
+            "que": "manglar en la zona de mareas",
+            "hecho": "visual-corte-h04"
+          },
+          {
+            "que": "estero y bocabarra al mar; pescadores artesanales de la aldea",
+            "hecho": "visual-manglar-h03"
+          },
+          {
+            "que": "canal con muros verdes de manglar y lancha pequeña",
+            "hecho": "visual-manglar-h04"
+          },
+          {
+            "que": "redes de pesca artesanal",
+            "hecho": "visual-manglar-h05"
+          },
+          {
+            "que": "el aspecto de las casas de la aldea y de las lanchas",
+            "generico": true
+          },
+          {
+            "que": "dos cangrejeros que recogen cangrejo a mano en el barro, entre las raíces",
+            "hecho": "visual-manglar-h06"
+          },
+          {
+            "que": "perro y gallinas de la aldea",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Sin ola que entre al estero (no verificado) y sin cayucos (las fuentes dicen lancha pequeña). Cangrejeros de la pieza (cangrejeros: 2) y una vecina más en manglar.cangrejera; lectura 0.8 para que las raíces zancudas se lean."
+    },
+    "seco": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "seco",
+          "tipo": "bosqueseco",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 90,
+          "hojas": 0.35,
+          "racha": 0,
+          "camino": true,
+          "ganado": 2,
+          "semilla": 1
+        },
+        {
+          "id": "vaca-potrero",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": "seco.potrero",
+          "pose": "comer"
+        },
+        {
+          "id": "caballo-potrero",
+          "tipo": "actor",
+          "objeto": "caballo",
+          "lugar": "seco.potrero",
+          "pose": "comer",
+          "lado_m": 4
+        },
+        {
+          "id": "perro-camino",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "seco.camino",
+          "pose": "caminar"
+        },
+        {
+          "id": "cerca-lindero",
+          "tipo": "actor",
+          "objeto": "cercacana",
+          "lugar": "seco.lindero",
+          "pose": "cerca"
+        }
+      ],
+      "protagonista": "seco",
+      "escena": {
+        "que_pasa": "un parche de bosque seco de la costa junto al humedal, en la época seca: árboles bajos y dispersos que pierden la hoja",
+        "quien": "nadie",
+        "con_que": "un camino de tierra y un lindero",
+        "se_mueve": "las copas ralas se mecen y una racha tira las últimas hojas; el ganado genérico pasta en el potrero, fuera del bosque",
+        "sostiene": [
+          {
+            "que": "bosque seco como remanente de la costa junto al manglar",
+            "hecho": "visual-seco-h01"
+          },
+          {
+            "que": "humedal costero con bosque seco además de manglar",
+            "hecho": "visual-seco-h04"
+          },
+          {
+            "que": "árboles bajos y dispersos que pierden las hojas en la época seca",
+            "hecho": "visual-seco-h02"
+          },
+          {
+            "que": "la época seca de la estacionalidad",
+            "hecho": "visual-seco-h03"
+          },
+          {
+            "que": "camino, lindero, cerca, vaca, caballo y perro en el potrero",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "No se ubica como piso continuo de la ladera (visual-seco-h08 no confirmado): la voz lo pone junto al manglar."
+    },
+    "cafetal": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-campo",
+      "horizonte": "montanas",
+      "piezas": [
+        {
+          "id": "cafetal",
+          "tipo": "cafetal",
+          "puntos": [
+            [
+              -110,
+              -90
+            ],
+            [
+              110,
+              -90
+            ],
+            [
+              120,
+              100
+            ],
+            [
+              -100,
+              110
+            ]
+          ],
+          "hileras": 14,
+          "pendiente_m": 70,
+          "rumbo": 90,
+          "maduras": 0.8,
+          "sombra": 0.35,
+          "personas": 4,
+          "personajes": true,
+          "semilla": 7,
+          "canastos": 1,
+          "costales": 6,
+          "escala_cereza": 0.4
+        },
+        {
+          "id": "recolectora",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": "fila-baja",
+          "pose": "cosechar"
+        },
+        {
+          "id": "recolector",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "fila-alta",
+          "pose": "cargar"
+        },
+        {
+          "id": "camion-cafe",
+          "tipo": "actor",
+          "objeto": "camion",
+          "lugar": "camino",
+          "rumbo": 90
+        },
+        {
+          "id": "arbol-sombra",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "sombra",
+          "tamano": 1.6
+        }
+      ],
+      "protagonista": "cafetal",
+      "escena": {
+        "que_pasa": "una ladera de café bajo árboles de sombra donde se cosecha a mano la cereza madura",
+        "quien": "recolectores",
+        "con_que": "costales y canastos",
+        "se_mueve": "quienes cosechan cortan la cereza madura mata por mata y la echan al canasto que llevan a la cintura; los costales esperan al pie de las hileras",
+        "sostiene": [
+          {
+            "que": "café bajo árboles de sombra",
+            "hecho": "visual-cafetal-h01"
+          },
+          {
+            "que": "cafetos bajos con cereza roja (Catuaí)",
+            "hecho": "visual-cafetal-h02"
+          },
+          {
+            "que": "cosecha a mano, fruto por fruto",
+            "hecho": "visual-cafetal-h03"
+          },
+          {
+            "que": "costales y canastos",
+            "hecho": "visual-cafetal-h04"
+          },
+          {
+            "que": "zona cafetalera en la bocacosta de San Marcos",
+            "hecho": "visual-cafetal-h07"
+          },
+          {
+            "que": "la especie de los árboles de sombra y la ropa de la gente",
+            "generico": true
+          },
+          {
+            "que": "un vehículo genérico que lleva el café",
+            "hecho": "visual-cafetal-h04"
+          }
+        ]
+      },
+      "lugares": {
+        "ladera": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Cafetal"
+        },
+        "camino": {
+          "x": 0,
+          "y": -115,
+          "nombre": "Camino"
+        },
+        "sombra": {
+          "x": 40,
+          "y": 30,
+          "nombre": "Árbol de sombra"
+        },
+        "fila-baja": {
+          "x": -30,
+          "y": -20,
+          "nombre": "Fila baja"
+        },
+        "fila-alta": {
+          "x": 25,
+          "y": 35,
+          "nombre": "Fila alta"
+        }
+      }
+    },
+    "nuboso": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-selva",
+      "horizonte": "montanas",
+      "piezas": [
+        {
+          "id": "nuboso",
+          "tipo": "bosquenuboso",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 90,
+          "desnivel_m": 40,
+          "niebla": 0.85,
+          "frutos": 0,
+          "semilla": 5
+        },
+        {
+          "id": "arbol-nuboso",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            18,
+            24
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "helecho-1",
+          "tipo": "actor",
+          "objeto": "helechoarborescente",
+          "lugar": [
+            27,
+            17
+          ],
+          "rumbo": 60,
+          "pose": "mecer",
+          "tamano": 1.2
+        },
+        {
+          "id": "helecho-2",
+          "tipo": "actor",
+          "objeto": "helechoarborescente",
+          "lugar": [
+            24,
+            4
+          ],
+          "rumbo": 160,
+          "pose": "mecer",
+          "tamano": 1.1
+        },
+        {
+          "id": "epifitas-1",
+          "tipo": "actor",
+          "objeto": "arbolepifitas",
+          "lugar": [
+            30,
+            10
+          ],
+          "rumbo": 20,
+          "pose": "gotear",
+          "pose_desde": 10.4
+        },
+        {
+          "id": "niebla-nuboso",
+          "tipo": "actor",
+          "objeto": "banconiebla",
+          "lugar": [
+            36,
+            12
+          ],
+          "rumbo": 90,
+          "pose": "cerca",
+          "pose_param": {
+            "periodo": 60,
+            "sobre": 2,
+            "alto": 10
+          },
+          "lev_m": 0,
+          "tamano": 1,
+          "variante": 2
+        }
+      ],
+      "protagonista": "nuboso",
+      "escena": {
+        "que_pasa": "un bosque metido en la nube: la neblina cruza entre las copas y la humedad alimenta musgos, epífitas y helechos",
+        "quien": "nadie",
+        "con_que": "nada",
+        "se_mueve": "los bancos de niebla cruzan entre las copas; el musgo colgante y las frondas se mecen",
+        "sostiene": [
+          {
+            "que": "epífitas, musgos y helechos en ramas y troncos",
+            "hecho": "visual-nuboso-h01"
+          },
+          {
+            "que": "humedad constante por la neblina que intercepta",
+            "hecho": "visual-nuboso-h02"
+          },
+          {
+            "que": "helechos arborescentes",
+            "hecho": "visual-nuboso-h03"
+          },
+          {
+            "que": "las nubes bajan y cubren el bosque",
+            "hecho": "visual-nuboso-h05"
+          },
+          {
+            "que": "las especies de los árboles",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Sin fauna ni gente (no verificado); de día con niebla, genérico; frutos en 0. Detalle: helecho arborescente y árbol con epífitas en primer plano, banco de niebla que cruza. Retoque 2026-12-21 (pedido del usuario): cámara dentro del bosque a la altura de los troncos; árbol con epífitas, dos helechos arborescentes y el banco de niebla agrupados en el claro; el árbol gotea desde «vive de la neblina» (pose_desde 10.4 = segundos del tramo, que arranca en 47.03 s del video: «vive» con la voz real a ≈ 57.43 s).",
+      "lugares": {
+        "bosque": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Bosque nuboso"
+        },
+        "claro": {
+          "x": 22,
+          "y": 14,
+          "nombre": "Claro"
+        },
+        "epifitas": {
+          "x": 30,
+          "y": 10,
+          "nombre": "Árbol con epífitas"
+        },
+        "helechos": {
+          "x": 27,
+          "y": 17,
+          "nombre": "Helechos arborescentes"
+        },
+        "dosel": {
+          "x": 34,
+          "y": 12,
+          "nombre": "Bosque nuboso"
+        }
+      }
+    },
+    "pinar": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-viento",
+      "horizonte": "montanas",
+      "piezas": [
+        {
+          "id": "pinar",
+          "tipo": "pinaraltura",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 220,
+          "pinos": 130,
+          "pinabetes": 30,
+          "cedros": 22,
+          "zacate": 0.4,
+          "cumbre_cerca": 1,
+          "nubes_bajas": 0.6,
+          "viento": 0.4,
+          "semilla": 1
+        },
+        {
+          "id": "pinabete-1",
+          "tipo": "actor",
+          "objeto": "pinabete",
+          "lugar": "pinar.pinabete",
+          "pose": "mecer"
+        },
+        {
+          "id": "pino-1",
+          "tipo": "actor",
+          "objeto": "pinoaltura",
+          "lugar": "pinar.pino",
+          "pose": "mecer"
+        },
+        {
+          "id": "junipero-1",
+          "tipo": "actor",
+          "objeto": "junipero",
+          "lugar": "pinar.cedro",
+          "pose": "mecer"
+        },
+        {
+          "id": "niebla-pinar",
+          "tipo": "actor",
+          "objeto": "banconiebla",
+          "lugar": "pinar.cumbre",
+          "pose": "cruzar"
+        },
+        {
+          "id": "oveja-1",
+          "tipo": "actor",
+          "objeto": "oveja",
+          "pose": "comer",
+          "junto_a": "pinabete-1",
+          "lado_m": 4
+        },
+        {
+          "id": "oveja-2",
+          "tipo": "actor",
+          "objeto": "oveja",
+          "pose": "comer",
+          "rumbo": 120,
+          "junto_a": "pinabete-1",
+          "lado_m": -4
+        },
+        {
+          "id": "oveja-3",
+          "tipo": "actor",
+          "objeto": "oveja",
+          "pose": "caminar",
+          "rumbo": 250,
+          "junto_a": "pinabete-1",
+          "lado_m": 5
+        }
+      ],
+      "protagonista": "pinar",
+      "escena": {
+        "que_pasa": "la ladera alta del volcán: bosque de coníferas con pino de las alturas, pinabete en parches y junípero, con neblina pegada",
+        "quien": "nadie",
+        "con_que": "nada",
+        "se_mueve": "el viento mece los penachos de los pinos; los bancos de nubes cruzan por debajo de la cima; unas ovejas pastan al borde de un parche de pinabetes",
+        "sostiene": [
+          {
+            "que": "bosque mixto de pino, pinabete y junípero de 3,000 a 4,000 m en la Cadena Volcánica",
+            "hecho": "visual-pinar-h01"
+          },
+          {
+            "que": "pinabete en el volcán Tajumulco",
+            "hecho": "visual-pinar-h02"
+          },
+          {
+            "que": "pinabete de copa piramidal",
+            "hecho": "visual-pinar-h03"
+          },
+          {
+            "que": "pino de las alturas de corteza rojiza y copa en penachos",
+            "hecho": "visual-pinar-h05"
+          },
+          {
+            "que": "pinabete más abajo; pino y junípero más arriba",
+            "hecho": "visual-pinar-h06"
+          },
+          {
+            "que": "neblina pegada al pinar",
+            "hecho": "visual-pinar-h08"
+          },
+          {
+            "que": "la cumbre al fondo, sin vegetación nombrada",
+            "generico": true
+          },
+          {
+            "que": "ovejas que pastan al borde del parche de pinabetes",
+            "hecho": "visual-pinar-h09"
+          },
+          {
+            "que": "pinabetes en parches, no en masa continua",
+            "hecho": "visual-pinar-h10"
+          }
+        ]
+      },
+      "notas": "El junípero no se rotula «cedro»; la cima es genérica. Detalle: pinabete, pino de altura y junípero sueltos en primer plano, banco de niebla bajo la cima y ovejas al borde del parche (visual-pinar-h09).",
+      "lugares": {
+        "bosque": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Bosque de coníferas"
+        }
+      }
+    }
+  },
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g1",
+    "familia": "revelacion",
+    "elegido_por": "usuario",
+    "respuesta": {
+      "dato": "clima-c13",
+      "texto": "Porque el país sube muy rápido del mar a sus volcanes, y el aire se enfría unos 6.5 °C por cada kilómetro: cada altura tiene su clima y su bosque.",
+      "pista_en": 2,
+      "pago_en": 11
+    }
+  },
+  "narracion": "¿Por qué Guatemala tiene tantos bosques distintos en tan poco espacio? Del mar a la cumbre del Tajumulco hay unos 83 kilómetros, pero en ese tramo el suelo sube más de 4,200 metros. Esa ladera va de Champerico, en Retalhuleu, hasta el volcán Tajumulco, en San Marcos. Abajo, donde sube y baja la marea, crece el manglar, con el mangle rojo de cara al agua. Ahí el promedio va de 25 a 30 grados a la sombra, el calor de la costa. Junto al manglar quedan parches de bosque seco, de árboles bajos que pierden las hojas en la época seca. Más arriba, la ladera es de café, un cultivo y no un bosque: en esta costa, el Catuaí se da de {600:m} a 1,370 metros de altura. Después, la montaña se mete en las nubes y aparece el bosque nuboso: musgo, orquídeas y helechos gigantes. Cubre apenas el 5 % del país y vive de la neblina que atrapan sus hojas. Sobre los 3,000 metros crece un bosque mixto con coníferas: el pino de las alturas, el pinabete y el junípero. Porque el país sube muy rápido del mar a sus volcanes, y el aire se enfría unos 6.5 grados por cada kilómetro: cada altura tiene su clima y su bosque. El mapa oficial cuenta 14 zonas de vida con el método de Holdridge. En una ladera, Guatemala va del calor del mar al frío de la cumbre.",
+  "segundo_golpe_alt": "¿Cómo caben un manglar y un pinar en una sola ladera?",
+  "no_afirmar": [
+    "bosque seco como piso continuo de la ladera Champerico–Tajumulco (visual-corte-h10, visual-seco-h08 no confirmados): el piso bajo del corte es «tierras cálidas» y el bosque seco se pone junto al manglar",
+    "«páramo», zacatonal o pastizal en la cima; que en la cima no crezca ningún árbol: la cima va sin vegetación nombrada",
+    "que los seis pisos sean seis de las zonas de vida (13 o 14 según la fuente)",
+    "mezclar 11, 13 y 14 zonas: se dice 14, del MAGA",
+    "el año del mapa de De la Cruz (1982–1983 en disputa)",
+    "la caída total de temperatura del mar a la cima (cálculo derivado sin respaldo)",
+    "un total anual de lluvia de la bocacosta",
+    "alturas de los árboles como cifras",
+    "cifras de frontera entre pisos dentro del 3D",
+    "fauna en el corte o en los bosques (quetzal, pavo de cacho)",
+    "coordenadas de la cumbre: no se traza una línea al punto de la cumbre",
+    "el junípero como «cedro»; junípero en el Tajumulco específicamente",
+    "pesca en cayucos y una ola chica que entra al estero y rompe en las raíces",
+    "que el ganado paste dentro del bosque seco; especies del bosque seco de la costa",
+    "la especie de los árboles de sombra del café o un mes concreto de cosecha",
+    "la composición del bosque nuboso de la bocacosta de San Marcos"
+  ],
+  "caption": {
+    "tiktok": "Bosques de Guatemala: del manglar al pinar en unos 83 km en línea recta, mientras el suelo sube más de 4,200 metros. Al subir, el aire se enfría unos 6.5 °C por km (promedio de la atmósfera estándar), y cada altura tiene su bosque. Con el método de Holdridge, el mapa oficial cuenta 14 zonas de vida.\n\nEn una ladera, Guatemala va del calor del mar al frío de la cumbre.\n\n#Guatemala #bosques #Tajumulco #naturaleza",
+    "instagram": "Bosques de Guatemala en una sola ladera: manglar, café, bosque nuboso y coníferas, de Champerico a la cumbre del Tajumulco (unos 83 km en línea recta).\n\nEl porqué: al subir, el aire se enfría unos 6.5 °C por cada km (promedio de la atmósfera estándar). Con el método de Holdridge, el mapa oficial cuenta 14 zonas de vida en el país.\n\nEn una ladera, Guatemala va del calor del mar al frío de la cumbre.\n\n#Guatemala #bosques #Tajumulco #SanMarcos #naturaleza",
+    "facebook": "Bosques de Guatemala: de Champerico, en Retalhuleu, a la cumbre del Tajumulco, en San Marcos, hay unos 83 km en línea recta. En ese tramo se pasa del manglar al café, al bosque nuboso y a las coníferas.\n\nLa razón es la altura: el aire se enfría unos 6.5 °C por cada km que se sube. Con el método de Holdridge, el mapa oficial cuenta 14 zonas de vida en el país.\n\nEn una ladera, Guatemala va del calor del mar al frío de la cumbre.\n\n#Guatemala #bosques #Tajumulco",
+    "shorts": "¿Por qué Guatemala tiene tantos bosques en tan poco espacio?\nDel manglar al pinar en unos 83 km: el aire se enfría unos 6.5 °C por km al subir. El mapa oficial cuenta 14 zonas de vida. En una ladera, Guatemala va del calor del mar al frío de la cumbre.\n#Guatemala #bosques #Shorts"
+  },
+  "palabra_clave": "bosques de Guatemala",
+  "portada_encuadre": {
+    "acercar": 0.7
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-12-21",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": null
+      },
+      "cambios": {
+        "acercar": 0.7
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico 3C11/3C12 (probados)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "manglar.raices",
+        "dist_m": 70,
+        "azimut": 210,
+        "elevacion": 10,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          3.2,
+          1.8
+        ],
+        "dist_m": 23.0,
+        "azimut": 210,
+        "elevacion": 10,
+        "mira_lev_m": 1.1
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico 3C11/3C12 (probados)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "seco.lindero",
+        "dist_m": 32,
+        "azimut": 0,
+        "elevacion": 12
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          -11.7
+        ],
+        "dist_m": 47,
+        "azimut": 30,
+        "elevacion": 12
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico 3C11/3C12 (probados)",
+      "elemento": "marcas:0",
+      "antes": {
+        "lugar": "seco.lindero"
+      },
+      "cambios": {
+        "lugar": "seco.arbol"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico 3C11/3C12 (probados)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "ladera",
+        "dist_m": 45,
+        "azimut": 230,
+        "elevacion": 16,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": {
+          "actor": "recolectora"
+        },
+        "dist_m": 45.0,
+        "azimut": 320,
+        "elevacion": 16,
+        "mira_lev_m": 0.8
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico 3C11/3C12 (probados)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Sobre los 3,000 metros mandan las coníferas: el pino de las alturas, el pinabete y el junípero."
+      },
+      "cambios": {
+        "frase": "Sobre los 3,000 metros crece un bosque mixto con coníferas: el pino de las alturas, el pinabete y el junípero."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico 3C11/3C12 (probados)",
+      "elemento": "marcas:0",
+      "antes": {
+        "texto": "Bosque de coníferas",
+        "sub": "En lo alto del volcán",
+        "hasta_dice": "mandan las coníferas"
+      },
+      "cambios": {
+        "texto": "Bosque mixto",
+        "sub": "Con coníferas",
+        "hasta_dice": "un bosque mixto"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico 3C11/3C12 (probados)",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "a 4,000 m: bosque de coníferas"
+      },
+      "cambios": {
+        "rotulo": "a 4,000 m: bosque mixto con coníferas"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico 3C11/3C12 (probados)",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "mandan las coníferas"
+      },
+      "cambios": {
+        "dice": "un bosque mixto"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 4,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "manglar.estero",
+        "dist_m": 120,
+        "azimut": 340,
+        "elevacion": 28
+      },
+      "cambios": {
+        "mira": "manglar.borde",
+        "dist_m": 120,
+        "azimut": 0,
+        "elevacion": 26
+      },
+      "quita": [],
+      "por": "corrección: acercamiento recto a las raíces (manglarcosta nuevo)"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "elemento": "camara",
+      "por": "corrección: cafetal nuevo (canastos, costales, escala_cereza); cierre a 30 m de mata-1 donde se cosecha",
+      "cambios": {
+        "camara:2": "mata-1 a 30 m",
+        "marcas:0.hasta_dice": "en esta costa"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "quita": [],
+      "por": "3C11 escena 7 (crítico, aprobada por el usuario)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": {
+          "actor": "recolectora"
+        },
+        "dist_m": 45.0,
+        "azimut": 320,
+        "elevacion": 16,
+        "mira_lev_m": 0.8
+      },
+      "cambios": {
+        "mira": {
+          "actor": "recolectora"
+        },
+        "dist_m": 18.0,
+        "azimut": 320,
+        "elevacion": 12,
+        "mira_lev_m": 0.8
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "quita": [],
+      "por": "3C11 escena 7 (crítico, aprobada por el usuario)",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "cafetal.mata-1",
+        "dist_m": 30,
+        "azimut": 320,
+        "elevacion": 18,
+        "mira_lev_m": 1
+      },
+      "cambios": {
+        "mira": {
+          "actor": "recolectora"
+        },
+        "dist_m": 24,
+        "azimut": 335,
+        "elevacion": 14,
+        "mira_lev_m": 0.9
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "quita": [],
+      "por": "3C11 escena 7 (crítico, aprobada por el usuario)",
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": "en esta costa"
+      },
+      "cambios": {
+        "hasta_dice": "un cultivo"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "pedido del usuario: (a) señalar musgo, orquídeas y helechos gigantes de cerca en el nuboso; (b) una sola altura en pantalla en el pinar",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "bosque",
+        "dist_m": 45,
+        "azimut": 250,
+        "elevacion": 18,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          22,
+          6
+        ],
+        "dist_m": 36,
+        "azimut": 300,
+        "elevacion": 16,
+        "mira_lev_m": 4
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "pedido del usuario: (a) señalar musgo, orquídeas y helechos gigantes de cerca en el nuboso; (b) una sola altura en pantalla en el pinar",
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": null
+      },
+      "cambios": {
+        "hasta_dice": "se mete en las nubes"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "pedido del usuario: (a) señalar musgo, orquídeas y helechos gigantes de cerca en el nuboso; (b) una sola altura en pantalla en el pinar",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "musgo, orquídeas y helechos gigantes",
+        "dur": 2.5,
+        "tipo": "resaltar",
+        "pieza": "nuboso"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "pedido del usuario: (a) señalar musgo, orquídeas y helechos gigantes de cerca en el nuboso; (b) una sola altura en pantalla en el pinar",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "tipo": "partes",
+        "dice": "musgo, orquídeas",
+        "cada_s": 0.7,
+        "de": [
+          {
+            "en": [
+              29.5,
+              4
+            ],
+            "texto": "Musgo",
+            "hacia": "izq"
+          },
+          {
+            "en": [
+              30.5,
+              4
+            ],
+            "texto": "Orquídeas",
+            "hacia": "arriba-der"
+          },
+          {
+            "en": [
+              14,
+              8
+            ],
+            "texto": "Helechos gigantes",
+            "hacia": "arriba-izq"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "pedido del usuario: (a) señalar musgo, orquídeas y helechos gigantes de cerca en el nuboso; (b) una sola altura en pantalla en el pinar",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "a 4,000 m: bosque mixto con coníferas"
+      },
+      "cambios": {
+        "rotulo": "desde aquí crece el bosque mixto con coníferas"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 2,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C15, 3C9, 3C14, 3C12)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Del mar a la cumbre del Tajumulco hay unos 83 kilómetros, y el suelo sube más de 4,200 metros en ese tramo."
+      },
+      "cambios": {
+        "frase": "Del mar a la cumbre del Tajumulco hay unos 83 kilómetros, pero en ese tramo el suelo sube más de 4,200 metros."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 2,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C15, 3C9, 3C14, 3C12)",
+      "elemento": "cifras:1",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 3.2
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C15, 3C9, 3C14, 3C12)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          22,
+          6
+        ],
+        "dist_m": 36,
+        "azimut": 300,
+        "elevacion": 16,
+        "mira_lev_m": 4
+      },
+      "cambios": {
+        "mira": [
+          19.5,
+          4.0
+        ],
+        "dist_m": 112,
+        "azimut": 340,
+        "elevacion": 18,
+        "mira_lev_m": 6.8
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C15, 3C9, 3C14, 3C12)",
+      "elemento": "marcas:1",
+      "antes": null,
+      "cambios": {
+        "texto": "Musgo y orquídeas",
+        "sub": "Sobre las ramas",
+        "lugar": [
+          19.5,
+          4.0
+        ],
+        "dice": "musgo, orquídeas",
+        "alto": 190
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C15, 3C9, 3C14, 3C12)",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "desde aquí crece el bosque mixto con coníferas"
+      },
+      "cambios": {
+        "rotulo": "y hasta 4,000 m: bosque mixto con coníferas"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C15, 3C9, 3C14, 3C12)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "lampara"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "mejoras probadas del crítico (3C15, 3C9, 3C14, 3C12)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Bosques de Guatemala: del manglar al pinar en unos 83 km. Del mar a la cumbre del Tajumulco el aire se enfría unos 6.5 °C por km, y cada altura tiene su bosque. El MAGA cuenta 14 zonas de vida.\n\n#Guatemala #bosques #Tajumulco #naturaleza"
+      },
+      "cambios": {
+        "tiktok": "Bosques de Guatemala: del manglar al pinar en unos 83 km. Al subir, el aire se enfría unos 6.5 °C por km (promedio de la atmósfera estándar), y cada altura tiene su bosque. El MAGA cuenta 14 zonas de vida.\n\n#Guatemala #bosques #Tajumulco #naturaleza"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "El mapa oficial cuenta 14 zonas de vida con el método de Holdridge. En una ladera, Guatemala va del calor del mar al frío de la cumbre.",
+        "final": "En una ladera, Guatemala va del calor del mar al frío de la cumbre."
+      },
+      "cambios": {
+        "texto": "El mapa oficial cuenta 14 zonas de vida con el método de Holdridge. En una ladera, Guatemala va del calor del mar al frío de la cumbre.",
+        "final": "En una ladera, Guatemala va del calor del mar al frío de la cumbre."
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions desde el guion final, terminan con el cierre c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Bosques de Guatemala: del manglar al pinar en unos 83 km. Al subir, el aire se enfría unos 6.5 °C por km (promedio de la atmósfera estándar), y cada altura tiene su bosque. El MAGA cuenta 14 zonas de vida.\n\n#Guatemala #bosques #Tajumulco #naturaleza",
+        "instagram": "Bosques de Guatemala en una sola ladera: manglar, café, bosque nuboso y coníferas, de Champerico a la cumbre del Tajumulco (unos 83 km en línea recta).\n\nEl porqué: al subir, el aire se enfría unos 6.5 °C por cada km (promedio de la atmósfera estándar). Con el método de Holdridge, el MAGA cuenta 14 zonas de vida en el país.\n\n#Guatemala #bosques #Tajumulco #SanMarcos #naturaleza",
+        "facebook": "Bosques de Guatemala: de Champerico, en Retalhuleu, a la cumbre del Tajumulco, en San Marcos, hay unos 83 km en línea recta. En ese tramo se pasa del manglar al café, al bosque nuboso y a las coníferas.\n\nLa razón es la altura: el aire se enfría unos 6.5 °C por cada km que se sube. El MAGA cuenta 14 zonas de vida en el país.\n\n#Guatemala #bosques #Tajumulco",
+        "shorts": "¿Por qué Guatemala tiene tantos bosques en tan poco espacio?\nDel manglar al pinar en unos 83 km: el aire se enfría unos 6.5 °C por km al subir. El MAGA cuenta 14 zonas de vida.\n#Guatemala #bosques #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Bosques de Guatemala: del manglar al pinar en unos 83 km en línea recta, mientras el suelo sube más de 4,200 metros. Al subir, el aire se enfría unos 6.5 °C por km (promedio de la atmósfera estándar), y cada altura tiene su bosque. Con el método de Holdridge, el mapa oficial cuenta 14 zonas de vida.\n\nEn una ladera, Guatemala va del calor del mar al frío de la cumbre.\n\n#Guatemala #bosques #Tajumulco #naturaleza",
+        "instagram": "Bosques de Guatemala en una sola ladera: manglar, café, bosque nuboso y coníferas, de Champerico a la cumbre del Tajumulco (unos 83 km en línea recta).\n\nEl porqué: al subir, el aire se enfría unos 6.5 °C por cada km (promedio de la atmósfera estándar). Con el método de Holdridge, el mapa oficial cuenta 14 zonas de vida en el país.\n\nEn una ladera, Guatemala va del calor del mar al frío de la cumbre.\n\n#Guatemala #bosques #Tajumulco #SanMarcos #naturaleza",
+        "facebook": "Bosques de Guatemala: de Champerico, en Retalhuleu, a la cumbre del Tajumulco, en San Marcos, hay unos 83 km en línea recta. En ese tramo se pasa del manglar al café, al bosque nuboso y a las coníferas.\n\nLa razón es la altura: el aire se enfría unos 6.5 °C por cada km que se sube. Con el método de Holdridge, el mapa oficial cuenta 14 zonas de vida en el país.\n\nEn una ladera, Guatemala va del calor del mar al frío de la cumbre.\n\n#Guatemala #bosques #Tajumulco",
+        "shorts": "¿Por qué Guatemala tiene tantos bosques en tan poco espacio?\nDel manglar al pinar en unos 83 km: el aire se enfría unos 6.5 °C por km al subir. El mapa oficial cuenta 14 zonas de vida. En una ladera, Guatemala va del calor del mar al frío de la cumbre.\n#Guatemala #bosques #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 12,
+      "quita": [],
+      "por": "la marca tapaba la frase final del cierre c1",
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": "En una ladera"
+      },
+      "cambios": {
+        "hasta_dice": "método de Holdridge"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "El mapa oficial cuenta 14 zonas de vida con el método de Holdridge. En una ladera, Guatemala va del calor del mar al frío de la cumbre.",
+        "final": "En una ladera, Guatemala va del calor del mar al frío de la cumbre."
+      },
+      "cambios": {
+        "texto": "El mapa oficial cuenta 14 zonas de vida con el método de Holdridge. En una ladera, Guatemala va del calor del mar al frío de la cumbre.",
+        "final": "En una ladera, Guatemala va del calor del mar al frío de la cumbre."
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 5,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 4.6
+      },
+      "quita": [],
+      "por": "M3D5 con margen: 25–30 °C se lee en 3.8 s"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 4.6
+      },
+      "quita": [],
+      "por": "M3D5 con margen: 600–1,370 m se lee en 3.8 s"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "elemento": "marcas:1",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 3.0
+      },
+      "quita": [],
+      "por": "M3D4 con margen: Musgo y orquídeas se lee en 2.3 s"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "menos por cada km que se sube (promedio de la atmósfera estándar)"
+      },
+      "cambios": {
+        "rotulo": "menos por km de altura (atmósfera estándar)"
+      },
+      "quita": [],
+      "por": "M3D5/M3D13 con margen: rótulo más corto, se lee antes del fundido"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 2,
+      "elemento": "cifras:1",
+      "antes": {
+        "rotulo": "de altura en la cumbre del Tajumulco",
+        "dura": 3.2
+      },
+      "cambios": {
+        "rotulo": "de altura en la cumbre",
+        "dura": 2.6
+      },
+      "quita": [],
+      "por": "M3D5 con margen: +4,200 m tapaba Champerico; rótulo corto para leerse antes del mapa"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "elemento": "voz",
+      "antes": {
+        "frase": "6.5 °C"
+      },
+      "cambios": {
+        "frase": "6.5 grados"
+      },
+      "anclas": [
+        "cifras:0.dice"
+      ],
+      "quita": [],
+      "por": "el símbolo °C se leía «seis punto cinco °C»"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "elemento": "mundos.nuboso + camara/marcas/anotaciones 8–9",
+      "antes": "cámara desde arriba del dosel (90–112 m)",
+      "cambios": "cámara a la altura de los troncos (18–20 m, mira_lev 3.8–5); epífitas, helechos y niebla agrupados en el claro; pose gotear",
+      "quita": [
+        "escena 9: resaltar claro"
+      ],
+      "por": "retoque visual pedido por el usuario: ver de cerca los objetos del bosque nuboso"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "elemento": "marcas:0",
+      "antes": {
+        "alto": null
+      },
+      "cambios": {
+        "alto": 230
+      },
+      "quita": [],
+      "por": "M3D4: «Bosque nuboso» y «Musgo y orquídeas» se pisan en el relevo"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico 3C14 escenas 8 y 9",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          31,
+          12
+        ],
+        "dist_m": 30,
+        "azimut": 90,
+        "elevacion": 9,
+        "mira_lev_m": 3.5
+      },
+      "cambios": {
+        "mira": [
+          28.5,
+          13.5
+        ],
+        "dist_m": 30,
+        "azimut": 90,
+        "elevacion": 9,
+        "mira_lev_m": 3.8
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico 3C14 escenas 8 y 9",
+      "elemento": "anotaciones:0",
+      "antes": {
+        "de": [
+          {
+            "en": "epifitas",
+            "texto": "Musgo",
+            "hacia": "izq"
+          },
+          {
+            "en": "epifitas",
+            "texto": "Orquídeas",
+            "hacia": "arriba-der"
+          },
+          {
+            "en": "helechos",
+            "texto": "Helechos gigantes",
+            "hacia": "arriba-izq"
+          }
+        ],
+        "dice": "musgo, orquídeas"
+      },
+      "cambios": {
+        "de": [
+          {
+            "en": "helechos",
+            "texto": "Helechos gigantes",
+            "hacia": "arriba-izq"
+          }
+        ],
+        "dice": "helechos gigantes"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico 3C14 escenas 8 y 9",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "epifitas",
+        "azimut": 100,
+        "elevacion": 10,
+        "dist_m": 22,
+        "mira_lev_m": 5
+      },
+      "cambios": {
+        "mira": "epifitas",
+        "azimut": 100,
+        "elevacion": 10,
+        "dist_m": 22,
+        "mira_lev_m": 7.5
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C11: banco de niebla al fondo del claro, a su distancia de lectura",
+      "elemento": "mundos.nuboso.niebla-nuboso",
+      "antes": {
+        "lugar": [
+          10,
+          8
+        ]
+      },
+      "cambios": {
+        "lugar": [
+          62,
+          12
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "elemento": "mundos.nuboso.niebla-nuboso",
+      "antes": {
+        "pose": "cruzar",
+        "pose_param": null,
+        "lev_m": null,
+        "tamano": null,
+        "variante": null
+      },
+      "cambios": {
+        "pose": "cerca",
+        "pose_param": {
+          "periodo": 60,
+          "sobre": 2,
+          "alto": 10
+        },
+        "lev_m": 0,
+        "tamano": 1,
+        "variante": 2
+      },
+      "quita": [],
+      "por": "b1: banconiebla pose cerca (jirones entre los fustes del claro)"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "elemento": "mundos.nuboso.niebla-nuboso",
+      "antes": {
+        "lugar": [
+          62,
+          12
+        ]
+      },
+      "cambios": {
+        "lugar": [
+          36,
+          12
+        ]
+      },
+      "quita": [],
+      "por": "b1: el banco en el claro, a 15-60 m de la cámara"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 9,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "epifitas",
+        "azimut": 100,
+        "elevacion": 10,
+        "dist_m": 22,
+        "mira_lev_m": 7.5
+      },
+      "cambios": {
+        "mira": "epifitas",
+        "azimut": 100,
+        "elevacion": 16,
+        "dist_m": 22,
+        "mira_lev_m": 10
+      },
+      "quita": [],
+      "por": "3C14 (mejora probada del crítico): la copa con musgo y el goteo al centro, no el tronco"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 230,
+        "elevacion": 24
+      },
+      "cambios": {
+        "azimut": 320,
+        "elevacion": 30
+      },
+      "quita": [],
+      "por": "la cámara atravesaba las copas de sombra al bajar a la recolectora (tira 09, ≈ 39.5 s): ahora entra de frente por la hilera"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-bosques-costa-tajumulco",
+  "slug": "bosques-costa-tajumulco",
+  "tema": "¿Por qué Guatemala tiene tantos bosques distintos en tan poco espacio? Un corte de la costa del Pacífico al Tajumulco: manglar, bosque seco, cafetal, bosque nuboso, pinar y páramo, piso por piso; las zonas de vida de Holdridge que reconoce la fuente oficial",
+  "fecha": "2026-12-21",
+  "paleta": "jade",
+  "musica": "jade-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 90.5,
+  "creditos_voz": 1335
+}

@@ -1,0 +1,191 @@
+{
+ "tipo": "manglarcorte",
+ "clase": "pieza",
+ "cuando": "manglar en corte del mar a tierra (esquema): rojo con raíces zancudas, blanco, negro, botoncillo; la ola que se frena entre las raíces, lodo que sube, marea",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor sobre un suelo liso sin ambiente en largo_m a la redonda. Publica los lugares mar, rojo, blanco, negro, botoncillo, tierra, ola-entrada (donde la ola llega a las primeras raíces), ola-100m (donde ya perdió dos tercios: el «100 m» del esquema) y suelo (el lodo entre las raíces del rojo), todos con su altura ya puesta, pegados a la cara del corte"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va el corte del mar a tierra firme (grados; 0 = este, 90 = norte). La cara del corte se ve de frente con azimut = rumbo; elevación 8–20°"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    24,
+    120
+   ],
+   "defecto": 40,
+   "descripcion": "largo del bloque del mar a tierra firme (m de maqueta: la zonación va comprimida, sin anchos de franja afirmados). El ancho del bloque es ≈ 0.36 × largo (entre 10 y 28 m). Para ver el bloque entero en 9:16: dist_m ≈ 2.7 × largo, mira en «<id>.blanco»; las raíces y la ola: mira «<id>.rojo», dist_m ≈ 1.2 × largo. Para que llene el 9:16 sin bandas vacías (raíces y ola): `hondo_m` 14–16, `fondo` true, mira «<id>.suelo», elevación 16–20°, dist_m ≈ 0.65 × largo"
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    3,
+    30
+   ],
+   "defecto": 8,
+   "descripcion": "talla del mangle rojo del borde (m; talla media genérica: la fuente dice solo «hasta 30 m o arbustos»). El blanco va a 0.85, el negro a 0.75 y el botoncillo a 0.45 de esa talla; las raíces zancudas crecen con ella"
+  },
+  "marea": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.75,
+   "descripcion": "el nivel del agua (0 = baja: las raíces del rojo y su costra quedan al aire; 1 = alta: el agua llega al negro). Sin cota en metros. La fase «marea» (evento `fase`) manda si se escribe"
+  },
+  "ola": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "avance de la ola (0 = no hay ola; la cresta entra desde el mar, choca con las primeras raíces y pierde altura pareja tramo a tramo hasta morir donde se acaba el agua; 1 = ya pasó). Menos de 70 cm a la entrada y un tercio en «ola-100m». Lo normal: 0 aquí y la fase «ola» con un evento `fase` (de 0 a 1 en 6–12 s); con la fase escrita, salpica al chocar con las raíces. Lleva un gorro de espuma sobre la cresta (borbollones y el labio que cae, también en la cara del corte) y salpica en cada fila de raíces que cruza, cada vez menos"
+  },
+  "ola_alto": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto se exagera la ola en pantalla (esquema: 1 = < 70 cm a la entrada, como la fuente; 2–3 para que se lea en un 9:16). Exagera la altura, el ancho de la cresta (hasta 1.5× con 3), el gorro y la salpicadura; la pérdida pareja tramo a tramo (un tercio en «ola-100m») no cambia. Con más de 1, el rótulo dice «Esquema · no a escala» y la cifra va en la capa 2D"
+  },
+  "lodo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "avance del lodo (0 = el fondo de siempre; las partículas aparecen en el agua, bajan entre las raíces y se asientan, y el suelo del rojo y el blanco sube con una capa nueva y clara en el corte; 1 = asentado). Exagerado y rotulado como esquema: ninguna medida. Lo normal: 0 aquí y la fase «lodo» con un evento `fase`"
+  },
+  "peces": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 12,
+   "descripcion": "peces pequeños genéricos escondidos entre las raíces del rojo (siluetas, sin especie); solo se ven donde hay agua"
+  },
+  "contraste": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto se separan las materias del corte en el estilo plano (donde todo sale del color del fondo): 1 = el agua de la cara del corte en un azul MEDIO y parejo (un velo sin rayos ni degradado), la línea del agua clara y más gruesa en la cresta; la OLA con cuerpo: la cresta llena de un azul verdoso claro, distinto del agua, con su gorro de espuma, que se lee igual a la entrada que entre las raíces mientras baja; las raíces zancudas, el tronco y las ramas del rojo en café casi negro con un filo claro fino (se pintan después del agua: se leen oscuras contra ella, apenas teñidas bajo el nivel) y la costra en un pardo apagado; las capas del corte con su propio valor (lodo pardo, turba oscura, arcilla gris azulada, arena clara) y su raya clara en cada límite, el perfil del suelo y el contorno del bloque en línea clara, la capa nueva de lodo crema; y las capas del plano que pida `mundo.capas` (retícula de 1 m en la cara cortada, batimetría en el fondo del mar, curvas en la tierra alta), en un tono bajo detrás de las raíces y la ola. 0 = como estaba (casi negro sobre azul marino). En los otros estilos no cambia nada"
+  },
+  "hondo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    5,
+    40
+   ],
+   "defecto": 5,
+   "descripcion": "cuánto baja el bloque bajo el nivel medio del agua (m de maqueta; 5 = como siempre). Más hondo, más capas genéricas del corte (arena, arcilla compacta y, pasados ≈ 15 m, capas que se alternan cada ≈ 4 m) y un bloque más alto que llena el 9:16 por abajo: 10–14 con la cámara de frente; con la cámara a 18–30 m y elevación 8–18°, 20–30 para que la cara cortada llene el tercio inferior"
+  },
+  "fondo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "el paisaje de atrás: el mar que sigue a la izquierda hasta el horizonte (al nivel de `marea`) y el manglar que sigue detrás del bloque (rojo con raíces zancudas al borde del agua, blanco, negro, botoncillo y árboles de tierra firme), cada fila más alta; cortado a lo largo a los lados del bloque. Genérico, ningún lugar real. Llena el 9:16 por arriba: con elevación 16–24° el cuadro queda sin cielo vacío"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: dónde va cada árbol, sus raíces y neumatóforos, la costra, los peces y las partículas"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "particulas"
+ ],
+ "nivel": "escenario",
+ "contiene": [
+  "el bloque cortado de frente: el lodo en capas (lodo oscuro, turba con raicillas, arcilla gris, arena) bajo el bosque y la arena del fondo bajo el mar",
+  "el mar con su fondo de arena oscura que sube hacia la orilla y el agua translúcida en la cara del corte, con su superficie",
+  "el mangle rojo al borde del agua: tronco sobre raíces zancudas en arco hasta el lodo, raíces que bajan de las ramas y propágulos colgando",
+  "costra clara (siluetas genéricas) en la parte de las raíces que la marea deja al aire",
+  "el mangle blanco tierra adentro, de tronco limpio, sin raíces aéreas",
+  "el mangle negro con sus neumatóforos: lápices cortos verticales alrededor del tronco",
+  "el botoncillo, arbusto de varios tallos, al final hacia tierra firme",
+  "la tierra firme con pasto y matas",
+  "peces pequeños genéricos escondidos entre las raíces del rojo",
+  "la ola que entra, choca con las raíces, salpica y pierde altura tramo a tramo",
+  "las partículas de lodo que se asientan entre las raíces y la capa nueva que sube el suelo",
+  "el gorro de espuma sobre la cresta de la ola (borbollones y el labio que cae) y la salpicadura en cada fila de raíces",
+  "con `fondo`: el mar que sigue hasta el horizonte y el manglar que sigue detrás, cada fila más alta",
+  "en el plano, las capas del mundo: una retícula fina de 1 m (más marcada cada 5 m) en la cara cortada, la batimetría en el fondo del mar que sube hacia la orilla y las curvas de nivel en la tierra alta (y en el suelo de atrás con `fondo`), en un tono bajo detrás de las raíces y la ola"
+ ],
+ "animado": "las copas, los propágulos y el pasto se mecen; el agua ondula; los peces se mueven entre las raíces; con sus fases la marea sube o baja, la ola cruza el bosque perdiendo altura (con su gorro de espuma que hierve y la salpicadura en cada fila de raíces que cruza) y el lodo se asienta y sube el suelo (todo función de t; la fase manda: si un evento escribe «marea», «ola» o «lodo», vale lo escrito; si no, el parámetro del mismo nombre)",
+ "gente": false,
+ "distancia_m": [
+  15,
+  120
+ ],
+ "caja_m": [
+  40,
+  14.4,
+  13
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "azimut": 0,
+  "elevacion": 18,
+  "dist": 30,
+  "mira": "rojo"
+ },
+ "ejemplo": {
+  "id": "manglar",
+  "tipo": "manglarcorte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "largo_m": 40,
+  "alto_m": 8,
+  "marea": 0.75,
+  "ola": 0.5,
+  "lodo": 0.5,
+  "peces": 12,
+  "semilla": 1,
+  "ola_alto": 2.2,
+  "hondo_m": 10,
+  "fondo": true
+ }
+}

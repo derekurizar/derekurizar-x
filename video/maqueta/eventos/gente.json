@@ -24,7 +24,7 @@
     "tu",
     "volver"
    ],
-   "descripcion": "marcar (cuantos, tono, dentro) · repartir (grupos) · salen (quedan, hacia) · entran (cuantos, hacia, escala) · ordenar (grupos: filas de atrás al frente) · filas (montones) · tu (la persona «tú»: crema, un aro en el suelo y algo más grande) · volver"
+   "descripcion": "marcar (cuantos, tono, dentro; si la pieza lleva `separar`, los grupos se apartan en bloques) · repartir (grupos) · salen (quedan, hacia) · entran (cuantos, hacia, escala) · ordenar (grupos: filas de atrás al frente) · filas (montones) · tu (la persona «tú»: crema, un aro en el suelo y algo más grande) · volver"
   },
   "cuantos": {
    "tipo": "entero",
@@ -101,7 +101,7 @@
     0,
     3
    ],
-   "descripcion": "marcar: cuántos metros avanzan los marcados hacia la cámara (sin él, media separación; 0.35 de la separación si `dentro`); dan el paso con un salto corto"
+   "descripcion": "marcar: cuántos metros avanzan los marcados hacia la cámara (sin él, media separación; 0.35 de la separación si `dentro`); dan el paso con un salto corto. Con `separar` en la pieza no aplica: caminan a su bloque"
   }
  },
  "escalas": [

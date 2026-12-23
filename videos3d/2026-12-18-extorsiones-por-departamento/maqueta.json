@@ -1,0 +1,2425 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "terracota",
+  "fps": 30,
+  "duracion_s": 102.5667,
+  "protagonista": "mapa",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "EL MAPA DE · LAS EXTORSIONES",
+        "texto": "299 contra 4 por cada cien mil",
+        "hasta": 14.2333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "138.3",
+        "rotulo": "denuncias por cada cien mil · todo el país",
+        "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026",
+        "t": 8.8667,
+        "hasta": 13.0667
+      },
+      {
+        "valor": "299",
+        "rotulo": "Guatemala",
+        "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026",
+        "t": 16.1333,
+        "hasta": 19.0333
+      },
+      {
+        "valor": "250.5",
+        "rotulo": "Sacatepéquez",
+        "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026",
+        "t": 19.0333,
+        "hasta": 22.1333
+      },
+      {
+        "valor": "245.5",
+        "rotulo": "El Progreso",
+        "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026",
+        "t": 22.1333,
+        "hasta": 24.8667
+      },
+      {
+        "valor": "25.5 %",
+        "rotulo": "de la población",
+        "fuente": "PNUD, 2021",
+        "t": 34.5333,
+        "hasta": 37.7333
+      },
+      {
+        "valor": "51.7 %",
+        "rotulo": "de las denuncias de extorsión",
+        "fuente": "PNUD, 2021",
+        "t": 37.7333,
+        "hasta": 42.0667
+      },
+      {
+        "valor": "4",
+        "rotulo": "Huehuetenango",
+        "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026",
+        "t": 42.8,
+        "hasta": 45.2667
+      },
+      {
+        "valor": "4.5",
+        "rotulo": "Petén",
+        "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026",
+        "t": 45.2667,
+        "hasta": 47.8667
+      },
+      {
+        "valor": "8.7",
+        "rotulo": "Totonicapán",
+        "fuente": "Diálogos, con datos de Pladeic · 12 meses a enero de 2026",
+        "t": 47.8667,
+        "hasta": 49.6667
+      },
+      {
+        "valor": "35 %",
+        "rotulo": "de la población",
+        "fuente": "PNUD, 2021",
+        "t": 68.0,
+        "hasta": 70.9
+      },
+      {
+        "valor": "11.1 %",
+        "rotulo": "de las denuncias",
+        "fuente": "PNUD, 2021",
+        "t": 71.2333,
+        "hasta": 74.3
+      },
+      {
+        "valor": "92.2 %",
+        "rotulo": "de las denuncias, contra residencias",
+        "fuente": "Ministerio de Gobernación, vía La Hora · 2025",
+        "t": 85.0667,
+        "hasta": 87.8667
+      },
+      {
+        "valor": "35",
+        "rotulo": "de cada cien víctimas denunció",
+        "fuente": "ENPEVI 2018",
+        "t": 92.5,
+        "hasta": 95.1
+      }
+    ],
+    "palabras": [
+      {
+        "text": "Huehuetenango",
+        "start": 0.0,
+        "end": 0.761
+      },
+      {
+        "text": "y",
+        "start": 0.82,
+        "end": 0.878
+      },
+      {
+        "text": "Guatemala",
+        "start": 0.937,
+        "end": 1.464
+      },
+      {
+        "text": "están",
+        "start": 1.523,
+        "end": 1.815
+      },
+      {
+        "text": "en",
+        "start": 1.874,
+        "end": 1.991
+      },
+      {
+        "text": "extremos",
+        "start": 2.05,
+        "end": 2.518
+      },
+      {
+        "text": "opuestos",
+        "start": 2.576,
+        "end": 3.045
+      },
+      {
+        "text": "del",
+        "start": 3.104,
+        "end": 3.279
+      },
+      {
+        "text": "mapa",
+        "start": 3.338,
+        "end": 3.573
+      },
+      {
+        "text": "de",
+        "start": 3.631,
+        "end": 3.748
+      },
+      {
+        "text": "la",
+        "start": 3.806,
+        "end": 3.924
+      },
+      {
+        "text": "extorsión.",
+        "start": 3.983,
+        "end": 4.626
+      },
+      {
+        "text": "¿Qué",
+        "start": 5.37,
+        "end": 5.525
+      },
+      {
+        "text": "separa",
+        "start": 5.577,
+        "end": 5.889
+      },
+      {
+        "text": "a",
+        "start": 5.941,
+        "end": 5.994
+      },
+      {
+        "text": "un",
+        "start": 6.045,
+        "end": 6.149
+      },
+      {
+        "text": "extremo",
+        "start": 6.201,
+        "end": 6.565
+      },
+      {
+        "text": "del",
+        "start": 6.616,
+        "end": 6.773
+      },
+      {
+        "text": "otro?",
+        "start": 6.825,
+        "end": 7.136
+      },
+      {
+        "text": "El",
+        "start": 7.755,
+        "end": 7.873
+      },
+      {
+        "text": "país",
+        "start": 7.932,
+        "end": 8.166
+      },
+      {
+        "text": "entero",
+        "start": 8.225,
+        "end": 8.579
+      },
+      {
+        "text": "está",
+        "start": 8.637,
+        "end": 8.873
+      },
+      {
+        "text": "en",
+        "start": 8.932,
+        "end": 9.05
+      },
+      {
+        "text": "138.3",
+        "start": 9.108,
+        "end": 10.992
+      },
+      {
+        "text": "denuncias",
+        "start": 11.051,
+        "end": 11.58
+      },
+      {
+        "text": "por",
+        "start": 11.639,
+        "end": 11.815
+      },
+      {
+        "text": "cada",
+        "start": 11.875,
+        "end": 12.11
+      },
+      {
+        "text": "cien",
+        "start": 12.169,
+        "end": 12.405
+      },
+      {
+        "text": "mil",
+        "start": 12.463,
+        "end": 12.639
+      },
+      {
+        "text": "habitantes.",
+        "start": 12.698,
+        "end": 13.405
+      },
+      {
+        "text": "Arriba,",
+        "start": 14.233,
+        "end": 14.644
+      },
+      {
+        "text": "el",
+        "start": 14.695,
+        "end": 14.798
+      },
+      {
+        "text": "departamento",
+        "start": 14.849,
+        "end": 15.465
+      },
+      {
+        "text": "de",
+        "start": 15.516,
+        "end": 15.619
+      },
+      {
+        "text": "Guatemala",
+        "start": 15.671,
+        "end": 16.132
+      },
+      {
+        "text": "con",
+        "start": 16.183,
+        "end": 16.337
+      },
+      {
+        "text": "299,",
+        "start": 16.389,
+        "end": 17.826
+      },
+      {
+        "text": "Sacatepéquez",
+        "start": 18.17,
+        "end": 18.96
+      },
+      {
+        "text": "con",
+        "start": 19.025,
+        "end": 19.222
+      },
+      {
+        "text": "250.5",
+        "start": 19.288,
+        "end": 21.358
+      },
+      {
+        "text": "y",
+        "start": 21.411,
+        "end": 21.464
+      },
+      {
+        "text": "El",
+        "start": 21.517,
+        "end": 21.623
+      },
+      {
+        "text": "Progreso",
+        "start": 21.677,
+        "end": 22.102
+      },
+      {
+        "text": "con",
+        "start": 22.156,
+        "end": 22.315
+      },
+      {
+        "text": "245.5.",
+        "start": 22.369,
+        "end": 24.513
+      },
+      {
+        "text": "Les",
+        "start": 25.22,
+        "end": 25.377
+      },
+      {
+        "text": "siguen",
+        "start": 25.429,
+        "end": 25.741
+      },
+      {
+        "text": "Santa",
+        "start": 25.794,
+        "end": 26.054
+      },
+      {
+        "text": "Rosa,",
+        "start": 26.107,
+        "end": 26.419
+      },
+      {
+        "text": "Suchitepéquez",
+        "start": 26.719,
+        "end": 27.543
+      },
+      {
+        "text": "y",
+        "start": 27.607,
+        "end": 27.669
+      },
+      {
+        "text": "Jutiapa;",
+        "start": 27.733,
+        "end": 28.303
+      },
+      {
+        "text": "después,",
+        "start": 28.74,
+        "end": 29.222
+      },
+      {
+        "text": "Escuintla",
+        "start": 29.549,
+        "end": 30.08
+      },
+      {
+        "text": "y",
+        "start": 30.139,
+        "end": 30.199
+      },
+      {
+        "text": "Retalhuleu.",
+        "start": 30.258,
+        "end": 30.967
+      },
+      {
+        "text": "En",
+        "start": 31.7,
+        "end": 31.815
+      },
+      {
+        "text": "2021,",
+        "start": 31.873,
+        "end": 32.966
+      },
+      {
+        "text": "Guatemala",
+        "start": 33.024,
+        "end": 33.542
+      },
+      {
+        "text": "y",
+        "start": 33.599,
+        "end": 33.656
+      },
+      {
+        "text": "Escuintla",
+        "start": 33.715,
+        "end": 34.232
+      },
+      {
+        "text": "tenían",
+        "start": 34.29,
+        "end": 34.539
+      },
+      {
+        "text": "el",
+        "start": 34.597,
+        "end": 34.712
+      },
+      {
+        "text": "25.5 %",
+        "start": 34.77,
+        "end": 36.726
+      },
+      {
+        "text": "de",
+        "start": 36.784,
+        "end": 36.899
+      },
+      {
+        "text": "la",
+        "start": 36.956,
+        "end": 37.072
+      },
+      {
+        "text": "población",
+        "start": 37.129,
+        "end": 37.647
+      },
+      {
+        "text": "y",
+        "start": 37.705,
+        "end": 37.762
+      },
+      {
+        "text": "el",
+        "start": 37.819,
+        "end": 37.935
+      },
+      {
+        "text": "51.7 %",
+        "start": 37.992,
+        "end": 40.179
+      },
+      {
+        "text": "de",
+        "start": 40.236,
+        "end": 40.352
+      },
+      {
+        "text": "las",
+        "start": 40.409,
+        "end": 40.582
+      },
+      {
+        "text": "denuncias.",
+        "start": 40.639,
+        "end": 41.272
+      },
+      {
+        "text": "Al",
+        "start": 42.067,
+        "end": 42.177
+      },
+      {
+        "text": "otro",
+        "start": 42.232,
+        "end": 42.453
+      },
+      {
+        "text": "extremo,",
+        "start": 42.508,
+        "end": 43.004
+      },
+      {
+        "text": "Huehuetenango",
+        "start": 43.059,
+        "end": 43.777
+      },
+      {
+        "text": "con",
+        "start": 43.831,
+        "end": 43.997
+      },
+      {
+        "text": "4,",
+        "start": 44.052,
+        "end": 44.493
+      },
+      {
+        "text": "Petén",
+        "start": 44.824,
+        "end": 45.174
+      },
+      {
+        "text": "con",
+        "start": 45.244,
+        "end": 45.453
+      },
+      {
+        "text": "4.5",
+        "start": 45.523,
+        "end": 46.781
+      },
+      {
+        "text": "y",
+        "start": 46.851,
+        "end": 46.921
+      },
+      {
+        "text": "Totonicapán",
+        "start": 46.991,
+        "end": 47.76
+      },
+      {
+        "text": "con",
+        "start": 47.83,
+        "end": 48.039
+      },
+      {
+        "text": "8.7.",
+        "start": 48.109,
+        "end": 49.282
+      },
+      {
+        "text": "Cerca",
+        "start": 49.947,
+        "end": 50.255
+      },
+      {
+        "text": "están",
+        "start": 50.317,
+        "end": 50.626
+      },
+      {
+        "text": "Quiché,",
+        "start": 50.688,
+        "end": 51.181
+      },
+      {
+        "text": "Zacapa",
+        "start": 51.243,
+        "end": 51.614
+      },
+      {
+        "text": "y",
+        "start": 51.675,
+        "end": 51.737
+      },
+      {
+        "text": "Chiquimula;",
+        "start": 51.799,
+        "end": 52.54
+      },
+      {
+        "text": "luego,",
+        "start": 52.786,
+        "end": 53.279
+      },
+      {
+        "text": "Sololá",
+        "start": 53.349,
+        "end": 53.771
+      },
+      {
+        "text": "y",
+        "start": 53.841,
+        "end": 53.911
+      },
+      {
+        "text": "Alta",
+        "start": 53.981,
+        "end": 54.262
+      },
+      {
+        "text": "Verapaz.",
+        "start": 54.332,
+        "end": 54.965
+      },
+      {
+        "text": "Para",
+        "start": 55.767,
+        "end": 55.982
+      },
+      {
+        "text": "Naciones",
+        "start": 56.036,
+        "end": 56.467
+      },
+      {
+        "text": "Unidas,",
+        "start": 56.52,
+        "end": 56.951
+      },
+      {
+        "text": "Quiché,",
+        "start": 57.006,
+        "end": 57.437
+      },
+      {
+        "text": "Totonicapán,",
+        "start": 57.669,
+        "end": 58.518
+      },
+      {
+        "text": "Huehuetenango,",
+        "start": 58.906,
+        "end": 59.623
+      },
+      {
+        "text": "Sololá",
+        "start": 59.884,
+        "end": 60.275
+      },
+      {
+        "text": "y",
+        "start": 60.34,
+        "end": 60.406
+      },
+      {
+        "text": "Alta",
+        "start": 60.47,
+        "end": 60.731
+      },
+      {
+        "text": "Verapaz",
+        "start": 60.797,
+        "end": 61.253
+      },
+      {
+        "text": "son",
+        "start": 61.318,
+        "end": 61.513
+      },
+      {
+        "text": "las",
+        "start": 61.809,
+        "end": 61.998
+      },
+      {
+        "text": "áreas",
+        "start": 62.06,
+        "end": 62.375
+      },
+      {
+        "text": "más",
+        "start": 62.438,
+        "end": 62.626
+      },
+      {
+        "text": "rurales",
+        "start": 62.689,
+        "end": 63.128
+      },
+      {
+        "text": "del",
+        "start": 63.19,
+        "end": 63.379
+      },
+      {
+        "text": "país.",
+        "start": 63.441,
+        "end": 63.819
+      },
+      {
+        "text": "Con",
+        "start": 64.577,
+        "end": 64.755
+      },
+      {
+        "text": "San",
+        "start": 64.815,
+        "end": 64.992
+      },
+      {
+        "text": "Marcos,",
+        "start": 65.051,
+        "end": 65.525
+      },
+      {
+        "text": "todo",
+        "start": 65.585,
+        "end": 65.822
+      },
+      {
+        "text": "ese",
+        "start": 65.881,
+        "end": 66.059
+      },
+      {
+        "text": "grupo",
+        "start": 66.118,
+        "end": 66.415
+      },
+      {
+        "text": "tenía",
+        "start": 66.474,
+        "end": 66.77
+      },
+      {
+        "text": "en",
+        "start": 66.829,
+        "end": 66.947
+      },
+      {
+        "text": "2021",
+        "start": 67.006,
+        "end": 68.015
+      },
+      {
+        "text": "el",
+        "start": 68.074,
+        "end": 68.192
+      },
+      {
+        "text": "35 %",
+        "start": 68.251,
+        "end": 69.792
+      },
+      {
+        "text": "de",
+        "start": 69.851,
+        "end": 69.97
+      },
+      {
+        "text": "la",
+        "start": 70.029,
+        "end": 70.147
+      },
+      {
+        "text": "población",
+        "start": 70.362,
+        "end": 70.861
+      },
+      {
+        "text": "y",
+        "start": 70.915,
+        "end": 70.971
+      },
+      {
+        "text": "solo",
+        "start": 71.026,
+        "end": 71.248
+      },
+      {
+        "text": "el",
+        "start": 71.304,
+        "end": 71.415
+      },
+      {
+        "text": "11.1 %",
+        "start": 71.47,
+        "end": 72.855
+      },
+      {
+        "text": "de",
+        "start": 72.91,
+        "end": 73.02
+      },
+      {
+        "text": "las",
+        "start": 73.075,
+        "end": 73.242
+      },
+      {
+        "text": "denuncias.",
+        "start": 73.297,
+        "end": 73.906
+      },
+      {
+        "text": "En",
+        "start": 74.733,
+        "end": 74.839
+      },
+      {
+        "text": "los",
+        "start": 74.891,
+        "end": 75.049
+      },
+      {
+        "text": "centros",
+        "start": 75.101,
+        "end": 75.469
+      },
+      {
+        "text": "urbanos,",
+        "start": 75.521,
+        "end": 75.994
+      },
+      {
+        "text": "añade",
+        "start": 76.047,
+        "end": 76.31
+      },
+      {
+        "text": "el",
+        "start": 76.361,
+        "end": 76.467
+      },
+      {
+        "text": "informe,",
+        "start": 76.52,
+        "end": 76.992
+      },
+      {
+        "text": "el",
+        "start": 77.389,
+        "end": 77.496
+      },
+      {
+        "text": "aumento",
+        "start": 77.551,
+        "end": 77.929
+      },
+      {
+        "text": "de",
+        "start": 77.982,
+        "end": 78.091
+      },
+      {
+        "text": "la",
+        "start": 78.144,
+        "end": 78.252
+      },
+      {
+        "text": "extorsión",
+        "start": 78.306,
+        "end": 78.792
+      },
+      {
+        "text": "se",
+        "start": 78.846,
+        "end": 78.954
+      },
+      {
+        "text": "podría",
+        "start": 79.009,
+        "end": 79.332
+      },
+      {
+        "text": "explicar",
+        "start": 79.386,
+        "end": 79.819
+      },
+      {
+        "text": "por",
+        "start": 79.872,
+        "end": 80.034
+      },
+      {
+        "text": "pandillas",
+        "start": 80.089,
+        "end": 80.574
+      },
+      {
+        "text": "que",
+        "start": 80.629,
+        "end": 80.791
+      },
+      {
+        "text": "pasaron",
+        "start": 80.844,
+        "end": 81.222
+      },
+      {
+        "text": "del",
+        "start": 81.277,
+        "end": 81.439
+      },
+      {
+        "text": "sicariato",
+        "start": 81.492,
+        "end": 81.8
+      },
+      {
+        "text": "a",
+        "start": 81.853,
+        "end": 81.908
+      },
+      {
+        "text": "extorsionar",
+        "start": 81.961,
+        "end": 82.555
+      },
+      {
+        "text": "casas,",
+        "start": 82.61,
+        "end": 82.988
+      },
+      {
+        "text": "comercios",
+        "start": 83.041,
+        "end": 83.528
+      },
+      {
+        "text": "y",
+        "start": 83.581,
+        "end": 83.635
+      },
+      {
+        "text": "transporte.",
+        "start": 83.69,
+        "end": 84.338
+      },
+      {
+        "text": "Y",
+        "start": 85.039,
+        "end": 85.092
+      },
+      {
+        "text": "el",
+        "start": 85.145,
+        "end": 85.251
+      },
+      {
+        "text": "92.2 %",
+        "start": 85.304,
+        "end": 87.101
+      },
+      {
+        "text": "de",
+        "start": 87.154,
+        "end": 87.259
+      },
+      {
+        "text": "las",
+        "start": 87.313,
+        "end": 87.471
+      },
+      {
+        "text": "denuncias",
+        "start": 87.524,
+        "end": 88.0
+      },
+      {
+        "text": "es",
+        "start": 88.053,
+        "end": 88.158
+      },
+      {
+        "text": "contra",
+        "start": 88.211,
+        "end": 88.528
+      },
+      {
+        "text": "viviendas.",
+        "start": 88.581,
+        "end": 89.163
+      },
+      {
+        "text": "Pero",
+        "start": 90.0,
+        "end": 90.228
+      },
+      {
+        "text": "en",
+        "start": 90.285,
+        "end": 90.399
+      },
+      {
+        "text": "la",
+        "start": 90.455,
+        "end": 90.57
+      },
+      {
+        "text": "encuesta",
+        "start": 90.626,
+        "end": 91.082
+      },
+      {
+        "text": "de",
+        "start": 91.139,
+        "end": 91.253
+      },
+      {
+        "text": "2018,",
+        "start": 91.31,
+        "end": 92.392
+      },
+      {
+        "text": "solo",
+        "start": 92.449,
+        "end": 92.677
+      },
+      {
+        "text": "35",
+        "start": 92.734,
+        "end": 93.515
+      },
+      {
+        "text": "de",
+        "start": 93.572,
+        "end": 93.685
+      },
+      {
+        "text": "cada",
+        "start": 93.743,
+        "end": 93.97
+      },
+      {
+        "text": "cien",
+        "start": 94.027,
+        "end": 94.255
+      },
+      {
+        "text": "víctimas",
+        "start": 94.312,
+        "end": 94.767
+      },
+      {
+        "text": "de",
+        "start": 94.825,
+        "end": 94.938
+      },
+      {
+        "text": "extorsión",
+        "start": 94.995,
+        "end": 95.508
+      },
+      {
+        "text": "denunciaron.",
+        "start": 95.565,
+        "end": 96.305
+      },
+      {
+        "text": "Lo",
+        "start": 96.646,
+        "end": 96.76
+      },
+      {
+        "text": "que",
+        "start": 96.816,
+        "end": 96.986
+      },
+      {
+        "text": "no",
+        "start": 97.043,
+        "end": 97.156
+      },
+      {
+        "text": "se",
+        "start": 97.213,
+        "end": 97.326
+      },
+      {
+        "text": "denuncia",
+        "start": 97.383,
+        "end": 97.836
+      },
+      {
+        "text": "no",
+        "start": 97.893,
+        "end": 98.006
+      },
+      {
+        "text": "aparece",
+        "start": 98.063,
+        "end": 98.459
+      },
+      {
+        "text": "en",
+        "start": 98.516,
+        "end": 98.629
+      },
+      {
+        "text": "ningún",
+        "start": 98.686,
+        "end": 99.026
+      },
+      {
+        "text": "mapa.",
+        "start": 99.083,
+        "end": 99.423
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        31.7,
+        64.2
+      ]
+    },
+    "seguir": {
+      "t": 51.3,
+      "dur": 3.0
+    },
+    "pie": "Fuente: Diálogos (Pladeic), PNUD, Mingob, ENPEVI · Límites: geoBoundaries · Relieve: Mapzen · Natural Earth · © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no es un lugar real",
+    "cierre": {
+      "t": 96.6333,
+      "frase": "Lo que no se denuncia no aparece en ningún mapa.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ],
+      "velo": 0.45
+    }
+  },
+  "fecha": "2026-12-18",
+  "oficio": 6,
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "noche",
+      "mapa_razon": "Lo contado es una tasa por departamento que cubre todo el país: solo desde arriba se ve que la extorsión denunciada se concentra en el centro y el sur y casi desaparece en el altiplano occidental y Petén, y cuál departamento es cada uno.",
+      "sonido": "ninguno",
+      "protagonista": "mapa",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 299.0,
+            "gt02": 245.5,
+            "gt03": 250.5,
+            "gt04": 149.5,
+            "gt05": 177.1,
+            "gt06": 219.8,
+            "gt07": 49.1,
+            "gt08": 8.7,
+            "gt09": 126.6,
+            "gt10": 189.5,
+            "gt11": 164.3,
+            "gt12": 84.8,
+            "gt13": 4.0,
+            "gt14": 9.3,
+            "gt15": 156.4,
+            "gt16": 73.8,
+            "gt17": 4.5,
+            "gt18": 136.9,
+            "gt19": 10.6,
+            "gt20": 32.5,
+            "gt21": 126.2,
+            "gt22": 181.0
+          }
+        }
+      ],
+      "notas": "Pie: Diálogos, con datos de Pladeic (12 meses a enero de 2026) · PNUD 2021 · ENPEVI 2018 · Límites: geoBoundaries. Arriba 8 (peores): gt01, gt03, gt02, gt06, gt10, gt22, gt05, gt11; abajo 8 (mejores): gt13, gt17, gt08, gt14, gt19, gt20, gt07, gt16. Zacapa sin valor en pantalla ni en la voz (cifra rara en la fuente)."
+    },
+    "cuadra": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "semilla": 31,
+      "tamano_m": 600,
+      "horizonte": "ciudad",
+      "estilo": "contorno",
+      "sonido": "amb-ciudad",
+      "protagonista": "cuadra",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "cuadra",
+          "tipo": "cuadracomercio",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "casas": 12,
+          "plantas_max": 2,
+          "tienda": true,
+          "parada": true,
+          "bus": true,
+          "bus_llega_desde": 2,
+          "bus_espera_s": 6,
+          "personas": 10,
+          "motos": 3,
+          "carros": 2,
+          "personajes": true,
+          "semilla": 7
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "cuadra.esquina",
+          "rumbo": 120,
+          "pose": "echado"
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": "cuadra.puerta",
+          "rumbo": 200,
+          "pose": "hablar",
+          "tamano": 1.3
+        },
+        {
+          "id": "nina",
+          "tipo": "actor",
+          "objeto": "nina",
+          "junto_a": "vecina",
+          "lado_m": 0.8,
+          "pose": "de_pie",
+          "tamano": 1.3
+        },
+        {
+          "id": "abuela",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "lugar": "cuadra.parada",
+          "rumbo": 180,
+          "pose": "sentado",
+          "tamano": 1.3
+        },
+        {
+          "id": "vendedor",
+          "tipo": "actor",
+          "objeto": "vendedor_ambulante",
+          "lugar": "cuadra.esquina",
+          "rumbo": 260,
+          "pose": "atender",
+          "tamano": 1.3
+        },
+        {
+          "id": "estudiante",
+          "tipo": "actor",
+          "objeto": "estudiante",
+          "lugar": "cuadra.parada",
+          "rumbo": 90,
+          "pose": "de_pie",
+          "lado_m": 1.5,
+          "tamano": 1.3
+        },
+        {
+          "id": "vecino",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "junto_a": "vecina",
+          "lado_m": -1.0,
+          "rumbo": 20,
+          "pose": "hablar",
+          "tamano": 1.3
+        },
+        {
+          "id": "joven",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "junto_a": "estudiante",
+          "lado_m": 1.2,
+          "rumbo": 270,
+          "pose": "hablar",
+          "tamano": 1.3
+        },
+        {
+          "id": "comerciante-banca",
+          "tipo": "actor",
+          "objeto": "comerciante",
+          "lugar": "cuadra.tienda",
+          "lado_m": 2.0,
+          "rumbo": 180,
+          "pose": "cargar",
+          "tamano": 1.3
+        },
+        {
+          "id": "vecino-llega",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "desde": [
+            9.0,
+            4.4
+          ],
+          "hacia": [
+            3.5,
+            4.4
+          ],
+          "pose": "caminar",
+          "tamano": 1.3,
+          "variante": 4,
+          "claves": [
+            {
+              "t": 85.0333,
+              "s": 0
+            },
+            {
+              "t": 88.5667,
+              "s": "100%"
+            }
+          ]
+        }
+      ],
+      "escena": {
+        "que_pasa": "Escenario (así sería, esquema): una cuadra de colonia en un centro urbano de mucho movimiento, de día: las casas en fila, la tienda de barrio abierta que despacha y el bus urbano que llega a la parada, sube gente y arranca; las motos y los carros pasan. Es a quién apunta la extorsión según el PNUD: casas, comercios y transporte.",
+        "quien": "la comerciante que despacha a una vecina en el mostrador, el piloto del bus al volante, vecinos que caminan, platican en una puerta y esperan el bus",
+        "con_que": "casas de block de uno y dos niveles, la tienda de barrio con su mostrador, el bus urbano en su parada, motos, carros, postes y cables",
+        "se_mueve": "el bus llega, se detiene, sube la gente y arranca; la comerciante despacha; motos y carros pasan; los vecinos caminan y platican; cuando la voz dice «casas, comercios y transporte», cada uno se señala con su rótulo y lo demás se apaga",
+        "sostiene": [
+          {
+            "que": "un centro urbano activo y comercial, genérico",
+            "hecho": "visual-cuadra-h01"
+          },
+          {
+            "que": "casas, comercios y transporte señalados como blancos (según el PNUD), sin dibujar el cobro",
+            "hecho": "visual-cuadra-h02"
+          },
+          {
+            "que": "la comerciante y el piloto como figuras de quienes resultan afectados",
+            "hecho": "visual-cuadra-h03"
+          },
+          {
+            "que": "la tienda de barrio",
+            "hecho": "visual-cuadra-h04"
+          },
+          {
+            "que": "casas con paredes de block",
+            "hecho": "visual-cuadra-h05"
+          },
+          {
+            "que": "techos, plantas, portones, persiana, el bus, la parada, motos, carros, el perro y la ropa de la gente",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un ejemplo genérico de lo que el PNUD describe (centros urbanos activos con residencias, comercios y transporte), no una cuadra real: no se nombra ningún lugar ni se dibuja quién extorsiona ni cómo."
+      },
+      "notas": "Nadie amenaza a nadie: sin cobradores, armas, teléfonos ni pandilleros. Las casas, la tienda y el bus son ilustrativos, no los que se extorsionan."
+    },
+    "altiplano": {
+      "escala": "esquema",
+      "receta": "campo",
+      "semilla": 2026,
+      "tamano_m": 2400,
+      "horizonte": "montanas",
+      "estilo": "contorno",
+      "sonido": "amb-campo",
+      "protagonista": "ladera",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ladera",
+          "tipo": "laderaaldea",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "casas": 36,
+          "parcelas": 28,
+          "hortalizas": 0.4,
+          "pinos": 0.5,
+          "ovejas": 16,
+          "pastor": true,
+          "personas": 8,
+          "personajes": true,
+          "perros": 3,
+          "gallinas": 14,
+          "pendiente": 0.6,
+          "semilla": 7,
+          "rebano_desde_s": 0,
+          "personas_patio": 2
+        },
+        {
+          "id": "agricultor",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": [
+            -30.0,
+            148.0
+          ],
+          "rumbo": 250,
+          "pose": "hablar",
+          "tamano": 1.6
+        },
+        {
+          "id": "agricultora",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "junto_a": "agricultor",
+          "lado_m": 1.4,
+          "rumbo": 70,
+          "pose": "cargar",
+          "tamano": 1.6
+        },
+        {
+          "id": "perro-patio",
+          "tipo": "actor",
+          "objeto": "perro",
+          "junto_a": "agricultor",
+          "lado_m": 3.2,
+          "rumbo": 120,
+          "pose": "echado",
+          "tamano": 1.3
+        },
+        {
+          "id": "milpa-borde",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            -30.0,
+            116.0
+          ],
+          "rumbo": 0,
+          "pose": "parcela"
+        }
+      ],
+      "escena": {
+        "que_pasa": "Escenario (así sería, esquema): una ladera del altiplano con una aldea dispersa: muchas casas chicas de adobe y de block repartidas entre parcelas chicas de milpa y hortalizas, pinos en manchas y un rebaño de ovejas que pasta; la gente trabaja su parcela.",
+        "quien": "campesinos y campesinas que cosechan, rastrillan, cargan costales y suben la vereda, con ropa de campo sin rasgos de un pueblo; quien cuida el rebaño",
+        "con_que": "parcelas pequeñas con su lindero, casas sueltas con su patio, costales, ovejas, perros, gallinas, pinos, camino de tierra y vereda",
+        "se_mueve": "las ovejas pastan y el rebaño avanza con quien lo cuida y el perro alrededor, la gente cosecha, rastrilla y carga, alguien sube la vereda, las gallinas picotean",
+        "sostiene": [
+          {
+            "que": "casas sueltas, repartidas en aldeas pequeñas",
+            "hecho": "visual-altiplano-h03"
+          },
+          {
+            "que": "muchas casas pequeñas y dispersas, no un llano vacío",
+            "hecho": "visual-altiplano-h04"
+          },
+          {
+            "que": "muchas parcelas pequeñas",
+            "hecho": "visual-altiplano-h05"
+          },
+          {
+            "que": "parcelas de maíz y hortalizas y terreno de pastoreo",
+            "hecho": "visual-altiplano-h06"
+          },
+          {
+            "que": "un rebaño de ovejas",
+            "hecho": "visual-altiplano-h07"
+          },
+          {
+            "que": "pinos como bosque",
+            "hecho": "visual-altiplano-h08"
+          },
+          {
+            "que": "casas de adobe y de otros materiales mezcladas",
+            "hecho": "visual-altiplano-h01"
+          },
+          {
+            "que": "techos, linderos, cercos de varas, el camino y la vereda, quien cuida el rebaño, perros, gallinas y la ropa de campo",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un ejemplo genérico de lo rural que describe el PNUD, no un pueblo ni un departamento concretos: la gente va sin traje de un pueblo y no se dibuja ningún lugar con nombre."
+      },
+      "notas": "No afirma que lo rural cause menos denuncias: la voz da solo la proporción del PNUD (2021). Sin hora ni etapa del cultivo afirmadas: de día por legibilidad. Sin vehículos, humo ni trajes de un pueblo (no_afirmar de la referencia visual)."
+    }
+  },
+  "tramos": [
+    {
+      "id": "mapa-1",
+      "mundo": "mapa",
+      "desde": 0.0,
+      "hasta": 66.4667,
+      "camara": [
+        {
+          "mira": [
+            -90.9,
+            15.9
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 84,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            -91.0,
+            15.95
+          ],
+          "dist_km": 900,
+          "azimut": 4,
+          "elevacion": 80,
+          "t": 4.6333
+        },
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 80,
+          "t": 8.5667
+        },
+        {
+          "mira": [
+            -90.55,
+            14.55
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 66,
+          "para": true,
+          "t": 14.7
+        },
+        {
+          "mira": [
+            -90.6,
+            14.5
+          ],
+          "dist_km": 560,
+          "azimut": 4,
+          "elevacion": 66,
+          "t": 24.5
+        },
+        {
+          "mira": [
+            -90.8,
+            14.45
+          ],
+          "dist_km": 720,
+          "azimut": 0,
+          "elevacion": 72,
+          "para": true,
+          "t": 25.8
+        },
+        {
+          "mira": [
+            -90.8,
+            14.45
+          ],
+          "dist_km": 700,
+          "azimut": 2,
+          "elevacion": 72,
+          "t": 30.9667
+        },
+        {
+          "mira": [
+            -90.65,
+            14.25
+          ],
+          "dist_km": 300,
+          "azimut": 0,
+          "elevacion": 60,
+          "para": true,
+          "t": 33.0333
+        },
+        {
+          "mira": [
+            -90.6,
+            14.4
+          ],
+          "dist_km": 480,
+          "azimut": 4,
+          "elevacion": 62,
+          "t": 41.2667
+        },
+        {
+          "mira": [
+            -90.7,
+            15.95
+          ],
+          "dist_km": 1250,
+          "azimut": 0,
+          "elevacion": 72,
+          "para": true,
+          "t": 43.0667
+        },
+        {
+          "mira": [
+            -90.7,
+            15.95
+          ],
+          "dist_km": 1200,
+          "azimut": -2,
+          "elevacion": 72,
+          "t": 49.2667
+        },
+        {
+          "mira": [
+            -90.6,
+            15.3
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 76,
+          "t": 54.9667
+        },
+        {
+          "mira": [
+            -90.85,
+            15.3
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 74,
+          "para": true,
+          "t": 57.0
+        },
+        {
+          "mira": [
+            -90.9,
+            15.25
+          ],
+          "dist_km": 500,
+          "azimut": -4,
+          "elevacion": 72,
+          "t": 63.8333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 1.6,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt01",
+            "gt13"
+          ],
+          "orden": "juntos",
+          "sfx": "apagon"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dur": 2.6,
+          "orden": "peor-al-final",
+          "sfx": "whoosh",
+          "t": 7.7667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt01"
+          ],
+          "sfx": "tic",
+          "t": 14.7
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03"
+          ],
+          "t": 18.1667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02"
+          ],
+          "t": 21.5333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt06"
+          ],
+          "t": 25.8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt06",
+            "gt10"
+          ],
+          "t": 26.7333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt06",
+            "gt10",
+            "gt22"
+          ],
+          "t": 27.7333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt06",
+            "gt10",
+            "gt22",
+            "gt05"
+          ],
+          "t": 29.5333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt06",
+            "gt10",
+            "gt22",
+            "gt05",
+            "gt11"
+          ],
+          "t": 30.2667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt01",
+            "gt05"
+          ],
+          "sfx": "whoosh",
+          "t": 33.0333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.2,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08",
+            "gt14",
+            "gt19",
+            "gt20",
+            "gt07",
+            "gt16"
+          ],
+          "orden": "juntos",
+          "sfx": "apagon",
+          "t": 42.0667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt13"
+          ],
+          "t": 43.0667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17"
+          ],
+          "t": 44.8333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08"
+          ],
+          "t": 47.0
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08",
+            "gt14"
+          ],
+          "t": 50.7
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08",
+            "gt14",
+            "gt19"
+          ],
+          "t": 51.2333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08",
+            "gt14",
+            "gt19",
+            "gt20"
+          ],
+          "t": 51.8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08",
+            "gt14",
+            "gt19",
+            "gt20",
+            "gt07"
+          ],
+          "t": 53.3333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt13",
+            "gt17",
+            "gt08",
+            "gt14",
+            "gt19",
+            "gt20",
+            "gt07",
+            "gt16"
+          ],
+          "t": 53.9667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt14"
+          ],
+          "sfx": "whoosh",
+          "t": 57.0
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt14",
+            "gt08"
+          ],
+          "t": 57.6667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt14",
+            "gt08",
+            "gt13"
+          ],
+          "t": 58.9
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt14",
+            "gt08",
+            "gt13",
+            "gt07"
+          ],
+          "t": 59.9
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt14",
+            "gt08",
+            "gt13",
+            "gt07",
+            "gt16"
+          ],
+          "t": 60.4667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.6,
+          "unidades": [
+            "gt14",
+            "gt08",
+            "gt13",
+            "gt07",
+            "gt16",
+            "gt12"
+          ],
+          "t": 64.5667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 110,
+          "t": 0.0,
+          "hasta": 5.0
+        },
+        {
+          "lugar": "mapa.gt01",
+          "texto": "Guatemala",
+          "t": 0.7,
+          "hasta": 5.0
+        },
+        {
+          "lugar": "mapa.gt01",
+          "texto": "Guatemala",
+          "alto": 40,
+          "t": 14.4333,
+          "hasta": 19.3667
+        },
+        {
+          "lugar": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "alto": 20,
+          "t": 17.9333,
+          "hasta": 22.5
+        },
+        {
+          "lugar": "mapa.gt02",
+          "texto": "El Progreso",
+          "alto": 40,
+          "t": 21.2667,
+          "hasta": 24.8667
+        },
+        {
+          "lugar": "mapa.gt06",
+          "texto": "Santa Rosa",
+          "sub": "219.8",
+          "alto": 220,
+          "t": 25.5333,
+          "hasta": 27.9333
+        },
+        {
+          "lugar": "mapa.gt10",
+          "texto": "Suchitepéquez",
+          "sub": "189.5",
+          "alto": 20,
+          "t": 26.4667,
+          "hasta": 28.7
+        },
+        {
+          "lugar": "mapa.gt22",
+          "texto": "Jutiapa",
+          "sub": "181",
+          "alto": 40,
+          "t": 27.4667,
+          "hasta": 30.4667
+        },
+        {
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "sub": "177.1",
+          "alto": 190,
+          "t": 29.3,
+          "hasta": 31.3667
+        },
+        {
+          "lugar": "mapa.gt11",
+          "texto": "Retalhuleu",
+          "sub": "164.3",
+          "alto": 40,
+          "t": 30.0,
+          "hasta": 31.7
+        },
+        {
+          "lugar": "mapa.gt01",
+          "texto": "Guatemala",
+          "t": 32.7667,
+          "hasta": 42.0667
+        },
+        {
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "t": 33.4667,
+          "hasta": 42.0667
+        },
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 40,
+          "t": 42.8,
+          "hasta": 45.5667
+        },
+        {
+          "lugar": "mapa.gt17",
+          "texto": "Petén",
+          "alto": 20,
+          "t": 44.5667,
+          "hasta": 48.1667
+        },
+        {
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "alto": 110,
+          "t": 46.7333,
+          "hasta": 49.6333
+        },
+        {
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "sub": "9.3",
+          "alto": 40,
+          "t": 50.4333,
+          "hasta": 52.0
+        },
+        {
+          "lugar": "mapa.gt19",
+          "texto": "Zacapa",
+          "alto": 190,
+          "t": 51.0,
+          "hasta": 52.9333
+        },
+        {
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "sub": "32.5",
+          "alto": 40,
+          "t": 51.5333,
+          "hasta": 54.1667
+        },
+        {
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "sub": "49.1",
+          "alto": 20,
+          "t": 53.1,
+          "hasta": 55.3667
+        },
+        {
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "sub": "73.8",
+          "alto": 40,
+          "t": 53.7333,
+          "hasta": 55.9333
+        },
+        {
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "alto": 160,
+          "t": 56.7667,
+          "hasta": 58.9333
+        },
+        {
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "alto": 160,
+          "t": 57.4333,
+          "hasta": 60.0333
+        },
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 40,
+          "t": 58.6667,
+          "hasta": 60.6667
+        },
+        {
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "alto": 190,
+          "t": 59.6333,
+          "hasta": 61.6667
+        },
+        {
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "alto": 40,
+          "t": 60.2333,
+          "hasta": 64.2
+        },
+        {
+          "lugar": "mapa.gt12",
+          "texto": "San Marcos",
+          "t": 64.3333,
+          "hasta": 65.5333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "mapa.gt01",
+            "mapa.gt13"
+          ],
+          "radio_m": 40000,
+          "periodo_s": 1.4,
+          "anillos": 2,
+          "t": 5.1333,
+          "hasta": 8.9667
+        }
+      ]
+    },
+    {
+      "id": "altiplano-2",
+      "mundo": "altiplano",
+      "desde": 66.4667,
+      "hasta": 74.7333,
+      "camara": [
+        {
+          "mira": [
+            -54.4,
+            170.7
+          ],
+          "dist_m": 35,
+          "azimut": 0,
+          "elevacion": 22,
+          "mira_lev_m": 0.9,
+          "para": true,
+          "t": 66.4667
+        },
+        {
+          "mira": [
+            -29.3,
+            148.0
+          ],
+          "dist_m": 20,
+          "azimut": 180,
+          "elevacion": 22,
+          "mira_lev_m": 1.4,
+          "t": 72.8667
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "ladera.rebano",
+          "texto": "Esquema · una zona rural",
+          "alto": 3,
+          "t": 66.7333,
+          "hasta": 69.2333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "cuadra-3",
+      "mundo": "cuadra",
+      "desde": 74.7333,
+      "hasta": 90.0,
+      "camara": [
+        {
+          "mira": [
+            14,
+            0.5
+          ],
+          "dist_m": 36,
+          "azimut": -70,
+          "elevacion": 14,
+          "mira_lev_m": 1.5,
+          "t": 74.7333
+        },
+        {
+          "mira": [
+            8,
+            0.5
+          ],
+          "para": true,
+          "dist_m": 58,
+          "azimut": -75,
+          "elevacion": 16,
+          "mira_lev_m": 1.5,
+          "t": 80.1
+        },
+        {
+          "mira": [
+            8,
+            0.5
+          ],
+          "dist_m": 58,
+          "azimut": -75,
+          "elevacion": 16,
+          "mira_lev_m": 1.5,
+          "para": true,
+          "t": 83.7
+        },
+        {
+          "mira": [
+            17.8,
+            1.3
+          ],
+          "dist_m": 63,
+          "azimut": -95,
+          "elevacion": 16,
+          "mira_lev_m": 0.8,
+          "t": 89.1667
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "cuadra.centro",
+          "texto": "Esquema · un centro urbano",
+          "t": 75.1333,
+          "hasta": 78.3333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "cuadra.casas",
+          "sale_s": 0,
+          "radio_m": 14,
+          "t": 82.3667,
+          "hasta": 83.9333
+        },
+        {
+          "tipo": "foco",
+          "sobre": "cuadra.tienda",
+          "desde": "cuadra.casas",
+          "sale_s": 0,
+          "radio_m": 8,
+          "t": 82.8,
+          "hasta": 84.7333
+        },
+        {
+          "tipo": "foco",
+          "sobre": "cuadra.bus",
+          "desde": "cuadra.tienda",
+          "radio_m": 10,
+          "t": 83.4333,
+          "hasta": 84.7
+        },
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "cuadra.casas",
+              "texto": "Casas"
+            },
+            {
+              "en": "cuadra.tienda",
+              "texto": "Comercios",
+              "hacia": "arriba-der"
+            },
+            {
+              "en": "cuadra.bus",
+              "texto": "Transporte",
+              "hacia": "arriba-izq"
+            }
+          ],
+          "cada_s": 0.8,
+          "t": 82.3667,
+          "hasta": 84.7
+        },
+        {
+          "tipo": "foco",
+          "sobre": "cuadra.casas",
+          "radio_m": 16,
+          "t": 87.9667,
+          "hasta": 89.6
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "mapa-4",
+      "mundo": "mapa",
+      "desde": 90.0,
+      "hasta": 102.5667,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 80,
+          "t": 90.0
+        },
+        {
+          "mira": [
+            -90.9,
+            15.9
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 84,
+          "t": 97.8333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dur": 1.6,
+          "orden": "juntos",
+          "sfx": "grave",
+          "t": 90.0
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "neutro",
+          "dur": 1.0,
+          "t": 96.6333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "mapa.gt01",
+            "mapa.gt13"
+          ],
+          "radio_m": 40000,
+          "periodo_s": 1.6,
+          "anillos": 2,
+          "t": 96.4,
+          "hasta": 102.5667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

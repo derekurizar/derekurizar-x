@@ -10,14 +10,23 @@ DE SAGA») o tu digesto («MODO DE SAGA») dicen `pueblo`: sale de `video3d.json
   grupo que no está ahí falla PB3.
 - **Un mundo, siempre el mismo:** escala `esquema`, receta `plaza`, `suelo: "liso"`, y la pieza `pueblo` (`n: 100`; `n:
   1000` solo con la escena P5 de 1,000; `objeto: casa` si el dato es de hogares). En P3 (la brecha) van DOS piezas
-  `pueblo` en dos lugares (`lugar: [-14, 0]` y `[14, 0]`), cada una con su `marcar`. El aviso «Esquema» va siempre.
+  `pueblo` en dos lugares (`lugar: [-18, 0]` y `[18, 0]` con `separar`), cada una con su `marcar`. El aviso «Esquema» va siempre.
+- **Los grupos se SEPARAN, no solo se pintan** (usuario, 2026-12-13: «es difícil entender la diferencia o la magnitud
+  solo con el cambio de color»): toda pieza `pueblo` (personas o casas) lleva `separar: true` (PB5). Con él, `marcar` lleva a
+  los marcados a su bloque a la izquierda y a los demás al suyo a la derecha, con una calle en medio; los bloques tienen
+  las mismas filas, así que el ANCHO dice cuántos son (66 contra 34 = 7 columnas contra 4). La marca o la cifra de cada
+  grupo va sobre su bloque: lugares `<pieza>.marcados` y `<pieza>.resto` (siguen al bloque en el tiempo; `<pieza>.tu`
+  sigue a la persona). El pueblo separado es ≈ 30 % más ancho: `dist_m` 60–75 para el de 100 de frente, y en P3 los
+  dos pueblos lado a lado (`lugar: [-18, 0]` y `[18, 0]`) a 110–130.
+- **Sin foco** (usuario, 2026-12-13: «se entiende bastante la explicación sin eso»): el pueblo no lleva anotaciones
+  `foco` (PB6); lo que la voz nombra lo señala la marca, la etiqueta o la cifra sobre su bloque, y eso cumple C3D25.
 - **Lo que pasa es el evento `gente`** (catálogo): `marcar` (P1, P5, P6 con `dentro: true`), `repartir` (P2), `salen` con
   `quedan` (P4, una etapa por frase), `entran`/`salen` (P7), `ordenar` (P8), `filas` con `montones` (P9), `tu` (P10),
   `volver` entre dos escenas. Cada evento nace en la frase que dice ese número (`dice`).
 - **Cada `marcar` y cada `repartir` llevan su `sfx`** (m444: un pueblo sin efectos salió mudo): un id de
   `design/sfx/catalogo.json`, nunca uno nuevo (el catálogo no tiene pasos de gente: `pulso` cuando la gente marcada da
   el paso, `whoosh` cuando se reparte en barrios; `tic` en la última etapa de un `salen`).
-- **Cámara:** de frente y algo alta (`azimut` 0, `elevacion` 35–50); `dist_m` ≈ 45–60 para el pueblo de 100, 90–120
+- **Cámara:** de frente y algo alta (`azimut` 0, `elevacion` 35–50); `dist_m` ≈ 45–60 para el pueblo de 100 sin separar (60–75 separado), 90–120
   cuando se reparte en barrios o se ordena (se ensancha), 150+ para el de 1,000. En P10 la cámara baja a `pueblo.tu`
   (lugar que publica la pieza) a 12–18 m.
 - **El gancho** es el pueblo ya armado con el evento en el cuadro cero (`marcar` con `t` 0: la mitad ya dio el paso); el

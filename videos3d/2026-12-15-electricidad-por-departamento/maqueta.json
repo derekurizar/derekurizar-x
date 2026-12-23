@@ -1,0 +1,2005 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "atitlan",
+  "fps": 30,
+  "duracion_s": 103.8333,
+  "protagonista": "mapa",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "EL MAPA DE · LA LUZ",
+        "texto": "Del centro al norte, cada vez menos casas con luz",
+        "hasta": 16.4333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "51.79 %",
+        "rotulo": "de los hogares con electricidad · Alta Verapaz",
+        "fuente": "MEM, Índice de Cobertura Eléctrica 2022",
+        "t": 5.7667,
+        "hasta": 12.5
+      },
+      {
+        "valor": "89.94 %",
+        "rotulo": "de los hogares · todo el país",
+        "fuente": "MEM, Índice de Cobertura Eléctrica 2022",
+        "t": 12.5,
+        "hasta": 16.4333
+      },
+      {
+        "valor": "99.99 %",
+        "rotulo": "Sacatepéquez",
+        "fuente": "MEM, Índice de Cobertura Eléctrica 2022",
+        "t": 24.5667,
+        "hasta": 29.8
+      },
+      {
+        "valor": "99.74 %",
+        "rotulo": "Guatemala",
+        "fuente": "MEM, Índice de Cobertura Eléctrica 2022",
+        "t": 29.8,
+        "hasta": 33.8333
+      },
+      {
+        "valor": "98.52 %",
+        "rotulo": "Escuintla",
+        "fuente": "MEM, Índice de Cobertura Eléctrica 2022",
+        "t": 33.8333,
+        "hasta": 37.2
+      },
+      {
+        "valor": "80.84 %",
+        "rotulo": "Baja Verapaz",
+        "fuente": "MEM, Índice de Cobertura Eléctrica 2022",
+        "t": 58.5333,
+        "hasta": 62.5667
+      },
+      {
+        "valor": "76.59 %",
+        "rotulo": "Petén",
+        "fuente": "MEM, Índice de Cobertura Eléctrica 2022",
+        "t": 62.5667,
+        "hasta": 67.8333
+      },
+      {
+        "valor": "51.79 %",
+        "rotulo": "Alta Verapaz",
+        "fuente": "MEM, Índice de Cobertura Eléctrica 2022",
+        "t": 67.8333,
+        "hasta": 71.2
+      },
+      {
+        "valor": "3,000",
+        "rotulo": "dólares por hogar · según el MEM",
+        "fuente": "MEM",
+        "t": 85.6667,
+        "hasta": 90.2
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.15,
+        "end": 0.256
+      },
+      {
+        "text": "el",
+        "start": 0.309,
+        "end": 0.415
+      },
+      {
+        "text": "norte",
+        "start": 0.468,
+        "end": 0.735
+      },
+      {
+        "text": "de",
+        "start": 0.787,
+        "end": 0.894
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.946,
+        "end": 1.531
+      },
+      {
+        "text": "la",
+        "start": 1.585,
+        "end": 1.691
+      },
+      {
+        "text": "luz",
+        "start": 1.744,
+        "end": 1.903
+      },
+      {
+        "text": "de",
+        "start": 1.956,
+        "end": 2.063
+      },
+      {
+        "text": "las",
+        "start": 2.115,
+        "end": 2.275
+      },
+      {
+        "text": "casas",
+        "start": 2.328,
+        "end": 2.594
+      },
+      {
+        "text": "se",
+        "start": 2.646,
+        "end": 2.753
+      },
+      {
+        "text": "va",
+        "start": 2.806,
+        "end": 2.913
+      },
+      {
+        "text": "apagando.",
+        "start": 2.965,
+        "end": 3.496
+      },
+      {
+        "text": "Ahí,",
+        "start": 4.149,
+        "end": 4.44
+      },
+      {
+        "text": "en",
+        "start": 4.498,
+        "end": 4.613
+      },
+      {
+        "text": "Alta",
+        "start": 4.671,
+        "end": 4.904
+      },
+      {
+        "text": "Verapaz,",
+        "start": 4.962,
+        "end": 5.485
+      },
+      {
+        "text": "solo",
+        "start": 5.543,
+        "end": 5.776
+      },
+      {
+        "text": "el",
+        "start": 5.834,
+        "end": 5.95
+      },
+      {
+        "text": "51.79 %",
+        "start": 6.008,
+        "end": 8.797
+      },
+      {
+        "text": "de",
+        "start": 8.855,
+        "end": 8.971
+      },
+      {
+        "text": "los",
+        "start": 9.03,
+        "end": 9.204
+      },
+      {
+        "text": "hogares",
+        "start": 9.262,
+        "end": 9.669
+      },
+      {
+        "text": "tiene",
+        "start": 9.727,
+        "end": 10.017
+      },
+      {
+        "text": "electricidad;",
+        "start": 10.075,
+        "end": 10.889
+      },
+      {
+        "text": "en",
+        "start": 11.541,
+        "end": 11.647
+      },
+      {
+        "text": "el",
+        "start": 11.701,
+        "end": 11.807
+      },
+      {
+        "text": "país",
+        "start": 11.86,
+        "end": 12.072
+      },
+      {
+        "text": "entero,",
+        "start": 12.125,
+        "end": 12.551
+      },
+      {
+        "text": "el",
+        "start": 12.604,
+        "end": 12.711
+      },
+      {
+        "text": "89.94 %.",
+        "start": 12.763,
+        "end": 15.426
+      },
+      {
+        "text": "Es",
+        "start": 16.433,
+        "end": 16.542
+      },
+      {
+        "text": "el",
+        "start": 16.597,
+        "end": 16.707
+      },
+      {
+        "text": "Índice",
+        "start": 16.761,
+        "end": 17.09
+      },
+      {
+        "text": "de",
+        "start": 17.144,
+        "end": 17.253
+      },
+      {
+        "text": "Cobertura",
+        "start": 17.308,
+        "end": 17.801
+      },
+      {
+        "text": "Eléctrica",
+        "start": 17.855,
+        "end": 18.347
+      },
+      {
+        "text": "de",
+        "start": 18.401,
+        "end": 18.511
+      },
+      {
+        "text": "2022:",
+        "start": 18.566,
+        "end": 19.604
+      },
+      {
+        "text": "usuarios",
+        "start": 19.961,
+        "end": 20.352
+      },
+      {
+        "text": "conectados",
+        "start": 20.401,
+        "end": 20.89
+      },
+      {
+        "text": "frente",
+        "start": 20.938,
+        "end": 21.231
+      },
+      {
+        "text": "a",
+        "start": 21.281,
+        "end": 21.329
+      },
+      {
+        "text": "hogares.",
+        "start": 21.378,
+        "end": 21.818
+      },
+      {
+        "text": "Arriba",
+        "start": 22.633,
+        "end": 23.016
+      },
+      {
+        "text": "está",
+        "start": 23.08,
+        "end": 23.334
+      },
+      {
+        "text": "Sacatepéquez,",
+        "start": 23.399,
+        "end": 24.291
+      },
+      {
+        "text": "con",
+        "start": 24.621,
+        "end": 24.762
+      },
+      {
+        "text": "99.99 %;",
+        "start": 24.81,
+        "end": 27.175
+      },
+      {
+        "text": "luego,",
+        "start": 27.649,
+        "end": 27.985
+      },
+      {
+        "text": "el",
+        "start": 28.033,
+        "end": 28.129
+      },
+      {
+        "text": "departamento",
+        "start": 28.177,
+        "end": 28.754
+      },
+      {
+        "text": "de",
+        "start": 28.801,
+        "end": 28.898
+      },
+      {
+        "text": "Guatemala,",
+        "start": 28.946,
+        "end": 29.475
+      },
+      {
+        "text": "con",
+        "start": 29.828,
+        "end": 29.991
+      },
+      {
+        "text": "99.74 %,",
+        "start": 30.046,
+        "end": 32.78
+      },
+      {
+        "text": "y",
+        "start": 33.059,
+        "end": 33.115
+      },
+      {
+        "text": "Escuintla,",
+        "start": 33.171,
+        "end": 33.787
+      },
+      {
+        "text": "con",
+        "start": 33.843,
+        "end": 34.011
+      },
+      {
+        "text": "98.52 %.",
+        "start": 34.067,
+        "end": 36.811
+      },
+      {
+        "text": "Siguen",
+        "start": 37.584,
+        "end": 37.951
+      },
+      {
+        "text": "Chimaltenango,",
+        "start": 38.012,
+        "end": 38.93
+      },
+      {
+        "text": "Quetzaltenango",
+        "start": 38.991,
+        "end": 39.847
+      },
+      {
+        "text": "y",
+        "start": 39.909,
+        "end": 39.97
+      },
+      {
+        "text": "Sololá;",
+        "start": 40.031,
+        "end": 40.521
+      },
+      {
+        "text": "después,",
+        "start": 41.195,
+        "end": 41.61
+      },
+      {
+        "text": "Totonicapán",
+        "start": 41.921,
+        "end": 42.621
+      },
+      {
+        "text": "y",
+        "start": 42.685,
+        "end": 42.748
+      },
+      {
+        "text": "Suchitepéquez.",
+        "start": 42.812,
+        "end": 43.765
+      },
+      {
+        "text": "Los",
+        "start": 44.549,
+        "end": 44.695
+      },
+      {
+        "text": "tres",
+        "start": 44.743,
+        "end": 44.938
+      },
+      {
+        "text": "primeros",
+        "start": 44.986,
+        "end": 45.374
+      },
+      {
+        "text": "comparten",
+        "start": 45.422,
+        "end": 45.859
+      },
+      {
+        "text": "distribuidora:",
+        "start": 45.907,
+        "end": 46.634
+      },
+      {
+        "text": "la",
+        "start": 47.007,
+        "end": 47.113
+      },
+      {
+        "text": "Empresa",
+        "start": 47.167,
+        "end": 47.539
+      },
+      {
+        "text": "Eléctrica",
+        "start": 47.592,
+        "end": 48.072
+      },
+      {
+        "text": "de",
+        "start": 48.125,
+        "end": 48.231
+      },
+      {
+        "text": "Guatemala,",
+        "start": 48.285,
+        "end": 48.87
+      },
+      {
+        "text": "la",
+        "start": 48.924,
+        "end": 49.03
+      },
+      {
+        "text": "de",
+        "start": 49.084,
+        "end": 49.19
+      },
+      {
+        "text": "usuarios",
+        "start": 49.243,
+        "end": 49.669
+      },
+      {
+        "text": "más",
+        "start": 49.723,
+        "end": 49.883
+      },
+      {
+        "text": "juntos.",
+        "start": 49.936,
+        "end": 50.362
+      },
+      {
+        "text": "Abajo",
+        "start": 51.2,
+        "end": 51.517
+      },
+      {
+        "text": "están",
+        "start": 51.581,
+        "end": 51.898
+      },
+      {
+        "text": "Jalapa,",
+        "start": 51.962,
+        "end": 52.469
+      },
+      {
+        "text": "Huehuetenango",
+        "start": 52.82,
+        "end": 53.629
+      },
+      {
+        "text": "y",
+        "start": 53.691,
+        "end": 53.753
+      },
+      {
+        "text": "Chiquimula;",
+        "start": 53.815,
+        "end": 54.562
+      },
+      {
+        "text": "luego,",
+        "start": 55.098,
+        "end": 55.471
+      },
+      {
+        "text": "Quiché",
+        "start": 55.796,
+        "end": 56.229
+      },
+      {
+        "text": "e",
+        "start": 56.302,
+        "end": 56.374
+      },
+      {
+        "text": "Izabal.",
+        "start": 56.446,
+        "end": 57.024
+      },
+      {
+        "text": "Baja",
+        "start": 57.691,
+        "end": 57.899
+      },
+      {
+        "text": "Verapaz",
+        "start": 57.95,
+        "end": 58.313
+      },
+      {
+        "text": "llega",
+        "start": 58.365,
+        "end": 58.624
+      },
+      {
+        "text": "a",
+        "start": 58.676,
+        "end": 58.728
+      },
+      {
+        "text": "80.84 %,",
+        "start": 58.779,
+        "end": 61.009
+      },
+      {
+        "text": "y",
+        "start": 61.06,
+        "end": 61.112
+      },
+      {
+        "text": "Petén,",
+        "start": 61.164,
+        "end": 61.527
+      },
+      {
+        "text": "a",
+        "start": 62.702,
+        "end": 62.755
+      },
+      {
+        "text": "76.59 %.",
+        "start": 62.808,
+        "end": 65.508
+      },
+      {
+        "text": "Alta",
+        "start": 66.22,
+        "end": 66.444
+      },
+      {
+        "text": "Verapaz",
+        "start": 66.5,
+        "end": 66.892
+      },
+      {
+        "text": "se",
+        "start": 66.949,
+        "end": 67.06
+      },
+      {
+        "text": "queda",
+        "start": 67.117,
+        "end": 67.397
+      },
+      {
+        "text": "sola,",
+        "start": 67.453,
+        "end": 67.789
+      },
+      {
+        "text": "con",
+        "start": 67.845,
+        "end": 68.013
+      },
+      {
+        "text": "51.79 %.",
+        "start": 68.069,
+        "end": 70.871
+      },
+      {
+        "text": "Según",
+        "start": 71.633,
+        "end": 71.898
+      },
+      {
+        "text": "el",
+        "start": 71.951,
+        "end": 72.057
+      },
+      {
+        "text": "Ministerio",
+        "start": 72.11,
+        "end": 72.639
+      },
+      {
+        "text": "de",
+        "start": 72.691,
+        "end": 72.797
+      },
+      {
+        "text": "Energía",
+        "start": 72.85,
+        "end": 73.221
+      },
+      {
+        "text": "y",
+        "start": 73.273,
+        "end": 73.326
+      },
+      {
+        "text": "Minas,",
+        "start": 73.379,
+        "end": 73.75
+      },
+      {
+        "text": "las",
+        "start": 73.802,
+        "end": 73.961
+      },
+      {
+        "text": "comunidades",
+        "start": 74.013,
+        "end": 74.596
+      },
+      {
+        "text": "que",
+        "start": 74.649,
+        "end": 74.807
+      },
+      {
+        "text": "faltan",
+        "start": 74.861,
+        "end": 75.178
+      },
+      {
+        "text": "están",
+        "start": 75.231,
+        "end": 75.495
+      },
+      {
+        "text": "dispersas,",
+        "start": 75.548,
+        "end": 76.13
+      },
+      {
+        "text": "entre",
+        "start": 76.445,
+        "end": 76.75
+      },
+      {
+        "text": "montañas",
+        "start": 76.811,
+        "end": 77.297
+      },
+      {
+        "text": "y",
+        "start": 77.358,
+        "end": 77.419
+      },
+      {
+        "text": "sin",
+        "start": 77.48,
+        "end": 77.661
+      },
+      {
+        "text": "caminos.",
+        "start": 77.722,
+        "end": 78.271
+      },
+      {
+        "text": "La",
+        "start": 78.912,
+        "end": 79.021
+      },
+      {
+        "text": "línea",
+        "start": 79.075,
+        "end": 79.347
+      },
+      {
+        "text": "sube",
+        "start": 79.402,
+        "end": 79.619
+      },
+      {
+        "text": "de",
+        "start": 79.674,
+        "end": 79.783
+      },
+      {
+        "text": "poste",
+        "start": 79.837,
+        "end": 80.109
+      },
+      {
+        "text": "en",
+        "start": 80.164,
+        "end": 80.273
+      },
+      {
+        "text": "poste",
+        "start": 80.326,
+        "end": 80.599
+      },
+      {
+        "text": "y",
+        "start": 80.848,
+        "end": 80.903
+      },
+      {
+        "text": "se",
+        "start": 80.956,
+        "end": 81.065
+      },
+      {
+        "text": "acaba",
+        "start": 81.119,
+        "end": 81.39
+      },
+      {
+        "text": "antes",
+        "start": 81.445,
+        "end": 81.715
+      },
+      {
+        "text": "de",
+        "start": 81.77,
+        "end": 81.878
+      },
+      {
+        "text": "las",
+        "start": 81.932,
+        "end": 82.095
+      },
+      {
+        "text": "últimas",
+        "start": 82.149,
+        "end": 82.528
+      },
+      {
+        "text": "casas.",
+        "start": 82.583,
+        "end": 82.962
+      },
+      {
+        "text": "Conectar",
+        "start": 83.759,
+        "end": 84.182
+      },
+      {
+        "text": "un",
+        "start": 84.235,
+        "end": 84.341
+      },
+      {
+        "text": "hogar",
+        "start": 84.394,
+        "end": 84.659
+      },
+      {
+        "text": "así",
+        "start": 84.712,
+        "end": 84.871
+      },
+      {
+        "text": "puede",
+        "start": 84.924,
+        "end": 85.189
+      },
+      {
+        "text": "costar",
+        "start": 85.242,
+        "end": 85.56
+      },
+      {
+        "text": "hasta",
+        "start": 85.613,
+        "end": 85.879
+      },
+      {
+        "text": "3,000",
+        "start": 85.931,
+        "end": 86.356
+      },
+      {
+        "text": "dólares.",
+        "start": 86.409,
+        "end": 86.886
+      },
+      {
+        "text": "Ahí,",
+        "start": 87.499,
+        "end": 87.814
+      },
+      {
+        "text": "la",
+        "start": 87.877,
+        "end": 88.003
+      },
+      {
+        "text": "noche",
+        "start": 88.066,
+        "end": 88.38
+      },
+      {
+        "text": "se",
+        "start": 88.443,
+        "end": 88.569
+      },
+      {
+        "text": "alumbra",
+        "start": 88.632,
+        "end": 89.072
+      },
+      {
+        "text": "con",
+        "start": 89.136,
+        "end": 89.324
+      },
+      {
+        "text": "velas.",
+        "start": 89.388,
+        "end": 89.828
+      },
+      {
+        "text": "De",
+        "start": 90.6,
+        "end": 90.71
+      },
+      {
+        "text": "2021",
+        "start": 90.765,
+        "end": 91.697
+      },
+      {
+        "text": "a",
+        "start": 91.752,
+        "end": 91.806
+      },
+      {
+        "text": "2022,",
+        "start": 91.862,
+        "end": 92.904
+      },
+      {
+        "text": "todos",
+        "start": 92.958,
+        "end": 93.233
+      },
+      {
+        "text": "los",
+        "start": 93.287,
+        "end": 93.452
+      },
+      {
+        "text": "departamentos",
+        "start": 93.506,
+        "end": 94.22
+      },
+      {
+        "text": "subieron.",
+        "start": 94.275,
+        "end": 94.823
+      },
+      {
+        "text": "Pero",
+        "start": 95.265,
+        "end": 95.52
+      },
+      {
+        "text": "Alta",
+        "start": 95.585,
+        "end": 95.839
+      },
+      {
+        "text": "Verapaz",
+        "start": 95.904,
+        "end": 96.35
+      },
+      {
+        "text": "sigue",
+        "start": 96.414,
+        "end": 96.733
+      },
+      {
+        "text": "sola",
+        "start": 96.797,
+        "end": 97.052
+      },
+      {
+        "text": "abajo.",
+        "start": 97.116,
+        "end": 97.563
+      },
+      {
+        "text": "¿Y",
+        "start": 98.328,
+        "end": 98.385
+      },
+      {
+        "text": "tu",
+        "start": 98.444,
+        "end": 98.559
+      },
+      {
+        "text": "departamento,",
+        "start": 98.616,
+        "end": 99.425
+      },
+      {
+        "text": "de",
+        "start": 99.742,
+        "end": 99.843
+      },
+      {
+        "text": "qué",
+        "start": 99.893,
+        "end": 100.044
+      },
+      {
+        "text": "lado",
+        "start": 100.095,
+        "end": 100.295
+      },
+      {
+        "text": "quedó?",
+        "start": 100.345,
+        "end": 100.697
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        22.6333,
+        83.3667
+      ]
+    },
+    "seguir": {
+      "t": 51.9,
+      "dur": 3.0
+    },
+    "pie": "Fuente: MEM, Índice de Cobertura Eléctrica 2021 y 2022 · Límites: geoBoundaries · Relieve: Mapzen · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no es un lugar real",
+    "cierre": {
+      "t": 98.3333,
+      "frase": "Pero Alta Verapaz sigue sola abajo. ¿Y tu departamento, de qué lado quedó?",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ],
+      "velo": 0.45
+    }
+  },
+  "fecha": "2026-12-15",
+  "oficio": 5,
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "noche",
+      "mapa_razon": "Lo contado es un dato por departamento que cubre todo el país: solo desde arriba se ve que la cobertura eléctrica está casi completa en el centro y cae hacia el norte, con Alta Verapaz muy por debajo de todos.",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "menos_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 99.74,
+            "gt02": 93.57,
+            "gt03": 99.99,
+            "gt04": 98.24,
+            "gt05": 98.52,
+            "gt06": 92.31,
+            "gt07": 96.61,
+            "gt08": 95.83,
+            "gt09": 96.85,
+            "gt10": 94.39,
+            "gt11": 94.25,
+            "gt12": 91.21,
+            "gt13": 83.76,
+            "gt14": 82.17,
+            "gt15": 80.84,
+            "gt16": 51.79,
+            "gt17": 76.59,
+            "gt18": 81.7,
+            "gt19": 89.52,
+            "gt20": 82.43,
+            "gt21": 88.0,
+            "gt22": 93.18
+          },
+          "antes": {
+            "gt01": 99.45,
+            "gt02": 93.04,
+            "gt03": 99.62,
+            "gt04": 97.48,
+            "gt05": 97.44,
+            "gt06": 91.79,
+            "gt07": 96.01,
+            "gt08": 95.5,
+            "gt09": 96.51,
+            "gt10": 94.06,
+            "gt11": 93.89,
+            "gt12": 90.57,
+            "gt13": 82.69,
+            "gt14": 81.47,
+            "gt15": 78.34,
+            "gt16": 50.89,
+            "gt17": 74.7,
+            "gt18": 80.46,
+            "gt19": 89.2,
+            "gt20": 81.73,
+            "gt21": 87.54,
+            "gt22": 92.18
+          }
+        }
+      ],
+      "protagonista": "mapa",
+      "sonido": "ninguno",
+      "notas": "Pie: «Fuente: MEM, Índice de Cobertura Eléctrica 2021 y 2022 · Límites: geoBoundaries». sentido menos_es_peor: el peor (acento pleno) es el de MENOS cobertura; forma.json lista «peores» como los más altos (lo calculó con mas_es_peor): con este sentido, `peores: 1` debe dar Alta Verapaz y `peores: 8` los 8 de abajo; si el storyboard muestra otra cosa, se usa `unidades` explícitas. Los 8 de arriba (mejores 8): gt03, gt01, gt05, gt04, gt09, gt07, gt08, gt10. Los 8 de abajo: gt21, gt13, gt20, gt14, gt18, gt15, gt17, gt16. Razón arriba: rz-h14 + rz-h15 (EEGSA, densidad de usuarios); razón abajo: rz-h01 (dispersión, topografía, falta de vías) en el mundo aldea, con rz-h02/rz-c13 (costo) y rz-h11 (velas, queroseno, baterías). R5: los 22 suben de 2021 a 2022 (cálculo sobre cob-c01..c22 y cob-c24..c45). Kicker «EL MAPA DE · LA LUZ». C3D13: el mapa se deja a mitad para la aldea y vuelve solo para el cierre (bucle al peor)."
+    },
+    "aldea": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 1622,
+      "tamano_m": 1600,
+      "estilo": "noche",
+      "sonido": "amb-noche",
+      "protagonista": "aldea",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "aldea",
+          "tipo": "aldeasinred",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "casas_red": 7,
+          "casas_lejos": 6,
+          "separacion": 0.8,
+          "postes": 6,
+          "red": 0,
+          "personas": 8,
+          "personajes": true,
+          "vela_s": 15.0,
+          "semilla": 1,
+          "tamano_gente": 1.4,
+          "vela_brillo": 0.9
+        },
+        {
+          "id": "vecino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "camino": "aldea.vereda",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "35%",
+              "vel_kmh": 3
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "hijo",
+          "tipo": "actor",
+          "objeto": "nino",
+          "junto_a": "vecino",
+          "lado_m": 0.9,
+          "pose": "caminar",
+          "tamano": 1.6
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "camino": "aldea.vereda",
+          "pose": "trotar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "10%",
+              "vel_kmh": 3.5
+            }
+          ]
+        },
+        {
+          "id": "madre",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": "aldea.fogon",
+          "rumbo": 200,
+          "pose": "cuclillas"
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "camino": "aldea.vereda",
+          "pose": "comer",
+          "claves": [
+            {
+              "t": 0,
+              "s": "88%",
+              "vel_kmh": 0
+            }
+          ]
+        },
+        {
+          "id": "lenador",
+          "tipo": "actor",
+          "objeto": "anciano",
+          "camino": "aldea.vereda",
+          "pose": "hachar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "96%",
+              "vel_kmh": 0
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "cargadora",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "camino": "aldea.vereda",
+          "pose": "cargar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "40%",
+              "vel_kmh": 0
+            },
+            {
+              "t": 76.4333,
+              "s": "40%",
+              "vel_kmh": 2.5
+            }
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "nina",
+          "tipo": "actor",
+          "objeto": "nina",
+          "junto_a": "madre",
+          "lado_m": 0.8,
+          "pose": "sentado",
+          "tamano": 1.2
+        }
+      ],
+      "escena": {
+        "que_pasa": "Escenario (así sería, esquema): una comunidad rural dispersa en una ladera de montaña, de noche; la línea de distribución sube en postes y alimenta las casas de abajo hasta un último poste; las casas más lejanas, sueltas entre el bosque, quedan sin cable y se alumbran con vela.",
+        "quien": "vecinos de las casas de abajo en su puerta y una familia de una casa lejana junto a su vela y su fogón; un vecino con su hijo y una vecina que carga leña suben la vereda; un abuelo raja leña junto a la casa lejana",
+        "con_que": "postes con su línea y un transformador de poste, vela, fogón de leña para cocinar, casas de madera con techo de lámina",
+        "se_mueve": "la línea que se enciende poste por poste hasta el último y se detiene; las ventanas de abajo que prenden su foco; la llama de la vela; la gente que camina por la vereda y conversa en su puerta; el abuelo que raja leña; la vecina que sube con su carga; la mujer que enciende la vela",
+        "sostiene": [
+          {
+            "que": "la gente vive dispersa entre montañas y sin vías, lo que complica llevar la red",
+            "hecho": "rz-h01"
+          },
+          {
+            "que": "en muchas comunidades no es posible llegar con redes de distribución",
+            "hecho": "rz-h04"
+          },
+          {
+            "que": "en áreas remotas la red no es viable",
+            "hecho": "rz-h20"
+          },
+          {
+            "que": "casas de madera con techo de lámina",
+            "hecho": "visual-aldea-h01"
+          },
+          {
+            "que": "la vela como luz de noche de las casas sin red",
+            "hecho": "visual-aldea-h02"
+          },
+          {
+            "que": "el transformador monofásico en el poste",
+            "hecho": "visual-aldea-h04"
+          },
+          {
+            "que": "el fogón de leña para cocinar",
+            "hecho": "rz-h09"
+          },
+          {
+            "que": "el material de los postes, la acometida, el número de casas y postes y la distancia del último poste",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema genérico de una comunidad dispersa: no es un lugar real ni Alta Verapaz en particular; ilustra la razón que da el MEM (dispersión, montaña, sin vías) sin afirmar distancias ni cantidades."
+      },
+      "notas": "Aviso «Esquema». Entra con fundido desde el bloque de Alta Verapaz. Sin linterna (visual-aldea-h08 no confirmado) ni fogón como luz: la luz de las casas lejanas es la vela."
+    }
+  },
+  "tramos": [
+    {
+      "id": "mapa-1",
+      "mundo": "mapa",
+      "desde": 0.0,
+      "hasta": 71.6333,
+      "camara": [
+        {
+          "mira": "mapa.gt03",
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_km": 420,
+          "t": 0.0
+        },
+        {
+          "mira": "mapa.gt16",
+          "azimut": 0,
+          "elevacion": 50,
+          "dist_km": 450,
+          "t": 3.5
+        },
+        {
+          "mira": [
+            -90.25,
+            15.2
+          ],
+          "dist_km": 980,
+          "azimut": 0,
+          "elevacion": 76,
+          "t": 12.5667
+        },
+        {
+          "mira": [
+            -90.3,
+            15.3
+          ],
+          "dist_km": 940,
+          "azimut": -6,
+          "elevacion": 74,
+          "t": 21.8333
+        },
+        {
+          "mira": [
+            -90.7,
+            14.0
+          ],
+          "dist_km": 560,
+          "azimut": 0,
+          "elevacion": 66,
+          "t": 36.8
+        },
+        {
+          "mira": [
+            -91.15,
+            14.8
+          ],
+          "dist_km": 260,
+          "azimut": 0,
+          "elevacion": 70,
+          "t": 39.0
+        },
+        {
+          "mira": [
+            -91.2,
+            14.75
+          ],
+          "dist_km": 260,
+          "azimut": -4,
+          "elevacion": 68,
+          "t": 43.7667
+        },
+        {
+          "mira": [
+            -90.6,
+            14.4
+          ],
+          "dist_km": 330,
+          "azimut": 8,
+          "elevacion": 54,
+          "t": 50.3667
+        },
+        {
+          "mira": [
+            -90.4,
+            15.3
+          ],
+          "dist_km": 960,
+          "azimut": 0,
+          "elevacion": 76,
+          "t": 57.0333
+        },
+        {
+          "mira": "mapa.gt16",
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 52,
+          "t": 67.8
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 4.5,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "orden": "peor-al-final",
+          "sfx": "corriente"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dur": 1.6,
+          "unidades": [
+            "gt16"
+          ],
+          "km": 10,
+          "sfx": "grave",
+          "t": 4.1333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dur": 0.8,
+          "t": 16.4333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "neutro",
+          "dur": 0.6,
+          "t": 19.9667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dur": 2.4,
+          "orden": "oeste-este",
+          "t": 20.9333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt03"
+          ],
+          "sfx": "tic",
+          "t": 23.4
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt03",
+            "gt01"
+          ],
+          "t": 28.0333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05"
+          ],
+          "t": 33.1667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt04"
+          ],
+          "t": 37.6
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt04",
+            "gt09"
+          ],
+          "t": 39.0
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt04",
+            "gt09",
+            "gt07"
+          ],
+          "t": 40.0333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt04",
+            "gt09",
+            "gt07",
+            "gt08",
+            "gt10"
+          ],
+          "t": 41.9333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.0,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05"
+          ],
+          "sfx": "whoosh",
+          "t": 44.5333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 1.2,
+          "unidades": [
+            "gt21",
+            "gt13",
+            "gt20",
+            "gt14",
+            "gt18",
+            "gt15",
+            "gt17",
+            "gt16"
+          ],
+          "orden": "juntos",
+          "t": 51.2
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt15",
+            "gt17",
+            "gt16"
+          ],
+          "t": 57.7
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt16"
+          ],
+          "t": 66.2333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dur": 1.6,
+          "unidades": [
+            "gt16"
+          ],
+          "km": 10,
+          "sfx": "grave",
+          "t": 66.9333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "alto": 40,
+          "t": 32.9333,
+          "hasta": 37.2
+        },
+        {
+          "lugar": "mapa.gt04",
+          "texto": "Chimaltenango",
+          "alto": 110,
+          "t": 37.7667,
+          "hasta": 40.2333
+        },
+        {
+          "lugar": "mapa.gt09",
+          "texto": "Quetzaltenango",
+          "alto": 200,
+          "t": 38.7333,
+          "hasta": 40.9333
+        },
+        {
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "alto": 40,
+          "t": 39.7667,
+          "hasta": 42.0
+        },
+        {
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "alto": 190,
+          "t": 41.6667,
+          "hasta": 44.1667
+        },
+        {
+          "lugar": "mapa.gt21",
+          "texto": "Jalapa",
+          "alto": 110,
+          "sub": "88 %",
+          "t": 51.7,
+          "hasta": 57.3667
+        },
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 40,
+          "sub": "83.76 %",
+          "t": 52.5667,
+          "hasta": 57.3667
+        },
+        {
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "alto": 200,
+          "sub": "82.43 %",
+          "t": 53.5667,
+          "hasta": 57.3667
+        }
+      ],
+      "anotaciones": [
+        {
+          "t": 0.0,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "hasta": 3.8333
+        },
+        {
+          "t": 0.0,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "hasta": 3.8333
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "t": 4.4333,
+          "hasta": 12.9667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt01",
+          "texto": "Índice de Cobertura Eléctrica",
+          "sub": "usuarios ÷ hogares · MEM",
+          "t": 16.5,
+          "hasta": 22.6333
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "t": 23.1333,
+          "hasta": 37.2
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt01",
+          "texto": "Guatemala",
+          "t": 27.7667,
+          "hasta": 37.2
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt10",
+          "texto": "Suchitepéquez",
+          "sub": "94.39 %",
+          "t": 42.5667,
+          "hasta": 44.3667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt01",
+          "texto": "Empresa Eléctrica de Guatemala",
+          "sub": "Guatemala · Sacatepéquez · Escuintla",
+          "t": 46.7667,
+          "hasta": 51.2
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt14",
+          "texto": "Quiché",
+          "sub": "82.17 %",
+          "t": 55.5333,
+          "hasta": 57.3333
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal",
+          "sub": "81.7 %",
+          "t": 56.2,
+          "hasta": 58.0
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt15",
+          "texto": "Baja Verapaz",
+          "t": 57.4333,
+          "hasta": 68.2
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt17",
+          "texto": "Petén",
+          "t": 60.9,
+          "hasta": 68.2
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "t": 65.9667,
+          "hasta": 71.2
+        }
+      ]
+    },
+    {
+      "id": "aldea-2",
+      "mundo": "aldea",
+      "desde": 71.6333,
+      "hasta": 90.6,
+      "camara": [
+        {
+          "mira": "aldea.vereda",
+          "dist_m": 45,
+          "azimut": 20,
+          "elevacion": 22,
+          "t": 71.6333
+        },
+        {
+          "mira": "aldea.ultimo-poste",
+          "dist_m": 160,
+          "azimut": 10,
+          "elevacion": 24,
+          "t": 75.5333
+        },
+        {
+          "mira": "aldea.ultimo-poste",
+          "dist_m": 140,
+          "azimut": 0,
+          "elevacion": 20,
+          "t": 78.2667
+        },
+        {
+          "mira": [
+            -1.0,
+            14.0
+          ],
+          "dist_m": 80,
+          "azimut": -20,
+          "elevacion": 18,
+          "mira_lev_m": 8,
+          "para": true,
+          "t": 80.9667
+        },
+        {
+          "mira": "aldea.ultimo-poste",
+          "dist_m": 120,
+          "azimut": -30,
+          "elevacion": 22,
+          "t": 82.9667
+        },
+        {
+          "mira": "aldea.casa-lejana",
+          "dist_m": 55,
+          "azimut": 8,
+          "elevacion": 22,
+          "para": true,
+          "t": 84.9333
+        },
+        {
+          "mira": "aldea.fogon",
+          "dist_m": 14,
+          "azimut": 72,
+          "elevacion": 14,
+          "t": 87.5
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "aldea",
+          "nombre": "red",
+          "de": 0,
+          "a": 1,
+          "t": 78.9,
+          "dur": 2.478
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "aldea.vereda",
+          "texto": "Esquema · una comunidad dispersa",
+          "alto": 230,
+          "t": 72.0333,
+          "hasta": 77.7
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "aldea.casa-lejana",
+              "texto": "Casas sueltas"
+            },
+            {
+              "en": "aldea.vereda",
+              "texto": "Solo vereda",
+              "hacia": "arriba-der"
+            }
+          ],
+          "cada_s": 1.8,
+          "t": 75.3,
+          "hasta": 78.6667
+        },
+        {
+          "tipo": "flecha",
+          "de": "aldea.transformador",
+          "a": "aldea.ultimo-poste",
+          "texto": "La línea",
+          "dibuja_s": 1.5,
+          "t": 79.1667,
+          "hasta": 81.8
+        },
+        {
+          "tipo": "foco",
+          "sobre": "aldea.ultimo-poste",
+          "radio_m": 12,
+          "t": 80.7,
+          "hasta": 83.3667
+        },
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "aldea.ultimo-poste",
+              "texto": "Último poste"
+            },
+            {
+              "en": "aldea.casa-lejana",
+              "texto": "Sin cable",
+              "hacia": "arriba-izq"
+            }
+          ],
+          "cada_s": 1.4,
+          "t": 80.7,
+          "hasta": 83.3667
+        },
+        {
+          "tipo": "flecha",
+          "de": "aldea.ultimo-poste",
+          "a": "aldea.casa-lejana",
+          "texto": "Falta conectar",
+          "t": 83.5,
+          "hasta": 85.9667
+        },
+        {
+          "tipo": "foco",
+          "sobre": "aldea.casa-lejana",
+          "radio_m": 14,
+          "t": 84.6667,
+          "hasta": 88.7667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "mapa-3",
+      "mundo": "mapa",
+      "desde": 90.6,
+      "hasta": 103.8333,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 90.6
+        },
+        {
+          "mira": "mapa.gt16",
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 95.2667
+        },
+        {
+          "mira": [
+            -90.05,
+            15.95
+          ],
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_km": 250,
+          "t": 100.7
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "cambio",
+          "dur": 3.0,
+          "sfx": "corriente",
+          "t": 90.6
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dur": 0.6,
+          "orden": "juntos",
+          "t": 95.2667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt16"
+          ],
+          "t": 95.6
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dur": 1.4,
+          "unidades": [
+            "gt16"
+          ],
+          "km": 10,
+          "t": 96.4
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt16"
+          ],
+          "t": 98.3333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt14",
+          "texto": "2021 → 2022",
+          "sub": "todos subieron",
+          "t": 91.0,
+          "hasta": 96.7333
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "mapa.gt16"
+          ],
+          "radio_m": 45000,
+          "periodo_s": 1.6,
+          "anillos": 2,
+          "t": 98.0667,
+          "hasta": 103.8333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

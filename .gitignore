@@ -89,3 +89,8 @@ sesiones/_fixture_reconstruccion/hoja.png
 sesiones/_fixture_reconstruccion/hf/
 congreso/*/*.mp4
 express-historia/*/*.mp4
+# videos-comprados/: tus datos de emisor (NIT, teléfono) y los MP4 de los clientes quedan fuera de git
+videos-comprados/emisor.json
+videos-comprados/propuesta-de-servicios/
+videos-comprados/proyectos/*/05-video/*.mp4
+videos-comprados/proyectos/*/06-entrega/*.mp4

@@ -1,0 +1,1941 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "color",
+  "paleta": "atitlan",
+  "fps": 30,
+  "duracion_s": 101.1333,
+  "protagonista": "mapa",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "EL MAPA DE · EL ASFALTO",
+        "texto": "¿Por qué Chimaltenango tiene tan poco pavimento?",
+        "hasta": 16.5333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "43.33 %",
+        "rotulo": "de la red vial pavimentada · todo el país",
+        "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+        "t": 5.0,
+        "hasta": 13.3667
+      },
+      {
+        "valor": "0 km",
+        "rotulo": "de caminos rurales pavimentados · todo el país",
+        "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+        "t": 13.3667,
+        "hasta": 17.3667
+      },
+      {
+        "valor": "82.24 %",
+        "rotulo": "Guatemala",
+        "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+        "t": 18.6,
+        "hasta": 23.0667
+      },
+      {
+        "valor": "77.49 %",
+        "rotulo": "Sacatepéquez",
+        "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+        "t": 23.0667,
+        "hasta": 26.7333
+      },
+      {
+        "valor": "65.37 %",
+        "rotulo": "El Progreso",
+        "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+        "t": 26.7333,
+        "hasta": 29.5333
+      },
+      {
+        "valor": "20.88 %",
+        "rotulo": "Chimaltenango",
+        "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+        "t": 42.7667,
+        "hasta": 46.4667
+      },
+      {
+        "valor": "26.6 %",
+        "rotulo": "Totonicapán",
+        "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+        "t": 46.4667,
+        "hasta": 49.2333
+      },
+      {
+        "valor": "27.15 %",
+        "rotulo": "Baja Verapaz",
+        "fuente": "DGC/CIV, Plan de Desarrollo Vial 2018",
+        "t": 49.2333,
+        "hasta": 51.4333
+      },
+      {
+        "valor": "65 km",
+        "rotulo": "de terracería dañados por la lluvia · 2014",
+        "fuente": "Prensa Libre",
+        "t": 66.9667,
+        "hasta": 70.8667
+      },
+      {
+        "valor": "35,000",
+        "rotulo": "personas de 180 comunidades, incomunicadas · 2014",
+        "fuente": "Prensa Libre",
+        "t": 71.4,
+        "hasta": 74.6
+      },
+      {
+        "valor": "1 de cada 4",
+        "rotulo": "personas rurales: más de 2 km hasta un camino de todo el año",
+        "fuente": "Banco Mundial, 2024",
+        "t": 82.5,
+        "hasta": 88.1
+      }
+    ],
+    "palabras": [
+      {
+        "text": "¿Por",
+        "start": 0.187,
+        "end": 0.355
+      },
+      {
+        "text": "qué",
+        "start": 0.41,
+        "end": 0.578
+      },
+      {
+        "text": "Chimaltenango,",
+        "start": 0.634,
+        "end": 1.471
+      },
+      {
+        "text": "en",
+        "start": 1.526,
+        "end": 1.638
+      },
+      {
+        "text": "Guatemala,",
+        "start": 1.694,
+        "end": 2.308
+      },
+      {
+        "text": "tiene",
+        "start": 2.364,
+        "end": 2.643
+      },
+      {
+        "text": "tan",
+        "start": 2.698,
+        "end": 2.866
+      },
+      {
+        "text": "poco",
+        "start": 2.922,
+        "end": 3.145
+      },
+      {
+        "text": "pavimento?",
+        "start": 3.201,
+        "end": 3.815
+      },
+      {
+        "text": "En",
+        "start": 4.455,
+        "end": 4.553
+      },
+      {
+        "text": "el",
+        "start": 4.601,
+        "end": 4.7
+      },
+      {
+        "text": "país,",
+        "start": 4.749,
+        "end": 5.042
+      },
+      {
+        "text": "el",
+        "start": 5.091,
+        "end": 5.19
+      },
+      {
+        "text": "43.33 %",
+        "start": 5.239,
+        "end": 7.54
+      },
+      {
+        "text": "de",
+        "start": 7.589,
+        "end": 7.687
+      },
+      {
+        "text": "la",
+        "start": 7.735,
+        "end": 7.833
+      },
+      {
+        "text": "red",
+        "start": 7.882,
+        "end": 8.03
+      },
+      {
+        "text": "vial",
+        "start": 8.078,
+        "end": 8.274
+      },
+      {
+        "text": "tiene",
+        "start": 8.323,
+        "end": 8.568
+      },
+      {
+        "text": "pavimento;",
+        "start": 8.617,
+        "end": 9.155
+      },
+      {
+        "text": "en",
+        "start": 9.632,
+        "end": 9.743
+      },
+      {
+        "text": "Chimaltenango,",
+        "start": 9.799,
+        "end": 10.632
+      },
+      {
+        "text": "el",
+        "start": 10.689,
+        "end": 10.8
+      },
+      {
+        "text": "20.88 %.",
+        "start": 10.855,
+        "end": 13.08
+      },
+      {
+        "text": "De",
+        "start": 13.608,
+        "end": 13.762
+      },
+      {
+        "text": "los",
+        "start": 13.84,
+        "end": 14.072
+      },
+      {
+        "text": "caminos",
+        "start": 14.15,
+        "end": 14.691
+      },
+      {
+        "text": "rurales,",
+        "start": 14.769,
+        "end": 15.377
+      },
+      {
+        "text": "ninguno.",
+        "start": 15.995,
+        "end": 16.032
+      },
+      {
+        "text": "Arriba,",
+        "start": 16.533,
+        "end": 16.954
+      },
+      {
+        "text": "el",
+        "start": 17.007,
+        "end": 17.112
+      },
+      {
+        "text": "departamento",
+        "start": 17.165,
+        "end": 17.797
+      },
+      {
+        "text": "de",
+        "start": 17.85,
+        "end": 17.955
+      },
+      {
+        "text": "Guatemala,",
+        "start": 18.008,
+        "end": 18.587
+      },
+      {
+        "text": "con",
+        "start": 18.64,
+        "end": 18.798
+      },
+      {
+        "text": "82.24 %;",
+        "start": 18.851,
+        "end": 21.221
+      },
+      {
+        "text": "Sacatepéquez,",
+        "start": 21.881,
+        "end": 22.757
+      },
+      {
+        "text": "con",
+        "start": 23.103,
+        "end": 23.26
+      },
+      {
+        "text": "77.49,",
+        "start": 23.311,
+        "end": 25.391
+      },
+      {
+        "text": "y",
+        "start": 25.859,
+        "end": 25.916
+      },
+      {
+        "text": "El",
+        "start": 25.972,
+        "end": 26.087
+      },
+      {
+        "text": "Progreso,",
+        "start": 26.143,
+        "end": 26.713
+      },
+      {
+        "text": "con",
+        "start": 26.771,
+        "end": 26.941
+      },
+      {
+        "text": "65.37.",
+        "start": 26.999,
+        "end": 29.221
+      },
+      {
+        "text": "Les",
+        "start": 29.844,
+        "end": 30.02
+      },
+      {
+        "text": "siguen",
+        "start": 30.079,
+        "end": 30.43
+      },
+      {
+        "text": "Jutiapa",
+        "start": 30.488,
+        "end": 30.898
+      },
+      {
+        "text": "y",
+        "start": 30.957,
+        "end": 31.015
+      },
+      {
+        "text": "Escuintla;",
+        "start": 31.073,
+        "end": 31.718
+      },
+      {
+        "text": "luego,",
+        "start": 32.232,
+        "end": 32.682
+      },
+      {
+        "text": "Retalhuleu,",
+        "start": 32.747,
+        "end": 33.518
+      },
+      {
+        "text": "Quetzaltenango",
+        "start": 33.582,
+        "end": 34.481
+      },
+      {
+        "text": "y",
+        "start": 34.546,
+        "end": 34.611
+      },
+      {
+        "text": "Zacapa.",
+        "start": 34.674,
+        "end": 35.189
+      },
+      {
+        "text": "En",
+        "start": 35.744,
+        "end": 35.862
+      },
+      {
+        "text": "varios,",
+        "start": 35.921,
+        "end": 36.392
+      },
+      {
+        "text": "las",
+        "start": 36.451,
+        "end": 36.628
+      },
+      {
+        "text": "rutas",
+        "start": 36.687,
+        "end": 36.981
+      },
+      {
+        "text": "centroamericanas",
+        "start": 37.041,
+        "end": 37.983
+      },
+      {
+        "text": "van",
+        "start": 38.041,
+        "end": 38.219
+      },
+      {
+        "text": "pavimentadas",
+        "start": 38.278,
+        "end": 38.984
+      },
+      {
+        "text": "de",
+        "start": 39.043,
+        "end": 39.161
+      },
+      {
+        "text": "punta",
+        "start": 39.22,
+        "end": 39.514
+      },
+      {
+        "text": "a",
+        "start": 39.573,
+        "end": 39.632
+      },
+      {
+        "text": "punta.",
+        "start": 39.691,
+        "end": 40.103
+      },
+      {
+        "text": "En",
+        "start": 40.867,
+        "end": 40.977
+      },
+      {
+        "text": "la",
+        "start": 41.032,
+        "end": 41.142
+      },
+      {
+        "text": "otra",
+        "start": 41.198,
+        "end": 41.418
+      },
+      {
+        "text": "punta,",
+        "start": 41.473,
+        "end": 41.859
+      },
+      {
+        "text": "Chimaltenango,",
+        "start": 41.913,
+        "end": 42.739
+      },
+      {
+        "text": "con",
+        "start": 42.795,
+        "end": 42.96
+      },
+      {
+        "text": "20.88 %;",
+        "start": 43.015,
+        "end": 45.219
+      },
+      {
+        "text": "Totonicapán,",
+        "start": 45.615,
+        "end": 46.412
+      },
+      {
+        "text": "con",
+        "start": 46.473,
+        "end": 46.658
+      },
+      {
+        "text": "26.6,",
+        "start": 46.719,
+        "end": 48.129
+      },
+      {
+        "text": "y",
+        "start": 48.19,
+        "end": 48.251
+      },
+      {
+        "text": "Baja",
+        "start": 48.313,
+        "end": 48.558
+      },
+      {
+        "text": "Verapaz,",
+        "start": 48.619,
+        "end": 49.171
+      },
+      {
+        "text": "con",
+        "start": 49.232,
+        "end": 49.416
+      },
+      {
+        "text": "27.15.",
+        "start": 49.478,
+        "end": 51.071
+      },
+      {
+        "text": "Con",
+        "start": 51.871,
+        "end": 52.033
+      },
+      {
+        "text": "ellos,",
+        "start": 52.087,
+        "end": 52.465
+      },
+      {
+        "text": "Alta",
+        "start": 52.519,
+        "end": 52.735
+      },
+      {
+        "text": "Verapaz",
+        "start": 52.789,
+        "end": 53.168
+      },
+      {
+        "text": "y",
+        "start": 53.221,
+        "end": 53.276
+      },
+      {
+        "text": "Quiché;",
+        "start": 53.329,
+        "end": 53.761
+      },
+      {
+        "text": "luego,",
+        "start": 54.064,
+        "end": 54.499
+      },
+      {
+        "text": "Huehuetenango,",
+        "start": 54.562,
+        "end": 55.496
+      },
+      {
+        "text": "Petén",
+        "start": 55.558,
+        "end": 55.869
+      },
+      {
+        "text": "y",
+        "start": 55.931,
+        "end": 55.993
+      },
+      {
+        "text": "Jalapa.",
+        "start": 56.056,
+        "end": 56.554
+      },
+      {
+        "text": "El",
+        "start": 57.138,
+        "end": 57.243
+      },
+      {
+        "text": "interior",
+        "start": 57.296,
+        "end": 57.718
+      },
+      {
+        "text": "es",
+        "start": 57.77,
+        "end": 57.876
+      },
+      {
+        "text": "montañoso",
+        "start": 57.929,
+        "end": 58.403
+      },
+      {
+        "text": "y",
+        "start": 58.456,
+        "end": 58.509
+      },
+      {
+        "text": "abrupto,",
+        "start": 58.561,
+        "end": 59.036
+      },
+      {
+        "text": "y",
+        "start": 59.089,
+        "end": 59.141
+      },
+      {
+        "text": "eso",
+        "start": 59.194,
+        "end": 59.352
+      },
+      {
+        "text": "dificulta",
+        "start": 59.405,
+        "end": 59.879
+      },
+      {
+        "text": "las",
+        "start": 59.932,
+        "end": 60.09
+      },
+      {
+        "text": "comunicaciones.",
+        "start": 60.143,
+        "end": 60.986
+      },
+      {
+        "text": "En",
+        "start": 61.767,
+        "end": 61.887
+      },
+      {
+        "text": "noviembre",
+        "start": 61.947,
+        "end": 62.489
+      },
+      {
+        "text": "de",
+        "start": 62.549,
+        "end": 62.669
+      },
+      {
+        "text": "2014,",
+        "start": 62.729,
+        "end": 63.75
+      },
+      {
+        "text": "entre",
+        "start": 63.81,
+        "end": 64.111
+      },
+      {
+        "text": "Uspantán",
+        "start": 64.171,
+        "end": 64.652
+      },
+      {
+        "text": "y",
+        "start": 64.712,
+        "end": 64.773
+      },
+      {
+        "text": "Chicamán,",
+        "start": 64.833,
+        "end": 65.434
+      },
+      {
+        "text": "en",
+        "start": 65.494,
+        "end": 65.614
+      },
+      {
+        "text": "Quiché,",
+        "start": 65.675,
+        "end": 66.156
+      },
+      {
+        "text": "la",
+        "start": 66.411,
+        "end": 66.518
+      },
+      {
+        "text": "lluvia",
+        "start": 66.57,
+        "end": 66.889
+      },
+      {
+        "text": "dañó",
+        "start": 66.942,
+        "end": 67.154
+      },
+      {
+        "text": "65",
+        "start": 67.207,
+        "end": 68.002
+      },
+      {
+        "text": "kilómetros",
+        "start": 68.056,
+        "end": 68.586
+      },
+      {
+        "text": "de",
+        "start": 68.639,
+        "end": 68.745
+      },
+      {
+        "text": "terracería.",
+        "start": 68.799,
+        "end": 69.435
+      },
+      {
+        "text": "Quedaron",
+        "start": 70.077,
+        "end": 70.529
+      },
+      {
+        "text": "incomunicadas",
+        "start": 70.585,
+        "end": 71.319
+      },
+      {
+        "text": "unas",
+        "start": 71.376,
+        "end": 71.601
+      },
+      {
+        "text": "35,000",
+        "start": 71.658,
+        "end": 72.731
+      },
+      {
+        "text": "personas",
+        "start": 72.788,
+        "end": 73.239
+      },
+      {
+        "text": "de",
+        "start": 73.296,
+        "end": 73.409
+      },
+      {
+        "text": "180",
+        "start": 73.465,
+        "end": 74.256
+      },
+      {
+        "text": "comunidades.",
+        "start": 74.312,
+        "end": 75.047
+      },
+      {
+        "text": "Un",
+        "start": 75.536,
+        "end": 75.651
+      },
+      {
+        "text": "vecino",
+        "start": 75.709,
+        "end": 76.055
+      },
+      {
+        "text": "contó",
+        "start": 76.112,
+        "end": 76.4
+      },
+      {
+        "text": "que",
+        "start": 76.457,
+        "end": 76.63
+      },
+      {
+        "text": "entre",
+        "start": 76.688,
+        "end": 76.975
+      },
+      {
+        "text": "derrumbes,",
+        "start": 77.034,
+        "end": 77.666
+      },
+      {
+        "text": "lodazales",
+        "start": 77.969,
+        "end": 78.506
+      },
+      {
+        "text": "y",
+        "start": 78.566,
+        "end": 78.625
+      },
+      {
+        "text": "hundimientos",
+        "start": 78.685,
+        "end": 79.402
+      },
+      {
+        "text": "no",
+        "start": 79.461,
+        "end": 79.581
+      },
+      {
+        "text": "pasaban",
+        "start": 79.64,
+        "end": 80.058
+      },
+      {
+        "text": "ni",
+        "start": 80.118,
+        "end": 80.237
+      },
+      {
+        "text": "los",
+        "start": 80.297,
+        "end": 80.476
+      },
+      {
+        "text": "de",
+        "start": 80.535,
+        "end": 80.655
+      },
+      {
+        "text": "doble",
+        "start": 80.715,
+        "end": 81.013
+      },
+      {
+        "text": "tracción.",
+        "start": 81.073,
+        "end": 81.67
+      },
+      {
+        "text": "En",
+        "start": 82.5,
+        "end": 82.615
+      },
+      {
+        "text": "el",
+        "start": 82.674,
+        "end": 82.789
+      },
+      {
+        "text": "campo,",
+        "start": 82.846,
+        "end": 83.251
+      },
+      {
+        "text": "una",
+        "start": 83.309,
+        "end": 83.482
+      },
+      {
+        "text": "de",
+        "start": 83.54,
+        "end": 83.655
+      },
+      {
+        "text": "cada",
+        "start": 83.713,
+        "end": 83.945
+      },
+      {
+        "text": "cuatro",
+        "start": 84.002,
+        "end": 84.348
+      },
+      {
+        "text": "personas",
+        "start": 84.406,
+        "end": 84.868
+      },
+      {
+        "text": "camina",
+        "start": 84.926,
+        "end": 85.273
+      },
+      {
+        "text": "más",
+        "start": 85.331,
+        "end": 85.504
+      },
+      {
+        "text": "de",
+        "start": 85.562,
+        "end": 85.677
+      },
+      {
+        "text": "2",
+        "start": 85.735,
+        "end": 85.908
+      },
+      {
+        "text": "kilómetros",
+        "start": 85.966,
+        "end": 86.544
+      },
+      {
+        "text": "hasta",
+        "start": 86.602,
+        "end": 86.89
+      },
+      {
+        "text": "un",
+        "start": 86.948,
+        "end": 87.064
+      },
+      {
+        "text": "camino",
+        "start": 87.122,
+        "end": 87.468
+      },
+      {
+        "text": "que",
+        "start": 87.526,
+        "end": 87.699
+      },
+      {
+        "text": "sirva",
+        "start": 87.757,
+        "end": 88.045
+      },
+      {
+        "text": "todo",
+        "start": 88.104,
+        "end": 88.335
+      },
+      {
+        "text": "el",
+        "start": 88.393,
+        "end": 88.508
+      },
+      {
+        "text": "año.",
+        "start": 88.565,
+        "end": 88.855
+      },
+      {
+        "text": "En",
+        "start": 89.633,
+        "end": 89.746
+      },
+      {
+        "text": "Chimaltenango,",
+        "start": 89.802,
+        "end": 90.647
+      },
+      {
+        "text": "más",
+        "start": 90.703,
+        "end": 90.872
+      },
+      {
+        "text": "de",
+        "start": 90.929,
+        "end": 91.041
+      },
+      {
+        "text": "la",
+        "start": 91.098,
+        "end": 91.211
+      },
+      {
+        "text": "mitad",
+        "start": 91.267,
+        "end": 91.549
+      },
+      {
+        "text": "de",
+        "start": 91.605,
+        "end": 91.718
+      },
+      {
+        "text": "la",
+        "start": 91.774,
+        "end": 91.887
+      },
+      {
+        "text": "red",
+        "start": 91.942,
+        "end": 92.111
+      },
+      {
+        "text": "son",
+        "start": 92.168,
+        "end": 92.337
+      },
+      {
+        "text": "caminos",
+        "start": 92.393,
+        "end": 92.788
+      },
+      {
+        "text": "rurales,",
+        "start": 92.844,
+        "end": 93.351
+      },
+      {
+        "text": "y",
+        "start": 93.408,
+        "end": 93.464
+      },
+      {
+        "text": "todos",
+        "start": 93.52,
+        "end": 93.801
+      },
+      {
+        "text": "son",
+        "start": 93.858,
+        "end": 94.027
+      },
+      {
+        "text": "de",
+        "start": 94.083,
+        "end": 94.196
+      },
+      {
+        "text": "terracería.",
+        "start": 94.252,
+        "end": 94.929
+      },
+      {
+        "text": "Caminos",
+        "start": 95.561,
+        "end": 95.929
+      },
+      {
+        "text": "como",
+        "start": 95.981,
+        "end": 96.191
+      },
+      {
+        "text": "el",
+        "start": 96.244,
+        "end": 96.35
+      },
+      {
+        "text": "que",
+        "start": 96.402,
+        "end": 96.561
+      },
+      {
+        "text": "la",
+        "start": 96.613,
+        "end": 96.718
+      },
+      {
+        "text": "lluvia",
+        "start": 96.771,
+        "end": 97.087
+      },
+      {
+        "text": "cortó",
+        "start": 97.14,
+        "end": 97.402
+      },
+      {
+        "text": "en",
+        "start": 97.455,
+        "end": 97.561
+      },
+      {
+        "text": "Quiché.",
+        "start": 97.613,
+        "end": 98.034
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        29.5333,
+        82.5
+      ]
+    },
+    "seguir": {
+      "t": 50.5667,
+      "dur": 3.0
+    },
+    "pie": "Fuente: DGC/CIV, Plan de Desarrollo Vial 2018 · Límites: geoBoundaries · Relieve: Mapzen · Carreteras: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no es un lugar real",
+    "cierre": {
+      "t": 95.3667,
+      "frase": "Caminos como el que la lluvia cortó en Quiché.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-20",
+  "oficio": 6,
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "color",
+      "sonido": "ninguno",
+      "protagonista": "mapa",
+      "mapa_razon": "Lo contado es un dato por departamento que cubre todo el país: solo desde arriba se ve que el asfalto se concentra en el centro y el sur y cae en el altiplano y el norte, con Chimaltenango pálido justo al lado de la capital y de Sacatepéquez.",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "menos_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 82.24,
+            "gt02": 65.37,
+            "gt03": 77.49,
+            "gt04": 20.88,
+            "gt05": 58.81,
+            "gt06": 48.45,
+            "gt07": 44.41,
+            "gt08": 26.6,
+            "gt09": 53.61,
+            "gt10": 51.26,
+            "gt11": 58.37,
+            "gt12": 37.67,
+            "gt13": 34.48,
+            "gt14": 33.63,
+            "gt15": 27.15,
+            "gt16": 28.68,
+            "gt17": 36.41,
+            "gt18": 46.8,
+            "gt19": 52.28,
+            "gt20": 45.06,
+            "gt21": 37.6,
+            "gt22": 60.48
+          }
+        },
+        {
+          "id": "carreteras",
+          "tipo": "carreteras",
+          "clase": "troncal",
+          "grosor": 1.0
+        }
+      ]
+    },
+    "terraceria": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 2014,
+      "tamano_m": 1400,
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-lluvia",
+      "protagonista": "terraceria",
+      "lugares": {},
+      "escena": {
+        "que_pasa": "Escenario (así sería, esquema): una terracería rural que sube por una ladera hasta una aldea; con la lluvia se forman lodazales y hundimientos y un alud de lodo y piedras tapa el paso; un pickup de doble tracción se atasca y la gente sigue a pie entre el lodo.",
+        "quien": "vecinos de la aldea que se detienen frente al derrumbe y se regresan, gente que camina entre el lodo y el conductor del pickup",
+        "con_que": "un pickup de doble tracción, la terracería con su talud, el lodazal, el derrumbe, las casas de la aldea",
+        "se_mueve": "la lluvia; el derrumbe que tapa el paso; el lodo que crece; la orilla que se hunde; el pickup que patina, salpica y se queda; el conductor que baja; la gente que camina por la orilla",
+        "sostiene": [
+          {
+            "que": "terracería con lodazales, hoyos y hundimientos por la lluvia, y derrumbes en el camino",
+            "hecho": "visual-terraceria-h01"
+          },
+          {
+            "que": "el alud de lodo, rocas y árboles que tapa el paso",
+            "hecho": "visual-terraceria-h02"
+          },
+          {
+            "que": "gente que camina entre lodo porque el paso vehicular está bloqueado",
+            "hecho": "visual-terraceria-h03"
+          },
+          {
+            "que": "el pickup de doble tracción atascado en el lodo",
+            "hecho": "visual-terraceria-h05"
+          },
+          {
+            "que": "lluvia y cielo nublado",
+            "hecho": "visual-terraceria-h08"
+          },
+          {
+            "que": "la forma de la ladera, las curvas, los pinos y las casas de la aldea",
+            "generico": true
+          },
+          {
+            "que": "el color y el modelo del pickup",
+            "generico": true
+          },
+          {
+            "que": "lo que carga la gente que camina",
+            "generico": true
+          },
+          {
+            "que": "el perro, la gallina y la milpa de la aldea",
+            "generico": true
+          }
+        ]
+      },
+      "piezas": [
+        {
+          "id": "terraceria",
+          "tipo": "terraceriamonte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "curvas": 2,
+          "pendiente_m": 30,
+          "lluvia": 0.3,
+          "lodo": 0,
+          "derrumbe": 0,
+          "hundimiento": 0.7,
+          "casas": 14,
+          "vecinos": 6,
+          "caminantes": 3,
+          "empujan": 0,
+          "personajes": true,
+          "pickup": false,
+          "semilla": 2014,
+          "entre_lodo": 3,
+          "claro_aldea": 1
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": "terraceria.aldea",
+          "pose": "hablar",
+          "tamano": 1.4
+        },
+        {
+          "id": "vecino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "junto_a": "vecina",
+          "lado_m": 1.2,
+          "pose": "gesticular",
+          "tamano": 1.4
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "terraceria.aldea",
+          "pose": "trotar"
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "terraceria.aldea",
+          "pose": "comer"
+        },
+        {
+          "id": "milpa",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": "terraceria.curva-alta"
+        }
+      ],
+      "hora_razon": "La lluvia de noviembre de 2014 no tiene hora verificada: de día bajo cielo nublado, que es como la cuentan las notas (lluvia desde la tarde, alud al día siguiente)."
+    }
+  },
+  "tramos": [
+    {
+      "id": "mapa-1",
+      "mundo": "mapa",
+      "desde": 0.0,
+      "hasta": 66.4,
+      "camara": [
+        {
+          "mira": "mapa.gt01",
+          "azimut": 0,
+          "elevacion": 88,
+          "dist_km": 1100,
+          "t": 0.0
+        },
+        {
+          "mira": "chimaltenango",
+          "azimut": 8,
+          "elevacion": 60,
+          "dist_km": 300,
+          "t": 3.8
+        },
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 16.0333
+        },
+        {
+          "mira": [
+            -90.3,
+            14.15
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 66,
+          "t": 29.2333
+        },
+        {
+          "mira": [
+            -90.4,
+            14.6
+          ],
+          "dist_km": 840,
+          "azimut": 0,
+          "elevacion": 72,
+          "t": 30.5
+        },
+        {
+          "mira": [
+            -90.6,
+            14.5
+          ],
+          "dist_km": 560,
+          "azimut": -6,
+          "elevacion": 58,
+          "t": 36.4
+        },
+        {
+          "mira": [
+            -90.9,
+            14.95
+          ],
+          "dist_km": 480,
+          "azimut": 0,
+          "elevacion": 64,
+          "t": 51.0667
+        },
+        {
+          "mira": [
+            -90.3,
+            15.75
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 76,
+          "t": 54.5667
+        },
+        {
+          "mira": [
+            -90.8,
+            15.2
+          ],
+          "dist_km": 520,
+          "azimut": -20,
+          "elevacion": 42,
+          "para": true,
+          "t": 57.1333
+        },
+        {
+          "mira": [
+            -90.6,
+            15.2
+          ],
+          "dist_km": 640,
+          "azimut": -10,
+          "elevacion": 55,
+          "t": 61.0
+        },
+        {
+          "mira": "chicaman",
+          "dist_km": 220,
+          "azimut": 0,
+          "elevacion": 62,
+          "para": true,
+          "t": 63.8
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 3.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "orden": "peor-al-final",
+          "sfx": "whoosh"
+        },
+        {
+          "t": 0.0,
+          "dur": 1.4,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "unidades": [
+            "gt04"
+          ],
+          "km": 10
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dur": 0.8,
+          "t": 4.4667
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "carreteras",
+          "dur": 2.0,
+          "sfx": "whoosh",
+          "t": 13.6
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt01"
+          ],
+          "sfx": "tic",
+          "t": 17.0
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03"
+          ],
+          "t": 21.8667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02"
+          ],
+          "t": 25.9667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt22",
+            "gt05"
+          ],
+          "t": 30.5
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt01",
+            "gt03",
+            "gt02",
+            "gt22",
+            "gt05",
+            "gt11",
+            "gt09",
+            "gt19"
+          ],
+          "t": 32.7333
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "carreteras",
+          "dur": 3.0,
+          "t": 36.4667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "dur": 0.6,
+          "t": 40.8667
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt04"
+          ],
+          "sfx": "tic",
+          "t": 41.9
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt04",
+            "gt08"
+          ],
+          "t": 45.6
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt04",
+            "gt08",
+            "gt15"
+          ],
+          "t": 48.3
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt04",
+            "gt08",
+            "gt15",
+            "gt16",
+            "gt14"
+          ],
+          "t": 52.5333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt04",
+            "gt08",
+            "gt15",
+            "gt16",
+            "gt14",
+            "gt13",
+            "gt17",
+            "gt21"
+          ],
+          "t": 54.5667
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "mapa",
+          "dur": 1.2,
+          "tinte": "acento",
+          "t": 59.4
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt14"
+          ],
+          "t": 61.7667
+        }
+      ],
+      "marcas": [
+        {
+          "texto": "Chimaltenango",
+          "sub": "20.88 %",
+          "lugar": "mapa.gt04",
+          "t": 9.3667,
+          "hasta": 16.5333
+        },
+        {
+          "lugar": "mapa.gt01",
+          "texto": "Guatemala",
+          "t": 16.7667,
+          "hasta": 18.5667
+        },
+        {
+          "lugar": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "t": 21.6333,
+          "hasta": 23.4333
+        },
+        {
+          "lugar": "mapa.gt02",
+          "texto": "El Progreso",
+          "t": 25.7333,
+          "hasta": 29.5333
+        },
+        {
+          "lugar": "mapa.gt22",
+          "texto": "Jutiapa",
+          "sub": "60.48 %",
+          "t": 30.2333,
+          "hasta": 31.8333
+        },
+        {
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "sub": "58.81 %",
+          "alto": 190,
+          "t": 30.8333,
+          "hasta": 32.4333
+        },
+        {
+          "lugar": "mapa.gt11",
+          "texto": "Retalhuleu",
+          "sub": "58.37 %",
+          "alto": 40,
+          "t": 32.5,
+          "hasta": 34.1
+        },
+        {
+          "lugar": "mapa.gt09",
+          "texto": "Quetzaltenango",
+          "sub": "53.61 %",
+          "alto": 230,
+          "t": 33.3333,
+          "hasta": 34.9333
+        },
+        {
+          "lugar": "mapa.gt19",
+          "texto": "Zacapa",
+          "sub": "52.28 %",
+          "t": 34.4333,
+          "hasta": 36.4333
+        },
+        {
+          "lugar": "mapa.gt04",
+          "texto": "Chimaltenango",
+          "t": 41.6667,
+          "hasta": 51.4667
+        },
+        {
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "t": 45.3667,
+          "hasta": 51.4667
+        },
+        {
+          "lugar": "mapa.gt15",
+          "texto": "Baja Verapaz",
+          "t": 48.0667,
+          "hasta": 51.4667
+        },
+        {
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "sub": "28.68 %",
+          "alto": 190,
+          "t": 52.2667,
+          "hasta": 53.9667
+        },
+        {
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "sub": "33.63 %",
+          "alto": 40,
+          "t": 53.0667,
+          "hasta": 54.5667
+        },
+        {
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "sub": "34.48 %",
+          "alto": 190,
+          "t": 54.3,
+          "hasta": 55.8
+        },
+        {
+          "lugar": "mapa.gt17",
+          "texto": "Petén",
+          "sub": "36.41 %",
+          "alto": 40,
+          "t": 55.3,
+          "hasta": 56.8
+        },
+        {
+          "lugar": "mapa.gt21",
+          "texto": "Jalapa",
+          "sub": "37.6 %",
+          "t": 55.8,
+          "hasta": 57.6
+        },
+        {
+          "lugar": "uspantan",
+          "texto": "Uspantán",
+          "sub": "y Chicamán",
+          "t": 63.9333,
+          "hasta": 66.1333
+        },
+        {
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "t": 61.7667,
+          "hasta": 65.8333
+        }
+      ],
+      "anotaciones": [
+        {
+          "t": 0.0,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt04",
+          "texto": "Chimaltenango",
+          "hasta": 4.1333
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt02",
+          "texto": "Rutas centroamericanas",
+          "sub": "pavimentadas de punta a punta",
+          "t": 36.2,
+          "hasta": 40.8667
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt14",
+          "texto": "Relieve montañoso y abrupto",
+          "sub": "Plan de Desarrollo Vial",
+          "t": 57.6667,
+          "hasta": 61.7667
+        }
+      ]
+    },
+    {
+      "id": "terraceria-2",
+      "mundo": "terraceria",
+      "desde": 66.4,
+      "hasta": 89.6333,
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "mira_lev_m": 35,
+          "dist_m": 250,
+          "azimut": -20,
+          "elevacion": 40,
+          "t": 66.4
+        },
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "mira_lev_m": 35,
+          "dist_m": 210,
+          "azimut": -30,
+          "elevacion": 36,
+          "t": 69.4333
+        },
+        {
+          "mira": "terraceria.derrumbe",
+          "dist_m": 50,
+          "azimut": -45,
+          "elevacion": 26,
+          "t": 75.0333
+        },
+        {
+          "mira": "terraceria.lodazal",
+          "dist_m": 40,
+          "azimut": -20,
+          "elevacion": 24,
+          "t": 81.6667
+        },
+        {
+          "mira": "terraceria.aldea",
+          "dist_m": 150,
+          "azimut": 85,
+          "elevacion": 44,
+          "t": 85.3333
+        },
+        {
+          "mira": "terraceria.aldea",
+          "dist_m": 84,
+          "azimut": 110,
+          "elevacion": 34,
+          "t": 88.8667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "terraceria",
+          "nombre": "lluvia",
+          "de": 0.3,
+          "a": 1,
+          "dur": 2.0,
+          "t": 66.4
+        },
+        {
+          "tipo": "fase",
+          "pieza": "terraceria",
+          "nombre": "derrumbe",
+          "de": 0,
+          "a": 1,
+          "dur": 2.5,
+          "sfx": "derrumbe",
+          "t": 67.2
+        },
+        {
+          "tipo": "fase",
+          "pieza": "terraceria",
+          "nombre": "lodo",
+          "de": 0,
+          "a": 1,
+          "dur": 2.5,
+          "t": 70.0667
+        },
+        {
+          "tipo": "atascar",
+          "pieza": "terraceria",
+          "en": "lodazal",
+          "dur": 9.6,
+          "patina_s": 2,
+          "salpica": 0.8,
+          "baja_conductor": true,
+          "queda": true,
+          "personajes": true,
+          "semilla": 3,
+          "sfx": "hundimiento",
+          "t": 75.5333
+        },
+        {
+          "tipo": "fase",
+          "pieza": "terraceria",
+          "nombre": "lluvia",
+          "de": 1,
+          "a": 0.5,
+          "dur": 2.5,
+          "t": 85.3333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "terraceria.derrumbe",
+          "texto": "Terracería de montaña",
+          "sub": "Esquema",
+          "alto": 30,
+          "t": 66.7,
+          "hasta": 69.7667
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "mapa-3",
+      "mundo": "mapa",
+      "desde": 89.6333,
+      "hasta": 101.1333,
+      "camara": [
+        {
+          "mira": "chimaltenango",
+          "dist_km": 620,
+          "azimut": 4,
+          "elevacion": 70,
+          "t": 89.6333
+        },
+        {
+          "mira": "chimaltenango",
+          "dist_km": 360,
+          "azimut": 8,
+          "elevacion": 62,
+          "para": true,
+          "t": 90.7
+        },
+        {
+          "mira": "mapa.gt01",
+          "azimut": 0,
+          "elevacion": 88,
+          "dist_km": 1100,
+          "t": 98.0333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dur": 0.6,
+          "orden": "juntos",
+          "t": 89.6333
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dur": 1.4,
+          "unidades": [
+            "gt04"
+          ],
+          "km": 10,
+          "sfx": "grave",
+          "t": 90.7
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dur": 0.8,
+          "unidades": [
+            "gt04",
+            "gt14"
+          ],
+          "t": 97.4667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "mapa.gt04",
+          "texto": "Chimaltenango",
+          "sub": "más de la mitad de su red: caminos rurales de terracería",
+          "t": 90.0333,
+          "hasta": 101.1333
+        },
+        {
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "alto": 190,
+          "t": 97.2,
+          "hasta": 101.1333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

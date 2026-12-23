@@ -1,0 +1,2478 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "campo",
+      "secuencia": 1,
+      "protagonista": "show",
+      "texto": "En Guatemala, el cielo de la zona cinco revienta en luces para abrir diciembre.",
+      "titular": {
+        "kicker": "LUCES CAMPERO · CAMPO DE MARTE",
+        "texto": "El cielo de la zona 5 revienta",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": "show.frente",
+          "azimut": 90,
+          "elevacion": 14,
+          "dist_m": 250,
+          "mira_lev_m": 45
+        },
+        {
+          "al": "fin",
+          "mira": "show.publico",
+          "azimut": 100,
+          "elevacion": 12,
+          "dist_m": 160,
+          "mira_lev_m": 35
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 7,
+          "tipo": "pirotecnia",
+          "lugar": "show.frente",
+          "rumbo": 0,
+          "origen": "ambos",
+          "ancho_m": 90,
+          "alto_min_m": 50,
+          "alto_max_m": 200,
+          "salvas": 12,
+          "por_salva": 20,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "pieza": "show",
+          "semilla": 1,
+          "sfx": "impacto",
+          "fuentes": 0.6,
+          "punta": "rosa"
+        },
+        {
+          "t": 0,
+          "dur": 7,
+          "tipo": "pirotecnia",
+          "lugar": "show.frente",
+          "rumbo": 0,
+          "origen": "laterales",
+          "ancho_m": 80,
+          "alto_min_m": 60,
+          "alto_max_m": 170,
+          "salvas": 12,
+          "por_salva": 12,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "pieza": "show",
+          "semilla": 7,
+          "fuentes": 0.6,
+          "punta": "rosa"
+        }
+      ],
+      "hechos_voz": [
+        "lugar-h01",
+        "evento-h02",
+        "show-h15"
+      ],
+      "marcas": [
+        {
+          "dice": "zona cinco",
+          "lugar": "show.escenario",
+          "texto": "Campo de Marte · zona 5",
+          "dura": 3,
+          "alto": 40
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "hechos": [
+        "lugar-h01",
+        "evento-h02",
+        "visual-campo-h10",
+        "visual-campo-h11"
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "campo",
+      "texto": "¿Y quién lanza todo eso sobre un campo lleno de gente? Son las Luces Campero, gratis en el Campo de Marte.",
+      "hechos": [
+        "lugar-h01",
+        "evento-h13",
+        "visual-campo-h07",
+        "visual-campo-h03"
+      ],
+      "camara": [
+        {
+          "dice": "lanza todo eso",
+          "mira": "show.despegue",
+          "azimut": 112,
+          "elevacion": 14,
+          "dist_m": 160
+        },
+        {
+          "al": "fin",
+          "mira": "show.publico",
+          "azimut": 118,
+          "elevacion": 10,
+          "dist_m": 400,
+          "mira_lev_m": 60
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "¿Y quién lanza",
+          "dur": 16,
+          "tipo": "pirodrones",
+          "desde": "show.despegue",
+          "pieza": "show",
+          "cuantos": 300,
+          "subida_s": 2.5,
+          "forma_s": 1.5,
+          "alto_m": 190,
+          "ancho_m": 110,
+          "figura": "corazon",
+          "chispas": "figura",
+          "color": "figura",
+          "semilla": 1,
+          "sfx": "whoosh",
+          "tamano_dron": 0.6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "en el Campo de Marte",
+          "lugar": "campo-marte",
+          "texto": "Campo de Marte",
+          "sub": "Zona 5 · entrada gratuita",
+          "dura": 3
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "campo",
+      "texto": "Este trece de diciembre, el show estaba previsto a las diecinueve horas. Empezaron en mil novecientos ochenta y nueve, como un aniversario de Pollo Campero y sin nada de Navidad.",
+      "hechos": [
+        "evento-h07",
+        "evento-h08",
+        "evento-h01",
+        "visual-campo-h05"
+      ],
+      "camara": [
+        {
+          "dice": "el show estaba previsto",
+          "mira": "show.publico",
+          "azimut": 122,
+          "elevacion": 12,
+          "dist_m": 330,
+          "mira_lev_m": 50
+        },
+        {
+          "dice": "Empezaron en mil novecientos ochenta y nueve",
+          "mira": "show.escenario",
+          "azimut": 135,
+          "elevacion": 14,
+          "dist_m": 200
+        },
+        {
+          "al": "fin",
+          "mira": "show.escenario",
+          "azimut": 145,
+          "elevacion": 10,
+          "dist_m": 220
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Empezaron en mil novecientos ochenta y nueve",
+          "dur": 6,
+          "tipo": "pirotecnia",
+          "lugar": "show.frente",
+          "rumbo": 0,
+          "origen": "laterales",
+          "ancho_m": 60,
+          "alto_min_m": 50,
+          "alto_max_m": 160,
+          "salvas": 2,
+          "por_salva": 6,
+          "pieza": "show",
+          "semilla": 3,
+          "fuentes": 0.6,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "punta": "rosa"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "mil novecientos ochenta y nueve",
+          "valor": "1989",
+          "rotulo": "un aniversario de Pollo Campero",
+          "cifra": "anio-1989"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "campo",
+      "texto": "En mil novecientos noventa se repitieron en fin de año, y desde entonces abren las fiestas de diciembre.",
+      "hechos": [
+        "evento-h02",
+        "show-h19",
+        "visual-campo-h10"
+      ],
+      "camara": [
+        {
+          "dice": "se repitieron",
+          "mira": "show.frente",
+          "azimut": 138,
+          "elevacion": 8,
+          "dist_m": 220,
+          "mira_lev_m": 40
+        },
+        {
+          "al": "fin",
+          "mira": "show.frente",
+          "azimut": 125,
+          "elevacion": 10,
+          "dist_m": 220,
+          "mira_lev_m": 40
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "se repitieron en fin de año",
+          "dur": 7,
+          "tipo": "pirotecnia",
+          "lugar": "show.frente",
+          "rumbo": 0,
+          "origen": "ambos",
+          "ancho_m": 60,
+          "alto_min_m": 50,
+          "alto_max_m": 250,
+          "salvas": 4,
+          "por_salva": 12,
+          "pieza": "show",
+          "semilla": 5,
+          "sfx": "impacto",
+          "fuentes": 0.6,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "punta": "rosa"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "mil novecientos noventa",
+          "valor": "1990",
+          "rotulo": "el primer show de fin de año",
+          "cifra": "anio-1990"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "gira",
+      "transicion": "fundido",
+      "fundido_s": 0.5,
+      "texto": "Este año, antes de la capital, pasaron por Quetzaltenango y Chiquimula.",
+      "hechos": [
+        "show-h20",
+        "evento-h06"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "Quetzaltenango",
+          "mira": [
+            -90.6,
+            14.9
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 70,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.503,
+            14.648
+          ],
+          "dist_km": 465.0,
+          "azimut": 0,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Quetzaltenango",
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt09"
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "Chiquimula",
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt20"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "antes de la capital",
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "alto": 60,
+          "dura": 1.4
+        },
+        {
+          "dice": "Quetzaltenango",
+          "lugar": "quetzaltenango",
+          "texto": "Quetzaltenango",
+          "alto": 60,
+          "dura": 1.4
+        },
+        {
+          "dice": "Chiquimula",
+          "lugar": "chiquimula",
+          "texto": "Chiquimula",
+          "alto": 60,
+          "dura": 1.4
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "vistas",
+      "transicion": "corte",
+      "texto": "En dos mil veinticinco, su resplandor iluminó varias zonas de la ciudad. La Torre del Reformador, a poco más de un kilómetro en línea recta, es uno de los miradores recomendados.",
+      "hechos": [
+        "lugar-h17",
+        "lugar-h08",
+        "lugar-h05",
+        "visual-vistas-h01"
+      ],
+      "camara": [
+        {
+          "mira": "campo-marte",
+          "azimut": 110,
+          "elevacion": 24,
+          "dist_m": 3400
+        },
+        {
+          "dice": "La Torre del Reformador",
+          "mira": [
+            -90.5105,
+            14.6132
+          ],
+          "azimut": 100,
+          "elevacion": 24,
+          "dist_m": 2800
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.5105,
+            14.6132
+          ],
+          "azimut": 92,
+          "elevacion": 26,
+          "dist_m": 2600
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "su resplandor",
+          "dur": 12,
+          "tipo": "pirotecnia",
+          "lugar": "campo-marte",
+          "rumbo": 0,
+          "origen": "ambos",
+          "ancho_m": 60,
+          "alto_min_m": 50,
+          "alto_max_m": 250,
+          "salvas": 6,
+          "por_salva": 14,
+          "resplandor_radio_m": 1500,
+          "semilla": 7,
+          "fuentes": 0.6,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "punta": "rosa"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "campo-marte",
+          "texto": "Campo de Marte",
+          "sub": "Zona 5",
+          "dura": 3
+        },
+        {
+          "dice": "La Torre del Reformador",
+          "lugar": "torre-reformador",
+          "texto": "Torre del Reformador",
+          "sub": "Zona 9"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "poco más de un kilómetro",
+          "valor": "1.3 km",
+          "rotulo": "en línea recta hasta el Campo de Marte",
+          "cifra": "lugar-c10",
+          "fuente": "OpenStreetMap (geodato aproximado)"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "La Torre del Reformador",
+          "hasta_dice": "miradores recomendados",
+          "tipo": "pulso",
+          "sobre": [
+            "torre-reformador"
+          ],
+          "radio_m": 120
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "vistas",
+      "texto": "En dos mil veinticuatro, según la empresa, llegaron más de diez mil personas al campo. Pero lo que miran allá arriba se arma en el suelo.",
+      "hechos": [
+        "show-h17",
+        "visual-vistas-h07"
+      ],
+      "camara": [
+        {
+          "dice": "llegaron más de",
+          "mira": "campo-marte",
+          "azimut": 95,
+          "elevacion": 30,
+          "dist_m": 1800
+        },
+        {
+          "al": "fin",
+          "mira": "campo-marte",
+          "azimut": 100,
+          "elevacion": 38,
+          "dist_m": 900
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "llegaron más de",
+          "dur": 8,
+          "tipo": "pirotecnia",
+          "lugar": "campo-marte",
+          "rumbo": 0,
+          "origen": "frente",
+          "ancho_m": 60,
+          "alto_min_m": 50,
+          "alto_max_m": 220,
+          "salvas": 2,
+          "por_salva": 10,
+          "resplandor_radio_m": 800,
+          "semilla": 9,
+          "fuentes": 0.6,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "punta": "rosa"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "más de diez mil personas",
+          "valor": "+10,000",
+          "rotulo": "personas en el campo en 2024",
+          "cifra": "show-c15",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "más de diez mil personas",
+          "hasta_dice": "Pero lo que miran",
+          "tipo": "pulso",
+          "sobre": [
+            "campo-marte"
+          ],
+          "radio_m": 260
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "lanzamiento",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "En dos mil veintitrés llegaron los pirodrones: drones que llevan su propia pirotecnia y la encienden a distancia.",
+      "hechos": [
+        "evento-h13",
+        "show-h13",
+        "visual-lanzamiento-h01",
+        "visual-lanzamiento-h02"
+      ],
+      "camara": [
+        {
+          "mira": "lanzamiento.dron",
+          "azimut": -60,
+          "elevacion": 35,
+          "dist_m": 12
+        },
+        {
+          "dice": "su propia pirotecnia",
+          "mira": "lanzamiento.modulo",
+          "azimut": -66,
+          "elevacion": 32,
+          "dist_m": 10
+        },
+        {
+          "al": "fin",
+          "mira": "lanzamiento.mesa",
+          "azimut": -86,
+          "elevacion": 28,
+          "dist_m": 20
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la encienden a distancia",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "lanzamiento",
+          "nombre": "fuegos",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "lanzamiento.dron",
+          "texto": "Un lanzamiento de pirodrones",
+          "sub": "Esquema · 2023",
+          "dura": 3
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "su propia pirotecnia",
+          "hasta_dice": "la encienden a distancia",
+          "tipo": "foco",
+          "sobre": "lanzamiento.modulo",
+          "radio_m": 1.5
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "lanzamiento",
+      "texto": "Dos personas manejaban los trescientos desde una computadora, y otras treinta se dedicaban solo a lanzarlos.",
+      "hechos": [
+        "show-h11",
+        "visual-lanzamiento-h04",
+        "visual-lanzamiento-h05"
+      ],
+      "camara": [
+        {
+          "dice": "manejaban los trescientos",
+          "mira": "lanzamiento.operadores",
+          "azimut": -90,
+          "elevacion": 28,
+          "dist_m": 22
+        },
+        {
+          "dice": "desde una computadora",
+          "mira": "lanzamiento.pantalla",
+          "azimut": -88,
+          "elevacion": 22,
+          "dist_m": 14,
+          "para": true
+        },
+        {
+          "dice": "y otras treinta",
+          "mira": "lanzamiento.pantalla",
+          "azimut": -86,
+          "elevacion": 24,
+          "dist_m": 16
+        },
+        {
+          "al": "fin",
+          "mira": "lanzamiento.filas",
+          "azimut": -70,
+          "elevacion": 26,
+          "dist_m": 40
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Dos personas",
+          "hasta_dice": "solo a lanzarlos",
+          "tipo": "fase",
+          "pieza": "lanzamiento",
+          "nombre": "colocar",
+          "de": 0.05,
+          "a": 0.95,
+          "curva": "lineal"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Dos personas",
+          "valor": "2",
+          "rotulo": "personas manejaban los drones en 2023",
+          "cifra": "show-c10",
+          "fuente": "Prensa Libre",
+          "hasta_dice": "y otras treinta"
+        },
+        {
+          "dice": "y otras treinta",
+          "valor": "30",
+          "rotulo": "personas solo para el lanzamiento (2023)",
+          "cifra": "show-c11",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "Dos personas",
+          "hasta_dice": "desde una computadora",
+          "tipo": "foco",
+          "sobre": "lanzamiento.mesa",
+          "radio_m": 2.5,
+          "sale_s": 0
+        },
+        {
+          "dice": "desde una computadora",
+          "hasta_dice": "y otras treinta",
+          "tipo": "foco",
+          "sobre": "lanzamiento.pantalla",
+          "radio_m": 2.5,
+          "desde": "lanzamiento.mesa"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "lanzamiento",
+      "texto": "Cada uno tardaba unos cuarenta y cinco segundos en subir, y las figuras llegaban a ciento noventa metros.",
+      "hechos": [
+        "show-h12",
+        "visual-lanzamiento-h06",
+        "visual-lanzamiento-h07"
+      ],
+      "camara": [
+        {
+          "dice": "cuarenta y cinco segundos",
+          "mira": "lanzamiento.filas",
+          "mira_lev_m": 30,
+          "azimut": -90,
+          "elevacion": 20,
+          "dist_m": 60
+        },
+        {
+          "dice": "y las figuras llegaban",
+          "mira": "lanzamiento.filas",
+          "mira_lev_m": 135,
+          "azimut": -90,
+          "elevacion": 14,
+          "dist_m": 230
+        },
+        {
+          "al": "fin",
+          "mira": "lanzamiento.filas",
+          "mira_lev_m": 130,
+          "azimut": -84,
+          "elevacion": 15,
+          "dist_m": 232
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Cada uno tardaba",
+          "dur": 12,
+          "tipo": "pirodrones",
+          "desde": "lanzamiento.filas",
+          "pieza": "lanzamiento",
+          "subida_s": 1.8,
+          "forma_s": 1.0,
+          "alto_m": 190,
+          "ancho_m": 90,
+          "figura": "mundo",
+          "chispas": "figura",
+          "color": "figura",
+          "semilla": 2,
+          "tamano_dron": 1.0,
+          "girar": 6
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "cuarenta y cinco segundos",
+          "valor": "45 s",
+          "rotulo": "tardaba cada dron en subir (2023)",
+          "cifra": "show-c09",
+          "fuente": "Prensa Libre"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "lanzamiento",
+      "texto": "Ese año, el show fue de diez minutos de drones y, después, veinte de pirotecnia.",
+      "hechos": [
+        "show-h10",
+        "visual-lanzamiento-h08",
+        "visual-lanzamiento-h09"
+      ],
+      "camara": [
+        {
+          "dice": "el show fue de",
+          "mira": "lanzamiento.filas",
+          "azimut": -60,
+          "elevacion": 16,
+          "dist_m": 180,
+          "mira_lev_m": 30
+        },
+        {
+          "al": "fin",
+          "mira": "lanzamiento.filas",
+          "azimut": -26,
+          "elevacion": 18,
+          "dist_m": 130
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "veinte de pirotecnia",
+          "dur": 6,
+          "tipo": "pirotecnia",
+          "lugar": "lanzamiento.cielo",
+          "rumbo": 0,
+          "origen": "frente",
+          "ancho_m": 75,
+          "alto_min_m": 50,
+          "alto_max_m": 200,
+          "salvas": 3,
+          "por_salva": 10,
+          "semilla": 4,
+          "sfx": "impacto",
+          "fuentes": 0.6,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "punta": "rosa"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "diez minutos de drones",
+          "valor": "10 min",
+          "rotulo": "de drones y 20 de fuegos (2023)",
+          "cifra": "show-c06",
+          "fuente": "Prensa Libre"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "campo",
+      "transicion": "corte",
+      "texto": "Treinta y seis años después, diciembre todavía empieza aquí, mirando hacia arriba.",
+      "hechos": [
+        "evento-h02",
+        "evento-h03"
+      ],
+      "final": "Diciembre empieza aquí, mirando hacia arriba.",
+      "velo_dice": "hacia arriba",
+      "camara": [
+        {
+          "mira": "show.publico",
+          "azimut": 100,
+          "elevacion": 14,
+          "dist_m": 120,
+          "mira_lev_m": 25
+        },
+        {
+          "al": "fin",
+          "mira": "show.frente",
+          "azimut": 90,
+          "elevacion": 10,
+          "dist_m": 170,
+          "mira_lev_m": 40
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Treinta y seis años después",
+          "dur": 8,
+          "tipo": "pirotecnia",
+          "lugar": "show.frente",
+          "rumbo": 0,
+          "origen": "ambos",
+          "ancho_m": 60,
+          "alto_min_m": 50,
+          "alto_max_m": 250,
+          "salvas": 9,
+          "por_salva": 12,
+          "pieza": "show",
+          "semilla": 11,
+          "fuentes": 0.6,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "punta": "rosa"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Treinta y seis años",
+          "valor": "36 años",
+          "rotulo": "desde 1990",
+          "cifra": "evento-c01",
+          "dura": 3.5
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual es lo que se enciende: drones y fuegos sobre un campo a oscuras y el resplandor que se ve desde otras zonas; `noche` deja la ciudad en penumbra con sus ventanas y pone lo único en acento en el cielo. El segundo mejor es `dia` con la hora en noche (cielo y sombras de una escena de cerca), pero su luz asentada aplana el contraste que hace leer trescientos puntos y una figura a 190 m. `noche` domina los últimos videos (C3D1): confianza baja y el mismo cuadro en los dos.",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "dia"
+    ],
+    "propuesta_por_mundo": {
+      "campo": "noche",
+      "gira": "noche",
+      "lanzamiento": "plano",
+      "vistas": "noche"
+    },
+    "cuadros": [
+      "sesiones/video3d-luces-campero-campo-de-marte/estilos/noche/9x16_t000.500.png",
+      "sesiones/video3d-luces-campero-campo-de-marte/estilos/dia/9x16_t000.500.png"
+    ],
+    "elegido_por_usuario": true
+  },
+  "idea_visual": "El Campo de Marte a oscuras con la gente de pie, y desde una esquina del campo trescientos puntos de luz suben juntos, dibujan una figura a 190 metros y la rompen en fuegos que encienden el cielo de media capital.",
+  "protagonista": "show",
+  "mundos": {
+    "campo": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "noche",
+      "sonido": "amb-noche",
+      "lugares": {
+        "campo-marte": {
+          "lon": -90.504538,
+          "lat": 14.6134528,
+          "nombre": "Campo de Marte, zona 5",
+          "hecho": "lugar-h01",
+          "nota": "coordenada aproximada (Nominatim: Tribuna Militar dentro del Campo de Marte; lugar-lugar-campo-marte)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "suelo",
+          "tipo": "sueloosm",
+          "lugar": "campo-marte",
+          "radio_m": 700,
+          "clases": [
+            "todas"
+          ],
+          "cesped_variacion": 0.5,
+          "setos": true
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "vestido": "bloque",
+          "tono_variado": 0.4,
+          "equipos_techo": true
+        },
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.5,
+          "radio_m": 600,
+          "centro": "campo-marte"
+        },
+        {
+          "id": "show",
+          "tipo": "campomarteshow",
+          "lugar": "campo-marte",
+          "rumbo": 0,
+          "gente": 360,
+          "llenar": 1,
+          "escenario": 1,
+          "despegar": 0,
+          "drones": 0,
+          "alto_m": 40,
+          "operadores": 2,
+          "agentes": 4,
+          "personajes": true,
+          "semilla": 1
+        },
+        {
+          "id": "agente-1",
+          "tipo": "actor",
+          "objeto": "policia",
+          "lugar": "show.calzada",
+          "lado_m": 3,
+          "pose": "vigilar",
+          "tamano": 1.8
+        },
+        {
+          "id": "agente-2",
+          "tipo": "actor",
+          "objeto": "policia",
+          "lugar": "show.entrada",
+          "lado_m": -3,
+          "pose": "de_pie",
+          "tamano": 1.8
+        },
+        {
+          "id": "nina-1",
+          "tipo": "actor",
+          "objeto": "nina",
+          "lugar": "show.publico",
+          "lado_m": 4,
+          "pose": "de_pie",
+          "tamano": 2.2
+        },
+        {
+          "id": "nino-1",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "show.publico",
+          "lado_m": 5,
+          "pose": "de_pie",
+          "tamano": 2.2
+        },
+        {
+          "id": "mama-1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "show.publico",
+          "lado_m": -4,
+          "pose": "de_pie",
+          "tamano": 1.8
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "show.canchas",
+          "lado_m": -5
+        }
+      ],
+      "protagonista": "show",
+      "notas": "El escenario del show (b1) y los eventos pirodrones (b2) y pirotecnia (b3) entran cuando el constructor los registre; mientras, el campo con sueloosm. Gancho y cierre: el cierre vuelve aquí (C3D13). Sin `hora`: el estilo noche ya es la noche del show (19 h, show-c02); si el usuario elige `dia`, va con hora noche.",
+      "escena": {
+        "que_pasa": "La noche del show de fin de año en el Campo de Marte, zona 5: el público frente a un escenario con altavoces; suben los drones con sus figuras y después abre la pirotecnia desde el frente y los laterales del escenario.",
+        "quien": "el público (familias, niños y amigos) y unos agentes de tránsito alrededor del campo",
+        "con_que": "un escenario genérico con altavoces, pirodrones y fuegos artificiales",
+        "se_mueve": "los drones que despegan del suelo y forman un corazón, las salvas que abren sobre el campo, la gente que mira hacia arriba, los haces del escenario",
+        "sostiene": [
+          {
+            "que": "el Campo de Marte de noche, con canchas y una calzada principal",
+            "hecho": "visual-campo-h01"
+          },
+          {
+            "que": "árboles en el campo",
+            "hecho": "visual-campo-h02"
+          },
+          {
+            "que": "público de familias, niños y amigos",
+            "hecho": "visual-campo-h03"
+          },
+          {
+            "que": "un escenario oficial con altavoces",
+            "hecho": "visual-campo-h04"
+          },
+          {
+            "que": "drones con figuras y después la pirotecnia",
+            "hecho": "visual-campo-h05"
+          },
+          {
+            "que": "un corazón como figura de los pirodrones",
+            "hecho": "visual-campo-h06"
+          },
+          {
+            "que": "los pirodrones despegan del suelo",
+            "hecho": "visual-campo-h07"
+          },
+          {
+            "que": "fuegos desde el frente y los laterales del escenario",
+            "hecho": "visual-campo-h10"
+          },
+          {
+            "que": "de noche",
+            "hecho": "visual-campo-h11"
+          },
+          {
+            "que": "agentes de la PMT alrededor del campo",
+            "hecho": "visual-campo-h13"
+          },
+          {
+            "que": "la forma del escenario, torres de luz, vallas y el sitio de despegue",
+            "generico": true
+          },
+          {
+            "que": "la cantidad, la ropa y el orden de la gente",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "vistas": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "noche",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "campo-marte": {
+          "lon": -90.504538,
+          "lat": 14.6134528,
+          "nombre": "Campo de Marte, zona 5",
+          "hecho": "lugar-h01",
+          "nota": "coordenada aproximada (Nominatim: Tribuna Militar dentro del Campo de Marte; lugar-lugar-campo-marte)"
+        },
+        "torre-reformador": {
+          "lon": -90.5166152,
+          "lat": 14.6130048,
+          "nombre": "Torre del Reformador, zona 9",
+          "hecho": "lugar-h08",
+          "nota": "aproximada (Nominatim; lugar-lugar-torre-reformador)"
+        },
+        "cuatro-grados-norte": {
+          "lon": -90.5157233,
+          "lat": 14.6198985,
+          "nombre": "4 Grados Norte, zona 4",
+          "hecho": "lugar-h05",
+          "nota": "aproximada (Nominatim; lugar-lugar-4-grados-norte)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "ciudad",
+          "tipo": "zonasespiral",
+          "vestido": "hoy",
+          "encendidas": [
+            "5"
+          ],
+          "espiral": 0,
+          "limites": "centros",
+          "carros": 0.6,
+          "vecinos": [
+            "santa-catarina-pinula"
+          ],
+          "zonas_tenue": 0.35
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "vestido": "bloque"
+        },
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria"
+          ]
+        },
+        {
+          "id": "suelo",
+          "tipo": "sueloosm",
+          "lugar": "campo-marte",
+          "radio_m": 3000,
+          "clases": [
+            "todas"
+          ],
+          "cesped_variacion": 0.5,
+          "setos": false
+        },
+        {
+          "id": "arbolado",
+          "tipo": "arboladotraficoosm",
+          "lugar": "campo-marte",
+          "radio_m": 3000,
+          "arboles_clases": [
+            "primaria",
+            "secundaria"
+          ],
+          "arboles_sep_m": 20,
+          "jardineras": false,
+          "luminarias": true,
+          "carros_clases": [
+            "primaria",
+            "secundaria"
+          ],
+          "carros_densidad": 0.6,
+          "vel_kmh": 35,
+          "tamano": 3,
+          "semilla": 1
+        },
+        {
+          "id": "bus-1",
+          "tipo": "actor",
+          "objeto": "bus",
+          "lugar": "zona-5",
+          "lado_m": 5,
+          "tamano": 3
+        }
+      ],
+      "protagonista": "ciudad",
+      "notas": "Cota del Campo de Marte a cada mirador con su distancia en línea recta (lugar-c09–c12, fuente en pantalla). El resplandor sale del evento pirotecnia (b3) a escala de ciudad. Sin `hora`: el estilo noche ya es la noche del show (19 h, show-c02); si el usuario elige `dia`, va con hora noche. Bulevar Vista Hermosa y Carretera a El Salvador caen fuera de la caja del set capital (M3D2): en el gancho no van; el guion cuenta los miradores dentro del set (Torre del Reformador, 4 Grados Norte) o pide otro set.",
+      "escena": {
+        "que_pasa": "La noche del show, la capital de lejos: sobre la zona 5 abren los fuegos y su resplandor llega a otras zonas; desde la Torre del Reformador se puede ver.",
+        "quien": "nadie",
+        "con_que": "los fuegos del Campo de Marte, las calles y edificios de la capital",
+        "se_mueve": "las salvas sobre la zona 5, el resplandor, los carros por las vías primarias",
+        "sostiene": [
+          {
+            "que": "el resplandor sobre varias zonas (2025)",
+            "hecho": "visual-vistas-h01"
+          },
+          {
+            "que": "la Torre del Reformador como mirador",
+            "hecho": "visual-vistas-h02"
+          },
+          {
+            "que": "la Torre del Reformador en la zona 9",
+            "hecho": "visual-vistas-h04"
+          },
+          {
+            "que": "tráfico ilustrativo en vías primarias",
+            "hecho": "visual-vistas-h07"
+          },
+          {
+            "que": "la distancia en línea recta al Campo de Marte",
+            "hecho": "visual-vistas-c01"
+          },
+          {
+            "que": "la intensidad y el color del resplandor",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "lanzamiento": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "plano",
+      "sonido": "ninguno",
+      "piezas": [
+        {
+          "id": "lanzamiento",
+          "tipo": "plataformapirodrones",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "filas": 20,
+          "por_fila": 15,
+          "paso_m": 2,
+          "tamano_dron": 1.4,
+          "cuadrilla": 30,
+          "operadores": 2,
+          "colocar": 0,
+          "despegar": 0,
+          "ceder": 0,
+          "fuegos": 0,
+          "alto_m": 24,
+          "entorno": true,
+          "personajes": true,
+          "semilla": 1,
+          "pantalla_encendida": true,
+          "volver": true
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.4,
+          "radio_m": 120
+        },
+        {
+          "id": "tecnico-1",
+          "tipo": "actor",
+          "objeto": "mecanico",
+          "lugar": "lanzamiento.cuadrilla",
+          "lado_m": 2,
+          "pose": "cuclillas"
+        },
+        {
+          "id": "tecnico-2",
+          "tipo": "actor",
+          "objeto": "mecanico",
+          "lugar": "lanzamiento.cuadrilla",
+          "lado_m": -2,
+          "pose": "de_pie"
+        },
+        {
+          "id": "camion",
+          "tipo": "actor",
+          "objeto": "camion",
+          "lugar": "lanzamiento.filas",
+          "lado_m": 5,
+          "rumbo": 90
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "lanzamiento.filas",
+          "lado_m": -5
+        },
+        {
+          "id": "carro-1",
+          "tipo": "actor",
+          "objeto": "carro",
+          "lugar": "lanzamiento.cuadrilla",
+          "lado_m": 5,
+          "rumbo": 90
+        }
+      ],
+      "protagonista": "lanzamiento",
+      "notas": "Esquema del mecanismo (2023): el escenario b4 y el objeto/evento b2. Lleva «Esquema» en el aviso y nombres genéricos (plataforma, mesa de control). Sin `hora`: es un corte de mecanismo en plano técnico.",
+      "escena": {
+        "que_pasa": "Un lanzamiento de pirodrones (2023): dos operadores comandan los drones desde una computadora, una cuadrilla se dedica al lanzamiento, los drones suben del suelo, forman una figura y encienden sus fuegos.",
+        "quien": "dos operadores en la mesa y la cuadrilla de lanzamiento",
+        "con_que": "pirodrones ligeros con su módulo de fuegos, una computadora que los coordina",
+        "se_mueve": "la cuadrilla revisa los drones y se encienden sus luces, los drones despegan escalonados y forman un mundo, el módulo suelta chispas, abren los fuegos",
+        "sostiene": [
+          {
+            "que": "el pirodron genérico",
+            "hecho": "visual-lanzamiento-h01"
+          },
+          {
+            "que": "el módulo de fuegos con chispas",
+            "hecho": "visual-lanzamiento-h02"
+          },
+          {
+            "que": "drones ligeros coordinados por software",
+            "hecho": "visual-lanzamiento-h03"
+          },
+          {
+            "que": "dos operadores frente a una computadora",
+            "hecho": "visual-lanzamiento-h04"
+          },
+          {
+            "que": "la cuadrilla de lanzamiento",
+            "hecho": "visual-lanzamiento-h05"
+          },
+          {
+            "que": "los drones parten del suelo y suben",
+            "hecho": "visual-lanzamiento-h06"
+          },
+          {
+            "que": "una figura de mundo a 190 m",
+            "hecho": "visual-lanzamiento-h07"
+          },
+          {
+            "que": "pirotecnia desde el frente",
+            "hecho": "visual-lanzamiento-h09"
+          },
+          {
+            "que": "la plataforma, las filas, la carpa, la mesa y el camión",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema del mecanismo: las fuentes dicen cuántos manejan los drones, cuánto tardan y a qué altura llegan, no cómo se ve el sitio de lanzamiento."
+      },
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      }
+    },
+    "gira": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "noche",
+      "sonido": "ninguno",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT01",
+          "tambien": [
+            "GT09",
+            "GT20"
+          ]
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "quetzaltenango",
+            "chiquimula",
+            "guatemala"
+          ]
+        }
+      ],
+      "protagonista": "ubicacion",
+      "notas": "Momento de mapa ≤ 8 s (C3D20): país → Quetzaltenango (GT09) → Chiquimula (GT20) → Guatemala (GT01). Arcos `mudar` de una sede a la siguiente, no un camino."
+    }
+  },
+  "pie": "Fuentes: Prensa Libre, AGN, Emisoras Unidas · Mapa: © colaboradores de OpenStreetMap, Mapzen, geoBoundaries",
+  "gancho": {
+    "id": "g2",
+    "familia": "ruptura",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, el cielo de la zona cinco revienta en luces para abrir diciembre. ¿Y quién lanza todo eso sobre un campo lleno de gente? Son las Luces Campero, gratis en el Campo de Marte. Este trece de diciembre, el show estaba previsto a las diecinueve horas. Empezaron en mil novecientos ochenta y nueve, como un aniversario de Pollo Campero y sin nada de Navidad. En mil novecientos noventa se repitieron en fin de año, y desde entonces abren las fiestas de diciembre. Este año, antes de la capital, pasaron por Quetzaltenango y Chiquimula. En dos mil veinticinco, su resplandor iluminó varias zonas de la ciudad. La Torre del Reformador, a poco más de un kilómetro en línea recta, es uno de los miradores recomendados. En dos mil veinticuatro, según la empresa, llegaron más de diez mil personas al campo. Pero lo que miran allá arriba se arma en el suelo. En dos mil veintitrés llegaron los pirodrones: drones que llevan su propia pirotecnia y la encienden a distancia. Dos personas manejaban los trescientos desde una computadora, y otras treinta se dedicaban solo a lanzarlos. Cada uno tardaba unos cuarenta y cinco segundos en subir, y las figuras llegaban a ciento noventa metros. Ese año, el show fue de diez minutos de drones y, después, veinte de pirotecnia. Treinta y seis años después, diciembre todavía empieza aquí, mirando hacia arriba.",
+  "segundo_golpe_alt": "Hace treinta y seis años no había un solo dron en ese cielo; en dos mil veintitrés subieron trescientos.",
+  "promesa": {
+    "pregunta": "¿Y quién lanza todo eso sobre un campo lleno de gente?",
+    "abre": 2,
+    "paga": 9
+  },
+  "aviso": "Lanzamiento: esquema · no a escala",
+  "no_afirmar": [],
+  "caption": {
+    "tiktok": "Luces Campero: así se lanzaron 300 pirodrones sobre el Campo de Marte en 2023. Ese año, 2 personas los manejaban desde una computadora y otras 30 se dedicaban solo al lanzamiento; cada dron tardaba unos 45 segundos en subir y las figuras llegaban a 190 metros (Prensa Libre).\n\nDesde 1990, el show de fin de año abre diciembre en la zona 5. En 2024, según la empresa, llegaron más de 10,000 personas al campo.\n\nDiciembre empieza aquí, mirando hacia arriba.\n\n#Guatemala #LucesCampero #CampoDeMarte #drones",
+    "instagram": "Luces Campero: el cielo de la zona 5 revienta para abrir diciembre.\n\nEn 2023 llegaron los pirodrones: drones que llevan su propia pirotecnia y la encienden a distancia. Ese año, 2 personas manejaban los 300 desde una computadora y otras 30 se dedicaban solo al lanzamiento. Cada uno tardaba unos 45 segundos en subir y las figuras llegaban a 190 metros; fueron 10 minutos de drones y 20 de pirotecnia (Prensa Libre).\n\nEmpezaron en 1989 como un aniversario de Pollo Campero y desde 1990 son el show de fin de año. En 2024, según la empresa, llegaron más de 10,000 personas al campo, y en 2025 el resplandor iluminó varias zonas de la capital. La Torre del Reformador, a 1.3 km en línea recta, es uno de los miradores recomendados.\n\nDiciembre empieza aquí, mirando hacia arriba.\n\nFuentes: Prensa Libre, AGN, Emisoras Unidas.\n#Guatemala #LucesCampero #CampoDeMarte #pirotecnia #drones",
+    "facebook": "Luces Campero: ¿quién lanza todo eso sobre el Campo de Marte?\n\nEn 2023, 2 personas manejaban 300 pirodrones desde una computadora y otras 30 se dedicaban solo a lanzarlos. Las figuras llegaban a 190 metros (Prensa Libre). Desde 1990, el show abre las fiestas de diciembre en la zona 5.\n\nDiciembre empieza aquí, mirando hacia arriba.\n\n#Guatemala #LucesCampero #CampoDeMarte",
+    "shorts": "Luces Campero: 300 pirodrones sobre el Campo de Marte\nEn 2023, 2 personas los manejaban desde una computadora; las figuras llegaban a 190 metros (Prensa Libre). Diciembre empieza aquí, mirando hacia arriba.\n#Guatemala #LucesCampero #Shorts"
+  },
+  "palabra_clave": "Luces Campero",
+  "portada_t": 3,
+  "ajustes": [
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "quita": [],
+      "por": "3C12 escena 6",
+      "elemento": "voz",
+      "antes": {
+        "frase": "a unos uno punto tres kilómetros en línea recta"
+      },
+      "cambios": {
+        "frase": "a poco más de un kilómetro en línea recta"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "quita": [],
+      "por": "3C12 escena 6",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "uno punto tres kilómetros"
+      },
+      "cambios": {
+        "dice": "poco más de un kilómetro"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 escena 9",
+      "elemento": "mundos.lanzamiento.arbol-1",
+      "antes": {
+        "lugar": "lanzamiento.carpa",
+        "lado_m": 5
+      },
+      "cambios": {
+        "lugar": "lanzamiento.filas",
+        "lado_m": -5
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 9,
+      "quita": [],
+      "por": "3C11 escena 9",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "lanzamiento.pantalla",
+        "dist_m": 18,
+        "azimut": -88,
+        "elevacion": 26
+      },
+      "cambios": {
+        "mira": "lanzamiento.mesa",
+        "dist_m": 18,
+        "azimut": -88,
+        "elevacion": 32
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 10,
+      "quita": [],
+      "por": "3C14 escena 10",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "cuarenta y cinco segundos"
+      },
+      "cambios": {
+        "dice": "segundos en subir"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 10,
+      "quita": [],
+      "por": "3C14 escena 10",
+      "elemento": "eventos:0",
+      "antes": {
+        "subida_s": 5
+      },
+      "cambios": {
+        "subida_s": 4
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 10,
+      "quita": [],
+      "por": "escena floja lanzamiento: drones como puntos de luz",
+      "elemento": "eventos:0",
+      "antes": {
+        "tamano_dron": null
+      },
+      "cambios": {
+        "tamano_dron": 0.7
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 escena 9: operadores visibles (crítico, aprobado por el usuario)",
+      "elemento": "mundos.lanzamiento.camion",
+      "antes": {
+        "lugar": "lanzamiento.carpa",
+        "lado_m": -5
+      },
+      "cambios": {
+        "lugar": "lanzamiento.filas",
+        "lado_m": 5
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 escena 9: operadores visibles (crítico, aprobado por el usuario)",
+      "elemento": "mundos.lanzamiento.carro-1",
+      "antes": {
+        "lugar": "lanzamiento.carpa",
+        "lado_m": -5
+      },
+      "cambios": {
+        "lugar": "lanzamiento.cuadrilla",
+        "lado_m": 5
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 9,
+      "quita": [],
+      "por": "3C11 escena 9: operadores visibles (crítico, aprobado por el usuario)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "lanzamiento.operadores",
+        "dist_m": 14,
+        "azimut": -90,
+        "elevacion": 22
+      },
+      "cambios": {
+        "mira": "lanzamiento.operadores",
+        "dist_m": 22,
+        "azimut": -90,
+        "elevacion": 28
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [
+        "adelanto"
+      ],
+      "por": "usuario: el gancho sin estallidos en el cuadro 0; dos salvas densas (frente y laterales) y cámara a 250 m",
+      "elemento": "eventos:0",
+      "antes": {
+        "salvas": 5,
+        "por_salva": 10,
+        "alto_min_m": 50,
+        "alto_max_m": 250,
+        "ancho_m": 60,
+        "adelanto": 2.4
+      },
+      "cambios": {
+        "salvas": 12,
+        "por_salva": 16,
+        "alto_min_m": 50,
+        "alto_max_m": 200,
+        "ancho_m": 90
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario: el gancho sin estallidos en el cuadro 0; dos salvas densas (frente y laterales) y cámara a 250 m",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "t": 0,
+        "dur": 10,
+        "tipo": "pirotecnia",
+        "lugar": "show.frente",
+        "rumbo": 0,
+        "origen": "laterales",
+        "ancho_m": 140,
+        "alto_min_m": 60,
+        "alto_max_m": 170,
+        "salvas": 12,
+        "por_salva": 12,
+        "colores": [
+          "luces",
+          "acento",
+          "costa",
+          "bien",
+          "mal"
+        ],
+        "pieza": "show",
+        "semilla": 7
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario: el gancho sin estallidos en el cuadro 0; dos salvas densas (frente y laterales) y cámara a 250 m",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "show.frente",
+        "azimut": 90,
+        "elevacion": 10,
+        "dist_m": 170,
+        "mira_lev_m": 40
+      },
+      "cambios": {
+        "mira": "show.frente",
+        "azimut": 90,
+        "elevacion": 14,
+        "dist_m": 250,
+        "mira_lev_m": 45
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario: salvas del gancho dentro del cuadro en 4:5",
+      "elemento": "eventos:1",
+      "antes": {
+        "ancho_m": 140
+      },
+      "cambios": {
+        "ancho_m": 80
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario: salvas del gancho dentro del cuadro en 4:5",
+      "elemento": "eventos:0",
+      "antes": {
+        "por_salva": 16
+      },
+      "cambios": {
+        "por_salva": 20
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "crítico 3C14: titular del gancho más largo y salvas con sonido",
+      "elemento": "titular",
+      "antes": {
+        "hasta": null
+      },
+      "cambios": {
+        "hasta": 2
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico 3C14: titular del gancho más largo y salvas con sonido",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "impacto"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico 3C14: titular del gancho más largo y salvas con sonido",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "impacto"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Treinta y seis años después, diciembre todavía empieza aquí, mirando hacia arriba.",
+        "final": "Diciembre empieza aquí, mirando hacia arriba."
+      },
+      "cambios": {
+        "texto": "Treinta y seis años después, diciembre todavía empieza aquí, mirando hacia arriba.",
+        "final": "Diciembre empieza aquí, mirando hacia arriba."
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "mundos.vistas.agente-1",
+      "antes": {},
+      "cambios": {}
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "mundos.vistas.agente-2",
+      "antes": {},
+      "cambios": {}
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "voz",
+      "antes": {
+        "frase": "En dos mil veinticuatro llegaron más de diez mil personas al campo."
+      },
+      "cambios": {
+        "frase": "En dos mil veinticuatro, según la empresa, llegaron más de diez mil personas al campo."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Desde la Torre del Reformador, a poco más de un kilómetro en línea recta, también se ve."
+      },
+      "cambios": {
+        "frase": "La Torre del Reformador, a poco más de un kilómetro en línea recta, es uno de los miradores recomendados."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "Desde la Torre del Reformador"
+      },
+      "cambios": {
+        "dice": "La Torre del Reformador"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "marcas:1",
+      "antes": {
+        "dice": "Desde la Torre del Reformador"
+      },
+      "cambios": {
+        "dice": "La Torre del Reformador"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "anotaciones:0",
+      "antes": {
+        "dice": "Desde la Torre del Reformador",
+        "hasta_dice": "también se ve"
+      },
+      "cambios": {
+        "dice": "La Torre del Reformador",
+        "hasta_dice": "miradores recomendados"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "eventos:0",
+      "antes": {
+        "fuentes": null,
+        "colores": [
+          "acento",
+          "luces",
+          "bien",
+          "mal",
+          "costa"
+        ]
+      },
+      "cambios": {
+        "fuentes": 0.6,
+        "colores": [
+          "luces",
+          "acento"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "eventos:1",
+      "antes": {
+        "fuentes": null,
+        "colores": [
+          "luces",
+          "acento",
+          "costa",
+          "bien",
+          "mal"
+        ]
+      },
+      "cambios": {
+        "fuentes": 0.6,
+        "colores": [
+          "luces",
+          "acento"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 3,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "eventos:0",
+      "antes": {
+        "fuentes": null,
+        "colores": null
+      },
+      "cambios": {
+        "fuentes": 0.6,
+        "colores": [
+          "luces",
+          "acento"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "eventos:0",
+      "antes": {
+        "fuentes": null,
+        "colores": null
+      },
+      "cambios": {
+        "fuentes": 0.6,
+        "colores": [
+          "luces",
+          "acento"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "eventos:0",
+      "antes": {
+        "fuentes": null,
+        "colores": null
+      },
+      "cambios": {
+        "fuentes": 0.6,
+        "colores": [
+          "luces",
+          "acento"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "eventos:0",
+      "antes": {
+        "fuentes": null,
+        "colores": null
+      },
+      "cambios": {
+        "fuentes": 0.6,
+        "colores": [
+          "luces",
+          "acento"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "eventos:0",
+      "antes": {
+        "fuentes": null,
+        "colores": null
+      },
+      "cambios": {
+        "fuentes": 0.6,
+        "colores": [
+          "luces",
+          "acento"
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "eventos:0",
+      "antes": {
+        "fuentes": null,
+        "colores": null,
+        "dur": 9,
+        "salvas": 3
+      },
+      "cambios": {
+        "fuentes": 0.6,
+        "colores": [
+          "luces",
+          "acento"
+        ],
+        "dur": 14,
+        "salvas": 5
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "corrección antes de la voz: textos del usuario (atribución y mirador), pirotecnia con fuentes y puntas acento, salva del cierre hasta el final, sin policías-punto en vistas, captions del guion final",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Luces Campero: cómo se lanzan 300 pirodrones sobre el Campo de Marte. En 2023, 2 personas los manejaban desde una computadora y otras 30 se dedicaban solo al lanzamiento; cada dron tardaba unos 45 segundos en subir y las figuras llegaban a 190 metros (Prensa Libre).\n\nDesde 1990, el show de fin de año abre diciembre en la zona 5. En 2024 llegaron más de 10,000 personas al campo.\n\n#Guatemala #LucesCampero #CampoDeMarte #drones",
+        "instagram": "Luces Campero: el cielo de la zona 5 revienta para abrir diciembre.\n\nEn 2023 llegaron los pirodrones: drones que llevan su propia pirotecnia y la encienden a distancia. Ese año, 2 personas manejaban los 300 desde una computadora y otras 30 se dedicaban solo al lanzamiento. Cada uno tardaba unos 45 segundos en subir y las figuras llegaban a 190 metros; fueron 10 minutos de drones y 20 de pirotecnia (Prensa Libre).\n\nEmpezaron en 1989 como un aniversario de Pollo Campero y desde 1990 son el show de fin de año. En 2025 el resplandor iluminó varias zonas de la capital.\n\nFuentes: Prensa Libre, AGN, Emisoras Unidas.\n#Guatemala #LucesCampero #CampoDeMarte #pirotecnia #drones",
+        "facebook": "Luces Campero: ¿quién lanza todo eso sobre el Campo de Marte?\n\nEn 2023, 2 personas manejaban 300 pirodrones desde una computadora y otras 30 se dedicaban solo a lanzarlos. Las figuras llegaban a 190 metros (Prensa Libre). Desde 1990, el show abre las fiestas de diciembre en la zona 5.\n\n#Guatemala #LucesCampero #CampoDeMarte",
+        "shorts": "Luces Campero: 300 pirodrones sobre el Campo de Marte\nEn 2023, 2 personas los manejaban desde una computadora; las figuras llegaban a 190 metros (Prensa Libre).\n#Guatemala #LucesCampero #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Luces Campero: así se lanzaron 300 pirodrones sobre el Campo de Marte en 2023. Ese año, 2 personas los manejaban desde una computadora y otras 30 se dedicaban solo al lanzamiento; cada dron tardaba unos 45 segundos en subir y las figuras llegaban a 190 metros (Prensa Libre).\n\nDesde 1990, el show de fin de año abre diciembre en la zona 5. En 2024, según la empresa, llegaron más de 10,000 personas al campo.\n\nDiciembre empieza aquí, mirando hacia arriba.\n\n#Guatemala #LucesCampero #CampoDeMarte #drones",
+        "instagram": "Luces Campero: el cielo de la zona 5 revienta para abrir diciembre.\n\nEn 2023 llegaron los pirodrones: drones que llevan su propia pirotecnia y la encienden a distancia. Ese año, 2 personas manejaban los 300 desde una computadora y otras 30 se dedicaban solo al lanzamiento. Cada uno tardaba unos 45 segundos en subir y las figuras llegaban a 190 metros; fueron 10 minutos de drones y 20 de pirotecnia (Prensa Libre).\n\nEmpezaron en 1989 como un aniversario de Pollo Campero y desde 1990 son el show de fin de año. En 2024, según la empresa, llegaron más de 10,000 personas al campo, y en 2025 el resplandor iluminó varias zonas de la capital. La Torre del Reformador, a 1.3 km en línea recta, es uno de los miradores recomendados.\n\nDiciembre empieza aquí, mirando hacia arriba.\n\nFuentes: Prensa Libre, AGN, Emisoras Unidas.\n#Guatemala #LucesCampero #CampoDeMarte #pirotecnia #drones",
+        "facebook": "Luces Campero: ¿quién lanza todo eso sobre el Campo de Marte?\n\nEn 2023, 2 personas manejaban 300 pirodrones desde una computadora y otras 30 se dedicaban solo a lanzarlos. Las figuras llegaban a 190 metros (Prensa Libre). Desde 1990, el show abre las fiestas de diciembre en la zona 5.\n\nDiciembre empieza aquí, mirando hacia arriba.\n\n#Guatemala #LucesCampero #CampoDeMarte",
+        "shorts": "Luces Campero: 300 pirodrones sobre el Campo de Marte\nEn 2023, 2 personas los manejaban desde una computadora; las figuras llegaban a 190 metros (Prensa Libre). Diciembre empieza aquí, mirando hacia arriba.\n#Guatemala #LucesCampero #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 10,
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "segundos en subir",
+        "rotulo": "tardaba cada dron en subir a 190 m (2023)"
+      },
+      "cambios": {
+        "dice": "cuarenta y cinco segundos",
+        "rotulo": "tardaba cada dron en subir (2023)"
+      },
+      "quita": [],
+      "por": "VOZ± M3D5: margen de lectura de la cifra 45 s"
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [
+        "mundos.vistas.piezas.agente-1",
+        "mundos.vistas.piezas.agente-2"
+      ],
+      "por": "3C11 (crítico, aprobado por el usuario): los policías agente-1 y agente-2 de vistas eran puntos (≤ 14 px); se quitan del mundo y de su escena.quien (la toma es la ciudad a 2–3 km: nadie se lee a esa distancia)",
+      "elemento": "mundos.vistas",
+      "antes": {
+        "quien": "agentes de tránsito en las orillas del campo"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Treinta y seis años después, diciembre todavía empieza aquí, mirando hacia arriba.",
+        "final": "Diciembre empieza aquí, mirando hacia arriba."
+      },
+      "cambios": {
+        "texto": "Treinta y seis años después, diciembre todavía empieza aquí, mirando hacia arriba.",
+        "final": "Diciembre empieza aquí, mirando hacia arriba."
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario: pirotecnia rehecha · fuentes 0.6, dorado con puntas rosa en todas las salvas; salva del cierre encendida hasta el final (C3D10)",
+      "elemento": "eventos:0",
+      "antes": {
+        "colores": [
+          "luces",
+          "acento"
+        ],
+        "punta": null,
+        "fuentes": 0.6
+      },
+      "cambios": {
+        "colores": [
+          "luces",
+          "rosa",
+          "acento"
+        ],
+        "punta": "rosa",
+        "fuentes": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario: pirotecnia rehecha · fuentes 0.6, dorado con puntas rosa en todas las salvas; salva del cierre encendida hasta el final (C3D10)",
+      "elemento": "eventos:1",
+      "antes": {
+        "colores": [
+          "luces",
+          "acento"
+        ],
+        "punta": null,
+        "fuentes": 0.6
+      },
+      "cambios": {
+        "colores": [
+          "luces",
+          "rosa",
+          "acento"
+        ],
+        "punta": "rosa",
+        "fuentes": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario: pirotecnia rehecha · fuentes 0.6, dorado con puntas rosa en todas las salvas; salva del cierre encendida hasta el final (C3D10)",
+      "elemento": "eventos:0",
+      "antes": {
+        "colores": [
+          "luces",
+          "acento"
+        ],
+        "punta": null,
+        "fuentes": 0.6
+      },
+      "cambios": {
+        "colores": [
+          "luces",
+          "rosa",
+          "acento"
+        ],
+        "punta": "rosa",
+        "fuentes": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario: pirotecnia rehecha · fuentes 0.6, dorado con puntas rosa en todas las salvas; salva del cierre encendida hasta el final (C3D10)",
+      "elemento": "eventos:0",
+      "antes": {
+        "colores": [
+          "luces",
+          "acento"
+        ],
+        "punta": null,
+        "fuentes": 0.6
+      },
+      "cambios": {
+        "colores": [
+          "luces",
+          "rosa",
+          "acento"
+        ],
+        "punta": "rosa",
+        "fuentes": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "quita": [],
+      "por": "usuario: pirotecnia rehecha · fuentes 0.6, dorado con puntas rosa en todas las salvas; salva del cierre encendida hasta el final (C3D10)",
+      "elemento": "eventos:0",
+      "antes": {
+        "colores": [
+          "luces",
+          "acento"
+        ],
+        "punta": null,
+        "fuentes": 0.6
+      },
+      "cambios": {
+        "colores": [
+          "luces",
+          "rosa",
+          "acento"
+        ],
+        "punta": "rosa",
+        "fuentes": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "usuario: pirotecnia rehecha · fuentes 0.6, dorado con puntas rosa en todas las salvas; salva del cierre encendida hasta el final (C3D10)",
+      "elemento": "eventos:0",
+      "antes": {
+        "colores": [
+          "luces",
+          "acento"
+        ],
+        "punta": null,
+        "fuentes": 0.6
+      },
+      "cambios": {
+        "colores": [
+          "luces",
+          "rosa",
+          "acento"
+        ],
+        "punta": "rosa",
+        "fuentes": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 11,
+      "quita": [],
+      "por": "usuario: pirotecnia rehecha · fuentes 0.6, dorado con puntas rosa en todas las salvas; salva del cierre encendida hasta el final (C3D10)",
+      "elemento": "eventos:0",
+      "antes": {
+        "colores": [
+          "luces",
+          "acento"
+        ],
+        "punta": null,
+        "fuentes": 0.6
+      },
+      "cambios": {
+        "colores": [
+          "luces",
+          "rosa",
+          "acento"
+        ],
+        "punta": "rosa",
+        "fuentes": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario: pirotecnia rehecha · fuentes 0.6, dorado con puntas rosa en todas las salvas; salva del cierre encendida hasta el final (C3D10)",
+      "elemento": "eventos:0",
+      "antes": {
+        "colores": [
+          "luces",
+          "acento"
+        ],
+        "punta": null,
+        "fuentes": 0.6
+      },
+      "cambios": {
+        "colores": [
+          "luces",
+          "rosa",
+          "acento"
+        ],
+        "punta": "rosa",
+        "fuentes": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario: pirotecnia rehecha · fuentes 0.6, dorado con puntas rosa en todas las salvas; salva del cierre encendida hasta el final (C3D10)",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 14,
+        "salvas": 5
+      },
+      "cambios": {
+        "dur": 16,
+        "salvas": 7
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 12,
+      "quita": [],
+      "por": "C3D10 (usuario): las salvas del cierre repartidas dentro de la escena para que la última siga encendida en el último cuadro",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 16,
+        "salvas": 7
+      },
+      "cambios": {
+        "dur": 8,
+        "salvas": 9
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 10,
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 300
+      },
+      "cambios": {
+        "dist_m": 220
+      },
+      "quita": [],
+      "por": "M3D3 con la voz real: zoom 60→300 m en 2.0 s demasiado rápido; encuadre a 220 m pasa los gates"
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 2,
+      "quita": [],
+      "por": "usuario: pirodrones como puntos separados (esc. 2) y figura formada a 190 m al decir «y las figuras» (esc. 10)",
+      "elemento": "eventos:0",
+      "antes": {
+        "subida_s": 7,
+        "forma_s": 4,
+        "tamano_dron": null
+      },
+      "cambios": {
+        "subida_s": 2.5,
+        "forma_s": 1.5,
+        "tamano_dron": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 10,
+      "quita": [],
+      "por": "usuario: pirodrones como puntos separados (esc. 2) y figura formada a 190 m al decir «y las figuras» (esc. 10)",
+      "elemento": "eventos:0",
+      "antes": {
+        "subida_s": 4,
+        "forma_s": 3,
+        "tamano_dron": 0.7
+      },
+      "cambios": {
+        "subida_s": 1.8,
+        "forma_s": 1.0,
+        "tamano_dron": 1.0
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 10,
+      "quita": [],
+      "por": "usuario: pirodrones como puntos separados (esc. 2) y figura formada a 190 m al decir «y las figuras» (esc. 10)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": 135
+      },
+      "cambios": {
+        "mira_lev_m": 175
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 10,
+      "quita": [],
+      "por": "usuario: la figura entera en cuadro a 190 m (esc. 10)",
+      "elemento": "eventos:0",
+      "antes": {
+        "ancho_m": 110
+      },
+      "cambios": {
+        "ancho_m": 90
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 10,
+      "quita": [],
+      "por": "usuario: la figura entera en cuadro a 190 m (esc. 10)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": 175,
+        "elevacion": 10
+      },
+      "cambios": {
+        "mira_lev_m": 235,
+        "elevacion": 8
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 10,
+      "quita": [],
+      "por": "usuario: la figura entera en cuadro de «y las figuras» a «metros» (esc. 10)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": 235,
+        "elevacion": 8,
+        "dist_m": 220
+      },
+      "cambios": {
+        "mira_lev_m": 170,
+        "elevacion": 14,
+        "dist_m": 230
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 10,
+      "quita": [],
+      "por": "usuario: la figura entera en cuadro de «y las figuras» a «metros» (esc. 10)",
+      "elemento": "camara:2",
+      "antes": null,
+      "cambios": {
+        "al": "fin",
+        "mira": "lanzamiento.filas",
+        "mira_lev_m": 165,
+        "azimut": -84,
+        "elevacion": 15,
+        "dist_m": 232
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 11,
+      "quita": [],
+      "por": "usuario: la figura entera en cuadro de «y las figuras» a «metros» (esc. 10)",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": -38
+      },
+      "cambios": {
+        "azimut": -60
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "retoque visual: 3C2 esc 2 y 3C14 esc 10",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 10
+      },
+      "cambios": {
+        "dur": 7
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "retoque visual: 3C2 esc 2 y 3C14 esc 10",
+      "elemento": "eventos:1",
+      "antes": {
+        "dur": 10
+      },
+      "cambios": {
+        "dur": 7
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 10,
+      "quita": [],
+      "por": "retoque visual: 3C2 esc 2 y 3C14 esc 10",
+      "elemento": "camara:1",
+      "antes": {
+        "mira_lev_m": 170
+      },
+      "cambios": {
+        "mira_lev_m": 135
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 10,
+      "quita": [],
+      "por": "retoque visual: 3C2 esc 2 y 3C14 esc 10",
+      "elemento": "camara:2",
+      "antes": {
+        "mira_lev_m": 165
+      },
+      "cambios": {
+        "mira_lev_m": 130
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-luces-campero-campo-de-marte",
+  "slug": "luces-campero-campo-de-marte",
+  "tema": "Luces Campero y el espectáculo del Campo de Marte",
+  "fecha": "2026-12-14",
+  "paleta": "jacaranda",
+  "musica": "jacaranda-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 90.3,
+  "creditos_voz": 1348
+}

@@ -1,0 +1,2665 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "plaza",
+      "secuencia": 1,
+      "protagonista": "pueblo",
+      "texto": "En Guatemala, sesenta y seis de cada cien que trabajan son informales.",
+      "titular": {
+        "kicker": "EL PUEBLO DE 100 · EL TRABAJO",
+        "texto": "De cada 100 que trabajan, 66 son informales",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": -28,
+          "elevacion": 30
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": -36,
+          "elevacion": 30
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "marcar",
+          "cuantos": 66,
+          "tono": "acento",
+          "sfx": "pulso"
+        }
+      ],
+      "portada_t": "evento",
+      "cifras": [
+        {
+          "dice": "sesenta y seis de cada cien",
+          "valor": "66",
+          "rotulo": "de cada 100 (66.2 %)",
+          "cifra": "informalidad-c01",
+          "hasta": 2
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "hechos": [
+        "informalidad-h02"
+      ],
+      "acto": 1,
+      "marcas": []
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "El INE cuenta así a quien trabaja por su cuenta sin ser profesional, en un negocio pequeño, ayuda a su familia sin paga o trabaja en una casa ajena.",
+      "hechos": [
+        "informalidad-h01"
+      ],
+      "camara": [
+        {
+          "dice": "por su cuenta",
+          "mira": [
+            -6,
+            14
+          ],
+          "dist_m": 26,
+          "azimut": -48,
+          "elevacion": 20,
+          "mira_lev_m": 0.8
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "dist_m": 36,
+          "azimut": -28,
+          "elevacion": 22,
+          "mira_lev_m": 1.0
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "por su cuenta",
+          "dur": 0.8,
+          "tipo": "entrar",
+          "pieza": "vendedor",
+          "peso": "ligero",
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "ayuda a su familia",
+          "dur": 0.8,
+          "tipo": "entrar",
+          "pieza": "vendedora",
+          "peso": "ligero"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "dice": "por su cuenta",
+          "cada_s": 1.2,
+          "de": [
+            {
+              "en": [
+                -6,
+                14
+              ],
+              "texto": "Por su cuenta",
+              "dice": "por su cuenta"
+            },
+            {
+              "en": [
+                0,
+                6
+              ],
+              "texto": "Negocio pequeño",
+              "dice": "en un negocio pequeño"
+            },
+            {
+              "en": [
+                8,
+                15
+              ],
+              "texto": "Familia sin paga",
+              "dice": "ayuda a su familia sin paga",
+              "hacia": "arriba-der"
+            },
+            {
+              "en": [
+                -3,
+                18
+              ],
+              "texto": "Casa ajena",
+              "dice": "trabaja en una casa ajena",
+              "hacia": "der"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "En el país real, son cinco millones trescientas mil personas, de ocho millones que trabajan.",
+      "hechos": [
+        "informalidad-h04"
+      ],
+      "camara": [
+        {
+          "dice": "cinco millones trescientas mil",
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": 28,
+          "elevacion": 30
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": 36,
+          "elevacion": 30
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "cinco millones trescientas mil",
+          "dur": 1.6,
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "marcar",
+          "cuantos": 66,
+          "dentro": true,
+          "sfx": "pulso"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "cinco millones trescientas mil",
+          "valor": "5.3 millones",
+          "rotulo": "informales",
+          "cifra": "informalidad-c25",
+          "hasta_dice": "de ocho millones"
+        },
+        {
+          "dice": "de ocho millones",
+          "valor": "8 millones",
+          "rotulo": "que trabajan",
+          "cifra": "informalidad-c12",
+          "hasta": 4
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "Y no es un mal trimestre: los anteriores dieron sesenta y siete y sesenta y seis; casi no se mueve.",
+      "hechos": [
+        "informalidad-h02"
+      ],
+      "camara": [
+        {
+          "dice": "sesenta y siete",
+          "mira": "pueblo.marcados",
+          "dist_m": 36,
+          "azimut": -30,
+          "elevacion": 30
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": -40,
+          "elevacion": 30
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "sesenta y siete",
+          "valor": "67",
+          "rotulo": "oct-dic 2024 · luego 66",
+          "cifra": "informalidad-c09",
+          "fuente": "INE, ENEIC"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 2,
+      "mundo": "brecha",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Pero el pueblo no es parejo. En el área metropolitana, cuarenta y cinco de cada cien.",
+      "hechos": [
+        "informalidad-h03"
+      ],
+      "camara": [
+        {
+          "mira": [
+            0,
+            4
+          ],
+          "dist_m": 70,
+          "azimut": 0,
+          "elevacion": 38
+        },
+        {
+          "dice": "En el área metropolitana",
+          "mira": [
+            0,
+            -16
+          ],
+          "dist_m": 42,
+          "azimut": -8,
+          "elevacion": 30,
+          "para": true
+        },
+        {
+          "mira": [
+            0,
+            -12
+          ],
+          "dist_m": 44,
+          "azimut": -2,
+          "elevacion": 30,
+          "al": "fin"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "metro.centro",
+          "texto": "Área metropolitana",
+          "dura": 1.7
+        },
+        {
+          "lugar": [
+            0,
+            5
+          ],
+          "texto": "Área rural",
+          "dura": 1.7,
+          "alto": 2
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "cuarenta y cinco de cada cien",
+          "dur": 1.6,
+          "tipo": "gente",
+          "pieza": "metro",
+          "accion": "marcar",
+          "cuantos": 45,
+          "sfx": "pulso"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "cuarenta y cinco de cada cien",
+          "valor": "45",
+          "rotulo": "metropolitana (45.2 %)",
+          "cifra": "informalidad-c02",
+          "fuente": "INE, ENEIC",
+          "hasta": 6
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 2,
+      "mundo": "brecha",
+      "texto": "En el área rural, setenta y ocho de cada cien. En medio, con sesenta y cinco, quedan las demás zonas urbanas.",
+      "hechos": [
+        "informalidad-h03"
+      ],
+      "camara": [
+        {
+          "dice": "setenta y ocho de cada cien",
+          "mira": [
+            0,
+            7
+          ],
+          "dist_m": 44,
+          "azimut": 14,
+          "elevacion": 32,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 50,
+          "azimut": 0,
+          "elevacion": 34
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "setenta y ocho de cada cien",
+          "dur": 1.6,
+          "tipo": "gente",
+          "pieza": "rural",
+          "accion": "marcar",
+          "cuantos": 78,
+          "sfx": "pulso"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "setenta y ocho de cada cien",
+          "valor": "78",
+          "rotulo": "rural (77.8 %)",
+          "cifra": "informalidad-c04",
+          "fuente": "INE, ENEIC",
+          "hasta_dice": "con sesenta y cinco"
+        },
+        {
+          "dice": "con sesenta y cinco",
+          "valor": "65",
+          "rotulo": "resto urbano (65.4 %)",
+          "cifra": "informalidad-c03",
+          "fuente": "INE, ENEIC"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "plaza",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Si fueras uno de los cien, lo más probable es que estés entre los sesenta y seis. Trabajar en la informalidad no es la excepción: es la regla.",
+      "final": "En Guatemala, trabajar en la informalidad no es la excepción: es la regla.",
+      "hechos": [
+        "informalidad-h02"
+      ],
+      "velo_dice": "Trabajar en la informalidad",
+      "camara": [
+        {
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": -28,
+          "elevacion": 30
+        },
+        {
+          "dice": "lo más probable",
+          "mira": "pueblo.tu",
+          "dist_m": 26,
+          "azimut": 0,
+          "elevacion": 28,
+          "para": true
+        },
+        {
+          "dice": "Trabajar en la informalidad",
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": -36,
+          "elevacion": 30
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            -3
+          ],
+          "dist_m": 36,
+          "azimut": -28,
+          "elevacion": 30
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 1.2,
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "marcar",
+          "cuantos": 66,
+          "sfx": "pulso"
+        },
+        {
+          "dice": "Si fueras uno de los cien",
+          "dur": 1.5,
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "tu"
+        }
+      ],
+      "consecuencia": {
+        "mecanismo": "quien",
+        "quien": "trabajar en la informalidad",
+        "verbo": "es"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "Es el canon de la saga (episodios 1 y 2 en `dia`): la plaza a pleno día deja leer a la gente como gente, con su sombra en las losas, y las camisas en acento se separan del resto; el segundo mejor, `voxel` (lo que se cuenta), convertiría a las personas en cubos y rompería la continuidad del pueblo que el espectador ya reconoce; `noche` apaga el contraste de las camisas y `contorno` dice «época», que aquí no hay. Los dos mundos van en `dia`: la brecha se lee por el ambiente (ciudad / campo), no por un cambio de estilo.",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "voxel",
+      "contorno"
+    ]
+  },
+  "idea_visual": "Cien guatemaltecos que trabajan, de pie en su plaza: 66 dan un paso al frente con la camisa encendida, y luego el pueblo se parte en dos plazas —la del área metropolitana, donde se encienden 45, y la del campo, donde se encienden 78—.",
+  "protagonista": "pueblo",
+  "mundos": {
+    "plaza": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "suelo": "liso",
+      "semilla": 3,
+      "horizonte": "colinas",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-pueblo",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "pueblo",
+          "tipo": "pueblo",
+          "lugar": [
+            0,
+            0
+          ],
+          "n": 100,
+          "objeto": "persona",
+          "separacion_m": 1.9,
+          "plaza": true,
+          "personajes": true,
+          "vida": true,
+          "separar": true
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 1.0,
+          "radio_m": 34,
+          "centro": "centro",
+          "semilla": 7,
+          "evitar": [
+            [
+              0,
+              0,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "vendedor",
+          "tipo": "actor",
+          "objeto": "vendedor_ambulante",
+          "puntos": [
+            [
+              -10,
+              14
+            ],
+            [
+              -2,
+              14
+            ]
+          ],
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 6.5,
+              "dice": "por su cuenta",
+              "s": "0%"
+            },
+            {
+              "t": 13,
+              "dice": "trabaja en una casa ajena",
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "vendedora",
+          "tipo": "actor",
+          "objeto": "vendedora_mercado",
+          "puntos": [
+            [
+              12,
+              15
+            ],
+            [
+              4,
+              15
+            ]
+          ],
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 8.5,
+              "dice": "ayuda a su familia",
+              "s": "0%"
+            },
+            {
+              "t": 13,
+              "dice": "trabaja en una casa ajena",
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "triciclo",
+          "tipo": "actor",
+          "objeto": "triciclo",
+          "lugar": [
+            10,
+            18
+          ],
+          "rumbo": 270,
+          "pose": "estacionado"
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "pose": "caminar",
+          "puntos": [
+            [
+              -8,
+              17
+            ],
+            [
+              -15,
+              9
+            ]
+          ],
+          "claves": [
+            {
+              "t": 13.5,
+              "dice": "cinco millones trescientas mil",
+              "s": "0%"
+            },
+            {
+              "t": 22,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "puntos": [
+            [
+              -19,
+              -12
+            ],
+            [
+              -19,
+              12
+            ],
+            [
+              -19,
+              -12
+            ]
+          ],
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%"
+            },
+            {
+              "t": 50,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "anciano",
+          "tipo": "actor",
+          "objeto": "anciano",
+          "lugar": [
+            18,
+            -4
+          ],
+          "rumbo": 270,
+          "pose": "sentado"
+        },
+        {
+          "id": "vecino",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "puntos": [
+            [
+              20,
+              -12
+            ],
+            [
+              20,
+              8
+            ],
+            [
+              20,
+              -12
+            ]
+          ],
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%"
+            },
+            {
+              "t": 50,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "ambiente2",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 1.0,
+          "radio_m": 24,
+          "centro": "centro",
+          "semilla": 21,
+          "evitar": [
+            [
+              0,
+              0,
+              11
+            ],
+            [
+              0,
+              14,
+              4
+            ]
+          ]
+        },
+        {
+          "id": "comerciante",
+          "tipo": "actor",
+          "objeto": "comerciante",
+          "lugar": [
+            13,
+            20
+          ],
+          "rumbo": 250,
+          "pose": "atender"
+        },
+        {
+          "id": "anciana",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "lugar": [
+            18,
+            -6
+          ],
+          "rumbo": 270,
+          "pose": "sentado_sorber"
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": [
+            -14,
+            18
+          ],
+          "rumbo": 60,
+          "pose": "comer",
+          "tamano": 1.3
+        }
+      ],
+      "protagonista": "pueblo",
+      "escena": {
+        "que_pasa": "Guatemala dibujada como un pueblo de 100 personas que trabajan, reunidas en su plaza: las 66 que trabajan en la informalidad dan un paso al frente; por la orilla pasan un vendedor ambulante y una vendedora de mercado (trabajo por cuenta propia) con un triciclo de carga estacionado.",
+        "quien": "cien personas genéricas (la pieza pueblo); un vendedor ambulante y una vendedora de mercado de la biblioteca de personajes",
+        "con_que": "nada en las manos los cien; el morral del vendedor, el canasto de la vendedora y un triciclo de carga",
+        "se_mueve": "las personas dan un paso al frente con la camisa encendida (66; luego 66 y 67 en los dos trimestres anteriores; en el cierre, una de ellas eres tú); el vendedor y la vendedora entran y caminan por la orilla cuando la voz dice «por su cuenta» y «ayuda a su familia»; dos vecinos cruzan por los lados y un anciano descansa en una banca; la plaza es de losas; los cien son vecinos de la biblioteca; un comerciante atiende junto al triciclo, una anciana toma café en la banca, una gallina picotea y el perro cruza; los vecinos van y vuelven todo el video; en el cierre, los 66 vuelven a encenderse con «lo más probable»",
+        "sostiene": [
+          {
+            "que": "66 de cada 100 ocupados al frente: la informalidad nacional",
+            "hecho": "informalidad-h02"
+          },
+          {
+            "que": "la definición del INE (por su cuenta, negocio pequeño, familia sin paga, casa ajena)",
+            "hecho": "visual-plaza-h01"
+          },
+          {
+            "que": "la plaza y los 100 muñecos genéricos en cuadrícula, rotulada «Esquema»",
+            "hecho": "visual-plaza-h02"
+          },
+          {
+            "que": "5.3 millones dentro de los 8 millones de ocupados",
+            "hecho": "informalidad-h04"
+          },
+          {
+            "que": "el vendedor ambulante y la vendedora de mercado como figura genérica de «por su cuenta»",
+            "generico": true
+          },
+          {
+            "que": "las bancas, faroles, árboles, el perro, el triciclo y los vecinos que pasan o se sientan",
+            "generico": true
+          },
+          {
+            "que": "el comerciante, la anciana, la gallina y la plaza de losas",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "El pueblo es una metáfora estadística (los ocupados en 100): la plaza no es un lugar real y la gente no representa a nadie; lo que afirma son los números y la definición del INE."
+      }
+    },
+    "brecha": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "suelo": "liso",
+      "semilla": 5,
+      "horizonte": "colinas",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-pueblo",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "metro",
+          "tipo": "pueblo",
+          "lugar": [
+            0,
+            -14
+          ],
+          "n": 100,
+          "objeto": "persona",
+          "separacion_m": 2.0,
+          "plaza": true,
+          "personajes": true,
+          "vida": true,
+          "separar": true
+        },
+        {
+          "id": "rural",
+          "tipo": "pueblo",
+          "lugar": [
+            0,
+            14
+          ],
+          "n": 100,
+          "objeto": "persona",
+          "separacion_m": 2.0,
+          "plaza": false,
+          "personajes": true,
+          "vida": true,
+          "separar": true
+        },
+        {
+          "id": "amb-ciudad",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 1.0,
+          "radio_m": 26,
+          "centro": [
+            0,
+            -30
+          ],
+          "semilla": 11,
+          "evitar": [
+            [
+              0,
+              -14,
+              11.5
+            ],
+            [
+              0,
+              14,
+              11.5
+            ]
+          ]
+        },
+        {
+          "id": "amb-campo",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 1.0,
+          "radio_m": 26,
+          "centro": [
+            0,
+            26
+          ],
+          "semilla": 12,
+          "evitar": [
+            [
+              0,
+              -14,
+              11.5
+            ],
+            [
+              0,
+              14,
+              11.5
+            ]
+          ]
+        },
+        {
+          "id": "bus",
+          "tipo": "actor",
+          "objeto": "bus",
+          "tamano": 1.3,
+          "puntos": [
+            [
+              -10,
+              -3.5
+            ],
+            [
+              -48,
+              -3.5
+            ]
+          ],
+          "claves": [
+            {
+              "t": 25.8,
+              "s": "0%"
+            },
+            {
+              "t": 31.0,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "vaca",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": [
+            7,
+            26
+          ],
+          "rumbo": 200,
+          "tamano": 1.3,
+          "pose": "comer"
+        },
+        {
+          "id": "moto",
+          "tipo": "actor",
+          "objeto": "moto",
+          "tamano": 1.3,
+          "puntos": [
+            [
+              40,
+              -1.2
+            ],
+            [
+              -40,
+              -1.2
+            ]
+          ],
+          "claves": [
+            {
+              "t": 28,
+              "s": "0%"
+            },
+            {
+              "t": 36,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": [
+            -5,
+            26
+          ],
+          "rumbo": 40,
+          "tamano": 1.5,
+          "pose": "comer"
+        },
+        {
+          "id": "carro",
+          "tipo": "actor",
+          "objeto": "carro",
+          "tamano": 1.3,
+          "puntos": [
+            [
+              36,
+              -1.2
+            ],
+            [
+              -36,
+              -1.2
+            ]
+          ],
+          "claves": [
+            {
+              "t": 25.8,
+              "s": "0%"
+            },
+            {
+              "t": 34,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "milpa",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            0,
+            50
+          ],
+          "rumbo": 0
+        },
+        {
+          "id": "campesino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "tamano": 1.4,
+          "pose": "cargar",
+          "puntos": [
+            [
+              -3,
+              29
+            ],
+            [
+              -15,
+              29
+            ]
+          ],
+          "claves": [
+            {
+              "t": 31.1,
+              "dice": "En el área rural",
+              "s": "0%"
+            },
+            {
+              "t": 38.3,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "vendedor",
+          "tipo": "actor",
+          "objeto": "vendedor_ambulante",
+          "lugar": [
+            -15,
+            -3
+          ],
+          "rumbo": 20,
+          "tamano": 1.4,
+          "pose": "atender"
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": [
+            15,
+            -3.5
+          ],
+          "rumbo": 200,
+          "tamano": 1.4,
+          "pose": "hablar"
+        },
+        {
+          "id": "campesina",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": [
+            6,
+            31
+          ],
+          "rumbo": 200,
+          "tamano": 1.4,
+          "pose": "cosechar"
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "pose": "trotar",
+          "tamano": 1.3,
+          "puntos": [
+            [
+              14,
+              27
+            ],
+            [
+              2,
+              27
+            ]
+          ],
+          "claves": [
+            {
+              "t": 31.1,
+              "dice": "En el área rural",
+              "s": "0%"
+            },
+            {
+              "t": 36,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "vendedora",
+          "tipo": "actor",
+          "objeto": "vendedora_mercado",
+          "pose": "caminar",
+          "tamano": 1.4,
+          "puntos": [
+            [
+              -24,
+              -5.5
+            ],
+            [
+              -12,
+              -5.5
+            ]
+          ],
+          "claves": [
+            {
+              "t": 25.8,
+              "s": "0%"
+            },
+            {
+              "t": 31.1,
+              "s": "100%"
+            }
+          ]
+        }
+      ],
+      "protagonista": "rural",
+      "escena": {
+        "que_pasa": "Dos pueblos de 100 ocupados lado a lado: a la izquierda el área metropolitana (ambiente de ciudad, un bus), donde 45 dan el paso; a la derecha el área rural (ambiente de campo, una vaca), donde dan el paso 78.",
+        "quien": "doscientas personas (dos piezas pueblo, vecinos de la biblioteca); una vendedora de mercado y un vendedor del lado de la ciudad; un campesino que carga y una campesina que cosecha del lado del campo",
+        "con_que": "nada en las manos los doscientos; un bus, un carro y una moto en la calle del lado de la ciudad; cercas, árboles, una milpa, una vaca, una gallina y un perro del otro",
+        "se_mueve": "las personas de cada pueblo dan su paso al frente cuando la voz dice su número (45 y luego 78); el foco pasa de un pueblo al otro; el bus, el carro y la moto cruzan por la calle entre los dos pueblos; la vendedora camina por la acera; el campesino cruza con su carga, el perro trota y la vaca y la gallina comen",
+        "sostiene": [
+          {
+            "que": "dos pueblos de 100: urbano metropolitano y rural nacional, los extremos de los tres dominios",
+            "hecho": "visual-brecha-h01"
+          },
+          {
+            "que": "rotulados «Área metropolitana» y «Área rural»; el resto urbano fuera del dibujo, dicho en la voz",
+            "hecho": "visual-brecha-h02"
+          },
+          {
+            "que": "45 y 78 de cada 100",
+            "hecho": "informalidad-h03"
+          },
+          {
+            "que": "el ambiente de ciudad y el de campo, el bus, el carro, la moto, un vendedor ambulante y una vecina del lado de la ciudad; la vaca, la gallina, una milpa y un campesino del lado del campo, como señales genéricas",
+            "hecho": "visual-brecha-h03"
+          },
+          {
+            "que": "la campesina, el perro y la vendedora de mercado que camina, como señales genéricas de campo y ciudad",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Dos pueblos estadísticos: el ambiente solo dice «ciudad» y «campo»; no es ningún lugar real."
+      }
+    }
+  },
+  "pie": "INE, ENEIC 2025",
+  "aviso": "Esquema",
+  "gancho": {
+    "id": "g1",
+    "familia": "revelacion",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, sesenta y seis de cada cien que trabajan son informales. El INE cuenta así a quien trabaja por su cuenta sin ser profesional, en un negocio pequeño, ayuda a su familia sin paga o trabaja en una casa ajena. En el país real, son cinco millones trescientas mil personas, de ocho millones que trabajan. Y no es un mal trimestre: los anteriores dieron sesenta y siete y sesenta y seis; casi no se mueve. Pero el pueblo no es parejo. En el área metropolitana, cuarenta y cinco de cada cien. En el área rural, setenta y ocho de cada cien. En medio, con sesenta y cinco, quedan las demás zonas urbanas. Si fueras uno de los cien, lo más probable es que estés entre los sesenta y seis. Trabajar en la informalidad no es la excepción: es la regla.",
+  "hechos_voz": [
+    "informalidad-h01",
+    "informalidad-h02",
+    "informalidad-h03",
+    "informalidad-h04"
+  ],
+  "no_afirmar": [
+    "Que informalidad sea «sin seguro social», «sin prestaciones» o «ilegal»: la definición del INE (h01) es por tamaño de empresa y tipo de ocupación.",
+    "Que la informalidad subió o bajó: entre 66.1 y 66.7 % en tres trimestres, solo «sesenta y seis o sesenta y siete».",
+    "La serie por edad, sexo y pueblo (c17–c24): es el reparto de TODOS los ocupados, no de los informales; no se dibuja como si lo fuera.",
+    "Que el área metropolitana sea la capital sola o el departamento de Guatemala entero: se dice «área metropolitana», como el dominio del INE.",
+    "Que los vendedores, el triciclo, el bus o la vaca representen a alguien real o un oficio típico de los informales.",
+    "Rasgos de los muñecos (ropa, piel, edad, oficio) que sugieran quién es informal.",
+    "Ningún número en pantalla fuera de 45, 66, 67, 78, 5.3 millones y 8 millones (y sus decimales de fuente en la capa).",
+    "Que vendedores ambulantes o de mercado sean informales por definición: el INE no los nombra; aquí son figura genérica de «por su cuenta».",
+    "Que morral, canasto o triciclo sean herramientas típicas de los informales.",
+    "Que la plaza, sus bancas, faroles o árboles sean un lugar real de Guatemala.",
+    "Hora del día, mercado, temporada o clima del trabajo informal.",
+    "Que 66 sea el dato más reciente: el INE da 65.9 % en jul-sep 2025; la voz habla del trimestre abril-junio y sus dos anteriores, sin decir «el último».",
+    "Que el bus o la vaca digan el oficio de los informales: el sector solo se publica a nivel nacional.",
+    "Que el rural represente a un pueblo, un departamento o una etnia: es el dominio rural nacional.",
+    "Informalidad por sexo, pueblo o edad: no existe en lo publicado; los repartos son de los ocupados."
+  ],
+  "caption": {
+    "palabra_clave": "trabajo informal",
+    "tiktok": "Trabajo informal en Guatemala: de cada 100 que trabajan, 66 son informales (abril-junio de 2025). Son 5.3 millones de 8,036,086 ocupados. En el área metropolitana, 45 de cada 100; en el área rural, 78.\nEn Guatemala, trabajar en la informalidad no es la excepción: es la regla.\nFuente: INE, ENEIC 2025.\n#Guatemala #TrabajoInformal #Empleo #PuebloDe100",
+    "instagram": "Si Guatemala fuera un pueblo de 100 personas que trabajan, 66 estarían en la informalidad (abril-junio de 2025): trabajo informal según la definición del INE (por cuenta propia sin ser profesional, negocio de menos de 6 personas, familiar sin paga o trabajo en una casa ajena).\n\n5.3 millones de 8,036,086 ocupados.\nÁrea metropolitana: 45 de cada 100. Área rural: 78 de cada 100. Las demás zonas urbanas: 65.\n\nEn Guatemala, trabajar en la informalidad no es la excepción: es la regla.\n\nFuente: INE, ENEIC (abril-junio de 2025).\n#Guatemala #TrabajoInformal #Empleo #INE #PuebloDe100",
+    "facebook": "De cada 100 guatemaltecos que trabajan, 66 lo hacen en la informalidad: 5.3 millones de 8,036,086 ocupados, según la ENEIC del INE (abril-junio de 2025). La brecha: 45 de cada 100 en el área metropolitana y 78 en el área rural.\n\nEn Guatemala, trabajar en la informalidad no es la excepción: es la regla.\n#Guatemala #TrabajoInformal #Empleo",
+    "shorts": "De cada 100 que trabajan en Guatemala, 66 son informales\nEl pueblo de 100: 5.3 millones de 8,036,086 ocupados trabajan en la informalidad (INE, ENEIC, abril-junio de 2025). Área metropolitana 45, área rural 78. En Guatemala, trabajar en la informalidad no es la excepción: es la regla.\n#Guatemala #TrabajoInformal #Shorts"
+  },
+  "palabra_clave": "trabajo informal",
+  "portada_encuadre": {
+    "acercar": 0.6
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-12-13",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": null
+      },
+      "cambios": {
+        "acercar": 0.6
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 2,
+      "quita": [],
+      "por": "3C12 crítico: cuenta propia excluye profesionales",
+      "elemento": "voz",
+      "antes": {
+        "frase": "a quien trabaja por su cuenta,"
+      },
+      "cambios": {
+        "frase": "a quien trabaja por su cuenta sin ser profesional,"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 2,
+      "quita": [],
+      "por": "3C12 crítico: cuenta propia excluye profesionales",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          3,
+          14
+        ],
+        "dist_m": 26,
+        "azimut": -28,
+        "elevacion": 22,
+        "mira_lev_m": 0.8
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "dist_m": 26,
+        "azimut": -28,
+        "elevacion": 22,
+        "mira_lev_m": 1.0
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "3C12 crítico: cuenta propia excluye profesionales",
+      "elemento": "caption",
+      "antes": {
+        "instagram": "Si Guatemala fuera un pueblo de 100 personas que trabajan, 66 estarían en la informalidad: trabajo informal según la definición del INE (por cuenta propia, negocio pequeño, familiar sin paga o trabajo en una casa ajena).\n\n5.3 millones de 8 millones de ocupados.\nÁrea metropolitana: 45 de cada 100. Área rural: 78 de cada 100. Las demás zonas urbanas: 65.\n\nFuente: INE, ENEIC (abril-junio).\n#Guatemala #TrabajoInformal #Empleo #INE #PuebloDe100"
+      },
+      "cambios": {
+        "instagram": "Si Guatemala fuera un pueblo de 100 personas que trabajan, 66 estarían en la informalidad: trabajo informal según la definición del INE (por cuenta propia sin ser profesional, negocio de menos de 6 personas, familiar sin paga o trabajo en una casa ajena).\n\n5.3 millones de 8 millones de ocupados.\nÁrea metropolitana: 45 de cada 100. Área rural: 78 de cada 100. Las demás zonas urbanas: 65.\n\nFuente: INE, ENEIC (abril-junio).\n#Guatemala #TrabajoInformal #Empleo #INE #PuebloDe100"
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 crítico: señales de ciudad y campo a cuadro en brecha",
+      "elemento": "mundos.brecha.amb-ciudad",
+      "antes": {
+        "centro": [
+          0,
+          -14
+        ]
+      },
+      "cambios": {
+        "centro": [
+          0,
+          -30
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 crítico: señales de ciudad y campo a cuadro en brecha",
+      "elemento": "mundos.brecha.bus",
+      "antes": {
+        "lugar": [
+          -20,
+          -26
+        ],
+        "rumbo": 90,
+        "tamano": null
+      },
+      "cambios": {
+        "lugar": [
+          -8,
+          -2.5
+        ],
+        "rumbo": 0,
+        "tamano": 1.3
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 crítico: señales de ciudad y campo a cuadro en brecha",
+      "elemento": "mundos.brecha.carro",
+      "antes": {
+        "lugar": [
+          -22,
+          -8
+        ],
+        "rumbo": 0,
+        "tamano": null
+      },
+      "cambios": {
+        "lugar": [
+          6,
+          -2.5
+        ],
+        "rumbo": 180,
+        "tamano": 1.3
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 crítico: señales de ciudad y campo a cuadro en brecha",
+      "elemento": "mundos.brecha.moto",
+      "antes": {
+        "lugar": [
+          19,
+          -24
+        ],
+        "rumbo": 90,
+        "tamano": null
+      },
+      "cambios": {
+        "lugar": [
+          11,
+          -2.5
+        ],
+        "rumbo": 180,
+        "tamano": 1.3
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 crítico: señales de ciudad y campo a cuadro en brecha",
+      "elemento": "mundos.brecha.vaca",
+      "antes": {
+        "lugar": [
+          20,
+          26
+        ],
+        "rumbo": 200,
+        "tamano": null
+      },
+      "cambios": {
+        "lugar": [
+          7,
+          26
+        ],
+        "rumbo": 200,
+        "tamano": 1.3
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 crítico: señales de ciudad y campo a cuadro en brecha",
+      "elemento": "mundos.brecha.gallina",
+      "antes": {
+        "lugar": [
+          -18,
+          24
+        ],
+        "rumbo": 40,
+        "tamano": null
+      },
+      "cambios": {
+        "lugar": [
+          -5,
+          26
+        ],
+        "rumbo": 40,
+        "tamano": 1.5
+      }
+    },
+    {
+      "por": "3C11 crítico (escena floja brecha): milpa, campesino, vendedor ambulante y vecina del catálogo para separar ciudad y campo",
+      "mundo": "brecha",
+      "agrega": [
+        "milpa",
+        "campesino",
+        "vendedor",
+        "vecina"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 escena floja brecha: piso de plaza bajo el pueblo de ciudad, pasto bajo el rural",
+      "elemento": "mundos.brecha.metro",
+      "antes": {
+        "plaza": false
+      },
+      "cambios": {
+        "plaza": true
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: piso de plaza, personajes, vehículos y gente que se mueven, los 66 vuelven en el cierre (crítico)",
+      "elemento": "mundos.plaza.pueblo",
+      "antes": {
+        "plaza": false,
+        "personajes": null
+      },
+      "cambios": {
+        "plaza": true,
+        "personajes": true
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: piso de plaza, personajes, vehículos y gente que se mueven, los 66 vuelven en el cierre (crítico)",
+      "elemento": "mundos.plaza.vecina",
+      "antes": {
+        "puntos": [
+          [
+            -19,
+            -12
+          ],
+          [
+            -19,
+            10
+          ]
+        ],
+        "claves": [
+          {
+            "t": 0,
+            "s": "0%"
+          },
+          {
+            "t": 24,
+            "s": "100%"
+          }
+        ]
+      },
+      "cambios": {
+        "puntos": [
+          [
+            -19,
+            -12
+          ],
+          [
+            -19,
+            12
+          ],
+          [
+            -19,
+            -12
+          ]
+        ],
+        "claves": [
+          {
+            "t": 0,
+            "s": "0%"
+          },
+          {
+            "t": 50,
+            "s": "100%"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: piso de plaza, personajes, vehículos y gente que se mueven, los 66 vuelven en el cierre (crítico)",
+      "elemento": "mundos.plaza.vecino",
+      "antes": {
+        "puntos": [
+          [
+            20,
+            -12
+          ],
+          [
+            20,
+            8
+          ]
+        ],
+        "claves": [
+          {
+            "t": 0,
+            "s": "0%"
+          },
+          {
+            "t": 24,
+            "s": "100%"
+          }
+        ]
+      },
+      "cambios": {
+        "puntos": [
+          [
+            20,
+            -12
+          ],
+          [
+            20,
+            8
+          ],
+          [
+            20,
+            -12
+          ]
+        ],
+        "claves": [
+          {
+            "t": 0,
+            "s": "0%"
+          },
+          {
+            "t": 50,
+            "s": "100%"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [
+        "lugar",
+        "rumbo"
+      ],
+      "por": "enriquecer: piso de plaza, personajes, vehículos y gente que se mueven, los 66 vuelven en el cierre (crítico)",
+      "elemento": "mundos.plaza.perro",
+      "antes": {
+        "pose": null,
+        "puntos": null,
+        "claves": null,
+        "lugar": [
+          -8,
+          17
+        ],
+        "rumbo": 120
+      },
+      "cambios": {
+        "pose": "caminar",
+        "puntos": [
+          [
+            -8,
+            17
+          ],
+          [
+            -15,
+            9
+          ]
+        ],
+        "claves": [
+          {
+            "t": 13.5,
+            "dice": "cinco millones trescientas mil",
+            "s": "0%"
+          },
+          {
+            "t": 22,
+            "s": "100%"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 7,
+      "quita": [],
+      "por": "enriquecer: piso de plaza, personajes, vehículos y gente que se mueven, los 66 vuelven en el cierre (crítico)",
+      "elemento": "eventos:3",
+      "antes": null,
+      "cambios": {
+        "dice": "lo más probable",
+        "dur": 1.0,
+        "tipo": "gente",
+        "pieza": "pueblo",
+        "accion": "marcar",
+        "cuantos": 66,
+        "tono": "acento",
+        "sfx": "ninguno"
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: piso de plaza, personajes, vehículos y gente que se mueven, los 66 vuelven en el cierre (crítico)",
+      "elemento": "mundos.brecha.metro",
+      "antes": {
+        "personajes": null
+      },
+      "cambios": {
+        "personajes": true
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: piso de plaza, personajes, vehículos y gente que se mueven, los 66 vuelven en el cierre (crítico)",
+      "elemento": "mundos.brecha.rural",
+      "antes": {
+        "personajes": null
+      },
+      "cambios": {
+        "personajes": true
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [
+        "lugar",
+        "rumbo"
+      ],
+      "por": "enriquecer: piso de plaza, personajes, vehículos y gente que se mueven, los 66 vuelven en el cierre (crítico)",
+      "elemento": "mundos.brecha.bus",
+      "antes": {
+        "puntos": null,
+        "claves": null,
+        "lugar": [
+          -8,
+          -2.5
+        ],
+        "rumbo": 0
+      },
+      "cambios": {
+        "puntos": [
+          [
+            -40,
+            -3.5
+          ],
+          [
+            40,
+            -3.5
+          ]
+        ],
+        "claves": [
+          {
+            "t": 25.8,
+            "s": "0%"
+          },
+          {
+            "t": 38.3,
+            "s": "100%"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [
+        "lugar",
+        "rumbo"
+      ],
+      "por": "enriquecer: piso de plaza, personajes, vehículos y gente que se mueven, los 66 vuelven en el cierre (crítico)",
+      "elemento": "mundos.brecha.carro",
+      "antes": {
+        "puntos": null,
+        "claves": null,
+        "lugar": [
+          6,
+          -2.5
+        ],
+        "rumbo": 180
+      },
+      "cambios": {
+        "puntos": [
+          [
+            36,
+            -1.2
+          ],
+          [
+            -36,
+            -1.2
+          ]
+        ],
+        "claves": [
+          {
+            "t": 25.8,
+            "s": "0%"
+          },
+          {
+            "t": 34,
+            "s": "100%"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [
+        "lugar",
+        "rumbo"
+      ],
+      "por": "enriquecer: piso de plaza, personajes, vehículos y gente que se mueven, los 66 vuelven en el cierre (crítico)",
+      "elemento": "mundos.brecha.moto",
+      "antes": {
+        "puntos": null,
+        "claves": null,
+        "lugar": [
+          11,
+          -2.5
+        ],
+        "rumbo": 180
+      },
+      "cambios": {
+        "puntos": [
+          [
+            40,
+            -1.2
+          ],
+          [
+            -40,
+            -1.2
+          ]
+        ],
+        "claves": [
+          {
+            "t": 28,
+            "s": "0%"
+          },
+          {
+            "t": 36,
+            "s": "100%"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: piso de plaza, personajes, vehículos y gente que se mueven, los 66 vuelven en el cierre (crítico)",
+      "elemento": "mundos.brecha.vaca",
+      "antes": {
+        "pose": null
+      },
+      "cambios": {
+        "pose": "comer"
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: piso de plaza, personajes, vehículos y gente que se mueven, los 66 vuelven en el cierre (crítico)",
+      "elemento": "mundos.brecha.gallina",
+      "antes": {
+        "pose": null
+      },
+      "cambios": {
+        "pose": "comer"
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [
+        "lugar",
+        "rumbo"
+      ],
+      "por": "enriquecer: piso de plaza, personajes, vehículos y gente que se mueven, los 66 vuelven en el cierre (crítico)",
+      "elemento": "mundos.brecha.campesino",
+      "antes": {
+        "puntos": null,
+        "claves": null,
+        "lugar": [
+          -3,
+          29
+        ],
+        "rumbo": 180
+      },
+      "cambios": {
+        "puntos": [
+          [
+            -3,
+            29
+          ],
+          [
+            -15,
+            29
+          ]
+        ],
+        "claves": [
+          {
+            "t": 31.1,
+            "dice": "En el área rural",
+            "s": "0%"
+          },
+          {
+            "t": 38.3,
+            "s": "100%"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "elemento": "mundos.plaza.comerciante",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "lugar": null,
+        "rumbo": null,
+        "pose": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "comerciante",
+        "lugar": [
+          13,
+          20
+        ],
+        "rumbo": 250,
+        "pose": "atender"
+      },
+      "quita": [],
+      "por": "enriquecer: más vida en el mundo (crítico)"
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "elemento": "mundos.plaza.anciana",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "lugar": null,
+        "rumbo": null,
+        "pose": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "anciana",
+        "lugar": [
+          18,
+          -6
+        ],
+        "rumbo": 270,
+        "pose": "sentado_sorber"
+      },
+      "quita": [],
+      "por": "enriquecer: más vida en el mundo (crítico)"
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "elemento": "mundos.plaza.gallina",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "lugar": null,
+        "rumbo": null,
+        "pose": null,
+        "tamano": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "gallina",
+        "lugar": [
+          -14,
+          18
+        ],
+        "rumbo": 60,
+        "pose": "comer",
+        "tamano": 1.3
+      },
+      "quita": [],
+      "por": "enriquecer: más vida en el mundo (crítico)"
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "elemento": "mundos.brecha.campesina",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "lugar": null,
+        "rumbo": null,
+        "tamano": null,
+        "pose": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "campesina",
+        "lugar": [
+          6,
+          31
+        ],
+        "rumbo": 200,
+        "tamano": 1.4,
+        "pose": "cosechar"
+      },
+      "quita": [],
+      "por": "enriquecer: más vida en el mundo (crítico)"
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "elemento": "mundos.brecha.perro",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "pose": null,
+        "tamano": null,
+        "puntos": null,
+        "claves": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "perro",
+        "pose": "trotar",
+        "tamano": 1.3,
+        "puntos": [
+          [
+            14,
+            27
+          ],
+          [
+            2,
+            27
+          ]
+        ],
+        "claves": [
+          {
+            "t": 31.1,
+            "dice": "En el área rural",
+            "s": "0%"
+          },
+          {
+            "t": 36,
+            "s": "100%"
+          }
+        ]
+      },
+      "quita": [],
+      "por": "enriquecer: más vida en el mundo (crítico)"
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "elemento": "mundos.brecha.vendedora",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "pose": null,
+        "tamano": null,
+        "puntos": null,
+        "claves": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "vendedora_mercado",
+        "pose": "caminar",
+        "tamano": 1.4,
+        "puntos": [
+          [
+            -24,
+            -5.5
+          ],
+          [
+            -12,
+            -5.5
+          ]
+        ],
+        "claves": [
+          {
+            "t": 25.8,
+            "s": "0%"
+          },
+          {
+            "t": 31.1,
+            "s": "100%"
+          }
+        ]
+      },
+      "quita": [],
+      "por": "enriquecer: más vida en el mundo (crítico)"
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: el bus sale del cuadro antes del 78 rural (no tapa al pueblo rural)",
+      "elemento": "mundos.brecha.bus",
+      "antes": {
+        "puntos": [
+          [
+            -40,
+            -3.5
+          ],
+          [
+            40,
+            -3.5
+          ]
+        ],
+        "claves": [
+          {
+            "t": 25.8,
+            "s": "0%"
+          },
+          {
+            "t": 38.3,
+            "s": "100%"
+          }
+        ]
+      },
+      "cambios": {
+        "puntos": [
+          [
+            -10,
+            -3.5
+          ],
+          [
+            -48,
+            -3.5
+          ]
+        ],
+        "claves": [
+          {
+            "t": 25.8,
+            "s": "0%"
+          },
+          {
+            "t": 31.0,
+            "s": "100%"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico: 3C2 escena 7 y 3C1 portada (probado)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "lo más probable es que estés entre los que dieron el paso"
+      },
+      "cambios": {
+        "frase": "lo más probable es que estés entre los sesenta y seis"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico: 3C2 escena 7 y 3C1 portada (probado)",
+      "elemento": "eventos:2",
+      "antes": {
+        "dice": "no es la excepción"
+      },
+      "cambios": {
+        "dice": "entre los sesenta y seis"
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 1,
+      "quita": [],
+      "por": "crítico: 3C2 escena 7 y 3C1 portada (probado)",
+      "elemento": "portada_t",
+      "antes": {
+        "portada_t": null
+      },
+      "cambios": {
+        "portada_t": 1.8
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 7,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Si fueras uno de los cien, lo más probable es que estés entre los sesenta y seis. Trabajar en la informalidad no es la excepción: es la regla.",
+        "final": "En Guatemala, trabajar en la informalidad no es la excepción: es la regla."
+      },
+      "cambios": {
+        "texto": "Si fueras uno de los cien, lo más probable es que estés entre los sesenta y seis. Trabajar en la informalidad no es la excepción: es la regla.",
+        "final": "En Guatemala, trabajar en la informalidad no es la excepción: es la regla."
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 5,
+      "elemento": "marcas:1",
+      "antes": {
+        "dura": 1.7
+      },
+      "cambios": {
+        "dura": 1.7
+      },
+      "quita": [],
+      "por": "3C14 VOZ± M3D4"
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 5,
+      "elemento": "marcas:1",
+      "antes": {
+        "alto": null
+      },
+      "cambios": {
+        "alto": 2
+      },
+      "quita": [],
+      "por": "3C14 VOZ± M3D4: Área rural pisa el titular con la voz rápida"
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 5,
+      "elemento": "marcas:1",
+      "antes": {
+        "alto": 2
+      },
+      "cambios": {
+        "alto": 1
+      },
+      "quita": [],
+      "por": "3C14 VOZ± M3D4: Área rural pisa el titular con la voz rápida"
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": 5,
+      "elemento": "marcas:1",
+      "antes": {
+        "alto": 1
+      },
+      "cambios": {
+        "alto": 2
+      },
+      "quita": [],
+      "por": "3C14 VOZ± M3D4: Área rural pisa el titular con la voz rápida"
+    },
+    {
+      "fecha": "2026-12-13",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions desde el guion final con el cierre c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Trabajo informal en Guatemala: de cada 100 que trabajan, 66 son informales. Son 5.3 millones de 8 millones de ocupados. En el área metropolitana, 45 de cada 100; en el área rural, 78.\nFuente: INE, ENEIC.\n#Guatemala #TrabajoInformal #Empleo #PuebloDe100",
+        "instagram": "Si Guatemala fuera un pueblo de 100 personas que trabajan, 66 estarían en la informalidad: trabajo informal según la definición del INE (por cuenta propia sin ser profesional, negocio de menos de 6 personas, familiar sin paga o trabajo en una casa ajena).\n\n5.3 millones de 8 millones de ocupados.\nÁrea metropolitana: 45 de cada 100. Área rural: 78 de cada 100. Las demás zonas urbanas: 65.\n\nFuente: INE, ENEIC (abril-junio).\n#Guatemala #TrabajoInformal #Empleo #INE #PuebloDe100",
+        "facebook": "De cada 100 guatemaltecos que trabajan, 66 lo hacen en la informalidad: 5.3 millones de 8 millones de ocupados, según la ENEIC del INE (abril-junio). La brecha: 45 de cada 100 en el área metropolitana y 78 en el área rural.\n\n¿Cuántos de tu cuadra trabajan por su cuenta?\n#Guatemala #TrabajoInformal #Empleo",
+        "shorts": "De cada 100 que trabajan en Guatemala, 66 son informales\nEl pueblo de 100: 5.3 millones de 8 millones de ocupados trabajan en la informalidad (INE, ENEIC). Área metropolitana 45, área rural 78.\n#Guatemala #TrabajoInformal #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Trabajo informal en Guatemala: de cada 100 que trabajan, 66 son informales (abril-junio de 2025). Son 5.3 millones de 8,036,086 ocupados. En el área metropolitana, 45 de cada 100; en el área rural, 78.\nEn Guatemala, trabajar en la informalidad no es la excepción: es la regla.\nFuente: INE, ENEIC 2025.\n#Guatemala #TrabajoInformal #Empleo #PuebloDe100",
+        "instagram": "Si Guatemala fuera un pueblo de 100 personas que trabajan, 66 estarían en la informalidad (abril-junio de 2025): trabajo informal según la definición del INE (por cuenta propia sin ser profesional, negocio de menos de 6 personas, familiar sin paga o trabajo en una casa ajena).\n\n5.3 millones de 8,036,086 ocupados.\nÁrea metropolitana: 45 de cada 100. Área rural: 78 de cada 100. Las demás zonas urbanas: 65.\n\nEn Guatemala, trabajar en la informalidad no es la excepción: es la regla.\n\nFuente: INE, ENEIC (abril-junio de 2025).\n#Guatemala #TrabajoInformal #Empleo #INE #PuebloDe100",
+        "facebook": "De cada 100 guatemaltecos que trabajan, 66 lo hacen en la informalidad: 5.3 millones de 8,036,086 ocupados, según la ENEIC del INE (abril-junio de 2025). La brecha: 45 de cada 100 en el área metropolitana y 78 en el área rural.\n\nEn Guatemala, trabajar en la informalidad no es la excepción: es la regla.\n#Guatemala #TrabajoInformal #Empleo",
+        "shorts": "De cada 100 que trabajan en Guatemala, 66 son informales\nEl pueblo de 100: 5.3 millones de 8,036,086 ocupados trabajan en la informalidad (INE, ENEIC, abril-junio de 2025). Área metropolitana 45, área rural 78. En Guatemala, trabajar en la informalidad no es la excepción: es la regla.\n#Guatemala #TrabajoInformal #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "mundos.plaza.pueblo",
+      "antes": {
+        "separar": null
+      },
+      "cambios": {
+        "separar": true
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "mundos.brecha.metro",
+      "antes": {
+        "separar": null
+      },
+      "cambios": {
+        "separar": true
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "mundos.brecha.rural",
+      "antes": {
+        "separar": null
+      },
+      "cambios": {
+        "separar": true
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 5,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "anotaciones:0",
+      "antes": {
+        "tipo": "foco",
+        "dice": "En el área metropolitana",
+        "sobre": "metro.centro",
+        "radio_m": 13,
+        "sale_s": 0
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "anotaciones:0",
+      "antes": {
+        "tipo": "foco",
+        "dice": "En el área rural",
+        "sobre": "rural.centro",
+        "radio_m": 13,
+        "desde": "metro.centro",
+        "hasta_dice": "En medio"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 30
+      },
+      "cambios": {
+        "dist_m": 36
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 30
+      },
+      "cambios": {
+        "dist_m": 36
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 2,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 26
+      },
+      "cambios": {
+        "dist_m": 36
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 30
+      },
+      "cambios": {
+        "dist_m": 36
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 3,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 30
+      },
+      "cambios": {
+        "dist_m": 36
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 30
+      },
+      "cambios": {
+        "dist_m": 36
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 30
+      },
+      "cambios": {
+        "dist_m": 36
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 5,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 32
+      },
+      "cambios": {
+        "dist_m": 42
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 5,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 34
+      },
+      "cambios": {
+        "dist_m": 44
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 36
+      },
+      "cambios": {
+        "dist_m": 44
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 40
+      },
+      "cambios": {
+        "dist_m": 50
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 30
+      },
+      "cambios": {
+        "dist_m": 36
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 30
+      },
+      "cambios": {
+        "dist_m": 36
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "usuario, 2026-12-13: grupos separados en bloques (PB5) y sin foco (PB6); cámara más lejos para el pueblo separado",
+      "elemento": "camara:3",
+      "antes": {
+        "dist_m": 30
+      },
+      "cambios": {
+        "dist_m": 36
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "eventos:1",
+      "antes": {
+        "dice": "sesenta y seis",
+        "dur": 1.0,
+        "tipo": "gente",
+        "pieza": "pueblo",
+        "accion": "marcar",
+        "cuantos": 66,
+        "tono": "acento",
+        "sfx": "tic"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "sesenta y siete",
+        "dur": 1.0,
+        "tipo": "gente",
+        "pieza": "pueblo",
+        "accion": "marcar",
+        "cuantos": 67,
+        "tono": "crema",
+        "sfx": "tic"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "eventos:3",
+      "antes": {
+        "dice": "lo más probable",
+        "dur": 1.0,
+        "tipo": "gente",
+        "pieza": "pueblo",
+        "accion": "marcar",
+        "cuantos": 66,
+        "tono": "acento",
+        "sfx": "ninguno"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "eventos:2",
+      "antes": {
+        "dice": "entre los sesenta y seis",
+        "dur": 1.2,
+        "tipo": "gente",
+        "pieza": "pueblo",
+        "accion": "marcar",
+        "cuantos": 66,
+        "tono": "acento",
+        "sfx": "ninguno"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          0,
+          -3
+        ]
+      },
+      "cambios": {
+        "mira": "pueblo.marcados"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 0
+      },
+      "cambios": {
+        "azimut": -28
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": -12
+      },
+      "cambios": {
+        "azimut": -36
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 3,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 0
+      },
+      "cambios": {
+        "azimut": 28
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 3,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 14
+      },
+      "cambios": {
+        "azimut": 36
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 0
+      },
+      "cambios": {
+        "azimut": -28
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          1,
+          -3
+        ]
+      },
+      "cambios": {
+        "mira": "pueblo.tu"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "camara:2",
+      "antes": {
+        "azimut": -12
+      },
+      "cambios": {
+        "azimut": -36
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "camara:3",
+      "antes": {
+        "azimut": 0
+      },
+      "cambios": {
+        "azimut": -28
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "separar: escena 4 quieta en 66|34 (los trimestres no mueven el pueblo), escena 7 sin marcar repetidos, cámara en diagonal para que los dos bloques quepan en 9:16, portada con los bloques ya separados",
+      "elemento": "portada_t",
+      "antes": {
+        "portada_t": 1.8
+      },
+      "cambios": {
+        "portada_t": 2.8
+      }
+    }
+  ],
+  "portada_t": 2.8,
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-informalidad-pueblo-100",
+  "slug": "informalidad-pueblo-100",
+  "tema": "Si Guatemala fuera un pueblo de 100: cuántos trabajan en la informalidad (ENEIC 2025)",
+  "fecha": "2026-12-13",
+  "paleta": "cielo",
+  "musica": "cielo-1",
+  "desde": null,
+  "modo": "pueblo",
+  "motor": "three",
+  "duracion_s": 53.0,
+  "creditos_voz": 374
+}

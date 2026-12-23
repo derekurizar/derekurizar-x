@@ -6,7 +6,8 @@ el mismo hecho en tres dominios de dos grupos cuenta 2 grupos; «última hora» 
 normalización de X («4.348 publicaciones», «259K») y de TikTok («Hace 5 h», «11-20»); el reloj (la mediana de lo
 medido o el estimado, «mejor antes de» y «límite» con y sin pico, la línea ✓ △ ✗ y `tiempos`); `importar` con un repetido entre
 frentes, un candidato de un solo medio (TR3), uno de fuera sin ángulo (TR4), uno ya producido (TR5 → «ya lo tienes»),
-uno saturado (−10), una historia sin foto y un express viejo (TR6), un express sin plantilla que pasa a
+uno saturado (−10), una historia sin foto y un express viejo (TR6), el deporte sin ángulo de corrupción o político (TR7),
+un express sin plantilla que pasa a
 express_historia, uno sin razones (TR1), uno viejo sin señal (TR2) y una señal que no casa; el orden por puntuación;
 `top`, `marcar`, `excluir` y `calibrar` con n < 3; el segundo día («sigue · día 2» y lo producido no vuelve); `--check`
 con un registro malo; el expediente (`expediente --trabajo`, el bloque de los digestos, «en producción») y marcar sola
@@ -112,8 +113,8 @@ def feeds_de_la_tarde(feeds, destino):
     shutil.copytree(feeds, destino)
     hoy = "Mon, 14 Dec 2026 %s -0600"
     mas = {
-        "prensalibre.xml": [item("Antigua GFC anuncia la salida de Mauricio Tapia, su técnico más ganador", hoy % "14:00:00", "https://www.prensalibre.com/deportes/tapia-sale")],
-        "emisorasunidas.xml": [item("Mauricio Tapia deja de ser técnico de Antigua GFC: el club anuncia su salida", hoy % "14:30:00", "https://emisorasunidas.com/deportes/tapia-sale")],
+        "prensalibre.xml": [item("Gobernación anuncia la salida de Mauricio Tapia, su viceministro más antiguo", hoy % "14:00:00", "https://www.prensalibre.com/politica/tapia-sale")],
+        "emisorasunidas.xml": [item("Mauricio Tapia deja de ser viceministro de Gobernación: el ministerio anuncia su salida", hoy % "14:30:00", "https://emisorasunidas.com/politica/tapia-sale")],
         "google-noticias.xml": [
             item("Corte confirma la condena de Portillo por lavado de dinero y él apelará - Publinews", hoy % "12:00:00", "https://news.google.com/rss/articles/EEE", ("www.publinews.gt", "Publinews")),
             item("Ministerio de Desarrollo entrega víveres a familias de Uspantán - Gobierno de Guatemala", hoy % "13:00:00", "https://news.google.com/rss/articles/FFF", ("mides.gob.gt", "Gobierno de Guatemala")),
@@ -167,7 +168,7 @@ def candidatos(d, S):
     hx = next(h["id"] for h in S["hechos"] if "Xelaj" in h["titulo"])
     hp = next(h["id"] for h in S["hechos"] if "Portillo" in h["titulo"])
     calle = [
-        cand("xelaju-final-apertura-2026", "Xelajú jugará la final del Apertura 2026", senales=["g1", "x1", hx, "t1"], que_pasa="Xelajú MC eliminó a Antigua GFC y jugará la final del Apertura 2026.",
+        cand("xelaju-final-apertura-2026", "Xelajú jugará la final del Apertura 2026", senales=["g1", "x1", hx, "t1"], angulo="¿Qué investiga el MP sobre los fondos públicos del estadio de Xelajú?", angulo_poder={"texto": "El MP investiga el uso de fondos públicos en la remodelación del estadio", "url": "https://www.prensalibre.com/n/estadio-fondos"}, que_pasa="Xelajú MC eliminó a Antigua GFC y jugará la final del Apertura 2026.",
              formato={"flujo": "historia", "tema": "Xelajú: de la crisis a la final", "razon": "un equipo con cara y arco", "protagonista": "Xelajú MC",
                       "foto_url": "https://www.prensalibre.com/foto/xelaju.jpg"},
              puntaje={"compartible": 4, "sujeto": 5, "encaje": 4}),
@@ -188,7 +189,7 @@ def candidatos(d, S):
              formato={"flujo": "express_historia", "tema": "la alerta de ceniza del volcán de Fuego"}, vida_h=24),
     ]
     poder = [
-        cand("xelaju-a-la-final", "Xelajú a la final del Apertura 2026", frente="poder", senales=["x1"], que_pasa="Xelajú MC jugará la final del Apertura 2026.",
+        cand("xelaju-a-la-final", "Xelajú a la final del Apertura 2026", frente="poder", senales=["x1"], angulo="¿Qué investiga el MP sobre los fondos públicos del estadio de Xelajú?", angulo_poder={"texto": "El MP investiga el uso de fondos públicos en la remodelación del estadio", "url": "https://www.prensalibre.com/n/estadio-fondos"}, que_pasa="Xelajú MC jugará la final del Apertura 2026.",
              fuentes=[{"medio": "Soy502", "url": "https://www.soy502.com/n/xelaju", "fecha": "2026-12-14", "cita": "una cita literal de la nota"}]),
         cand("portillo-condena-confirmada", "Portillo: la corte confirma su condena", frente="poder", senales=["x3", hp, "g2"],
              que_pasa="Una corte confirmó la condena de Alfonso Portillo por lavado de dinero.", cuando="2026-12-13T15:00",
@@ -485,7 +486,7 @@ def main():
         hist = {"flujo": "historia", "tema": "la final de ida entre Xelajú y Municipal", "razon": "dos equipos con cara y arco", "protagonista": "Xelajú MC", "foto_url": "https://www.prensalibre.com/foto/x.jpg"}
         with open(os.path.join(dv, "tendencias_viene.json"), "w", encoding="utf-8") as fh:
             json.dump({"frente": "viene", "tendencias": [
-                cand("final-de-ida-quetzaltenango", "La final de ida en Quetzaltenango: lo que se juega cada uno", frente="viene", cuando="2026-11-20", pico="2026-12-17T20:00", vida_h=90, formato=hist),
+                cand("final-de-ida-quetzaltenango", "La final de ida en Quetzaltenango: lo que se juega cada uno", frente="viene", cuando="2026-11-20", pico="2026-12-17T20:00", vida_h=90, formato=hist, angulo="¿Qué investiga el MP sobre los fondos públicos del estadio de Xelajú?", angulo_poder={"texto": "El MP investiga el uso de fondos públicos en la remodelación del estadio", "url": "https://www.prensalibre.com/n/estadio-fondos"}),
                 cand("viene-sin-pico", "Una sesión del Congreso sin fecha conocida", frente="viene"),
                 cand("viene-muy-lejos", "El plazo del TSE que vence en enero", frente="viene", pico="2027-01-10T12:00"),
                 cand("viene-como-express", "La votación del presupuesto del jueves", frente="viene", pico="2026-12-17T10:00", formato={"flujo": "express_historia", "tema": "la votación del presupuesto"})]}, fh, ensure_ascii=False)
@@ -546,7 +547,7 @@ def main():
         os.makedirs(dv2)
         with open(os.path.join(dv2, "tendencias_viene.json"), "w", encoding="utf-8") as fh:
             json.dump({"frente": "viene", "tendencias": [cand("final-de-ida-quetzaltenango", "La final de ida en Quetzaltenango: lo que se juega cada uno", frente="viene", cuando="2026-11-20",
-                                                              pico="2026-12-17T20:00", vida_h=40, formato=hist)]}, fh, ensure_ascii=False)
+                                                              pico="2026-12-17T20:00", vida_h=40, formato=hist, angulo="¿Qué investiga el MP sobre los fondos públicos del estadio de Xelajú?", angulo_poder={"texto": "El MP investiga el uso de fondos públicos en la remodelación del estadio", "url": "https://www.prensalibre.com/n/estadio-fondos"})]}, fh, ensure_ascii=False)
         cod, out = correr(bv, mem, "importar", dv2, ahora="2026-12-16T08:30")
         ok(cod == 0 and "V1. [" in out and "La final de ida en Quetzaltenango: lo que se juega cada uno · pico mañana 20:00 (faltan 35 h 30) · sigue · día 3" in out and "y 1 que viene(n)" in out,
            "lo que viene vuelve a salir («sigue · día N») hasta que pasa su pico:\n%s" % out[-1600:])
@@ -582,23 +583,23 @@ def main():
            "la ventana se recalcula con la vida que queda (6 h frente a 45 min = 8 veces → 3): %s" % O["una-renuncia-de-hoy"]["partes"])
         with open(os.path.join(dp, "tendencias_pulso.json"), "w", encoding="utf-8") as fh:
             json.dump({"frente": "pulso", "tendencias": [
-                cand("tapia-sale-de-antigua-gfc", "Mauricio Tapia sale de Antigua GFC", frente="pulso", senales=[tp.get("id"), "g3"], cuando="2026-12-14T14:00",
-                     que_pasa="Antigua GFC anunció la salida de Mauricio Tapia, su técnico más ganador.", vida_h=24,
-                     fuentes=[{"medio": "Prensa Libre", "url": "https://www.prensalibre.com/deportes/tapia-sale", "fecha": "2026-12-14", "cita": "Antigua GFC anuncia la salida de Mauricio Tapia"},
-                              {"medio": "Emisoras Unidas", "url": "https://emisorasunidas.com/deportes/tapia-sale", "fecha": "2026-12-14", "cita": "Mauricio Tapia deja de ser técnico de Antigua GFC"}],
-                     formato={"flujo": "express_historia", "tema": "Mauricio Tapia sale de Antigua GFC"}, puntaje={"compartible": 3, "sujeto": 4, "encaje": 3})]}, fh, ensure_ascii=False)
+                cand("tapia-sale-de-gobernacion", "Mauricio Tapia sale de Gobernación", frente="pulso", senales=[tp.get("id"), "g3"], cuando="2026-12-14T14:00",
+                     que_pasa="Gobernación anunció la salida de Mauricio Tapia, su viceministro más antiguo.", vida_h=24,
+                     fuentes=[{"medio": "Prensa Libre", "url": "https://www.prensalibre.com/politica/tapia-sale", "fecha": "2026-12-14", "cita": "Gobernación anuncia la salida de Mauricio Tapia"},
+                              {"medio": "Emisoras Unidas", "url": "https://emisorasunidas.com/politica/tapia-sale", "fecha": "2026-12-14", "cita": "Mauricio Tapia deja de ser viceministro de Gobernación"}],
+                     formato={"flujo": "express_historia", "tema": "Mauricio Tapia sale de Gobernación"}, puntaje={"compartible": 3, "sujeto": 4, "encaje": 3})]}, fh, ensure_ascii=False)
         cod, out = correr(bp, mem, "importar", dp, "--pulso", ahora="2026-12-14T15:10")
         regp2 = json.load(open(os.path.join(bp, "trending.json"), encoding="utf-8"))
         cp = regp2["corridas"][-1]
         Tp = {t["id"]: t for t in cp["tendencias"]}
         ok(cod == 0 and cp["tipo"] == "pulso" and cp["base"] == "2026-12-14-0900" and cp["id"] == "2026-12-14-1500" and regp2["corridas"][0]["tipo"] == "completa" and len(regp2["corridas"]) == 2,
            "importar --pulso: una corrida de tipo pulso con su base:\n%s" % out)
-        ok(Tp["tapia-sale-de-antigua-gfc"]["clase"] == "tendencia" and Tp["xelaju-final-apertura-2026"]["clase"] == "tendencia" and Tp["incendio-mercado-chimaltenango"]["clase"] == "noticia"
+        ok(Tp["tapia-sale-de-gobernacion"]["clase"] == "tendencia" and Tp["xelaju-final-apertura-2026"]["clase"] == "tendencia" and Tp["incendio-mercado-chimaltenango"]["clase"] == "noticia"
            and "señal: EN TENDENCIA · Google Trends «mauricio tapia»" in correr(bp, mem, "top", "--n", "10", ahora="2026-12-14T15:20")[1],
            "en el pulso, lo nuevo es noticia salvo que Google Trends lo confirme (Tapia sí); lo arrastrado conserva su clase: %s" % {k: v.get("clase") for k, v in Tp.items()})
-        ok(Tp["tapia-sale-de-antigua-gfc"]["partes"]["tendencia"] == 4 and Tp["tapia-sale-de-antigua-gfc"]["viral"] == 72 and "Mauricio Tapia sale de Antigua GFC · nuevo en el pulso" in out
+        ok(Tp["tapia-sale-de-gobernacion"]["partes"]["tendencia"] == 4 and Tp["tapia-sale-de-gobernacion"]["viral"] == 72 and "Mauricio Tapia sale de Gobernación · nuevo en el pulso" in out
            and "PULSO (sin X ni TikTok; base: 2026-12-14-0900)" in out and "NOTICIAS NUEVAS desde las 09:00" in out and "YA SE BUSCA (casa con g3)" in out,
-           "lo nuevo entra con su puntuación de 0–100 en la misma escala: %s %s" % (Tp["tapia-sale-de-antigua-gfc"]["partes"], Tp["tapia-sale-de-antigua-gfc"]["viral"]))
+           "lo nuevo entra con su puntuación de 0–100 en la misma escala: %s %s" % (Tp["tapia-sale-de-gobernacion"]["partes"], Tp["tapia-sale-de-gobernacion"]["viral"]))
         ok(Tp["xelaju-final-apertura-2026"]["vivo"].startswith("sube") and "portillo-condena-confirmada" in Tp and "Portillo: la corte confirma su condena · sube (3 grupos de medios) (antes " in out
            and [t["viral"] for t in cp["tendencias"]] == sorted((t["viral"] for t in cp["tendencias"]), reverse=True) and correr(bp, mem, "--check")[0] == 0,
            "las opciones de la mañana que siguen vivas van en la misma lista, ordenadas, y el registro es válido")
@@ -763,12 +764,39 @@ def main():
         ok(cod == 0 and "search/video?q=guatemala%20hoy" in outc and "search/video?q=guatemala%20noticias" in outc and "· tema: «" in outc,
            "consultas --dir imprime las URL de TikTok: las dos genéricas y las de tema:\n%s" % outc)
 
+        # TR7: sin deporte, salvo por corrupción o política (usuario, 2026-12-20)
+        ok(TR.es_deporte("Xelajú MC, campeón del Apertura 2026: la octava luna") and TR.es_deporte("Matt Evans pelea el Gol del Año de Concacaf")
+           and TR.es_deporte("Raphinha firma un doblete y el Barcelona cierra con una goleada") and TR.deporte_fuera("Linares", "xelaju brauli munici apertu campeo")
+           and not TR.es_deporte("Llegan 120 deportados en un vuelo de la Fuerza Aérea") and not TR.es_deporte("La estadística del INE sobre empleo")
+           and not TR.es_deporte("Municipalidad de Mixco cierra el relleno sanitario") and not TR.es_deporte("El Ministerio de Comunicaciones abre la licitación")
+           and not TR.es_deporte("Que entren los diputados: la sesión contra el veto") and TR.es_poder("La CDAG y el Comité Olímpico ante el Congreso")
+           and not TR.deporte_fuera("La CDAG pide fondos públicos para el estadio") and not TR.es_poder("Goleada contra la Real Sociedad"),
+           "TR7: qué es deporte (y qué no: deportados, estadística, la municipalidad, el ministerio) y qué lo vuelve político")
+        ok(TR.tr7({"titulo": "Portillo y Firmes", "que_pasa": "Busca una diputación", "angulo": "x", "formato": {"tema": "Portillo"}}) is None
+           and TR.tr7({"titulo": "La CDAG y los fondos públicos del estadio", "que_pasa": "El MP investiga la remodelación del estadio Mario Camposeco", "angulo": "¿Qué investiga el MP?",
+                       "formato": {"tema": "fondos del estadio"}, "angulo_poder": {"texto": "El MP investiga fondos públicos del estadio", "url": "https://lahora.gt/n/x"}}) is None
+           and TR.tr7({"titulo": "La CDAG y los fondos públicos del estadio", "que_pasa": "El MP investiga", "angulo": "x", "formato": {"tema": "estadio"},
+                       "angulo_poder": {"texto": "El equipo celebra su título en la plaza", "url": "https://lahora.gt/n/x"}}).startswith("TR7"),
+           "TR7: lo que no es deporte pasa; el deporte por corrupción con angulo_poder pasa; un angulo_poder que no es de poder no")
+        Sd = {"terminos": [{"id": "x1", "termino": "Linares", "de_guatemala": True, "pos": 1, "contexto": ["xelaju", "campeo", "apertu"], "linea": "Tendencia en Guatemala"},
+                           {"id": "x2", "termino": "Mixco", "de_guatemala": True, "pos": 6, "contexto": ["allana", "cristo"], "linea": "Tendencia en Guatemala"}],
+              "hechos": [{"id": "h1", "titulo": "Raphinha firma un doblete y el Barcelona despide el año con una goleada", "claves": ["raphin", "doblet", "barcel", "golead"],
+                          "grupos": ["a", "b", "c", "d", "e"], "dominios": ["a"], "de_guatemala": True, "terminos": []}]}
+        ok([x["titulo"] for x in TR.senales_sin_opcion(Sd, [], [], [], [])] == ["«Mixco»"] and [q["termino"] for q in TR.consultas_de_tema(Sd)] == ["Mixco"],
+           "TR7: el deporte no sale en «nadie cubrió» ni pide repesca, y no se busca en TikTok")
+        ok("x1 «Xelajú»" in txt_de(d) and "DEPORTE (TR7)" in txt_de(d) and "DEPORTE (TR7, usuario 2026-12-20)" in txt_de(d),
+           "TR7: el digesto marca el deporte (el explorador lo ve, pero solo lo propone por corrupción o política)")
+
         # el segundo día
         d2 = os.path.join(base, "2026-12-15-083000")
         os.makedirs(d2)
         with open(os.path.join(d2, "tendencias_poder.json"), "w", encoding="utf-8") as fh:
             json.dump({"frente": "poder", "tendencias": [
-                cand("xelaju-final-apertura-2026", "Xelajú jugará la final del Apertura 2026", frente="poder", cuando="2026-12-15T07:00"),
+                cand("xelaju-final-apertura-2026", "Xelajú jugará la final del Apertura 2026", frente="poder", cuando="2026-12-15T07:00", angulo="¿Qué investiga el MP sobre los fondos públicos del estadio de Xelajú?", angulo_poder={"texto": "El MP investiga el uso de fondos públicos en la remodelación del estadio", "url": "https://www.prensalibre.com/n/estadio-fondos"}),
+                cand("municipal-busca-la-copa-34", "Municipal busca su copa 34 ante Xelajú", frente="poder", cuando="2026-12-15T07:00",
+                     que_pasa="Municipal y Xelajú MC juegan la final del Torneo Apertura 2026 en El Trébol."),
+                cand("fifa-suspende-sin-fuente", "La FIFA y la final del Apertura: ¿qué decide el Congreso?", frente="poder", cuando="2026-12-15T07:00",
+                     que_pasa="Diputados del Congreso discuten la ley del deporte antes de la final del Apertura 2026."),
                 cand("portillo-condena-confirmada", "Portillo: la corte confirma su condena", frente="poder", cuando="2026-12-15T07:00",
                      formato={"flujo": "explica", "tema": "qué cambia con la condena de Portillo"})]}, fh, ensure_ascii=False)
         cod, out = correr(base, mem, "importar", d2, ahora="2026-12-15T08:30")
@@ -781,6 +809,11 @@ def main():
            and T2["fuego-alerta-de-ceniza-hoy"]["partes"]["ventana"] == 1 and T2["fuego-alerta-de-ceniza-hoy"]["viral"] < T2["fuego-alerta-de-ceniza-hoy"]["viral_antes"],
            "arrastre: lo propuesto ayer que nadie repitió y no ha vencido sigue en la lista con la ventana al día; lo producido y lo vencido no: %s" % sorted(T2))
         ok(any(x["motivo"].startswith("TR5 ya producida") for x in c2["descartadas"]), "segundo día: lo ya producido desde una tendencia no vuelve")
+        D2 = {x["id"]: x["motivo"] for x in c2["descartadas"]}
+        ok(D2.get("municipal-busca-la-copa-34", "").startswith("TR7 deporte") and "no es de corrupción ni político" in D2["municipal-busca-la-copa-34"]
+           and D2.get("fifa-suspende-sin-fuente", "").startswith("TR7 deporte") and "sin angulo_poder" in D2["fifa-suspende-sin-fuente"]
+           and "no es de corrupción" not in D2["fifa-suspende-sin-fuente"],
+           "TR7 (usuario, 2026-12-20): un partido se descarta; con ángulo político pero sin angulo_poder con su fuente, también: %s" % {k: D2.get(k) for k in ("municipal-busca-la-copa-34", "fifa-suspende-sin-fuente")})
         cod, out = correr(base, mem, "marcar", "portillo-condena-confirmada", "--estado", "descartada", "--nota", "no me interesa")
         d3 = os.path.join(base, "2026-12-16-083000")
         os.makedirs(d3)

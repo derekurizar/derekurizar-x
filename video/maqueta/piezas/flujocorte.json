@@ -1,0 +1,135 @@
+{
+ "tipo": "flujocorte",
+ "clase": "pieza",
+ "cuando": "ladera de volcán cortada con el cauce pegado al corte: cómo nace un flujo piroclástico y cómo corre, base densa abajo y nube encima, de perfil",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en un esquema liso y sin ambiente en 1 km × tamano a la redonda (con receta y horizonte, `horizonte: \"llano\"` deja la pieza sola). Publica los lugares crater, columna (sobre el cráter, a media columna), base (la base densa a media ladera, sobre la cara del corte), nube (encima de la base, ≈ 125 m más alta: marcas en sitios distintos), cauce (el fondo del cauce a media ladera), pie (donde el cauce sale al llano) y centro (la cumbre partida, sobre el perfil de la cara), con su lev sobre la tapa"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde baja la ladera, de la cumbre al pie, en grados (0 = este, 90 = norte). La cara del corte queda a la derecha del rumbo y el cauce corre PEGADO a ella (el corte lo parte a lo largo): de frente, azimut = rumbo + 15–25 y elevación 10–18° (ahí se leen la base densa de perfil y la nube encima)"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = bloque de 2 km de largo y 0.8 km de fondo, cumbre a 0.7 km sobre el pie; un esquema, no a escala). La sección con el cráter, la columna y la olla en 9:16: mira «<id>.centro», dist_m 1500–1800 × tamano, azimut = rumbo + 15–25, elevación 15–18°; la base y la nube de cerca: mira «<id>.base» o «<id>.nube», dist_m 700–900 × tamano, elevación 10–15°; el cauce como barranca: mira «<id>.cauce», azimut = rumbo + 80–100; todo el bloque: mira «<id>.centro», dist_m ≈ 3800 × tamano"
+  },
+  "fase": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "columna",
+    "derrumbe",
+    "correr",
+    "cauce"
+   ],
+   "defecto": "correr",
+   "descripcion": "lo que se ve si ningún evento mueve las fases: columna (la columna arriba, frenándose), derrumbe (lo acumulado en el flanco cayendo por partes), correr (tres pulsos a media ladera) o cauce (la base quieta en el cauce y la nube separándose). Con un evento `fase` sobre la pieza (nombres columna, derrumbe, correr, cauce, 0–1), manda la fase; un `fase` «columna» de 0 a 1 sube, frena y desploma la columna, y su caída (0.7–1) suelta sola el primer pulso por el cauce si nadie escribe «correr»"
+  },
+  "alto_columna": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "qué tan alta sube la columna antes de frenarse (ilustrativo, sin cifra en pantalla; 1 = la más alta que cabe en el cuadro de «centro» a 1500–1800 m)"
+  },
+  "densidad_nube": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuántas bocanadas lleva la nube de cada pulso y de la columna (ilustrativo; ni grosor ni proporción con la base)"
+  },
+  "contraste": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto se separan las partes (1 = la cara del corte clara con capas nítidas, finas capas de ceniza y el perfil en línea; la base densa casi negra con bloques claros en su sección; la nube clara, más alta, encima; siempre más oscura que el vapor de la cumbre. En el estilo plano, la sección va en el ocre del estilo y la línea clara, como una lámina de dibujo; 0 = los tonos planos de antes). Ilustrativo: ni grosores ni proporción entre base y nube"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el serpenteo del cauce, el relieve fino, los árboles, los bloques y las bocanadas"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "centro",
+  "azimut": 20,
+  "elevacion": 16,
+  "dist": 1800
+ },
+ "ejemplo": {
+  "id": "ladera",
+  "tipo": "flujocorte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "fase": "correr",
+  "alto_columna": 0.7,
+  "densidad_nube": 0.8,
+  "semilla": 1,
+  "contraste": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el cono con su cráter, roca y ceniza desnudas arriba con surcos, matorral, bosque en la ladera media y campos en el llano",
+  "la estructura de colapso del flanco alto: una olla somera de ceniza oscura donde se acumula el material (bloques)",
+  "el cauce: una barranca de lecho de arena gris oscura con crestas de bloques que corre hasta el pie pegada a la cara del corte, que la parte a lo largo",
+  "las caras del corte: la sección casi por el eje del cono, en capas de tefra clara y lava oscura paralelas a la ladera con finas capas de ceniza, el suelo arriba y el perfil y las aristas en línea (en plano, ocre y línea clara sobre el azul)",
+  "la columna que sube desde el cráter, se frena ensanchándose y se desploma alrededor de la cumbre",
+  "la base densa: una lámina casi negra pegada al fondo del cauce, con su sección en la cara del corte (bloques claros salpicados), bloques que ruedan en el frente y quedan en el depósito",
+  "la nube turbulenta encima de la base, más clara y más alta que ella, que se enrosca; gris más oscura que el vapor y algo más ancha que el cauce",
+  "el vapor claro de la cumbre, la ceniza que cae a favor del viento y los hilos de vapor del depósito",
+  "las líneas de la maqueta partida: el perfil del cono sobre la cara, las aristas del bloque, la orilla de la barranca y, en plano, las curvas de nivel de la tapa"
+ ],
+ "animado": "fases que mueve el evento `fase` (la fase manda; sin ninguna, el parámetro `fase`): columna (0–0.42 sube desde el cráter, 0.42–0.6 se frena y se abre en hongo, 0.6–1 se desploma sobre los flancos, aunque el flujo ya haya corrido: lo de arriba cae primero, la mitad rueda por los flancos y la otra mitad se abre en flujo por el cauce, y desde 0.7 suelta el primer pulso si nadie escribe «correr»), derrumbe (lo acumulado en la olla del flanco, visible y quieto hasta su fase, cae por partes, la más baja primero, y baja al cauce con su polvo), correr (tres pulsos sucesivos bajan por el cauce: base densa con bloques que ruedan y nube encima; cada uno deja depósito; frenan al llegar al pie), cauce (la base se queda en el cauce y la nube se separa: sube, se abre a favor del viento y suelta ceniza; hilos de vapor del depósito). Siempre: el vapor de la cumbre sube y la nube se enrosca (todo función de t). De noche, un brillo leve solo en el cráter; el flujo nunca brilla",
+ "gente": false,
+ "distancia_m": [
+  500,
+  4500
+ ],
+ "caja_m": [
+  2000,
+  800,
+  1900
+ ]
+}

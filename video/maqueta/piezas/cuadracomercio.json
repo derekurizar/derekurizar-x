@@ -1,0 +1,226 @@
+{
+ "tipo": "cuadracomercio",
+ "clase": "pieza",
+ "cuando": "cuadra de colonia urbana densa en su día: casas de block, tienda de barrio en la esquina, parada donde el bus se detiene y la gente sube",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la cuadra (un lugar del mundo, o [x, y] en metros en un esquema). La fila mide casas · 6.6 + 8 m a lo largo de la calle (u), la calle que cruza queda al final (+u) y la huella ≈ 34 m de ancho por `tamano`"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "hacia dónde corre la calle (grados, 0 = este, 90 = norte). Las casas y la tienda quedan a la izquierda (+v), la parada a la derecha. Para la cuadra entera a lo largo de la calle: azimut ≈ rumbo − 80, elevación 14–20°, dist_m 40–60, mira en «<id>.centro»; la tienda de frente: azimut ≈ rumbo + 180…200, elevación 12–18°, dist_m 12–20, mira «<id>.tienda»; el bus y la parada: azimut ≈ rumbo − 30, elevación 14–20°, dist_m 18–30, mira «<id>.bus»; a la altura de la calle (el ojo a 2–4 m sobre el asfalto del carril de la parada): mira «<id>.calle_ojo», azimut ≈ rumbo (de frente a las fachadas; rumbo + 25 gira hacia la parada y el bus, rumbo − 25 hacia la tienda), elevación 8–12°, dist_m 7–10, mejor con `enfrente: false`",
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "escala de la cuadra, sus casas, vehículos y gente (1 = medidas reales; la gente va ×1.1 para leerse)",
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "casas de la fila al lado de la tienda (lotes de ≈ 6.6 m); enfrente, detrás de la parada, otra fila de un nivel del mismo largo (o un solar con tapia baja si `enfrente: false`)",
+   "rango": [
+    6,
+    14
+   ],
+   "defecto": 10
+  },
+  "plantas_max": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "1 = todas de un nivel; 2 = mezcla de uno y dos niveles en la fila (la de enfrente siempre de uno, para no tapar)",
+   "rango": [
+    1,
+    2
+   ],
+   "defecto": 2
+  },
+  "enfrente": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la fila de casas de un nivel enfrente (lado −v, detrás de la parada). false = en su lugar un solar con tapia baja de block visto (≈ 0.8 m, pilares, una entrada) y arbustos: nada más alto que ≈ 1.1 m, así una cámara que mira las fachadas desde la calle o desde el lado de la parada ve la banqueta, la parada y la gente sin techos delante"
+  },
+  "tienda": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "la tienda de barrio en la esquina: persiana arriba, toldo, mostrador con reja y ventanilla, estanterías con cajas sin marca, refrigerador, cajillas afuera y la comerciante que despacha (atiende a una vecina)",
+   "defecto": true
+  },
+  "parada": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "la parada de bus enfrente: techo de lámina en dos postes, banca, respaldo de malla; la gente espera en ella",
+   "defecto": true
+  },
+  "bus": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "el bus urbano genérico (sin rótulos ni ruta) que se detiene en la parada con su piloto sentado al volante; abre la puerta y los que esperan suben uno a uno",
+   "defecto": true
+  },
+  "bus_llega_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "segundo en que el bus entra a la cuadra por el extremo −u; frena y se detiene en la parada ≈ 5 s después. Sin él, el bus ya está detenido desde el cuadro 0 y la gente empieza a subir. Ponlo ≈ 5 s antes de la frase que nombra el transporte",
+   "rango": [
+    0,
+    600
+   ]
+  },
+  "bus_espera_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto se queda detenido antes de cerrar la puerta y arrancar (0 = no se va); arranca después de que sube el último",
+   "rango": [
+    0,
+    120
+   ],
+   "defecto": 0
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "vecinos (personajes de la biblioteca): los primeros esperan en la parada y suben al bus; los demás caminan por las banquetas, platican en una puerta o compran en la tienda. No cuenta a nadie: es ilustrativo",
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 8
+  },
+  "motos": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "motos que pasan por la calle (en los dos sentidos; la que va del lado del bus pasa por un costado)",
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2
+  },
+  "carros": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "carros que pasan por el carril de enfrente (además de uno estacionado al inicio de la cuadra)",
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 1
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "la gente con los personajes de la biblioteca (comerciante, piloto_bus, vecinos urbanos…); false = el muñeco `persona`",
+   "defecto": true
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "el azar fijo: ancho, alto, color, techo y acabado (repello o block visto) de cada casa, qué ventanas se encienden, quién está dónde y cuándo pasa cada vehículo",
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "usa": [
+  "persona",
+  "carro",
+  "moto",
+  "comerciante",
+  "piloto_bus",
+  "vecina_urbana",
+  "vecino_urbano",
+  "joven_urbano",
+  "anciana",
+  "anciano",
+  "nino",
+  "nina",
+  "estudiante",
+  "oficinista"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "centro",
+  "azimut": -80,
+  "elevacion": 15,
+  "dist": 44
+ },
+ "ejemplo": {
+  "id": "cuadra",
+  "tipo": "cuadracomercio",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "casas": 10,
+  "plantas_max": 2,
+  "tienda": true,
+  "parada": true,
+  "bus": true,
+  "personas": 10,
+  "motos": 2,
+  "carros": 2,
+  "personajes": true,
+  "semilla": 1,
+  "enfrente": false
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la calle de asfalto con parches y tragantes, la calle que cruza en la esquina, banquetas con bordillo y juntas",
+  "una fila de 6 a 14 casas de block de uno y dos niveles (repelladas y pintadas o de block visto con sus juntas): puerta de metal, portón de garaje, ventanas con balcón de hierro, terraza con pretil, tinaco negro y varillas que esperan el otro piso, o techo de lámina con piedras",
+  "enfrente, otra fila de casas de un nivel, más baja, para no tapar la calle; o (enfrente: false) un solar con tapia baja de block visto, pilares con remate, una entrada de tierra y arbustos",
+  "la tienda de barrio en la esquina: persiana enrollada arriba, toldo de lámina en ménsulas, franja pintada sin letras, mostrador con reja y ventanilla, estanterías con cajas de colores sin marca, refrigerador con puerta de vidrio, cajillas apiladas y una banca afuera",
+  "la comerciante detrás del mostrador que despacha a una vecina",
+  "la parada de bus: techo de lámina inclinado en dos postes, banca, respaldo de malla y un poste con placa en blanco",
+  "el bus urbano genérico (sin rótulos): ventanas abiertas con su paral, parabrisas, puerta plegable delantera con gradas, asientos, pasamanos, el piloto sentado al volante con su timón; las llantas giran",
+  "postes de concreto con cruceta y aisladores, cables con comba, acometidas a las casas, un transformador y lámparas de brazo",
+  "un árbol de banqueta, un carro estacionado, motos y carros que pasan",
+  "vecinos que caminan por la banqueta, platican en una puerta y esperan el bus"
+ ],
+ "animado": "el bus llega por la calle (desde bus_llega_desde), frena y se detiene con la puerta junto a la parada; la puerta se pliega, los que esperan caminan a ella y suben uno a uno; con bus_espera_s, cierra y arranca; las llantas giran; las motos y los carros pasan en los dos sentidos (la moto del lado del bus lo rebasa por el costado); los vecinos caminan de ida y vuelta por la banqueta, platican en una puerta y cambian de peso; la comerciante atiende y la vecina compra; la copa del árbol se mece; de noche ventanas, la tienda y su charco de luz, las lámparas, el interior del bus, sus faros y los de los vehículos; todo función pura de t",
+ "gente": true,
+ "distancia_m": [
+  8,
+  80
+ ],
+ "caja_m": [
+  94,
+  34,
+  10
+ ],
+ "poses": [
+  "atender",
+  "hablar",
+  "caminar",
+  "de_pie",
+  "sentado"
+ ],
+ "notas": "Esquema: ninguna colonia, ciudad ni departamento reales; ni la proporción de block ni el techo, los portones, la persiana o el bus representan un dato (son genéricos e ilustrativos). Sin rótulos, letras, números, marcas ni rutas en nada. Nunca dibuja un cobro, una amenaza, un arma, un teléfono en uso, un pandillero ni una víctima: si la voz los nombra, la escena sigue siendo la vida diaria y lo que se dice va en la capa 2D (rótulos sobre «<id>.casas», «<id>.tienda», «<id>.bus»). Sin fases: el bus va por su reloj (bus_llega_desde, bus_espera_s). Publica los lugares centro, casas, tienda, mostrador, parada, bus, puerta, calle, esquina y calle_ojo (el punto que mira una cámara a la altura de la calle, a 1.5 m sobre la banqueta de la fila, entre la cola del bus detenido y la tienda); MAQ.CUADRACOMERCIO.piezas[id] = {bus(t) → {u, v, x, y, vel, puerta, vis}, W2, lugares, enfrente} y sus casas con ctx.publicarCasas."
+}

@@ -1,0 +1,64 @@
+{
+ "version": 2,
+ "fecha": "2026-12-13T12:57:33",
+ "momento": "entrega",
+ "nucleo": {
+  "video/maqueta/motor.js": "305a1fcf727254bbfcca8d600c102898e86864b2",
+  "video/maqueta/capa.js": "88ebedcb524d7b469822678c3f7f4178dac5e676"
+ },
+ "tipos": {
+  "frontera": {
+   "video/maqueta/piezas/frontera.js": "de57367d2911e95687cbd2637dd7f88a858c929d",
+   "video/maqueta/piezas/frontera.json": "dbbcd29efdad08e4c316c6eb4f3f1aea4b0766ea",
+   "scripts/maqueta_tipos/frontera.py": "cdd0ed51320b63fd7f3188e28b581d56bfb092a8"
+  },
+  "lagos": {
+   "video/maqueta/piezas/lagos.js": "dc58e605ac55b752fba78cfb155255f9a6c5e91e",
+   "video/maqueta/piezas/lagos.json": "5025d4ca6c8d0aeb441574d50c74b24aa45f5bc4",
+   "scripts/maqueta_tipos/lagos.py": "a632cd8965eb0278cc5b785c50f940df65200e03"
+  },
+  "mapadato": {
+   "video/maqueta/piezas/mapadato.js": "27c435508ba47fcfc3a9aa82c7b5d38383b653e3",
+   "video/maqueta/piezas/mapadato.json": "7f6820059b6d1eb4cc4818c9b0b901879a14c88c",
+   "scripts/maqueta_tipos/mapadato.py": "820df97148e08e33e42e547bdab696d2a88b61e7"
+  },
+  "mapear": {
+   "video/maqueta/eventos/mapear.js": "0eda1b14c221b41eaabe3bc393a64102fac3893f",
+   "video/maqueta/eventos/mapear.json": "8940726e22f7f9db79e379893ca0f70cb49ab021",
+   "scripts/maqueta_tipos/mapear.py": "40577edc2d72bf7cc37de0cea12e16ace1b7815a"
+  },
+  "pais": {
+   "video/maqueta/mundos/pais.js": "b32d6ba0a45aa1f7f00238215ab90bd23e884103",
+   "video/maqueta/mundos/pais.json": "8dc09d182a40c7abb85b5d620764397100787d2d",
+   "scripts/maqueta_tipos/pais.py": "3ce1fbc0cac2fbcb52dbcf14532a276854ef1a4e"
+  }
+ },
+ "comunes": {
+  "design/sets3d/estilos.json": "b14ec5f1c3551168a10f66f9c6fc563f2990e44a",
+  "video/maqueta/capa.css": "c5f403e317eda7b233e147d8000e31862e224532",
+  "video/maqueta/plantilla.html": "ba914cf33cd64b4621ff26b1f61001255867b5c8",
+  "video/maqueta/placa.js": "b778438857d1e592415079876f697a2a3ba6d15e",
+  "scripts/mezcla.py": "139af745c51794e5067e167a0175f91530768f28",
+  "scripts/sonido3d.py": "9b8d038ed8cfa855c3ca6f7917727523dc92032f",
+  "design/sfx/catalogo.json": "883d69f4ef119ba1910cecfead4f6834e3a0f065",
+  "scripts/maqueta_tipos/__init__.py": "f881327e2d970f185056c6bd86a538e4cc4b66c6",
+  "scripts/maqueta_tipos/_arcos.py": "bfe017b5d63f1687cffdfb876417f6d26c4a6dad",
+  "scripts/maqueta_tipos/_cambio.py": "283c2299585de53155351af76a936b0257d01afd",
+  "scripts/maqueta_tipos/_luces.py": "0160de83f4ecb2c577dadadebd0331cc05da5bad",
+  "scripts/maqueta_tipos/_movimiento.py": "3bb7f1be7f2fe6a0f2987014ffead37fb8edfc13",
+  "scripts/maqueta_tipos/_mundo.py": "e00e0bbb416a997d266a23996ac486de02c2d660",
+  "scripts/maqueta_tipos/_relieve.py": "5ffc38dea613a4bbdc693847216cd1d7914d5fc7",
+  "scripts/maqueta_tipos/_tablero.py": "222e5bc03793e3a6e2f10b9d3e47fbcd8c5f8706",
+  "scripts/maqueta_tipos/_visible.py": "c70456cadd4303dc2f25e26cbf0dcbc56ac7153e",
+  "design/sets3d/guatemala/carreteras.json": "e11cd0a4b4260703aadb5865ddcf763892ac56ee",
+  "design/sets3d/guatemala/divisiones.json": "7836c036f3138d77c18ecbe8fda0fe6d409f7cab",
+  "design/sets3d/guatemala/fallas.json": "5074b8630988274c9e0ee807e18922d633e12f48",
+  "design/sets3d/guatemala/frontera.json": "33ec7b0fb4c464c869fe8c6c8ba4f8ac90e41bb5",
+  "design/sets3d/guatemala/fuente.json": "e6480fc3e8a9c3065bb490d221e1e4b2c1e4ee8c",
+  "design/sets3d/guatemala/lagos.json": "65499fe35567a9d5c8183795602c27332f3dd1e5",
+  "design/sets3d/guatemala/lugares.json": "31c62e712589d94e0f2e7ebf884b1b07f2a301a6",
+  "design/sets3d/guatemala/relieve.json": "971d432ce9124b5137b0e3f005ab6bc2958909e4",
+  "design/sets3d/guatemala/relieve.png": "8f41a9644ee4ebe76f095d9bbb90935bd7d7b07c",
+  "design/sets3d/guatemala/rios.json": "964a9312abf7c1214e01e9d853c25b8483d96efc"
+ }
+}

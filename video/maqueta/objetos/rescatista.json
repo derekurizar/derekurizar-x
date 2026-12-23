@@ -1,0 +1,79 @@
+{
+  "tipo": "rescatista",
+  "clase": "objeto",
+  "cuando": "rescatista genérico de una evacuación: casco, chaqueta oscura con franjas reflectivas y linterna, sin insignias; ayuda a subir al bus",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.55,
+    "alto_m": 1.78
+  },
+  "ejemplo": {
+    "objeto": "rescatista"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La chaqueta toma el color oscuro de la instancia (`variante`), la piel es el tercer color (un tono por instancia; `piel` en el actor lo pide). Genérico: sin insignias, parches, texto ni número, y sin los colores de ningún cuerpo real (los de Bomberos Voluntarios no están verificados). La linterna va en la derecha en de_pie, caminar, hablar, gesticular, atender, cuclillas y sentado (de noche, encendida); en las poses de dos manos (agarrado, cargar, empujar) se guarda; `pose_param: {linterna: 0}` la apaga siempre.",
+  "nivel": "objeto",
+  "contiene": [
+    "casco con su ala",
+    "chaqueta oscura de manga larga con franjas reflectivas en torso, tirantes, brazos y puños",
+    "pantalón oscuro con franja reflectiva baja",
+    "botas y guantes",
+    "radio de pecho liso",
+    "linterna de mano (encendida de noche)"
+  ],
+  "animado": "como persona: según la pose (camina, de pie mira alrededor, gesticula, agarrado ayuda a subir…); de noche el foco de la linterna brilla",
+  "gente": true,
+  "distancia_m": [
+    3,
+    40
+  ],
+  "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas",
+    "agarrado"
+  ],
+  "usa": [
+    "persona",
+    "bicicleta"
+  ],
+  "kits": [
+    "forma",
+    "tela",
+    "figura"
+  ],
+  "personaje": {
+    "grupo": "ladino_mestizo"
+  },
+  "camara_prueba": {
+    "azimut": 70,
+    "elevacion": 14,
+    "dist": 4.5
+  },
+  "base_prueba": "esquema_liso"
+}

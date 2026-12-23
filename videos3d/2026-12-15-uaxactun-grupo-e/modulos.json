@@ -1,0 +1,209 @@
+{
+ "version": 2,
+ "fecha": "2026-12-15T23:44:52",
+ "momento": "entrega",
+ "nucleo": {
+  "video/maqueta/motor.js": "305a1fcf727254bbfcca8d600c102898e86864b2",
+  "video/maqueta/capa.js": "dc9959333b99cba68723356d8ee7e6f7f1cd8664"
+ },
+ "tipos": {
+  "actor": {
+   "video/maqueta/piezas/actor.js": "bb444606a3e86016be8a4eb30e128d748c5a980f",
+   "video/maqueta/piezas/actor.json": "2dc7dcdbb4a7408db9757a0847f130b774bf4bcb",
+   "scripts/maqueta_tipos/actor.py": "0e01f6d1f742340e561156239b9df3f495bfe534"
+  },
+  "ambiente": {
+   "video/maqueta/piezas/ambiente.js": "393c5fe3f4b7c9c3d7e896e6c7657c691f7bfe87",
+   "video/maqueta/piezas/ambiente.json": "672d292ec7ba1518773b62f2cab0de645b94fb68",
+   "scripts/maqueta_tipos/ambiente.py": "801244ff665fa50a4f4f2d76662e95454bbd42e6"
+  },
+  "arbol": {
+   "video/maqueta/objetos/arbol.js": "004743e1b779c3bc60eb41398e140ad6a9c969d3",
+   "video/maqueta/objetos/arbol.json": "c5c1ab9bf85ca20790026e9030584fb817859e3b"
+  },
+  "bicicleta": {
+   "video/maqueta/objetos/bicicleta.js": "ede1bd68163588fc75bda16f34ac079e8ab7fa0d",
+   "video/maqueta/objetos/bicicleta.json": "bac72ce2a48c54fba9ceef8a0eda0d1f9308241b"
+  },
+  "campesina": {
+   "video/maqueta/objetos/campesina.js": "20f33c1cb8de0eeb8cc7ef7a8b47bc73c3b53a0b",
+   "video/maqueta/objetos/campesina.json": "967ba0056568456142354235ef78c4bf41708767",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/figura.js": "b8498128efc9e46f254d4b6356f781484b8bffbd"
+  },
+  "campesino": {
+   "video/maqueta/objetos/campesino.js": "8adb29e1b9ed3a3425355acd756bd62f5e79e5a5",
+   "video/maqueta/objetos/campesino.json": "7746676e512734ca3f3f1f1783189a164324b75d",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/figura.js": "b8498128efc9e46f254d4b6356f781484b8bffbd"
+  },
+  "cuentadias": {
+   "video/maqueta/piezas/cuentadias.js": "e1ab158d8c6e7ae5530ab9c58151b466787eb88f",
+   "video/maqueta/piezas/cuentadias.json": "4143d7317889dd9b5f77799c572ff5996707b917",
+   "video/maqueta/kits/animar.js": "6581451db254ac6a5216a27de7344a15eaef16e2",
+   "video/maqueta/kits/particulas.js": "ecc275650595126f350a89fbdcdbc1cd9cb446e8",
+   "scripts/maqueta_tipos/cuentadias.py": "fe11585e799034e873533debf7000c55062da380"
+  },
+  "esquema": {
+   "video/maqueta/mundos/esquema.js": "8ae6f20853c0f1f4a7c3b3e6d8f0c7074b8822ec",
+   "video/maqueta/mundos/esquema.json": "34fb2b376e374c75ac84a007d7947cfb429023b5",
+   "scripts/maqueta_tipos/esquema.py": "b191d4a386a54e4f49ac2e1f60313e012f228864"
+  },
+  "fase": {
+   "video/maqueta/eventos/fase.js": "9c02dd0f6f9cc28d0bd0f92235bf341c0487d40b",
+   "video/maqueta/eventos/fase.json": "38ddf9623f5012d8bc030bdf0de2ee47705e03f8",
+   "scripts/maqueta_tipos/fase.py": "7974d3b9b491a4ebf24cf7c8fa60b551242969fa"
+  },
+  "flecha": {
+   "video/maqueta/anotaciones/flecha.js": "5d50a55693fd3a404c3d1162c32d68f1fa1dc059",
+   "video/maqueta/anotaciones/flecha.json": "39abd1ae65a70ca450482194a4f5cb8fa3571710",
+   "scripts/maqueta_tipos/flecha.py": "79ce523f7f748ba3c4fe4e0969c6ace9ee82d5a8"
+  },
+  "foco": {
+   "video/maqueta/anotaciones/foco.js": "cd5e44aec93fb9f63781b9bcb052b66f9d960a91",
+   "video/maqueta/anotaciones/foco.json": "e0d5dce6ed5e8827c4e02639d5f52aa89257b02b",
+   "scripts/maqueta_tipos/foco.py": "4bcd6943ad2d54dfbc50ca853d55642d54bc35dc"
+  },
+  "gallina": {
+   "video/maqueta/objetos/gallina.js": "7c0bd90e761eb7eceb8eac6d14a98c3cc7fa857a",
+   "video/maqueta/objetos/gallina.json": "7f56db4d7fcf9e2203f3aef032353a306dc51d57",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/fauna.js": "f488a8d400d0533ab81503d90fee2ad5eddcdbc5"
+  },
+  "grupoe": {
+   "video/maqueta/piezas/grupoe.js": "22668557673878ab5aa08ef72b0f1880a7933dd0",
+   "video/maqueta/piezas/grupoe.json": "a21c557c23ae1f73a6877be4df393d6cb9bc303e",
+   "video/maqueta/kits/animar.js": "6581451db254ac6a5216a27de7344a15eaef16e2",
+   "scripts/maqueta_tipos/grupoe.py": "ba187d0aaabb4070b264a82f8ba5d32e10188e83"
+  },
+  "guacamaya": {
+   "video/maqueta/objetos/guacamaya.js": "4aa5135d8bd98ed926c43d68047a29bd9eeba95d",
+   "video/maqueta/objetos/guacamaya.json": "0c466858324d27eb1020cfe428c7e913a017bcf9",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/fauna.js": "f488a8d400d0533ab81503d90fee2ad5eddcdbc5"
+  },
+  "linea": {
+   "video/maqueta/piezas/linea.js": "56418604239c18230bfc184c27e2a1557a7ae370",
+   "video/maqueta/piezas/linea.json": "5d18eb7bca0939cdf1a1525592c38d5f82a54285",
+   "scripts/maqueta_tipos/linea.py": "9a63e38e49eba48f126bed78e964ad7b92b19c71"
+  },
+  "mapadato": {
+   "video/maqueta/piezas/mapadato.js": "919b12c7bd23cf57620bd4d12c77917ed64bbd61",
+   "video/maqueta/piezas/mapadato.json": "65b688b9dba64d078f53b3f1d22a91ed4c9813df",
+   "scripts/maqueta_tipos/mapadato.py": "6a2207eb0aaf3789e3242b4f05c32c2e74b128c8"
+  },
+  "mapear": {
+   "video/maqueta/eventos/mapear.js": "0eda1b14c221b41eaabe3bc393a64102fac3893f",
+   "video/maqueta/eventos/mapear.json": "8940726e22f7f9db79e379893ca0f70cb49ab021",
+   "scripts/maqueta_tipos/mapear.py": "40577edc2d72bf7cc37de0cea12e16ace1b7815a"
+  },
+  "milpa": {
+   "video/maqueta/objetos/milpa.js": "2aaf926de058eb8ddfe2c0201270feb160062a9c",
+   "video/maqueta/objetos/milpa.json": "7dba3ba9bfe5d76e133671302ea08a4388db7036"
+  },
+  "milpaselva": {
+   "video/maqueta/piezas/milpaselva.js": "bd29b382b6a7201f9c9575773a12a47664fcb125",
+   "video/maqueta/piezas/milpaselva.json": "1932061cefeb1ec63b70a69ee187b398e2477e27",
+   "video/maqueta/kits/gente.js": "06ce3dc7540a06c448067b96c323a0a69c531ea6",
+   "video/maqueta/kits/particulas.js": "ecc275650595126f350a89fbdcdbc1cd9cb446e8",
+   "video/maqueta/kits/animar.js": "6581451db254ac6a5216a27de7344a15eaef16e2",
+   "scripts/maqueta_tipos/milpaselva.py": "7daca2233554bb57cf79c56cd02a17aafc2c94a1"
+  },
+  "mujer": {
+   "video/maqueta/objetos/mujer.js": "2cff345bbce2555f6c9fd0c830327de213ffa7ac",
+   "video/maqueta/objetos/mujer.json": "286a2223416fab9054493d98f4023bedf6d956a0"
+  },
+  "pais": {
+   "video/maqueta/mundos/pais.js": "b32d6ba0a45aa1f7f00238215ab90bd23e884103",
+   "video/maqueta/mundos/pais.json": "8dc09d182a40c7abb85b5d620764397100787d2d",
+   "scripts/maqueta_tipos/pais.py": "3ce1fbc0cac2fbcb52dbcf14532a276854ef1a4e"
+  },
+  "partes": {
+   "video/maqueta/anotaciones/partes.js": "345ad092c00312b3fc862bf4abe41eda0893a6db",
+   "video/maqueta/anotaciones/partes.json": "85204b0c0661de90729c54480a8c5173279bdc39",
+   "scripts/maqueta_tipos/partes.py": "a9956964cccd398b432683716383c1729ae51490"
+  },
+  "pavo_ocelado": {
+   "video/maqueta/objetos/pavo_ocelado.js": "e673bbacdf4af57f281fa323e5ec26a057cb48a0",
+   "video/maqueta/objetos/pavo_ocelado.json": "cde9ddfd732e2b389f25db19c6e11585a8475e72",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/fauna.js": "f488a8d400d0533ab81503d90fee2ad5eddcdbc5"
+  },
+  "perro": {
+   "video/maqueta/objetos/perro.js": "5bdc3d29a2375ecbe1885b7b7861be34f858cbb5",
+   "video/maqueta/objetos/perro.json": "9d11ca76efc3c0dd10503c1c66ee9363568e7ade",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/fauna.js": "f488a8d400d0533ab81503d90fee2ad5eddcdbc5"
+  },
+  "persona": {
+   "video/maqueta/objetos/persona.js": "d7dfbaa76c0e040b2c896da76bbf7c28a85b4306",
+   "video/maqueta/objetos/persona.json": "a491f914a0559fe8ddbd297edeb959ef54f5b1bd"
+  },
+  "salidasol": {
+   "video/maqueta/eventos/salidasol.js": "e4cf59bd111ed82238e9d56bd0646b9e91932113",
+   "video/maqueta/eventos/salidasol.json": "1807260ff90ff83f17f81313813a233bb31308b1",
+   "video/maqueta/kits/animar.js": "6581451db254ac6a5216a27de7344a15eaef16e2"
+  },
+  "selvaruinas": {
+   "video/maqueta/piezas/selvaruinas.js": "c3a568fd7bdfcbd7d95bbd9f0f08c75f484a296d",
+   "video/maqueta/piezas/selvaruinas.json": "ecbb01816d3ec9ccd555b2f3520e8994ed4238cf",
+   "scripts/maqueta_tipos/selvaruinas.py": "2c7bd6b5a3afcbafafc92f8009b56e35701b44b8"
+  },
+  "tapir": {
+   "video/maqueta/objetos/tapir.js": "6e7865aa249b0875ca1df3d714c16c5b7f57b27c",
+   "video/maqueta/objetos/tapir.json": "4900d2f308495aa7dc44869eef558a8b823dd7d7",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/fauna.js": "f488a8d400d0533ab81503d90fee2ad5eddcdbc5"
+  },
+  "trazar": {
+   "video/maqueta/eventos/trazar.js": "2f3f4f4da3e76c67c0af78f33fe16d049957064e",
+   "video/maqueta/eventos/trazar.json": "9fbe8fd5ec22c66d5166be7a06d5a930eb373c5a",
+   "scripts/maqueta_tipos/trazar.py": "d81959992dd69e2369a25a6d7d66f30af895871f"
+  },
+  "ubicacion": {
+   "video/maqueta/piezas/ubicacion.js": "33c4d41191ba0ca8f1aa6208ef27dc876eeffa13",
+   "video/maqueta/piezas/ubicacion.json": "ae386bc162086f1236c34c392f8264461f85d9f9",
+   "scripts/maqueta_tipos/ubicacion.py": "7427238b02b3446e645b3402cfc4c4f2b2853b54"
+  },
+  "zona": {
+   "video/maqueta/piezas/zona.js": "f42583563307421c8a27f8f119f0158537f31338",
+   "video/maqueta/piezas/zona.json": "283bd312d6f59653df57497aa2f6dcb13a22ae26",
+   "scripts/maqueta_tipos/zona.py": "0c0d75f1834a9f6398f86bcbefbb81d726eb6006"
+  }
+ },
+ "comunes": {
+  "design/sets3d/estilos.json": "b14ec5f1c3551168a10f66f9c6fc563f2990e44a",
+  "video/maqueta/capa.css": "c5f403e317eda7b233e147d8000e31862e224532",
+  "video/maqueta/plantilla.html": "ba914cf33cd64b4621ff26b1f61001255867b5c8",
+  "video/maqueta/placa.js": "b778438857d1e592415079876f697a2a3ba6d15e",
+  "scripts/mezcla.py": "139af745c51794e5067e167a0175f91530768f28",
+  "scripts/sonido3d.py": "9b8d038ed8cfa855c3ca6f7917727523dc92032f",
+  "design/sfx/catalogo.json": "883d69f4ef119ba1910cecfead4f6834e3a0f065",
+  "scripts/maqueta_tipos/__init__.py": "f881327e2d970f185056c6bd86a538e4cc4b66c6",
+  "scripts/maqueta_tipos/_arcos.py": "bfe017b5d63f1687cffdfb876417f6d26c4a6dad",
+  "scripts/maqueta_tipos/_cambio.py": "283c2299585de53155351af76a936b0257d01afd",
+  "scripts/maqueta_tipos/_luces.py": "0160de83f4ecb2c577dadadebd0331cc05da5bad",
+  "scripts/maqueta_tipos/_movimiento.py": "3bb7f1be7f2fe6a0f2987014ffead37fb8edfc13",
+  "scripts/maqueta_tipos/_mundo.py": "e00e0bbb416a997d266a23996ac486de02c2d660",
+  "scripts/maqueta_tipos/_relieve.py": "5ffc38dea613a4bbdc693847216cd1d7914d5fc7",
+  "scripts/maqueta_tipos/_tablero.py": "222e5bc03793e3a6e2f10b9d3e47fbcd8c5f8706",
+  "scripts/maqueta_tipos/_visible.py": "c70456cadd4303dc2f25e26cbf0dcbc56ac7153e",
+  "design/sets3d/guatemala/carreteras.json": "e11cd0a4b4260703aadb5865ddcf763892ac56ee",
+  "design/sets3d/guatemala/divisiones.json": "7836c036f3138d77c18ecbe8fda0fe6d409f7cab",
+  "design/sets3d/guatemala/fallas.json": "5074b8630988274c9e0ee807e18922d633e12f48",
+  "design/sets3d/guatemala/frontera.json": "33ec7b0fb4c464c869fe8c6c8ba4f8ac90e41bb5",
+  "design/sets3d/guatemala/fuente.json": "e6480fc3e8a9c3065bb490d221e1e4b2c1e4ee8c",
+  "design/sets3d/guatemala/lagos.json": "65499fe35567a9d5c8183795602c27332f3dd1e5",
+  "design/sets3d/guatemala/lugares.json": "31c62e712589d94e0f2e7ebf884b1b07f2a301a6",
+  "design/sets3d/guatemala/relieve.json": "971d432ce9124b5137b0e3f005ab6bc2958909e4",
+  "design/sets3d/guatemala/relieve.png": "8f41a9644ee4ebe76f095d9bbb90935bd7d7b07c",
+  "design/sets3d/guatemala/rios.json": "964a9312abf7c1214e01e9d853c25b8483d96efc"
+ }
+}

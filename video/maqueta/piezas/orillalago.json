@@ -1,7 +1,7 @@
 {
  "tipo": "orillalago",
  "clase": "pieza",
- "cuando": "orilla de lago de montaña: tular, muelle, lanchas, hoteles y casas, camino, pueblito y gente; antes u hoy; volcanes al otro lado del agua",
+ "cuando": "orilla de lago de montaña: tular, muelle con lanchas amarradas y cayucos, gente, hoteles, casas, pueblito; volcanes enfrente; agua quieta u oleaje",
  "parametros": {
   "lugar": {
    "tipo": "lugar",
@@ -11,7 +11,7 @@
   "rumbo": {
    "tipo": "numero",
    "requerido": false,
-   "descripcion": "hacia dónde queda el lago visto desde la orilla (grados; 0 = este, 90 = norte). Para ver la orilla desde el agua: mira = <id>.orilla, azimut = 270 − rumbo, elevación 6–20°; a ras del agua, elevación 2–5° y dist_m 40–120",
+   "descripcion": "hacia dónde queda el lago visto desde la orilla (grados; 0 = este, 90 = norte). Para ver la orilla desde el agua: mira = <id>.orilla, azimut = rumbo + 90 (el ojo sobre el agua), elevación 6–20°; a ras del agua, elevación 2–5° y dist_m 40–120. Para poner kayaks o cayucos (actor con `lugar`) cuando la cámara mira el muelle desde el agua (azimut = rumbo + 90, elevación 4–8°, dist_m 100–140): «<id>.frente-muelle» (14 m frente a la punta), «<id>.muelle-izq» / «<id>.muelle-der» (a 15 m de cada costado, izquierda y derecha VISTAS DESDE EL AGUA) y «<id>.agua-primer-plano» (≈ 60 m frente a la punta: el tercio de abajo del cuadro con esa cámara). El agua es piso: lo que se pone en el lago flota en la línea del agua; si una mancha de tul cae encima, el lugar se corre mar adentro",
    "rango": [
     0,
     360
@@ -31,7 +31,7 @@
   "tul": {
    "tipo": "numero",
    "requerido": false,
-   "descripcion": "cuánto tular: 0 = sin tul; 1 = manchas densas de tul y enea (con su espiga) de 5 a 39 m mar adentro, a los dos lados del muelle; también cuántos manojos de tul cortado se secan en la playa. El tul va en MANCHAS llenas de juncos (de 2 con tul bajo a 12 con tul 1); cada una se publica como lugar «<id>.tul-1»…«<id>.tul-N» y «<id>.tular» es la más grande: un pin ahí siempre tiene juncos debajo",
+   "descripcion": "cuánto tular: 0 = sin tul; 1 = manchas densas de tul y enea (con su espiga) de 5 a 39 m mar adentro, a los dos lados del muelle; también cuántos manojos de tul cortado se secan en la playa. El tul va en MANCHAS llenas de juncos (de 2 con tul bajo a 12 con tul 1); cada una se publica como lugar «<id>.tul-1»…«<id>.tul-N» y «<id>.tular» es la más grande: un pin ahí siempre tiene juncos debajo. Con `tul_tramo` o `tul_lado`, solo en ese tramo de la orilla",
    "rango": [
     0,
     1
@@ -139,7 +139,7 @@
   "lanchas": {
    "tipo": "entero",
    "requerido": false,
-   "descripcion": "lanchas genéricas de madera con toldo y motor: la mitad (redondeada abajo) amarradas al muelle; las demás cruzan el lago a 70–160 m con su estela",
+   "descripcion": "lanchas genéricas de madera con toldo y motor: sin `lanchas_amarradas`, la mitad (redondeada abajo) amarradas al muelle y las demás cruzan el lago a 70–160 m con su estela; con `lanchas_amarradas`, las que sobran de este número cruzan",
    "rango": [
     0,
     4
@@ -164,7 +164,7 @@
     3
    ],
    "defecto": 0,
-   "descripcion": "conos volcánicos grandes y genéricos al OTRO lado del agua (0 = ninguno, como siempre): el lago sigue hasta la otra orilla a ≈ 1.3 km y los conos se alzan ≈ 1.5 km detrás, de 520–770 m de alto, verde oscuro abajo y gris arriba, con barrancas, quietos, sin humo ni lava (maqueta, no a escala). Se leen desde la orilla mirando al lago y en una toma abierta; se publican «<id>.volcanes» y «<id>.otra-orilla»"
+   "descripcion": "conos volcánicos grandes y genéricos al OTRO lado del agua (0 = ninguno, como siempre): el lago sigue hasta la otra orilla a ≈ 1.3 km y los volcanes se alzan detrás (su pie, 200–600 m tierra adentro), de 500–800 m de alto (maqueta, no a escala), quietos, sin humo ni lava. Con `volcanes_detalle` 1 (defecto) son estratovolcanes genéricos, distintos entre sí y sin el parecido de uno real: cumbre corrida y flanco largo (perfil asimétrico y cóncavo), cráter marcado, barrancos radiales que serpentean, cumbre desnuda de roca, banda de bosque y la falda en parcelas de cultivo con sus quebradas arboladas; con 0, los conos lisos de antes. Se leen desde la orilla mirando al lago y en una toma abierta; se publican «<id>.volcanes» y «<id>.otra-orilla»"
   },
   "volcanes_lado": {
    "tipo": "texto",
@@ -176,6 +176,90 @@
    ],
    "defecto": "centro",
    "descripcion": "hacia dónde quedan los conos del otro lado, visto desde la orilla mirando al lago: izq, centro o der (≈ 900 m corridos)"
+  },
+  "volcanes_detalle": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto relieve llevan los volcanes cuando hay `volcanes_fondo` (los del otro lado del agua y, con ellos, los tres de tierra adentro): 1 = estratovolcanes genéricos (barrancos hondos, cráter, cumbre desnuda, bosque y cultivo en bandas); entre 0 y 1, barrancos, cráter y asimetría más suaves; 0 = los conos lisos de antes. Sin `volcanes_fondo`, la pieza queda como siempre"
+  },
+  "oleaje": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto viento sobre el agua (ilustrativo, sin medida: ni altura de ola ni velocidad del viento): 0 = el agua quieta de siempre; al subir, rayas de viento y ráfagas oscuras que corren hacia la orilla, olas cortas (hasta ≈ 0.5 m en la maqueta) con crestas blancas en parches y espuma en la línea del agua; las lanchas y los cayucos suben, cabecean y se ladean con la ola de debajo, y el tul y las copas se doblan hacia la tierra. El viento va siempre del agua hacia la tierra (sin rumbo geográfico). También es la FASE «oleaje»: un evento `fase` {pieza, nombre: \"oleaje\", de, a, dur} lo sube con la voz (y lo baja: la fase manda sobre el parámetro). Lugares para la cámara y los rótulos: «<id>.muelle», «<id>.playa», «<id>.agua-cerca», «<id>.agua-lejos» y, frente al muelle, «<id>.frente-muelle», «<id>.muelle-izq», «<id>.muelle-der» y «<id>.agua-primer-plano»"
+  },
+  "lanchas_amarradas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "descripcion": "cuántas lanchas van atadas al muelle (objeto `lancha`: casco claro, toldo oscuro, motor levantado, sus amarras al muelle y el lanchero a popa; sin pasajeros): a los dos costados, de dos en fondo desde la punta; se mecen y cabecean suave y suben con la ola. Si pasa de `lanchas`, sube el total; las de `lanchas` que sobran cruzan. Sin él, como antes (la mitad de `lanchas`, con la lancha simple). Lugar «<id>.amarradas»"
+  },
+  "lanchas_escala": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto se agrandan las lanchas amarradas para leerse de lejos (1 = 8.6 m; 1.4–1.6 se leen con la cámara a 190–220 m en 9:16; maqueta, no a escala). Solo con `lanchas_amarradas`"
+  },
+  "cayucos_orilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 0,
+   "descripcion": "cayucos quietos en el agua baja junto al pie del muelle, con la proa hacia la playa y su remero sentado (objeto `cayuco`, pose quieto); se mecen con la ola que llega. Aparte de `cayucos` (los que cruzan). Lugar «<id>.cayucos-orilla»"
+  },
+  "en_muelle": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 0,
+   "descripcion": "gente en el muelle (personajes de la biblioteca, ropa común, sin traje de un pueblo), a `gente_escala`: 1 quien señala hacia las lanchas amarradas, 2 quien va y viene por el muelle, 3–4 dos que platican"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "la gente de `personas` con personajes de la biblioteca (vecina_urbana, vecino_urbano, universitaria, joven_urbano) en vez del muñeco `persona`; false = como siempre"
+  },
+  "tul_tramo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "qué parte de la orilla lleva tul: 1 = toda (como siempre), 0.3 = un manchón de ≈ 120 m, 0 = una mancha de ≈ 60 m; las manchas se juntan en ese tramo (menos y más llenas) y nunca tapan el muelle ni lo amarrado. Sin él y con `tul_lado`, 0.3"
+  },
+  "tul_lado": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "izq",
+    "centro",
+    "der"
+   ],
+   "descripcion": "dónde va ese tramo de tul, visto desde la orilla mirando al lago: izq (+v) o der (−v) junto al muelle, centro a los dos lados del muelle. Sin él y con `tul_tramo` < 1, izq"
   },
   "semilla": {
    "tipo": "entero",
@@ -198,7 +282,13 @@
   "persona",
   "carro",
   "bus",
-  "camion"
+  "camion",
+  "lancha",
+  "cayuco",
+  "vecino_urbano",
+  "vecina_urbana",
+  "joven_urbano",
+  "universitaria"
  ],
  "ejemplo": {
   "id": "orilla",
@@ -224,7 +314,16 @@
   "aves": 2,
   "semilla": 1,
   "volcanes_fondo": 3,
-  "volcanes_lado": "centro"
+  "volcanes_lado": "centro",
+  "oleaje": 0.5,
+  "lanchas_amarradas": 3,
+  "lanchas_escala": 1.4,
+  "cayucos_orilla": 2,
+  "en_muelle": 4,
+  "personajes": true,
+  "tul_tramo": 0.3,
+  "tul_lado": "der",
+  "volcanes_detalle": 1
  },
  "nivel": "escenario",
  "contiene": [
@@ -241,18 +340,26 @@
   "casas de adobe encalado con teja y ventanas con reja junto al camino, con su adoquín",
   "ranchos de caña y adobe con techo de paja entre cafetales, con humo de fogón",
   "tres volcanes genéricos al fondo, tierra adentro",
-  "con volcanes_fondo: el lago hasta la otra orilla y de 1 a 3 conos genéricos al otro lado del agua (verde oscuro abajo, gris arriba, barrancas, bosque en la falda), quietos",
+  "con volcanes_fondo: el lago hasta la otra orilla y de 1 a 3 estratovolcanes genéricos al otro lado del agua, distintos entre sí (cumbre corrida, flanco largo, cráter, barrancos que serpentean, cumbre de roca desnuda, banda de bosque y falda de parcelas de cultivo con quebradas arboladas), quietos; con ellos, los tres de tierra adentro también llevan ese relieve; con volcanes_detalle 0, los conos lisos de antes",
   "gente: vendedoras con su bulto y su petate de cebolla, ajo y fruta en la playa, cargadores con mecapal en grupo por el camino, quien corta tul, paseantes y un huésped",
   "un camión-bus, un carro y un camión genéricos por el camino",
   "aves zambullidoras junto al tul",
   "de noche: ventanas, farol del muelle, faroles del camino (hoy) y luces de las lanchas",
-  "con dispersion: casas de campo y casas del camino sueltas y desiguales en vez de fila (lotificación)"
+  "con dispersion: casas de campo y casas del camino sueltas y desiguales en vez de fila (lotificación)",
+  "con oleaje (o la fase «oleaje»): olas cortas que corren hacia la orilla con crestas blancas en parches, rayas de viento y ráfagas oscuras sobre el agua, espuma en la línea del agua; lanchas y cayucos que suben, cabecean y se ladean (el remero con su cayuco); el tul y las copas doblados hacia la tierra",
+  "con lanchas_amarradas: lanchas de pasajeros genéricas atadas a los dos costados del muelle (casco claro, toldo oscuro, motor levantado, amarras al muelle, el lanchero a popa) que se mecen y cabecean suave",
+  "con cayucos_orilla: cayucos quietos con su remero en el agua baja junto al pie del muelle",
+  "con en_muelle: gente en el muelle (personajes): quien señala hacia las lanchas, quien va y viene, dos que platican",
+  "con tul_tramo / tul_lado: el tul en un solo tramo de la orilla (un manchón junto al muelle o a un lado), con sus manojos secándose en esa playa",
+  "el agua como piso: kayaks y cayucos puestos en el lago flotan; lugares frente al muelle (frente-muelle, muelle-izq, muelle-der, agua-primer-plano) para la toma desde el agua"
  ],
- "animado": "las lanchas cruzan con su estela y las amarradas se mecen, los cayucos avanzan con su remo, la gente camina por el camino (los cargadores en grupo con su carga) y las vendedoras por la playa, los vehículos pasan, el agua destella, el humo sube de los ranchos y las aves se zambullen y salen",
+ "animado": "las lanchas cruzan con su estela y las amarradas se mecen, los cayucos avanzan con su remo, la gente camina por el camino (los cargadores en grupo con su carga) y las vendedoras por la playa, los vehículos pasan, el agua destella, el humo sube de los ranchos y las aves se zambullen y salen; con oleaje, las olas corren hacia la playa y rompen en espuma, las lanchas y los cayucos cabecean con la ola de debajo y el tul y las copas se doblan con ráfagas (en oleaje 0, nada de eso se mueve); las lanchas amarradas se mecen y cabecean suave contra sus amarras y suben con la ola, los cayucos de la orilla se mecen, en el muelle uno va y viene, otro señala hacia las lanchas y dos platican",
  "gente": true,
  "poses": [
   "de_pie",
-  "caminar"
+  "caminar",
+  "gesticular",
+  "hablar"
  ],
  "distancia_m": [
   30,
@@ -266,10 +373,40 @@
  "camara_prueba": {
   "mira": [
    0,
-   120
+   40
   ],
-  "azimut": 0,
-  "elevacion": 7,
-  "dist": 320
- }
+  "azimut": 25,
+  "elevacion": 12,
+  "dist": 210
+ },
+ "fases": [
+  "oleaje"
+ ],
+ "publica": [
+  "orilla",
+  "muelle",
+  "playa",
+  "agua-cerca",
+  "agua-lejos",
+  "tular",
+  "tul-N",
+  "camino",
+  "pueblo",
+  "huertos",
+  "agua-abierta",
+  "linea-agua",
+  "hotel",
+  "casas",
+  "otra-orilla",
+  "volcanes",
+  "amarradas",
+  "cayucos-orilla",
+  "frente-muelle",
+  "muelle-izq",
+  "muelle-der",
+  "agua-primer-plano"
+ ],
+ "kits": [
+  "gente"
+ ]
 }

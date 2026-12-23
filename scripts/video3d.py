@@ -113,6 +113,7 @@ import numeros_es as NE  # noqa: E402
 import video3d_modos as MODOS_3D  # noqa: E402
 import verificacion as VM  # noqa: E402
 import video as VD  # noqa: E402
+import hashtags as HT  # noqa: E402
 import maqueta3d as M3  # noqa: E402  (el catálogo del vocabulario: maqueta3d.py catalogo)
 import video3d_probar as PR  # noqa: E402  (m586: encuadre, guion --check --breve, probar, cierres, aplicar --lote)
 import video3d_ver as VER  # noqa: E402  (m591: lo que el usuario ve antes de la voz: hojas, C3D20 y la previa)
@@ -164,7 +165,7 @@ OFICIO_DESDE = "2026-12-02"
 # video3d.json y nadie lo sube solo. Subir OFICIO_MAX ya no arrastra a los entregados del nivel anterior (los 23 de oficio 2).
 # Un TRABAJO sin la clave (los de antes del 2026-12-10) toma el nivel de su fecha. Todo cambio NUEVO de imagen o de audio va
 # detrás de `oficio >= 3`.
-OFICIOS_DESDE = {2: OFICIO_DESDE, 3: "2026-12-10", 4: "2026-12-12", 5: "2026-12-13"}   # 4: el estándar de lo 3D (referencias/diseno/estandar3d.md) · 5: el mapa de /relieve sin ruido (pieza mapadato)
+OFICIOS_DESDE = {2: OFICIO_DESDE, 3: "2026-12-10", 4: "2026-12-12", 5: "2026-12-13", 6: "2026-12-16"}   # 4: el estándar de lo 3D (referencias/diseno/estandar3d.md) · 5: el mapa de /relieve sin ruido (pieza mapadato) · 6: lo marcado antes de pintar va a color (mapadato)
 # LA VOZ REAL NO SORPRENDE (2026-12-10; la clase «pasó guion --check y falló con la voz real»: m641 m661 m683 m700 m746 m750
 # m765 m768 m806 m815; en 17 videos el primer `tiempos` de `producir` salió con código 1). En los TRABAJOS preparados desde
 # VOZ_DESDE: (1) el tiempo estimado va al ritmo medido de la voz (RITMO_3D); (2) una cifra sale de pantalla cuando entra la
@@ -889,6 +890,14 @@ def revisar_vida(g, MUNDOS, st):
                 cosas.add(("objeto", pz.get("objeto")))
             else:
                 cosas.add(("pieza", pz.get("tipo")))
+                # lo que la pieza dibuja dentro y su ficha declara en `detalle` ({parámetro: nombre}), si va encendido
+                # (2026-12-11, tortugas: el corte del nido sin casa de relleno cuenta su sol, sensor, capas y escala)
+                fi = M3.ficha(pz.get("tipo")) or {}
+                params = fi.get("parametros") or {}
+                for par, nombre in (fi.get("detalle") or {}).items():
+                    defecto = (params.get(par) or {}).get("defecto") if isinstance(params, dict) else None
+                    if pz.get(par, defecto):
+                        cosas.add(("detalle", nombre))
                 for campo in ("objeto", "tipos"):
                     v = pz.get(campo)
                     for t in ([v] if isinstance(v, str) else v if isinstance(v, list) else []):
@@ -1135,6 +1144,7 @@ def revisar_caption(g, st=None):
                           % (k, VD.PROMESA_PROHIBIDA.search(v).group(0)))
         if re.search(r"\ben suma\b", v, re.I):
             fallas.append("V5 caption.%s: «en suma» está prohibido" % k)
+    fallas += HT.revisar_captions(cap)   # V5h (usuario, 2026-12-13): los hashtags van al final
     return fallas
 
 
@@ -2315,6 +2325,8 @@ def construir(trabajo, g, loc, real, solo_escenas=None, ritmo=1.0):
             t_velo = max(cierre_x["off"], min(t_velo, total - VELO_ANTES_S))
         capa["cierre"] = {"t": cuadro(t_velo), "frase": ce.get("final", ""),
                           "redes": [{"nombre": r["nombre"], "handle": r["handle"]} for r in VD.REDES]}
+        if isinstance(ce.get("velo"), (int, float)):   # 2026-12-15: el velo propio del cierre (0.4–0.9), para que lo encendido se vea
+            capa["cierre"]["velo"] = float(ce["velo"])
         if serie_de(st) and serie_de(st)["parte"] > 1:   # S3D4 (como SE9 de /serie)
             capa["cierre"]["nota"] = "Empieza por la Parte 1 · fijada en mi perfil"
     capa_serie(capa, g, st, tl, total, eventos, marcas)
@@ -3176,6 +3188,12 @@ def cmd_digesto(a):
             for lado in ("arriba", "abajo"):
                 hs = [h for h in R.values() if h["razon"] == lado]
                 print("- %s: %s" % (lado, "; ".join("`%s` %s%s" % (h["id"], h.get("texto", ""), " (atribuir: %s)" % ", ".join(h.get("actores") or []) if h.get("estado") == "una_fuente" else "") for h in hs) or "NINGUNA (falta investigarlas)"))
+            mp = MODOS_3D.principal(F) if F else None
+            if mp and str(st.get("fecha") or "") >= MODOS_3D.LISTA_DESDE:   # RL8–RL9 (usuario, 2026-12-16)
+                print("\n## La lista para cada caption (RL8: en TODOS, antes de los hashtags, con una línea que diga qué mide, la fuente y el año)\n")
+                print("```\n%s\n```" % "\n".join(MODOS_3D.lista_caption(mp)))
+                print("\n## Una escena de cerca (RL9, aviso): si una razón o una situación se puede mostrar en 3D (la aldea sin red, el instituto "
+                      "en la cabecera), un tramo `esquema` o `ciudad` de 2–4 escenas la ejemplifica; luego se vuelve al mapa")
     bloqueadas = familias_recientes(st)
     if hechos and (not P or P["hechos"]):
         print("\n## Videos 3D ya hechos (rota la familia del gancho; el estilo se elige por la idea visual, no por costumbre)\n")
@@ -3494,13 +3512,15 @@ def luz_del_cierre(maqueta, formato="9:16"):
     R = M3.resolver(sub, formato, [])
     of = M3.oficio(maqueta)
     W = CT.Mundo(M3, R, M3.capa_de(R["estilo"], of), of)
+    if isinstance(ci.get("velo"), (int, float)):   # 2026-12-15: el velo propio del cierre manda sobre el del estilo
+        W.velo = min(M3.VELO_CIERRE[1], max(M3.VELO_CIERRE[0], float(ci["velo"])))
     Z, dur = R["zona"], float(maqueta.get("duracion_s") or 0)
     con, sin, n = [], [], 8
     for j in range(n):
         for c, _, px, py in W.bajo(dur - info["off"] - 0.05, (0.0, Z["H"] * j / float(n), float(Z["W"]), Z["H"] * (j + 1) / float(n))):
             sin.append(CT.lum(c))
             con.append(CT.lum(W.con_capa(c, px, py, dur, float(ci["t"]))))
-    return sum(con) / len(con), sum(sin) / len(sin), R["estilo"], Z["velo"]
+    return sum(con) / len(con), sum(sin) / len(sin), R["estilo"], W.velo
 
 
 def pistas_cierre(maqueta):
@@ -3696,7 +3716,8 @@ def cmd_ganchos(a):
             g.pop("mundo")
         f, _, loc = revisar_guion(g, dict(st, duracion_s=0), trabajo)
         f = [x for x in f if not x.startswith(("C3D1 %d escenas" % 2, "C3D9", "C3D7", "V5 ", "V19",
-                                               "NX3", "NX7", "NX8", "NX9", "S3D3 ", "S3D8 la parte 1 lleva UNA"))]   # el caption, la palabra clave, la duración, el corte, la plantilla, la invitación y el temario son del guion entero
+                                               "NX3", "NX7", "NX8", "NX9", "S3D3 ", "S3D8 la parte 1 lleva UNA",
+                                               "RL5 ", "RL6 ", "RL7 ", "RL8 "))]   # el caption, la palabra clave, la duración, el corte, la plantilla, la invitación, el temario, los extremos de /relieve con sus razones (RL5–RL7) y su lista en el caption (RL8) son del guion entero
         for x in f:
             fallas.append("%s · %s" % (c["id"], x))
         if (a.cuadros or a.clips) and not f and isinstance(loc, dict):
@@ -4895,6 +4916,40 @@ def aplicar_invitacion(a, trabajo, ruta, original, g):
     return 0
 
 
+def aplicar_velo(a, trabajo, ruta, original, g):
+    """2026-12-15 · cierre con luz: el velo propio del cierre (`velo` en la escena de cierre, 0.4–0.9) con --elemento velo
+    --set valor=0.45 (--quitar valor vuelve al del estilo). No toca la voz: rastro en guion.ajustes; corre guion --check
+    (C3D10 lo mide con ese velo) y lo deshace si falla."""
+    import maqueta3d as M3_
+    cierre = next((e for e in reversed(escenas_de(g)) if e.get("tipo") == "cierre"), None)
+    if cierre is None:
+        return falla("este guion no tiene escena de cierre")
+    antes = {"velo": cierre.get("velo")}
+    if a.quitar:
+        cierre.pop("velo", None)
+    else:
+        cam = dict(par.partition("=")[::2] for par in a.set or [])
+        try:
+            v = float(cam.get("valor", ""))
+        except ValueError:
+            return falla("--elemento velo va con --set valor=0.45 (de %.2f a %.2f) o --quitar valor" % M3_.VELO_CIERRE)
+        if set(cam) != {"valor"} or not M3_.VELO_CIERRE[0] <= v <= M3_.VELO_CIERRE[1]:
+            return falla("--elemento velo va con --set valor=0.45 (de %.2f a %.2f) o --quitar valor" % M3_.VELO_CIERRE)
+        cierre["velo"] = v
+    g.setdefault("ajustes", []).append({"fecha": datetime.date.today().isoformat(), "escena": cierre.get("n"), "elemento": "velo",
+                                        "antes": antes, "cambios": {"velo": cierre.get("velo")}, "quita": ["velo"] if a.quitar else [], "por": a.por or ""})
+    escribir(ruta, g)
+    paso, fallas = gates_aplicar([["guion", trabajo, "--check"]], False)
+    if paso:
+        print("\n".join(fallas)[:3000])
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(original)
+        subprocess.run([sys.executable, os.path.abspath(__file__), "guion", trabajo, "--check"], cwd=RAIZ, capture_output=True, env=dict(os.environ, V3D_SIN_MARGEN="1"))
+        return falla("`guion --check` falla con ese velo: deshecho (guion.json como estaba)")
+    print("ajuste aplicado · velo del cierre (escena %s) = %s · guion --check ok · la voz no cambia: `producir --desde render`" % (cierre.get("n"), cierre.get("velo", "el del estilo")))
+    return 0
+
+
 def aplicar_borrar(a, trabajo, ruta, original, g):
     """m559: quita un elemento ENTERO de una escena (la marca que sobra), el espejo de --agregar: --escena N --elemento
     CLASE:I --borrar. Rastro en guion.ajustes (`antes` guarda el elemento, `borrado: true`) y los mismos gates; si fallan,
@@ -5012,6 +5067,8 @@ def _aplicar(a):
         return aplicar_caption(a, trabajo, ruta, original, g)
     if getattr(a, "elemento", None) == "invitacion":
         return aplicar_invitacion(a, trabajo, ruta, original, g)
+    if a.elemento == "velo":
+        return aplicar_velo(a, trabajo, ruta, original, g)
     if a.elemento.split(".")[0] in ("mundo", "mundos"):
         return aplicar_pieza(a, trabajo, ruta, original, g)
     if a.elemento == "portada_encuadre":
@@ -5281,7 +5338,7 @@ def main():
     s = sub.add_parser("aplicar", help="ajusta un elemento visual de una escena (no la voz) y vuelve a correr los gates")
     s.add_argument("trabajo")
     s.add_argument("--escena", type=int, help="la escena del elemento (no va con portada_t)")
-    s.add_argument("--elemento", help="CLASE:I (camara:1, marcas:0, cifras:0, eventos:2, anotaciones:0), titular, portada_t (m415: --set valor=S), caption (m467: --set tiktok=\"…\"), invitacion (m808: --set texto=\"…\", la del cierre de una parte de serie) "
+    s.add_argument("--elemento", help="CLASE:I (camara:1, marcas:0, cifras:0, eventos:2, anotaciones:0), titular, portada_t (m415: --set valor=S), caption (m467: --set tiktok=\"…\"), invitacion (m808: --set texto=\"…\", la del cierre de una parte de serie), velo (--set valor=0.45: el velo propio del cierre, 0.4–0.9) "
                    "o una pieza de un mundo: mundos.<mundo>.<pieza> (m676: --set clave=valor cambia sus parámetros; también vale como `elemento` dentro de --lote)")
     s.add_argument("--agregar", metavar="CLASE", help="m514: crea un elemento nuevo de esa clase en la escena (marcas, cifras, anotaciones, eventos, camara) con los --set; `pieza` con --elemento mundos.<mundo>.<id>: una pieza nueva del mundo (--set tipo=…)")
     s.add_argument("--borrar", action="store_true", help="m559: quita el elemento entero (--escena N --elemento CLASE:I), con rastro y los mismos gates")

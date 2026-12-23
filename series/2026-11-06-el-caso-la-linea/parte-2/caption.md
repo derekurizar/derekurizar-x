@@ -7,15 +7,17 @@ Un solo video para las cuatro apps: **video.mp4** (9:16). Para el feed de Facebo
 ## TikTok
 ```
 Serie · Parte 2 de 7: Cómo cobraba la red
-Un número de teléfono, una «cola» con tarifario y cuentas por semana: así cobraba La Línea en las aduanas de Guatemala. #Guatemala #LaLínea #historia
+Un número de teléfono, una «cola» con tarifario y cuentas por semana: así cobraba La Línea en las aduanas de Guatemala.
 ¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.
+#Guatemala #LaLínea #historia
 ```
 
 ## Instagram Reels (y feed con video_4x5.mp4)
 ```
 Serie · Parte 2 de 7: Cómo cobraba la red
-Cómo La Línea negociaba impuestos por teléfono y cobraba una «cola» por dejar pasar contenedores sin control. #Guatemala #LaLínea
+Cómo La Línea negociaba impuestos por teléfono y cobraba una «cola» por dejar pasar contenedores sin control.
 ¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.
+#Guatemala #LaLínea
 ```
 
 ## Facebook Reels (y feed con video_4x5.mp4)

@@ -65,6 +65,8 @@
   const MAR = (M.marcas || []).map((o, i) => { const el = document.querySelector('#marca-' + i + ' .pin'); return { o, el, card: el.querySelector('.card') }; });
   const seg = document.querySelector('#seguir .vseguir'), segBt = seg && seg.querySelector('.bt'), segCam = seg && seg.querySelector('.cam');
   const velo = document.querySelector('#velo .velo'), cie = $('cierre');
+  // 2026-12-15: el pie de fuente se va cuando entra «Sígueme en» (el mensaje fijo del anuncio caía encima del pie de tres líneas)
+  const PIES = cie ? [...document.querySelectorAll('#pie')] : [];
   const FRASE = cie ? [...cie.querySelectorAll('.frase span')] : [], sigue = cie && cie.querySelector('.sigue'), cieBt = cie && cie.querySelector('.bt');
   // ANOTACIONES (pulso, medida, etiqueta, reloj…): la capa 2D atada al 3D. Cada tipo es un módulo de
   // video/maqueta/anotaciones/<tipo>.js (MAQ.ANOTACIONES, ficha en el catálogo) que dibuja en la capa SVG (#anot svg) o en la
@@ -227,9 +229,10 @@
       const cam = u > 0.5 && u < 0.8 ? Math.sin((u - 0.5) / 0.3 * Math.PI * 4) * 14 * (1 - (u - 0.5) / 0.3) : 0; segCam.style.transform = 'rotate(' + cam.toFixed(2) + 'deg)'; }
     // cierre: velo, la frase palabra a palabra y «Sígueme en»
     if (cie) { const o = C.cierre;
-      velo.style.opacity = (clamp((T - o.t) / 0.6) * VELO).toFixed(3);
+      velo.style.opacity = (clamp((T - o.t) / 0.6) * (o.velo != null ? o.velo : VELO)).toFixed(3);   // 2026-12-15: `cierre.velo` del guion manda sobre el del estilo
       FRASE.forEach((s, i) => { const ya = T >= o.palabras[i].start; if (s.classList.contains('ya') !== ya) s.classList.toggle('ya', ya); });
       const e = eo((T - o.t_redes) / 0.45);
+      PIES.forEach(p => { p.style.opacity = (1 - e).toFixed(3); });
       sigue.style.opacity = e.toFixed(3); sigue.style.transform = 'translateY(' + ((1 - e) * 22).toFixed(2) + 'px)';
       const hecho = T >= o.t_redes + 1.0; if (cieBt.classList.contains('hecho') !== hecho) cieBt.classList.toggle('hecho', hecho); }
   };

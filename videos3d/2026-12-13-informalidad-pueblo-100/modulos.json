@@ -1,0 +1,189 @@
+{
+ "version": 2,
+ "fecha": "2026-12-14T08:30:56",
+ "momento": "entrega",
+ "nucleo": {
+  "video/maqueta/motor.js": "305a1fcf727254bbfcca8d600c102898e86864b2",
+  "video/maqueta/capa.js": "88ebedcb524d7b469822678c3f7f4178dac5e676"
+ },
+ "tipos": {
+  "actor": {
+   "video/maqueta/piezas/actor.js": "bb444606a3e86016be8a4eb30e128d748c5a980f",
+   "video/maqueta/piezas/actor.json": "2dc7dcdbb4a7408db9757a0847f130b774bf4bcb",
+   "scripts/maqueta_tipos/actor.py": "0e01f6d1f742340e561156239b9df3f495bfe534"
+  },
+  "ambiente": {
+   "video/maqueta/piezas/ambiente.js": "393c5fe3f4b7c9c3d7e896e6c7657c691f7bfe87",
+   "video/maqueta/piezas/ambiente.json": "672d292ec7ba1518773b62f2cab0de645b94fb68",
+   "scripts/maqueta_tipos/ambiente.py": "801244ff665fa50a4f4f2d76662e95454bbd42e6"
+  },
+  "anciana": {
+   "video/maqueta/objetos/anciana.js": "1b2c771c53c12e08febbbb3a4d2a46c2e153bc71",
+   "video/maqueta/objetos/anciana.json": "ffabc8d80e67ac458077123702739abc483a49f4",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/figura.js": "b8498128efc9e46f254d4b6356f781484b8bffbd"
+  },
+  "anciano": {
+   "video/maqueta/objetos/anciano.js": "cd34a8ccf2159d9ba26250953acb432a6bd8745f",
+   "video/maqueta/objetos/anciano.json": "8cb9ce8ab1a621bd724b8dc7198206aaa628d912",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/figura.js": "b8498128efc9e46f254d4b6356f781484b8bffbd"
+  },
+  "bicicleta": {
+   "video/maqueta/objetos/bicicleta.js": "ede1bd68163588fc75bda16f34ac079e8ab7fa0d",
+   "video/maqueta/objetos/bicicleta.json": "bac72ce2a48c54fba9ceef8a0eda0d1f9308241b"
+  },
+  "bus": {
+   "video/maqueta/objetos/bus.js": "3f702dd462cdcc81de430c3cad73391be15cbbab",
+   "video/maqueta/objetos/bus.json": "b3568c39783794f9de8e491aa49414551cd3acab"
+  },
+  "campesina": {
+   "video/maqueta/objetos/campesina.js": "20f33c1cb8de0eeb8cc7ef7a8b47bc73c3b53a0b",
+   "video/maqueta/objetos/campesina.json": "967ba0056568456142354235ef78c4bf41708767",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/figura.js": "b8498128efc9e46f254d4b6356f781484b8bffbd"
+  },
+  "campesino": {
+   "video/maqueta/objetos/campesino.js": "8adb29e1b9ed3a3425355acd756bd62f5e79e5a5",
+   "video/maqueta/objetos/campesino.json": "7746676e512734ca3f3f1f1783189a164324b75d",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/figura.js": "b8498128efc9e46f254d4b6356f781484b8bffbd"
+  },
+  "carro": {
+   "video/maqueta/objetos/carro.js": "e6fd84ff7a4f28f9266744ed40dffd5977da843b",
+   "video/maqueta/objetos/carro.json": "82c524844dcfd083bef241c0ebae46b7945b7698"
+  },
+  "casa": {
+   "video/maqueta/objetos/casa.js": "490e762f8b2e164f7a5a1b2be236c90f10445fb0",
+   "video/maqueta/objetos/casa.json": "03d6dd6eb7d04fe3a90a5257cb450b58bb6d3fc1"
+  },
+  "comerciante": {
+   "video/maqueta/objetos/comerciante.js": "753fe9a04d3c764cef72ddda6fbeb3c15b122124",
+   "video/maqueta/objetos/comerciante.json": "567f084e59b60137ff1ed86181b80d3bc3630183",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/figura.js": "b8498128efc9e46f254d4b6356f781484b8bffbd"
+  },
+  "entrar": {
+   "video/maqueta/eventos/entrar.js": "d8f7d279c18b69999f2da93d0c430599e1c5582a",
+   "video/maqueta/eventos/entrar.json": "b5c4ed1ffe56bacfa4f2ff8f7da74c45628da4ae",
+   "video/maqueta/kits/animar.js": "6581451db254ac6a5216a27de7344a15eaef16e2",
+   "scripts/maqueta_tipos/entrar.py": "e9f11478bdf7b395f4536cf5a945d3e790b86689"
+  },
+  "esquema": {
+   "video/maqueta/mundos/esquema.js": "8ae6f20853c0f1f4a7c3b3e6d8f0c7074b8822ec",
+   "video/maqueta/mundos/esquema.json": "34fb2b376e374c75ac84a007d7947cfb429023b5",
+   "scripts/maqueta_tipos/esquema.py": "b191d4a386a54e4f49ac2e1f60313e012f228864"
+  },
+  "gallina": {
+   "video/maqueta/objetos/gallina.js": "7c0bd90e761eb7eceb8eac6d14a98c3cc7fa857a",
+   "video/maqueta/objetos/gallina.json": "7f56db4d7fcf9e2203f3aef032353a306dc51d57",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/fauna.js": "f488a8d400d0533ab81503d90fee2ad5eddcdbc5"
+  },
+  "gente": {
+   "video/maqueta/eventos/gente.js": "70d2e12b7c284d6792829f6426ad722def6b6493",
+   "video/maqueta/eventos/gente.json": "20b29971d19449ffddc769ea20d88875a3e2c8ba",
+   "scripts/maqueta_tipos/gente.py": "5c6b959b5fc22345d282f8942f47e19c89720edf"
+  },
+  "joven_urbano": {
+   "video/maqueta/objetos/joven_urbano.js": "bbc15f381c30d7b2ca5a980d527bd485b4bf9f29",
+   "video/maqueta/objetos/joven_urbano.json": "3e6f694d1dae8d228e61588644d9f256acccd66c",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/figura.js": "b8498128efc9e46f254d4b6356f781484b8bffbd"
+  },
+  "milpa": {
+   "video/maqueta/objetos/milpa.js": "2aaf926de058eb8ddfe2c0201270feb160062a9c",
+   "video/maqueta/objetos/milpa.json": "7dba3ba9bfe5d76e133671302ea08a4388db7036"
+  },
+  "moto": {
+   "video/maqueta/objetos/moto.js": "f9c222cbc006329b72a0596e8588885191e31607",
+   "video/maqueta/objetos/moto.json": "142f35f1c77e512a06795a0e011eaae1d7b12d9f"
+  },
+  "partes": {
+   "video/maqueta/anotaciones/partes.js": "345ad092c00312b3fc862bf4abe41eda0893a6db",
+   "video/maqueta/anotaciones/partes.json": "85204b0c0661de90729c54480a8c5173279bdc39",
+   "scripts/maqueta_tipos/partes.py": "a9956964cccd398b432683716383c1729ae51490"
+  },
+  "perro": {
+   "video/maqueta/objetos/perro.js": "5bdc3d29a2375ecbe1885b7b7861be34f858cbb5",
+   "video/maqueta/objetos/perro.json": "9d11ca76efc3c0dd10503c1c66ee9363568e7ade",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/fauna.js": "f488a8d400d0533ab81503d90fee2ad5eddcdbc5"
+  },
+  "persona": {
+   "video/maqueta/objetos/persona.js": "d7dfbaa76c0e040b2c896da76bbf7c28a85b4306",
+   "video/maqueta/objetos/persona.json": "a491f914a0559fe8ddbd297edeb959ef54f5b1bd"
+  },
+  "pueblo": {
+   "video/maqueta/piezas/pueblo.js": "8e8f2fe1b3353b42317dee0bf480176336cff148",
+   "video/maqueta/piezas/pueblo.json": "c74ef327dd1af22e4768236e920249084e74fae1",
+   "video/maqueta/kits/gente.js": "06ce3dc7540a06c448067b96c323a0a69c531ea6",
+   "scripts/maqueta_tipos/pueblo.py": "42921bc9c7af868669968f1ad1c0411ca0ef7ab2"
+  },
+  "triciclo": {
+   "video/maqueta/objetos/triciclo.js": "5f10421b4115fdc89b3f86a761ae15adf05690b3",
+   "video/maqueta/objetos/triciclo.json": "37d8f1493248f0412438ab4515566e5e5c10abc7"
+  },
+  "vaca": {
+   "video/maqueta/objetos/vaca.js": "a14dffb3662627409e2096de700547f7c4d48d59",
+   "video/maqueta/objetos/vaca.json": "806079a29138137609aa95418c82a791ca5b833c",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/fauna.js": "f488a8d400d0533ab81503d90fee2ad5eddcdbc5"
+  },
+  "vecina_urbana": {
+   "video/maqueta/objetos/vecina_urbana.js": "2e127e81bfc52b4e4f2988f038a51551cb978f7c",
+   "video/maqueta/objetos/vecina_urbana.json": "a28d8a83860b4409a8b4419f655358efeb865eca",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/figura.js": "b8498128efc9e46f254d4b6356f781484b8bffbd"
+  },
+  "vecino_urbano": {
+   "video/maqueta/objetos/vecino_urbano.js": "8d84fa737065d191178c9ee8656d988fdda8e1f9",
+   "video/maqueta/objetos/vecino_urbano.json": "aaa040429a2969a23f0fb9b02f89a034d6e0ca62",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/figura.js": "b8498128efc9e46f254d4b6356f781484b8bffbd"
+  },
+  "vendedor_ambulante": {
+   "video/maqueta/objetos/vendedor_ambulante.js": "76604401e10f1133972928a3ca28109b64e1d2e9",
+   "video/maqueta/objetos/vendedor_ambulante.json": "a1bfe498ccb2d22ac23975110e9debb07898534a",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/figura.js": "b8498128efc9e46f254d4b6356f781484b8bffbd"
+  },
+  "vendedora_mercado": {
+   "video/maqueta/objetos/vendedora_mercado.js": "b38b9e5fd4f546cc6964562b852199367c96d5b3",
+   "video/maqueta/objetos/vendedora_mercado.json": "7938f2653a3e66a56b71ace8afc422d8000762f5",
+   "video/maqueta/kits/forma.js": "65f58ab0e7bb0c0221db0ca1e812134afc993a8f",
+   "video/maqueta/kits/tela.js": "d3858af64a5e78cb1318d500f8e70f9152763ae4",
+   "video/maqueta/kits/figura.js": "b8498128efc9e46f254d4b6356f781484b8bffbd"
+  }
+ },
+ "comunes": {
+  "design/sets3d/estilos.json": "b14ec5f1c3551168a10f66f9c6fc563f2990e44a",
+  "video/maqueta/capa.css": "c5f403e317eda7b233e147d8000e31862e224532",
+  "video/maqueta/plantilla.html": "ba914cf33cd64b4621ff26b1f61001255867b5c8",
+  "video/maqueta/placa.js": "b778438857d1e592415079876f697a2a3ba6d15e",
+  "scripts/mezcla.py": "139af745c51794e5067e167a0175f91530768f28",
+  "scripts/sonido3d.py": "9b8d038ed8cfa855c3ca6f7917727523dc92032f",
+  "design/sfx/catalogo.json": "883d69f4ef119ba1910cecfead4f6834e3a0f065",
+  "scripts/maqueta_tipos/__init__.py": "f881327e2d970f185056c6bd86a538e4cc4b66c6",
+  "scripts/maqueta_tipos/_arcos.py": "bfe017b5d63f1687cffdfb876417f6d26c4a6dad",
+  "scripts/maqueta_tipos/_cambio.py": "283c2299585de53155351af76a936b0257d01afd",
+  "scripts/maqueta_tipos/_luces.py": "0160de83f4ecb2c577dadadebd0331cc05da5bad",
+  "scripts/maqueta_tipos/_movimiento.py": "3bb7f1be7f2fe6a0f2987014ffead37fb8edfc13",
+  "scripts/maqueta_tipos/_mundo.py": "e00e0bbb416a997d266a23996ac486de02c2d660",
+  "scripts/maqueta_tipos/_relieve.py": "5ffc38dea613a4bbdc693847216cd1d7914d5fc7",
+  "scripts/maqueta_tipos/_tablero.py": "222e5bc03793e3a6e2f10b9d3e47fbcd8c5f8706",
+  "scripts/maqueta_tipos/_visible.py": "c70456cadd4303dc2f25e26cbf0dcbc56ac7153e"
+ }
+}

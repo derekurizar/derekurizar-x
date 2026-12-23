@@ -1,0 +1,241 @@
+{
+ "tipo": "campamentovolcan",
+ "clase": "pieza",
+ "cuando": "ladera alta de volcán dormido con campamento informal (cabañas, fogata, sendero, guías); con cumbre_cerca o cono_alto, el volcán detrás",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del campamento (un lugar del mundo, o [x, y] en metros en un esquema). La ladera sube hacia `rumbo`: suave en el campamento y más empinada detrás; la cumbre queda ≈ 245 m ladera arriba y ≈ 185 m más alta; la pieza mide 410 m ladera arriba (110 abajo del campamento) y 320 m de ancho, y se levanta 60 m sobre el suelo del mundo en el campamento"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde sube la ladera (grados; 0 = este, 90 = norte); la barranca queda a la derecha de quien sube. Las cabañas forman un grupo propio ladera arriba y a la izquierda de la fogata: su centro es el lugar <id>.refugios (la gente de la fogata queda fuera de ese foco). Para leer la pendiente detrás del campamento: mira = <id>.refugios o <id>.campamento, azimut = rumbo − 90 − 20…30, elevación 25–32°, dist_m 45–80 (el abanico ladera abajo no lleva pinos, nada tapa el primer plano); con la cumbre en cuadro: mira = <id>.ladera, elevación 10–20°, dist_m 120–200; las cabañas de cerca, con sus enseres y la gente en la puerta: mira = <id>.refugios, azimut = rumbo − 90 − 15…25, elevación 12–18°, dist_m 25–35 (con separacion 0.6 entran las cinco)"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas de referencia: cabaña de ≈ 3.5 × 2.7 m y 2.3 m al frente, tienda de ≈ 2.2 × 1.6 m, gente de 1.75 m); ninguna es una medida verificada"
+  },
+  "cabanas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 5,
+   "descripcion": "cuántas cabañas informales (rollizos, tablas, techo de lámina a un agua con piedras y alambre, sin cimiento visible); ilustra, no cuenta"
+  },
+  "separacion": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "qué tan juntas quedan las cabañas: 1 = repartidas como siempre (≈ 10 m entre centros); 0.55–0.7 = un grupo denso alrededor de su patio (≈ 6–7 m entre centros), que se lee como un campamento y no como casas sueltas en la pradera. Ilustra, no es una distancia verificada"
+  },
+  "tiendas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "cuántas tiendas de campaña de domo, de colores de la paleta (decoración: no afirma que estén ahí)"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 12,
+   "descripcion": "cuántas personas, en este orden: un guía que habla junto a la fogata, dos sentados en los troncos, tres que suben el sendero detrás de un guía, una que gesticula, uno de cuclillas junto a una tienda, dos que bajan, un guía de pie junto a una cabaña, una sentada en su mochila y, desde 13, grupos lejanos en los zigzag de arriba y abajo"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente de la biblioteca de personajes (universitario/universitaria con mochila como excursionistas, joven_urbano como guía, vecina_urbana); con false, el muñeco `persona`"
+  },
+  "tamano_gente": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "agranda SOLO a la gente (excursionistas y guías) para que se lea de lejos; las cabañas y el terreno no cambian. 1 = 1.75 m; 1.2–1.4 con la cámara a 25–70 m (sigue en proporción con las puertas); 2–3 solo en planos lejanos (dist_m ≥ 120), donde la cabaña ya no da la escala. Los sentados bajan hasta su tronco o banco"
+  },
+  "enseres": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "los objetos del oficio junto a cada cabaña: un banco de tabla junto a la puerta, dos mochilas apoyadas en la pared con su colchoneta enrollada, dos bastones recostados en la esquina, una garrafa y un toldo de lona sobre dos palos que ondea con el viento; con la gente al lado (uno de cuclillas arregla las mochilas, dos platican en la puerta, uno sentado en el banco). Con false, la cabaña sola"
+  },
+  "cumbre_cerca": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "acerca el cono de la cumbre para que se lea DETRÁS del grupo de cabañas desde una cámara baja: con 1 la cima queda ≈ 135 m ladera arriba de «refugios» (algo a la derecha de quien sube) y ≈ 27 m sobre el campamento, un faldón cóncavo con su cono redondeado, escoria arriba, sin pinos entre los techos y la cima, el sendero encogido hasta ella; el lugar <id>.cumbre se mueve ahí (con 0.5 o más). Con la cámara de las cabañas (mira = <id>.refugios, azimut = rumbo − 90 − 20, elevación 15°, dist_m 34–85) la cima entra en el tercio de arriba (más cerca de 85, más abajo en el cuadro). No hay humo, ceniza ni cráter encendido. 0 = la ladera de siempre (cumbre a ≈ 245 m, fuera de ese cuadro); entre 0 y 1 las dos laderas se mezclan: usa 0 o 1. Ilustra: ni la distancia ni la altura son medidas"
+  },
+  "cono_alto": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "un volcán ALTO detrás del campamento, no una loma: con 1 la cima queda ≈ 200 m ladera arriba de «refugios» (algo a la derecha de quien sube) y ≈ 90 m sobre el campamento (unas 3.3 veces la de cumbre_cerca), un cono de base ancha cuyos flancos se empinan hacia arriba (≈ 20° a media ladera, ≈ 30° bajo la cima), cima redondeada de escoria y piedra, pinos solo abajo, el sendero en zigzag que sube por el flanco hasta la cima; el lugar <id>.cumbre se mueve ahí (con 0.5 o más) y <id>.ladera a media falda. La pieza se alarga 100 m ladera arriba (510 m en vez de 410) para que el cono baje por detrás, y las sierras del fondo bajan para no asomar junto a él. Manda sobre cumbre_cerca (con los dos, el cono es este). Para la toma abierta con la cima entera: mira = un punto ≈ 55 m ladera arriba del campamento (con rumbo 90, [-7, 55]), mira_lev_m 8, azimut = rumbo − 90, elevación 8–10°, dist_m 140–200: la cima queda en el cuarto de arriba del cuadro en 9:16 y 4:5 (más lejos, un poco más abajo). Volcán quieto: sin cráter, humo, ceniza, lava ni resplandor. 0 = la pieza de siempre; entre 0 y 1 las laderas se mezclan: usa 0 o 1. Ilustra: ni la distancia ni la altura son medidas"
+  },
+  "niebla": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.35,
+   "descripcion": "la niebla de base: el mar de nubes abajo siempre se ve tenue; con más de 0 un banco cruza el campamento a lo ancho. La fase «niebla» (evento `fase`) manda sobre este valor"
+  },
+  "viento": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.25,
+   "descripcion": "el viento de base: la lámina suelta de cada cabaña, la lona del costado y las solapas de las tiendas golpetean, el humo se inclina y la niebla corre más rápido. La fase «viento» (evento `fase`) manda sobre este valor"
+  },
+  "fogata_encendida": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "con true, la fogata con llamas, humo y su luz de noche; con false (defecto: la hora de acampar no está verificada), solo piedras, ceniza y leña"
+  },
+  "fondo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las sierras y dos conos lejanos en anillo, en bruma, más bajos que el campamento (genéricos)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el ondulado de la ladera, la curva de la barranca, dónde quedan los rellanos, pinos, zacate y rocas, tonos de tablas, láminas y tiendas"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente",
+  "particulas"
+ ],
+ "usa": [
+  "universitario",
+  "universitaria",
+  "joven_urbano",
+  "vecina_urbana",
+  "persona"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "refugios",
+  "azimut": -20,
+  "elevacion": 15,
+  "dist": 34
+ },
+ "ejemplo": {
+  "id": "campamento",
+  "tipo": "campamentovolcan",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 1,
+  "cabanas": 5,
+  "separacion": 0.6,
+  "tiendas": 0,
+  "gente": 16,
+  "personajes": true,
+  "tamano_gente": 1.3,
+  "enseres": true,
+  "niebla": 0.15,
+  "viento": 0.4,
+  "fogata_encendida": false,
+  "fondo": true,
+  "semilla": 1,
+  "cumbre_cerca": 1,
+  "cono_alto": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la ladera alta de un volcán dormido genérico: suave en el hombro del campamento y empinada detrás, con surcos someros que bajan de la cumbre en abanico, zacate y pinos dispersos en grupitos abajo, escoria y piedra suelta arriba, rocas sueltas y la cumbre redondeada sin humo ni cráter encendido",
+  "con cumbre_cerca: el cono de la cumbre cerca y detrás del grupo de cabañas (faldón cóncavo, cono redondeado de escoria, sin humo ni cráter), con el sendero que sube hasta él",
+  "con cono_alto: un volcán alto y quieto detrás del campamento que domina el cuadro (base ancha, flancos cóncavos que se empinan hacia arriba, cima redondeada de escoria y piedra, sin cráter ni humo), con el sendero en zigzag que sube por su flanco y los pinos solo en la falda",
+  "una barranca a un lado de la ladera, más honda abajo, con piedras sueltas en su fondo",
+  "el campamento en rellanos de tierra pisada: la fogata y las tiendas por un lado, el grupo de cabañas (lugar «refugios») por otro",
+  "cabañas informales genéricas: rollizos en las esquinas calzados con piedras, tablas verticales de tono desigual con sus reglas, puerta entreabierta, ventanita, techo de lámina acanalada a un agua (alguna oxidada) con piedras encima y alambres a estacas, un tambo y leña",
+  "junto a cada cabaña (enseres): un banco de tabla, mochilas apoyadas en la pared con su colchoneta enrollada y sus correas, bastones de caminata recostados en la esquina, una garrafa y un toldo de lona amarrado al alero sobre dos palos con sus vientos y estacas",
+  "una lámina suelta en cada techo y una lona en el costado que golpetean con el viento",
+  "tiendas de campaña de domo con sus varillas en cruz, puerta, vientos, estacas, una mochila en la entrada y la solapa que se mueve",
+  "la fogata pequeña: anillo de piedras, ceniza, leña y tres troncos para sentarse (encendida solo si se pide)",
+  "el sendero de tierra pisada en zigzag del pie de la ladera a la cumbre y el ramal al campamento",
+  "excursionistas con mochila y guías (personajes, agrandables con tamano_gente): hablando y sentados en la fogata, de cuclillas arreglando las mochilas, platicando en la puerta de una cabaña, sentado en su banco, de pie con su mochila y subiendo o bajando el sendero",
+  "sierras y conos lejanos en anillo, más bajos, en bruma",
+  "la niebla: un mar de nubes abajo que deriva y un banco que cruza el campamento",
+  "de noche: ventanas y puertas de las cabañas y las tiendas encendidas con su charco de luz (y la fogata si está encendida)"
+ ],
+ "animado": "la lámina suelta de cada cabaña se levanta y golpetea, la lona del costado y el toldo de cada cabaña ondean (el toldo se comba y su borde libre flamea) y las solapas de las tiendas se mueven con rachas (más con viento); los excursionistas y guías suben y bajan el sendero en zigzag con una pausa al dar la vuelta; el guía habla y otra gesticula; el mar de nubes deriva y el banco de niebla cruza el campamento (fase «niebla»); con fogata encendida, las llamas tiemblan y el humo sube y se inclina con el viento",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "hablar",
+  "gesticular",
+  "sentado",
+  "cuclillas",
+  "de_pie"
+ ],
+ "distancia_m": [
+  18,
+  260
+ ],
+ "caja_m": [
+  410,
+  320,
+  250
+ ]
+}

@@ -1,0 +1,2656 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "plano",
+  "paleta": "obsidiana",
+  "fps": 30,
+  "duracion_s": 90.7,
+  "protagonista": "fuego",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "VOLCÁN DE FUEGO · GUATEMALA",
+        "texto": "Explota cientos de veces al día",
+        "hasta": 11.8333
+      },
+      {
+        "t": 32.1667,
+        "kicker": "POR DENTRO",
+        "texto": "El Fuego y el Agua, en corte",
+        "hasta": 40.8
+      },
+      {
+        "t": 63.1667,
+        "kicker": "1541 · LA FALDA DEL AGUA",
+        "texto": "El lodo que le dio el nombre",
+        "hasta": 78.4333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "250 a 350",
+        "rotulo": "explosiones al día, en lo normal",
+        "fuente": "INSIVUMEH vía GVP (Smithsonian)",
+        "t": 1.7,
+        "hasta": 6.0333
+      },
+      {
+        "valor": "300 m",
+        "rotulo": "sube la roca encendida sobre la cumbre",
+        "fuente": "INSIVUMEH vía GVP (Smithsonian)",
+        "t": 6.0333,
+        "hasta": 9.8
+      },
+      {
+        "valor": "2002",
+        "rotulo": "en erupción continua desde",
+        "fuente": "GVP (Smithsonian)",
+        "t": 14.0667,
+        "hasta": 17.7
+      },
+      {
+        "valor": "500 °C",
+        "rotulo": "magma bajo el cráter",
+        "fuente": "INSIVUMEH",
+        "t": 20.9,
+        "hasta": 23.6
+      },
+      {
+        "valor": "14.9 km",
+        "rotulo": "entre las dos cumbres",
+        "fuente": "USGS",
+        "t": 26.2,
+        "hasta": 29.1333
+      },
+      {
+        "valor": "8 a 16 km",
+        "rotulo": "de profundidad, la cámara de magma",
+        "fuente": "Chesner y Rose",
+        "t": 37.6667,
+        "hasta": 46.0333
+      },
+      {
+        "valor": "10,000 años",
+        "rotulo": "o más desde que funcionaron sus conductos",
+        "fuente": "INSIVUMEH",
+        "t": 49.1333,
+        "hasta": 53.7667
+      },
+      {
+        "valor": "2025",
+        "rotulo": "julio · retumbos con los sismos",
+        "fuente": "INSIVUMEH",
+        "t": 54.6,
+        "hasta": 61.1333
+      },
+      {
+        "valor": "1541",
+        "rotulo": "septiembre",
+        "t": 66.3667,
+        "hasta": 75.8333
+      },
+      {
+        "valor": "más de 600",
+        "rotulo": "muertos",
+        "fuente": "USGS",
+        "t": 75.8333,
+        "hasta": 78.4333
+      },
+      {
+        "valor": "casi 100,000",
+        "rotulo": "vivían en los pueblos del Agua en 2001",
+        "fuente": "USGS",
+        "t": 79.8667,
+        "hasta": 83.3667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "El",
+        "start": 0.0,
+        "end": 0.108
+      },
+      {
+        "text": "Volcán",
+        "start": 0.162,
+        "end": 0.485
+      },
+      {
+        "text": "de",
+        "start": 0.539,
+        "end": 0.647
+      },
+      {
+        "text": "Fuego,",
+        "start": 0.701,
+        "end": 1.079
+      },
+      {
+        "text": "en",
+        "start": 1.133,
+        "end": 1.241
+      },
+      {
+        "text": "Guatemala,",
+        "start": 1.295,
+        "end": 1.888
+      },
+      {
+        "text": "explota",
+        "start": 1.942,
+        "end": 2.32
+      },
+      {
+        "text": "cientos",
+        "start": 2.374,
+        "end": 2.751
+      },
+      {
+        "text": "de",
+        "start": 2.805,
+        "end": 2.914
+      },
+      {
+        "text": "veces",
+        "start": 2.967,
+        "end": 3.237
+      },
+      {
+        "text": "al",
+        "start": 3.291,
+        "end": 3.399
+      },
+      {
+        "text": "día.",
+        "start": 3.453,
+        "end": 3.723
+      },
+      {
+        "text": "A",
+        "start": 4.384,
+        "end": 4.439
+      },
+      {
+        "text": "veces",
+        "start": 4.492,
+        "end": 4.762
+      },
+      {
+        "text": "lanza",
+        "start": 4.816,
+        "end": 5.086
+      },
+      {
+        "text": "roca",
+        "start": 5.139,
+        "end": 5.355
+      },
+      {
+        "text": "encendida",
+        "start": 5.409,
+        "end": 5.895
+      },
+      {
+        "text": "hasta",
+        "start": 5.949,
+        "end": 6.219
+      },
+      {
+        "text": "trescientos",
+        "start": 6.272,
+        "end": 6.866
+      },
+      {
+        "text": "metros",
+        "start": 6.919,
+        "end": 7.243
+      },
+      {
+        "text": "sobre",
+        "start": 7.297,
+        "end": 7.567
+      },
+      {
+        "text": "su",
+        "start": 7.62,
+        "end": 7.729
+      },
+      {
+        "text": "cumbre,",
+        "start": 7.782,
+        "end": 8.214
+      },
+      {
+        "text": "y",
+        "start": 8.475,
+        "end": 8.523
+      },
+      {
+        "text": "los",
+        "start": 8.572,
+        "end": 8.718
+      },
+      {
+        "text": "bloques",
+        "start": 8.766,
+        "end": 9.106
+      },
+      {
+        "text": "bajan",
+        "start": 9.154,
+        "end": 9.397
+      },
+      {
+        "text": "rodando",
+        "start": 9.446,
+        "end": 9.785
+      },
+      {
+        "text": "por",
+        "start": 9.834,
+        "end": 9.979
+      },
+      {
+        "text": "sus",
+        "start": 10.028,
+        "end": 10.173
+      },
+      {
+        "text": "barrancos",
+        "start": 10.222,
+        "end": 10.659
+      },
+      {
+        "text": "hasta",
+        "start": 10.707,
+        "end": 10.949
+      },
+      {
+        "text": "el",
+        "start": 10.999,
+        "end": 11.095
+      },
+      {
+        "text": "bosque.",
+        "start": 11.144,
+        "end": 11.532
+      },
+      {
+        "text": "Según",
+        "start": 12.108,
+        "end": 12.408
+      },
+      {
+        "text": "el",
+        "start": 12.468,
+        "end": 12.588
+      },
+      {
+        "text": "Smithsonian,",
+        "start": 12.648,
+        "end": 13.429
+      },
+      {
+        "text": "no",
+        "start": 13.489,
+        "end": 13.609
+      },
+      {
+        "text": "para",
+        "start": 13.669,
+        "end": 13.91
+      },
+      {
+        "text": "desde",
+        "start": 13.97,
+        "end": 14.27
+      },
+      {
+        "text": "dos",
+        "start": 14.33,
+        "end": 14.51
+      },
+      {
+        "text": "mil",
+        "start": 14.571,
+        "end": 14.751
+      },
+      {
+        "text": "dos,",
+        "start": 14.811,
+        "end": 15.111
+      },
+      {
+        "text": "y",
+        "start": 15.45,
+        "end": 15.508
+      },
+      {
+        "text": "el",
+        "start": 15.565,
+        "end": 15.68
+      },
+      {
+        "text": "viento",
+        "start": 15.738,
+        "end": 16.082
+      },
+      {
+        "text": "se",
+        "start": 16.14,
+        "end": 16.255
+      },
+      {
+        "text": "lleva",
+        "start": 16.312,
+        "end": 16.6
+      },
+      {
+        "text": "su",
+        "start": 16.657,
+        "end": 16.772
+      },
+      {
+        "text": "ceniza.",
+        "start": 16.83,
+        "end": 17.289
+      },
+      {
+        "text": "Un",
+        "start": 18.08,
+        "end": 18.195
+      },
+      {
+        "text": "sobrevuelo",
+        "start": 18.251,
+        "end": 18.822
+      },
+      {
+        "text": "con",
+        "start": 18.879,
+        "end": 19.051
+      },
+      {
+        "text": "cámara",
+        "start": 19.107,
+        "end": 19.45
+      },
+      {
+        "text": "térmica",
+        "start": 19.507,
+        "end": 19.907
+      },
+      {
+        "text": "halló",
+        "start": 19.964,
+        "end": 20.249
+      },
+      {
+        "text": "magma",
+        "start": 20.306,
+        "end": 20.592
+      },
+      {
+        "text": "a",
+        "start": 20.649,
+        "end": 20.706
+      },
+      {
+        "text": "más",
+        "start": 20.764,
+        "end": 20.935
+      },
+      {
+        "text": "de",
+        "start": 20.992,
+        "end": 21.105
+      },
+      {
+        "text": "quinientos",
+        "start": 21.163,
+        "end": 21.734
+      },
+      {
+        "text": "grados",
+        "start": 21.791,
+        "end": 22.134
+      },
+      {
+        "text": "bajo",
+        "start": 22.191,
+        "end": 22.419
+      },
+      {
+        "text": "su",
+        "start": 22.476,
+        "end": 22.59
+      },
+      {
+        "text": "cráter,",
+        "start": 22.647,
+        "end": 23.104
+      },
+      {
+        "text": "en",
+        "start": 23.161,
+        "end": 23.275
+      },
+      {
+        "text": "febrero",
+        "start": 23.333,
+        "end": 23.732
+      },
+      {
+        "text": "de",
+        "start": 23.789,
+        "end": 23.904
+      },
+      {
+        "text": "dos",
+        "start": 23.96,
+        "end": 24.132
+      },
+      {
+        "text": "mil",
+        "start": 24.189,
+        "end": 24.36
+      },
+      {
+        "text": "veinticinco.",
+        "start": 24.417,
+        "end": 25.159
+      },
+      {
+        "text": "A",
+        "start": 25.867,
+        "end": 25.922
+      },
+      {
+        "text": "catorce",
+        "start": 25.977,
+        "end": 26.362
+      },
+      {
+        "text": "punto",
+        "start": 26.418,
+        "end": 26.693
+      },
+      {
+        "text": "nueve",
+        "start": 26.749,
+        "end": 27.024
+      },
+      {
+        "text": "kilómetros,",
+        "start": 27.079,
+        "end": 27.74
+      },
+      {
+        "text": "el",
+        "start": 27.795,
+        "end": 27.905
+      },
+      {
+        "text": "Volcán",
+        "start": 27.96,
+        "end": 28.291
+      },
+      {
+        "text": "de",
+        "start": 28.346,
+        "end": 28.456
+      },
+      {
+        "text": "Agua",
+        "start": 28.511,
+        "end": 28.731
+      },
+      {
+        "text": "calla.",
+        "start": 28.787,
+        "end": 29.172
+      },
+      {
+        "text": "¿Por",
+        "start": 29.228,
+        "end": 29.393
+      },
+      {
+        "text": "qué",
+        "start": 29.894,
+        "end": 30.059
+      },
+      {
+        "text": "uno",
+        "start": 30.115,
+        "end": 30.28
+      },
+      {
+        "text": "arde",
+        "start": 30.336,
+        "end": 30.556
+      },
+      {
+        "text": "y",
+        "start": 30.611,
+        "end": 30.667
+      },
+      {
+        "text": "el",
+        "start": 30.722,
+        "end": 30.832
+      },
+      {
+        "text": "otro",
+        "start": 30.888,
+        "end": 31.109
+      },
+      {
+        "text": "no?",
+        "start": 31.163,
+        "end": 31.384
+      },
+      {
+        "text": "El",
+        "start": 32.167,
+        "end": 32.18
+      },
+      {
+        "text": "Fuego",
+        "start": 32.213,
+        "end": 32.485
+      },
+      {
+        "text": "tiene",
+        "start": 32.539,
+        "end": 32.811
+      },
+      {
+        "text": "el",
+        "start": 32.866,
+        "end": 32.974
+      },
+      {
+        "text": "conducto",
+        "start": 33.029,
+        "end": 33.464
+      },
+      {
+        "text": "abierto:",
+        "start": 33.518,
+        "end": 34.007
+      },
+      {
+        "text": "el",
+        "start": 34.555,
+        "end": 34.669
+      },
+      {
+        "text": "gas",
+        "start": 34.726,
+        "end": 34.897
+      },
+      {
+        "text": "sube",
+        "start": 34.953,
+        "end": 35.181
+      },
+      {
+        "text": "de",
+        "start": 35.238,
+        "end": 35.351
+      },
+      {
+        "text": "forma",
+        "start": 35.409,
+        "end": 35.693
+      },
+      {
+        "text": "persistente",
+        "start": 35.75,
+        "end": 36.376
+      },
+      {
+        "text": "desde",
+        "start": 36.433,
+        "end": 36.718
+      },
+      {
+        "text": "una",
+        "start": 36.775,
+        "end": 36.946
+      },
+      {
+        "text": "cámara",
+        "start": 37.002,
+        "end": 37.344
+      },
+      {
+        "text": "que",
+        "start": 37.4,
+        "end": 37.571
+      },
+      {
+        "text": "está",
+        "start": 37.629,
+        "end": 37.856
+      },
+      {
+        "text": "de",
+        "start": 37.913,
+        "end": 38.027
+      },
+      {
+        "text": "ocho",
+        "start": 38.084,
+        "end": 38.311
+      },
+      {
+        "text": "a",
+        "start": 38.369,
+        "end": 38.425
+      },
+      {
+        "text": "dieciséis",
+        "start": 38.482,
+        "end": 38.994
+      },
+      {
+        "text": "kilómetros",
+        "start": 39.051,
+        "end": 39.62
+      },
+      {
+        "text": "bajo",
+        "start": 39.678,
+        "end": 39.905
+      },
+      {
+        "text": "tierra.",
+        "start": 39.962,
+        "end": 40.418
+      },
+      {
+        "text": "Arriba",
+        "start": 41.176,
+        "end": 41.535
+      },
+      {
+        "text": "forma",
+        "start": 41.595,
+        "end": 41.895
+      },
+      {
+        "text": "un",
+        "start": 41.955,
+        "end": 42.075
+      },
+      {
+        "text": "tapón",
+        "start": 42.134,
+        "end": 42.434
+      },
+      {
+        "text": "de",
+        "start": 42.493,
+        "end": 42.613
+      },
+      {
+        "text": "roca,",
+        "start": 42.673,
+        "end": 43.032
+      },
+      {
+        "text": "y",
+        "start": 43.345,
+        "end": 43.405
+      },
+      {
+        "text": "cada",
+        "start": 43.465,
+        "end": 43.703
+      },
+      {
+        "text": "explosión",
+        "start": 43.762,
+        "end": 44.298
+      },
+      {
+        "text": "lo",
+        "start": 44.357,
+        "end": 44.477
+      },
+      {
+        "text": "rompe.",
+        "start": 44.536,
+        "end": 44.954
+      },
+      {
+        "text": "Los",
+        "start": 46.033,
+        "end": 46.193
+      },
+      {
+        "text": "conductos",
+        "start": 46.246,
+        "end": 46.726
+      },
+      {
+        "text": "del",
+        "start": 46.78,
+        "end": 46.939
+      },
+      {
+        "text": "Agua,",
+        "start": 46.992,
+        "end": 47.312
+      },
+      {
+        "text": "de",
+        "start": 47.365,
+        "end": 47.472
+      },
+      {
+        "text": "andesita,",
+        "start": 47.525,
+        "end": 48.058
+      },
+      {
+        "text": "funcionaron",
+        "start": 48.111,
+        "end": 48.698
+      },
+      {
+        "text": "hace",
+        "start": 48.751,
+        "end": 48.964
+      },
+      {
+        "text": "más",
+        "start": 49.018,
+        "end": 49.177
+      },
+      {
+        "text": "de",
+        "start": 49.231,
+        "end": 49.337
+      },
+      {
+        "text": "diez",
+        "start": 49.391,
+        "end": 49.603
+      },
+      {
+        "text": "mil",
+        "start": 49.657,
+        "end": 49.817
+      },
+      {
+        "text": "años,",
+        "start": 49.87,
+        "end": 50.19
+      },
+      {
+        "text": "y",
+        "start": 50.621,
+        "end": 50.673
+      },
+      {
+        "text": "hoy",
+        "start": 50.726,
+        "end": 50.882
+      },
+      {
+        "text": "pueden",
+        "start": 50.934,
+        "end": 51.247
+      },
+      {
+        "text": "estar",
+        "start": 51.3,
+        "end": 51.561
+      },
+      {
+        "text": "llenos",
+        "start": 51.612,
+        "end": 51.926
+      },
+      {
+        "text": "de",
+        "start": 51.978,
+        "end": 52.082
+      },
+      {
+        "text": "roca",
+        "start": 52.134,
+        "end": 52.343
+      },
+      {
+        "text": "o",
+        "start": 52.395,
+        "end": 52.447
+      },
+      {
+        "text": "tener",
+        "start": 52.5,
+        "end": 52.761
+      },
+      {
+        "text": "cavidades.",
+        "start": 52.812,
+        "end": 53.387
+      },
+      {
+        "text": "En",
+        "start": 54.137,
+        "end": 54.254
+      },
+      {
+        "text": "julio",
+        "start": 54.312,
+        "end": 54.605
+      },
+      {
+        "text": "de",
+        "start": 54.663,
+        "end": 54.78
+      },
+      {
+        "text": "dos",
+        "start": 54.839,
+        "end": 55.014
+      },
+      {
+        "text": "mil",
+        "start": 55.073,
+        "end": 55.249
+      },
+      {
+        "text": "veinticinco,",
+        "start": 55.307,
+        "end": 56.068
+      },
+      {
+        "text": "el",
+        "start": 56.126,
+        "end": 56.243
+      },
+      {
+        "text": "Agua",
+        "start": 56.301,
+        "end": 56.536
+      },
+      {
+        "text": "retumbó",
+        "start": 56.594,
+        "end": 57.003
+      },
+      {
+        "text": "con",
+        "start": 57.062,
+        "end": 57.238
+      },
+      {
+        "text": "los",
+        "start": 57.296,
+        "end": 57.471
+      },
+      {
+        "text": "sismos,",
+        "start": 57.53,
+        "end": 57.998
+      },
+      {
+        "text": "pero",
+        "start": 58.057,
+        "end": 58.29
+      },
+      {
+        "text": "no",
+        "start": 58.349,
+        "end": 58.466
+      },
+      {
+        "text": "era",
+        "start": 58.525,
+        "end": 58.7
+      },
+      {
+        "text": "magma:",
+        "start": 58.759,
+        "end": 59.169
+      },
+      {
+        "text": "era",
+        "start": 59.915,
+        "end": 60.093
+      },
+      {
+        "text": "resonancia",
+        "start": 60.152,
+        "end": 60.744
+      },
+      {
+        "text": "en",
+        "start": 60.803,
+        "end": 60.922
+      },
+      {
+        "text": "esos",
+        "start": 60.981,
+        "end": 61.218
+      },
+      {
+        "text": "conductos",
+        "start": 61.278,
+        "end": 61.81
+      },
+      {
+        "text": "viejos.",
+        "start": 61.869,
+        "end": 62.343
+      },
+      {
+        "text": "Su",
+        "start": 63.167,
+        "end": 63.282
+      },
+      {
+        "text": "nombre",
+        "start": 63.34,
+        "end": 63.688
+      },
+      {
+        "text": "no",
+        "start": 63.746,
+        "end": 63.861
+      },
+      {
+        "text": "viene",
+        "start": 63.919,
+        "end": 64.209
+      },
+      {
+        "text": "del",
+        "start": 64.267,
+        "end": 64.44
+      },
+      {
+        "text": "fuego,",
+        "start": 64.499,
+        "end": 64.903
+      },
+      {
+        "text": "sino",
+        "start": 64.961,
+        "end": 65.193
+      },
+      {
+        "text": "del",
+        "start": 65.251,
+        "end": 65.425
+      },
+      {
+        "text": "lodo.",
+        "start": 65.482,
+        "end": 65.829
+      },
+      {
+        "text": "En",
+        "start": 66.443,
+        "end": 66.555
+      },
+      {
+        "text": "mil",
+        "start": 66.61,
+        "end": 66.779
+      },
+      {
+        "text": "quinientos",
+        "start": 66.835,
+        "end": 67.395
+      },
+      {
+        "text": "cuarenta",
+        "start": 67.45,
+        "end": 67.899
+      },
+      {
+        "text": "y",
+        "start": 67.955,
+        "end": 68.01
+      },
+      {
+        "text": "uno,",
+        "start": 68.067,
+        "end": 68.347
+      },
+      {
+        "text": "tras",
+        "start": 68.402,
+        "end": 68.627
+      },
+      {
+        "text": "días",
+        "start": 68.682,
+        "end": 68.906
+      },
+      {
+        "text": "de",
+        "start": 68.962,
+        "end": 69.074
+      },
+      {
+        "text": "lluvia,",
+        "start": 69.13,
+        "end": 69.579
+      },
+      {
+        "text": "un",
+        "start": 69.634,
+        "end": 69.746
+      },
+      {
+        "text": "lodazal",
+        "start": 69.802,
+        "end": 70.194
+      },
+      {
+        "text": "bajó",
+        "start": 70.25,
+        "end": 70.474
+      },
+      {
+        "text": "por",
+        "start": 70.529,
+        "end": 70.698
+      },
+      {
+        "text": "las",
+        "start": 70.754,
+        "end": 70.922
+      },
+      {
+        "text": "cañadas",
+        "start": 70.978,
+        "end": 71.369
+      },
+      {
+        "text": "de",
+        "start": 71.426,
+        "end": 71.538
+      },
+      {
+        "text": "su",
+        "start": 71.594,
+        "end": 71.706
+      },
+      {
+        "text": "falda",
+        "start": 71.761,
+        "end": 72.041
+      },
+      {
+        "text": "y",
+        "start": 72.098,
+        "end": 72.153
+      },
+      {
+        "text": "destruyó",
+        "start": 72.209,
+        "end": 72.658
+      },
+      {
+        "text": "Ciudad",
+        "start": 72.713,
+        "end": 73.049
+      },
+      {
+        "text": "Vieja",
+        "start": 73.105,
+        "end": 73.385
+      },
+      {
+        "text": "sin",
+        "start": 73.441,
+        "end": 73.609
+      },
+      {
+        "text": "ninguna",
+        "start": 73.665,
+        "end": 74.057
+      },
+      {
+        "text": "erupción:",
+        "start": 74.113,
+        "end": 74.673
+      },
+      {
+        "text": "murieron",
+        "start": 75.157,
+        "end": 75.613
+      },
+      {
+        "text": "más",
+        "start": 75.67,
+        "end": 75.842
+      },
+      {
+        "text": "de",
+        "start": 75.899,
+        "end": 76.013
+      },
+      {
+        "text": "seiscientas",
+        "start": 76.07,
+        "end": 76.699
+      },
+      {
+        "text": "personas.",
+        "start": 76.757,
+        "end": 77.328
+      },
+      {
+        "text": "En",
+        "start": 78.433,
+        "end": 78.542
+      },
+      {
+        "text": "dos",
+        "start": 78.597,
+        "end": 78.76
+      },
+      {
+        "text": "mil",
+        "start": 78.814,
+        "end": 78.978
+      },
+      {
+        "text": "uno,",
+        "start": 79.032,
+        "end": 79.304
+      },
+      {
+        "text": "en",
+        "start": 79.359,
+        "end": 79.468
+      },
+      {
+        "text": "sus",
+        "start": 79.521,
+        "end": 79.685
+      },
+      {
+        "text": "faldas",
+        "start": 79.74,
+        "end": 80.066
+      },
+      {
+        "text": "vivían",
+        "start": 80.121,
+        "end": 80.447
+      },
+      {
+        "text": "casi",
+        "start": 80.501,
+        "end": 80.72
+      },
+      {
+        "text": "cien",
+        "start": 80.773,
+        "end": 80.991
+      },
+      {
+        "text": "mil",
+        "start": 81.046,
+        "end": 81.209
+      },
+      {
+        "text": "personas.",
+        "start": 81.263,
+        "end": 81.808
+      },
+      {
+        "text": "Callado",
+        "start": 82.342,
+        "end": 82.77
+      },
+      {
+        "text": "no",
+        "start": 82.831,
+        "end": 82.952
+      },
+      {
+        "text": "quiere",
+        "start": 83.013,
+        "end": 83.38
+      },
+      {
+        "text": "decir",
+        "start": 83.441,
+        "end": 83.746
+      },
+      {
+        "text": "inofensivo:",
+        "start": 83.807,
+        "end": 84.539
+      },
+      {
+        "text": "el",
+        "start": 85.012,
+        "end": 85.123
+      },
+      {
+        "text": "Agua",
+        "start": 85.18,
+        "end": 85.401
+      },
+      {
+        "text": "todavía",
+        "start": 85.457,
+        "end": 85.846
+      },
+      {
+        "text": "puede",
+        "start": 85.901,
+        "end": 86.18
+      },
+      {
+        "text": "mandar",
+        "start": 86.235,
+        "end": 86.569
+      },
+      {
+        "text": "flujos",
+        "start": 86.624,
+        "end": 86.958
+      },
+      {
+        "text": "de",
+        "start": 87.013,
+        "end": 87.124
+      },
+      {
+        "text": "lodo.",
+        "start": 87.18,
+        "end": 87.513
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        32.1667,
+        53.7667
+      ]
+    },
+    "seguir": {
+      "t": 45.3333,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: GVP (Smithsonian), INSIVUMEH, USGS · Mapa: geoBoundaries, OpenStreetMap, Mapzen · Esquema genérico",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 85.0,
+      "frase": "Callado no quiere decir inofensivo.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-11",
+  "oficio": 3,
+  "mundos": {
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "lugares": {
+        "fuego": {
+          "lon": -90.8806,
+          "lat": 14.4748,
+          "nombre": "Volcán de Fuego",
+          "fuente": "fuego-lugar-cumbre (GVP)"
+        },
+        "agua": {
+          "lon": -90.743,
+          "lat": 14.465,
+          "nombre": "Volcán de Agua",
+          "fuente": "agua-lugar-cumbre (GVP)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT03"
+        },
+        {
+          "id": "volcanes",
+          "tipo": "volcanes",
+          "lugares": [
+            [
+              -90.8806,
+              14.4748
+            ],
+            [
+              -90.743,
+              14.465
+            ]
+          ],
+          "radio_km": 5,
+          "alto_m": {
+            "0": 3799,
+            "1": 3760
+          },
+          "encendido": "queda"
+        }
+      ],
+      "protagonista": "volcanes",
+      "notas": "Momento de mapa ≤ 8 s, sin mapa_razon: país → Sacatepéquez (GT03 en divisiones.json; mapear encender gt03) → los dos conos (cumbres, Fuego primero) y la marca de antigua-guatemala. 14.9 km (agua-c09, una fuente) va como cifra con su fuente. Pie: GVP y los geodatos del set."
+    },
+    "conductos": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "plano",
+      "sonido": "amb-subsuelo",
+      "piezas": [
+        {
+          "id": "corte",
+          "tipo": "volcanescorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "viento": 30,
+          "gas": 1,
+          "magma": 1,
+          "abrir": true,
+          "conductos": 4,
+          "semilla": 7,
+          "fondo": "campo",
+          "pueblos": 4,
+          "milpas": 1,
+          "bosque": 1,
+          "contraste": 1
+        },
+        {
+          "id": "casa-falda",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "corte.pueblo-1",
+          "tamano": 6
+        },
+        {
+          "id": "arbol-falda",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "corte.dormido-falda",
+          "tamano": 6
+        },
+        {
+          "id": "milpa-falda",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": "corte.pueblo-2",
+          "pose": "parcela",
+          "tamano": 5
+        },
+        {
+          "id": "ceniza-corte",
+          "tipo": "actor",
+          "objeto": "bocanada",
+          "lugar": "corte.activo-crater",
+          "rumbo": 30,
+          "pose": "erupcion"
+        },
+        {
+          "id": "bloques-corte",
+          "tipo": "actor",
+          "objeto": "bloqueardiente",
+          "lugar": "corte.activo-crater",
+          "rumbo": 200,
+          "pose": "lanzar",
+          "pose_param": {
+            "alto": 300,
+            "alcance": 700,
+            "pila": 10,
+            "periodo": 5
+          }
+        }
+      ],
+      "protagonista": "corte",
+      "escena": {
+        "que_pasa": "dos estratovolcanes vecinos cortados por la mitad: en uno el gas sube sin parar por un conducto abierto desde una cámara somera, arriba se forma un tapón quebradizo que cada explosión rompe; en el otro, conductos viejos llenos de roca o con cavidades que retumban sin que suba nada; en la falda del dormido, sus pueblos entre milpas y bosque",
+        "quien": "nadie",
+        "con_que": "roca, magma y gas",
+        "se_mueve": "burbujas de gas por el conducto, la cámara que late, el tapón que se forma y revienta, bocanadas y proyectiles que ruedan, los anillos del retumbo en las cavidades del dormido",
+        "sostiene": [
+          {
+            "que": "conducto abierto con desgasificación persistente y explosiones menores",
+            "hecho": "mecanismo-h02"
+          },
+          {
+            "que": "basalto rico en gas",
+            "hecho": "fuego-h11"
+          },
+          {
+            "que": "cámara somera de 8 a 16 km",
+            "hecho": "mecanismo-h10"
+          },
+          {
+            "que": "tapón quebradizo en lo alto que sella el gas y rompe cada explosión",
+            "hecho": "visual-conductos-h02"
+          },
+          {
+            "que": "el dormido es andesita y andesita basáltica",
+            "hecho": "mecanismo-h18"
+          },
+          {
+            "que": "conductos de hace más de 10 mil años, quizá llenos de roca o con cavidades",
+            "hecho": "visual-conductos-h06"
+          },
+          {
+            "que": "el retumbo de julio de 2025 es resonancia en conductos viejos, no magma",
+            "hecho": "agua-h15"
+          },
+          {
+            "que": "los pueblos del Agua suman casi 100,000 habitantes",
+            "hecho": "agua-h17"
+          },
+          {
+            "que": "la forma de los conos, el grosor de las capas, la cantidad de conductos dibujados, las milpas y el bosque de las faldas",
+            "generico": true
+          },
+          {
+            "que": "pueblos en la falda del Agua vistos como casas, con milpas y bosque genéricos",
+            "hecho": "agua-h17"
+          },
+          {
+            "que": "cráter del Fuego con bocanadas y bloques incandescentes, sin rumbos",
+            "hecho": "visual-conductos-h04"
+          }
+        ],
+        "ilustrativa": "un mecanismo: el corte es genérico (Esquema), no dibuja cámara bajo el Agua ni une las dos"
+      },
+      "notas": "capa.aviso «Esquema · no a escala». Rótulos genéricos («conducto abierto», «tapón», «conductos viejos»). Con el estilo plano el usuario decide las capas (todas o limpio). C3D23 (4 oraciones → ≥ 6 cosas): volcanescorte, casa, arbol, milpa, bocanada y bloqueardiente (los dos últimos sobre corte.activo-crater). Quién: nadie a escala de figura (los pueblos se leen como casas).",
+      "tamano_m": 6000,
+      "capas": {
+        "curvas": false,
+        "batimetria": false,
+        "reticula": false
+      }
+    },
+    "lodo-1541": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "horizonte": "montanas",
+      "sonido": "amb-lluvia",
+      "piezas": [
+        {
+          "id": "falda",
+          "tipo": "faldavolcan",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "tamano": 1.2,
+          "casas": 40,
+          "lluvia": 0.8,
+          "ventanas": false,
+          "personas": 0,
+          "teja": 0,
+          "traza": 0.1,
+          "semilla": 1541,
+          "canadas": 5,
+          "arroyos": 5,
+          "conventos": 3,
+          "plaza": false
+        },
+        {
+          "id": "arbol-1541",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "falda.ladera-alta",
+          "tamano": 2
+        },
+        {
+          "id": "convento-a",
+          "tipo": "actor",
+          "objeto": "convento1541",
+          "lugar": "falda.pueblo",
+          "pose": "dominicos",
+          "rumbo": 20
+        },
+        {
+          "id": "rancho-a",
+          "tipo": "actor",
+          "objeto": "ranchoadobe",
+          "lugar": "falda.pueblo",
+          "lado_m": 0,
+          "pose": "quieta",
+          "tamano": 1.5
+        },
+        {
+          "id": "cerca-a",
+          "tipo": "actor",
+          "objeto": "cercacana",
+          "lugar": "falda.pueblo",
+          "pose": "cerca",
+          "variante": 3
+        }
+      ],
+      "protagonista": "falda",
+      "escena": {
+        "que_pasa": "tras días de lluvia incesante, el lodo baja por las cañadas de la falda norte, con derrumbes de piedra y los caudales de sus arroyos, y cubre la aldea al pie: tres conventos, casas de adobe y paja, solares con cercas de caña; no hay erupción",
+        "quien": "nadie",
+        "con_que": "lodo, piedras y troncos",
+        "se_mueve": "la lluvia, los arroyos que corren por las cañadas, el frente de lodo con piedras y troncos, el depósito de arena clara y gris que cubre la aldea",
+        "sostiene": [
+          {
+            "que": "lluvias fuertes e incesantes durante días",
+            "hecho": "visual-lodo-1541-h01"
+          },
+          {
+            "que": "cañadas de la falda que bajan a la aldea",
+            "hecho": "visual-lodo-1541-h03"
+          },
+          {
+            "que": "el lodo bajó por las cañadas con derrumbes y los caudales de arroyos y manantiales de la falda norte",
+            "hecho": "visual-lodo-1541-h04"
+          },
+          {
+            "que": "depósito de arena amarilla clara y gris con piedras",
+            "hecho": "visual-lodo-1541-h05"
+          },
+          {
+            "que": "aldea sin delimitar, dividida por cercas de caña, con tres conventos",
+            "hecho": "visual-lodo-1541-h07"
+          },
+          {
+            "que": "adobe, cañas y techo pajizo",
+            "hecho": "visual-lodo-1541-h08"
+          },
+          {
+            "que": "salió de un escarpe de la cara norte alta, sin erupción",
+            "hecho": "visual-lodo-1541-h10"
+          },
+          {
+            "que": "el lodazal destruyó Ciudad Vieja",
+            "hecho": "agua-h05"
+          },
+          {
+            "que": "el bosque y las milpas de la falda, la forma de los conventos",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "reconstrucción en contorno: la aldea de 1541 no está documentada casa por casa"
+      },
+      "notas": "Lámina de contorno (sin hora: el estilo va de día; la voz no dice la hora). Sin plaza en damero, catedral ni teja (teja 0; b3 quita la plaza). Sin figuras de personas. Sin rótulo de punto exacto (Ciudad Vieja / San Miguel Escobar en disputa): la voz nombra Ciudad Vieja (agua-h05) y la marca es genérica («la aldea»). Alud con deposito «arena». C3D23 (2 oraciones → ≥ 5): faldavolcan, arbol, convento1541 (dominicos), ranchoadobe y cercacana en falda.pueblo. Quién: nadie a la vista (la tragedia no se dibuja con figuras). Transición de entrada: oscuro.",
+      "tamano_m": 3000
+    },
+    "faldas": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "noche",
+      "horizonte": "montanas",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "aldea",
+          "tipo": "aldeabarranca",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "casas": 50,
+          "personas": 12,
+          "vehiculos": 3,
+          "ancho_barranca_m": 90,
+          "semilla": 21,
+          "volcan_rumbo": 310,
+          "volcan_dist_m": 1500,
+          "volcan_activo": false,
+          "ventanas": 0.85,
+          "tamano_gente": 4,
+          "personajes": true
+        },
+        {
+          "id": "fuego",
+          "tipo": "cumbreactiva",
+          "lugar": [
+            -2100,
+            300
+          ],
+          "rumbo": 200,
+          "tamano": 0.8,
+          "viento_rumbo": 250,
+          "explosiones": 6,
+          "avalancha": 0.85,
+          "columna": 0.35,
+          "vecino": true,
+          "vecino_rumbo": 90,
+          "vecino_alto": 1.15,
+          "bosque": 0.8,
+          "semilla": 3
+        },
+        {
+          "id": "chucho",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "aldea.salon",
+          "pose": "echado",
+          "tamano": 3
+        },
+        {
+          "id": "pick",
+          "tipo": "actor",
+          "objeto": "carro",
+          "camino": "aldea.carretera",
+          "claves": [
+            {
+              "t": 0,
+              "s": "10%",
+              "vel_kmh": 40
+            }
+          ]
+        },
+        {
+          "id": "arbol-patio",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "aldea.cisterna"
+        },
+        {
+          "id": "ceniza",
+          "tipo": "actor",
+          "objeto": "bocanada",
+          "lugar": "fuego.crater",
+          "rumbo": 250,
+          "pose": "erupcion"
+        },
+        {
+          "id": "bloques",
+          "tipo": "actor",
+          "objeto": "bloqueardiente",
+          "lugar": "fuego.crater",
+          "rumbo": 200,
+          "pose": "lanzar",
+          "pose_param": {
+            "alto": 300,
+            "alcance": 900,
+            "pila": 14,
+            "periodo": 5
+          }
+        },
+        {
+          "id": "milpa-aldea",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": "aldea.aldea",
+          "pose": "parcela",
+          "tamano": 1.5
+        },
+        {
+          "id": "falda",
+          "tipo": "faldacultivo",
+          "lugar": [
+            -1000,
+            150
+          ],
+          "radio_m": 1700,
+          "evitar": [
+            [
+              -2100,
+              300,
+              900
+            ],
+            [
+              0,
+              0,
+              550
+            ],
+            [
+              -2015,
+              1660,
+              1100
+            ]
+          ],
+          "cumbre": "fuego.crater",
+          "linea_bosque_m": 950,
+          "milpas": 0.7,
+          "bosque": 0.85,
+          "caminos": 4,
+          "ranchos": 12,
+          "vacas": 14,
+          "semilla": 3
+        },
+        {
+          "id": "ambiente-falda",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.8,
+          "radio_m": 2800,
+          "centro": [
+            0,
+            0
+          ],
+          "semilla": 7,
+          "evitar": [
+            [
+              -1000,
+              150,
+              1700
+            ]
+          ]
+        },
+        {
+          "id": "milpa-norte",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            180,
+            -160
+          ],
+          "pose": "parcela",
+          "tamano": 1.5
+        },
+        {
+          "id": "milpa-sur",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            -170,
+            190
+          ],
+          "pose": "parcela",
+          "tamano": 1.5
+        }
+      ],
+      "protagonista": "fuego",
+      "escena": {
+        "que_pasa": "de noche, una aldea al pie del Volcán de Agua, quieto y oscuro, con sus ventanas encendidas, su barranca y su puente; al poniente, la cumbre del Volcán de Fuego explota todos los días a todas horas: bocanadas de ceniza gris parda, bloques encendidos que suben y ruedan, avalanchas de bloques por sus barrancos hasta el bosque de la falda, con el Acatenango quieto a su lado; en la cumbre no hay nadie",
+        "quien": "vecinos del pueblo",
+        "con_que": "sus casas, la escuela, la carretera y el puente",
+        "se_mueve": "vecinos que caminan y platican, un carro por la carretera; en la cumbre, explosiones a ritmo irregular, bloques incandescentes en parábola que ruedan y se enfrían, la avalancha por el barranco con su polvo, la columna de ceniza que el viento dobla y el hilo de gas entre explosiones; en la falda, vacas que pastan y las luces de los ranchos",
+        "sostiene": [
+          {
+            "que": "pueblos en las faldas del Agua, casi 100,000 habitantes",
+            "hecho": "agua-h17"
+          },
+          {
+            "que": "el Agua no ha tenido erupciones históricas, a diferencia del Acatenango y del Fuego",
+            "hecho": "agua-h10"
+          },
+          {
+            "que": "explosiones diarias a todas horas",
+            "hecho": "visual-fuego-cumbre-h11"
+          },
+          {
+            "que": "material incandescente hasta 300 m y avalanchas de bloques por los barrancos hasta la vegetación",
+            "hecho": "visual-fuego-cumbre-h01"
+          },
+          {
+            "que": "el Acatenango junto al Fuego",
+            "hecho": "fuego-h06"
+          },
+          {
+            "que": "la forma de la aldea, sus casas, la escuela, la carretera, el puente, la distancia y la posición entre los conos",
+            "generico": true
+          },
+          {
+            "que": "la ceniza sube y el viento la lleva",
+            "hecho": "visual-fuego-cumbre-h06"
+          },
+          {
+            "que": "bocanadas de ceniza gris parda",
+            "hecho": "visual-fuego-cumbre-h05"
+          },
+          {
+            "que": "barrancos empinados con material suelto en lo alto",
+            "hecho": "visual-fuego-cumbre-h09"
+          },
+          {
+            "que": "nadie en la cumbre: vigilancia remota",
+            "hecho": "visual-fuego-cumbre-h10"
+          },
+          {
+            "que": "magma a más de 500 °C bajo el cráter (sobrevuelo térmico, feb. 2025)",
+            "hecho": "mecanismo-h13"
+          },
+          {
+            "que": "parcelas de milpa junto a la aldea, sin especie",
+            "hecho": "visual-agua-hoy-h10"
+          },
+          {
+            "que": "bocanadas y bloques encendidos como actores en el cráter (ritmo ilustrativo)",
+            "hecho": "visual-fuego-cumbre-h02"
+          },
+          {
+            "que": "el Volcán de Agua detrás de la aldea, quieto, oscuro y sin ceniza, con bosque en su falda",
+            "hecho": "agua-h10"
+          },
+          {
+            "que": "la falda entre la aldea y el Fuego: milpas genéricas, bosque que se espesa hacia el cono y, arriba de la línea del bosque, zacate y escoria sin nadie",
+            "hecho": "visual-fuego-cumbre-h01"
+          },
+          {
+            "que": "parcelas de pequeños agricultores en la falda, sin especie",
+            "hecho": "visual-agua-hoy-h10"
+          },
+          {
+            "que": "potreros con vacas, ranchos junto a las parcelas, caminos de tierra en la falda",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "esquema: una aldea cualquiera al pie del Agua (sin nombre) y el Fuego al fondo más cerca de lo que está (14.9 km en la realidad); no a escala"
+      },
+      "notas": "Mundo del gancho y de la cumbre (pedido del usuario: la cumbre sola no alcanza C3D23, así que el plano abierto con la aldea la contiene). Las escenas 2–4 se acercan a la cumbre del Fuego (fuego.crater, fuego.falda-bosque): nadie en la cumbre (visual-fuego-cumbre-h10), sin personas, vehículos, torres ni máquinas cerca; la gente y el carro quedan en la aldea, a ≈ 3 km. El número de explosiones dibujadas es ilustrativo; la cifra va en la capa con su fuente. Sin lodo en la aldea. Aviso «Esquema · no a escala». Noche: el material incandescente se ve de noche (visual-fuego-cumbre-h03) y el pueblo al pie del Agua se lee por sus ventanas. Cámaras de la aldea desde el oriente (azimut 280–300) con el Fuego detrás. Corrección 2026-12-11: la aldea lleva su propio cono dormido (aldeabarranca volcan_activo false, volcan_rumbo 310 → al sureste, 1.5 km), así que el cierre termina en la aldea con el Agua detrás (sin bucle al Fuego: el cierre habla del Agua; C3D10 queda como aviso). Entre la aldea y el Fuego, faldacultivo (milpas, potreros, bosque, ranchos, vacas, caminos; huecos en la aldea, el Fuego y el Acatenango); el ambiente de campo deja ese círculo libre. La aldeabarranca trae cafetales en la loma del sur y humo de fogón que la referencia del Agua no sostiene: brief de modificar.",
+      "tamano_m": 6000,
+      "hora_razon": "el material incandescente del Fuego solo brilla de noche (visual-fuego-cumbre-h03) y el pueblo al pie del Agua se lee por sus ventanas: los dos estados en un cuadro"
+    },
+    "agua-hoy": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "horizonte": "montanas",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "aldea",
+          "tipo": "aldeabarranca",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "casas": 50,
+          "personas": 12,
+          "vehiculos": 3,
+          "ancho_barranca_m": 90,
+          "semilla": 21,
+          "volcan_rumbo": 310,
+          "volcan_dist_m": 1500,
+          "volcan_activo": false,
+          "ventanas": 1.0,
+          "tamano_gente": 4,
+          "personajes": true
+        },
+        {
+          "id": "fuego",
+          "tipo": "cumbreactiva",
+          "lugar": [
+            -2100,
+            300
+          ],
+          "rumbo": 200,
+          "tamano": 0.8,
+          "viento_rumbo": 250,
+          "explosiones": 6,
+          "avalancha": 0.85,
+          "columna": 0.35,
+          "vecino": true,
+          "vecino_rumbo": 90,
+          "vecino_alto": 1.15,
+          "bosque": 0.8,
+          "semilla": 3
+        },
+        {
+          "id": "chucho",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "aldea.salon",
+          "pose": "echado",
+          "tamano": 3
+        },
+        {
+          "id": "pick",
+          "tipo": "actor",
+          "objeto": "carro",
+          "camino": "aldea.carretera",
+          "claves": [
+            {
+              "t": 0,
+              "s": "10%",
+              "vel_kmh": 40
+            }
+          ]
+        },
+        {
+          "id": "arbol-patio",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "aldea.cisterna"
+        },
+        {
+          "id": "ceniza",
+          "tipo": "actor",
+          "objeto": "bocanada",
+          "lugar": "fuego.crater",
+          "rumbo": 250,
+          "pose": "erupcion"
+        },
+        {
+          "id": "bloques",
+          "tipo": "actor",
+          "objeto": "bloqueardiente",
+          "lugar": "fuego.crater",
+          "rumbo": 200,
+          "pose": "lanzar",
+          "pose_param": {
+            "alto": 300,
+            "alcance": 900,
+            "pila": 14,
+            "periodo": 5
+          }
+        },
+        {
+          "id": "milpa-aldea",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": "aldea.aldea",
+          "pose": "parcela",
+          "tamano": 1.5
+        },
+        {
+          "id": "falda",
+          "tipo": "faldacultivo",
+          "lugar": [
+            -1000,
+            150
+          ],
+          "radio_m": 1700,
+          "evitar": [
+            [
+              -2100,
+              300,
+              900
+            ],
+            [
+              0,
+              0,
+              550
+            ],
+            [
+              -2015,
+              1660,
+              1100
+            ]
+          ],
+          "cumbre": "fuego.crater",
+          "linea_bosque_m": 950,
+          "milpas": 0.7,
+          "bosque": 0.85,
+          "caminos": 4,
+          "ranchos": 12,
+          "vacas": 14,
+          "semilla": 3
+        },
+        {
+          "id": "ambiente-falda",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.8,
+          "radio_m": 2800,
+          "centro": [
+            0,
+            0
+          ],
+          "semilla": 7,
+          "evitar": [
+            [
+              -1000,
+              150,
+              1700
+            ]
+          ]
+        },
+        {
+          "id": "milpa-norte",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            180,
+            -160
+          ],
+          "pose": "parcela",
+          "tamano": 1.5
+        },
+        {
+          "id": "milpa-sur",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            -170,
+            190
+          ],
+          "pose": "parcela",
+          "tamano": 1.5
+        }
+      ],
+      "protagonista": "aldea",
+      "escena": {
+        "que_pasa": "de noche, una aldea al pie del Volcán de Agua, quieto y oscuro, con sus ventanas encendidas, su barranca y su puente; al poniente, la cumbre del Volcán de Fuego explota todos los días a todas horas: bocanadas de ceniza gris parda, bloques encendidos que suben y ruedan, avalanchas de bloques por sus barrancos hasta el bosque de la falda, con el Acatenango quieto a su lado; en la cumbre no hay nadie",
+        "quien": "vecinos del pueblo",
+        "con_que": "sus casas, la escuela, la carretera y el puente",
+        "se_mueve": "vecinos que caminan y platican, un carro por la carretera; en la cumbre, explosiones a ritmo irregular, bloques incandescentes en parábola que ruedan y se enfrían, la avalancha por el barranco con su polvo, la columna de ceniza que el viento dobla y el hilo de gas entre explosiones; en la falda, vacas que pastan y las luces de los ranchos",
+        "sostiene": [
+          {
+            "que": "pueblos en las faldas del Agua, casi 100,000 habitantes",
+            "hecho": "agua-h17"
+          },
+          {
+            "que": "el Agua no ha tenido erupciones históricas, a diferencia del Acatenango y del Fuego",
+            "hecho": "agua-h10"
+          },
+          {
+            "que": "explosiones diarias a todas horas",
+            "hecho": "visual-fuego-cumbre-h11"
+          },
+          {
+            "que": "material incandescente hasta 300 m y avalanchas de bloques por los barrancos hasta la vegetación",
+            "hecho": "visual-fuego-cumbre-h01"
+          },
+          {
+            "que": "el Acatenango junto al Fuego",
+            "hecho": "fuego-h06"
+          },
+          {
+            "que": "la forma de la aldea, sus casas, la escuela, la carretera, el puente, la distancia y la posición entre los conos",
+            "generico": true
+          },
+          {
+            "que": "la ceniza sube y el viento la lleva",
+            "hecho": "visual-fuego-cumbre-h06"
+          },
+          {
+            "que": "bocanadas de ceniza gris parda",
+            "hecho": "visual-fuego-cumbre-h05"
+          },
+          {
+            "que": "barrancos empinados con material suelto en lo alto",
+            "hecho": "visual-fuego-cumbre-h09"
+          },
+          {
+            "que": "nadie en la cumbre: vigilancia remota",
+            "hecho": "visual-fuego-cumbre-h10"
+          },
+          {
+            "que": "magma a más de 500 °C bajo el cráter (sobrevuelo térmico, feb. 2025)",
+            "hecho": "mecanismo-h13"
+          },
+          {
+            "que": "parcelas de milpa junto a la aldea, sin especie",
+            "hecho": "visual-agua-hoy-h10"
+          },
+          {
+            "que": "bocanadas y bloques encendidos como actores en el cráter (ritmo ilustrativo)",
+            "hecho": "visual-fuego-cumbre-h02"
+          },
+          {
+            "que": "el Volcán de Agua detrás de la aldea, quieto, oscuro y sin ceniza, con bosque en su falda",
+            "hecho": "agua-h10"
+          },
+          {
+            "que": "la falda entre la aldea y el Fuego: milpas genéricas, bosque que se espesa hacia el cono y, arriba de la línea del bosque, zacate y escoria sin nadie",
+            "hecho": "visual-fuego-cumbre-h01"
+          },
+          {
+            "que": "parcelas de pequeños agricultores en la falda, sin especie",
+            "hecho": "visual-agua-hoy-h10"
+          },
+          {
+            "que": "potreros con vacas, ranchos junto a las parcelas, caminos de tierra en la falda",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "esquema: una aldea cualquiera al pie del Agua (sin nombre) y el Fuego al fondo más cerca de lo que está (14.9 km en la realidad); no a escala"
+      },
+      "notas": "Mundo del gancho y de la cumbre (pedido del usuario: la cumbre sola no alcanza C3D23, así que el plano abierto con la aldea la contiene). Las escenas 2–4 se acercan a la cumbre del Fuego (fuego.crater, fuego.falda-bosque): nadie en la cumbre (visual-fuego-cumbre-h10), sin personas, vehículos, torres ni máquinas cerca; la gente y el carro quedan en la aldea, a ≈ 3 km. El número de explosiones dibujadas es ilustrativo; la cifra va en la capa con su fuente. Sin lodo en la aldea. Aviso «Esquema · no a escala». Noche: el material incandescente se ve de noche (visual-fuego-cumbre-h03) y el pueblo al pie del Agua se lee por sus ventanas. Cámaras de la aldea desde el oriente (azimut 280–300) con el Fuego detrás. Corrección 2026-12-11: la aldea lleva su propio cono dormido (aldeabarranca volcan_activo false, volcan_rumbo 310 → al sureste, 1.5 km), así que el cierre termina en la aldea con el Agua detrás (sin bucle al Fuego: el cierre habla del Agua; C3D10 queda como aviso). Entre la aldea y el Fuego, faldacultivo (milpas, potreros, bosque, ranchos, vacas, caminos; huecos en la aldea, el Fuego y el Acatenango); el ambiente de campo deja ese círculo libre. La aldeabarranca trae cafetales en la loma del sur y humo de fogón que la referencia del Agua no sostiene: brief de modificar. · agua-hoy: el mismo escenario de faldas a la última luz (estilo dia, hora atardecer) para que la aldea del cierre y el Agua se lean bajo la placa final.",
+      "tamano_m": 6000,
+      "hora_razon": "marca el paso del tiempo: de la lluvia de 1541 al presente, a la última luz, que deja leer la aldea y el cono del Agua detrás (corrección del usuario)",
+      "hora": "atardecer"
+    }
+  },
+  "tramos": [
+    {
+      "id": "faldas-1",
+      "mundo": "faldas",
+      "desde": 0.0,
+      "hasta": 25.8667,
+      "camara": [
+        {
+          "mira": "fuego.crater",
+          "azimut": 275,
+          "elevacion": 11,
+          "dist_m": 1000,
+          "t": 0.0
+        },
+        {
+          "mira": "fuego.crater",
+          "azimut": 290,
+          "elevacion": 16,
+          "dist_m": 3000,
+          "t": 3.7333
+        },
+        {
+          "mira": "fuego.crater",
+          "azimut": 285,
+          "elevacion": 14,
+          "dist_m": 1600,
+          "t": 5.9333
+        },
+        {
+          "mira": "fuego.crater",
+          "azimut": 265,
+          "elevacion": 16,
+          "dist_m": 1900,
+          "t": 8.5667
+        },
+        {
+          "mira": "fuego.falda-bosque",
+          "azimut": 240,
+          "elevacion": 16,
+          "dist_m": 2100,
+          "t": 11.5333
+        },
+        {
+          "mira": "fuego.cumbre",
+          "azimut": 200,
+          "elevacion": 12,
+          "dist_m": 2600,
+          "t": 15.5667
+        },
+        {
+          "mira": "fuego.cumbre",
+          "azimut": 225,
+          "elevacion": 10,
+          "dist_m": 3000,
+          "t": 17.3
+        },
+        {
+          "mira": "fuego.crater",
+          "azimut": 250,
+          "elevacion": 30,
+          "dist_m": 1400,
+          "t": 19.1
+        },
+        {
+          "mira": "fuego.crater",
+          "azimut": 265,
+          "elevacion": 40,
+          "dist_m": 1000,
+          "t": 25.1667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "fuego",
+          "nombre": "explotar",
+          "de": 0,
+          "a": 1,
+          "sfx": "erupcion"
+        },
+        {
+          "t": 0.0,
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "fuego",
+          "sfx": "ninguno"
+        },
+        {
+          "dur": 2.2,
+          "tipo": "fase",
+          "pieza": "fuego",
+          "nombre": "explotar",
+          "de": 0,
+          "a": 1,
+          "sfx": "retumbo",
+          "t": 4.8
+        },
+        {
+          "dur": 5.5,
+          "tipo": "fase",
+          "pieza": "fuego",
+          "nombre": "avalanchas",
+          "de": 0,
+          "a": 1,
+          "sfx": "derrumbe",
+          "t": 4.8
+        },
+        {
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "fuego",
+          "nombre": "columna",
+          "de": 0,
+          "a": 1,
+          "t": 15.5667
+        },
+        {
+          "dur": 1.8,
+          "tipo": "fase",
+          "pieza": "fuego",
+          "nombre": "explotar",
+          "de": 0,
+          "a": 1,
+          "sfx": "ninguno",
+          "t": 19.9667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "fuego.falda-bosque",
+          "texto": "El bosque de la falda",
+          "t": 10.4667,
+          "hasta": 12.4667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "fuego.crater"
+          ],
+          "radio_m": 120,
+          "t": 19.7,
+          "hasta": 22.7
+        }
+      ]
+    },
+    {
+      "id": "donde-2",
+      "mundo": "donde",
+      "desde": 25.8667,
+      "hasta": 32.1667,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 25.8667
+        },
+        {
+          "mira": [
+            -90.8,
+            14.6
+          ],
+          "dist_km": 300,
+          "azimut": 0,
+          "elevacion": 68,
+          "para": true,
+          "t": 27.8
+        },
+        {
+          "mira": [
+            -90.81,
+            14.5
+          ],
+          "dist_km": 70,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 31.4
+        }
+      ],
+      "eventos": [
+        {
+          "t": 25.8667,
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt03"
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "dur": 1.6,
+          "tipo": "cumbres",
+          "pieza": "volcanes",
+          "t": 27.8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "agua",
+          "texto": "Volcán de Agua",
+          "t": 27.5333,
+          "hasta": 32.1667
+        },
+        {
+          "lugar": "fuego",
+          "texto": "Volcán de Fuego",
+          "alto": 190,
+          "t": 28.5333,
+          "hasta": 32.1667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "fuego"
+          ],
+          "radio_m": 6000,
+          "t": 29.8667,
+          "hasta": 32.1667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "conductos-3",
+      "mundo": "conductos",
+      "desde": 32.1667,
+      "hasta": 63.1667,
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 650,
+          "azimut": 0,
+          "elevacion": 14,
+          "dist_m": 3400,
+          "t": 32.1667
+        },
+        {
+          "mira": "corte.activo-conducto",
+          "azimut": 10,
+          "elevacion": 10,
+          "dist_m": 2700,
+          "t": 34.5667
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 650,
+          "azimut": -10,
+          "elevacion": 22,
+          "dist_m": 3500,
+          "t": 40.4333
+        },
+        {
+          "mira": [
+            -150,
+            0
+          ],
+          "mira_lev_m": 1000,
+          "azimut": -10,
+          "elevacion": 18,
+          "dist_m": 4960,
+          "t": 41.9667
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "mira_lev_m": 650,
+          "azimut": 10,
+          "elevacion": 20,
+          "dist_m": 3600,
+          "t": 46.0333
+        },
+        {
+          "mira": "corte.dormido-conductos",
+          "azimut": 20,
+          "elevacion": 12,
+          "dist_m": 2600,
+          "t": 50.7333
+        },
+        {
+          "mira": "corte.dormido-conductos",
+          "azimut": 25,
+          "elevacion": 12,
+          "dist_m": 2400,
+          "t": 53.4
+        },
+        {
+          "mira": "corte.dormido-conductos",
+          "azimut": 20,
+          "elevacion": 12,
+          "dist_m": 2800,
+          "t": 56.6
+        },
+        {
+          "mira": "corte.dormido-conductos",
+          "azimut": 15,
+          "elevacion": 12,
+          "dist_m": 3000,
+          "t": 62.3333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 32.1667,
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "abrir",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "gas",
+          "de": 0.2,
+          "a": 1,
+          "t": 34.5667
+        },
+        {
+          "dur": 1.6,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "tapar",
+          "de": 0,
+          "a": 1,
+          "t": 41.6
+        },
+        {
+          "dur": 0.8,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "tapar",
+          "de": 1,
+          "a": 0,
+          "sfx": "impacto",
+          "t": 43.4667
+        },
+        {
+          "dur": 1.8,
+          "tipo": "resaltar",
+          "pieza": "corte",
+          "sfx": "foco",
+          "t": 46.0333
+        },
+        {
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "retumbo",
+          "de": 0,
+          "a": 1,
+          "sfx": "retumbo",
+          "t": 56.1333
+        },
+        {
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "retumbo",
+          "de": 1,
+          "a": 0,
+          "sfx": "ninguno",
+          "t": 59.9
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "corte.activo-conducto",
+          "texto": "Conducto abierto",
+          "t": 32.6,
+          "hasta": 37.7333
+        },
+        {
+          "lugar": "corte.activo-crater",
+          "texto": "Tapón",
+          "alto": 10,
+          "t": 41.7,
+          "hasta": 46.0333
+        },
+        {
+          "lugar": "corte.dormido-conductos",
+          "texto": "Conductos viejos",
+          "sub": "roca o cavidades",
+          "alto": 350,
+          "t": 50.4667,
+          "hasta": 53.7667
+        },
+        {
+          "lugar": "corte.dormido-conductos",
+          "texto": "Resonancia",
+          "sub": "sin magma",
+          "alto": 350,
+          "t": 59.6667,
+          "hasta": 63.1667
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "lodo-1541-4",
+      "mundo": "lodo-1541",
+      "desde": 63.1667,
+      "hasta": 78.4333,
+      "camara": [
+        {
+          "mira": "falda.pueblo",
+          "azimut": 215,
+          "elevacion": 18,
+          "dist_m": 700,
+          "t": 63.1667
+        },
+        {
+          "mira": "falda.ladera-alta",
+          "azimut": 215,
+          "elevacion": 16,
+          "dist_m": 1300,
+          "t": 69.6333
+        },
+        {
+          "mira": "falda.pueblo",
+          "azimut": 230,
+          "elevacion": 20,
+          "dist_m": 800,
+          "t": 72.2
+        },
+        {
+          "mira": "falda.pueblo",
+          "azimut": 240,
+          "elevacion": 26,
+          "dist_m": 950,
+          "t": 77.3333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "alud",
+          "pieza": "falda",
+          "desde": "ladera-alta",
+          "hacia": "pueblo",
+          "ancho_m": 140,
+          "cubre": 0.75,
+          "arboles": 12,
+          "casas": true,
+          "bloques": 40,
+          "deposito": "arena",
+          "t": 69.6333,
+          "dur": 6.208
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "agua-hoy-5",
+      "mundo": "agua-hoy",
+      "desde": 78.4333,
+      "hasta": 90.7,
+      "camara": [
+        {
+          "mira": "aldea.aldea",
+          "azimut": -141,
+          "elevacion": 18,
+          "dist_m": 375,
+          "t": 78.4333
+        },
+        {
+          "mira": "aldea.aldea",
+          "dist_m": 1025,
+          "azimut": -141,
+          "elevacion": 16,
+          "t": 85.8333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "aldea",
+          "sfx": "grave",
+          "t": 85.9
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    }
+  ]
+}

@@ -1,6 +1,21 @@
 {
   "_doc": "Grafías para la voz (m424): cómo se ESCRIBE en el prompt de ElevenLabs una palabra que en pantalla va de otra forma. Solo cambia la voz: la pantalla, los subtítulos y los gates siguen con la clave. La clave se busca como palabra entera y respetando mayúsculas. Lo lee scripts/numeros_es.py (segmentos → locución de todos los flujos); documentado en referencias/fragmentos/voz-mcp.md § Grafías. Una grafía nueva se prueba con una retoma corta antes de sumarla, con la fecha y lo medido en «por_que».",
   "grafias": {
-    "PBSUCCESS": {"voz": "PB Success", "por_que": "2026-11-19, serie: «PBSUCCESS» salió deletreada (2.6 s) en 3 de 4 apariciones; «PB Success» salió bien (1.2 s)"}
+    "PBSUCCESS": {
+      "voz": "PB Success",
+      "por_que": "2026-11-19, serie: «PBSUCCESS» salió deletreada (2.6 s) en 3 de 4 apariciones; «PB Success» salió bien (1.2 s)"
+    },
+    "H&M": {
+      "voz": "Hache y Eme",
+      "por_que": "2026-12-11 (video3d oakland-mall): el «&» puede leerse «ampersand» o en inglés; en Guatemala la marca se dice «hache y eme». Se mide en la escucha (V11) de esa voz."
+    },
+    "PNUD": {
+      "voz": "pe nud",
+      "por_que": "2026-12-21 (video3d deportados-por-departamento): aviso V20, sin lectura la voz puede deletrearla; en español se dice «pe nud» (Programa de las Naciones Unidas para el Desarrollo). Aún sin retoma: se mide en la escucha (V11) de esa voz."
+    },
+    "OIM": {
+      "voz": "o i eme",
+      "por_que": "2026-12-21 (video3d deportados-por-departamento): aviso V20, sin lectura; la Organización Internacional para las Migraciones se dice letra por letra, «o i eme». Aún sin retoma: se mide en la escucha (V11) de esa voz."
+    }
   }
 }

@@ -1,0 +1,2863 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "premio",
+      "secuencia": 1,
+      "protagonista": "oakland",
+      "texto": "En Guatemala, Oakland ganó el premio de diseño más alto del gremio mundial de malls.",
+      "titular": {
+        "kicker": "OAKLAND PLACE · ZONA 10 · ICSC 2025",
+        "texto": "Best of the Best en diseño y desarrollo",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": "oakland.centro",
+          "azimut": 300,
+          "elevacion": 32,
+          "dist_m": 408
+        },
+        {
+          "al": "fin",
+          "mira": "oakland.parque",
+          "azimut": 318,
+          "elevacion": 30,
+          "dist_m": 420
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "encender",
+          "de": 0,
+          "a": 1,
+          "sfx": "corriente"
+        },
+        {
+          "t": 0,
+          "dur": 4.5,
+          "tipo": "resaltar",
+          "pieza": "oakland"
+        }
+      ],
+      "hechos_voz": [
+        "premios-h01"
+      ],
+      "marcas": [
+        {
+          "dice": "Oakland",
+          "lugar": "oakland-place",
+          "texto": "Oakland Place",
+          "sub": "zona 10, Ciudad de Guatemala",
+          "dura": 3
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "mundo": "donde",
+      "tipo": "contexto",
+      "acto": 1,
+      "secuencia": 1,
+      "transicion": "fundido",
+      "fundido_s": 0.5,
+      "texto": "Está en la zona 10 de la capital, y lo que ganó no es el mall con el que empezó.",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "la capital",
+          "para": true,
+          "mira": [
+            -90.45,
+            14.75
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 70
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.51,
+            14.45
+          ],
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la capital",
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt01"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "zona 10",
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "sub": "zona 10",
+          "alto": 40
+        }
+      ],
+      "hechos": [
+        "historia-h01"
+      ],
+      "n": 2
+    },
+    {
+      "mundo": "complejo",
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 2,
+      "transicion": "oscuro",
+      "fundido_s": 0.6,
+      "texto": "Abrió en noviembre de 2008, con fachada de vidrio templado y piedra, y 122 tiendas.",
+      "camara": [
+        {
+          "mira": "oakland.fachada",
+          "azimut": 300,
+          "elevacion": 30,
+          "dist_m": 280
+        },
+        {
+          "al": "fin",
+          "mira": "oakland.fachada",
+          "azimut": 305,
+          "elevacion": 26,
+          "dist_m": 250
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "vidrio templado",
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "oakland.fachada",
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "oakland.fachada",
+          "texto": "Oakland Mall",
+          "sub": "zona 10 · 2008",
+          "hasta_dice": "vidrio templado"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "122",
+          "valor": "122",
+          "rotulo": "tiendas al abrir",
+          "cifra": "edificio-c27",
+          "fuente": "ICSC"
+        }
+      ],
+      "hechos": [
+        "historia-h01",
+        "edificio-h25"
+      ],
+      "n": 3
+    },
+    {
+      "mundo": "complejo",
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "texto": "En 2015 sumó un nivel nuevo con 55 conceptos. Un año después llegó Rooftop: 2 niveles comerciales y 9 de estacionamiento.",
+      "camara": [
+        {
+          "dice": "un nivel nuevo",
+          "mira": "oakland.nivel2015",
+          "azimut": 300,
+          "elevacion": 20,
+          "dist_m": 260
+        },
+        {
+          "dice": "Un año después",
+          "mira": "oakland.rooftop",
+          "azimut": 316,
+          "elevacion": 26,
+          "dist_m": 480
+        },
+        {
+          "al": "fin",
+          "mira": "oakland.centro",
+          "azimut": 324,
+          "elevacion": 28,
+          "dist_m": 420
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "un nivel nuevo",
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "nivel",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "llegó Rooftop",
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "rooftop",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "55",
+          "valor": "55",
+          "rotulo": "conceptos nuevos en 2015",
+          "cifra": "historia-c02"
+        },
+        {
+          "dice": "2 niveles",
+          "valor": "2 + 9",
+          "rotulo": "niveles comerciales y de parqueo",
+          "cifra": "historia-c03",
+          "fuente": "Revista E&N"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "llegó Rooftop",
+          "lugar": "oakland.rooftop",
+          "texto": "Rooftop"
+        }
+      ],
+      "hechos": [
+        "historia-h02",
+        "historia-h03"
+      ],
+      "n": 4
+    },
+    {
+      "mundo": "complejo",
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "texto": "Después vino la tercera fase: 15 meses de obra que sumaron 93 mil metros cuadrados.",
+      "camara": [
+        {
+          "dice": "15 meses",
+          "mira": "oakland.ampliacion",
+          "azimut": 290,
+          "elevacion": 28,
+          "dist_m": 340
+        },
+        {
+          "al": "fin",
+          "mira": "oakland.ampliacion",
+          "azimut": 268,
+          "elevacion": 22,
+          "dist_m": 300
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la tercera fase",
+          "dur": 5.0,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "obra",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "15 meses",
+          "valor": "15",
+          "rotulo": "meses de obra",
+          "cifra": "historia-c22",
+          "fuente": "Prensa Libre",
+          "hasta_dice": "93 mil"
+        },
+        {
+          "dice": "93 mil",
+          "valor": "93,000 m²",
+          "rotulo": "nuevos",
+          "cifra": "historia-c18",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "edificio-h09"
+      ],
+      "n": 5
+    },
+    {
+      "mundo": "complejo",
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "texto": "Debajo, 4 pisos de parqueo con 1,200 lugares nuevos.",
+      "camara": [
+        {
+          "dice": "parqueo",
+          "mira": "oakland.sotanos",
+          "azimut": 254,
+          "elevacion": 15,
+          "dist_m": 250
+        },
+        {
+          "al": "fin",
+          "mira": "oakland.sotanos",
+          "azimut": 236,
+          "elevacion": 12,
+          "dist_m": 220
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Debajo",
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "subsuelo",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "4 pisos",
+          "valor": "4",
+          "rotulo": "sótanos",
+          "cifra": "edificio-c06",
+          "fuente": "Prensa Libre",
+          "hasta_dice": "1,200"
+        },
+        {
+          "dice": "lugares nuevos",
+          "valor": "1,200",
+          "rotulo": "parqueos nuevos",
+          "cifra": "edificio-c04",
+          "fuente": "Prensa Libre"
+        }
+      ],
+      "hechos": [
+        "edificio-h10"
+      ],
+      "n": 6
+    },
+    {
+      "mundo": "complejo",
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "texto": "El 8 de diciembre de 2023, su desarrolladora, Spectrum, anunció que Oakland Mall pasaba a ser Oakland Place, con unos 70 millones de dólares.",
+      "camara": [
+        {
+          "dice": "Spectrum, anunció",
+          "mira": "oakland.ampliacion",
+          "azimut": 232,
+          "elevacion": 26,
+          "dist_m": 380
+        },
+        {
+          "al": "fin",
+          "mira": "oakland.parque",
+          "azimut": 222,
+          "elevacion": 28,
+          "dist_m": 360
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Oakland Mall",
+          "dur": 1.2,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "subsuelo",
+          "de": 1,
+          "a": 0
+        },
+        {
+          "dice": "pasaba a ser",
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "abrir",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Oakland Place",
+          "lugar": "oakland.ampliacion",
+          "texto": "Oakland Place",
+          "sub": "antes Oakland Mall"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "70 millones",
+          "valor": "70 millones",
+          "rotulo": "de dólares de inversión",
+          "cifra": "historia-c06",
+          "dura": 2.5
+        }
+      ],
+      "hechos": [
+        "historia-h05"
+      ],
+      "n": 7
+    },
+    {
+      "mundo": "complejo",
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "texto": "Según Spectrum, empezó a abrir al día siguiente; el entretenimiento y la comida nueva quedaban para 2024.",
+      "camara": [
+        {
+          "dice": "empezó a abrir",
+          "mira": "oakland.acceso",
+          "azimut": 250,
+          "elevacion": 30,
+          "dist_m": 300
+        },
+        {
+          "al": "fin",
+          "mira": "oakland.parque",
+          "azimut": 226,
+          "elevacion": 30,
+          "dist_m": 320
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "empezó a abrir",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "oakland.acceso",
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "quedaban",
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "oakland.parque"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "el entretenimiento",
+          "valor": "2024",
+          "rotulo": "entretenimiento y comida nueva",
+          "cifra": "anio-2024",
+          "fuente": "Prensa Libre, con datos de Spectrum",
+          "dura": 2.6
+        }
+      ],
+      "hechos": [
+        "historia-h16",
+        "edificio-h26"
+      ],
+      "n": 8
+    },
+    {
+      "mundo": "rooftop",
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "transicion": "corte",
+      "texto": "En Rooftop hay una plaza al aire libre de más de 2,000 metros cuadrados, rodeada de restaurantes y con un techo que se cierra según el clima. Se llega por 4 elevadores y 18 gradas eléctricas.",
+      "camara": [
+        {
+          "mira": "rooftop.terrazas",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 48
+        },
+        {
+          "dice": "con un techo",
+          "para": true,
+          "mira": "rooftop.plaza",
+          "azimut": -15,
+          "elevacion": 30,
+          "dist_m": 105
+        },
+        {
+          "dice": "Se llega",
+          "mira": "rooftop.elevadores",
+          "azimut": -70,
+          "elevacion": 18,
+          "dist_m": 89
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "con un techo",
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "rooftop",
+          "nombre": "cerrar",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "rooftop.plaza",
+          "texto": "Rooftop",
+          "sub": "Oakland Place",
+          "hasta_dice": "al aire libre"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "más de 2,000",
+          "valor": "+2,000 m²",
+          "rotulo": "de plaza",
+          "cifra": "edificio-c15",
+          "fuente": "Revista E&N",
+          "hasta_dice": "rodeada de restaurantes"
+        },
+        {
+          "dice": "4 elevadores",
+          "valor": "4",
+          "rotulo": "elevadores",
+          "cifra": "edificio-c17",
+          "fuente": "Revista E&N",
+          "hasta_dice": "gradas"
+        },
+        {
+          "dice": "gradas",
+          "valor": "18",
+          "rotulo": "gradas eléctricas",
+          "cifra": "edificio-c18",
+          "fuente": "Revista E&N",
+          "dura": 2.2
+        }
+      ],
+      "hechos": [
+        "edificio-h04",
+        "edificio-h05",
+        "edificio-h06"
+      ],
+      "n": 9
+    },
+    {
+      "mundo": "atrio",
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "En la ampliación, dos plazas interiores en 5 niveles reciben luz de tragaluces, y abrieron dos anclas nuevas: H&M y Supermercados La Torre.",
+      "camara": [
+        {
+          "mira": "atrio.atrio",
+          "azimut": 90,
+          "elevacion": 24,
+          "dist_m": 62
+        },
+        {
+          "dice": "tragaluces",
+          "mira": "atrio.vacio",
+          "azimut": 96,
+          "elevacion": 26,
+          "dist_m": 50
+        },
+        {
+          "dice": "dos anclas",
+          "para": true,
+          "mira": "atrio.atrio",
+          "azimut": 90,
+          "elevacion": 20,
+          "dist_m": 46
+        },
+        {
+          "al": "fin",
+          "mira": "atrio.atrio",
+          "azimut": 92,
+          "elevacion": 20,
+          "dist_m": 44
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "dos anclas",
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "atrio",
+          "nombre": "anclas",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "atrio.atrio",
+          "texto": "La ampliación",
+          "sub": "por dentro",
+          "dura": 3
+        },
+        {
+          "dice": "dos anclas",
+          "lugar": "atrio.atrio",
+          "texto": "Anclas nuevas",
+          "sub": "H&M y Supermercados La Torre"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "5 niveles",
+          "valor": "5",
+          "rotulo": "niveles",
+          "cifra": "edificio-c05",
+          "fuente": "Prensa Libre",
+          "hasta_dice": "dos anclas"
+        }
+      ],
+      "hechos": [
+        "edificio-h10",
+        "edificio-h16",
+        "edificio-h23"
+      ],
+      "n": 10
+    },
+    {
+      "mundo": "atrio",
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "texto": "De acuerdo con Spectrum, 15 marcas internacionales abrieron ahí su primera tienda en Guatemala, y el complejo llegó a 400 marcas.",
+      "camara": [
+        {
+          "dice": "abrieron ahí",
+          "mira": "atrio.vacio-2",
+          "azimut": 84,
+          "elevacion": 20,
+          "dist_m": 52
+        },
+        {
+          "al": "fin",
+          "mira": "atrio.atrio",
+          "azimut": 100,
+          "elevacion": 26,
+          "dist_m": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "15 marcas",
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "atrio",
+          "nombre": "vitrinas",
+          "de": 0.15,
+          "a": 1,
+          "sfx": "lampara"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "15 marcas",
+          "valor": "15",
+          "rotulo": "marcas internacionales nuevas en Guatemala",
+          "cifra": "edificio-c14",
+          "hasta_dice": "400 marcas",
+          "fuente": "Spectrum"
+        },
+        {
+          "dice": "400 marcas",
+          "valor": "400",
+          "rotulo": "marcas en el complejo",
+          "cifra": "edificio-c11",
+          "dura": 2.2,
+          "fuente": "Spectrum"
+        }
+      ],
+      "hechos": [
+        "edificio-h18",
+        "edificio-h19"
+      ],
+      "n": 11
+    },
+    {
+      "mundo": "parque",
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "transicion": "corte",
+      "texto": "Afuera, un parque con jardines, juegos infantiles, una fuente que baila con la música y un espacio para mascotas.",
+      "camara": [
+        {
+          "mira": "park.parque",
+          "azimut": 0,
+          "elevacion": 24,
+          "dist_m": 100
+        },
+        {
+          "dice": "una fuente",
+          "para": true,
+          "mira": "park.fuente",
+          "azimut": 15,
+          "elevacion": 16,
+          "dist_m": 50
+        },
+        {
+          "al": "fin",
+          "mira": "park.petpark",
+          "azimut": -30,
+          "elevacion": 24,
+          "dist_m": 40
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "una fuente",
+          "dur": 1.4,
+          "tipo": "fase",
+          "pieza": "park",
+          "nombre": "bailar",
+          "de": 0.1,
+          "a": 1,
+          "sfx": "crecida"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "park.parque",
+          "texto": "Park",
+          "sub": "Oakland Place",
+          "dura": 2.2
+        }
+      ],
+      "hechos": [
+        "historia-h07",
+        "edificio-h14"
+      ],
+      "n": 12
+    },
+    {
+      "mundo": "calle",
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "transicion": "oscuro",
+      "fundido_s": 0.8,
+      "texto": "No era su primer premio: en 2018, ese mismo gremio ya le había dado el oro latinoamericano en renovaciones y ampliaciones.",
+      "camara": [
+        {
+          "mira": "oakland.fachada",
+          "azimut": 300,
+          "elevacion": 22,
+          "dist_m": 240
+        },
+        {
+          "al": "fin",
+          "mira": "oakland.rooftop",
+          "azimut": 284,
+          "elevacion": 24,
+          "dist_m": 290
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el oro",
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "oakland.rooftop",
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "oakland.fachada",
+          "texto": "Oakland Place",
+          "sub": "zona 10",
+          "dura": 2.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2018",
+          "valor": "Oro 2018",
+          "rotulo": "ICSC Latinoamérica · renovaciones y ampliaciones",
+          "cifra": "anio-2018",
+          "fuente": "ICSC"
+        }
+      ],
+      "hechos": [
+        "premios-h04"
+      ],
+      "n": 13
+    },
+    {
+      "mundo": "calle",
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "texto": "En 2025, cuenta Spectrum, compitió con 35 propuestas internacionales y después con 7 finalistas.",
+      "camara": [
+        {
+          "dice": "compitió",
+          "mira": "oakland.ampliacion",
+          "azimut": 252,
+          "elevacion": 22,
+          "dist_m": 330
+        },
+        {
+          "al": "fin",
+          "mira": "oakland.centro",
+          "azimut": 256,
+          "elevacion": 22,
+          "dist_m": 380
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "35 propuestas",
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "oakland.ampliacion"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "35 propuestas",
+          "valor": "35",
+          "rotulo": "propuestas internacionales",
+          "cifra": "premios-c05",
+          "fuente": "Spectrum, vía Infobae",
+          "hasta_dice": "7 finalistas"
+        },
+        {
+          "dice": "7 finalistas",
+          "valor": "7",
+          "rotulo": "finalistas",
+          "cifra": "premios-c08",
+          "fuente": "Spectrum, vía Infobae"
+        }
+      ],
+      "hechos": [
+        "premios-h06"
+      ],
+      "n": 14
+    },
+    {
+      "mundo": "calle",
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "texto": "El 4 de diciembre lo nombró Best of the Best de su categoría: un mall tradicional que, por fases, se volvió un centro urbano de usos mixtos.",
+      "camara": [
+        {
+          "dice": "Best of the Best",
+          "mira": "oakland.centro",
+          "azimut": 280,
+          "elevacion": 22,
+          "dist_m": 400
+        },
+        {
+          "al": "fin",
+          "mira": "oakland.centro",
+          "azimut": 316,
+          "elevacion": 26,
+          "dist_m": 440
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Best of the Best",
+          "dur": 4.0,
+          "tipo": "resaltar",
+          "pieza": "oakland",
+          "sfx": "corriente"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Best of the Best",
+          "lugar": "oakland.centro",
+          "texto": "Best of the Best",
+          "sub": "ICSC · diseño y desarrollo"
+        }
+      ],
+      "hechos": [
+        "premios-h11",
+        "premios-h02",
+        "premios-h12"
+      ],
+      "n": 15
+    },
+    {
+      "mundo": "premio",
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 6,
+      "transicion": "oscuro",
+      "fundido_s": 0.8,
+      "texto": "Empezó con 122 tiendas en 2008. Hoy suma 400 marcas, un parque y una plaza en lo alto.",
+      "final": "De 122 tiendas a 400 marcas: Oakland creció por fases.",
+      "camara": [
+        {
+          "mira": "oakland.centro",
+          "azimut": 318,
+          "elevacion": 26,
+          "dist_m": 460
+        },
+        {
+          "dice": "Hoy suma",
+          "mira": "oakland.parque",
+          "azimut": 310,
+          "elevacion": 25,
+          "dist_m": 295
+        },
+        {
+          "al": "fin",
+          "mira": "oakland.centro",
+          "azimut": 300,
+          "elevacion": 32,
+          "dist_m": 408
+        }
+      ],
+      "velo_dice": "una plaza en lo alto",
+      "eventos": [
+        {
+          "dice": "Empezó",
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "encender",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "un parque",
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "lugar": "oakland.parque"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "122 tiendas",
+          "valor": "122",
+          "rotulo": "tiendas en 2008",
+          "cifra": "edificio-c27",
+          "fuente": "ICSC",
+          "hasta_dice": "Hoy suma"
+        }
+      ],
+      "hechos": [
+        "edificio-h19"
+      ],
+      "n": 16
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "por_mundo": {
+      "premio": "noche",
+      "complejo": "dia",
+      "rooftop": "dia",
+      "parque": "dia",
+      "calle": "dia"
+    },
+    "razon": "La idea visual es un edificio que crece por fases y lo que cuenta cada fase tiene cuerpo (una fachada de vidrio y piedra, una plaza al aire libre, un techo que se cierra, un parque con fuente): `dia` es el estilo que asienta volúmenes con su sombra y deja leer de cerca materiales y gente, que es lo que pide el usuario («que su 3D se vea muy bien hecho»). El segundo mejor era `plano` (infraestructura y obra, línea clara sobre azul): leería bien las fases y los sótanos en corte, pero convierte un lugar vivido y comercial en un diagrama técnico y apaga la vida de las plazas. Por mundo: `noche` en el gancho y el cierre (el complejo encendido; el segundo, `color`, no tiene ventanas que se enciendan ni deja el premio como lo único en acento), `color` en el mapa del dónde (el mapa de día que encaja con las escenas de día; `noche` lo volvería un mapa de luces sin razón), y `dia` en las cuatro escenas de cerca y en la calle al atardecer (`contorno` serviría para el edificio de 2008 como tiempo que ya no existe, pero el mismo edificio sigue en pie y crece en el mismo mundo: partirlo en dos estilos rompería la idea de que es el mismo lugar).",
+    "confianza": "alta"
+  },
+  "idea_visual": "El edificio de 2008 crece frente a la cámara capa por capa —un nivel nuevo, Rooftop, la ampliación de 2023 con su parque y sus sótanos— y de noche se enciende entero, como lo único en acento, cuando llega el premio.",
+  "protagonista": "oakland",
+  "mundos": {
+    "premio": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "noche",
+      "sonido": "amb-noche",
+      "lugares": {
+        "oakland-place": {
+          "lon": -90.5071975,
+          "lat": 14.598897,
+          "nombre": "Oakland Place (antes Oakland Mall), Diagonal 6, zona 10",
+          "fuente": "historia-lugar-oakland / edificio-lugar-mall (OpenStreetMap Nominatim, precisión aproximada)"
+        },
+        "ampliacion": {
+          "lon": -90.5069794,
+          "lat": 14.5998472,
+          "nombre": "Oakland Place, ampliación",
+          "fuente": "edificio-lugar-anexo (OpenStreetMap Nominatim, precisión aproximada)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "suelo",
+          "tipo": "sueloosm",
+          "lugar": "oakland",
+          "radio_m": 900,
+          "clases": [
+            "todas"
+          ],
+          "cesped_variacion": 0.5,
+          "setos": true,
+          "losa_nucleo_radio_m": 0,
+          "semilla": 1
+        },
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "oakland",
+          "tipo": "oaklandplace",
+          "epoca": "2023",
+          "gente": 32,
+          "carros": 60,
+          "obreros": 8,
+          "personajes": true,
+          "semilla": 1,
+          "entorno": "zona10",
+          "entorno_radio_m": 450,
+          "iluminar_mall": 1,
+          "trafico": 48,
+          "realce_mall": 0.7
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "quitar": [
+            {
+              "lugar": "oakland.centro",
+              "radio_m": 450
+            }
+          ],
+          "tono_variado": 0.5,
+          "equipos_techo": true,
+          "niveles_visuales": [
+            4,
+            8
+          ],
+          "semilla": 3
+        },
+        {
+          "id": "trafico",
+          "tipo": "arboladotraficoosm",
+          "lugar": "oakland",
+          "radio_m": 700,
+          "carros_densidad": 0.5,
+          "semilla": 1
+        },
+        {
+          "id": "vida",
+          "tipo": "vidacallesosm",
+          "lugar": "oakland",
+          "radio_m": 300,
+          "clases": [
+            "peatonal",
+            "residencial"
+          ],
+          "gente": 30,
+          "grupos": 4,
+          "semilla": 1
+        },
+        {
+          "id": "guardia-acceso",
+          "tipo": "actor",
+          "objeto": "guardia",
+          "lugar": "oakland.acceso",
+          "pose": "de_pie",
+          "tamano": 4
+        },
+        {
+          "id": "visitante-1",
+          "tipo": "actor",
+          "objeto": "ejecutiva",
+          "lugar": "oakland.acceso",
+          "pose": "caminar",
+          "tamano": 4
+        },
+        {
+          "id": "visitante-2",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "oakland.parque",
+          "pose": "caminar",
+          "tamano": 5
+        },
+        {
+          "id": "visitante-3",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "lugar": "oakland.fachada",
+          "pose": "caminar",
+          "tamano": 4
+        }
+      ],
+      "protagonista": "oakland",
+      "escena": {
+        "que_pasa": "el complejo de hoy (el edificio de 2008, Rooftop y la ampliación de 2023 con su parque) de noche sobre la Diagonal 6: sus partes se encienden una tras otra, como se fueron sumando",
+        "quien": "visitantes que entran y salen; carros en la Diagonal 6",
+        "con_que": "el edificio, sus accesos, el parque con luz, el tráfico de la calle",
+        "se_mueve": "ventanas y plazas que se encienden por fases (2008 → Rooftop → ampliación → parque), carros por la Diagonal 6, gente en los accesos",
+        "sostiene": [
+          {
+            "que": "Oakland Place en la zona 10, entorno urbano denso con tráfico",
+            "hecho": "visual-premio-h01"
+          },
+          {
+            "que": "el edificio original con fachada de vidrio templado y piedra",
+            "hecho": "visual-premio-h02"
+          },
+          {
+            "que": "Rooftop con áreas verdes y techo retráctil abierto",
+            "hecho": "visual-premio-h03"
+          },
+          {
+            "que": "gente de noche en Rooftop (abre hasta la medianoche)",
+            "hecho": "visual-premio-h04"
+          },
+          {
+            "que": "el parque con fuente, juegos, pet park y fire pits",
+            "hecho": "visual-premio-h05"
+          },
+          {
+            "que": "la ampliación con sus tragaluces",
+            "hecho": "visual-premio-h07"
+          },
+          {
+            "que": "el encendido por fases y el color de la luz",
+            "generico": true
+          },
+          {
+            "que": "cuántos carros y cuánta gente",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Mundo del gancho; el cierre vuelve aquí (C3D13). El premio no se dibuja en 3D: va en la capa (texto y fuente ICSC)."
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "lugares": {
+        "oakland-place": {
+          "lon": -90.5071975,
+          "lat": 14.598897,
+          "nombre": "Oakland Place, zona 10",
+          "fuente": "historia-lugar-oakland (OpenStreetMap Nominatim)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT01"
+        }
+      ],
+      "protagonista": "ubicacion",
+      "notas": "Momento de mapa (C3D20): país → departamento de Guatemala → zona 10."
+    },
+    "complejo": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "oakland-place": {
+          "lon": -90.5071975,
+          "lat": 14.598897,
+          "nombre": "Oakland Mall, Diagonal 6, zona 10",
+          "fuente": "edificio-lugar-mall (OpenStreetMap Nominatim, precisión aproximada)"
+        },
+        "ampliacion": {
+          "lon": -90.5069794,
+          "lat": 14.5998472,
+          "nombre": "la ampliación de 2023",
+          "fuente": "edificio-lugar-anexo (OpenStreetMap Nominatim, precisión aproximada)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "suelo",
+          "tipo": "sueloosm",
+          "lugar": "oakland",
+          "radio_m": 900,
+          "clases": [
+            "todas"
+          ],
+          "cesped_variacion": 0.5,
+          "setos": true,
+          "losa_nucleo_radio_m": 0,
+          "semilla": 1
+        },
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "oakland",
+          "tipo": "oaklandplace",
+          "epoca": "2008",
+          "gente": 32,
+          "carros": 60,
+          "obreros": 8,
+          "personajes": true,
+          "semilla": 1,
+          "entorno": "zona10",
+          "entorno_radio_m": 450,
+          "iluminar_mall": 0,
+          "trafico": 48,
+          "realce_mall": 0.7
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "quitar": [
+            {
+              "lugar": "oakland.centro",
+              "radio_m": 450
+            }
+          ],
+          "tono_variado": 0.5,
+          "equipos_techo": true,
+          "niveles_visuales": [
+            4,
+            8
+          ],
+          "semilla": 3
+        },
+        {
+          "id": "trafico",
+          "tipo": "arboladotraficoosm",
+          "lugar": "oakland",
+          "radio_m": 700,
+          "carros_densidad": 0.5,
+          "semilla": 1
+        },
+        {
+          "id": "vida",
+          "tipo": "vidacallesosm",
+          "lugar": "oakland",
+          "radio_m": 300,
+          "clases": [
+            "peatonal",
+            "residencial"
+          ],
+          "gente": 30,
+          "grupos": 4,
+          "semilla": 1
+        },
+        {
+          "id": "albanil-1",
+          "tipo": "actor",
+          "objeto": "albanil",
+          "lugar": "oakland.ampliacion",
+          "pose": "cargar",
+          "tamano": 4
+        },
+        {
+          "id": "volteo-1",
+          "tipo": "actor",
+          "objeto": "volteo",
+          "lugar": "oakland.ampliacion"
+        },
+        {
+          "id": "camion-1",
+          "tipo": "actor",
+          "objeto": "camion",
+          "lugar": "oakland.ampliacion"
+        },
+        {
+          "id": "visitante-c",
+          "tipo": "actor",
+          "objeto": "ejecutivo",
+          "lugar": "oakland.acceso",
+          "pose": "caminar",
+          "tamano": 4
+        }
+      ],
+      "protagonista": "oakland",
+      "escena": {
+        "que_pasa": "el mall de 2008 sobre su lote de la zona 10 y cada fase que se le suma: en 2015 un nivel nuevo, en 2016 Rooftop con nueve niveles de estacionamiento, de 2022 a 2023 la obra de la tercera fase (dos plazas de cinco niveles y cuatro sótanos de parqueo) y el parque",
+        "quien": "obreros en la obra de la tercera fase; visitantes y carros que entran cuando abre",
+        "con_que": "grúas torre, volteos, excavación para los sótanos, carros que bajan al parqueo",
+        "se_mueve": "cada fase sube cuando la voz la nombra; en la obra, grúas que giran, volteos y obreros; en el corte, los cuatro sótanos que se llenan de carros; al abrir, gente que entra por los accesos",
+        "sostiene": [
+          {
+            "que": "el mall de 2008: fachada de vidrio templado y piedra natural",
+            "hecho": "visual-complejo-h01"
+          },
+          {
+            "que": "el orden de las fases: 2008, nivel de 2015, Rooftop 2016, tercera fase 2023",
+            "hecho": "edificio-h01"
+          },
+          {
+            "que": "nivel de 2015 en planta baja; Rooftop de 2 niveles comerciales y 9 de estacionamiento",
+            "hecho": "edificio-h03"
+          },
+          {
+            "que": "tercera fase: 93 mil m2 y 15 meses de obra",
+            "hecho": "edificio-h09"
+          },
+          {
+            "que": "dos plazas en cinco niveles, cuatro sótanos y tragaluces",
+            "hecho": "visual-complejo-h06"
+          },
+          {
+            "que": "el parque al aire libre",
+            "hecho": "visual-complejo-h07"
+          },
+          {
+            "que": "la obra (grúas, volteos, obreros) y la disposición de cada volumen en el lote",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El protagonista del video. Época 2008 y cada fase entra con `fase` sobre oaklandplace anclada a su frase; la obra se dibuja genérica (ninguna fuente la describe). Años y cifras, en la capa."
+    },
+    "rooftop": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "rooftop": {
+          "lon": -90.5071975,
+          "lat": 14.598897,
+          "nombre": "Rooftop, Oakland",
+          "fuente": "edificio-lugar-mall (posición del complejo; la de Rooftop dentro del lote es duda visual)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "rooftop",
+          "tipo": "rooftopplaza",
+          "lugar": "rooftop",
+          "rumbo": 0,
+          "tamano": 1,
+          "alto_m": 26,
+          "cerrar": 0,
+          "mesas": 22,
+          "meseros": 3,
+          "gente": 12,
+          "personajes": true,
+          "entorno": true,
+          "semilla": 1,
+          "opacidad_techo": 0.06
+        },
+        {
+          "id": "comensal-1",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "lugar": "rooftop.terrazas",
+          "pose": "sentado_sorber"
+        },
+        {
+          "id": "comensal-2",
+          "tipo": "actor",
+          "objeto": "ejecutiva",
+          "lugar": "rooftop.terrazas",
+          "pose": "hablar"
+        },
+        {
+          "id": "paseante-r1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "rooftop.plaza",
+          "pose": "caminar"
+        },
+        {
+          "id": "paseante-r2",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "rooftop.plaza",
+          "pose": "caminar"
+        },
+        {
+          "id": "subiendo",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "lugar": "rooftop.gradas",
+          "pose": "caminar"
+        }
+      ],
+      "protagonista": "rooftop",
+      "escena": {
+        "que_pasa": "la plaza central de Rooftop al aire libre, con áreas verdes y restaurantes alrededor; el techo retráctil se cierra según el clima; la gente llega por elevadores y gradas eléctricas",
+        "quien": "comensales en las terrazas, meseros que atienden y gente que llega y cruza la plaza",
+        "con_que": "mesas, sombrillas, arriates, el techo retráctil, elevadores y gradas eléctricas",
+        "se_mueve": "el techo que se extiende sobre la plaza, los peldaños de las gradas con gente, las cabinas de los elevadores, meseros y comensales",
+        "sostiene": [
+          {
+            "que": "plaza central al aire libre con áreas verdes, rodeada de restaurantes",
+            "hecho": "visual-rooftop-h01"
+          },
+          {
+            "que": "techo retráctil que se cierra según el clima (forma genérica)",
+            "hecho": "visual-rooftop-h03"
+          },
+          {
+            "que": "4 elevadores y 18 gradas eléctricas (sin ubicación exacta)",
+            "hecho": "visual-rooftop-h04"
+          },
+          {
+            "que": "segundo nivel con academias, gimnasio y spa",
+            "hecho": "visual-rooftop-h06"
+          },
+          {
+            "que": "de día, en su horario",
+            "hecho": "visual-rooftop-h07"
+          },
+          {
+            "que": "forma del techo, mobiliario, número de mesas y gente",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "atrio": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "ampliacion": {
+          "lon": -90.5069794,
+          "lat": 14.5998472,
+          "nombre": "Oakland Place, ampliación",
+          "fuente": "edificio-lugar-anexo (OpenStreetMap Nominatim, precisión aproximada)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "atrio",
+          "tipo": "atriomall",
+          "lugar": "ampliacion",
+          "rumbo": 0,
+          "tamano": 1,
+          "niveles": 5,
+          "plazas": 2,
+          "vitrinas": 0.15,
+          "anclas": 2,
+          "abrir": 0,
+          "gente": 40,
+          "personajes": true,
+          "semilla": 3,
+          "tragaluz": 1,
+          "macetas": 8
+        },
+        {
+          "id": "compradora",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": "atrio.nivel-1",
+          "pose": "caminar"
+        },
+        {
+          "id": "ejecutivo-a",
+          "tipo": "actor",
+          "objeto": "ejecutivo",
+          "lugar": "atrio.gradas",
+          "pose": "de_pie"
+        },
+        {
+          "id": "joven-a",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "lugar": "atrio.vacio",
+          "pose": "caminar"
+        },
+        {
+          "id": "nina-a",
+          "tipo": "actor",
+          "objeto": "nina",
+          "lugar": "atrio.vacio-2",
+          "pose": "caminar"
+        },
+        {
+          "id": "abuela-a",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "lugar": "atrio.ancla-2",
+          "pose": "caminar"
+        }
+      ],
+      "protagonista": "atrio",
+      "escena": {
+        "que_pasa": "el interior de la ampliación: dos plazas en cinco niveles bajo tragaluces; las dos anclas nuevas abren y las vitrinas se encienden",
+        "quien": "visitantes con bolsas que caminan por las galerías y suben y bajan por las gradas",
+        "con_que": "gradas eléctricas, barandas de vidrio, vitrinas sin marca, tragaluces",
+        "se_mueve": "las gradas con gente, visitantes por las galerías, los tapiales de las anclas que bajan y las vitrinas que se encienden",
+        "sostiene": [
+          {
+            "que": "dos plazas interiores en cinco niveles",
+            "hecho": "visual-atrio-h01"
+          },
+          {
+            "que": "tragaluces en el techo",
+            "hecho": "visual-atrio-h02"
+          },
+          {
+            "que": "dos vitrinas grandes de anclas sin logo",
+            "hecho": "visual-atrio-h03"
+          },
+          {
+            "que": "vitrinas genéricas que se encienden por las 15 marcas nuevas",
+            "hecho": "visual-atrio-h05"
+          },
+          {
+            "que": "interior despejado con luz pareja",
+            "hecho": "visual-atrio-h07"
+          },
+          {
+            "que": "gradas eléctricas, barandas, número de vitrinas y gente",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Ninguna vitrina ni ancla lleva logo: H&M, La Torre y las cifras van en la capa."
+    },
+    "parque": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "parque": {
+          "lon": -90.5069794,
+          "lat": 14.5998472,
+          "nombre": "Park, Oakland Place",
+          "fuente": "edificio-lugar-anexo (posición de la ampliación; la del parque dentro del lote es duda visual)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "park",
+          "tipo": "parquemall",
+          "lugar": "parque",
+          "rumbo": 0,
+          "tamano": 1,
+          "bailar": 0.1,
+          "gente": 16,
+          "ninos": 8,
+          "perros": 5,
+          "mesas": 16,
+          "personajes": true,
+          "semilla": 1
+        },
+        {
+          "id": "perro-paseo",
+          "tipo": "actor",
+          "objeto": "perro",
+          "camino": "park.sendero-pet",
+          "claves": [
+            {
+              "t": 0,
+              "s": "5%"
+            },
+            {
+              "t": 6,
+              "s": "100%",
+              "dice": "un espacio"
+            }
+          ]
+        },
+        {
+          "id": "nino-p",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "park.juegos",
+          "pose": "caminar"
+        },
+        {
+          "id": "nina-p",
+          "tipo": "actor",
+          "objeto": "nina",
+          "lugar": "park.juegos",
+          "pose": "caminar"
+        },
+        {
+          "id": "mama-p",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": "park.fuente",
+          "pose": "de_pie"
+        },
+        {
+          "id": "abuelo-p",
+          "tipo": "actor",
+          "objeto": "anciano",
+          "lugar": "park.senderos",
+          "pose": "caminar"
+        },
+        {
+          "id": "perro-pp1",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "park.petpark",
+          "pose": "trotar"
+        },
+        {
+          "id": "perro-pp2",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "park.petpark",
+          "pose": "quieto",
+          "variante": 2,
+          "lado_m": 3
+        },
+        {
+          "id": "duena-pp",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "junto_a": "perro-pp2",
+          "pose": "de_pie"
+        }
+      ],
+      "protagonista": "park",
+      "escena": {
+        "que_pasa": "el parque al aire libre de la ampliación: jardines y senderos, la fuente que baila, juegos, pet park, fire pits y restaurantes",
+        "quien": "familias que pasean, niños en los juegos, gente con su perro, comensales",
+        "con_que": "fuente con chorros, juegos infantiles, pet park cercado, fire pits, bancas y árboles",
+        "se_mueve": "los chorros que suben y bajan, columpios y sube y baja, perros que trotan, familias por los senderos",
+        "sostiene": [
+          {
+            "que": "jardines, descanso y senderos",
+            "hecho": "visual-parque-h06"
+          },
+          {
+            "que": "fuente con chorros que suben y bajan con la música",
+            "hecho": "visual-parque-h02"
+          },
+          {
+            "que": "juegos infantiles con niños",
+            "hecho": "visual-parque-h03"
+          },
+          {
+            "que": "pet park y senderos con perros",
+            "hecho": "visual-parque-h04"
+          },
+          {
+            "que": "fire pits con bancas",
+            "hecho": "visual-parque-h05"
+          },
+          {
+            "que": "restaurantes de Park sin rótulos",
+            "hecho": "visual-parque-h08"
+          },
+          {
+            "que": "dónde queda cada cosa, tamaño del parque y la gente",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El área del parque está en disputa (4,500 m2 frente a 32,000 pies cuadrados): no se dice ni se mide."
+    },
+    "calle": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "atardecer",
+      "hora_razon": "los premios se cuentan mientras cae la tarde sobre la Diagonal 6: el atardecer prepara el regreso al complejo encendido de noche del cierre",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "oakland-place": {
+          "lon": -90.5071975,
+          "lat": 14.598897,
+          "nombre": "Oakland Place sobre la Diagonal 6, zona 10",
+          "fuente": "historia-lugar-oakland (OpenStreetMap Nominatim)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "suelo",
+          "tipo": "sueloosm",
+          "lugar": "oakland",
+          "radio_m": 900,
+          "clases": [
+            "todas"
+          ],
+          "cesped_variacion": 0.5,
+          "setos": true,
+          "losa_nucleo_radio_m": 0,
+          "semilla": 1
+        },
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "oakland",
+          "tipo": "oaklandplace",
+          "epoca": "2023",
+          "gente": 32,
+          "carros": 60,
+          "obreros": 8,
+          "personajes": true,
+          "semilla": 1,
+          "entorno": "zona10",
+          "entorno_radio_m": 450,
+          "iluminar_mall": 0.8,
+          "trafico": 72,
+          "realce_mall": 0.7
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "quitar": [
+            {
+              "lugar": "oakland.centro",
+              "radio_m": 450
+            }
+          ],
+          "tono_variado": 0.5,
+          "equipos_techo": true,
+          "niveles_visuales": [
+            4,
+            8
+          ],
+          "semilla": 3
+        },
+        {
+          "id": "trafico",
+          "tipo": "arboladotraficoosm",
+          "lugar": "oakland",
+          "radio_m": 700,
+          "carros_densidad": 0.5,
+          "semilla": 1
+        },
+        {
+          "id": "vida",
+          "tipo": "vidacallesosm",
+          "lugar": "oakland",
+          "radio_m": 300,
+          "clases": [
+            "peatonal",
+            "residencial"
+          ],
+          "gente": 30,
+          "grupos": 4,
+          "semilla": 1
+        },
+        {
+          "id": "guardia-calle",
+          "tipo": "actor",
+          "objeto": "guardia",
+          "lugar": "oakland.acceso",
+          "pose": "de_pie",
+          "tamano": 4
+        },
+        {
+          "id": "paseante-1",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": "oakland.fachada",
+          "pose": "caminar",
+          "tamano": 4
+        },
+        {
+          "id": "paseante-2",
+          "tipo": "actor",
+          "objeto": "nina",
+          "lugar": "oakland.parque",
+          "pose": "caminar",
+          "tamano": 4
+        },
+        {
+          "id": "bus-diagonal",
+          "tipo": "actor",
+          "objeto": "bus",
+          "lugar": "oakland.rampa"
+        }
+      ],
+      "protagonista": "oakland",
+      "escena": {
+        "que_pasa": "el complejo de hoy desde la avenida del frente al atardecer, con su tráfico y la gente en los accesos, mientras se cuentan sus premios",
+        "quien": "peatones y visitantes en los accesos; conductores",
+        "con_que": "carros, un bus, banquetas, árboles de la calle, edificios vecinos",
+        "se_mueve": "carros por la avenida, el bus que avanza, gente que entra y sale; el complejo se resalta con cada premio",
+        "sostiene": [
+          {
+            "que": "la avenida frente al complejo, con mucho tráfico",
+            "hecho": "visual-calle-h03"
+          },
+          {
+            "que": "entorno de oficinas y comercios",
+            "hecho": "visual-calle-h04"
+          },
+          {
+            "que": "fachada de vidrio y piedra del mall de 2008",
+            "hecho": "visual-complejo-h01"
+          },
+          {
+            "que": "premios en la capa: Oro 2018, 35 y 7 finalistas, Best of the Best",
+            "hecho": "premios-h04"
+          },
+          {
+            "que": "sentido de la avenida, carros y gente",
+            "generico": true
+          }
+        ]
+      }
+    }
+  },
+  "pie": "Fuentes: ICSC, Spectrum, Prensa Libre, E&N, Infobae · Relieve: Mapzen · Deptos.: geoBoundaries · © OpenStreetMap",
+  "aviso": "Maqueta · no a escala",
+  "gancho": {
+    "id": "g1",
+    "familia": "revelacion",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, Oakland ganó el premio de diseño más alto del gremio mundial de malls. Está en la zona 10 de la capital, y lo que ganó no es el mall con el que empezó. Abrió en noviembre de 2008, con fachada de vidrio templado y piedra, y 122 tiendas. En 2015 sumó un nivel nuevo con 55 conceptos. Un año después llegó Rooftop: 2 niveles comerciales y 9 de estacionamiento. Después vino la tercera fase: 15 meses de obra que sumaron 93 mil metros cuadrados. Debajo, 4 pisos de parqueo con 1,200 lugares nuevos. El 8 de diciembre de 2023, su desarrolladora, Spectrum, anunció que Oakland Mall pasaba a ser Oakland Place, con unos 70 millones de dólares. Según Spectrum, empezó a abrir al día siguiente; el entretenimiento y la comida nueva quedaban para 2024. En Rooftop hay una plaza al aire libre de más de 2,000 metros cuadrados, rodeada de restaurantes y con un techo que se cierra según el clima. Se llega por 4 elevadores y 18 gradas eléctricas. En la ampliación, dos plazas interiores en 5 niveles reciben luz de tragaluces, y abrieron dos anclas nuevas: H&M y Supermercados La Torre. De acuerdo con Spectrum, 15 marcas internacionales abrieron ahí su primera tienda en Guatemala, y el complejo llegó a 400 marcas. Afuera, un parque con jardines, juegos infantiles, una fuente que baila con la música y un espacio para mascotas. No era su primer premio: en 2018, ese mismo gremio ya le había dado el oro latinoamericano en renovaciones y ampliaciones. En 2025, cuenta Spectrum, compitió con 35 propuestas internacionales y después con 7 finalistas. El 4 de diciembre lo nombró Best of the Best de su categoría: un mall tradicional que, por fases, se volvió un centro urbano de usos mixtos. Empezó con 122 tiendas en 2008. Hoy suma 400 marcas, un parque y una plaza en lo alto.",
+  "no_afirmar": [
+    "«el mejor centro comercial de Centroamérica» (ninguna fuente lo dice) ni «el mejor del mundo» como hecho (solo opinión de ACECOGUA, sin hecho verificado en el trabajo: no se usa)",
+    "que la ampliación abrió completa en 2023: se dice que se anunció el 8 de diciembre de 2023 y que empezó a abrir el 9 de diciembre de 2023 según Spectrum, con entretenimiento y gastronomía en 2024 (disputa con ICSC, que la fecha en 2024)",
+    "nada del ángulo ambiental: ni LEED, ni sostenibilidad, ni paneles solares, ni la mención en sostenibilidad (pedido del usuario)",
+    "el tamaño del parque (4,500 m2 frente a más de 32,000 pies cuadrados: en disputa)",
+    "visitantes por año (descartado) y empleos en operación (4 mil: expectativa)",
+    "el árbol de Swarovski como «el primero de Centroamérica» (afirmación de una nota)",
+    "la cita del CEO de Spectrum (descartada)",
+    "la ciudad o el lugar de la ceremonia del premio de 2025 (no se dibuja ni se dice)",
+    "que el ICSC haga un ranking de centros comerciales: el Best of the Best es un premio de diseño y desarrollo en su categoría",
+    "logos, rótulos o fachadas de marcas en el 3D (los nombres van solo en la capa)",
+    "la posición exacta de Rooftop, del parque y de los sótanos dentro del lote hasta que la referencia visual la verifique",
+    "cuántos carros o cuánta gente hay: el tráfico y la gente ilustran"
+  ],
+  "promesa": {
+    "texto": "lo que ganó no es el mall con el que empezó",
+    "escena": 2,
+    "pago": 15
+  },
+  "palabra_clave": "Oakland Place",
+  "caption": {
+    "tiktok": "Oakland Place, en la zona 10, ganó el Best of the Best de los premios de diseño y desarrollo del ICSC, anunciado el 4 de diciembre de 2025. Abrió en 2008 con 122 tiendas y su tercera fase sumó 93,000 m² en 15 meses. Según Spectrum, hoy reúne 400 marcas. De 122 tiendas a 400 marcas: Oakland creció por fases. #Guatemala #OaklandPlace #zona10",
+    "instagram": "Oakland Place, en la zona 10, ganó el Best of the Best de los Global Design & Development Awards del ICSC (anunciado el 4 de diciembre de 2025). Abrió en noviembre de 2008 con 122 tiendas, sumó un nivel en 2015, luego Rooftop, y su tercera fase agregó 93,000 m², 4 sótanos de parqueo y un parque. Spectrum anunció la ampliación el 8 de diciembre de 2023: según la desarrolladora, empezó a abrir al día siguiente y el entretenimiento y la comida nueva quedaban para 2024. De 122 tiendas a 400 marcas: Oakland creció por fases.\n\n#Guatemala #OaklandPlace #CentrosComerciales #zona10",
+    "facebook": "Oakland Place, en la zona 10 de la capital, ganó el Best of the Best de los Global Design & Development Awards del ICSC, anunciado el 4 de diciembre de 2025. Según Spectrum, su desarrolladora, compitió con 35 propuestas internacionales y después con 7 finalistas. En 2018 ya había recibido el Oro latinoamericano del ICSC en renovaciones y ampliaciones. Así creció: 122 tiendas en 2008, un nivel nuevo en 2015, Rooftop, y una tercera fase de 93,000 m² en 15 meses con 1,200 parqueos nuevos. De 122 tiendas a 400 marcas: Oakland creció por fases.",
+    "shorts": "Oakland Place: el mall de Guatemala que ganó el Best of the Best del ICSC\nAbrió en 2008 con 122 tiendas. De 122 tiendas a 400 marcas: Oakland creció por fases. #Guatemala #OaklandPlace #Shorts"
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 vida: actores legibles (crítico)",
+      "elemento": "mundos.premio.guardia-acceso",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 4
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 vida: actores legibles (crítico)",
+      "elemento": "mundos.premio.visitante-1",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 4
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 vida: actores legibles (crítico)",
+      "elemento": "mundos.premio.visitante-2",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 5
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 vida: actores legibles (crítico)",
+      "elemento": "mundos.premio.visitante-3",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 4
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 vida: actores legibles (crítico)",
+      "elemento": "mundos.complejo.albanil-1",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 4
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 vida: actores legibles (crítico)",
+      "elemento": "mundos.complejo.visitante-c",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 4
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 vida: actores legibles (crítico)",
+      "elemento": "mundos.calle.guardia-calle",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 4
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 vida: actores legibles (crítico)",
+      "elemento": "mundos.calle.paseante-1",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 4
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 vida: actores legibles (crítico)",
+      "elemento": "mundos.calle.paseante-2",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 4
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 8,
+      "quita": [],
+      "por": "3C12 escena 8: acotar a lo anunciado (crítico)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "en 2024 llegaron el entretenimiento y la comida nueva"
+      },
+      "cambios": {
+        "frase": "el entretenimiento y la comida nueva quedaban para 2024"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 8,
+      "quita": [],
+      "por": "3C12 escena 8: acotar a lo anunciado (crítico)",
+      "elemento": "eventos:1",
+      "antes": {
+        "dice": "llegaron"
+      },
+      "cambios": {
+        "dice": "quedaban"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 8,
+      "quita": [],
+      "por": "3C12 escena 8: acotar a lo anunciado (crítico)",
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 2.0
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "3C11 claridad escena 9: encuadre de elevadores (crítico)",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "rooftop.elevadores",
+        "azimut": -70,
+        "elevacion": 24,
+        "dist_m": 70
+      },
+      "cambios": {
+        "mira": "rooftop.elevadores",
+        "azimut": -70,
+        "elevacion": 18,
+        "dist_m": 89
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección: entorno zona10, iluminar_mall, trafico (oaklandplace) y opacidad_techo (rooftopplaza) del constructor; M3D15 del gancho con encuadre",
+      "elemento": "mundos.premio.oakland",
+      "antes": {
+        "entorno": null,
+        "entorno_radio_m": null,
+        "iluminar_mall": null,
+        "trafico": null
+      },
+      "cambios": {
+        "entorno": "zona10",
+        "entorno_radio_m": 450,
+        "iluminar_mall": 1,
+        "trafico": 48
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección: entorno zona10, iluminar_mall, trafico (oaklandplace) y opacidad_techo (rooftopplaza) del constructor; M3D15 del gancho con encuadre",
+      "elemento": "mundos.premio.edificios",
+      "antes": {
+        "quitar": [
+          {
+            "lugar": "oakland.centro",
+            "radio_m": 150
+          }
+        ]
+      },
+      "cambios": {
+        "quitar": [
+          {
+            "lugar": "oakland.centro",
+            "radio_m": 450
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección: entorno zona10, iluminar_mall, trafico (oaklandplace) y opacidad_techo (rooftopplaza) del constructor; M3D15 del gancho con encuadre",
+      "elemento": "mundos.complejo.oakland",
+      "antes": {
+        "entorno": null,
+        "entorno_radio_m": null,
+        "iluminar_mall": null,
+        "trafico": null
+      },
+      "cambios": {
+        "entorno": "zona10",
+        "entorno_radio_m": 450,
+        "iluminar_mall": 0,
+        "trafico": 48
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección: entorno zona10, iluminar_mall, trafico (oaklandplace) y opacidad_techo (rooftopplaza) del constructor; M3D15 del gancho con encuadre",
+      "elemento": "mundos.complejo.edificios",
+      "antes": {
+        "quitar": [
+          {
+            "lugar": "oakland.centro",
+            "radio_m": 150
+          }
+        ]
+      },
+      "cambios": {
+        "quitar": [
+          {
+            "lugar": "oakland.centro",
+            "radio_m": 450
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección: entorno zona10, iluminar_mall, trafico (oaklandplace) y opacidad_techo (rooftopplaza) del constructor; M3D15 del gancho con encuadre",
+      "elemento": "mundos.calle.oakland",
+      "antes": {
+        "entorno": null,
+        "entorno_radio_m": null,
+        "iluminar_mall": null,
+        "trafico": null
+      },
+      "cambios": {
+        "entorno": "zona10",
+        "entorno_radio_m": 450,
+        "iluminar_mall": 0.8,
+        "trafico": 72
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección: entorno zona10, iluminar_mall, trafico (oaklandplace) y opacidad_techo (rooftopplaza) del constructor; M3D15 del gancho con encuadre",
+      "elemento": "mundos.calle.edificios",
+      "antes": {
+        "quitar": [
+          {
+            "lugar": "oakland.centro",
+            "radio_m": 150
+          }
+        ]
+      },
+      "cambios": {
+        "quitar": [
+          {
+            "lugar": "oakland.centro",
+            "radio_m": 450
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección: entorno zona10, iluminar_mall, trafico (oaklandplace) y opacidad_techo (rooftopplaza) del constructor; M3D15 del gancho con encuadre",
+      "elemento": "mundos.rooftop.rooftop",
+      "antes": {
+        "opacidad_techo": null
+      },
+      "cambios": {
+        "opacidad_techo": 0.15
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 1,
+      "quita": [],
+      "por": "corrección: entorno zona10, iluminar_mall, trafico (oaklandplace) y opacidad_techo (rooftopplaza) del constructor; M3D15 del gancho con encuadre",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "oakland.parque",
+        "dist_m": 420,
+        "azimut": 318,
+        "elevacion": 24
+      },
+      "cambios": {
+        "mira": "oakland.parque",
+        "dist_m": 420,
+        "azimut": 318,
+        "elevacion": 30
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 8,
+      "quita": [],
+      "por": "3C14/M3D5: la cifra 2024 tapaba Rooftop (crítico, probado)",
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "2024",
+        "dura": 2.0
+      },
+      "cambios": {
+        "dice": "el entretenimiento",
+        "dura": 2.6
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 16,
+      "quita": [],
+      "por": "crítico: 3C11 parque en escena 16 (dist 295 por M3D15 4:5) + 3C14 sfx, premio acotado y bucle",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "oakland.centro",
+        "azimut": 310,
+        "elevacion": 25,
+        "dist_m": 450
+      },
+      "cambios": {
+        "mira": "oakland.parque",
+        "azimut": 310,
+        "elevacion": 25,
+        "dist_m": 295
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 16,
+      "quita": [],
+      "por": "crítico: 3C11 parque en escena 16 (dist 295 por M3D15 4:5) + 3C14 sfx, premio acotado y bucle",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "dice": "un parque",
+        "dur": 1.5,
+        "tipo": "resaltar",
+        "lugar": "oakland.parque"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico: 3C11 parque en escena 16 (dist 295 por M3D15 4:5) + 3C14 sfx, premio acotado y bucle",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "whoosh"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: 3C11 parque en escena 16 (dist 295 por M3D15 4:5) + 3C14 sfx, premio acotado y bucle",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "lampara"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 12,
+      "quita": [],
+      "por": "crítico: 3C11 parque en escena 16 (dist 295 por M3D15 4:5) + 3C14 sfx, premio acotado y bucle",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "crecida"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 15,
+      "quita": [],
+      "por": "crítico: 3C11 parque en escena 16 (dist 295 por M3D15 4:5) + 3C14 sfx, premio acotado y bucle",
+      "elemento": "voz",
+      "antes": {
+        "frase": "lo nombró Best of the Best:"
+      },
+      "cambios": {
+        "frase": "lo nombró Best of the Best de su categoría:"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 16,
+      "quita": [],
+      "por": "crítico: 3C11 parque en escena 16 (dist 295 por M3D15 4:5) + 3C14 sfx, premio acotado y bucle",
+      "elemento": "camara:2",
+      "antes": {},
+      "cambios": {}
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 16,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Empezó con 122 tiendas en 2008. Hoy suma 400 marcas, un parque y una plaza en lo alto.",
+        "final": "De 122 tiendas a 400 marcas: Oakland creció por fases."
+      },
+      "cambios": {
+        "texto": "Empezó con 122 tiendas en 2008. Hoy suma 400 marcas, un parque y una plaza en lo alto.",
+        "final": "De 122 tiendas a 400 marcas: Oakland creció por fases."
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 1,
+      "quita": [],
+      "por": "corrección antes de la voz: mejoras del crítico aprobadas (3C1 portada, 3C12 fuente) y correcciones de texto del usuario (atribución a Spectrum), captions desde el guion final",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "oakland.fachada",
+        "dist_m": 480,
+        "azimut": 300,
+        "elevacion": 26
+      },
+      "cambios": {
+        "mira": "oakland.centro",
+        "dist_m": 408,
+        "azimut": 300,
+        "elevacion": 32
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 16,
+      "quita": [],
+      "por": "corrección antes de la voz: mejoras del crítico aprobadas (3C1 portada, 3C12 fuente) y correcciones de texto del usuario (atribución a Spectrum), captions desde el guion final",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "oakland.fachada",
+        "elevacion": 26,
+        "dist_m": 480
+      },
+      "cambios": {
+        "mira": "oakland.centro",
+        "elevacion": 32,
+        "dist_m": 408
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "corrección antes de la voz: mejoras del crítico aprobadas (3C1 portada, 3C12 fuente) y correcciones de texto del usuario (atribución a Spectrum), captions desde el guion final",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "oakland.fachada",
+        "dist_m": 260,
+        "azimut": 310,
+        "elevacion": 22
+      },
+      "cambios": {
+        "mira": "oakland.fachada",
+        "dist_m": 225,
+        "azimut": 310,
+        "elevacion": 22
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección antes de la voz: mejoras del crítico aprobadas (3C1 portada, 3C12 fuente) y correcciones de texto del usuario (atribución a Spectrum), captions desde el guion final",
+      "elemento": "cifras:0",
+      "antes": {
+        "fuente": "ICSC"
+      },
+      "cambios": {
+        "fuente": "Prensa Libre, con datos de Spectrum"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección antes de la voz: mejoras del crítico aprobadas (3C1 portada, 3C12 fuente) y correcciones de texto del usuario (atribución a Spectrum), captions desde el guion final",
+      "elemento": "voz",
+      "antes": {
+        "frase": "15 marcas internacionales abrieron ahí"
+      },
+      "cambios": {
+        "frase": "De acuerdo con Spectrum, 15 marcas internacionales abrieron ahí"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección antes de la voz: mejoras del crítico aprobadas (3C1 portada, 3C12 fuente) y correcciones de texto del usuario (atribución a Spectrum), captions desde el guion final",
+      "elemento": "cifras:0",
+      "antes": {
+        "fuente": null
+      },
+      "cambios": {
+        "fuente": "Spectrum"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 11,
+      "quita": [],
+      "por": "corrección antes de la voz: mejoras del crítico aprobadas (3C1 portada, 3C12 fuente) y correcciones de texto del usuario (atribución a Spectrum), captions desde el guion final",
+      "elemento": "cifras:1",
+      "antes": {
+        "fuente": null
+      },
+      "cambios": {
+        "fuente": "Spectrum"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 14,
+      "quita": [],
+      "por": "corrección antes de la voz: mejoras del crítico aprobadas (3C1 portada, 3C12 fuente) y correcciones de texto del usuario (atribución a Spectrum), captions desde el guion final",
+      "elemento": "voz",
+      "antes": {
+        "frase": "En 2025 compitió con 35"
+      },
+      "cambios": {
+        "frase": "En 2025, cuenta Spectrum, compitió con 35"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 14,
+      "quita": [],
+      "por": "corrección antes de la voz: mejoras del crítico aprobadas (3C1 portada, 3C12 fuente) y correcciones de texto del usuario (atribución a Spectrum), captions desde el guion final",
+      "elemento": "cifras:0",
+      "antes": {
+        "fuente": "Infobae"
+      },
+      "cambios": {
+        "fuente": "Spectrum, vía Infobae"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 14,
+      "quita": [],
+      "por": "corrección antes de la voz: mejoras del crítico aprobadas (3C1 portada, 3C12 fuente) y correcciones de texto del usuario (atribución a Spectrum), captions desde el guion final",
+      "elemento": "cifras:1",
+      "antes": {
+        "fuente": "Infobae"
+      },
+      "cambios": {
+        "fuente": "Spectrum, vía Infobae"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección antes de la voz: mejoras del crítico aprobadas (3C1 portada, 3C12 fuente) y correcciones de texto del usuario (atribución a Spectrum), captions desde el guion final",
+      "elemento": "mundos.rooftop.rooftop",
+      "antes": {
+        "opacidad_techo": 0.15
+      },
+      "cambios": {
+        "opacidad_techo": 0.06
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección antes de la voz: mejoras del crítico aprobadas (3C1 portada, 3C12 fuente) y correcciones de texto del usuario (atribución a Spectrum), captions desde el guion final",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Oakland Place, el mall de la zona 10 que ganó el Best of the Best del ICSC en 2025. Abrió en 2008 con 122 tiendas; la tercera fase sumó 93,000 m² en 15 meses y hoy reúne 400 marcas. #Guatemala #OaklandPlace #zona10",
+        "instagram": "Oakland Place, en la zona 10, ganó el Best of the Best de los premios de diseño y desarrollo del ICSC (4 de diciembre de 2025). Abrió en 2008 con 122 tiendas, sumó un nivel en 2015, luego Rooftop, y su tercera fase agregó 93,000 m², 4 sótanos y un parque. Hoy: 400 marcas.\n\n#Guatemala #OaklandPlace #CentrosComerciales #zona10",
+        "facebook": "Oakland Place, en la zona 10 de la capital, ganó el Best of the Best de los Global Design & Development Awards del ICSC, anunciado el 4 de diciembre de 2025. Antes, en 2018, ya había recibido el Oro latinoamericano en renovaciones y ampliaciones. Así creció: 122 tiendas en 2008, un nivel nuevo en 2015, Rooftop, y una tercera fase de 93,000 m² en 15 meses con 1,200 parqueos nuevos. Hoy suma 400 marcas.",
+        "shorts": "Oakland Place: el mall de Guatemala que ganó el Best of the Best del ICSC\nAbrió en 2008 con 122 tiendas y hoy suma 400 marcas. #Guatemala #OaklandPlace #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Oakland Place, en la zona 10, ganó el Best of the Best de los premios de diseño y desarrollo del ICSC, anunciado el 4 de diciembre de 2025. Abrió en 2008 con 122 tiendas y su tercera fase sumó 93,000 m² en 15 meses. Según Spectrum, hoy reúne 400 marcas. De 122 tiendas a 400 marcas: Oakland creció por fases. #Guatemala #OaklandPlace #zona10",
+        "instagram": "Oakland Place, en la zona 10, ganó el Best of the Best de los Global Design & Development Awards del ICSC (anunciado el 4 de diciembre de 2025). Abrió en noviembre de 2008 con 122 tiendas, sumó un nivel en 2015, luego Rooftop, y su tercera fase agregó 93,000 m², 4 sótanos de parqueo y un parque. Spectrum anunció la ampliación el 8 de diciembre de 2023: según la desarrolladora, empezó a abrir al día siguiente y el entretenimiento y la comida nueva quedaban para 2024. De 122 tiendas a 400 marcas: Oakland creció por fases.\n\n#Guatemala #OaklandPlace #CentrosComerciales #zona10",
+        "facebook": "Oakland Place, en la zona 10 de la capital, ganó el Best of the Best de los Global Design & Development Awards del ICSC, anunciado el 4 de diciembre de 2025. Según Spectrum, su desarrolladora, compitió con 35 propuestas internacionales y después con 7 finalistas. En 2018 ya había recibido el Oro latinoamericano del ICSC en renovaciones y ampliaciones. Así creció: 122 tiendas en 2008, un nivel nuevo en 2015, Rooftop, y una tercera fase de 93,000 m² en 15 meses con 1,200 parqueos nuevos. De 122 tiendas a 400 marcas: Oakland creció por fases.",
+        "shorts": "Oakland Place: el mall de Guatemala que ganó el Best of the Best del ICSC\nAbrió en 2008 con 122 tiendas. De 122 tiendas a 400 marcas: Oakland creció por fases. #Guatemala #OaklandPlace #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "elemento": "mundos.parque.perro-pp1",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "lugar": null,
+        "pose": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "perro",
+        "lugar": "park.petpark",
+        "pose": "trotar"
+      },
+      "quita": [],
+      "por": "3C2: el pet park con sus perros"
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "elemento": "mundos.parque.perro-pp2",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "lugar": null,
+        "pose": null,
+        "variante": null,
+        "lado_m": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "perro",
+        "lugar": "park.petpark",
+        "pose": "quieto",
+        "variante": 2,
+        "lado_m": 3
+      },
+      "quita": [],
+      "por": "3C2: el pet park con sus perros"
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "elemento": "mundos.parque.duena-pp",
+      "antes": {
+        "tipo": null,
+        "objeto": null,
+        "junto_a": null,
+        "pose": null
+      },
+      "cambios": {
+        "tipo": "actor",
+        "objeto": "mujer",
+        "junto_a": "perro-pp2",
+        "pose": "de_pie"
+      },
+      "quita": [],
+      "por": "3C2: la dueña con su perro en el pet park"
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección antes de la voz: piezas del constructor (atriomall con tragaluz y macetas, oaklandplace con realce del mall, parquemall con pet park y sendero-pet) y cámaras de cerca (3C1/3C2/3C11)",
+      "elemento": "mundos.complejo.oakland",
+      "antes": {
+        "realce_mall": null
+      },
+      "cambios": {
+        "realce_mall": 0.7
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección antes de la voz: piezas del constructor (atriomall con tragaluz y macetas, oaklandplace con realce del mall, parquemall con pet park y sendero-pet) y cámaras de cerca (3C1/3C2/3C11)",
+      "elemento": "mundos.calle.oakland",
+      "antes": {
+        "realce_mall": null
+      },
+      "cambios": {
+        "realce_mall": 0.7
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección antes de la voz: piezas del constructor (atriomall con tragaluz y macetas, oaklandplace con realce del mall, parquemall con pet park y sendero-pet) y cámaras de cerca (3C1/3C2/3C11)",
+      "elemento": "mundos.premio.oakland",
+      "antes": {
+        "realce_mall": null
+      },
+      "cambios": {
+        "realce_mall": 0.7
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección antes de la voz: piezas del constructor (atriomall con tragaluz y macetas, oaklandplace con realce del mall, parquemall con pet park y sendero-pet) y cámaras de cerca (3C1/3C2/3C11)",
+      "elemento": "mundos.atrio.atrio",
+      "antes": {
+        "tragaluz": null,
+        "macetas": null
+      },
+      "cambios": {
+        "tragaluz": 1,
+        "macetas": 8
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": null,
+      "quita": [],
+      "por": "corrección antes de la voz: piezas del constructor (atriomall con tragaluz y macetas, oaklandplace con realce del mall, parquemall con pet park y sendero-pet) y cámaras de cerca (3C1/3C2/3C11)",
+      "elemento": "mundos.parque.perro-paseo",
+      "antes": {
+        "camino": "park.sendero",
+        "claves:1.s": "55%",
+        "claves:1.dice": null
+      },
+      "cambios": {
+        "camino": "park.sendero-pet",
+        "claves:1.s": "100%",
+        "claves:1.dice": "un espacio"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 3,
+      "quita": [],
+      "por": "corrección antes de la voz: piezas del constructor (atriomall con tragaluz y macetas, oaklandplace con realce del mall, parquemall con pet park y sendero-pet) y cámaras de cerca (3C1/3C2/3C11)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "oakland.fachada",
+        "azimut": 310,
+        "elevacion": 22,
+        "dist_m": 225
+      },
+      "cambios": {
+        "mira": "oakland.fachada",
+        "azimut": 305,
+        "elevacion": 26,
+        "dist_m": 250
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección antes de la voz: piezas del constructor (atriomall con tragaluz y macetas, oaklandplace con realce del mall, parquemall con pet park y sendero-pet) y cámaras de cerca (3C1/3C2/3C11)",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "park.petpark",
+        "azimut": -35,
+        "elevacion": 30,
+        "dist_m": 58
+      },
+      "cambios": {
+        "mira": "park.petpark",
+        "azimut": -30,
+        "elevacion": 24,
+        "dist_m": 40
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "atrio: la cámara entra al interior para que el piso de porcelanato llene el cuadro (corrección del usuario 2)",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 75,
+        "elevacion": 18
+      },
+      "cambios": {
+        "dist_m": 62,
+        "elevacion": 24
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "atrio: la cámara entra al interior para que el piso de porcelanato llene el cuadro (corrección del usuario 2)",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 72,
+        "elevacion": 15
+      },
+      "cambios": {
+        "dist_m": 46,
+        "elevacion": 20
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "quita": [],
+      "por": "atrio: la cámara entra al interior para que el piso de porcelanato llene el cuadro (corrección del usuario 2)",
+      "elemento": "camara:3",
+      "antes": {
+        "dist_m": 68,
+        "elevacion": 15
+      },
+      "cambios": {
+        "dist_m": 44,
+        "elevacion": 20
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 11,
+      "quita": [],
+      "por": "atrio: la cámara entra al interior para que el piso de porcelanato llene el cuadro (corrección del usuario 2)",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 80,
+        "elevacion": 22
+      },
+      "cambios": {
+        "dist_m": 50,
+        "elevacion": 26
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "M3D5/M3D6 con la voz real: cifras 4 sin tiempo de lectura y fase de la fuente fuera de cuadro",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "sótanos de parqueo"
+      },
+      "cambios": {
+        "rotulo": "sótanos"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 6,
+      "quita": [],
+      "por": "M3D5/M3D6 con la voz real: cifras 4 sin tiempo de lectura y fase de la fuente fuera de cuadro",
+      "elemento": "cifras:1",
+      "antes": {
+        "dice": "1,200"
+      },
+      "cambios": {
+        "dice": "lugares nuevos"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "M3D5/M3D6 con la voz real: cifras 4 sin tiempo de lectura y fase de la fuente fuera de cuadro",
+      "elemento": "cifras:1",
+      "antes": {
+        "hasta_dice": "18 gradas"
+      },
+      "cambios": {
+        "hasta_dice": "gradas"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 9,
+      "quita": [],
+      "por": "M3D5/M3D6 con la voz real: cifras 4 sin tiempo de lectura y fase de la fuente fuera de cuadro",
+      "elemento": "cifras:2",
+      "antes": {
+        "dice": "18 gradas",
+        "dura": null
+      },
+      "cambios": {
+        "dice": "gradas",
+        "dura": 2.2
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 12,
+      "quita": [],
+      "por": "M3D5/M3D6 con la voz real: cifras 4 sin tiempo de lectura y fase de la fuente fuera de cuadro",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 2.0
+      },
+      "cambios": {
+        "dur": 1.4
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "escena": 10,
+      "elemento": "marcas:0",
+      "antes": {
+        "dura": null,
+        "hasta_dice": "5 niveles"
+      },
+      "cambios": {
+        "dura": 3
+      },
+      "quita": [
+        "hasta_dice"
+      ],
+      "por": "M3D4 marca La ampliación 79 % (sugerir: dura 3 s)"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario",
+    "cola": "larga"
+  },
+  "id": "video3d-oakland-mall",
+  "slug": "oakland-mall",
+  "tema": "Oakland Mall: por qué se le considera el mejor centro comercial de Centroamérica y cómo creció con su ampliación",
+  "fecha": "2026-12-11",
+  "paleta": "jacaranda",
+  "musica": "cacao-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 132.7,
+  "creditos_voz": 2018
+}

@@ -1,0 +1,186 @@
+{
+ "tipo": "cumbreactiva",
+ "clase": "pieza",
+ "cuando": "cumbre de volcán activo de cerca que explota sin parar: ceniza, bloques encendidos, avalancha hasta el bosque; vecino quieto en cadena si se pide",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el cráter (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en la receta campo sin `ambiente` en 2.5 km a la redonda: el cono (1.1 km de radio) y las sierras (hasta 2.6 km) los pone la pieza"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde baja el barranco principal desde el cráter (grados; 0 = este, 90 = norte): por ahí se abre el labio y bajan las avalanchas. El barranco de perfil: mira «barranco», azimut ≈ rumbo + 45…60, elevación 10–18°, dist 1500–2200; el cráter de cerca: mira «crater», dist 350–700"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = cono de 560 m sobre el suelo y 1.1 km de radio, cráter de 62 m de radio, bloques hasta ≈ 300 m sobre la cumbre: una maqueta, no a escala)"
+  },
+  "viento_rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 250,
+   "descripcion": "hacia dónde se lleva el viento la ceniza y el gas (grados; 0 = este, 90 = norte). Es un parámetro, no un hecho: el rumbo real cambia de semana a semana"
+  },
+  "explosiones": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 3,
+   "descripcion": "cuántas explosiones hace sola por minuto del video, a ritmo irregular (ilustrativo: NO es el ritmo real ni una cifra; la cifra va en la capa). 0 = solo el hilo de gas y lo que manden las fases. La primera ya va subiendo en el cuadro 0"
+  },
+  "avalancha": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "sin evento, dónde queda la avalancha de bloques por el barranco principal (0 = ninguna; 1 = al pie). Con un evento `fase` {nombre: \"avalanchas\"} manda la fase"
+  },
+  "columna": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "sin evento, qué tan alta está la columna de ceniza sostenida (1 = ≈ 1.1 km sobre la cumbre). Con un evento `fase` {nombre: \"columna\"} manda la fase"
+  },
+  "vecino": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "un cono vecino más alto en cadena con el activo (las faldas se juntan en un collado), QUIETO: sin humo, sin brillo, cumbre pelona con una hondonada suave (forma genérica) y falda de bosque denso. Publica el lugar «vecino» (su cumbre). Que esté quieto en la escena no dice que esté dormido ni extinto"
+  },
+  "vecino_rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde queda el vecino desde el cráter (grados del mundo; 0 = este, 90 = norte). Con el barranco principal (`rumbo`) a ≥ 60° del vecino, la avalancha baja libre"
+  },
+  "vecino_alto": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.8,
+    1.6
+   ],
+   "defecto": 1.15,
+   "descripcion": "alto del vecino respecto del activo (1.15 = 15 % más alto; maqueta, no a escala); su base crece con él"
+  },
+  "bosque": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "bosque denso (genérico, sin especie) en la falda media del activo, a los lados de los barrancos (0 = la vegetación rala de siempre; 1 = ≈ 820 árboles más). La avalancha llega hasta él por el barranco principal y no lo quema. Publica «falda-bosque» y «avalancha-pie»"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    9999
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: forma de los barrancos, vegetación, calendario de las explosiones y vuelo de cada bloque"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "fases": [
+  "explotar",
+  "avalanchas",
+  "columna"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": [
+   200,
+   650
+  ],
+  "azimut": 30,
+  "elevacion": 10,
+  "dist": 3800
+ },
+ "ejemplo": {
+  "id": "fuego",
+  "tipo": "cumbreactiva",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 250,
+  "tamano": 1,
+  "viento_rumbo": 200,
+  "explosiones": 4,
+  "avalancha": 0.85,
+  "columna": 0,
+  "vecino": true,
+  "vecino_rumbo": 90,
+  "vecino_alto": 1.15,
+  "bosque": 0.8,
+  "semilla": 3
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el cono de escoria con su cráter abierto hacia el barranco principal (forma genérica: no la del cráter real)",
+  "ocho barrancos radiales empinados con material suelto en lo alto: escoria, arena gris y bloques sueltos",
+  "zacate ralo y abajo vegetación genérica (coníferas y copas, sin especie) en la falda",
+  "sierras al fondo: un anillo de lomas bajas",
+  "el fondo del cráter encendido (brasa) y su resplandor, que destella con cada explosión",
+  "explosiones repetidas a ritmo irregular: bocanada de ceniza gris parda que sube y se inclina con el viento",
+  "bloques incandescentes que suben hasta ≈ 300 m sobre la cumbre, caen en las laderas, ruedan y se enfrían",
+  "avalancha de bloques encendidos por el barranco principal, con su polvo (fase avalanchas)",
+  "columna de ceniza sostenida hasta ≈ 1.1 km, doblada por el viento (fase columna)",
+  "un hilo de gas claro que sale siempre del cráter entre explosiones",
+  "con `vecino`: un cono vecino más alto, en cadena con el activo, quieto (sin humo ni brillo), con cumbre pelona, zacate y falda de bosque denso",
+  "con `bosque`: bosque denso genérico en la falda media del activo, a los lados de los barrancos; la avalancha llega hasta él sin quemarlo",
+  "lugares que se nombran: crater, cumbre, ladera-alta, barranco, pie, falda-bosque, avalancha-pie y (con vecino) vecino",
+  "nadie: sin personas, vehículos, torres ni máquinas"
+ ],
+ "animado": "el hilo de gas sube siempre; cada explosión (a ritmo irregular, o la fase explotar) lanza bloques en parábola que caen, ruedan y se enfrían, una bocanada de ceniza que sube, se abre y el viento la inclina, y un destello del cráter; la fase avalanchas baja los bloques por el barranco con su polvo; la fase columna levanta la columna de ceniza, que hierve y se dobla. De noche brillan el cráter, su resplandor, los bloques en vuelo y los que quedan en la ladera, y el pie de la ceniza se tiñe de fuego. El vecino y el bosque no se mueven: el vecino nunca humea ni brilla",
+ "gente": false,
+ "distancia_m": [
+  300,
+  3200
+ ],
+ "caja_m": [
+  5000,
+  5000,
+  1700
+ ]
+}

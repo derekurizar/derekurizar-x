@@ -1,0 +1,57 @@
+{
+ "tipo": "kayak",
+ "clase": "objeto",
+ "cuando": "kayak de turismo con kayakista sin rostro, chaleco y remo de dos palas: rema, quieto, cabecea con el oleaje o varado en la playa",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 3.9,
+  "ancho_m": 0.76,
+  "alto_m": 1.0
+ },
+ "ejemplo": {
+  "objeto": "kayak"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "casco de proa fina y popa llena con arrufo, quilla con balancín y la junta del canto",
+  "cubierta combada con el hueco del asiento hundido (una plaza o dos), asiento con respaldo y correas",
+  "escotilla de proa, elásticos de popa y de proa con sus argollas, asas en las puntas",
+  "kayakista sin rostro: short, camiseta, piernas con rodillas arriba, gorra en algunas instancias",
+  "chaleco salvavidas con hombreras, cuello, dos correas con hebilla y cierre (color genérico)",
+  "remo de dos palas con anillos contra el goteo",
+  "estela en V, ola de proa y remolino con gotas de cada pala",
+  "varado: el remo tendido en la cubierta, el chaleco bajo los elásticos, el surco y la arena empujada"
+ ],
+ "animado": "rema con dos palas: una entra a proa, jala hasta la cadera y sale mientras la otra baja (ciclo de 1.9–2.3 s, escalado por la velocidad); el torso gira y se inclina con la palada; el casco se mece, guiña con cada palada, la estela y la ola de proa crecen con la marcha y cada pala deja su remolino; cabecear: la proa sube y cae con la ola (periodo y alto ilustrativos), el kayakista compensa y apoya el remo y la proa salpica al bajar; quieto: el remo en las rodillas y un mecido lento; varado: quieto en la arena",
+ "gente": true,
+ "distancia_m": [
+  5,
+  60
+ ],
+ "caja_m": [
+  4.0,
+  2.2,
+  1.1
+ ],
+ "poses": [
+  "remar",
+  "quieto",
+  "varado",
+  "cabecear",
+  "remar_doble",
+  "quieto_doble",
+  "varado_doble",
+  "cabecear_doble",
+  "remar_sinchaleco",
+  "quieto_sinchaleco",
+  "cabecear_sinchaleco"
+ ],
+ "notas": "Va sobre el agua (actor con `puntos` o `desde`/`hacia` sobre el lago; el origen es la línea de flotación) o, con la pose `varado`, en la arena (actor con `lugar` en la playa: el casco se apoya en la quilla y deja el surco tras la popa; sin kayakista). Sin pose: rema si avanza (> 0.3 m/s) o si nadie da la velocidad, quieto si no. Sufijos: `_doble` = dos plazas (dos kayakistas en sincronía), `_sinchaleco` = el kayakista sin chaleco. `pose_param`: `periodo` (s: la palada completa en remar; el periodo de la ola en cabecear), `alto` (m: la altura de la ola en cabecear, 0.1–1.5, ilustrativa, defecto 0.4) y `fase` (0–1: varios kayaks en la misma ola). La `variante` elige el color del casco; el chaleco toma un color de seguridad genérico por instancia (no se afirma uno). El tipo de kayak (sentado encima o dentro) no se afirma: el hueco del asiento es genérico. Sin luces de noche."
+}

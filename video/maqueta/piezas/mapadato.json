@@ -27,7 +27,7 @@
   "antes": {
    "tipo": "mezcla",
    "requerido": false,
-   "descripcion": "{id: valor} del año anterior de la misma serie (las mismas unidades): para `mapear` con accion cambio (mejoró o empeoró)"
+   "descripcion": "{id: valor} del año anterior de la misma serie (las mismas unidades): para `mapear` con accion cambio, que lleva cada unidad de su tono de `antes` a su tono de `valores` por la misma rampa del acento, con un latido de brillo en las que se movieron"
   },
   "sentido": {
    "tipo": "texto",
@@ -67,9 +67,12 @@
   "paredes y sombra cuando una unidad se levanta",
   "las encendidas y las levantadas emiten luz (la hora no las tiñe): se siguen viendo de noche y bajo el velo del cierre",
   "las atenuadas conservan su orden en el gradiente",
-  "con oficio ≥ 5 (2026-12-13): límites suavizados por arco compartido (cada frontera una vez, fina, encima de las caras), relieve por píxel bajo el color con la luz de los vecinos, gradiente en OKLab separado del fondo, pintar desde el rótulo de cada unidad, bloque con tapa plana, arista clara y sombra en dos tonos"
+  "con oficio ≥ 5 (2026-12-13): límites suavizados por arco compartido (cada frontera una vez, fina, encima de las caras), relieve por píxel bajo el color con la luz de los vecinos, gradiente en OKLab separado del fondo, pintar desde el rótulo de cada unidad, bloque con tapa plana, arista clara y sombra en dos tonos",
+  "accion cambio (2026-12-15): todas se asientan en su tono de `antes` y luego cada una se llena desde su rótulo hasta su tono de `valores` en la MISMA rampa del acento, con un latido de brillo (el mismo tono, más luz) en las que se movieron; sin gama propia",
+  "con oficio ≥ 5 (2026-12-18): una encendida o levantada cuyo tono queda a menos del contraste mínimo de alguna apagada (el extremo bajo del gradiente) lleva su contorno en el acento, un halo tenue y un latido de brillo corto (0.9 s) al encenderse; su tono del gradiente no cambia",
+  "el tono de su relleno se puede medir en Python: scripts/maqueta_tipos/mapadato.py tono(pieza, eventos, t, colores, x, y) (para C3D10 a escala país)"
  ],
- "animado": "nada por sí sola: los eventos mapear la pintan (unidad por unidad), encienden unas y apagan las demás, levantan bloques con su sombra o muestran el cambio",
+ "animado": "nada por sí sola: los eventos mapear la pintan (unidad por unidad), encienden unas y apagan las demás, levantan bloques con su sombra o muestran el cambio (de `antes` a `valores` en la misma rampa, con un latido de brillo)",
  "gente": false,
  "ejemplo": {
   "id": "mapa",

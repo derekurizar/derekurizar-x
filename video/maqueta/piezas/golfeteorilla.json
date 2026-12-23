@@ -1,0 +1,325 @@
+{
+ "tipo": "golfeteorilla",
+ "clase": "pieza",
+ "cuando": "orilla de río tropical junto al mar: manglar, muelle, lancha; con corte, el manatí que se sigue, dulce sobre salobre y fondo de alto ajustable",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "la línea del agua donde nace el muelle (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en la receta campo con horizonte llano y sin `ambiente` en 120 m × tamano a la redonda. Publica los lugares agua, fondo, capa-dulce, salobre (pegados a la cara del corte, a su altura bajo el agua: ya va en su `lev`), manati (SIGUE al manatí mientras nada: un tramo cada 0.5 s; su `lev` es la altura donde pace; una marca o una clave de cámara lo toma donde está en su `t`), orilla, manglar, selva, muelle, mirador (el rancho), lancha (donde se detiene), lancha-entrada (de dónde sale) limite (la línea entre las capas, en la cara), visitantes (la punta del rancho, con gente en el muelle), lecho (con corte y fondo «sedimento»: delante de la cara, sobre el suelo del mundo) y, sin corte, otra-orilla"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va de la tierra al agua abierta (grados; 0 = este, 90 = norte). La cara del corte (la ventana) mira hacia allá: se ve de frente con azimut = rumbo + 90, elevación 8–20°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = bloque de 85 m de la selva a la cara del corte y 60 m de ancho; el agua, de profundidad exagerada en la cara y sin número; manatí de 3 m, mangle de 5 a 8 m). La orilla entera en 9:16: mira «<id>.agua», dist ≈ 110 × tamano, azimut = rumbo + 90, elevación ≈ 14°; la ventana y el manatí: mira «<id>.manati», dist ≈ 26 × tamano, elevación ≈ 4° (para que el agua llene un 9:16 a 26–42 m: `fondo_alto` ≈ 0.5 y `manati_escala` ≈ 1.4); la lancha en el muelle: mira «<id>.mirador», dist ≈ 40 × tamano"
+  },
+  "corte": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true: la orilla como bloque-diagrama con la ventana bajo el agua en la cara de enfrente (y en los costados): el fondo con sus pastos, el manatí y las dos capas del agua · false: la tierra, la selva y el agua siguen alrededor hasta la otra orilla, baja, a lo lejos (el manatí solo asoma la nariz al respirar). La fase «corte» (0–1) manda si un evento la escribe: hunde lo de alrededor y deja el bloque"
+  },
+  "capa_dulce": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuánto se distingue, en la ventana, la capa de arriba (agua dulce que corre hacia el mar, con sus vetas que avanzan) del agua salobre de abajo (casi quieta), con el límite nítido y poca mezcla. 0 = un solo tono. Tonos ilustrativos (sin color ni turbidez afirmados) y sin número de profundidad. La fase «capa» manda si un evento la escribe"
+  },
+  "lanchas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "lanchas de motor genéricas, sin toldo, marca ni rótulo: la 1.ª es la de visitantes que llega y se detiene junto al muelle, lejos del manatí (fase «lancha»); la 2.ª, amarrada al otro lado del muelle y vacía; la 3.ª, amarrada en la punta (con corte) o cruzando a lo lejos (sin corte). Ninguna toca, sigue ni pasa sobre el manatí"
+  },
+  "visitantes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 6,
+   "descripcion": "visitantes sentados en la lancha que llega (sin rostro, dibujados en la lancha)"
+  },
+  "llegada": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "dónde va la lancha que llega cuando ningún evento escribe la fase «lancha»: 1 = ya detenida junto al muelle; 0 = esperando en `lancha-entrada` (para que un `fase` «lancha» 0 → 1 la traiga con la voz: entra despacio, frena y se queda; motor arriba al llegar)"
+  },
+  "cayucos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    2
+   ],
+   "defecto": 0,
+   "descripcion": "cayucos genéricos con su remero sin rostro que cruzan lejos del muelle (sin fuente para el lugar: por defecto ninguno; sin traje ni identidad)"
+  },
+  "manglar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto manglar bajo (mangle rojo de 5 a 8 m con raíces zancudas) en la franja de la orilla; 0 = la selva baja inundable llega al agua. Solo donde la verificación lo confirma"
+  },
+  "jacinto": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "cuánto jacinto de agua flotante (matas de rosetas con su espiga de flores) junto a la orilla; 0 = ninguno. Ilustrativo: no es una cobertura medida"
+  },
+  "manatis": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "manatíes (voluminosos, sin aleta dorsal, gris pardo, con la cola en pala) que pacen en el fondo junto a la ventana y suben a respirar de vez en cuando (ritmo ilustrativo, sin cifra); nunca en grupo ni con cría"
+  },
+  "manati_escala": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    1.6
+   ],
+   "defecto": 1,
+   "descripcion": "el tamaño del manatí frente a todo lo demás (1 = 3 m, el de siempre; hasta 1.6) para que se lea como el protagonista en la ventana; su anillo y su salpicadura al respirar crecen con él. Ilustrativo: sin cifra de tamaño en pantalla"
+  },
+  "aves": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 4,
+   "descripcion": "aves genéricas (sin especie): zancudas claras posadas en las raíces y el lodo, que picotean, y algunas que vuelan en círculo sobre el agua"
+  },
+  "muelle": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el muelle chico de madera sobre pilotes con el rancho de palma en la punta (genéricos: sin fuente para el lugar)"
+  },
+  "en_muelle": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 2,
+   "descripcion": "visitantes de pie en el muelle (de la biblioteca de personajes): los dos primeros en la baranda del costado del rancho, 3.º y 4.º en la punta de cara al agua abierta (los que se ven desde la ventana), 5.º y 6.º en el pasillo llegando"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente del rancho, de la biblioteca de personajes (vecino_urbano, vecina_urbana, joven_urbano, universitaria: ropa común, sin insignia); false = `persona` sin rostro"
+  },
+  "muelle_v": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    -8,
+    24
+   ],
+   "defecto": 12,
+   "descripcion": "dónde nace el muelle a lo largo de la orilla (m × tamano a la izquierda de `lugar`, mirando al agua; 12 = el de siempre). Para que el rancho y sus visitantes entren en el mismo cuadro que el manatí (mira «<id>.manati», azimut = rumbo + 90…100, dist 40–60), ≈ −5; la lancha que llega baja antes hacia la tierra y nunca pasa junto al manatí"
+  },
+  "fondo": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "sedimento",
+    "pradera"
+   ],
+   "defecto": "sedimento",
+   "descripcion": "lo que se ve bajo el corte: «sedimento» = las caras del fondo en láminas de limo y arena fina con capas oscuras, y alrededor del bloque un lecho de limo (una losa con su canto) con manchas de pastos sumergidos, piedras y ramas hundidas, para que la mitad de abajo de un 9:16 sea fondo y no el suelo del mundo · «pradera» = como era antes (arcilla y el suelo del mundo)"
+  },
+  "limite_capas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuánto se marca, en la ventana, el límite entre la capa dulce y la salobre: con más, una raya clara y nítida con su sombra debajo, menos ondulación, cada capa con su tono y su luz (la dulce clara que se oscurece al bajar, la salobre oscura y quieta) y el agua con cuerpo (no se ve el talud de adentro: no parece una pecera). 0 = la ventana translúcida de antes. Solo cuenta con `capa_dulce` > 0; tonos ilustrativos y sin número"
+  },
+  "fondo_alto": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.3,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto alto ocupa el fondo bajo la ventana del corte: con menos, el sedimento de la cara se adelgaza y el agua se hace más honda (el espejo sube sobre el suelo del mundo y la cara crece hacia abajo), así el agua —la capa dulce arriba y la salobre— llena el cuadro de la ventana en 9:16 y el lecho de delante queda abajo, lejos; el manatí sigue a la altura de siempre y nada a media agua, en la salobre bajo la capa dulce. 1 = el de siempre; ≈ 0.5 para mirar al manatí a 26–42 m. Profundidad exagerada y sin número"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: la línea de la orilla, los árboles, las matas, las plantas del fondo, el paso del manatí y las aves"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "animar",
+  "particulas",
+  "gente"
+ ],
+ "usa": [
+  "lancha",
+  "cayuco",
+  "vecino_urbano",
+  "vecina_urbana",
+  "joven_urbano",
+  "universitaria",
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "golfete",
+  "tipo": "golfeteorilla",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "corte": true,
+  "capa_dulce": 0.7,
+  "limite_capas": 0.8,
+  "fondo": "sedimento",
+  "fondo_alto": 0.5,
+  "lanchas": 1,
+  "visitantes": 6,
+  "llegada": 1,
+  "cayucos": 0,
+  "manglar": 1,
+  "jacinto": 0.6,
+  "manatis": 1,
+  "manati_escala": 1.4,
+  "aves": 4,
+  "muelle": true,
+  "muelle_v": -5,
+  "en_muelle": 4,
+  "personajes": true,
+  "semilla": 1
+ },
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "manati",
+  "azimut": 95,
+  "elevacion": 5,
+  "dist": 36
+ },
+ "fases": [
+  "lancha",
+  "corte",
+  "capa"
+ ],
+ "publica": [
+  "agua",
+  "fondo",
+  "capa-dulce",
+  "salobre",
+  "manati",
+  "orilla",
+  "manglar",
+  "selva",
+  "muelle",
+  "mirador",
+  "lancha",
+  "lancha-entrada",
+  "otra-orilla",
+  "limite",
+  "visitantes",
+  "lecho"
+ ],
+ "nivel": "escenario",
+ "contiene": [
+  "el agua ancha, verde oscura y somera, con su oleaje fino y destellos que titilan; de noche, el reflejo de la lámpara del rancho",
+  "la orilla plana e inundable: el lodo oscuro de la franja del agua y el suelo de hojarasca de la selva",
+  "el manglar bajo: mangles de 5 a 8 m con sus raíces zancudas en arco hasta el lodo y raíces que cuelgan de las ramas",
+  "la selva baja inundable detrás: árboles de copa ancha y matas del sotobosque (sin selva alta)",
+  "plantas emergentes en la línea del agua, hojas de ninfea con alguna flor y matas de jacinto de agua flotante con su espiga",
+  "el muelle chico de madera sobre pilotes: largueros, tablones, bitas, escalera al agua y un farol en su arranque",
+  "el rancho de palma en la punta: horcones, vigas, techo a cuatro aguas en capas de palma con su caballete, bancas y baranda; de noche, su lámpara",
+  "la lancha de motor de visitantes, sin toldo, que llega despacio, frena y se detiene junto al muelle, lejos del manatí; otras amarradas o cruzando lejos",
+  "visitantes de la biblioteca de personajes en la baranda del rancho, mirando el agua y señalando",
+  "aves zancudas genéricas en las raíces y el lodo que picotean; otras que vuelan en círculo",
+  "con corte: el bloque con la tierra y el sedimento en láminas (limo, arena fina, capas oscuras) y la ventana bajo el agua: la capa dulce de arriba con su tono propio, clara y con vetas que corren, sobre el agua salobre oscura y casi quieta, separadas por una raya clara y nítida con su sombra (`limite_capas`); rayos de luz y partículas",
+  "con corte y fondo «sedimento»: alrededor del bloque, el lecho de limo (una losa con su canto) con ondas de arena, manchas de algas, pastos sumergidos en cinta y tallos de hojas chicas, piedras y ramas hundidas",
+  "con corte: balsas de jacinto de agua flotando junto a la cara, con sus raíces oscuras que cuelgan en la capa dulce",
+  "el fondo somero con pastos en cinta y tallos de hojas chicas que se mecen, ramas hundidas y piedras",
+  "el manatí: voluminoso, sin aleta dorsal, gris pardo con pliegues, hocico romo con bigotes, aletas delanteras y la cola en pala; pace en el fondo y sube a respirar (la nariz rompe el agua con un anillo y una salpicadura)",
+  "sin corte: la tierra, la selva y el agua siguen hasta perderse, con la otra orilla baja a lo lejos",
+  "con `fondo_alto` < 1: la ventana más honda y el sedimento de la cara más delgado; el agua llena el cuadro y el manatí nada a media agua, en la salobre bajo la raya del límite"
+ ],
+ "animado": "el manatí pace junto al fondo moviendo la cola en pala y las aletas, da la vuelta y cada tanto sube a respirar (la nariz rompe el agua con su anillo y salpicadura) y vuelve a bajar; la lancha de visitantes entra despacio, frena con su estela y se queda junto al muelle con el motor arriba (fase «lancha»); las copas, el mangle, los pastos del fondo y el jacinto se mecen; el agua ondula y destella; en la ventana, las vetas de la capa dulce corren y la de abajo casi no se mueve, con su raya de límite quieta; los pastos del lecho y las raíces del jacinto se mecen; con rayos de luz y partículas; las aves picotean y vuelan en círculo; los visitantes del rancho señalan; con la fase «corte», lo de alrededor se hunde y queda el bloque ; el lugar «manati» lo sigue mientras nada (todo función de t)",
+ "gente": true,
+ "poses": [
+  "de_pie",
+  "hablar",
+  "gesticular"
+ ],
+ "distancia_m": [
+  15,
+  400
+ ],
+ "caja_m": [
+  85,
+  60,
+  19
+ ]
+}

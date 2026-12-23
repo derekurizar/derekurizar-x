@@ -1,0 +1,3277 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "jacaranda",
+  "fps": 30,
+  "duracion_s": 132.7,
+  "protagonista": "oakland",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "OAKLAND PLACE · ZONA 10 · ICSC 2025",
+        "texto": "Best of the Best en diseño y desarrollo",
+        "hasta": 10.3
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "122",
+        "rotulo": "tiendas al abrir",
+        "fuente": "ICSC",
+        "t": 14.5333,
+        "hasta": 16.7
+      },
+      {
+        "valor": "55",
+        "rotulo": "conceptos nuevos en 2015",
+        "t": 19.1667,
+        "hasta": 23.5333
+      },
+      {
+        "valor": "2 + 9",
+        "rotulo": "niveles comerciales y de parqueo",
+        "fuente": "Revista E&N",
+        "t": 23.5333,
+        "hasta": 26.7333
+      },
+      {
+        "valor": "15",
+        "rotulo": "meses de obra",
+        "fuente": "Prensa Libre",
+        "t": 28.8667,
+        "hasta": 30.6667
+      },
+      {
+        "valor": "93,000 m²",
+        "rotulo": "nuevos",
+        "fuente": "Prensa Libre",
+        "t": 30.6667,
+        "hasta": 33.1667
+      },
+      {
+        "valor": "4",
+        "rotulo": "sótanos",
+        "fuente": "Prensa Libre",
+        "t": 33.6667,
+        "hasta": 36.0667
+      },
+      {
+        "valor": "1,200",
+        "rotulo": "parqueos nuevos",
+        "fuente": "Prensa Libre",
+        "t": 36.0667,
+        "hasta": 38.0
+      },
+      {
+        "valor": "70 millones",
+        "rotulo": "de dólares de inversión",
+        "t": 46.2,
+        "hasta": 48.7
+      },
+      {
+        "valor": "2024",
+        "rotulo": "entretenimiento y comida nueva",
+        "fuente": "Prensa Libre, con datos de Spectrum",
+        "t": 51.6667,
+        "hasta": 54.2667
+      },
+      {
+        "valor": "+2,000 m²",
+        "rotulo": "de plaza",
+        "fuente": "Revista E&N",
+        "t": 58.9,
+        "hasta": 62.6333
+      },
+      {
+        "valor": "4",
+        "rotulo": "elevadores",
+        "fuente": "Revista E&N",
+        "t": 65.7333,
+        "hasta": 67.4667
+      },
+      {
+        "valor": "18",
+        "rotulo": "gradas eléctricas",
+        "fuente": "Revista E&N",
+        "t": 67.4667,
+        "hasta": 69.6667
+      },
+      {
+        "valor": "5",
+        "rotulo": "niveles",
+        "fuente": "Prensa Libre",
+        "t": 71.8,
+        "hasta": 76.1667
+      },
+      {
+        "valor": "15",
+        "rotulo": "marcas internacionales nuevas en Guatemala",
+        "fuente": "Spectrum",
+        "t": 79.5333,
+        "hasta": 85.8
+      },
+      {
+        "valor": "400",
+        "rotulo": "marcas en el complejo",
+        "fuente": "Spectrum",
+        "t": 85.8,
+        "hasta": 88.0
+      },
+      {
+        "valor": "Oro 2018",
+        "rotulo": "ICSC Latinoamérica · renovaciones y ampliaciones",
+        "fuente": "ICSC",
+        "t": 96.9,
+        "hasta": 103.6333
+      },
+      {
+        "valor": "35",
+        "rotulo": "propuestas internacionales",
+        "fuente": "Spectrum, vía Infobae",
+        "t": 106.8667,
+        "hasta": 110.1
+      },
+      {
+        "valor": "7",
+        "rotulo": "finalistas",
+        "fuente": "Spectrum, vía Infobae",
+        "t": 110.1,
+        "hasta": 111.6
+      },
+      {
+        "valor": "122",
+        "rotulo": "tiendas en 2008",
+        "fuente": "ICSC",
+        "t": 122.3333,
+        "hasta": 126.2667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.104
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.156,
+        "end": 0.728
+      },
+      {
+        "text": "Oakland",
+        "start": 0.78,
+        "end": 1.145
+      },
+      {
+        "text": "ganó",
+        "start": 1.196,
+        "end": 1.405
+      },
+      {
+        "text": "el",
+        "start": 1.456,
+        "end": 1.56
+      },
+      {
+        "text": "premio",
+        "start": 1.612,
+        "end": 1.925
+      },
+      {
+        "text": "de",
+        "start": 1.976,
+        "end": 2.08
+      },
+      {
+        "text": "diseño",
+        "start": 2.132,
+        "end": 2.445
+      },
+      {
+        "text": "más",
+        "start": 2.496,
+        "end": 2.652
+      },
+      {
+        "text": "alto",
+        "start": 2.705,
+        "end": 2.912
+      },
+      {
+        "text": "del",
+        "start": 2.965,
+        "end": 3.12
+      },
+      {
+        "text": "gremio",
+        "start": 3.173,
+        "end": 3.485
+      },
+      {
+        "text": "mundial",
+        "start": 3.536,
+        "end": 3.9
+      },
+      {
+        "text": "de",
+        "start": 3.953,
+        "end": 4.056
+      },
+      {
+        "text": "malls.",
+        "start": 4.108,
+        "end": 4.473
+      },
+      {
+        "text": "Está",
+        "start": 4.848,
+        "end": 5.07
+      },
+      {
+        "text": "en",
+        "start": 5.126,
+        "end": 5.237
+      },
+      {
+        "text": "la",
+        "start": 5.292,
+        "end": 5.403
+      },
+      {
+        "text": "zona",
+        "start": 5.459,
+        "end": 5.68
+      },
+      {
+        "text": "10",
+        "start": 5.736,
+        "end": 5.959
+      },
+      {
+        "text": "de",
+        "start": 6.014,
+        "end": 6.125
+      },
+      {
+        "text": "la",
+        "start": 6.18,
+        "end": 6.291
+      },
+      {
+        "text": "capital,",
+        "start": 6.347,
+        "end": 6.846
+      },
+      {
+        "text": "y",
+        "start": 6.902,
+        "end": 6.958
+      },
+      {
+        "text": "lo",
+        "start": 7.013,
+        "end": 7.124
+      },
+      {
+        "text": "que",
+        "start": 7.179,
+        "end": 7.346
+      },
+      {
+        "text": "ganó",
+        "start": 7.401,
+        "end": 7.623
+      },
+      {
+        "text": "no",
+        "start": 7.679,
+        "end": 7.789
+      },
+      {
+        "text": "es",
+        "start": 7.846,
+        "end": 7.957
+      },
+      {
+        "text": "el",
+        "start": 8.012,
+        "end": 8.123
+      },
+      {
+        "text": "mall",
+        "start": 8.179,
+        "end": 8.4
+      },
+      {
+        "text": "con",
+        "start": 8.456,
+        "end": 8.622
+      },
+      {
+        "text": "el",
+        "start": 8.678,
+        "end": 8.789
+      },
+      {
+        "text": "que",
+        "start": 8.845,
+        "end": 9.011
+      },
+      {
+        "text": "empezó.",
+        "start": 9.067,
+        "end": 9.51
+      },
+      {
+        "text": "Abrió",
+        "start": 10.3,
+        "end": 10.587
+      },
+      {
+        "text": "en",
+        "start": 10.645,
+        "end": 10.76
+      },
+      {
+        "text": "noviembre",
+        "start": 10.817,
+        "end": 11.334
+      },
+      {
+        "text": "de",
+        "start": 11.392,
+        "end": 11.506
+      },
+      {
+        "text": "2008,",
+        "start": 11.564,
+        "end": 12.303
+      },
+      {
+        "text": "con",
+        "start": 12.36,
+        "end": 12.533
+      },
+      {
+        "text": "fachada",
+        "start": 12.59,
+        "end": 12.992
+      },
+      {
+        "text": "de",
+        "start": 13.049,
+        "end": 13.165
+      },
+      {
+        "text": "vidrio",
+        "start": 13.222,
+        "end": 13.566
+      },
+      {
+        "text": "templado",
+        "start": 13.624,
+        "end": 14.084
+      },
+      {
+        "text": "y",
+        "start": 14.141,
+        "end": 14.198
+      },
+      {
+        "text": "piedra,",
+        "start": 14.255,
+        "end": 14.61
+      },
+      {
+        "text": "y",
+        "start": 14.667,
+        "end": 14.725
+      },
+      {
+        "text": "122",
+        "start": 14.782,
+        "end": 15.701
+      },
+      {
+        "text": "tiendas.",
+        "start": 15.759,
+        "end": 16.275
+      },
+      {
+        "text": "En",
+        "start": 17.148,
+        "end": 17.256
+      },
+      {
+        "text": "2015",
+        "start": 17.311,
+        "end": 18.07
+      },
+      {
+        "text": "sumó",
+        "start": 18.124,
+        "end": 18.341
+      },
+      {
+        "text": "un",
+        "start": 18.395,
+        "end": 18.503
+      },
+      {
+        "text": "nivel",
+        "start": 18.557,
+        "end": 18.828
+      },
+      {
+        "text": "nuevo",
+        "start": 18.883,
+        "end": 19.154
+      },
+      {
+        "text": "con",
+        "start": 19.207,
+        "end": 19.37
+      },
+      {
+        "text": "55",
+        "start": 19.425,
+        "end": 20.345
+      },
+      {
+        "text": "conceptos.",
+        "start": 20.4,
+        "end": 20.924
+      },
+      {
+        "text": "Un",
+        "start": 21.669,
+        "end": 21.779
+      },
+      {
+        "text": "año",
+        "start": 21.834,
+        "end": 21.998
+      },
+      {
+        "text": "después",
+        "start": 22.054,
+        "end": 22.438
+      },
+      {
+        "text": "llegó",
+        "start": 22.493,
+        "end": 22.767
+      },
+      {
+        "text": "Rooftop:",
+        "start": 22.822,
+        "end": 23.316
+      },
+      {
+        "text": "2",
+        "start": 23.8,
+        "end": 23.955
+      },
+      {
+        "text": "niveles",
+        "start": 24.007,
+        "end": 24.37
+      },
+      {
+        "text": "comerciales",
+        "start": 24.422,
+        "end": 24.992
+      },
+      {
+        "text": "y",
+        "start": 25.044,
+        "end": 25.095
+      },
+      {
+        "text": "9",
+        "start": 25.147,
+        "end": 25.406
+      },
+      {
+        "text": "de",
+        "start": 25.458,
+        "end": 25.562
+      },
+      {
+        "text": "estacionamiento.",
+        "start": 25.614,
+        "end": 26.495
+      },
+      {
+        "text": "Después",
+        "start": 26.958,
+        "end": 27.321
+      },
+      {
+        "text": "vino",
+        "start": 27.372,
+        "end": 27.579
+      },
+      {
+        "text": "la",
+        "start": 27.631,
+        "end": 27.734
+      },
+      {
+        "text": "tercera",
+        "start": 27.786,
+        "end": 28.149
+      },
+      {
+        "text": "fase:",
+        "start": 28.2,
+        "end": 28.511
+      },
+      {
+        "text": "15",
+        "start": 29.133,
+        "end": 29.456
+      },
+      {
+        "text": "meses",
+        "start": 29.511,
+        "end": 29.78
+      },
+      {
+        "text": "de",
+        "start": 29.834,
+        "end": 29.941
+      },
+      {
+        "text": "obra",
+        "start": 29.996,
+        "end": 30.211
+      },
+      {
+        "text": "que",
+        "start": 30.265,
+        "end": 30.427
+      },
+      {
+        "text": "sumaron",
+        "start": 30.481,
+        "end": 30.859
+      },
+      {
+        "text": "93",
+        "start": 30.912,
+        "end": 31.668
+      },
+      {
+        "text": "mil",
+        "start": 31.721,
+        "end": 31.883
+      },
+      {
+        "text": "metros",
+        "start": 31.937,
+        "end": 32.261
+      },
+      {
+        "text": "cuadrados.",
+        "start": 32.314,
+        "end": 32.908
+      },
+      {
+        "text": "Debajo,",
+        "start": 33.419,
+        "end": 33.865
+      },
+      {
+        "text": "4",
+        "start": 33.92,
+        "end": 34.255
+      },
+      {
+        "text": "pisos",
+        "start": 34.31,
+        "end": 34.589
+      },
+      {
+        "text": "de",
+        "start": 34.644,
+        "end": 34.756
+      },
+      {
+        "text": "parqueo",
+        "start": 34.811,
+        "end": 35.2
+      },
+      {
+        "text": "con",
+        "start": 35.257,
+        "end": 35.423
+      },
+      {
+        "text": "1,200",
+        "start": 35.479,
+        "end": 36.259
+      },
+      {
+        "text": "lugares",
+        "start": 36.314,
+        "end": 36.703
+      },
+      {
+        "text": "nuevos.",
+        "start": 36.759,
+        "end": 37.204
+      },
+      {
+        "text": "El",
+        "start": 38.0,
+        "end": 38.115
+      },
+      {
+        "text": "8",
+        "start": 38.173,
+        "end": 38.402
+      },
+      {
+        "text": "de",
+        "start": 38.46,
+        "end": 38.575
+      },
+      {
+        "text": "diciembre",
+        "start": 38.632,
+        "end": 39.149
+      },
+      {
+        "text": "de",
+        "start": 39.206,
+        "end": 39.321
+      },
+      {
+        "text": "2023,",
+        "start": 39.379,
+        "end": 40.527
+      },
+      {
+        "text": "su",
+        "start": 40.806,
+        "end": 40.918
+      },
+      {
+        "text": "desarrolladora,",
+        "start": 40.975,
+        "end": 41.875
+      },
+      {
+        "text": "Spectrum,",
+        "start": 41.932,
+        "end": 42.495
+      },
+      {
+        "text": "anunció",
+        "start": 42.552,
+        "end": 42.945
+      },
+      {
+        "text": "que",
+        "start": 43.002,
+        "end": 43.171
+      },
+      {
+        "text": "Oakland",
+        "start": 43.227,
+        "end": 43.621
+      },
+      {
+        "text": "Mall",
+        "start": 43.677,
+        "end": 43.903
+      },
+      {
+        "text": "pasaba",
+        "start": 43.959,
+        "end": 44.296
+      },
+      {
+        "text": "a",
+        "start": 44.353,
+        "end": 44.409
+      },
+      {
+        "text": "ser",
+        "start": 44.465,
+        "end": 44.635
+      },
+      {
+        "text": "Oakland",
+        "start": 44.691,
+        "end": 45.085
+      },
+      {
+        "text": "Place,",
+        "start": 45.141,
+        "end": 45.535
+      },
+      {
+        "text": "con",
+        "start": 45.92,
+        "end": 46.098
+      },
+      {
+        "text": "unos",
+        "start": 46.158,
+        "end": 46.395
+      },
+      {
+        "text": "70",
+        "start": 46.455,
+        "end": 46.872
+      },
+      {
+        "text": "millones",
+        "start": 46.931,
+        "end": 47.407
+      },
+      {
+        "text": "de",
+        "start": 47.466,
+        "end": 47.585
+      },
+      {
+        "text": "dólares.",
+        "start": 47.645,
+        "end": 48.18
+      },
+      {
+        "text": "Según",
+        "start": 48.788,
+        "end": 49.055
+      },
+      {
+        "text": "Spectrum,",
+        "start": 49.109,
+        "end": 49.645
+      },
+      {
+        "text": "empezó",
+        "start": 49.697,
+        "end": 50.019
+      },
+      {
+        "text": "a",
+        "start": 50.072,
+        "end": 50.125
+      },
+      {
+        "text": "abrir",
+        "start": 50.179,
+        "end": 50.447
+      },
+      {
+        "text": "al",
+        "start": 50.5,
+        "end": 50.607
+      },
+      {
+        "text": "día",
+        "start": 50.661,
+        "end": 50.822
+      },
+      {
+        "text": "siguiente;",
+        "start": 50.875,
+        "end": 51.464
+      },
+      {
+        "text": "el",
+        "start": 51.932,
+        "end": 52.038
+      },
+      {
+        "text": "entretenimiento",
+        "start": 52.091,
+        "end": 52.885
+      },
+      {
+        "text": "y",
+        "start": 52.937,
+        "end": 52.991
+      },
+      {
+        "text": "la",
+        "start": 53.044,
+        "end": 53.149
+      },
+      {
+        "text": "comida",
+        "start": 53.203,
+        "end": 53.52
+      },
+      {
+        "text": "nueva",
+        "start": 53.573,
+        "end": 53.837
+      },
+      {
+        "text": "quedaban",
+        "start": 53.891,
+        "end": 54.314
+      },
+      {
+        "text": "para",
+        "start": 54.367,
+        "end": 54.578
+      },
+      {
+        "text": "2024.",
+        "start": 54.632,
+        "end": 55.796
+      },
+      {
+        "text": "En",
+        "start": 56.8,
+        "end": 56.921
+      },
+      {
+        "text": "Rooftop",
+        "start": 56.982,
+        "end": 57.406
+      },
+      {
+        "text": "hay",
+        "start": 57.649,
+        "end": 57.795
+      },
+      {
+        "text": "una",
+        "start": 57.844,
+        "end": 57.989
+      },
+      {
+        "text": "plaza",
+        "start": 58.037,
+        "end": 58.28
+      },
+      {
+        "text": "al",
+        "start": 58.329,
+        "end": 58.425
+      },
+      {
+        "text": "aire",
+        "start": 58.475,
+        "end": 58.668
+      },
+      {
+        "text": "libre",
+        "start": 58.717,
+        "end": 58.96
+      },
+      {
+        "text": "de",
+        "start": 59.008,
+        "end": 59.105
+      },
+      {
+        "text": "más",
+        "start": 59.154,
+        "end": 59.3
+      },
+      {
+        "text": "de",
+        "start": 59.348,
+        "end": 59.445
+      },
+      {
+        "text": "2,000",
+        "start": 59.494,
+        "end": 59.834
+      },
+      {
+        "text": "metros",
+        "start": 59.882,
+        "end": 60.174
+      },
+      {
+        "text": "cuadrados,",
+        "start": 60.222,
+        "end": 60.756
+      },
+      {
+        "text": "rodeada",
+        "start": 60.985,
+        "end": 61.366
+      },
+      {
+        "text": "de",
+        "start": 61.421,
+        "end": 61.53
+      },
+      {
+        "text": "restaurantes",
+        "start": 61.585,
+        "end": 62.24
+      },
+      {
+        "text": "y",
+        "start": 62.295,
+        "end": 62.349
+      },
+      {
+        "text": "con",
+        "start": 62.404,
+        "end": 62.567
+      },
+      {
+        "text": "un",
+        "start": 62.622,
+        "end": 62.732
+      },
+      {
+        "text": "techo",
+        "start": 62.786,
+        "end": 63.059
+      },
+      {
+        "text": "que",
+        "start": 63.114,
+        "end": 63.277
+      },
+      {
+        "text": "se",
+        "start": 63.332,
+        "end": 63.441
+      },
+      {
+        "text": "cierra",
+        "start": 63.495,
+        "end": 63.824
+      },
+      {
+        "text": "según",
+        "start": 63.878,
+        "end": 64.151
+      },
+      {
+        "text": "el",
+        "start": 64.205,
+        "end": 64.315
+      },
+      {
+        "text": "clima.",
+        "start": 64.369,
+        "end": 64.752
+      },
+      {
+        "text": "Se",
+        "start": 65.23,
+        "end": 65.345
+      },
+      {
+        "text": "llega",
+        "start": 65.403,
+        "end": 65.691
+      },
+      {
+        "text": "por",
+        "start": 65.748,
+        "end": 65.921
+      },
+      {
+        "text": "4",
+        "start": 65.978,
+        "end": 66.324
+      },
+      {
+        "text": "elevadores",
+        "start": 66.382,
+        "end": 66.957
+      },
+      {
+        "text": "y",
+        "start": 67.015,
+        "end": 67.073
+      },
+      {
+        "text": "18",
+        "start": 67.13,
+        "end": 67.648
+      },
+      {
+        "text": "gradas",
+        "start": 67.706,
+        "end": 68.052
+      },
+      {
+        "text": "eléctricas.",
+        "start": 68.109,
+        "end": 68.8
+      },
+      {
+        "text": "En",
+        "start": 69.441,
+        "end": 69.559
+      },
+      {
+        "text": "la",
+        "start": 69.617,
+        "end": 69.735
+      },
+      {
+        "text": "ampliación,",
+        "start": 69.794,
+        "end": 70.502
+      },
+      {
+        "text": "dos",
+        "start": 70.561,
+        "end": 70.739
+      },
+      {
+        "text": "plazas",
+        "start": 70.798,
+        "end": 71.152
+      },
+      {
+        "text": "interiores",
+        "start": 71.211,
+        "end": 71.801
+      },
+      {
+        "text": "en",
+        "start": 71.861,
+        "end": 71.979
+      },
+      {
+        "text": "5",
+        "start": 72.038,
+        "end": 72.332
+      },
+      {
+        "text": "niveles",
+        "start": 72.391,
+        "end": 72.805
+      },
+      {
+        "text": "reciben",
+        "start": 72.864,
+        "end": 73.277
+      },
+      {
+        "text": "luz",
+        "start": 73.336,
+        "end": 73.513
+      },
+      {
+        "text": "de",
+        "start": 73.572,
+        "end": 73.69
+      },
+      {
+        "text": "tragaluces,",
+        "start": 73.749,
+        "end": 74.458
+      },
+      {
+        "text": "y",
+        "start": 74.775,
+        "end": 74.821
+      },
+      {
+        "text": "abrieron",
+        "start": 74.869,
+        "end": 75.245
+      },
+      {
+        "text": "dos",
+        "start": 75.292,
+        "end": 75.433
+      },
+      {
+        "text": "anclas",
+        "start": 75.481,
+        "end": 75.762
+      },
+      {
+        "text": "nuevas:",
+        "start": 75.81,
+        "end": 76.186
+      },
+      {
+        "text": "H&M",
+        "start": 76.667,
+        "end": 77.084
+      },
+      {
+        "text": "y",
+        "start": 77.121,
+        "end": 77.16
+      },
+      {
+        "text": "Supermercados",
+        "start": 77.197,
+        "end": 77.69
+      },
+      {
+        "text": "La",
+        "start": 77.727,
+        "end": 77.803
+      },
+      {
+        "text": "Torre.",
+        "start": 77.841,
+        "end": 78.106
+      },
+      {
+        "text": "De",
+        "start": 78.152,
+        "end": 78.228
+      },
+      {
+        "text": "acuerdo",
+        "start": 78.266,
+        "end": 78.531
+      },
+      {
+        "text": "con",
+        "start": 78.569,
+        "end": 78.682
+      },
+      {
+        "text": "Spectrum,",
+        "start": 78.72,
+        "end": 79.099
+      },
+      {
+        "text": "15",
+        "start": 79.769,
+        "end": 80.159
+      },
+      {
+        "text": "marcas",
+        "start": 80.223,
+        "end": 80.612
+      },
+      {
+        "text": "internacionales",
+        "start": 80.678,
+        "end": 81.651
+      },
+      {
+        "text": "abrieron",
+        "start": 81.716,
+        "end": 82.235
+      },
+      {
+        "text": "ahí",
+        "start": 82.3,
+        "end": 82.494
+      },
+      {
+        "text": "su",
+        "start": 82.559,
+        "end": 82.689
+      },
+      {
+        "text": "primera",
+        "start": 82.754,
+        "end": 83.208
+      },
+      {
+        "text": "tienda",
+        "start": 83.273,
+        "end": 83.662
+      },
+      {
+        "text": "en",
+        "start": 83.727,
+        "end": 83.857
+      },
+      {
+        "text": "Guatemala,",
+        "start": 83.921,
+        "end": 84.635
+      },
+      {
+        "text": "y",
+        "start": 85.056,
+        "end": 85.101
+      },
+      {
+        "text": "el",
+        "start": 85.148,
+        "end": 85.239
+      },
+      {
+        "text": "complejo",
+        "start": 85.285,
+        "end": 85.651
+      },
+      {
+        "text": "llegó",
+        "start": 85.696,
+        "end": 85.924
+      },
+      {
+        "text": "a",
+        "start": 85.971,
+        "end": 86.016
+      },
+      {
+        "text": "400",
+        "start": 86.061,
+        "end": 86.656
+      },
+      {
+        "text": "marcas.",
+        "start": 86.701,
+        "end": 87.067
+      },
+      {
+        "text": "Afuera,",
+        "start": 87.123,
+        "end": 87.488
+      },
+      {
+        "text": "un",
+        "start": 88.096,
+        "end": 88.246
+      },
+      {
+        "text": "parque",
+        "start": 88.321,
+        "end": 88.769
+      },
+      {
+        "text": "con",
+        "start": 88.844,
+        "end": 89.068
+      },
+      {
+        "text": "jardines,",
+        "start": 89.143,
+        "end": 89.89
+      },
+      {
+        "text": "juegos",
+        "start": 90.231,
+        "end": 90.604
+      },
+      {
+        "text": "infantiles,",
+        "start": 90.665,
+        "end": 91.41
+      },
+      {
+        "text": "una",
+        "start": 91.828,
+        "end": 91.965
+      },
+      {
+        "text": "fuente",
+        "start": 92.011,
+        "end": 92.285
+      },
+      {
+        "text": "que",
+        "start": 92.332,
+        "end": 92.469
+      },
+      {
+        "text": "baila",
+        "start": 92.515,
+        "end": 92.744
+      },
+      {
+        "text": "con",
+        "start": 92.789,
+        "end": 92.926
+      },
+      {
+        "text": "la",
+        "start": 92.972,
+        "end": 93.064
+      },
+      {
+        "text": "música",
+        "start": 93.109,
+        "end": 93.384
+      },
+      {
+        "text": "y",
+        "start": 93.43,
+        "end": 93.475
+      },
+      {
+        "text": "un",
+        "start": 93.521,
+        "end": 93.613
+      },
+      {
+        "text": "espacio",
+        "start": 93.658,
+        "end": 93.979
+      },
+      {
+        "text": "para",
+        "start": 94.025,
+        "end": 94.207
+      },
+      {
+        "text": "mascotas.",
+        "start": 94.254,
+        "end": 94.711
+      },
+      {
+        "text": "No",
+        "start": 95.467,
+        "end": 95.566
+      },
+      {
+        "text": "era",
+        "start": 95.616,
+        "end": 95.765
+      },
+      {
+        "text": "su",
+        "start": 95.815,
+        "end": 95.914
+      },
+      {
+        "text": "primer",
+        "start": 95.964,
+        "end": 96.262
+      },
+      {
+        "text": "premio:",
+        "start": 96.312,
+        "end": 96.709
+      },
+      {
+        "text": "en",
+        "start": 96.988,
+        "end": 97.1
+      },
+      {
+        "text": "2018,",
+        "start": 97.157,
+        "end": 98.228
+      },
+      {
+        "text": "ese",
+        "start": 98.284,
+        "end": 98.453
+      },
+      {
+        "text": "mismo",
+        "start": 98.509,
+        "end": 98.791
+      },
+      {
+        "text": "gremio",
+        "start": 98.848,
+        "end": 99.186
+      },
+      {
+        "text": "ya",
+        "start": 99.242,
+        "end": 99.355
+      },
+      {
+        "text": "le",
+        "start": 99.411,
+        "end": 99.525
+      },
+      {
+        "text": "había",
+        "start": 99.581,
+        "end": 99.863
+      },
+      {
+        "text": "dado",
+        "start": 99.919,
+        "end": 100.145
+      },
+      {
+        "text": "el",
+        "start": 100.201,
+        "end": 100.314
+      },
+      {
+        "text": "oro",
+        "start": 100.37,
+        "end": 100.539
+      },
+      {
+        "text": "latinoamericano",
+        "start": 100.596,
+        "end": 101.441
+      },
+      {
+        "text": "en",
+        "start": 101.498,
+        "end": 101.61
+      },
+      {
+        "text": "renovaciones",
+        "start": 101.667,
+        "end": 102.343
+      },
+      {
+        "text": "y",
+        "start": 102.399,
+        "end": 102.456
+      },
+      {
+        "text": "ampliaciones.",
+        "start": 102.512,
+        "end": 103.302
+      },
+      {
+        "text": "En",
+        "start": 103.949,
+        "end": 104.062
+      },
+      {
+        "text": "2025,",
+        "start": 104.119,
+        "end": 105.307
+      },
+      {
+        "text": "cuenta",
+        "start": 105.364,
+        "end": 105.703
+      },
+      {
+        "text": "Spectrum,",
+        "start": 105.76,
+        "end": 106.326
+      },
+      {
+        "text": "compitió",
+        "start": 106.382,
+        "end": 106.835
+      },
+      {
+        "text": "con",
+        "start": 106.891,
+        "end": 107.061
+      },
+      {
+        "text": "35",
+        "start": 107.118,
+        "end": 107.967
+      },
+      {
+        "text": "propuestas",
+        "start": 108.023,
+        "end": 108.589
+      },
+      {
+        "text": "internacionales",
+        "start": 108.646,
+        "end": 109.494
+      },
+      {
+        "text": "y",
+        "start": 109.551,
+        "end": 109.608
+      },
+      {
+        "text": "después",
+        "start": 109.664,
+        "end": 110.061
+      },
+      {
+        "text": "con",
+        "start": 110.117,
+        "end": 110.287
+      },
+      {
+        "text": "7",
+        "start": 110.343,
+        "end": 110.626
+      },
+      {
+        "text": "finalistas.",
+        "start": 110.682,
+        "end": 111.361
+      },
+      {
+        "text": "El",
+        "start": 111.822,
+        "end": 111.936
+      },
+      {
+        "text": "4",
+        "start": 111.994,
+        "end": 112.338
+      },
+      {
+        "text": "de",
+        "start": 112.395,
+        "end": 112.511
+      },
+      {
+        "text": "diciembre",
+        "start": 112.568,
+        "end": 113.085
+      },
+      {
+        "text": "lo",
+        "start": 113.142,
+        "end": 113.257
+      },
+      {
+        "text": "nombró",
+        "start": 113.315,
+        "end": 113.658
+      },
+      {
+        "text": "Best",
+        "start": 113.716,
+        "end": 113.945
+      },
+      {
+        "text": "of",
+        "start": 114.003,
+        "end": 114.118
+      },
+      {
+        "text": "the",
+        "start": 114.175,
+        "end": 114.347
+      },
+      {
+        "text": "Best",
+        "start": 114.405,
+        "end": 114.635
+      },
+      {
+        "text": "de",
+        "start": 114.692,
+        "end": 114.806
+      },
+      {
+        "text": "su",
+        "start": 114.864,
+        "end": 114.979
+      },
+      {
+        "text": "categoría:",
+        "start": 115.036,
+        "end": 115.667
+      },
+      {
+        "text": "un",
+        "start": 116.329,
+        "end": 116.447
+      },
+      {
+        "text": "mall",
+        "start": 116.506,
+        "end": 116.743
+      },
+      {
+        "text": "tradicional",
+        "start": 116.802,
+        "end": 117.452
+      },
+      {
+        "text": "que,",
+        "start": 117.511,
+        "end": 117.806
+      },
+      {
+        "text": "por",
+        "start": 117.865,
+        "end": 118.044
+      },
+      {
+        "text": "fases,",
+        "start": 118.103,
+        "end": 118.516
+      },
+      {
+        "text": "se",
+        "start": 118.575,
+        "end": 118.694
+      },
+      {
+        "text": "volvió",
+        "start": 118.753,
+        "end": 119.107
+      },
+      {
+        "text": "un",
+        "start": 119.166,
+        "end": 119.285
+      },
+      {
+        "text": "centro",
+        "start": 119.344,
+        "end": 119.699
+      },
+      {
+        "text": "urbano",
+        "start": 119.758,
+        "end": 120.113
+      },
+      {
+        "text": "de",
+        "start": 120.172,
+        "end": 120.29
+      },
+      {
+        "text": "usos",
+        "start": 120.349,
+        "end": 120.585
+      },
+      {
+        "text": "mixtos.",
+        "start": 120.645,
+        "end": 121.117
+      },
+      {
+        "text": "Empezó",
+        "start": 121.933,
+        "end": 122.288
+      },
+      {
+        "text": "con",
+        "start": 122.347,
+        "end": 122.523
+      },
+      {
+        "text": "122",
+        "start": 122.582,
+        "end": 123.527
+      },
+      {
+        "text": "tiendas",
+        "start": 123.586,
+        "end": 124.0
+      },
+      {
+        "text": "en",
+        "start": 124.059,
+        "end": 124.176
+      },
+      {
+        "text": "2008.",
+        "start": 124.235,
+        "end": 125.001
+      },
+      {
+        "text": "Hoy",
+        "start": 125.376,
+        "end": 125.565
+      },
+      {
+        "text": "suma",
+        "start": 125.628,
+        "end": 125.88
+      },
+      {
+        "text": "400",
+        "start": 125.943,
+        "end": 126.761
+      },
+      {
+        "text": "marcas,",
+        "start": 126.824,
+        "end": 127.328
+      },
+      {
+        "text": "un",
+        "start": 127.391,
+        "end": 127.517
+      },
+      {
+        "text": "parque",
+        "start": 127.58,
+        "end": 127.957
+      },
+      {
+        "text": "y",
+        "start": 128.021,
+        "end": 128.083
+      },
+      {
+        "text": "una",
+        "start": 128.146,
+        "end": 128.335
+      },
+      {
+        "text": "plaza",
+        "start": 128.398,
+        "end": 128.712
+      },
+      {
+        "text": "en",
+        "start": 128.775,
+        "end": 128.901
+      },
+      {
+        "text": "lo",
+        "start": 128.964,
+        "end": 129.091
+      },
+      {
+        "text": "alto.",
+        "start": 129.153,
+        "end": 129.531
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        16.7,
+        95.4667
+      ]
+    },
+    "seguir": {
+      "t": 66.3333,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: ICSC, Spectrum, Prensa Libre, E&N, Infobae · Relieve: Mapzen · Deptos.: geoBoundaries · © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Maqueta · no a escala",
+    "cierre": {
+      "t": 128.1333,
+      "frase": "De 122 tiendas a 400 marcas: Oakland creció por fases.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-11",
+  "oficio": 3,
+  "mundos": {
+    "premio": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "noche",
+      "sonido": "amb-noche",
+      "lugares": {
+        "oakland-place": {
+          "lon": -90.5071975,
+          "lat": 14.598897,
+          "nombre": "Oakland Place (antes Oakland Mall), Diagonal 6, zona 10",
+          "fuente": "historia-lugar-oakland / edificio-lugar-mall (OpenStreetMap Nominatim, precisión aproximada)"
+        },
+        "ampliacion": {
+          "lon": -90.5069794,
+          "lat": 14.5998472,
+          "nombre": "Oakland Place, ampliación",
+          "fuente": "edificio-lugar-anexo (OpenStreetMap Nominatim, precisión aproximada)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "suelo",
+          "tipo": "sueloosm",
+          "lugar": "oakland",
+          "radio_m": 900,
+          "clases": [
+            "todas"
+          ],
+          "cesped_variacion": 0.5,
+          "setos": true,
+          "losa_nucleo_radio_m": 0,
+          "semilla": 1
+        },
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "oakland",
+          "tipo": "oaklandplace",
+          "epoca": "2023",
+          "gente": 32,
+          "carros": 60,
+          "obreros": 8,
+          "personajes": true,
+          "semilla": 1,
+          "entorno": "zona10",
+          "entorno_radio_m": 450,
+          "iluminar_mall": 1,
+          "trafico": 48,
+          "realce_mall": 0.7
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "quitar": [
+            {
+              "lugar": "oakland.centro",
+              "radio_m": 450
+            }
+          ],
+          "tono_variado": 0.5,
+          "equipos_techo": true,
+          "niveles_visuales": [
+            4,
+            8
+          ],
+          "semilla": 3
+        },
+        {
+          "id": "trafico",
+          "tipo": "arboladotraficoosm",
+          "lugar": "oakland",
+          "radio_m": 700,
+          "carros_densidad": 0.5,
+          "semilla": 1
+        },
+        {
+          "id": "vida",
+          "tipo": "vidacallesosm",
+          "lugar": "oakland",
+          "radio_m": 300,
+          "clases": [
+            "peatonal",
+            "residencial"
+          ],
+          "gente": 30,
+          "grupos": 4,
+          "semilla": 1
+        },
+        {
+          "id": "guardia-acceso",
+          "tipo": "actor",
+          "objeto": "guardia",
+          "lugar": "oakland.acceso",
+          "pose": "de_pie",
+          "tamano": 4
+        },
+        {
+          "id": "visitante-1",
+          "tipo": "actor",
+          "objeto": "ejecutiva",
+          "lugar": "oakland.acceso",
+          "pose": "caminar",
+          "tamano": 4
+        },
+        {
+          "id": "visitante-2",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "oakland.parque",
+          "pose": "caminar",
+          "tamano": 5
+        },
+        {
+          "id": "visitante-3",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "lugar": "oakland.fachada",
+          "pose": "caminar",
+          "tamano": 4
+        }
+      ],
+      "protagonista": "oakland",
+      "escena": {
+        "que_pasa": "el complejo de hoy (el edificio de 2008, Rooftop y la ampliación de 2023 con su parque) de noche sobre la Diagonal 6: sus partes se encienden una tras otra, como se fueron sumando",
+        "quien": "visitantes que entran y salen; carros en la Diagonal 6",
+        "con_que": "el edificio, sus accesos, el parque con luz, el tráfico de la calle",
+        "se_mueve": "ventanas y plazas que se encienden por fases (2008 → Rooftop → ampliación → parque), carros por la Diagonal 6, gente en los accesos",
+        "sostiene": [
+          {
+            "que": "Oakland Place en la zona 10, entorno urbano denso con tráfico",
+            "hecho": "visual-premio-h01"
+          },
+          {
+            "que": "el edificio original con fachada de vidrio templado y piedra",
+            "hecho": "visual-premio-h02"
+          },
+          {
+            "que": "Rooftop con áreas verdes y techo retráctil abierto",
+            "hecho": "visual-premio-h03"
+          },
+          {
+            "que": "gente de noche en Rooftop (abre hasta la medianoche)",
+            "hecho": "visual-premio-h04"
+          },
+          {
+            "que": "el parque con fuente, juegos, pet park y fire pits",
+            "hecho": "visual-premio-h05"
+          },
+          {
+            "que": "la ampliación con sus tragaluces",
+            "hecho": "visual-premio-h07"
+          },
+          {
+            "que": "el encendido por fases y el color de la luz",
+            "generico": true
+          },
+          {
+            "que": "cuántos carros y cuánta gente",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Mundo del gancho; el cierre vuelve aquí (C3D13). El premio no se dibuja en 3D: va en la capa (texto y fuente ICSC)."
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "lugares": {
+        "oakland-place": {
+          "lon": -90.5071975,
+          "lat": 14.598897,
+          "nombre": "Oakland Place, zona 10",
+          "fuente": "historia-lugar-oakland (OpenStreetMap Nominatim)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT01"
+        }
+      ],
+      "protagonista": "ubicacion",
+      "notas": "Momento de mapa (C3D20): país → departamento de Guatemala → zona 10."
+    },
+    "complejo": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "oakland-place": {
+          "lon": -90.5071975,
+          "lat": 14.598897,
+          "nombre": "Oakland Mall, Diagonal 6, zona 10",
+          "fuente": "edificio-lugar-mall (OpenStreetMap Nominatim, precisión aproximada)"
+        },
+        "ampliacion": {
+          "lon": -90.5069794,
+          "lat": 14.5998472,
+          "nombre": "la ampliación de 2023",
+          "fuente": "edificio-lugar-anexo (OpenStreetMap Nominatim, precisión aproximada)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "suelo",
+          "tipo": "sueloosm",
+          "lugar": "oakland",
+          "radio_m": 900,
+          "clases": [
+            "todas"
+          ],
+          "cesped_variacion": 0.5,
+          "setos": true,
+          "losa_nucleo_radio_m": 0,
+          "semilla": 1
+        },
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "oakland",
+          "tipo": "oaklandplace",
+          "epoca": "2008",
+          "gente": 32,
+          "carros": 60,
+          "obreros": 8,
+          "personajes": true,
+          "semilla": 1,
+          "entorno": "zona10",
+          "entorno_radio_m": 450,
+          "iluminar_mall": 0,
+          "trafico": 48,
+          "realce_mall": 0.7
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "quitar": [
+            {
+              "lugar": "oakland.centro",
+              "radio_m": 450
+            }
+          ],
+          "tono_variado": 0.5,
+          "equipos_techo": true,
+          "niveles_visuales": [
+            4,
+            8
+          ],
+          "semilla": 3
+        },
+        {
+          "id": "trafico",
+          "tipo": "arboladotraficoosm",
+          "lugar": "oakland",
+          "radio_m": 700,
+          "carros_densidad": 0.5,
+          "semilla": 1
+        },
+        {
+          "id": "vida",
+          "tipo": "vidacallesosm",
+          "lugar": "oakland",
+          "radio_m": 300,
+          "clases": [
+            "peatonal",
+            "residencial"
+          ],
+          "gente": 30,
+          "grupos": 4,
+          "semilla": 1
+        },
+        {
+          "id": "albanil-1",
+          "tipo": "actor",
+          "objeto": "albanil",
+          "lugar": "oakland.ampliacion",
+          "pose": "cargar",
+          "tamano": 4
+        },
+        {
+          "id": "volteo-1",
+          "tipo": "actor",
+          "objeto": "volteo",
+          "lugar": "oakland.ampliacion"
+        },
+        {
+          "id": "camion-1",
+          "tipo": "actor",
+          "objeto": "camion",
+          "lugar": "oakland.ampliacion"
+        },
+        {
+          "id": "visitante-c",
+          "tipo": "actor",
+          "objeto": "ejecutivo",
+          "lugar": "oakland.acceso",
+          "pose": "caminar",
+          "tamano": 4
+        }
+      ],
+      "protagonista": "oakland",
+      "escena": {
+        "que_pasa": "el mall de 2008 sobre su lote de la zona 10 y cada fase que se le suma: en 2015 un nivel nuevo, en 2016 Rooftop con nueve niveles de estacionamiento, de 2022 a 2023 la obra de la tercera fase (dos plazas de cinco niveles y cuatro sótanos de parqueo) y el parque",
+        "quien": "obreros en la obra de la tercera fase; visitantes y carros que entran cuando abre",
+        "con_que": "grúas torre, volteos, excavación para los sótanos, carros que bajan al parqueo",
+        "se_mueve": "cada fase sube cuando la voz la nombra; en la obra, grúas que giran, volteos y obreros; en el corte, los cuatro sótanos que se llenan de carros; al abrir, gente que entra por los accesos",
+        "sostiene": [
+          {
+            "que": "el mall de 2008: fachada de vidrio templado y piedra natural",
+            "hecho": "visual-complejo-h01"
+          },
+          {
+            "que": "el orden de las fases: 2008, nivel de 2015, Rooftop 2016, tercera fase 2023",
+            "hecho": "edificio-h01"
+          },
+          {
+            "que": "nivel de 2015 en planta baja; Rooftop de 2 niveles comerciales y 9 de estacionamiento",
+            "hecho": "edificio-h03"
+          },
+          {
+            "que": "tercera fase: 93 mil m2 y 15 meses de obra",
+            "hecho": "edificio-h09"
+          },
+          {
+            "que": "dos plazas en cinco niveles, cuatro sótanos y tragaluces",
+            "hecho": "visual-complejo-h06"
+          },
+          {
+            "que": "el parque al aire libre",
+            "hecho": "visual-complejo-h07"
+          },
+          {
+            "que": "la obra (grúas, volteos, obreros) y la disposición de cada volumen en el lote",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El protagonista del video. Época 2008 y cada fase entra con `fase` sobre oaklandplace anclada a su frase; la obra se dibuja genérica (ninguna fuente la describe). Años y cifras, en la capa."
+    },
+    "rooftop": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "rooftop": {
+          "lon": -90.5071975,
+          "lat": 14.598897,
+          "nombre": "Rooftop, Oakland",
+          "fuente": "edificio-lugar-mall (posición del complejo; la de Rooftop dentro del lote es duda visual)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "rooftop",
+          "tipo": "rooftopplaza",
+          "lugar": "rooftop",
+          "rumbo": 0,
+          "tamano": 1,
+          "alto_m": 26,
+          "cerrar": 0,
+          "mesas": 22,
+          "meseros": 3,
+          "gente": 12,
+          "personajes": true,
+          "entorno": true,
+          "semilla": 1,
+          "opacidad_techo": 0.06
+        },
+        {
+          "id": "comensal-1",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "lugar": "rooftop.terrazas",
+          "pose": "sentado_sorber"
+        },
+        {
+          "id": "comensal-2",
+          "tipo": "actor",
+          "objeto": "ejecutiva",
+          "lugar": "rooftop.terrazas",
+          "pose": "hablar"
+        },
+        {
+          "id": "paseante-r1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "rooftop.plaza",
+          "pose": "caminar"
+        },
+        {
+          "id": "paseante-r2",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "rooftop.plaza",
+          "pose": "caminar"
+        },
+        {
+          "id": "subiendo",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "lugar": "rooftop.gradas",
+          "pose": "caminar"
+        }
+      ],
+      "protagonista": "rooftop",
+      "escena": {
+        "que_pasa": "la plaza central de Rooftop al aire libre, con áreas verdes y restaurantes alrededor; el techo retráctil se cierra según el clima; la gente llega por elevadores y gradas eléctricas",
+        "quien": "comensales en las terrazas, meseros que atienden y gente que llega y cruza la plaza",
+        "con_que": "mesas, sombrillas, arriates, el techo retráctil, elevadores y gradas eléctricas",
+        "se_mueve": "el techo que se extiende sobre la plaza, los peldaños de las gradas con gente, las cabinas de los elevadores, meseros y comensales",
+        "sostiene": [
+          {
+            "que": "plaza central al aire libre con áreas verdes, rodeada de restaurantes",
+            "hecho": "visual-rooftop-h01"
+          },
+          {
+            "que": "techo retráctil que se cierra según el clima (forma genérica)",
+            "hecho": "visual-rooftop-h03"
+          },
+          {
+            "que": "4 elevadores y 18 gradas eléctricas (sin ubicación exacta)",
+            "hecho": "visual-rooftop-h04"
+          },
+          {
+            "que": "segundo nivel con academias, gimnasio y spa",
+            "hecho": "visual-rooftop-h06"
+          },
+          {
+            "que": "de día, en su horario",
+            "hecho": "visual-rooftop-h07"
+          },
+          {
+            "que": "forma del techo, mobiliario, número de mesas y gente",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "atrio": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "ampliacion": {
+          "lon": -90.5069794,
+          "lat": 14.5998472,
+          "nombre": "Oakland Place, ampliación",
+          "fuente": "edificio-lugar-anexo (OpenStreetMap Nominatim, precisión aproximada)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "atrio",
+          "tipo": "atriomall",
+          "lugar": "ampliacion",
+          "rumbo": 0,
+          "tamano": 1,
+          "niveles": 5,
+          "plazas": 2,
+          "vitrinas": 0.15,
+          "anclas": 2,
+          "abrir": 0,
+          "gente": 40,
+          "personajes": true,
+          "semilla": 3,
+          "tragaluz": 1,
+          "macetas": 8
+        },
+        {
+          "id": "compradora",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": "atrio.nivel-1",
+          "pose": "caminar"
+        },
+        {
+          "id": "ejecutivo-a",
+          "tipo": "actor",
+          "objeto": "ejecutivo",
+          "lugar": "atrio.gradas",
+          "pose": "de_pie"
+        },
+        {
+          "id": "joven-a",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "lugar": "atrio.vacio",
+          "pose": "caminar"
+        },
+        {
+          "id": "nina-a",
+          "tipo": "actor",
+          "objeto": "nina",
+          "lugar": "atrio.vacio-2",
+          "pose": "caminar"
+        },
+        {
+          "id": "abuela-a",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "lugar": "atrio.ancla-2",
+          "pose": "caminar"
+        }
+      ],
+      "protagonista": "atrio",
+      "escena": {
+        "que_pasa": "el interior de la ampliación: dos plazas en cinco niveles bajo tragaluces; las dos anclas nuevas abren y las vitrinas se encienden",
+        "quien": "visitantes con bolsas que caminan por las galerías y suben y bajan por las gradas",
+        "con_que": "gradas eléctricas, barandas de vidrio, vitrinas sin marca, tragaluces",
+        "se_mueve": "las gradas con gente, visitantes por las galerías, los tapiales de las anclas que bajan y las vitrinas que se encienden",
+        "sostiene": [
+          {
+            "que": "dos plazas interiores en cinco niveles",
+            "hecho": "visual-atrio-h01"
+          },
+          {
+            "que": "tragaluces en el techo",
+            "hecho": "visual-atrio-h02"
+          },
+          {
+            "que": "dos vitrinas grandes de anclas sin logo",
+            "hecho": "visual-atrio-h03"
+          },
+          {
+            "que": "vitrinas genéricas que se encienden por las 15 marcas nuevas",
+            "hecho": "visual-atrio-h05"
+          },
+          {
+            "que": "interior despejado con luz pareja",
+            "hecho": "visual-atrio-h07"
+          },
+          {
+            "que": "gradas eléctricas, barandas, número de vitrinas y gente",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Ninguna vitrina ni ancla lleva logo: H&M, La Torre y las cifras van en la capa."
+    },
+    "parque": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "parque": {
+          "lon": -90.5069794,
+          "lat": 14.5998472,
+          "nombre": "Park, Oakland Place",
+          "fuente": "edificio-lugar-anexo (posición de la ampliación; la del parque dentro del lote es duda visual)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "park",
+          "tipo": "parquemall",
+          "lugar": "parque",
+          "rumbo": 0,
+          "tamano": 1,
+          "bailar": 0.1,
+          "gente": 16,
+          "ninos": 8,
+          "perros": 5,
+          "mesas": 16,
+          "personajes": true,
+          "semilla": 1
+        },
+        {
+          "id": "perro-paseo",
+          "tipo": "actor",
+          "objeto": "perro",
+          "camino": "park.sendero-pet",
+          "claves": [
+            {
+              "t": 0,
+              "s": "5%"
+            },
+            {
+              "t": 93.5333,
+              "s": "100%"
+            }
+          ]
+        },
+        {
+          "id": "nino-p",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "park.juegos",
+          "pose": "caminar"
+        },
+        {
+          "id": "nina-p",
+          "tipo": "actor",
+          "objeto": "nina",
+          "lugar": "park.juegos",
+          "pose": "caminar"
+        },
+        {
+          "id": "mama-p",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": "park.fuente",
+          "pose": "de_pie"
+        },
+        {
+          "id": "abuelo-p",
+          "tipo": "actor",
+          "objeto": "anciano",
+          "lugar": "park.senderos",
+          "pose": "caminar"
+        },
+        {
+          "id": "perro-pp1",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "park.petpark",
+          "pose": "trotar"
+        },
+        {
+          "id": "perro-pp2",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "park.petpark",
+          "pose": "quieto",
+          "variante": 2,
+          "lado_m": 3
+        },
+        {
+          "id": "duena-pp",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "junto_a": "perro-pp2",
+          "pose": "de_pie"
+        }
+      ],
+      "protagonista": "park",
+      "escena": {
+        "que_pasa": "el parque al aire libre de la ampliación: jardines y senderos, la fuente que baila, juegos, pet park, fire pits y restaurantes",
+        "quien": "familias que pasean, niños en los juegos, gente con su perro, comensales",
+        "con_que": "fuente con chorros, juegos infantiles, pet park cercado, fire pits, bancas y árboles",
+        "se_mueve": "los chorros que suben y bajan, columpios y sube y baja, perros que trotan, familias por los senderos",
+        "sostiene": [
+          {
+            "que": "jardines, descanso y senderos",
+            "hecho": "visual-parque-h06"
+          },
+          {
+            "que": "fuente con chorros que suben y bajan con la música",
+            "hecho": "visual-parque-h02"
+          },
+          {
+            "que": "juegos infantiles con niños",
+            "hecho": "visual-parque-h03"
+          },
+          {
+            "que": "pet park y senderos con perros",
+            "hecho": "visual-parque-h04"
+          },
+          {
+            "que": "fire pits con bancas",
+            "hecho": "visual-parque-h05"
+          },
+          {
+            "que": "restaurantes de Park sin rótulos",
+            "hecho": "visual-parque-h08"
+          },
+          {
+            "que": "dónde queda cada cosa, tamaño del parque y la gente",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "El área del parque está en disputa (4,500 m2 frente a 32,000 pies cuadrados): no se dice ni se mide."
+    },
+    "calle": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "dia",
+      "hora": "atardecer",
+      "hora_razon": "los premios se cuentan mientras cae la tarde sobre la Diagonal 6: el atardecer prepara el regreso al complejo encendido de noche del cierre",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "oakland-place": {
+          "lon": -90.5071975,
+          "lat": 14.598897,
+          "nombre": "Oakland Place sobre la Diagonal 6, zona 10",
+          "fuente": "historia-lugar-oakland (OpenStreetMap Nominatim)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "suelo",
+          "tipo": "sueloosm",
+          "lugar": "oakland",
+          "radio_m": 900,
+          "clases": [
+            "todas"
+          ],
+          "cesped_variacion": 0.5,
+          "setos": true,
+          "losa_nucleo_radio_m": 0,
+          "semilla": 1
+        },
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "oakland",
+          "tipo": "oaklandplace",
+          "epoca": "2023",
+          "gente": 32,
+          "carros": 60,
+          "obreros": 8,
+          "personajes": true,
+          "semilla": 1,
+          "entorno": "zona10",
+          "entorno_radio_m": 450,
+          "iluminar_mall": 0.8,
+          "trafico": 72,
+          "realce_mall": 0.7
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "quitar": [
+            {
+              "lugar": "oakland.centro",
+              "radio_m": 450
+            }
+          ],
+          "tono_variado": 0.5,
+          "equipos_techo": true,
+          "niveles_visuales": [
+            4,
+            8
+          ],
+          "semilla": 3
+        },
+        {
+          "id": "trafico",
+          "tipo": "arboladotraficoosm",
+          "lugar": "oakland",
+          "radio_m": 700,
+          "carros_densidad": 0.5,
+          "semilla": 1
+        },
+        {
+          "id": "vida",
+          "tipo": "vidacallesosm",
+          "lugar": "oakland",
+          "radio_m": 300,
+          "clases": [
+            "peatonal",
+            "residencial"
+          ],
+          "gente": 30,
+          "grupos": 4,
+          "semilla": 1
+        },
+        {
+          "id": "guardia-calle",
+          "tipo": "actor",
+          "objeto": "guardia",
+          "lugar": "oakland.acceso",
+          "pose": "de_pie",
+          "tamano": 4
+        },
+        {
+          "id": "paseante-1",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": "oakland.fachada",
+          "pose": "caminar",
+          "tamano": 4
+        },
+        {
+          "id": "paseante-2",
+          "tipo": "actor",
+          "objeto": "nina",
+          "lugar": "oakland.parque",
+          "pose": "caminar",
+          "tamano": 4
+        },
+        {
+          "id": "bus-diagonal",
+          "tipo": "actor",
+          "objeto": "bus",
+          "lugar": "oakland.rampa"
+        }
+      ],
+      "protagonista": "oakland",
+      "escena": {
+        "que_pasa": "el complejo de hoy desde la avenida del frente al atardecer, con su tráfico y la gente en los accesos, mientras se cuentan sus premios",
+        "quien": "peatones y visitantes en los accesos; conductores",
+        "con_que": "carros, un bus, banquetas, árboles de la calle, edificios vecinos",
+        "se_mueve": "carros por la avenida, el bus que avanza, gente que entra y sale; el complejo se resalta con cada premio",
+        "sostiene": [
+          {
+            "que": "la avenida frente al complejo, con mucho tráfico",
+            "hecho": "visual-calle-h03"
+          },
+          {
+            "que": "entorno de oficinas y comercios",
+            "hecho": "visual-calle-h04"
+          },
+          {
+            "que": "fachada de vidrio y piedra del mall de 2008",
+            "hecho": "visual-complejo-h01"
+          },
+          {
+            "que": "premios en la capa: Oro 2018, 35 y 7 finalistas, Best of the Best",
+            "hecho": "premios-h04"
+          },
+          {
+            "que": "sentido de la avenida, carros y gente",
+            "generico": true
+          }
+        ]
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "premio-1",
+      "mundo": "premio",
+      "desde": 0.0,
+      "hasta": 4.6667,
+      "camara": [
+        {
+          "mira": "oakland.centro",
+          "azimut": 300,
+          "elevacion": 32,
+          "dist_m": 408,
+          "t": 0.0
+        },
+        {
+          "mira": "oakland.parque",
+          "azimut": 318,
+          "elevacion": 30,
+          "dist_m": 420,
+          "t": 4.4667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "encender",
+          "de": 0,
+          "a": 1,
+          "sfx": "corriente"
+        },
+        {
+          "t": 0.0,
+          "dur": 4.5,
+          "tipo": "resaltar",
+          "pieza": "oakland"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "oakland-place",
+          "texto": "Oakland Place",
+          "sub": "zona 10, Ciudad de Guatemala",
+          "t": 0.5333,
+          "hasta": 3.5333
+        }
+      ]
+    },
+    {
+      "id": "donde-2",
+      "mundo": "donde",
+      "desde": 4.6667,
+      "hasta": 10.3,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 4.6667
+        },
+        {
+          "para": true,
+          "mira": [
+            -90.45,
+            14.75
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 70,
+          "t": 6.1667
+        },
+        {
+          "mira": [
+            -90.51,
+            14.45
+          ],
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 9.5
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt01"
+          ],
+          "t": 6.1667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "sub": "zona 10",
+          "alto": 40,
+          "t": 5.2,
+          "hasta": 10.3
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.5
+    },
+    {
+      "id": "complejo-3",
+      "mundo": "complejo",
+      "desde": 10.3,
+      "hasta": 56.8,
+      "camara": [
+        {
+          "mira": "oakland.fachada",
+          "azimut": 300,
+          "elevacion": 30,
+          "dist_m": 280,
+          "t": 10.3
+        },
+        {
+          "mira": "oakland.fachada",
+          "azimut": 305,
+          "elevacion": 26,
+          "dist_m": 250,
+          "t": 16.2667
+        },
+        {
+          "mira": "oakland.nivel2015",
+          "azimut": 300,
+          "elevacion": 20,
+          "dist_m": 260,
+          "t": 18.4
+        },
+        {
+          "mira": "oakland.rooftop",
+          "azimut": 316,
+          "elevacion": 26,
+          "dist_m": 480,
+          "t": 21.6667
+        },
+        {
+          "mira": "oakland.centro",
+          "azimut": 324,
+          "elevacion": 28,
+          "dist_m": 420,
+          "t": 26.5
+        },
+        {
+          "mira": "oakland.ampliacion",
+          "azimut": 290,
+          "elevacion": 28,
+          "dist_m": 340,
+          "t": 29.1333
+        },
+        {
+          "mira": "oakland.ampliacion",
+          "azimut": 268,
+          "elevacion": 22,
+          "dist_m": 300,
+          "t": 32.9
+        },
+        {
+          "mira": "oakland.sotanos",
+          "azimut": 254,
+          "elevacion": 15,
+          "dist_m": 250,
+          "t": 34.8
+        },
+        {
+          "mira": "oakland.sotanos",
+          "azimut": 236,
+          "elevacion": 12,
+          "dist_m": 220,
+          "t": 37.2
+        },
+        {
+          "mira": "oakland.ampliacion",
+          "azimut": 232,
+          "elevacion": 26,
+          "dist_m": 380,
+          "t": 41.9333
+        },
+        {
+          "mira": "oakland.parque",
+          "azimut": 222,
+          "elevacion": 28,
+          "dist_m": 360,
+          "t": 48.1667
+        },
+        {
+          "mira": "oakland.acceso",
+          "azimut": 250,
+          "elevacion": 30,
+          "dist_m": 300,
+          "t": 49.7
+        },
+        {
+          "mira": "oakland.parque",
+          "azimut": 226,
+          "elevacion": 30,
+          "dist_m": 320,
+          "t": 55.8
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "oakland.fachada",
+          "sfx": "whoosh",
+          "t": 13.2333
+        },
+        {
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "nivel",
+          "de": 0,
+          "a": 1,
+          "t": 18.4
+        },
+        {
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "rooftop",
+          "de": 0,
+          "a": 1,
+          "t": 22.5
+        },
+        {
+          "dur": 5.0,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "obra",
+          "de": 0,
+          "a": 1,
+          "t": 27.6333
+        },
+        {
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "subsuelo",
+          "de": 0,
+          "a": 1,
+          "t": 33.4333
+        },
+        {
+          "dur": 1.2,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "subsuelo",
+          "de": 1,
+          "a": 0,
+          "t": 43.2333
+        },
+        {
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "abrir",
+          "de": 0,
+          "a": 1,
+          "t": 43.9667
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "oakland.acceso",
+          "sfx": "whoosh",
+          "t": 49.7
+        },
+        {
+          "dur": 2.899,
+          "tipo": "resaltar",
+          "lugar": "oakland.parque",
+          "t": 53.9
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "oakland.fachada",
+          "texto": "Oakland Mall",
+          "sub": "zona 10 · 2008",
+          "t": 10.3,
+          "hasta": 14.5
+        },
+        {
+          "lugar": "oakland.rooftop",
+          "texto": "Rooftop",
+          "t": 22.2333,
+          "hasta": 26.7333
+        },
+        {
+          "lugar": "oakland.ampliacion",
+          "texto": "Oakland Place",
+          "sub": "antes Oakland Mall",
+          "t": 44.4333,
+          "hasta": 48.5
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "rooftop-4",
+      "mundo": "rooftop",
+      "desde": 56.8,
+      "hasta": 69.1333,
+      "camara": [
+        {
+          "mira": "rooftop.terrazas",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 48,
+          "t": 56.8
+        },
+        {
+          "para": true,
+          "mira": "rooftop.plaza",
+          "azimut": -15,
+          "elevacion": 30,
+          "dist_m": 105,
+          "t": 62.4
+        },
+        {
+          "mira": "rooftop.elevadores",
+          "azimut": -70,
+          "elevacion": 18,
+          "dist_m": 89,
+          "t": 65.2333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "rooftop",
+          "nombre": "cerrar",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh",
+          "t": 62.4
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "rooftop.plaza",
+          "texto": "Rooftop",
+          "sub": "Oakland Place",
+          "t": 56.8,
+          "hasta": 59.3667
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "atrio-5",
+      "mundo": "atrio",
+      "desde": 69.1333,
+      "hasta": 87.1,
+      "camara": [
+        {
+          "mira": "atrio.atrio",
+          "azimut": 90,
+          "elevacion": 24,
+          "dist_m": 62,
+          "t": 69.1333
+        },
+        {
+          "mira": "atrio.vacio",
+          "azimut": 96,
+          "elevacion": 26,
+          "dist_m": 50,
+          "t": 73.7333
+        },
+        {
+          "para": true,
+          "mira": "atrio.atrio",
+          "azimut": 90,
+          "elevacion": 20,
+          "dist_m": 46,
+          "t": 75.3
+        },
+        {
+          "mira": "atrio.atrio",
+          "azimut": 92,
+          "elevacion": 20,
+          "dist_m": 44,
+          "t": 78.1
+        },
+        {
+          "mira": "atrio.vacio-2",
+          "azimut": 84,
+          "elevacion": 20,
+          "dist_m": 52,
+          "t": 81.7
+        },
+        {
+          "mira": "atrio.atrio",
+          "azimut": 100,
+          "elevacion": 26,
+          "dist_m": 50,
+          "t": 87.0667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "atrio",
+          "nombre": "anclas",
+          "de": 0,
+          "a": 1,
+          "t": 75.3
+        },
+        {
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "atrio",
+          "nombre": "vitrinas",
+          "de": 0.15,
+          "a": 1,
+          "sfx": "lampara",
+          "t": 79.7667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "atrio.atrio",
+          "texto": "La ampliación",
+          "sub": "por dentro",
+          "t": 69.4333,
+          "hasta": 72.1333
+        },
+        {
+          "lugar": "atrio.atrio",
+          "texto": "Anclas nuevas",
+          "sub": "H&M y Supermercados La Torre",
+          "t": 75.0333,
+          "hasta": 78.1333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "parque-6",
+      "mundo": "parque",
+      "desde": 87.1,
+      "hasta": 95.4667,
+      "camara": [
+        {
+          "mira": "park.parque",
+          "azimut": 0,
+          "elevacion": 24,
+          "dist_m": 100,
+          "t": 87.1
+        },
+        {
+          "para": true,
+          "mira": "park.fuente",
+          "azimut": 15,
+          "elevacion": 16,
+          "dist_m": 50,
+          "t": 91.8333
+        },
+        {
+          "mira": "park.petpark",
+          "azimut": -30,
+          "elevacion": 24,
+          "dist_m": 40,
+          "t": 94.7
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.4,
+          "tipo": "fase",
+          "pieza": "park",
+          "nombre": "bailar",
+          "de": 0.1,
+          "a": 1,
+          "sfx": "crecida",
+          "t": 91.8333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "park.parque",
+          "texto": "Park",
+          "sub": "Oakland Place",
+          "t": 87.1,
+          "hasta": 89.3
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "calle-7",
+      "mundo": "calle",
+      "desde": 95.4667,
+      "hasta": 121.9333,
+      "camara": [
+        {
+          "mira": "oakland.fachada",
+          "azimut": 300,
+          "elevacion": 22,
+          "dist_m": 240,
+          "t": 95.4667
+        },
+        {
+          "mira": "oakland.rooftop",
+          "azimut": 284,
+          "elevacion": 24,
+          "dist_m": 290,
+          "t": 103.3
+        },
+        {
+          "mira": "oakland.ampliacion",
+          "azimut": 252,
+          "elevacion": 22,
+          "dist_m": 330,
+          "t": 106.3667
+        },
+        {
+          "mira": "oakland.centro",
+          "azimut": 256,
+          "elevacion": 22,
+          "dist_m": 380,
+          "t": 111.3667
+        },
+        {
+          "mira": "oakland.centro",
+          "azimut": 280,
+          "elevacion": 22,
+          "dist_m": 400,
+          "t": 113.7
+        },
+        {
+          "mira": "oakland.centro",
+          "azimut": 316,
+          "elevacion": 26,
+          "dist_m": 440,
+          "t": 121.1333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "oakland.rooftop",
+          "sfx": "whoosh",
+          "t": 100.2
+        },
+        {
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "oakland.ampliacion",
+          "t": 107.1333
+        },
+        {
+          "dur": 4.0,
+          "tipo": "resaltar",
+          "pieza": "oakland",
+          "sfx": "corriente",
+          "t": 113.7
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "oakland.fachada",
+          "texto": "Oakland Place",
+          "sub": "zona 10",
+          "t": 95.4667,
+          "hasta": 97.4667
+        },
+        {
+          "lugar": "oakland.centro",
+          "texto": "Best of the Best",
+          "sub": "ICSC · diseño y desarrollo",
+          "t": 113.4667,
+          "hasta": 121.9333
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "premio-8",
+      "mundo": "premio",
+      "desde": 121.9333,
+      "hasta": 132.7,
+      "camara": [
+        {
+          "mira": "oakland.centro",
+          "azimut": 318,
+          "elevacion": 26,
+          "dist_m": 460,
+          "t": 121.9333
+        },
+        {
+          "mira": "oakland.parque",
+          "azimut": 310,
+          "elevacion": 25,
+          "dist_m": 295,
+          "t": 125.3667
+        },
+        {
+          "mira": "oakland.centro",
+          "azimut": 300,
+          "elevacion": 32,
+          "dist_m": 408,
+          "t": 129.5333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 4.0,
+          "tipo": "fase",
+          "pieza": "oakland",
+          "nombre": "encender",
+          "de": 0,
+          "a": 1,
+          "t": 121.9333
+        },
+        {
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "lugar": "oakland.parque",
+          "t": 127.4
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    }
+  ]
+}

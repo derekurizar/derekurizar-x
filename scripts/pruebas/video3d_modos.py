@@ -82,6 +82,24 @@ def main():
     g4["escenas"].append({"n": 5, "texto": " ".join("%s, %g." % (u["nombre"] if u["id"] != "gt01" else "el departamento de Guatemala", u["valor"]) for u in top),
                           "cifras": [{"valor": "%g" % u["valor"], "cifra": m["cifras"][u["id"]]} for u in top]})
     ok(not [f for f in M.gates(g4, t, "relieve")[0] if f.startswith("RL7")], "RL7: las 6 puntas dichas y en pantalla pasan")
+    # ---- RL8–RL9 (usuario, 2026-12-16): la lista completa en cada caption · una escena de cerca (aviso)
+    g4["caption"] = {"tiktok": "Solo el peor. #Guatemala"}
+    g4["mundos"] = {"mapa": dict(g4.pop("mundo"), escala="pais")}
+    fa, av = M.gates(g4, t, "relieve")
+    ok(not [f for f in fa if f.startswith("RL8")] and not [x for x in av if x.startswith("RL9")], "RL8–RL9: en un TRABAJO anterior a LISTA_DESDE, nada")
+    with open(os.path.join(t, "video3d.json"), "w", encoding="utf-8") as f:
+        json.dump({"fecha": M.LISTA_DESDE, "modo": "relieve"}, f)
+    fa, av = M.gates(g4, t, "relieve")
+    ok(any(f.startswith("RL8 caption.tiktok") for f in fa), "RL8: un caption sin la lista falla")
+    ok(any(x.startswith("RL9") for x in av), "RL9: un relieve solo de mapa avisa")
+    lista = M.lista_caption(m)
+    ok(len(lista) == 22 and lista[0].endswith(" %") and lista[0].startswith(m["ranking"][0]["nombre"] + ":"), "RL8: lista_caption da las 22 líneas, de mayor a menor")
+    g4["caption"] = {"tiktok": "El dato.\n\n" + "\n".join(lista) + "\n\n#Guatemala", "instagram": "\n".join(lista[:21])}
+    g4["mundos"]["aldea"] = {"escala": "esquema"}
+    fa, av = M.gates(g4, t, "relieve")
+    ok(not [f for f in fa if f.startswith("RL8 caption.tiktok")] and any(f.startswith("RL8 caption.instagram") and "1 de 22" in f for f in fa),
+       "RL8: con las 22 pasa; con 21, falla la que falta")
+    ok(not [x for x in av if x.startswith("RL9")], "RL9: con un mundo esquema, sin aviso")
     # ---- relieve por municipio: los 33 de Huehuetenango
     mus = [x for x in D["municipios"] if x["depto"] == "GT13"]
     t = trabajo("municipios", [cifra(i, 30.0 + i, "%", serie="m", clave=x["id"]) for i, x in enumerate(mus)])
@@ -110,6 +128,27 @@ def main():
     g["escenas"][0]["eventos"][0]["cuantos"] = 57
     ok(any(f.startswith("PB3") for f in M.gates(g, t, "pueblo")[0]), "PB3: 57 (no sale de una cifra) falla")
     ok(any(f.startswith("PB1") for f in M.gates({"mundo": {"piezas": []}, "escenas": []}, t, "pueblo")[0]), "PB1: sin pieza pueblo falla")
+    # ---- PB5–PB6 (usuario, 2026-12-13): los grupos se separan y el pueblo no lleva foco; aviso en un TRABAJO viejo
+    g["escenas"][0]["eventos"][0]["cuantos"] = 56
+    ok(not [f for f in M.gates(g, t, "pueblo")[0] if f[:3] in ("PB5", "PB6")] and any("PB5" in a for a in M.gates(g, t, "pueblo")[1]),
+       "PB5: sin separar, en un TRABAJO sin fecha (viejo) es aviso")
+    with open(os.path.join(t, "video3d.json"), "w", encoding="utf-8") as f:
+        json.dump({"fecha": M.SEPARAR_DESDE}, f)
+    ok(any(f.startswith("PB5") for f in M.gates(g, t, "pueblo")[0]), "PB5: sin `separar: true` falla desde %s" % M.SEPARAR_DESDE)
+    g["mundo"]["piezas"][0]["separar"] = True
+    ok(M.gates(g, t, "pueblo")[0] == [], "PB5: con `separar: true` pasa")
+    g["escenas"][0]["anotaciones"] = [{"tipo": "foco", "sobre": "pueblo.marcados"}]
+    ok(any(f.startswith("PB6") for f in M.gates(g, t, "pueblo")[0]), "PB6: un `foco` en el pueblo falla")
+    # la cuenta de los bloques (scripts/maqueta_tipos/pueblo.py, espejo de pueblo.js): el ancho de cada bloque es su cantidad
+    sys.path.insert(0, os.path.join(RAIZ, "scripts", "maqueta_tipos"))
+    import pueblo as PU
+    pz = {"x": 0.0, "y": 0.0, "n": 100, "cols": 10, "filas": 10, "sep": 1.5, "capacidad": 100, "separar": True, "objeto": "persona"}
+    P, base = PU._estado(pz)
+    PU._aplicar(pz, P, base, PU.permutacion(pz, 0), {"accion": "marcar", "cuantos": 66, "tono": "acento"})
+    xs = lambda m: sorted({round(q["x"], 2) for q in P if q["marca"] == m})
+    ok(len(xs(1)) == 7 and len(xs(0)) == 4 and max(xs(1)) < min(xs(0)) - 2.5 * 1.5,
+       "separar: 66 en 7 columnas a la izquierda, 34 en 4 a la derecha, con la calle en medio")
+    ok(len({(round(q["x"], 2), round(q["y"], 2)) for q in P}) == 100, "separar: nadie queda encima de otro")
     shutil.rmtree(BASE, ignore_errors=True)
     print("%d falla(s)" % len(FALLAS))
     return 1 if FALLAS else 0

@@ -1101,6 +1101,59 @@
         "cierre_recomendado": "c1",
         "cierre_id": "c2"
       }
+    },
+    {
+      "id": "2026-12-15-ricardo-falla-el-jesuita-que-narro-el-conflicto-armado-y-gan",
+      "slug": "ricardo-falla-el-jesuita-que-narro-el-conflicto-armado-y-gan",
+      "tema": "Ricardo Falla, el jesuita que narró el conflicto armado y gana el Premio Asturias",
+      "fecha": "2026-12-15",
+      "ruta": "historias/2026-12-15-ricardo-falla-el-jesuita-que-narro-el-conflicto-armado-y-gan",
+      "arco": "biografía de un testigo: del aula a la selva y de la selva al premio",
+      "paleta": "jade",
+      "musica": "corrupcion-desenlace",
+      "duracion_s": 160.5,
+      "creditos_voz": 1194,
+      "estado": "listo",
+      "frases": {
+        "promesa": "¿Qué anotó este cura en la selva para ganarlo?",
+        "promesa_forma": "pregunta",
+        "bisagra": "Pero lo que escribía no iba a quedar solo en sus manos.",
+        "bisagra_forma": "presagio",
+        "gancho": "En Guatemala, un jesuita ganó el Premio Asturias.",
+        "aperturas": [
+          "Nació en mil novecientos",
+          "Quince años después, en",
+          "Allí, en La Gloria,",
+          "En septiembre de mil",
+          "Falla dijo a qué",
+          "Su nombre en la",
+          "Para escribir cargaba poco,",
+          "El Ejército, la fuerza",
+          "Lo que anotaba eran",
+          "De lo que anotó",
+          "En cambio, dos libros",
+          "Por lo que escribió,",
+          "Falla llenó cuadernos en"
+        ],
+        "segun": 0,
+        "aperturas_atribuidas": 0,
+        "pregunta": "Hoy, los guatemaltecos leen en ellos las voces de los sobrevivientes.",
+        "cierre": "Hoy, los guatemaltecos leen en ellos las voces de los sobrevivientes.",
+        "cierre_tipo": "remate",
+        "cierre_forma": "legado",
+        "cierre_mecanismo": null,
+        "familia": "resultado",
+        "visual": "foto",
+        "animaciones": [
+          "cronologia"
+        ],
+        "gancho_elegido_por": "usuario",
+        "gancho_recomendado": "g1",
+        "gancho_id": "g1",
+        "cierre_elegido_por": "usuario",
+        "cierre_recomendado": "c1",
+        "cierre_id": "c1"
+      }
     }
   ]
 }

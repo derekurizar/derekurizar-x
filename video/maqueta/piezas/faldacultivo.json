@@ -1,0 +1,173 @@
+{
+ "tipo": "faldacultivo",
+ "clase": "pieza",
+ "cuando": "manto de la falda de un volcán a km entre pueblo y cumbre: milpas, potreros, bosque que se espesa al cono, caminos de tierra; arriba, zacate y escoria",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del manto (un lugar del mundo o [x, y] en metros en un esquema). Publica los lugares milpa, potrero, camino, falda y, con cumbre, bosque y linea-bosque (sobre la recta del centro a la cumbre)"
+  },
+  "radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    500,
+    6000
+   ],
+   "defecto": 3000,
+   "descripcion": "hasta dónde llega el manto desde `lugar` (m). Tapa el piso del esquema; lo de afuera queda como estaba"
+  },
+  "evitar": {
+   "tipo": "circulos",
+   "requerido": false,
+   "defecto": [],
+   "descripcion": "las huellas de las otras piezas que el manto deja libres: [[x, y, radio_m], …] en metros (la aldea, la cumbre). Los caminos salen de las huellas que no son la cumbre"
+  },
+  "cumbre": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "hacia dónde se espesa el bosque y desde dónde se mide `linea_bosque_m` (sin él: el centro de la huella más grande de `evitar`; sin ninguna, el bosque es parejo)"
+  },
+  "linea_bosque_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    5000
+   ],
+   "defecto": 900,
+   "descripcion": "distancia desde la cumbre dentro de la cual solo hay zacate y escoria: ni árboles, ni parcelas, ni caminos, ni ranchos, ni vacas (nadie sube ahí). Con `cumbreactiva` de tamano 1, ≥ 1100 deja el cono a la pieza"
+  },
+  "milpas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuánta milpa hay entre las parcelas (0 = ninguna; genérica, sin especie; algunas en rastrojo). Más lejos de la cumbre, más parcelas"
+  },
+  "bosque": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuánto bosque genérico (coníferas y copas, sin especie): se espesa hacia la cumbre. 1 = ≈ 1500 árboles más los de lindero"
+  },
+  "caminos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "cuántos caminos de tierra: los 3 primeros suben desde la aldea (o desde el borde) serpenteando y paran antes de la línea del bosque; del 4.º en adelante son ramas que corren a lo largo de la falda"
+  },
+  "ranchos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 10,
+   "descripcion": "ranchos genéricos junto a las parcelas (paredes y techo de dos aguas); de noche, una luz en la puerta. Nunca arriba de la línea del bosque"
+  },
+  "vacas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 12,
+   "descripcion": "vacas de la biblioteca en los potreros: pastan y a ratos caminan (ilustrativo, no un dato)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    9999
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: parcelas, caminos, ranchos, árboles y vacas"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "vaca"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": [
+   0,
+   400
+  ],
+  "azimut": 15,
+  "elevacion": 18,
+  "dist": 3600
+ },
+ "ejemplo": {
+  "id": "falda",
+  "tipo": "faldacultivo",
+  "lugar": [
+   0,
+   0
+  ],
+  "radio_m": 3200,
+  "evitar": [
+   [
+    0,
+    2900,
+    1100
+   ],
+   [
+    -300,
+    -2300,
+    500
+   ]
+  ],
+  "linea_bosque_m": 1300,
+  "milpas": 0.7,
+  "bosque": 0.85,
+  "caminos": 4,
+  "ranchos": 12,
+  "vacas": 14,
+  "semilla": 3
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el suelo del manto: pasto y monte con manchas, el piso del bosque oscuro donde el bosque es denso",
+  "milpas genéricas con sus surcos en hileras a lo largo de la falda (algunas en rastrojo)",
+  "potreros de pasto con árboles de lindero y uno de sombra",
+  "bosque genérico (coníferas y copas redondas, sin especie) que se espesa hacia la cumbre",
+  "caminos de tierra que suben serpenteando desde la aldea y ramas a lo largo de la falda",
+  "ranchos genéricos junto a las parcelas, con la luz de la puerta encendida de noche",
+  "la línea del bosque: arriba, solo zacate que pasa a escoria; nadie sube ahí",
+  "vacas en los potreros",
+  "huecos limpios en las huellas de `evitar` para la aldea y la cumbre"
+ ],
+ "animado": "las vacas de los potreros pastan y a ratos caminan un trecho; de noche brillan las puertas y los focos de los ranchos",
+ "gente": false,
+ "distancia_m": [
+  300,
+  3500
+ ],
+ "caja_m": [
+  6400,
+  6400,
+  40
+ ]
+}

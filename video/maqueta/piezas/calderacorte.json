@@ -6,7 +6,7 @@
   "lugar": {
    "tipo": "lugar",
    "requerido": true,
-   "descripcion": "el centro de la olla (un lugar del mundo o [x, y] en metros en un esquema): la cara del corte pasa por aquí. Va mejor en un esquema liso y sin ambiente en 1.3 km × tamano a la redonda. Publica los lugares centro (sobre el agua), rio-1…n (la boca de cada cauce), cono-1…n (la cima de cada cono del sur), piso (el piso viejo en la cara del corte) y fondo (el fondo del lago de hoy en el corte), con su lev"
+   "descripcion": "el centro de la olla (un lugar del mundo o [x, y] en metros en un esquema): la cara del corte pasa por aquí. Va mejor en un esquema liso y sin ambiente en 1.3 km × tamano a la redonda. Publica los lugares centro (sobre el agua), rio-1…n (la boca de cada cauce), cono-1…n (la cima de cada cono del sur), piso (el piso viejo en la cara del corte) fondo (el fondo del lago de hoy en el corte) y, sobre la superficie del agua y a su altura, orilla-norte y orilla-sur (las dos orillas en la cara del corte: una cota entre ellas va sobre la línea del agua del corte), orilla-oeste (la del fondo del bloque) y orilla-este (la del frente, en la mitad que el corte quita: con «abrir» queda sobre el agua). Norte y sur son los del eje de la pieza (conos al sur, ríos al norte): ningún rumbo geográfico. Todos con su lev"
   },
   "rumbo": {
    "tipo": "numero",
@@ -98,6 +98,36 @@
    "defecto": 1,
    "descripcion": "cuánto se separan las tres materias del corte en el estilo plano: 1 = el agua azul clara (del token de agua, más clara en la orilla y honda al centro), el relleno de ceniza crema en estratos finos, la roca de paredes, bloque y conos en un tono medio y el piso viejo como una línea oscura y neta; 0 = como estaba (todo del color del fondo). En los otros estilos no cambia nada"
   },
+  "lanchas_escala": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto se agrandan las lanchas que cruzan y su estela para leerse de lejos (1 = 34 m de maqueta, la de siempre; 2.5–3.5 se leen con la cámara a 2–4 km × tamano en 9:16; maqueta, no a escala). Un actor `lancha` en «<id>.centro» se lee ahí con tamano 12–20"
+  },
+  "estela": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "puntos",
+    "larga"
+   ],
+   "defecto": "puntos",
+   "descripcion": "la estela de las lanchas que cruzan: puntos (la de siempre: ocho burbujas detrás de la popa) o larga (además, un rastro claro y dos brazos en V de 230–440 m de maqueta detrás de la popa, que nunca pasa de lo ya recorrido: se lee a 2–4 km)"
+  },
+  "orilla_escala": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "la orilla de hoy para leerse de lejos (1 = la de siempre): con más, casas más grandes y más (con tejado a dos aguas), un cuarto pueblo en la orilla sur desde 1.5, muelles más anchos y largos con pilotes y un poste con farol en la punta (encendido de noche) y el tul en manchas más grandes en tramos de la orilla (no en toda). 2–2.5 se leen a 2–4 km"
+  },
   "semilla": {
    "tipo": "entero",
    "requerido": false,
@@ -138,20 +168,24 @@
   "ceniza": 0.8,
   "semilla": 1,
   "columna_tono": "claro",
-  "contraste": 1
+  "contraste": 1,
+  "lanchas_escala": 3,
+  "estela": "larga",
+  "orilla_escala": 2
  },
  "nivel": "escenario",
  "contiene": [
   "la olla de paredes empinadas con el fondo plano y el agua honda (más oscura al centro, más clara en la orilla)",
   "tres conos genéricos en el borde sur, parte en el agua, sin humo",
   "dos cauces que bajan por el norte con su lecho, su corriente y un delta que crece en la orilla",
-  "la orilla de hoy: casas genéricas, muelles chicos que entran al agua, tul en lo somero y lanchas que cruzan el lago",
+  "la orilla de hoy: pueblos genéricos (con `orilla_escala`, más casas con tejado a dos aguas y un cuarto pueblo), muelles que entran al agua (con pilotes y farol), tul en tramos de lo somero y lanchas que cruzan el lago con su estela (con `estela: larga`, un rastro y dos brazos en V que se leen de lejos)",
   "lomas con bosque fuera de la olla",
   "la cara del corte: el agua, el relleno en capas, la línea del piso viejo y la roca; afuera, suelo, depósitos en bandas y roca",
   "el cono viejo (época), la columna de ceniza clara que sale del cráter y se abre arriba en un paraguas ancho de nubes low poly, las fracturas en anillo y los flujos (erupción); con «caldera» la columna se corta y el paraguas se abre y se deshace hacia los lados",
-  "el borde resaltado cerrado, las gotas que bajan a la roca y el vapor que sube (salidas)"
+  "el borde resaltado cerrado, las gotas que bajan a la roca y el vapor que sube (salidas)",
+  "el oleaje (fase «olas»): crestas claras en la cara del corte con su rociada, parches de espuma que nacen y se deshacen sobre el lago y las lanchas que suben y cabecean"
  ],
- "animado": "fases que mueve el evento `fase` (la fase manda; sin ninguna, la caldera de hoy): abrir (si hay un `fase` «abrir» de la pieza, la mitad del frente está puesta y se retira hacia el frente), epoca (el lago se vacía, los conos bajan y sube un solo cono grande; cualquiera de erupcion, caldera, llenar o volcanes sin epoca arranca ya en esa época), erupcion (la columna de ceniza clara crece desde el cráter con la fase y arriba se abre en paraguas; las bolas suben por la columna y el paraguas respira; fracturas en anillo y flujos; todo se cubre de gris), caldera (la columna se corta desde la base, el paraguas se abre y se deshace hacia los lados, y el cono se hunde y queda la olla vacía y gris), llenar (los ríos corren, sube el relleno y el agua), volcanes (los conos del sur crecen uno tras otro), piso (la línea del piso viejo en el acento), salidas (0–0.4 el borde cerrado en el acento; 0.4–1 gotas hacia la roca y vapor). Hoy: las lanchas cruzan con su estela y la corriente baja por los cauces; de noche, ventanas y luces de las lanchas (todo función de t)",
+ "animado": "fases que mueve el evento `fase` (la fase manda; sin ninguna, la caldera de hoy): abrir (si hay un `fase` «abrir» de la pieza, la mitad del frente está puesta y se retira hacia el frente), epoca (el lago se vacía, los conos bajan y sube un solo cono grande; cualquiera de erupcion, caldera, llenar o volcanes sin epoca arranca ya en esa época), erupcion (la columna de ceniza clara crece desde el cráter con la fase y arriba se abre en paraguas; las bolas suben por la columna y el paraguas respira; fracturas en anillo y flujos; todo se cubre de gris), caldera (la columna se corta desde la base, el paraguas se abre y se deshace hacia los lados, y el cono se hunde y queda la olla vacía y gris), llenar (los ríos corren, sube el relleno y el agua), volcanes (los conos del sur crecen uno tras otro), piso (la línea del piso viejo en el acento), salidas (0–0.4 el borde cerrado en el acento; 0.4–1 gotas hacia la roca y vapor), olas (la cara del corte se pica con crestas claras y rociada en la punta, parches blancos nacen y se deshacen sobre el lago y las lanchas suben y cabecean; ilustrativo: ni altura de ola ni rumbo; un `xocomil` encima pone sus propias olas en la superficie). Hoy: las lanchas cruzan con su estela (larga con `estela: larga`) y la corriente baja por los cauces; de noche, ventanas y luces de las lanchas (todo función de t)",
  "gente": false,
  "distancia_m": [
   500,

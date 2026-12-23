@@ -12,9 +12,10 @@ Un solo video para las cuatro apps: **video.mp4** (9:16). Para el feed de Facebo
 
 ## TikTok
 ```
-La migración desde San Marcos, tramo por tramo: el Suchiate en balsa, La Bestia y los tráileres. En San Marcos el 53.7 % es pobre y el viaje con coyote cuesta de Q125,000 a Q150,000. En el tráiler de San Antonio, Texas (2022), murieron 53: 22 guatemaltecos, 12 de San Marcos. #Guatemala #SanMarcos #migración #migrantes
+La migración desde San Marcos, tramo por tramo: el Suchiate en balsa, La Bestia y los tráileres. En San Marcos el 53.7 % es pobre y el viaje con coyote cuesta de Q125,000 a Q150,000. En el tráiler de San Antonio, Texas (2022), murieron 53: 22 guatemaltecos, 12 de San Marcos.
 
 Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.
+#Guatemala #SanMarcos #migración #migrantes
 ```
 
 ## Instagram Reels (y feed con video_4x5.mp4)
@@ -26,9 +27,9 @@ En San Marcos, el 53.7 % de la gente es pobre. El salario mínimo agrícola (Q3,
 El camino: el Suchiate en balsa, La Bestia, los tráileres. En Chiapas (diciembre de 2021) murieron 56; en San Antonio, Texas (junio de 2022), 53: 22 guatemaltecos y 12 de San Marcos.
 
 Fuentes: INE, Mintrab, OIM, CBP, Minex, IGM.
-#Guatemala #SanMarcos #migración #migrantes #maqueta3d
 
 Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.
+#Guatemala #SanMarcos #migración #migrantes #maqueta3d
 ```
 
 ## Facebook Reels (y feed con video_4x5.mp4)
@@ -46,10 +47,10 @@ Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelt
 Título (primera línea, ≤ 100 caracteres) y descripción.
 ```
 Migrante de San Marcos: de la aldea al tráiler, tramo por tramo #Shorts
-
-En el tráiler de San Antonio, Texas (2022), murieron 53: 22 guatemaltecos y 12 de San Marcos. #Guatemala #migración
+En el tráiler de San Antonio, Texas (2022), murieron 53: 22 guatemaltecos y 12 de San Marcos.
 
 Hasta noviembre de 2025, 6,718 sanmarquenses fueron devueltos al país: de vuelta al punto de partida.
+#Guatemala #migración
 ```
 
 Sígueme: TikTok @derekurizargt · Instagram @derekurizargt · Facebook Derek Urizar · YouTube @derekurizar · X @DerekUrizar

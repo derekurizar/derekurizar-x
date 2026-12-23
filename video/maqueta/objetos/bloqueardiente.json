@@ -1,0 +1,55 @@
+{
+  "tipo": "bloqueardiente",
+  "clase": "objeto",
+  "cuando": "bloques de roca encendida que un cráter lanza en parábola y bajan rodando por el barranco con polvo hasta apagarse (bucle); actor quieto en el cráter",
+  "parametros": {},
+  "escalas": [
+    "esquema"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 8,
+    "ancho_m": 8,
+    "alto_m": 300
+  },
+  "ejemplo": {
+    "id": "bloques",
+    "tipo": "actor",
+    "objeto": "bloqueardiente",
+    "lugar": "fuego.crater",
+    "rumbo": 250,
+    "pose": "lanzar",
+    "pose_param": {
+      "alto": 300,
+      "alcance": 900,
+      "pila": 14,
+      "periodo": 5
+    }
+  },
+  "notas": "Actor quieto con `lugar` en el cráter de una pieza (corte.activo-crater en volcanescorte, fuego.crater en cumbreactiva) y `rumbo` hacia el barranco (grados: 0 = este, 90 = norte). Parámetros por `pose_param` (números): alto = techo de la parábola sobre el cráter (m, 50–300; 300 m verificado en fuego-c07), alcance = hasta dónde ruedan (m, 100–1500), pila = cuántos bloques (3–30), periodo = segundos del ciclo (2–15), fase = otra semilla (0–1), trecho y mesa = radio y alto del cono que bajan (m; defecto 1100 y 560, el de cumbreactiva; en volcanescorte trecho 450). `pose_desde` arranca el ciclo con la frase. Los bloques van exagerados (4–10 m de radio): maqueta, no a escala. El movimiento ilustra: ni el número de bloques ni el ritmo son datos.",
+  "nivel": "objeto",
+  "contiene": [
+    "bloques de roca de forma irregular",
+    "cáscara naranja encendida que se enfría a brasa roja y a gris oscuro",
+    "chispas de estela en el vuelo",
+    "polvo al caer y en cada rebote",
+    "piedras sueltas en el labio del cráter"
+  ],
+  "animado": "los bloques salen en ráfaga, vuelan en parábola girando, caen, ruedan rebotando por el barranco levantando polvo, se enfrían y se apagan; se repite cada `periodo`",
+  "gente": false,
+  "distancia_m": [
+    300,
+    3000
+  ],
+  "caja_m": [
+    1500,
+    600,
+    300
+  ],
+  "poses": [
+    "lanzar"
+  ],
+  "usa": []
+}

@@ -47,6 +47,12 @@ EXTREMOS_K = 8
 RAZONES_MIN = 1
 VALOR_K = 3
 EXTREMOS_DESDE = "2026-12-06"
+# RL8 (usuario, 2026-12-16: «en los caption de relieve, agreguemos siempre la lista con todos los departamentos»): cada caption
+# lleva la lista completa del mapa principal, una unidad por línea con su valor verificado (`lista_caption` la arma; el
+# digesto y `video3d_modos.py lista` la dan lista para pegar). RL9 (mismo día: «me encantó que agregó una escena 3D de algo
+# que no era el mapa para ejemplificar una situación; mientras se pueda, sigamos con eso»): un relieve sin un mundo de cerca
+# (`ciudad` o `esquema`) avisa. Los dos, desde los TRABAJOS de LISTA_DESDE (RL8 falla, RL9 avisa); antes, nada.
+LISTA_DESDE = "2026-12-16"
 PCT = re.compile(r"%|por ?ciento|porcentaje|de cada 100", re.I)
 
 
@@ -200,6 +206,7 @@ def forma_relieve(trabajo):
 
 
 COMPARABLE_DESDE = "2026-12-10"   # m695
+SEPARAR_DESDE = "2026-12-13"      # PB5–PB6 (usuario, 2026-12-13): grupos separados y sin foco
 
 
 def _fecha_trabajo(trabajo):
@@ -328,6 +335,21 @@ def gates(g, trabajo, modo):
         for p in pz:
             if p.get("n") == 1000 and not n1000:
                 fallas.append("PB2 la pieza «%s» es de 1,000 y ninguna cifra baja de 1 de cada 100: el pueblo es de 100" % p.get("id"))
+        # PB5–PB6 (usuario, 2026-12-13): los grupos se SEPARAN (el color solo no dice la magnitud) y el pueblo no lleva foco
+        # (se entiende sin él: la marca o la cifra sobre cada bloque basta). Fallan en los TRABAJOS desde SEPARAR_DESDE.
+        nuevas = []
+        for p in pz:
+            if p.get("separar") is not True:
+                nuevas.append("PB5 la pieza «%s» no lleva `separar: true`: los marcados se apartan en su bloque y el ancho de cada "
+                              "bloque dice cuántos son (solo el color no deja ver la diferencia)" % p.get("id"))
+        for n, ev in [(e.get("n"), a) for e in g.get("escenas") or [] for a in e.get("anotaciones") or []]:
+            if isinstance(ev, dict) and ev.get("tipo") == "foco":
+                nuevas.append("PB6 escena %s: el pueblo no lleva `foco` (se entiende sin él): una `marca` o la cifra sobre el bloque "
+                              "(«<pieza>.marcados», «<pieza>.resto») lo nombra" % n)
+        if _fecha_trabajo(trabajo) >= SEPARAR_DESDE:
+            fallas += nuevas
+        else:
+            avisos += [x + " [aviso: TRABAJO anterior al %s]" % SEPARAR_DESDE for x in nuevas]
         for n, ev in _eventos(g):
             if ev.get("tipo") != "gente":
                 continue
@@ -380,6 +402,9 @@ def gates(g, trabajo, modo):
     f5, a5 = gates_extremos(g, trabajo, F)
     st = leer(os.path.join(trabajo, "video3d.json"), {}) or {}
     avisos += a5
+    f8, a8 = gates_lista(g, trabajo, F)   # RL8–RL9 (usuario, 2026-12-16)
+    fallas += f8
+    avisos += a8
     if str(st.get("fecha") or "") >= EXTREMOS_DESDE:
         fallas += f5
     else:
@@ -474,6 +499,54 @@ def gates_extremos(g, trabajo, F):
     return fallas, avisos
 
 
+def principal(F):
+    """El mapa principal de un relieve: el de la escena R7 (los extremos), o el de R1."""
+    sid = next((e["serie"] for e in F["escenas"] if e["id"] == "R7"), None) or next((e["serie"] for e in F["escenas"] if e["id"] == "R1"), None)
+    return next((m for m in F["mapas"] if m["serie"] == sid), None)
+
+
+def _num(v):
+    """El valor crudo como va en el texto para publicar: miles con coma, decimales los de la fuente (sin redondear)."""
+    if float(v) == int(v) and abs(v) >= 1000:
+        return "{:,}".format(int(v))
+    return ("%r" % float(v)).rstrip("0").rstrip(".") if float(v) != int(v) else str(int(v))
+
+
+def lista_caption(m):
+    """RL8: las líneas «Nombre: valor» de TODAS las unidades del mapa, de mayor a menor valor (las del ranking)."""
+    suf = " %" if "%" in str(m.get("unidad") or "") or "porcentaje" in str(m.get("unidad") or "").lower() else ""
+    return ["%s: %s%s" % (r["nombre"], _num(r["valor"]), suf) for r in m["ranking"]]
+
+
+def gates_lista(g, trabajo, F):
+    """RL8 la lista completa en cada caption · RL9 una escena de cerca (avisos). → (fallas, avisos)."""
+    fallas, avisos = [], []
+    if _fecha_trabajo(trabajo) < LISTA_DESDE:
+        return fallas, avisos
+    m = principal(F)
+    cap = g.get("caption") if isinstance(g.get("caption"), dict) else {}
+    if m:
+        for k, v in cap.items():
+            if not isinstance(v, str) or not v.strip():
+                continue
+            lineas = [_norm(re.sub(r"(?<=\d),(?=\d{3})", "", x)) for x in v.splitlines()]
+            faltan = []
+            for r in m["ranking"]:
+                n = _norm(r["nombre"])
+                vs = {_norm(x) for x in ("%g" % r["valor"], "%.1f" % r["valor"], "%.2f" % r["valor"], _num(r["valor"]).replace(",", ""))}
+                if not any(n in ln and any(x in ln for x in vs) for ln in lineas):
+                    faltan.append(r["nombre"])
+            if faltan:
+                fallas.append("RL8 caption.%s: falta la lista con todas las unidades del mapa (%d de %d sin su línea «nombre: valor»: %s). "
+                              "Va antes de los hashtags; la da `video3d_modos.py lista <TRABAJO>`" % (
+                                  k, len(faltan), len(m["ranking"]), ", ".join(faltan[:6]) + ("…" if len(faltan) > 6 else "")))
+    escalas = {str((mu or {}).get("escala")) for mu in (g.get("mundos") or {}).values() if isinstance(mu, dict)}
+    if g.get("mundos") and not escalas & {"ciudad", "esquema"}:
+        avisos.append("RL9 el relieve no lleva un mundo de cerca: si una razón o una situación se puede mostrar (la aldea sin red, el "
+                      "instituto en la cabecera), un tramo `esquema` o `ciudad` de 2–4 escenas la ejemplifica (usuario, 2026-12-16)")
+    return fallas, avisos
+
+
 def resumen(F):
     if F["modo"] == "express":
         import express as NX
@@ -532,19 +605,32 @@ def cmd_ids(a):
     return 0
 
 
+def cmd_lista(a):
+    """RL8: la lista de todas las unidades del mapa principal, lista para pegar en cada caption (antes de los hashtags)."""
+    F, A = forma(os.path.abspath(a.trabajo), "relieve")
+    m = principal(F) if F else None
+    if not m:
+        print("no hay mapa: %s" % "; ".join(A or ["sin forma"]))
+        return 1
+    print("\n".join(lista_caption(m)))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     s = sub.add_parser("forma")
     s.add_argument("trabajo")
     s.add_argument("--modo", choices=MODOS)
+    s = sub.add_parser("lista", help="RL8: «Nombre: valor» de todas las unidades del mapa, para el caption")
+    s.add_argument("trabajo")
     s = sub.add_parser("ids")
     s.add_argument("--departamento")
     a = ap.parse_args()
     if not a.cmd:
         ap.print_help()
         return 2
-    return {"forma": cmd_forma, "ids": cmd_ids}[a.cmd](a)
+    return {"forma": cmd_forma, "ids": cmd_ids, "lista": cmd_lista}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1065 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "tonel",
+      "secuencia": 1,
+      "protagonista": "criadero",
+      "texto": "En Guatemala, una razón de que bajara el dengue cabe en un tonel.",
+      "titular": {
+        "kicker": "DENGUE · GUATEMALA 2026",
+        "texto": "Una razón de que bajara cabe aquí",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": "criadero.hembra",
+          "azimut": 0,
+          "elevacion": 20,
+          "dist_m": 7
+        },
+        {
+          "al": "fin",
+          "mira": "criadero.huevos",
+          "azimut": 0,
+          "elevacion": 18,
+          "dist_m": 6
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "poner",
+          "de": 0.3,
+          "a": 0.85,
+          "sfx": "roce"
+        },
+        {
+          "t": 0,
+          "dur": 3.5,
+          "tipo": "resaltar",
+          "lugar": "criadero.huevos"
+        }
+      ],
+      "hechos_voz": [
+        "caida-h03"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "mundo": "tonel",
+      "secuencia": 1,
+      "texto": "A mediados de noviembre, los casos iban veintiocho por ciento abajo del año pasado.",
+      "camara": [
+        {
+          "mira": "criadero.vista",
+          "azimut": 0,
+          "elevacion": 22,
+          "dist_m": 8,
+          "al": "fin",
+          "dice": "abajo del año pasado"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "A mediados de noviembre",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "poner",
+          "de": 0.85,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "veintiocho por ciento",
+          "valor": "28 %",
+          "rotulo": "menos casos que el año pasado",
+          "cifra": "caida-c06",
+          "fuente": "MSPAS",
+          "hasta": 3
+        }
+      ],
+      "hechos": [
+        "caida-h07"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "mundo": "tonel",
+      "secuencia": 1,
+      "texto": "El Ministerio de Salud lo atribuyó a la prevención, a las defensas de quien ya tuvo el mismo virus y a la falta de lluvia.",
+      "camara": [
+        {
+          "dice": "a las defensas",
+          "mira": "criadero.hembra",
+          "azimut": -15,
+          "elevacion": 20,
+          "dist_m": 6.5
+        },
+        {
+          "al": "fin",
+          "dice": "a la falta de lluvia",
+          "mira": "criadero.nivel",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 6
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "a la falta de lluvia",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "secar",
+          "de": 0,
+          "a": 0.35
+        }
+      ],
+      "hechos": [
+        "caida-h03"
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "tonel",
+      "secuencia": 2,
+      "texto": "La hembra del zancudo deja sus huevos pegados a la pared, unos milímetros arriba del agua. Cuando el agua sube y los toca, de dos a tres días después salen las larvas.",
+      "camara": [
+        {
+          "mira": "criadero.huevos",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 6
+        },
+        {
+          "mira": "criadero.larvas",
+          "azimut": 0,
+          "elevacion": 20,
+          "dist_m": 6.5,
+          "al": "fin",
+          "dice": "salen las larvas"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Cuando el agua sube",
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "secar",
+          "de": 0.35,
+          "a": 0
+        },
+        {
+          "dice": "Cuando el agua sube",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "nivel",
+          "de": 0,
+          "a": 1,
+          "sfx": "crecida"
+        },
+        {
+          "dice": "salen las larvas",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "eclosionar",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "de dos a tres días",
+          "valor": "2 a 3",
+          "rotulo": "días para que salga la larva",
+          "cifra": "ciclo-c03",
+          "fuente": "USAC",
+          "hasta": 5
+        }
+      ],
+      "hechos": [
+        "ciclo-h02"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "tonel",
+      "secuencia": 2,
+      "texto": "De huevo a zancudo son de siete a diez días: la larva crece en el agua hasta volverse pupa, que flota sin comer, y de ahí sale el zancudo.",
+      "camara": [
+        {
+          "dice": "hasta volverse pupa",
+          "mira": "criadero.pupa",
+          "azimut": 0,
+          "elevacion": 18,
+          "dist_m": 6
+        },
+        {
+          "al": "fin",
+          "dice": "y de ahí sale el zancudo",
+          "mira": "criadero.zancudo",
+          "azimut": 0,
+          "elevacion": 24,
+          "dist_m": 6.5
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "hasta volverse pupa",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "pupar",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "y de ahí sale el zancudo",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "emerger",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "de siete a diez días",
+          "valor": "7 a 10",
+          "rotulo": "días de huevo a adulto",
+          "cifra": "ciclo-c01",
+          "fuente": "OPS"
+        }
+      ],
+      "hechos": [
+        "ciclo-h06",
+        "ciclo-h01"
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "patio",
+      "secuencia": 3,
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Por eso el dengue sube desde mayo, cuando empiezan las lluvias. El agua se queda en llantas, floreros, pilas y toneles, dentro y cerca de las casas.",
+      "camara": [
+        {
+          "mira": "patio.patio",
+          "azimut": 0,
+          "elevacion": 30,
+          "dist_m": 22
+        },
+        {
+          "mira": "patio.llanta",
+          "azimut": 15,
+          "elevacion": 30,
+          "dist_m": 16.2,
+          "dice": "El agua se queda en llantas"
+        },
+        {
+          "mira": "patio.tonel",
+          "azimut": 15,
+          "elevacion": 16,
+          "dist_m": 14.4,
+          "al": "fin",
+          "dice": "pilas y toneles"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "cuando empiezan las lluvias",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "patio",
+          "nombre": "llover",
+          "de": 0,
+          "a": 1,
+          "sfx": "trueno"
+        },
+        {
+          "dice": "El agua se queda en llantas",
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "patio.llanta"
+        },
+        {
+          "dice": "pilas y toneles",
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "patio.tonel"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "patio.patio",
+          "texto": "Un patio de barrio",
+          "sub": "Esquema",
+          "hasta_dice": "El agua se queda en llantas"
+        }
+      ],
+      "hechos": [
+        "ciclo-h16",
+        "ciclo-h08"
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "patio",
+      "secuencia": 3,
+      "texto": "Y según el Insivumeh, llovió alrededor de un tercio menos de lo normal: menos agua para formar criaderos.",
+      "camara": [
+        {
+          "mira": "patio.patio",
+          "azimut": 15,
+          "elevacion": 32,
+          "dist_m": 20
+        },
+        {
+          "al": "fin",
+          "mira": "patio.patio",
+          "azimut": 5,
+          "elevacion": 34,
+          "dist_m": 17
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "alrededor de un tercio menos",
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "patio",
+          "nombre": "secar",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "un tercio",
+          "valor": "1/3",
+          "rotulo": "menos lluvia de lo normal este año",
+          "cifra": "lluvia-c05",
+          "fuente": "INSIVUMEH"
+        }
+      ],
+      "hechos": [
+        "lluvia-h06"
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "mundo": "patio",
+      "secuencia": 4,
+      "texto": "Sin agua que suba, el ciclo se detiene en el huevo, pero no se acaba: el huevo aguanta seco por meses y despierta cuando el agua vuelve.",
+      "camara": [
+        {
+          "mira": "patio.huevos-llanta",
+          "azimut": 0,
+          "elevacion": 32,
+          "dist_m": 6,
+          "dice": "se detiene en el huevo"
+        },
+        {
+          "dice": "despierta cuando el agua vuelve",
+          "mira": "patio.huevos-llanta",
+          "azimut": 20,
+          "elevacion": 28,
+          "dist_m": 6
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Sin agua que suba",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "patio.huevos-llanta"
+        }
+      ],
+      "hechos": [
+        "ciclo-h03",
+        "ciclo-h02"
+      ],
+      "anotaciones": [
+        {
+          "dice": "pero no se acaba",
+          "tipo": "pulso",
+          "sobre": [
+            "patio.huevos-llanta"
+          ],
+          "radio_m": 1,
+          "hasta_dice": "despierta cuando el agua vuelve"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "mundo": "patio",
+      "secuencia": 4,
+      "texto": "Y la sequía puede llevar a guardar agua en toneles y pilas, que también pueden criar zancudos. Lo que sirve es taparlos y cepillar la pared, donde esperan los huevos.",
+      "camara": [
+        {
+          "mira": [
+            0.6,
+            0.6
+          ],
+          "dist_m": 12,
+          "azimut": 0,
+          "elevacion": 16,
+          "mira_lev_m": 0.9
+        },
+        {
+          "al": "fin",
+          "dice": "cepillar la pared",
+          "mira": "patio.tonel",
+          "dist_m": 11.8,
+          "azimut": 0,
+          "elevacion": 20
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "guardar agua",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "patio",
+          "nombre": "guardar",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "taparlos",
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "patio",
+          "nombre": "tapar",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "hechos": [
+        "lluvia-h11",
+        "ciclo-h19"
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "cierre",
+      "acto": 3,
+      "mundo": "tonel",
+      "secuencia": 5,
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar.",
+      "final": "Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar.",
+      "camara": [
+        {
+          "mira": "criadero.huevos",
+          "azimut": 0,
+          "elevacion": 18,
+          "dist_m": 6
+        },
+        {
+          "al": "fin",
+          "mira": "criadero.hembra",
+          "azimut": 0,
+          "elevacion": 20,
+          "dist_m": 7
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.9,
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "cepillar",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "hechos": [
+        "ciclo-h19"
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "contorno",
+    "razon": "La idea visual es una lámina de biología: el tonel en corte con huevo, larva, pupa y zancudo se lee mejor en línea de tinta y colores planos, que quitan el realismo (un zancudo gigante realista repele y afirmaría una escala que no es) y dicen que es una reconstrucción. El segundo mejor era `plano` (corte de un mecanismo), pero su azul técnico sirve para infraestructura, no para un bicho vivo en agua, y fue el estilo del último video (fuego-activo-agua-no). El patio va en `dia`: es el presente real, a pleno sol de un año seco, con las cosas asentadas y su sombra; `contorno` ahí (segundo mejor) lo volvería reconstrucción de época, y la sequía se cuenta con el sol duro y el suelo pálido.",
+    "confianza": "alta",
+    "candidatos": [
+      "contorno",
+      "plano"
+    ],
+    "propuesta_por_mundo": {
+      "tonel": "contorno",
+      "patio": "dia"
+    }
+  },
+  "idea_visual": "Un tonel cortado por la mitad como lámina de libro: los huevos del zancudo esperan pegados en la pared seca, el agua sube y en días salen larva, pupa y zancudo; en el patio sin lluvia el agua no llega y el ciclo se queda varado en la pared.",
+  "protagonista": "criadero",
+  "mundos": {
+    "tonel": {
+      "escala": "esquema",
+      "receta": "campo",
+      "tamano_m": 300,
+      "semilla": 11,
+      "horizonte": "llano",
+      "estilo": "contorno",
+      "sonido": "ninguno",
+      "piezas": [
+        {
+          "id": "criadero",
+          "tipo": "criaderocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "recipiente": "tonel",
+          "alto_m": 2.4,
+          "huevos": 40,
+          "larvas": 10,
+          "tapa": false,
+          "nivel": 0,
+          "poner": 0,
+          "eclosionar": 0,
+          "pupar": 0,
+          "emerger": 0,
+          "secar": 0,
+          "cepillar": 0,
+          "semilla": 1
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": [
+            4.5,
+            -5
+          ],
+          "rumbo": 200,
+          "pose": "cargar"
+        },
+        {
+          "id": "nina",
+          "tipo": "actor",
+          "objeto": "nina",
+          "lugar": [
+            6,
+            -5.5
+          ],
+          "rumbo": 200,
+          "pose": "clasificar"
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": [
+            -4,
+            -3
+          ]
+        },
+        {
+          "id": "arbol",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -7,
+            -9
+          ]
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": [
+            -5,
+            -6
+          ],
+          "rumbo": 30,
+          "pose": "echado"
+        },
+        {
+          "id": "bici",
+          "tipo": "actor",
+          "objeto": "bicicleta",
+          "lugar": [
+            -6.5,
+            2
+          ],
+          "rumbo": 90
+        },
+        {
+          "id": "triciclo",
+          "tipo": "actor",
+          "objeto": "triciclo",
+          "lugar": [
+            6,
+            2.5
+          ],
+          "rumbo": 250
+        }
+      ],
+      "protagonista": "criadero",
+      "escena": {
+        "que_pasa": "dentro de un recipiente con agua estancada: la hembra pega sus huevos en la pared húmeda a milímetros sobre el agua; al subir el nivel los huevos tocan el agua y eclosionan; la larva vive en el agua hasta volverse pupa, que flota sin comer, y de ella sale el adulto; si el agua no sube, los huevos se quedan secos y viables en la pared",
+        "quien": "nadie (el zancudo: la hembra que pone y el adulto que sale)",
+        "con_que": "un tonel de agua en corte, su pared, el nivel del agua",
+        "se_mueve": "el nivel del agua sube y baja; los huevos se oscurecen y se abren; las larvas se retuercen; las pupas flotan; el adulto sale a la superficie y vuela; la hembra se posa y pone",
+        "sostiene": [
+          {
+            "que": "huevos negros alargados en fila en la pared húmeda, sobre el agua",
+            "hecho": "visual-tonel-h01"
+          },
+          {
+            "que": "huevo blanco al ponerse que se vuelve negro",
+            "hecho": "visual-tonel-h02"
+          },
+          {
+            "que": "el agua que sube y despierta los huevos",
+            "hecho": "ciclo-h02"
+          },
+          {
+            "que": "larva colgada de la superficie con sifón corto",
+            "hecho": "visual-tonel-h04"
+          },
+          {
+            "que": "pupa genérica que flota sin comer",
+            "hecho": "visual-tonel-h05"
+          },
+          {
+            "que": "adulto negro con marcas blancas y lira",
+            "hecho": "visual-tonel-h06"
+          },
+          {
+            "que": "anillos claros en las patas",
+            "hecho": "visual-tonel-h07"
+          },
+          {
+            "que": "el zancudo recién salido posado en la pared",
+            "hecho": "visual-tonel-h08"
+          },
+          {
+            "que": "huevos secos que aguantan meses",
+            "hecho": "ciclo-h03"
+          },
+          {
+            "que": "el cepillo que desprende los huevos",
+            "hecho": "ciclo-h19"
+          },
+          {
+            "que": "tonel genérico en corte, su color y su tamaño",
+            "generico": true
+          },
+          {
+            "que": "cuántos huevos, larvas y zancudos",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "es un mecanismo biológico en corte y no a escala: el recipiente se agranda para que se lean huevo, larva, pupa y adulto"
+      },
+      "notas": "Aviso: «Esquema · no a escala». El recipiente es un tonel genérico (OPS cita pilas, toneles, llantas y floreros: ciclo-h07/h08). El cierre vuelve aquí (C3D13 lo permite): el cepillo en la pared."
+    },
+    "patio": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "tamano_m": 300,
+      "semilla": 23,
+      "horizonte": "colinas",
+      "manzana_m": 50,
+      "altura_max_m": 8,
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "patio",
+          "tipo": "patiocriaderos",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "toneles": 2,
+          "llantas": 4,
+          "floreros": 4,
+          "botes": 5,
+          "tendedero": true,
+          "llover": 0,
+          "secar": 0,
+          "guardar": 0,
+          "tapar": 0,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.5,
+          "radio_m": 120,
+          "semilla": 5
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "pose": "cargar",
+          "tamano": 1.4,
+          "lugar": [
+            -3.4,
+            1.3
+          ],
+          "rumbo": 90
+        },
+        {
+          "id": "nina",
+          "tipo": "actor",
+          "objeto": "nina",
+          "pose": "cuclillas",
+          "tamano": 1.4,
+          "lugar": [
+            2.5,
+            -1.5
+          ],
+          "rumbo": 200
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": [
+            -5,
+            -2
+          ],
+          "pose": "echado"
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": [
+            5,
+            -3
+          ]
+        },
+        {
+          "id": "arbol",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -8,
+            6
+          ]
+        }
+      ],
+      "protagonista": "patio",
+      "escena": {
+        "que_pasa": "el patio de una casa de barrio con los recipientes que juntan agua: en la época de lluvias se llenan y son criaderos; en el año seco quedan vacíos y con los huevos en la pared, salvo los toneles donde la familia guarda agua; la vecina tapa y cepilla el tonel",
+        "quien": "una vecina que cuida los recipientes y una niña que la ayuda a voltear botes",
+        "con_que": "llantas, toneles, pila de lavar, floreros, botes y cubetas, una tapa, un cepillo",
+        "se_mueve": "la lluvia que cae y llena los recipientes; el agua que se seca; la vecina que tapa y cepilla; la niña que voltea un bote",
+        "sostiene": [
+          {
+            "que": "pila y tonel con tapa",
+            "hecho": "visual-patio-h01"
+          },
+          {
+            "que": "llantas, botes y latas que juntan agua de lluvia",
+            "hecho": "visual-patio-h03"
+          },
+          {
+            "que": "pilas, toneles, llantas y floreros como criaderos",
+            "hecho": "ciclo-h08"
+          },
+          {
+            "que": "el agua que la gente guarda en sequía",
+            "hecho": "lluvia-h11"
+          },
+          {
+            "que": "sol de día: el zancudo es diurno",
+            "hecho": "visual-patio-h05"
+          },
+          {
+            "que": "la vecina junto al tonel",
+            "hecho": "visual-patio-h02"
+          },
+          {
+            "que": "una niña que ayuda en la casa",
+            "hecho": "visual-patio-h06"
+          },
+          {
+            "que": "toneles en sombra bajo la galera",
+            "hecho": "ciclo-h09"
+          },
+          {
+            "que": "forma y material de la pila, colores de toneles, llantas y floreros",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Barrio genérico de cualquier pueblo o colonia; nombres genéricos (patio, pila, tonel). Hora dia: el sol duro cuenta el año seco.",
+      "hora_razon": "el zancudo es diurno y la sequía se cuenta a pleno sol"
+    }
+  },
+  "pie": "Fuentes: MSPAS, OPS, INSIVUMEH · Esquema genérico",
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g5",
+    "familia": "misterio",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, una razón de que bajara el dengue cabe en un tonel. A mediados de noviembre, los casos iban veintiocho por ciento abajo del año pasado. El Ministerio de Salud lo atribuyó a la prevención, a las defensas de quien ya tuvo el mismo virus y a la falta de lluvia. La hembra del zancudo deja sus huevos pegados a la pared, unos milímetros arriba del agua. Cuando el agua sube y los toca, de dos a tres días después salen las larvas. De huevo a zancudo son de siete a diez días: la larva crece en el agua hasta volverse pupa, que flota sin comer, y de ahí sale el zancudo. Por eso el dengue sube desde mayo, cuando empiezan las lluvias. El agua se queda en llantas, floreros, pilas y toneles, dentro y cerca de las casas. Y según el Insivumeh, llovió alrededor de un tercio menos de lo normal: menos agua para formar criaderos. Sin agua que suba, el ciclo se detiene en el huevo, pero no se acaba: el huevo aguanta seco por meses y despierta cuando el agua vuelve. Y la sequía puede llevar a guardar agua en toneles y pilas, que también pueden criar zancudos. Lo que sirve es taparlos y cepillar la pared, donde esperan los huevos. Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar.",
+  "no_afirmar": [
+    "que la falta de lluvia sea LA causa: el MSPAS dio tres (prevención, falta de lluvia, inmunidad al mismo virus); la voz las dice atribuidas",
+    "el 43 % sin su corte: se usa el dato más reciente (SE-45, 28 % menos)",
+    "que sin agua el ciclo desaparezca: se detiene en el huevo, que aguanta meses",
+    "que el agua guardada en sequía no críe zancudos (lluvia-h11)",
+    "que la pupa tenga forma de coma; el color, material y tamaño del tonel y de la pila",
+    "cuántos huevos, larvas o zancudos hay; cuántas veces pone la hembra (ciclo-h12 en disputa)",
+    "una hora del día en el tonel (luz neutra); la duración exacta de cada etapa salvo 7 a 10 días (OPS) y 2 a 3 días (USAC)",
+    "el virus dentro del zancudo o la transmisión a una persona; el sexo del adulto que sale",
+    "quién sube el agua del tonel en el esquema",
+    "que el patio sea un lugar real; que tapar o cepillar elimine el riesgo por sí solo",
+    "que voltear botes sea consigna del MSPAS",
+    "los huevos aguantan «hasta un año»: la cifra está en disputa; la voz dice «por meses» (ciclo-h03)"
+  ],
+  "caption": {
+    "tiktok": "Dengue en Guatemala: a mediados de noviembre de 2026 los casos iban 28 % abajo del mismo periodo de 2025 (MSPAS). Una de las razones que dio el Ministerio de Salud es la falta de lluvia: el zancudo pega sus huevos en la pared de toneles, pilas y llantas, y sin agua que suba el ciclo se queda en el huevo. Tapa y cepilla la pared de tus toneles. Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar. #dengue #Guatemala #zancudo #salud",
+    "instagram": "Dengue en Guatemala: a mediados de noviembre de 2026, 28 % menos casos que en el mismo periodo de 2025 (MSPAS).\n\nEl Ministerio de Salud lo atribuyó a la prevención, a las defensas de quien ya tuvo el mismo virus y a la falta de lluvia. La hembra del Aedes aegypti pega sus huevos en la pared de un recipiente; cuando el agua sube, en 2 a 3 días salen las larvas, y de huevo a adulto son 7 a 10 días (OPS). Según el Insivumeh, llovió alrededor de un tercio menos de lo normal. Pero el huevo aguanta seco por meses, y el agua guardada en toneles también puede criar zancudos: tapa y cepilla la pared.\n\nSin huevos en la pared, la próxima lluvia ya no tiene a quién despertar.\n\n#dengue #Guatemala #zancudo #salud #lluvia",
+    "facebook": "Dengue en Guatemala: a mediados de noviembre de 2026, 28 % menos casos que en el mismo periodo de 2025 (MSPAS). Una razón cabe en un tonel: sin agua que suba, el ciclo del zancudo se detiene en el huevo pegado a la pared. Pero ese huevo aguanta meses, y en la sequía el agua guardada también cría zancudos. Lo que sirve: tapar toneles y pilas y cepillar sus paredes. Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar.",
+    "shorts": "Por qué bajó el dengue en Guatemala: el ciclo del zancudo en un tonel\nSin agua que suba, el huevo se queda pegado a la pared. Tapa y cepilla tus toneles: sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar. #Shorts #dengue #Guatemala"
+  },
+  "palabra_clave": "dengue",
+  "ajustes": [
+    {
+      "fecha": "2026-12-12",
+      "escena": 7,
+      "quita": [],
+      "por": "3C12/3C5 crítico escena 7",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Y llovió alrededor de un tercio menos de lo normal, así que muchos recipientes se quedaron secos."
+      },
+      "cambios": {
+        "frase": "Y según el Insivumeh, llovió alrededor de un tercio menos de lo normal: menos agua para formar criaderos."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 1,
+      "quita": [],
+      "por": "corrección del crítico (mejoras probadas)",
+      "elemento": "titular",
+      "antes": {
+        "hasta": null
+      },
+      "cambios": {
+        "hasta": 2
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 2,
+      "quita": [],
+      "por": "corrección del crítico (mejoras probadas)",
+      "elemento": "cifras:0",
+      "antes": {
+        "hasta": null
+      },
+      "cambios": {
+        "hasta": 3
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 6,
+      "quita": [],
+      "por": "corrección del crítico (mejoras probadas)",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "trueno"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 4,
+      "quita": [],
+      "por": "corrección del crítico (mejoras probadas)",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "crecida"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "corrección del crítico (mejoras probadas)",
+      "elemento": "caption",
+      "antes": {
+        "instagram": "Dengue en Guatemala 🡒 28 % menos casos que el año pasado a mediados de noviembre (MSPAS).\n\nEl Ministerio de Salud lo atribuyó a la prevención, a las defensas de quien ya tuvo el mismo virus y a la falta de lluvia. La hembra del Aedes aegypti pega sus huevos en la pared de un recipiente; cuando el agua sube, en 2 a 3 días salen las larvas, y de huevo a adulto son 7 a 10 días (OPS). Este año llovió alrededor de un tercio menos (INSIVUMEH). Pero el huevo aguanta seco por meses, y el agua guardada en toneles también cría zancudos: tapa y cepilla la pared.\n\n#dengue #Guatemala #zancudo #salud #lluvia"
+      },
+      "cambios": {
+        "instagram": "Dengue en Guatemala: 28 % menos casos que el año pasado a mediados de noviembre (MSPAS).\n\nEl Ministerio de Salud lo atribuyó a la prevención, a las defensas de quien ya tuvo el mismo virus y a la falta de lluvia. La hembra del Aedes aegypti pega sus huevos en la pared de un recipiente; cuando el agua sube, en 2 a 3 días salen las larvas, y de huevo a adulto son 7 a 10 días (OPS). Según el Insivumeh, llovió alrededor de un tercio menos de lo normal. Pero el huevo aguanta seco por meses, y el agua guardada en toneles también puede criar zancudos: tapa y cepilla la pared.\n\n#dengue #Guatemala #zancudo #salud #lluvia"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 8,
+      "quita": [],
+      "por": "corrección del crítico (mejoras probadas)",
+      "elemento": "eventos:0",
+      "antes": null,
+      "cambios": {
+        "dice": "Sin agua que suba",
+        "dur": 2.5,
+        "tipo": "resaltar",
+        "lugar": "patio.huevos-llanta"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 9,
+      "quita": [],
+      "por": "corrección del crítico (mejoras probadas)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Y en la sequía, la gente guarda agua en toneles y pilas, que también pueden criar zancudos."
+      },
+      "cambios": {
+        "frase": "Y la sequía puede llevar a guardar agua en toneles y pilas, que también pueden criar zancudos."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 9,
+      "quita": [],
+      "por": "corrección del crítico (mejoras probadas)",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "la gente guarda agua"
+      },
+      "cambios": {
+        "dice": "guardar agua"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 10,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar.",
+        "final": "Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar."
+      },
+      "cambios": {
+        "texto": "Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar.",
+        "final": "Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar."
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "captions desde el guion final con el cierre c1 (m495)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Dengue en Guatemala: a mediados de noviembre los casos iban 28 % abajo del año pasado (MSPAS). Una de las razones que dio el Ministerio de Salud es la falta de lluvia: el zancudo pone sus huevos en la pared de toneles, pilas y llantas, y sin agua que suba el ciclo se queda en el huevo. Tapa y cepilla la pared de tus toneles. #dengue #Guatemala #zancudo #salud",
+        "instagram": "Dengue en Guatemala: 28 % menos casos que el año pasado a mediados de noviembre (MSPAS).\n\nEl Ministerio de Salud lo atribuyó a la prevención, a las defensas de quien ya tuvo el mismo virus y a la falta de lluvia. La hembra del Aedes aegypti pega sus huevos en la pared de un recipiente; cuando el agua sube, en 2 a 3 días salen las larvas, y de huevo a adulto son 7 a 10 días (OPS). Según el Insivumeh, llovió alrededor de un tercio menos de lo normal. Pero el huevo aguanta seco por meses, y el agua guardada en toneles también puede criar zancudos: tapa y cepilla la pared.\n\n#dengue #Guatemala #zancudo #salud #lluvia",
+        "facebook": "Dengue en Guatemala: a mediados de noviembre, 28 % menos casos que el año pasado (MSPAS). Una razón cabe en un tonel: sin agua que suba, el ciclo del zancudo se detiene en el huevo pegado a la pared. Pero ese huevo aguanta meses, y en la sequía el agua guardada también cría zancudos. Lo que sirve: tapar toneles y pilas y cepillar sus paredes.",
+        "shorts": "Por qué bajó el dengue en Guatemala: el ciclo del zancudo en un tonel\nSin agua que suba, el huevo se queda pegado a la pared. Tapa y cepilla tus toneles. #Shorts #dengue #Guatemala"
+      },
+      "cambios": {
+        "tiktok": "Dengue en Guatemala: a mediados de noviembre de 2026 los casos iban 28 % abajo del mismo periodo de 2025 (MSPAS). Una de las razones que dio el Ministerio de Salud es la falta de lluvia: el zancudo pega sus huevos en la pared de toneles, pilas y llantas, y sin agua que suba el ciclo se queda en el huevo. Tapa y cepilla la pared de tus toneles. Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar. #dengue #Guatemala #zancudo #salud",
+        "instagram": "Dengue en Guatemala: a mediados de noviembre de 2026, 28 % menos casos que en el mismo periodo de 2025 (MSPAS).\n\nEl Ministerio de Salud lo atribuyó a la prevención, a las defensas de quien ya tuvo el mismo virus y a la falta de lluvia. La hembra del Aedes aegypti pega sus huevos en la pared de un recipiente; cuando el agua sube, en 2 a 3 días salen las larvas, y de huevo a adulto son 7 a 10 días (OPS). Según el Insivumeh, llovió alrededor de un tercio menos de lo normal. Pero el huevo aguanta seco por meses, y el agua guardada en toneles también puede criar zancudos: tapa y cepilla la pared.\n\nSin huevos en la pared, la próxima lluvia ya no tiene a quién despertar.\n\n#dengue #Guatemala #zancudo #salud #lluvia",
+        "facebook": "Dengue en Guatemala: a mediados de noviembre de 2026, 28 % menos casos que en el mismo periodo de 2025 (MSPAS). Una razón cabe en un tonel: sin agua que suba, el ciclo del zancudo se detiene en el huevo pegado a la pared. Pero ese huevo aguanta meses, y en la sequía el agua guardada también cría zancudos. Lo que sirve: tapar toneles y pilas y cepillar sus paredes. Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar.",
+        "shorts": "Por qué bajó el dengue en Guatemala: el ciclo del zancudo en un tonel\nSin agua que suba, el huevo se queda pegado a la pared. Tapa y cepilla tus toneles: sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar. #Shorts #dengue #Guatemala"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 10,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar.",
+        "final": "Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar."
+      },
+      "cambios": {
+        "texto": "Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar.",
+        "final": "Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar."
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 1,
+      "elemento": "eventos:1",
+      "antes": {
+        "lugar": "criadero.hembra"
+      },
+      "cambios": {
+        "lugar": "criadero.huevos"
+      },
+      "quita": [],
+      "por": "el resaltar del cuadro 0 brillaba en el aire: criaderocorte publica criadero.hembra lejos de la hembra"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario",
+    "cola": "corta"
+  },
+  "id": "video3d-dengue-sin-lluvia",
+  "slug": "dengue-sin-lluvia",
+  "tema": "¿Por qué el dengue baja cuando no llueve? El ciclo del Aedes aegypti: huevo en un recipiente con agua, larva, mosquito en días; sin agua estancada no hay ciclo",
+  "fecha": "2026-12-12",
+  "paleta": "terracota",
+  "musica": "terracota-1",
+  "desde": "hilos/2026-10-06-dengue-2026-caida-serotipos",
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 80.7,
+  "creditos_voz": 1207
+}

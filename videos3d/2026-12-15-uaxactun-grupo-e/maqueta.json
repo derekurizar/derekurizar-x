@@ -1,0 +1,2527 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "jacaranda",
+  "fps": 30,
+  "duracion_s": 97.2667,
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "GRUPO E · UAXACTÚN",
+        "texto": "¿Por qué el sol parece detenerse en el horizonte?",
+        "hasta": 5.2
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "25 de mayo",
+        "rotulo": "al 5 de junio: inicio previsto de las lluvias en el norte",
+        "fuente": "INSIVUMEH vía MAGA",
+        "t": 17.5,
+        "hasta": 22.7
+      },
+      {
+        "valor": "365",
+        "rotulo": "días tiene el año",
+        "t": 26.6333,
+        "hasta": 29.0333
+      },
+      {
+        "valor": "18",
+        "rotulo": "meses de 20 días, más 5 aparte",
+        "t": 29.0333,
+        "hasta": 31.9333
+      },
+      {
+        "valor": "1928",
+        "rotulo": "la hipótesis de Ricketson",
+        "fuente": "Ricketson, 1928",
+        "t": 38.3,
+        "hasta": 43.8
+      },
+      {
+        "valor": "1924",
+        "rotulo": "Frans Blom levanta el plano",
+        "fuente": "Carnegie Institution",
+        "t": 46.6333,
+        "hasta": 50.9
+      }
+    ],
+    "palabras": [
+      {
+        "text": "¿Sabías",
+        "start": 0.0,
+        "end": 0.32
+      },
+      {
+        "text": "que",
+        "start": 0.373,
+        "end": 0.533
+      },
+      {
+        "text": "desde",
+        "start": 0.586,
+        "end": 0.853
+      },
+      {
+        "text": "Guatemala",
+        "start": 0.905,
+        "end": 1.385
+      },
+      {
+        "text": "el",
+        "start": 1.438,
+        "end": 1.545
+      },
+      {
+        "text": "sol",
+        "start": 1.598,
+        "end": 1.758
+      },
+      {
+        "text": "parece",
+        "start": 1.811,
+        "end": 2.131
+      },
+      {
+        "text": "detenerse",
+        "start": 2.184,
+        "end": 2.664
+      },
+      {
+        "text": "dos",
+        "start": 2.716,
+        "end": 2.876
+      },
+      {
+        "text": "veces",
+        "start": 2.93,
+        "end": 3.196
+      },
+      {
+        "text": "al",
+        "start": 3.249,
+        "end": 3.356
+      },
+      {
+        "text": "año?",
+        "start": 3.409,
+        "end": 3.675
+      },
+      {
+        "text": "¿Y",
+        "start": 4.507,
+        "end": 4.583
+      },
+      {
+        "text": "qué",
+        "start": 4.658,
+        "end": 4.885
+      },
+      {
+        "text": "tienen",
+        "start": 4.961,
+        "end": 5.414
+      },
+      {
+        "text": "que",
+        "start": 5.489,
+        "end": 5.715
+      },
+      {
+        "text": "ver",
+        "start": 5.792,
+        "end": 6.018
+      },
+      {
+        "text": "unos",
+        "start": 6.094,
+        "end": 6.395
+      },
+      {
+        "text": "templos",
+        "start": 7.187,
+        "end": 7.568
+      },
+      {
+        "text": "mayas?",
+        "start": 7.622,
+        "end": 8.002
+      },
+      {
+        "text": "Estos",
+        "start": 8.056,
+        "end": 8.328
+      },
+      {
+        "text": "están",
+        "start": 8.382,
+        "end": 8.654
+      },
+      {
+        "text": "en",
+        "start": 8.708,
+        "end": 8.816
+      },
+      {
+        "text": "Uaxactún,",
+        "start": 8.871,
+        "end": 9.343
+      },
+      {
+        "text": "Petén,",
+        "start": 9.397,
+        "end": 9.661
+      },
+      {
+        "text": "al",
+        "start": 9.715,
+        "end": 9.824
+      },
+      {
+        "text": "norte",
+        "start": 9.878,
+        "end": 10.15
+      },
+      {
+        "text": "de",
+        "start": 10.204,
+        "end": 10.313
+      },
+      {
+        "text": "Tikal.",
+        "start": 10.366,
+        "end": 10.747
+      },
+      {
+        "text": "Hoy,",
+        "start": 11.567,
+        "end": 11.859
+      },
+      {
+        "text": "en",
+        "start": 11.917,
+        "end": 12.034
+      },
+      {
+        "text": "Petén,",
+        "start": 12.092,
+        "end": 12.5
+      },
+      {
+        "text": "la",
+        "start": 12.559,
+        "end": 12.676
+      },
+      {
+        "text": "milpa",
+        "start": 12.734,
+        "end": 13.026
+      },
+      {
+        "text": "aguarda",
+        "start": 13.084,
+        "end": 13.493
+      },
+      {
+        "text": "las",
+        "start": 13.551,
+        "end": 13.726
+      },
+      {
+        "text": "primeras",
+        "start": 13.785,
+        "end": 14.251
+      },
+      {
+        "text": "lluvias.",
+        "start": 14.309,
+        "end": 14.835
+      },
+      {
+        "text": "Un",
+        "start": 15.371,
+        "end": 15.479
+      },
+      {
+        "text": "año,",
+        "start": 15.533,
+        "end": 15.803
+      },
+      {
+        "text": "el",
+        "start": 15.858,
+        "end": 15.966
+      },
+      {
+        "text": "pronóstico",
+        "start": 16.019,
+        "end": 16.559
+      },
+      {
+        "text": "oficial",
+        "start": 16.614,
+        "end": 16.992
+      },
+      {
+        "text": "las",
+        "start": 17.046,
+        "end": 17.209
+      },
+      {
+        "text": "puso",
+        "start": 17.262,
+        "end": 17.479
+      },
+      {
+        "text": "del",
+        "start": 17.532,
+        "end": 17.694
+      },
+      {
+        "text": "25",
+        "start": 17.749,
+        "end": 18.343
+      },
+      {
+        "text": "de",
+        "start": 18.397,
+        "end": 18.505
+      },
+      {
+        "text": "mayo",
+        "start": 18.559,
+        "end": 18.775
+      },
+      {
+        "text": "al",
+        "start": 18.829,
+        "end": 18.937
+      },
+      {
+        "text": "5",
+        "start": 18.991,
+        "end": 19.261
+      },
+      {
+        "text": "de",
+        "start": 19.315,
+        "end": 19.423
+      },
+      {
+        "text": "junio.",
+        "start": 19.478,
+        "end": 19.856
+      },
+      {
+        "text": "Quien",
+        "start": 20.395,
+        "end": 20.684
+      },
+      {
+        "text": "no",
+        "start": 20.742,
+        "end": 20.858
+      },
+      {
+        "text": "ve",
+        "start": 20.916,
+        "end": 21.032
+      },
+      {
+        "text": "señales",
+        "start": 21.089,
+        "end": 21.495
+      },
+      {
+        "text": "de",
+        "start": 21.553,
+        "end": 21.669
+      },
+      {
+        "text": "invierno,",
+        "start": 21.727,
+        "end": 22.306
+      },
+      {
+        "text": "no",
+        "start": 22.523,
+        "end": 22.631
+      },
+      {
+        "text": "siembra.",
+        "start": 22.685,
+        "end": 23.17
+      },
+      {
+        "text": "Lo",
+        "start": 23.967,
+        "end": 24.072
+      },
+      {
+        "text": "firme",
+        "start": 24.125,
+        "end": 24.389
+      },
+      {
+        "text": "de",
+        "start": 24.441,
+        "end": 24.547
+      },
+      {
+        "text": "los",
+        "start": 24.599,
+        "end": 24.758
+      },
+      {
+        "text": "mayas",
+        "start": 24.81,
+        "end": 25.074
+      },
+      {
+        "text": "es",
+        "start": 25.127,
+        "end": 25.232
+      },
+      {
+        "text": "su",
+        "start": 25.285,
+        "end": 25.391
+      },
+      {
+        "text": "cuenta:",
+        "start": 25.444,
+        "end": 25.866
+      },
+      {
+        "text": "un",
+        "start": 26.292,
+        "end": 26.411
+      },
+      {
+        "text": "año",
+        "start": 26.47,
+        "end": 26.649
+      },
+      {
+        "text": "de",
+        "start": 26.709,
+        "end": 26.829
+      },
+      {
+        "text": "365",
+        "start": 26.888,
+        "end": 28.497
+      },
+      {
+        "text": "días,",
+        "start": 28.557,
+        "end": 28.914
+      },
+      {
+        "text": "en",
+        "start": 29.121,
+        "end": 29.232
+      },
+      {
+        "text": "18",
+        "start": 29.288,
+        "end": 29.786
+      },
+      {
+        "text": "meses",
+        "start": 29.841,
+        "end": 30.119
+      },
+      {
+        "text": "de",
+        "start": 30.174,
+        "end": 30.285
+      },
+      {
+        "text": "20,",
+        "start": 30.34,
+        "end": 30.783
+      },
+      {
+        "text": "más",
+        "start": 31.098,
+        "end": 31.281
+      },
+      {
+        "text": "5.",
+        "start": 31.342,
+        "end": 31.771
+      },
+      {
+        "text": "Que",
+        "start": 32.625,
+        "end": 32.795
+      },
+      {
+        "text": "esa",
+        "start": 32.851,
+        "end": 33.021
+      },
+      {
+        "text": "cuenta",
+        "start": 33.078,
+        "end": 33.417
+      },
+      {
+        "text": "y",
+        "start": 33.475,
+        "end": 33.531
+      },
+      {
+        "text": "esos",
+        "start": 33.587,
+        "end": 33.814
+      },
+      {
+        "text": "templos",
+        "start": 33.871,
+        "end": 34.267
+      },
+      {
+        "text": "marcaran",
+        "start": 34.324,
+        "end": 34.776
+      },
+      {
+        "text": "las",
+        "start": 34.833,
+        "end": 35.003
+      },
+      {
+        "text": "fechas",
+        "start": 35.059,
+        "end": 35.399
+      },
+      {
+        "text": "del",
+        "start": 35.455,
+        "end": 35.625
+      },
+      {
+        "text": "campo",
+        "start": 35.683,
+        "end": 35.882
+      },
+      {
+        "text": "es",
+        "start": 35.938,
+        "end": 36.052
+      },
+      {
+        "text": "solo",
+        "start": 36.108,
+        "end": 36.335
+      },
+      {
+        "text": "una",
+        "start": 36.392,
+        "end": 36.561
+      },
+      {
+        "text": "hipótesis:",
+        "start": 36.618,
+        "end": 37.241
+      },
+      {
+        "text": "la",
+        "start": 37.669,
+        "end": 37.781
+      },
+      {
+        "text": "de",
+        "start": 37.837,
+        "end": 37.949
+      },
+      {
+        "text": "Ricketson",
+        "start": 38.005,
+        "end": 38.508
+      },
+      {
+        "text": "en",
+        "start": 38.564,
+        "end": 38.675
+      },
+      {
+        "text": "1928",
+        "start": 38.732,
+        "end": 40.185
+      },
+      {
+        "text": "y,",
+        "start": 40.241,
+        "end": 40.409
+      },
+      {
+        "text": "después,",
+        "start": 40.768,
+        "end": 41.377
+      },
+      {
+        "text": "la",
+        "start": 41.445,
+        "end": 41.581
+      },
+      {
+        "text": "de",
+        "start": 41.648,
+        "end": 41.784
+      },
+      {
+        "text": "Aveni,",
+        "start": 41.852,
+        "end": 42.326
+      },
+      {
+        "text": "Dowd",
+        "start": 42.394,
+        "end": 42.665
+      },
+      {
+        "text": "y",
+        "start": 42.733,
+        "end": 42.8
+      },
+      {
+        "text": "Vining.",
+        "start": 42.868,
+        "end": 43.41
+      },
+      {
+        "text": "Frans",
+        "start": 44.433,
+        "end": 44.739
+      },
+      {
+        "text": "Blom",
+        "start": 44.8,
+        "end": 45.044
+      },
+      {
+        "text": "levantó",
+        "start": 45.105,
+        "end": 45.532
+      },
+      {
+        "text": "el",
+        "start": 45.593,
+        "end": 45.715
+      },
+      {
+        "text": "plano",
+        "start": 45.776,
+        "end": 46.081
+      },
+      {
+        "text": "del",
+        "start": 46.142,
+        "end": 46.326
+      },
+      {
+        "text": "Grupo",
+        "start": 46.387,
+        "end": 46.692
+      },
+      {
+        "text": "E",
+        "start": 46.753,
+        "end": 46.814
+      },
+      {
+        "text": "en",
+        "start": 46.875,
+        "end": 46.998
+      },
+      {
+        "text": "1924:",
+        "start": 47.059,
+        "end": 48.891
+      },
+      {
+        "text": "la",
+        "start": 49.365,
+        "end": 49.463
+      },
+      {
+        "text": "pirámide",
+        "start": 49.511,
+        "end": 49.902
+      },
+      {
+        "text": "al",
+        "start": 49.951,
+        "end": 50.049
+      },
+      {
+        "text": "poniente",
+        "start": 50.098,
+        "end": 50.489
+      },
+      {
+        "text": "y,",
+        "start": 50.537,
+        "end": 50.684
+      },
+      {
+        "text": "enfrente,",
+        "start": 50.987,
+        "end": 51.611
+      },
+      {
+        "text": "la",
+        "start": 51.876,
+        "end": 51.983
+      },
+      {
+        "text": "plataforma.",
+        "start": 52.037,
+        "end": 52.681
+      },
+      {
+        "text": "Él,",
+        "start": 53.429,
+        "end": 53.686
+      },
+      {
+        "text": "y",
+        "start": 53.75,
+        "end": 53.814
+      },
+      {
+        "text": "después",
+        "start": 53.878,
+        "end": 54.327
+      },
+      {
+        "text": "Ricketson,",
+        "start": 54.39,
+        "end": 55.095
+      },
+      {
+        "text": "lo",
+        "start": 55.159,
+        "end": 55.287
+      },
+      {
+        "text": "leyeron",
+        "start": 55.351,
+        "end": 55.799
+      },
+      {
+        "text": "así:",
+        "start": 55.863,
+        "end": 56.184
+      },
+      {
+        "text": "desde",
+        "start": 56.948,
+        "end": 57.223
+      },
+      {
+        "text": "la",
+        "start": 57.279,
+        "end": 57.389
+      },
+      {
+        "text": "pirámide,",
+        "start": 57.445,
+        "end": 57.997
+      },
+      {
+        "text": "el",
+        "start": 58.052,
+        "end": 58.163
+      },
+      {
+        "text": "sol",
+        "start": 58.218,
+        "end": 58.384
+      },
+      {
+        "text": "de",
+        "start": 58.439,
+        "end": 58.549
+      },
+      {
+        "text": "junio",
+        "start": 58.605,
+        "end": 58.881
+      },
+      {
+        "text": "salía",
+        "start": 58.936,
+        "end": 59.212
+      },
+      {
+        "text": "hacia",
+        "start": 59.268,
+        "end": 59.544
+      },
+      {
+        "text": "el",
+        "start": 59.599,
+        "end": 59.709
+      },
+      {
+        "text": "templo",
+        "start": 59.765,
+        "end": 60.096
+      },
+      {
+        "text": "del",
+        "start": 60.151,
+        "end": 60.317
+      },
+      {
+        "text": "norte;",
+        "start": 60.372,
+        "end": 60.759
+      },
+      {
+        "text": "el",
+        "start": 61.253,
+        "end": 61.35
+      },
+      {
+        "text": "de",
+        "start": 61.399,
+        "end": 61.497
+      },
+      {
+        "text": "diciembre,",
+        "start": 61.545,
+        "end": 62.08
+      },
+      {
+        "text": "hacia",
+        "start": 62.129,
+        "end": 62.372
+      },
+      {
+        "text": "el",
+        "start": 62.421,
+        "end": 62.519
+      },
+      {
+        "text": "del",
+        "start": 62.567,
+        "end": 62.713
+      },
+      {
+        "text": "sur;",
+        "start": 62.761,
+        "end": 63.005
+      },
+      {
+        "text": "y",
+        "start": 63.289,
+        "end": 63.339
+      },
+      {
+        "text": "en",
+        "start": 63.389,
+        "end": 63.49
+      },
+      {
+        "text": "los",
+        "start": 63.541,
+        "end": 63.692
+      },
+      {
+        "text": "equinoccios,",
+        "start": 63.743,
+        "end": 64.399
+      },
+      {
+        "text": "detrás",
+        "start": 64.449,
+        "end": 64.752
+      },
+      {
+        "text": "del",
+        "start": 64.802,
+        "end": 64.954
+      },
+      {
+        "text": "central.",
+        "start": 65.004,
+        "end": 65.459
+      },
+      {
+        "text": "Pero",
+        "start": 67.472,
+        "end": 67.619
+      },
+      {
+        "text": "Aveni",
+        "start": 67.656,
+        "end": 67.839
+      },
+      {
+        "text": "y",
+        "start": 67.877,
+        "end": 67.913
+      },
+      {
+        "text": "Kováč",
+        "start": 67.949,
+        "end": 68.134
+      },
+      {
+        "text": "dudan",
+        "start": 68.17,
+        "end": 68.354
+      },
+      {
+        "text": "de",
+        "start": 68.391,
+        "end": 68.464
+      },
+      {
+        "text": "que",
+        "start": 68.501,
+        "end": 68.611
+      },
+      {
+        "text": "fuera",
+        "start": 68.649,
+        "end": 68.832
+      },
+      {
+        "text": "un",
+        "start": 68.869,
+        "end": 68.942
+      },
+      {
+        "text": "observatorio",
+        "start": 68.979,
+        "end": 69.42
+      },
+      {
+        "text": "preciso,",
+        "start": 69.457,
+        "end": 69.788
+      },
+      {
+        "text": "sobre",
+        "start": 70.145,
+        "end": 70.411
+      },
+      {
+        "text": "todo",
+        "start": 70.465,
+        "end": 70.678
+      },
+      {
+        "text": "en",
+        "start": 70.731,
+        "end": 70.838
+      },
+      {
+        "text": "el",
+        "start": 70.891,
+        "end": 70.998
+      },
+      {
+        "text": "equinoccio.",
+        "start": 71.05,
+        "end": 71.69
+      },
+      {
+        "text": "Y",
+        "start": 73.891,
+        "end": 73.935
+      },
+      {
+        "text": "para",
+        "start": 73.979,
+        "end": 74.155
+      },
+      {
+        "text": "Susan",
+        "start": 74.199,
+        "end": 74.42
+      },
+      {
+        "text": "Milbrath",
+        "start": 74.465,
+        "end": 74.817
+      },
+      {
+        "text": "funcionó",
+        "start": 74.862,
+        "end": 75.088
+      },
+      {
+        "text": "antes,",
+        "start": 75.132,
+        "end": 75.441
+      },
+      {
+        "text": "en",
+        "start": 75.485,
+        "end": 75.574
+      },
+      {
+        "text": "el",
+        "start": 75.617,
+        "end": 75.705
+      },
+      {
+        "text": "Preclásico",
+        "start": 75.75,
+        "end": 76.191
+      },
+      {
+        "text": "Tardío:",
+        "start": 76.235,
+        "end": 76.588
+      },
+      {
+        "text": "los",
+        "start": 77.027,
+        "end": 77.175
+      },
+      {
+        "text": "templos",
+        "start": 77.225,
+        "end": 77.57
+      },
+      {
+        "text": "que",
+        "start": 77.619,
+        "end": 77.767
+      },
+      {
+        "text": "se",
+        "start": 77.816,
+        "end": 77.915
+      },
+      {
+        "text": "añadieron",
+        "start": 77.965,
+        "end": 78.408
+      },
+      {
+        "text": "después",
+        "start": 78.457,
+        "end": 78.803
+      },
+      {
+        "text": "taparon",
+        "start": 78.853,
+        "end": 79.197
+      },
+      {
+        "text": "la",
+        "start": 79.247,
+        "end": 79.345
+      },
+      {
+        "text": "línea",
+        "start": 79.395,
+        "end": 79.642
+      },
+      {
+        "text": "del",
+        "start": 79.691,
+        "end": 79.839
+      },
+      {
+        "text": "sol.",
+        "start": 79.888,
+        "end": 80.135
+      },
+      {
+        "text": "En",
+        "start": 80.803,
+        "end": 80.937
+      },
+      {
+        "text": "los",
+        "start": 81.004,
+        "end": 81.205
+      },
+      {
+        "text": "solsticios",
+        "start": 81.272,
+        "end": 81.942
+      },
+      {
+        "text": "el",
+        "start": 82.009,
+        "end": 82.143
+      },
+      {
+        "text": "sol",
+        "start": 82.21,
+        "end": 82.411
+      },
+      {
+        "text": "llega",
+        "start": 82.478,
+        "end": 82.813
+      },
+      {
+        "text": "a",
+        "start": 82.88,
+        "end": 82.947
+      },
+      {
+        "text": "su",
+        "start": 83.014,
+        "end": 83.149
+      },
+      {
+        "text": "punto",
+        "start": 83.215,
+        "end": 83.55
+      },
+      {
+        "text": "más",
+        "start": 83.617,
+        "end": 83.819
+      },
+      {
+        "text": "al",
+        "start": 83.885,
+        "end": 84.019
+      },
+      {
+        "text": "norte",
+        "start": 84.252,
+        "end": 84.533
+      },
+      {
+        "text": "o",
+        "start": 84.589,
+        "end": 84.645
+      },
+      {
+        "text": "más",
+        "start": 84.701,
+        "end": 84.869
+      },
+      {
+        "text": "al",
+        "start": 84.925,
+        "end": 85.038
+      },
+      {
+        "text": "sur",
+        "start": 85.093,
+        "end": 85.261
+      },
+      {
+        "text": "del",
+        "start": 85.318,
+        "end": 85.486
+      },
+      {
+        "text": "horizonte",
+        "start": 85.542,
+        "end": 86.047
+      },
+      {
+        "text": "y",
+        "start": 86.102,
+        "end": 86.159
+      },
+      {
+        "text": "parece",
+        "start": 86.215,
+        "end": 86.551
+      },
+      {
+        "text": "hacer",
+        "start": 86.607,
+        "end": 86.888
+      },
+      {
+        "text": "una",
+        "start": 86.944,
+        "end": 87.112
+      },
+      {
+        "text": "pausa",
+        "start": 87.168,
+        "end": 87.449
+      },
+      {
+        "text": "antes",
+        "start": 87.504,
+        "end": 87.785
+      },
+      {
+        "text": "de",
+        "start": 87.84,
+        "end": 87.953
+      },
+      {
+        "text": "volver.",
+        "start": 88.009,
+        "end": 88.458
+      },
+      {
+        "text": "El",
+        "start": 89.73,
+        "end": 89.849
+      },
+      {
+        "text": "sol",
+        "start": 89.909,
+        "end": 90.086
+      },
+      {
+        "text": "sale",
+        "start": 90.145,
+        "end": 90.382
+      },
+      {
+        "text": "por",
+        "start": 90.441,
+        "end": 90.619
+      },
+      {
+        "text": "el",
+        "start": 90.679,
+        "end": 90.797
+      },
+      {
+        "text": "mismo",
+        "start": 90.856,
+        "end": 91.152
+      },
+      {
+        "text": "horizonte;",
+        "start": 91.211,
+        "end": 91.863
+      },
+      {
+        "text": "hoy,",
+        "start": 92.194,
+        "end": 92.395
+      },
+      {
+        "text": "la",
+        "start": 92.451,
+        "end": 92.562
+      },
+      {
+        "text": "siembra",
+        "start": 92.619,
+        "end": 93.009
+      },
+      {
+        "text": "la",
+        "start": 93.065,
+        "end": 93.176
+      },
+      {
+        "text": "decide",
+        "start": 93.232,
+        "end": 93.567
+      },
+      {
+        "text": "la",
+        "start": 93.622,
+        "end": 93.734
+      },
+      {
+        "text": "lluvia.",
+        "start": 93.789,
+        "end": 94.236
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        23.9667,
+        72.8
+      ]
+    },
+    "seguir": {
+      "t": 48.6333,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Lugares: © OpenStreetMap · Límites: geoBoundaries (CC BY 3.0 IGO)",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · reconstrucción, no a escala",
+    "cierre": {
+      "t": 90.7667,
+      "frase": "El sol sale por el mismo horizonte; hoy, la siembra la decide la lluvia.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-15",
+  "oficio": 5,
+  "mundos": {
+    "grupoe": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "tamano_m": 1600,
+      "semilla": 17,
+      "estilo": "dia",
+      "hora": "amanecer",
+      "sonido": "amb-selva",
+      "piezas": [
+        {
+          "id": "grupoe",
+          "tipo": "grupoe",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "selva": true,
+          "densidad_selva": 0.9,
+          "epoca": "clasico",
+          "templos": 1,
+          "semilla": 1,
+          "desgaste": 0.7
+        },
+        {
+          "id": "ceiba",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "grupoe.esquina-sur"
+        },
+        {
+          "id": "guaca",
+          "tipo": "actor",
+          "objeto": "guacamaya",
+          "lugar": "grupoe.esquina-norte",
+          "pose": "volar",
+          "lev_m": 16
+        },
+        {
+          "id": "montes",
+          "tipo": "selvaruinas",
+          "lugar": [
+            -520,
+            -640
+          ],
+          "rumbo": 20,
+          "tamano_m": 500,
+          "estado": "cubierta",
+          "calzada": false,
+          "aguada": false,
+          "viviendas": 0,
+          "semilla": 3
+        },
+        {
+          "id": "pavo-g",
+          "tipo": "actor",
+          "objeto": "pavo_ocelado",
+          "lugar": "grupoe.esquina-sur",
+          "pose": "comer"
+        },
+        {
+          "id": "arbol-g1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -10,
+            78
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-g2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -10,
+            -78
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-g3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -90,
+            62
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "arbol-g4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -90,
+            -62
+          ],
+          "tamano": 1.6
+        }
+      ],
+      "notas": "Grupo E genérico (pieza grupoe) al amanecer; nombres genéricos y aviso «Esquema».",
+      "hora_razon": "Lo que se cuenta pasa al salir el sol: la lectura clásica es dónde asoma el sol visto desde la pirámide del poniente (astronomia-h33, astronomia-h04).",
+      "escena": {
+        "que_pasa": "Amanece sobre una plaza maya de Petén: el sol asoma en el horizonte del oriente detrás de la plataforma de tres templos, vista desde la pirámide del poniente.",
+        "quien": "nadie",
+        "con_que": "la pirámide del poniente con su escalinata, la plaza, la plataforma alargada de norte a sur con tres templos, la selva baja alrededor",
+        "se_mueve": "el disco del sol que asoma, recorre el horizonte y sube; su luz rasante alarga las sombras de los templos; guacamayas que vuelan sobre el dosel; el pavo ocelado en la orilla del claro; copas que se mecen",
+        "sostiene": [
+          {
+            "que": "pirámide al poniente y plataforma al oriente con tres templos (norte, central, sur)",
+            "hecho": "astronomia-h31"
+          },
+          {
+            "que": "el arreglo tipo Grupo E",
+            "hecho": "lugar-h07"
+          },
+          {
+            "que": "sitio arqueológico en Petén",
+            "hecho": "lugar-h01"
+          },
+          {
+            "que": "el sol de junio hacia el templo del norte y el de diciembre hacia el del sur (lectura clásica, atribuida)",
+            "hecho": "astronomia-h33"
+          },
+          {
+            "que": "la vista de la pirámide a los tres templos mezcla épocas",
+            "hecho": "astronomia-h40"
+          },
+          {
+            "que": "pirámide radial con mascarones de estuco claro, genéricos",
+            "hecho": "visual-grupoe-h01"
+          },
+          {
+            "que": "estela lisa al pie de la escalinata del oriente",
+            "hecho": "visual-grupoe-h04"
+          },
+          {
+            "que": "guacamayas rojas sobre el dosel",
+            "hecho": "visual-grupoe-h11"
+          },
+          {
+            "que": "la selva alrededor, el pavo ocelado en la orilla y la forma de cada templo",
+            "generico": true
+          },
+          {
+            "que": "otros montículos del sitio cubiertos de selva, a lo lejos",
+            "hecho": "lugar-h16"
+          }
+        ]
+      },
+      "protagonista": "grupoe"
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "color",
+      "lugares": {
+        "uaxactun": {
+          "lon": -89.6294686,
+          "lat": 17.3912708,
+          "nombre": "Uaxactún",
+          "hecho": "lugar-h01"
+        },
+        "tikal": {
+          "lon": -89.6148911,
+          "lat": 17.1910467,
+          "nombre": "Tikal",
+          "hecho": "lugar-h02"
+        }
+      },
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT17"
+        }
+      ],
+      "protagonista": "ubicacion",
+      "notas": "Momento de mapa ≤ 8 s (C3D20): país entero (mira [-90.25, 15.25], dist_km 1000, elevacion 78) → mapear encender gt17 cuando la voz dice «Petén» → baja a ≈ 150 km de Uaxactún con su marca y la de Tikal al sur (lugar-h02: al norte de Tikal). Sin mapa_razon."
+    },
+    "horizonte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "tamano_m": 1600,
+      "semilla": 17,
+      "estilo": "plano",
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      },
+      "sonido": "ninguno",
+      "protagonista": "grupoe",
+      "piezas": [
+        {
+          "id": "grupoe",
+          "tipo": "grupoe",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "selva": true,
+          "densidad_selva": 0.5,
+          "epoca": "clasico",
+          "templos": 1,
+          "semilla": 1,
+          "contraste": 1
+        },
+        {
+          "id": "plaza-tinte",
+          "tipo": "zona",
+          "puntos": [
+            [
+              -40,
+              -35
+            ],
+            [
+              40,
+              -35
+            ],
+            [
+              40,
+              35
+            ],
+            [
+              -40,
+              35
+            ]
+          ],
+          "tono": "secundario",
+          "opacidad": 0.15,
+          "borde": false
+        },
+        {
+          "id": "arbol-h",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "grupoe.esquina-sur"
+        },
+        {
+          "id": "guaca-h",
+          "tipo": "actor",
+          "objeto": "guacamaya",
+          "lugar": "grupoe.esquina-norte",
+          "pose": "comer"
+        },
+        {
+          "id": "pavo-h",
+          "tipo": "actor",
+          "objeto": "pavo_ocelado",
+          "lugar": "grupoe.esquina-sur",
+          "pose": "comer"
+        },
+        {
+          "id": "montes-h",
+          "tipo": "selvaruinas",
+          "lugar": [
+            -520,
+            -640
+          ],
+          "rumbo": 20,
+          "tamano_m": 500,
+          "estado": "cubierta",
+          "calzada": false,
+          "aguada": false,
+          "viviendas": 0,
+          "semilla": 3
+        },
+        {
+          "id": "vista-norte",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -55,
+              0
+            ],
+            [
+              50,
+              42
+            ],
+            [
+              300,
+              142
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 3,
+          "lev_m": 2
+        },
+        {
+          "id": "vista-sur",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -55,
+              0
+            ],
+            [
+              50,
+              -42
+            ],
+            [
+              300,
+              -142
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 3,
+          "lev_m": 2
+        },
+        {
+          "id": "vista-centro",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -55,
+              0
+            ],
+            [
+              50,
+              0
+            ],
+            [
+              330,
+              0
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 3,
+          "raya_m": 8,
+          "lev_m": 2
+        }
+      ],
+      "notas": "La pieza grupoe en planta oblicua con sus tres líneas de visión (esquemáticas, sin grados): norte y sur por las esquinas, la central discontinua (atribuida y en duda). La fase templos baja y vuelve a subir con Milbrath.",
+      "escena": {
+        "que_pasa": "El mecanismo: el punto por donde sale el sol avanza por el horizonte a lo largo del año y se detiene en los extremos; desde la pirámide, tres líneas de visión a los tres templos; luego los templos crecen y tapan la línea.",
+        "quien": "nadie",
+        "con_que": "la planta del Grupo E (pirámide, plaza, plataforma con tres templos), el arco del horizonte oriental, las tres líneas de visión",
+        "se_mueve": "el sol que recorre el arco y hace pausa en sus dos extremos; las líneas que se trazan una a una; los templos que suben en la fase del Clásico",
+        "ilustrativa": "es un mecanismo en planta: no afirma ángulos medidos ni fechas exactas, solo la lectura atribuida y el recorrido del sol",
+        "sostiene": [
+          {
+            "que": "planta del Grupo E",
+            "hecho": "visual-horizonte-h01"
+          },
+          {
+            "que": "el sol sale más al norte en junio y más al sur en diciembre",
+            "hecho": "visual-horizonte-h08"
+          },
+          {
+            "que": "las tres líneas de la lectura clásica",
+            "hecho": "astronomia-h33"
+          },
+          {
+            "que": "las líneas de solsticio por las esquinas, la central por el templo del medio",
+            "hecho": "visual-horizonte-h07"
+          },
+          {
+            "que": "la línea central discontinua: la duda sobre el equinoccio",
+            "hecho": "astronomia-h12"
+          },
+          {
+            "que": "la línea parte de la cima sin figura de observador",
+            "hecho": "visual-horizonte-h05"
+          },
+          {
+            "que": "los templos añadidos en el Clásico Temprano cortan la línea",
+            "hecho": "astronomia-h21"
+          },
+          {
+            "que": "los templos son posteriores a la pirámide",
+            "hecho": "astronomia-h09"
+          }
+        ]
+      }
+    },
+    "cuenta": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "tamano_m": 1600,
+      "semilla": 5,
+      "estilo": "voxel",
+      "sonido": "ninguno",
+      "piezas": [
+        {
+          "id": "plazae",
+          "tipo": "grupoe",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "selva": true,
+          "densidad_selva": 0.9,
+          "epoca": "clasico",
+          "templos": 1,
+          "semilla": 4,
+          "desgaste": 0.6
+        },
+        {
+          "id": "anio",
+          "tipo": "cuentadias",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "columnas": 18,
+          "por_columna": 20,
+          "sueltos": 5,
+          "tamano_cubo_m": 1,
+          "llenar": 0,
+          "encender": 0,
+          "semilla": 1
+        },
+        {
+          "id": "ceiba-c",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "plazae.esquina-sur",
+          "tamano": 1.5
+        },
+        {
+          "id": "pavo-c",
+          "tipo": "actor",
+          "objeto": "pavo_ocelado",
+          "lugar": "plazae.esquina-sur",
+          "pose": "comer"
+        },
+        {
+          "id": "tapir-c",
+          "tipo": "actor",
+          "objeto": "tapir",
+          "lugar": "plazae.esquina-norte",
+          "pose": "comer"
+        }
+      ],
+      "notas": "Las cifras 365, 18, 20 y 5 van en la capa, nunca dentro del 3D. La cuenta se arma en la plaza de un Grupo E genérico (pieza grupoe): la pirámide al poniente y los tres templos detrás dicen de quién es la cuenta y son «esos templos» de la escena 5; sin pavo en la plaza (no_afirmar).",
+      "escena": {
+        "que_pasa": "Un año se cuenta en días: caen cubos que forman 18 columnas de 20 y quedan 5 aparte.",
+        "quien": "nadie",
+        "con_que": "365 cubos en la plaza de un Grupo E genérico, con la pirámide y la plataforma de tres templos alrededor",
+        "se_mueve": "los cubos caen con su peso columna por columna; las columnas de 20 se encienden de una en una cuando la voz dice «de veinte en veinte»",
+        "ilustrativa": "es la aritmética del calendario, no un lugar",
+        "sostiene": [
+          {
+            "que": "365 cubos: 18 columnas de 20 y 5 aparte",
+            "hecho": "visual-cuenta-h01"
+          },
+          {
+            "que": "los 5 días aparte como periodo propio",
+            "hecho": "visual-cuenta-h02"
+          },
+          {
+            "que": "las columnas que se encienden: la hipótesis atribuida",
+            "hecho": "visual-cuenta-h04"
+          },
+          {
+            "que": "el Grupo E alrededor (pirámide al poniente, tres templos al oriente)",
+            "hecho": "astronomia-h31"
+          },
+          {
+            "que": "el árbol, el tapir y el pavo ocelado en la orilla del claro (nunca en la plaza), y la forma de cada templo",
+            "generico": true
+          }
+        ]
+      },
+      "protagonista": "anio"
+    },
+    "siembra": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "tamano_m": 1200,
+      "semilla": 23,
+      "estilo": "dia",
+      "sonido": "amb-lluvia",
+      "piezas": [
+        {
+          "id": "milpa",
+          "tipo": "milpaselva",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "surcos": 12,
+          "personas": 4,
+          "rancho": true,
+          "selva": 0.85,
+          "personajes": true,
+          "lluvia": 0,
+          "siembra": 0,
+          "tramo_m": 9,
+          "semilla": 1
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "milpa.rancho",
+          "pose": "echado"
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "milpa.rancho",
+          "pose": "comer"
+        },
+        {
+          "id": "arbol-s",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "milpa.lindero"
+        },
+        {
+          "id": "campesina",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": "milpa.rancho",
+          "pose": "hablar"
+        },
+        {
+          "id": "campesino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "milpa.rancho",
+          "pose": "gesticular"
+        },
+        {
+          "id": "pavo-s",
+          "tipo": "actor",
+          "objeto": "pavo_ocelado",
+          "lugar": "milpa.lindero",
+          "pose": "comer"
+        },
+        {
+          "id": "guaca-s1",
+          "tipo": "actor",
+          "objeto": "guacamaya",
+          "lugar": "milpa.lindero",
+          "pose": "volar",
+          "lev_m": 14
+        }
+      ],
+      "notas": "Parcela genérica de Petén hoy; gente del catálogo, sin trajes de un pueblo concreto.",
+      "escena": {
+        "que_pasa": "Hoy, en Petén, una parcela limpia junto a la selva baja espera la lluvia; llegan las nubes y la primera lluvia, y la familia sale a sembrar maíz.",
+        "quien": "agricultores genéricos de Petén que esperan bajo el rancho y luego siembran a lo largo del surco",
+        "con_que": "la parcela, el rancho, morral de semilla, el lindero de selva baja",
+        "se_mueve": "las nubes que llegan y la lluvia que oscurece la tierra; los agricultores que salen del rancho y siembran a lo largo del surco; guacamayas que cruzan sobre el lindero y un pavo ocelado que picotea en la orilla",
+        "sostiene": [
+          {
+            "que": "primera siembra de maíz con el inicio de las lluvias",
+            "hecho": "visual-siembra-h01"
+          },
+          {
+            "que": "parcela con tocones y árboles en pie",
+            "hecho": "visual-siembra-h05"
+          },
+          {
+            "que": "rancho junto a la milpa",
+            "hecho": "visual-siembra-h07"
+          },
+          {
+            "que": "esperar la lluvia para sembrar",
+            "hecho": "visual-siembra-h08"
+          },
+          {
+            "que": "quien no ve señales de invierno no siembra",
+            "hecho": "visual-siembra-h09"
+          },
+          {
+            "que": "la previsión de lluvias de la Región Norte",
+            "hecho": "visual-siembra-h10"
+          },
+          {
+            "que": "la ropa, el gesto de sembrar, el perro y la gallina",
+            "generico": true
+          },
+          {
+            "que": "guacamayas rojas sobre el dosel de Petén",
+            "hecho": "visual-grupoe-h11"
+          },
+          {
+            "que": "el pavo ocelado en el lindero (fauna de Petén)",
+            "generico": true
+          }
+        ]
+      },
+      "protagonista": "milpa",
+      "hora": "dia",
+      "hora_razon": "La primera lluvia y la siembra se cuentan de día: se ve la parcela, las nubes que llegan y la gente que sale a sembrar."
+    }
+  },
+  "tramos": [
+    {
+      "id": "grupoe-1",
+      "mundo": "grupoe",
+      "desde": 0.0,
+      "hasta": 4.1,
+      "camara": [
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 266,
+          "elevacion": 10,
+          "dist_m": 210,
+          "fov": 70,
+          "t": 0.0
+        },
+        {
+          "mira": "grupoe.plataforma",
+          "dist_m": 130,
+          "azimut": 268,
+          "elevacion": 11,
+          "fov": 70,
+          "t": 1.4333
+        },
+        {
+          "mira": "grupoe.plataforma",
+          "dist_m": 90,
+          "azimut": 270,
+          "elevacion": 12,
+          "fov": 70,
+          "t": 3.6667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 4.1,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "recorrer",
+          "punto": "centro",
+          "pausa_s": 0.9,
+          "vueltas": 1,
+          "rastro": true,
+          "sfx": "whoosh",
+          "horizonte": "plataforma",
+          "alto_asoma": 0.3
+        }
+      ]
+    },
+    {
+      "id": "donde-2",
+      "mundo": "donde",
+      "desde": 4.1,
+      "hasta": 11.5667,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 4.1
+        },
+        {
+          "para": true,
+          "mira": [
+            -89.9,
+            16.6
+          ],
+          "dist_km": 500,
+          "azimut": 0,
+          "elevacion": 70,
+          "t": 9.4
+        },
+        {
+          "mira": [
+            -89.62,
+            17.05
+          ],
+          "dist_km": 220,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 10.7333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt17"
+          ],
+          "sfx": "tic",
+          "t": 9.4
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ubicacion.gt17",
+          "texto": "Petén",
+          "alto": 60,
+          "t": 9.1333,
+          "hasta": 11.1333
+        },
+        {
+          "lugar": "uaxactun",
+          "texto": "Uaxactún",
+          "t": 9.4667,
+          "hasta": 11.5667
+        },
+        {
+          "lugar": "tikal",
+          "texto": "Tikal",
+          "t": 9.4667,
+          "hasta": 11.5667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.5
+    },
+    {
+      "id": "siembra-3",
+      "mundo": "siembra",
+      "desde": 11.5667,
+      "hasta": 23.9667,
+      "camara": [
+        {
+          "mira": "milpa.rancho",
+          "azimut": -45,
+          "elevacion": 26,
+          "dist_m": 32,
+          "t": 11.5667
+        },
+        {
+          "mira": "milpa.surco",
+          "azimut": -40,
+          "elevacion": 20,
+          "dist_m": 34,
+          "t": 15.3667
+        },
+        {
+          "mira": "milpa.surco",
+          "azimut": -20,
+          "elevacion": 34,
+          "dist_m": 46,
+          "t": 23.1667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "milpa",
+          "nombre": "lluvia",
+          "de": 0,
+          "a": 1,
+          "sfx": "trueno",
+          "t": 13.5667
+        },
+        {
+          "dur": 8.6,
+          "tipo": "fase",
+          "pieza": "milpa",
+          "nombre": "siembra",
+          "de": 0,
+          "a": 1,
+          "t": 15.3667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "milpa.rancho",
+          "texto": "Una milpa de Petén, hoy",
+          "t": 11.5667,
+          "hasta": 19.1667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "milpa.surco",
+          "radio_m": 14,
+          "t": 22.2667,
+          "hasta": 23.6667
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "cuenta-4",
+      "mundo": "cuenta",
+      "desde": 23.9667,
+      "hasta": 44.4333,
+      "camara": [
+        {
+          "mira": "anio.centro",
+          "azimut": 200,
+          "elevacion": 34,
+          "dist_m": 75,
+          "t": 23.9667
+        },
+        {
+          "mira": "anio.centro",
+          "azimut": 190,
+          "elevacion": 30,
+          "dist_m": 62,
+          "t": 29.3
+        },
+        {
+          "mira": [
+            17.0,
+            0.0
+          ],
+          "azimut": 235,
+          "elevacion": 30,
+          "dist_m": 78,
+          "mira_lev_m": 5.0,
+          "t": 32.2
+        },
+        {
+          "mira": [
+            17.0,
+            0.0
+          ],
+          "azimut": 255,
+          "elevacion": 32,
+          "dist_m": 84,
+          "mira_lev_m": 5.0,
+          "t": 43.4
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 4.6,
+          "tipo": "fase",
+          "pieza": "anio",
+          "nombre": "llenar",
+          "de": 0,
+          "a": 1,
+          "sfx": "tic",
+          "t": 23.9667
+        },
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "anio",
+          "nombre": "encender",
+          "de": 0,
+          "a": 1,
+          "sfx": "foco",
+          "t": 34.3333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "anio.base",
+          "texto": "La cuenta del año",
+          "t": 24.3,
+          "hasta": 26.2667
+        },
+        {
+          "lugar": "anio.columna-9",
+          "texto": "Hipótesis",
+          "t": 35.7,
+          "hasta": 40.6
+        },
+        {
+          "lugar": "plazae.templo-central",
+          "texto": "Aveni, Dowd y Vining",
+          "sub": "la misma hipótesis",
+          "t": 40.5333,
+          "hasta": 43.1333
+        },
+        {
+          "lugar": "anio.columna-9",
+          "texto": "Aveni, Dowd y Vining",
+          "t": 41.6,
+          "hasta": 44.4333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "plazae.plataforma",
+          "radio_m": 40,
+          "t": 33.3333,
+          "hasta": 37.6333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "horizonte-5",
+      "mundo": "horizonte",
+      "desde": 44.4333,
+      "hasta": 89.5667,
+      "camara": [
+        {
+          "mira": "grupoe.plaza",
+          "azimut": 250,
+          "elevacion": 60,
+          "dist_m": 148,
+          "t": 44.4333
+        },
+        {
+          "mira": "grupoe.plaza",
+          "azimut": 260,
+          "elevacion": 26,
+          "dist_m": 210,
+          "t": 49.3667
+        },
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 265,
+          "elevacion": 24,
+          "dist_m": 210,
+          "fov": 68,
+          "t": 53.0667
+        },
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 270,
+          "elevacion": 20,
+          "dist_m": 220,
+          "fov": 68,
+          "t": 63.4
+        },
+        {
+          "mira": "grupoe.templo-central",
+          "azimut": 262,
+          "elevacion": 28,
+          "dist_m": 135,
+          "fov": 60,
+          "t": 66.4667
+        },
+        {
+          "mira": "grupoe.templo-central",
+          "azimut": 258,
+          "elevacion": 24,
+          "dist_m": 108,
+          "fov": 60,
+          "t": 70.1333
+        },
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 240,
+          "elevacion": 30,
+          "dist_m": 117,
+          "fov": 60,
+          "t": 72.8
+        },
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 250,
+          "elevacion": 24,
+          "dist_m": 108,
+          "fov": 60,
+          "t": 78.8667
+        },
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 270,
+          "elevacion": 20,
+          "dist_m": 180,
+          "fov": 70,
+          "t": 80.4667
+        },
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 270,
+          "elevacion": 16,
+          "dist_m": 260,
+          "fov": 70,
+          "t": 88.4667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "asomar",
+          "punto": "centro",
+          "sfx": "ninguno",
+          "t": 44.4333
+        },
+        {
+          "dur": 2.2,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "asomar",
+          "punto": "norte",
+          "sfx": "whoosh",
+          "t": 58.0667
+        },
+        {
+          "dur": 2,
+          "tipo": "trazar",
+          "trazo": "vista-norte",
+          "t": 58.0667
+        },
+        {
+          "dur": 2.2,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "asomar",
+          "punto": "sur",
+          "sfx": "ninguno",
+          "t": 61.2667
+        },
+        {
+          "dur": 2,
+          "tipo": "trazar",
+          "trazo": "vista-sur",
+          "t": 61.2667
+        },
+        {
+          "dur": 2.2,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "asomar",
+          "punto": "centro",
+          "sfx": "ninguno",
+          "t": 63.4
+        },
+        {
+          "dur": 2,
+          "tipo": "trazar",
+          "trazo": "vista-centro",
+          "t": 63.4
+        },
+        {
+          "dur": 2.5,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "subir",
+          "punto": "centro",
+          "sfx": "foco",
+          "t": 67.4667
+        },
+        {
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "grupoe",
+          "nombre": "templos",
+          "de": 1,
+          "a": 0,
+          "sfx": "whoosh",
+          "t": 74.8667
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "grupoe",
+          "nombre": "templos",
+          "de": 0,
+          "a": 1,
+          "sfx": "impacto",
+          "t": 77.0333
+        },
+        {
+          "dur": 8,
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "recorrer",
+          "punto": "centro",
+          "pausa_s": 1.2,
+          "rastro": true,
+          "sfx": "whoosh",
+          "t": 80.8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "grupoe.plaza",
+          "texto": "Plano del Grupo E",
+          "sub": "esquema",
+          "t": 44.4333,
+          "hasta": 49.3
+        },
+        {
+          "lugar": "grupoe.cima",
+          "texto": "Lectura de Blom y Ricketson",
+          "sub": "atribuida",
+          "t": 54.9,
+          "hasta": 59.2667
+        },
+        {
+          "lugar": "grupoe.templo-norte",
+          "texto": "Templo norte · junio",
+          "hacia": "arriba-izq",
+          "alto": 110,
+          "t": 57.8,
+          "hasta": 62.4667
+        },
+        {
+          "lugar": "grupoe.templo-sur",
+          "texto": "Templo sur · diciembre",
+          "hacia": "arriba-der",
+          "alto": 190,
+          "t": 61.0,
+          "hasta": 64.8
+        },
+        {
+          "lugar": "grupoe.templo-central",
+          "texto": "Central · equinoccios",
+          "alto": 270,
+          "t": 63.1333,
+          "hasta": 66.4667
+        },
+        {
+          "lugar": "grupoe.templo-central",
+          "texto": "¿Equinoccio?",
+          "sub": "La duda de Aveni y Kováč",
+          "t": 68.6333,
+          "hasta": 72.8
+        },
+        {
+          "lugar": "grupoe.plataforma",
+          "texto": "Preclásico Tardío",
+          "sub": "según Milbrath",
+          "alto": 100,
+          "t": 75.2333,
+          "hasta": 79.2
+        },
+        {
+          "lugar": "grupoe.templo-central",
+          "texto": "Clásico Temprano",
+          "sub": "templos añadidos",
+          "alto": 230,
+          "t": 78.6,
+          "hasta": 80.4667
+        },
+        {
+          "lugar": "grupoe.templo-norte",
+          "texto": "Más al norte",
+          "hacia": "arriba-izq",
+          "alto": 120,
+          "t": 83.3667,
+          "hasta": 89.5667
+        },
+        {
+          "lugar": "grupoe.templo-sur",
+          "texto": "Más al sur",
+          "hacia": "arriba-der",
+          "alto": 200,
+          "t": 84.4667,
+          "hasta": 89.5667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "cada_s": 0.9,
+          "de": [
+            {
+              "en": "grupoe.piramide",
+              "texto": "Pirámide",
+              "hacia": "arriba-izq"
+            },
+            {
+              "en": "grupoe.plataforma",
+              "texto": "Plataforma",
+              "hacia": "arriba-der"
+            }
+          ],
+          "t": 49.1,
+          "hasta": 53.0667
+        },
+        {
+          "tipo": "flecha",
+          "de": "grupoe.cima",
+          "a": "grupoe.plataforma",
+          "texto": "Enfrente",
+          "t": 50.7333,
+          "hasta": 53.0667
+        },
+        {
+          "tipo": "foco",
+          "sobre": "grupoe.templo-central",
+          "radio_m": 30,
+          "late_s": 1.2,
+          "t": 67.9333,
+          "hasta": 72.1
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "grupoe-6",
+      "mundo": "grupoe",
+      "desde": 89.5667,
+      "hasta": 97.2667,
+      "camara": [
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 270,
+          "elevacion": 12,
+          "dist_m": 90,
+          "fov": 70,
+          "t": 89.5667
+        },
+        {
+          "mira": "grupoe.plataforma",
+          "azimut": 266,
+          "elevacion": 10,
+          "dist_m": 210,
+          "fov": 70,
+          "t": 94.2333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "salidasol",
+          "pieza": "grupoe",
+          "accion": "subir",
+          "punto": "centro",
+          "dur": 5,
+          "sfx": "ninguno",
+          "t": 89.5667
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    }
+  ]
+}

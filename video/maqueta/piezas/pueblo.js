@@ -5,6 +5,8 @@
 // persona se dibuja solo en la de su tono (en las demás, escala 0).
 (function (MAQ) {
   const TONOS = ["acento", "crema", "gris", "tenue"];
+  // con `personajes: true`: la ropa urbana genérica de la biblioteca (vecino y vecina dos veces: la mayoría adultos)
+  const TIPOS_PJ = ["vecino_urbano", "vecina_urbana", "joven_urbano", "vecina_urbana", "vecino_urbano"];
   // la cubierta que el pueblo le pone a cada casa (adjuntos de la flota, en METROS y en los ejes del objeto casa: x adelante,
   // y arriba, z a su derecha; la casa es de 8 × 7 m con la teja de 7.6 × 8.6 m entre 3.0 y 5.4 m). Todo con `tinte`: el
   // color es el factor sobre el tono de la instancia (1 = el tono; menos, más oscuro).
@@ -63,12 +65,26 @@
           malla.poner(acc, malla.material({ juntas: Math.max(1, s), textura: 0.5 }), 1);
         }
         const fl = {}, casas = p.objeto === "casa";
+        // C3D22 (2026-12-13): con `personajes: true` (y personas) la gente es de la biblioteca design/personajes/: vecinos
+        // de ropa urbana genérica (vecino_urbano, vecina_urbana, joven_urbano; rostro mínimo de la paleta), ninguno con
+        // traje de pueblo ni oficio. El tipo de cada persona sale de un azar fijo por índice (el mismo en las cuatro flotas
+        // de tono: cambia de camisa, no de persona); la camisa es el tinte de la instancia: en el acento y en crema, el
+        // tono tal cual; en gris y tenue, el tono con un poco del color propio de esa persona (ropa variada que sigue
+        // leyéndose «sin marcar»). Sin él (defecto false), los muñecos de siempre: los episodios entregados no cambian.
+        const PJ = p.personajes === true && !casas && !!MAQ.GENTE;
+        const MEZCLA = { gris: 0.3, tenue: 0.16 };
+        const tipoPJ = (j) => TIPOS_PJ[Math.floor(ctx.hash(j, 17 + np) * TIPOS_PJ.length) % TIPOS_PJ.length];
+        const colorPJ = (tn) => (j, vs) => (MEZCLA[tn] && vs && vs.length ? col[tn].clone().lerp(vs[Math.floor(ctx.hash(j, 23 + np) * vs.length) % vs.length], MEZCLA[tn]) : col[tn]);
         // con casas el tono pinta la casa entera, no solo las paredes (desde la cámara de la saga, 150–320 m, lo que se ve
         // es el techo: con la teja fija eran cien techos iguales). Se le pone encima a la casa un techo propio con `tinte`
         // (un poco más ancho y alto que su teja, así la cubre sin parpadear), su cumbrera, los aleros y la puerta, más
         // oscuros en el mismo tono para que se lea como casa y no como bloque.
         const adjuntos = casas ? cubierta(ctx) : undefined;
-        for (const tn of TONOS) fl[tn] = ctx.flota(p.objeto, C, { tamano: 1, orden: 6, semilla: np * 101 + 7, color: () => col[tn], luces: false, adjuntos });
+        // `vida` (2026-12-13): la pose de cada persona la decide el pueblo en cada cuadro (POSE[i], calculado de t en `en`)
+        const VIDA = p.vida === true && !casas, POSE = VIDA ? new Array(C).fill(null) : null;
+        const poseDe = VIDA ? (i) => POSE[i] : undefined;
+        for (const tn of TONOS) fl[tn] = PJ ? MAQ.GENTE.flota(ctx, tipoPJ, C, { tamano: 1, orden: 6, semilla: np * 101 + 7, color: colorPJ(tn), luces: false, pose: poseDe })
+          : ctx.flota(p.objeto, C, { tamano: 1, orden: 6, semilla: np * 101 + 7, color: () => col[tn], luces: false, adjuntos, pose: poseDe });
         // los montones de `filas`: diez columnas de monedas (una caja cada una) detrás de cada fila, de altura 1 escalada
         const evs = (ctx.M.eventos || []).filter((e) => e && e.tipo === "gente" && e.pieza === p.id);
         let montones = null;
@@ -95,7 +111,7 @@
         }
         // el orden fijo en que se eligen las personas (un azar fijo por persona: las marcadas quedan regadas por el pueblo)
         const perm = Array.from({ length: N }, (_, i) => i).sort((a, b) => ctx.hash(a, 3 + np) - ctx.hash(b, 3 + np));
-        const L = { p, s, N, C, x0, y0, ancho, fondo, base, fl, evs, perm, montones, casas, aro };
+        const L = { p, s, N, C, x0, y0, ancho, fondo, base, fl, evs, perm, montones, casas, aro, PJ, np, VIDA, POSE };
         // m456: adjunto(i, partes, op) cuelga partes de la casa (o la persona) i con flota.adjunto: van con ella (su lugar, su
         // escala, su salto) y el núcleo les pone su sombra de contacto. Una por tono (la casa i vive en la flota de su tono).
         const adjunto = (i, partes, o) => { const hs = TONOS.map((tn) => fl[tn].adjunto(i, partes, o)); return { poner: (...a) => { for (const h of hs) h.poner(...a); } }; };
@@ -129,7 +145,21 @@
             if (barrio !== undefined && uj > 0.3) { q.barrio = barrio; q.reparto = barrio == null ? null : kRep; }
             if (k !== undefined) q.k += (k - q.k) * uj;
           };
-          if (e.accion === "marcar") {
+          if (e.accion === "marcar" && p.separar) {
+            // `separar` (usuario, 2026-12-13: «separemos los grupos en lugar de pintarlos de color: es difícil entender la
+            // diferencia o la magnitud solo con el cambio de color»): los marcados caminan a su propio bloque a la izquierda
+            // y los demás al suyo a la derecha, con una calle en medio. Los bloques tienen las mismas filas del pueblo, así
+            // que el ANCHO de cada uno es su cantidad (66 contra 34 = 7 columnas contra 4). Con `dentro`, los nuevos
+            // marcados forman un bloque aparte a la izquierda de los demás marcados (calle más angosta). La misma cuenta que
+            // scripts/maqueta_tipos/pueblo.py (`bloques`).
+            const cand = perm.filter((i) => P[i].k > 0.5 && (e.dentro ? P[i].marca === 1 : P[i].marca === 0)).slice(0, e.cuantos);
+            const esCand = new Set(cand), m2 = e.dentro ? 2 : 1;
+            const dest = MAQ.PIEZAS.pueblo.bloques(L, presentes, (i) => (esCand.has(i) ? m2 : P[i].marca));
+            presentes.forEach((i) => { const d = dest[i], j = d.j;
+              ir(i, d.x, d.y, esCand.has(i) ? e.tono : null, j % 20, 20);
+              if (esCand.has(i) && !L.casas) { const dd = 0.45 * (j % 20) / 19; P[i].lleg = e.t + Math.max(0.05, e.dur) * (dd + 0.55); }
+              if (u >= 1 && esCand.has(i)) P[i].marca = m2; });
+          } else if (e.accion === "marcar") {
             const cand = perm.filter((i) => P[i].k > 0.5 && (e.dentro ? P[i].marca === 1 : P[i].marca === 0)).slice(0, e.cuantos);
             // el paso al frente: avanzan (media fila, o `paso`) con un salto corto, para que se lea como un paso y no como gente
             // regada entre las filas (crítica del primer video, 2026-11-20)
@@ -138,6 +168,8 @@
             cand.forEach((i, j) => { const paso = e.paso != null ? e.paso : (L.casas ? 0 : (e.dentro ? 0.35 * s : 0.5 * s)); ir(i, P[i].x, P[i].y - paso, e.tono, j, cand.length);
               const d = cand.length > 1 ? 0.45 * j / (cand.length - 1) : 0, uj = clamp((u - d) / 0.55);
               P[i].hop = !L.casas && uj > 0 && uj < 1 ? Math.sin(Math.PI * uj) * 0.45 : 0;
+              // `lleg` (2026-12-13): el segundo en que termina su paso (lo usa `vida` para el ademán al llegar)
+              if (!L.casas && paso !== 0) P[i].lleg = e.t + Math.max(0.05, e.dur) * (d + 0.55);
               if (u >= 1) P[i].marca = e.dentro ? 2 : 1; });
           } else if (e.accion === "repartir" || e.accion === "ordenar") {
             // destinos: repartir = barrios (bloques lado a lado con una calle entre ellos); ordenar = filas centradas, de
@@ -193,16 +225,79 @@
         return { P, alto, tu };
       }
     },
+    // `separar`: el lugar de cada presente en los bloques (función pura de quién está y de su marca nueva). Grupos de
+    // izquierda a derecha: los de marca 2 (`dentro`), los de marca 1, y tras la calle los sin marca. Cada bloque llena
+    // columnas de `filas` de frente a fondo; dentro de su grupo cada uno va en el orden de su lugar de partida (columna,
+    // luego fila), así nadie cruza el pueblo entero. → {i: {x, y, j (su turno en el bloque)}}
+    bloques(L, presentes, marca) {
+      const { p, s } = L, R = p.filas, CALLE = { 2: 1.0, 1: 2.5 };
+      const clave = (i) => (i % p.cols) * 100000 + Math.floor(i / p.cols);
+      const grupos = [2, 1, 0].map((m) => presentes.filter((i) => marca(i) === m).sort((a, b) => clave(a) - clave(b))).filter((g) => g.length);
+      const ncol = grupos.map((g) => Math.ceil(g.length / R));
+      const marcas = grupos.map((g) => marca(g[0]));
+      let total = 0;
+      grupos.forEach((g, k) => { total += (ncol[k] - 1) * s; if (k) total += (1 + (marcas[k] === 0 ? CALLE[1] : CALLE[2])) * s; });
+      let x = p.x - total / 2;
+      const y0 = p.y - (R - 1) * s / 2, out = {};
+      grupos.forEach((g, k) => {
+        if (k) x += (1 + (marcas[k] === 0 ? CALLE[1] : CALLE[2])) * s;
+        g.forEach((i, j) => { out[i] = { x: x + Math.floor(j / R) * s, y: y0 + (j % R) * s, j }; });
+        x += (ncol[k] - 1) * s;
+      });
+      return out;
+    },
+    // `vida` (2026-12-13): los gestos de espera de cada persona en `t` (puro de t y de su índice). Devuelve el giro extra de
+    // cada una (radianes, sobre su rumbo de siempre) y deja su pose en L.POSE[i]. Un tercio de las parejas de la misma fila
+    // (columnas 2c y 2c+1) se voltean una hacia la otra y una le habla (`hablar`); de las demás, unas se balancean (un vaivén
+    // lento de ±7°), otras voltean a un lado un momento y vuelven, y el resto respira y mira alrededor (`de_pie`). Quien
+    // acaba de dar el paso hace un ademán corto (`gesticular`, 1.1 s) al llegar. Al caminar, la pose de siempre (caminar).
+    vida(t, L, P, tu, ctx) {
+      const { p, s, C } = L, h = ctx.hash, cl = ctx.clamp, sv = (x) => ctx.suave(0, 1, x), TAU = 2 * Math.PI, sem = 41 + L.np;
+      const giro = new Array(C).fill(0);
+      for (let i = 0; i < C; i++) {
+        const q = P[i];
+        L.POSE[i] = null;
+        if (q.k < 0.5 || q.mov !== 0 || (p.tu === i && tu > 0.01)) continue;
+        // el ademán al llegar
+        if (q.lleg !== undefined && t >= q.lleg && t < q.lleg + 1.1) { L.POSE[i] = "gesticular"; continue; }
+        const c = i % p.cols, par = c % 2 === 0 ? i + 1 : i - 1, ip = Math.min(i, par);
+        const enPar = i < L.N && par >= 0 && par < L.N && Math.floor(par / p.cols) === Math.floor(i / p.cols) && h(ip, sem) < 0.34;
+        let w = 0;
+        if (enPar) { const o = P[par]; w = o.k > 0.5 && o.mov === 0 ? cl((1.6 * s - Math.hypot(o.x - q.x, o.y - q.y)) / (0.6 * s)) : 0; }
+        if (w > 0) {
+          // se voltean uno hacia el otro (el de la izquierda hacia +x): ~38° cada uno; habla el que el azar elige
+          giro[i] = (c % 2 === 0 ? 1 : -1) * 0.66 * sv(w) + 0.05 * Math.sin(TAU * (t / (4.5 + h(i, sem + 1)) + h(i, sem + 2)));
+          const habla = (h(ip, sem + 3) < 0.5) === (i === ip);
+          L.POSE[i] = habla && w > 0.6 ? "hablar" : "de_pie";
+          continue;
+        }
+        const r = h(i, sem + 4), ph = h(i, sem + 5);
+        if (r < 0.4) {
+          // se balancea: un vaivén lento de un pie al otro, desfasado
+          giro[i] = 0.12 * Math.sin(TAU * (t / (3.2 + 1.6 * h(i, sem + 6)) + ph));
+        } else if (r < 0.75) {
+          // voltea a un lado un momento (≈ 1.8 s cada 6–9 s) y vuelve
+          const per = 6 + 3 * h(i, sem + 7), u = ((t / per + ph) % 1) * per, lado = h(i, sem + 8) < 0.5 ? -1 : 1;
+          giro[i] = lado * 0.5 * sv(cl(u / 0.5)) * (1 - sv(cl((u - 1.3) / 0.5)));
+        }
+        L.POSE[i] = "de_pie";
+      }
+      return giro;
+    },
     en(t, lista, ctx) {
       for (const L of lista) {
         const { p, s, C, fl, montones } = L;
         const { P, alto, tu } = MAQ.PIEZAS.pueblo.estado(t, L, ctx);
         // dibujar: cada persona en la flota de su tono (en las demás, escala 0); camina si se está moviendo
+        const G = L.VIDA ? MAQ.PIEZAS.pueblo.vida(t, L, P, tu, ctx) : null;
         for (let i = 0; i < C; i++) {
           // una casa que se muda (repartir, salen) se desliza sin girar: siempre de frente a la cámara
-          const q = P[i], k = q.k > 0.02 ? q.k * q.esc : 0, anda = q.mov !== 0, a = anda && !L.casas ? q.mov - 10 : -Math.PI / 2;
+          // con personajes, quien está quieto no mira exacto a la cámara: un giro fijo de ±14° por persona (no son muñecos en fila)
+          const q = P[i], k = q.k > 0.02 ? q.k * q.esc : 0, anda = q.mov !== 0,
+            a = anda && !L.casas ? q.mov - 10 : -Math.PI / 2 + (L.PJ && !(L.p.tu === i && tu > 0.01) ? (ctx.hash(i, 29 + L.np) - 0.5) * 0.5 : 0);
           const o = q.hop ? { lev: q.hop } : null;
-          for (const tn of TONOS) fl[tn].poner(i, q.x, q.y, Math.cos(a), Math.sin(a), tn === q.tono ? k : 0, 0, anda ? 1.3 : 0, o);
+          const ag = G && !anda ? a + G[i] : a;
+          for (const tn of TONOS) fl[tn].poner(i, q.x, q.y, Math.cos(ag), Math.sin(ag), tn === q.tono ? k : 0, 0, anda ? 1.3 : 0, o);
         }
         for (const tn of TONOS) fl[tn].listo();
         if (L.aro) {

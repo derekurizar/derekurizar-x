@@ -1,0 +1,2157 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "En Guatemala, Izabal tiene la tasa más alta de homicidios de mujeres.",
+      "titular": {
+        "kicker": "EL MAPA DE · 6",
+        "texto": "Izabal: la tasa más alta de homicidios de mujeres",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": [
+            -89.6,
+            16.6
+          ],
+          "azimut": 0,
+          "elevacion": 86,
+          "dist_km": 1000
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -89.6,
+            16.6
+          ],
+          "azimut": 10,
+          "elevacion": 55,
+          "dist_km": 720
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.0,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "peores": 1,
+          "km": 10,
+          "sfx": "grave"
+        }
+      ],
+      "anotaciones": [
+        {
+          "t": 0.6,
+          "hasta": 5.0,
+          "tipo": "etiqueta",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Izabal",
+          "valor": "9.2",
+          "rotulo": "tasa de homicidios de mujeres · Izabal",
+          "cifra": "m25-c05",
+          "dura": 2.9,
+          "fuente": "Diálogos con datos de la PNC, 2025"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "Izabal marca 9.2 por cada cien mil mujeres; el país entero, 4.1.",
+      "camara": [
+        {
+          "dice": "el país entero",
+          "al": "fin",
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dice": "Izabal marca",
+          "dur": 3.0,
+          "orden": "peor-al-final",
+          "sfx": "whoosh"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "9.2",
+          "valor": "9.2",
+          "rotulo": "por cada cien mil mujeres · Izabal",
+          "cifra": "m25-c05",
+          "fuente": "Diálogos con datos de la PNC, 2025",
+          "hasta_dice": "4.1"
+        },
+        {
+          "dice": "4.1",
+          "valor": "4.1",
+          "rotulo": "el país entero · por cada cien mil",
+          "cifra": "m25-c23",
+          "fuente": "Diálogos con datos de la PNC, 2025",
+          "dura": 4.2
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "Izabal marca",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal",
+          "hasta_dice": "el país entero"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "En 2025, la Policía registró 389 mujeres víctimas de homicidio.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.3,
+            15.3
+          ],
+          "dist_km": 960,
+          "azimut": -6,
+          "elevacion": 76
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dice": "En 2025",
+          "dur": 1.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "389 mujeres",
+          "valor": "389",
+          "rotulo": "mujeres víctimas de homicidio · Guatemala, 2025",
+          "cifra": "m25-c24",
+          "fuente": "Diálogos con datos de la PNC, 2025"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Detrás de Izabal vienen Escuintla, con 8.9, y el departamento de Guatemala, con 8.7.",
+      "camara": [
+        {
+          "dice": "Escuintla",
+          "mira": "escuintla",
+          "dist_km": 870,
+          "azimut": 0,
+          "elevacion": 66,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.6,
+            14.1
+          ],
+          "dist_km": 870,
+          "azimut": 0,
+          "elevacion": 66
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Detrás de Izabal",
+          "dur": 0.8,
+          "unidades": [
+            "gt18"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Escuintla",
+          "dur": 0.8,
+          "unidades": [
+            "gt18",
+            "gt05"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "el departamento de Guatemala",
+          "dur": 0.8,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01"
+          ]
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "8.9",
+          "valor": "8.9",
+          "rotulo": "Escuintla · por cada cien mil",
+          "cifra": "m25-c02",
+          "fuente": "Diálogos con datos de la PNC, 2025",
+          "hasta_dice": "8.7"
+        },
+        {
+          "dice": "8.7",
+          "valor": "8.7",
+          "rotulo": "Guatemala · por cada cien mil",
+          "cifra": "m25-c01",
+          "fuente": "Diálogos con datos de la PNC, 2025",
+          "dura": 2.9
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "Detrás de Izabal",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal"
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "el departamento de Guatemala",
+          "sigue": "mapa.gt01",
+          "texto": "Guatemala"
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "Escuintla",
+          "sigue": "mapa.gt05",
+          "texto": "Escuintla"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Les siguen Santa Rosa, Zacapa y Petén; después, Chiquimula, El Progreso y Suchitepéquez.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.2,
+            15.3
+          ],
+          "dist_km": 980,
+          "azimut": 0,
+          "elevacion": 78
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Santa Rosa",
+          "dur": 0.6,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01",
+            "gt06"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Zacapa",
+          "dur": 0.6,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01",
+            "gt06",
+            "gt19"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Petén",
+          "dur": 0.6,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01",
+            "gt06",
+            "gt19",
+            "gt17"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Chiquimula",
+          "dur": 0.6,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01",
+            "gt06",
+            "gt19",
+            "gt17",
+            "gt20"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "El Progreso",
+          "dur": 0.6,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01",
+            "gt06",
+            "gt19",
+            "gt17",
+            "gt20",
+            "gt02"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Suchitepéquez",
+          "dur": 0.6,
+          "unidades": [
+            "gt18",
+            "gt05",
+            "gt01",
+            "gt06",
+            "gt19",
+            "gt17",
+            "gt20",
+            "gt02",
+            "gt10"
+          ]
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "Santa Rosa",
+          "sigue": "mapa.gt06",
+          "texto": "Santa Rosa",
+          "sub": "7.1"
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "Petén",
+          "sigue": "mapa.gt17",
+          "texto": "Petén",
+          "sub": "6.3"
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "Suchitepéquez",
+          "sigue": "mapa.gt10",
+          "texto": "Suchitepéquez",
+          "sub": "4.9",
+          "dura": 1.8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Zacapa",
+          "lugar": "mapa.gt19",
+          "texto": "Zacapa",
+          "alto": 200,
+          "sub": "6.9",
+          "hasta_dice": "Chiquimula"
+        },
+        {
+          "dice": "Chiquimula",
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "alto": 40,
+          "sub": "6.1",
+          "hasta_dice": "Suchitepéquez"
+        },
+        {
+          "dice": "El Progreso",
+          "lugar": "mapa.gt02",
+          "texto": "El Progreso",
+          "alto": 110,
+          "sub": "4.9"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "Varios de ellos también encabezan los homicidios en general. En 2023, según InSight Crime, en Escuintla, Zacapa e Izabal grupos criminales armados se disputaban rutas del narcotráfico.",
+      "camara": [
+        {
+          "dice": "En 2023",
+          "mira": [
+            -90.2,
+            15.2
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 72
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -89.9,
+            15.0
+          ],
+          "dist_km": 570,
+          "azimut": 10,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "encabezan",
+          "dur": 1.4,
+          "unidades": [
+            "gt01",
+            "gt05",
+            "gt17",
+            "gt20",
+            "gt18"
+          ],
+          "km": 7,
+          "sfx": "grave"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dice": "En 2023",
+          "dur": 0.8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "en Escuintla",
+          "dur": 0.8,
+          "unidades": [
+            "gt05",
+            "gt19",
+            "gt18"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "grupos criminales",
+          "dur": 1.4,
+          "unidades": [
+            "gt05",
+            "gt19",
+            "gt18"
+          ],
+          "km": 10
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "encabezan",
+          "sigue": "mapa.gt17",
+          "texto": "Homicidios en general",
+          "sub": "CIEN con datos de la PNC",
+          "hasta_dice": "En 2023"
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "Zacapa e Izabal",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal"
+        }
+      ],
+      "hechos": [
+        "rz-h06",
+        "rz-h14"
+      ],
+      "marcas": [
+        {
+          "dice": "en Escuintla",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "alto": 60
+        },
+        {
+          "dice": "Zacapa e Izabal",
+          "lugar": "mapa.gt19",
+          "texto": "Zacapa",
+          "alto": 60
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Al otro lado del mapa, el occidente y las Verapaces casi no se encienden. Baja Verapaz no registró ni un homicidio de mujeres en todo el año; Totonicapán marcó 0.4 y Alta Verapaz, 0.8.",
+      "camara": [
+        {
+          "mira": [
+            -90.9,
+            15.3
+          ],
+          "dist_km": 760,
+          "azimut": 0,
+          "elevacion": 74,
+          "dice": "las Verapaces"
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.8,
+            15.2
+          ],
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 70
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dice": "Al otro lado",
+          "dur": 0.8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "el occidente",
+          "dur": 1.2,
+          "mejores": 8,
+          "sfx": "apagon"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Baja Verapaz",
+          "dur": 0.8,
+          "unidades": [
+            "gt15"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Totonicapán",
+          "dur": 0.8,
+          "unidades": [
+            "gt15",
+            "gt08"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Alta Verapaz",
+          "dur": 0.8,
+          "unidades": [
+            "gt15",
+            "gt08",
+            "gt16"
+          ]
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "ni un homicidio",
+          "valor": "0",
+          "rotulo": "mujeres víctimas de homicidio · Baja Verapaz",
+          "cifra": "m25-c33",
+          "fuente": "Diálogos con datos de la PNC, 2025",
+          "hasta_dice": "0.4"
+        },
+        {
+          "dice": "0.4",
+          "valor": "0.4",
+          "rotulo": "Totonicapán",
+          "cifra": "m25-c22",
+          "fuente": "Diálogos con datos de la PNC, 2025",
+          "dura": 2.9
+        },
+        {
+          "dice": "0.8",
+          "valor": "0.8",
+          "rotulo": "Alta Verapaz",
+          "cifra": "m25-c18",
+          "fuente": "Diálogos con datos de la PNC, 2025",
+          "dura": 3.2
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "Baja Verapaz",
+          "sigue": "mapa.gt15",
+          "texto": "Baja Verapaz"
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "Alta Verapaz",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Totonicapán",
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "alto": 60
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Les siguen Huehuetenango, Quiché y Sololá; luego, San Marcos y Quetzaltenango.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -91.3,
+            15.1
+          ],
+          "dist_km": 620,
+          "azimut": 0,
+          "elevacion": 72
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Huehuetenango",
+          "dur": 0.6,
+          "unidades": [
+            "gt15",
+            "gt08",
+            "gt16",
+            "gt13"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Quiché",
+          "dur": 0.6,
+          "unidades": [
+            "gt15",
+            "gt08",
+            "gt16",
+            "gt13",
+            "gt14"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Sololá",
+          "dur": 0.6,
+          "unidades": [
+            "gt15",
+            "gt08",
+            "gt16",
+            "gt13",
+            "gt14",
+            "gt07"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "San Marcos",
+          "dur": 0.6,
+          "unidades": [
+            "gt15",
+            "gt08",
+            "gt16",
+            "gt13",
+            "gt14",
+            "gt07",
+            "gt12"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Quetzaltenango",
+          "dur": 0.6,
+          "unidades": [
+            "gt15",
+            "gt08",
+            "gt16",
+            "gt13",
+            "gt14",
+            "gt07",
+            "gt12",
+            "gt09"
+          ]
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "Quiché",
+          "sigue": "mapa.gt14",
+          "texto": "Quiché",
+          "sub": "1.0"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Huehuetenango",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 150,
+          "sub": "0.9",
+          "hasta_dice": "luego"
+        },
+        {
+          "dice": "Sololá",
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "alto": 40,
+          "sub": "1.1",
+          "hasta_dice": "Quetzaltenango"
+        },
+        {
+          "dice": "San Marcos",
+          "lugar": "mapa.gt12",
+          "texto": "San Marcos",
+          "alto": 200,
+          "sub": "1.2"
+        },
+        {
+          "dice": "Quetzaltenango",
+          "lugar": "mapa.gt09",
+          "texto": "Quetzaltenango",
+          "alto": 120,
+          "sub": "1.2"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "texto": "Sololá, Totonicapán, Baja Verapaz y Quiché tienen, históricamente, pocos homicidios.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.9,
+            15.0
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 66
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Sololá",
+          "dur": 1.0,
+          "unidades": [
+            "gt07",
+            "gt08",
+            "gt15",
+            "gt14"
+          ],
+          "orden": "juntos",
+          "sfx": "tic"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "Baja Verapaz",
+          "sigue": "mapa.gt15",
+          "texto": "Baja Verapaz"
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "Quiché",
+          "sigue": "mapa.gt14",
+          "texto": "Quiché"
+        }
+      ],
+      "hechos": [
+        "rz-h09"
+      ],
+      "marcas": [
+        {
+          "dice": "Sololá",
+          "lugar": "mapa.gt07",
+          "texto": "Sololá",
+          "alto": 60
+        },
+        {
+          "dice": "Totonicapán",
+          "lugar": "mapa.gt08",
+          "texto": "Totonicapán",
+          "alto": 60
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "plaza",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "En 2016, autoridades locales lo atribuían a que sus comunidades se organizaban",
+      "camara": [
+        {
+          "mira": [
+            2.0,
+            -1.0
+          ],
+          "dist_m": 20,
+          "azimut": 20,
+          "elevacion": 16,
+          "mira_lev_m": 1.8
+        },
+        {
+          "dice": "se organizaban",
+          "mira": [
+            -0.5,
+            0.0
+          ],
+          "dist_m": 19,
+          "azimut": 25,
+          "elevacion": 12,
+          "mira_lev_m": 1.2
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "reunion.asistentes",
+          "texto": "Una comunidad organizada",
+          "sub": "Esquema · ilustración",
+          "hasta_dice": "sus comunidades",
+          "alto": 5
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "dice": "sus comunidades",
+          "de": [
+            {
+              "en": "reunion.comite",
+              "texto": "Comité"
+            },
+            {
+              "en": "reunion.asistentes",
+              "texto": "Vecinos",
+              "hacia": "arriba-der"
+            }
+          ],
+          "cada_s": 1.0
+        }
+      ],
+      "hechos": [
+        "rz-h09"
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "reunion",
+          "nombre": "llegada",
+          "de": 0,
+          "a": 0.6,
+          "dice": "En 2016",
+          "dur": 5.0
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "plaza",
+      "texto": "y a que la gente se comunicaba bien con la policía.",
+      "camara": [
+        {
+          "mira": [
+            -2.0,
+            1.5
+          ],
+          "dist_m": 15,
+          "azimut": 42,
+          "elevacion": 14,
+          "mira_lev_m": 0.8,
+          "dice": "y a que la gente"
+        },
+        {
+          "dice": "bien con",
+          "mira": [
+            -3.3,
+            1.3
+          ],
+          "dist_m": 8.5,
+          "azimut": 85,
+          "elevacion": 20,
+          "mira_lev_m": 0.0
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "fase",
+          "pieza": "reunion",
+          "nombre": "llegada",
+          "de": 0.6,
+          "a": 1,
+          "dice": "y a que la gente",
+          "dur": 2.0
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "reunion.policias",
+          "dice": "bien con la policía",
+          "radio_m": 6,
+          "fuerza": 0.45
+        },
+        {
+          "tipo": "partes",
+          "dice": "bien con la policía",
+          "de": [
+            {
+              "en": [
+                -2.95,
+                2.15
+              ],
+              "texto": "La policía"
+            }
+          ],
+          "cada_s": 0.6
+        }
+      ],
+      "hechos": [
+        "rz-h09"
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "mapa",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "En Izabal fueron 22 mujeres, y su tasa subió 97.7 %. ¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?",
+      "final": "¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "su tasa subió",
+          "mira": "mapa.gt18",
+          "dist_km": 600,
+          "azimut": 4,
+          "elevacion": 66
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -89.6,
+            15.6
+          ],
+          "azimut": 0,
+          "elevacion": 78,
+          "dist_km": 860
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "En Izabal",
+          "dur": 0.8,
+          "unidades": [
+            "gt18"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "su tasa subió",
+          "dur": 1.4,
+          "unidades": [
+            "gt18"
+          ],
+          "km": 10,
+          "sfx": "grave"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dice": "tu departamento",
+          "dur": 1.2,
+          "sfx": "tic",
+          "orden": "juntos"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "restaurar",
+          "dice": "en el mapa",
+          "dur": 1.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "22 mujeres",
+          "valor": "22",
+          "rotulo": "mujeres · Izabal",
+          "cifra": "m25-c29",
+          "fuente": "Diálogos con datos de la PNC, 2025",
+          "dura": 2.9
+        },
+        {
+          "dice": "97.7 %",
+          "valor": "+97.7 %",
+          "rotulo": "la tasa · en un año",
+          "cifra": "m25-c30",
+          "fuente": "Diálogos con datos de la PNC, 2025",
+          "dura": 2.9
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "En Izabal",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal",
+          "hasta_dice": "Dónde quedó"
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "mapa.gt18"
+          ],
+          "dice": "Dónde quedó",
+          "radio_m": 40000,
+          "periodo_s": 1.6,
+          "anillos": 2
+        }
+      ],
+      "velo_dice": "tu departamento",
+      "velo": 0.4
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual es lo que se enciende: en noche el país está a oscuras y el gradiente terracota se lee como brasas que corren del Caribe al Pacífico por el oriente, con Izabal levantado como lo único en acento, y el occidente apagado cuenta solo la otra mitad del dato. El segundo mejor es contorno: pinta el gradiente limpio como lámina, pero de día y en papel claro el oriente no 'arde' y el contraste entre los dos lados del mapa se aplana (además fue el estilo de analfabetismo, de la misma saga). color lee el gradiente pero se funde en el relieve claro; voxel apilaría cantidades y el relieve dice dónde, no cuánto. La plaza va en contorno: es una escena ilustrativa de una razón atribuida, y la línea de tinta dice que es un ejemplo y no un pueblo real; dia (su segundo mejor) la haría pasar por un lugar concreto y pediría trajes y detalles que no están verificados.",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "contorno",
+      "color"
+    ],
+    "propuesta_por_mundo": {
+      "mapa": "noche",
+      "plaza": "contorno"
+    }
+  },
+  "idea_visual": "El país a oscuras y una franja que arde en terracota del Caribe al Pacífico por el oriente, con Izabal levantado como un bloque, mientras el occidente y las Verapaces casi no se encienden; y, para el porqué de ese lado apagado, una comunidad del altiplano reunida con la policía.",
+  "protagonista": "mapa",
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "noche",
+      "mapa_razon": "Lo contado es el territorio: un dato por departamento que cubre el país entero, y solo desde arriba se ve que el oriente y el Pacífico arden mientras el occidente y las Verapaces quedan apagados.",
+      "sonido": "ninguno",
+      "protagonista": "mapa",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 8.7,
+            "gt02": 4.9,
+            "gt03": 1.4,
+            "gt04": 1.4,
+            "gt05": 8.9,
+            "gt06": 7.1,
+            "gt07": 1.1,
+            "gt08": 0.4,
+            "gt09": 1.2,
+            "gt10": 4.9,
+            "gt11": 3.9,
+            "gt12": 1.2,
+            "gt13": 0.9,
+            "gt14": 1.0,
+            "gt15": 0.0,
+            "gt16": 0.8,
+            "gt17": 6.3,
+            "gt18": 9.2,
+            "gt19": 6.9,
+            "gt20": 6.1,
+            "gt21": 4.5,
+            "gt22": 3.7
+          }
+        }
+      ],
+      "notas": "Pie: «Fuente: Diálogos con datos de la PNC y proyecciones del INE · Límites: geoBoundaries». Valores crudos de forma.json (RL2). Kicker «EL MAPA DE · 6». Los 8 de arriba son 9 por el empate de El Progreso y Suchitepéquez (4.9): se nombran los dos. Cámara cenital (elevación 70–89, 900–1100 km) para leer el país; se inclina (45–60) y baja a 250–450 km cuando Izabal se levanta. Ninguna ruta, flecha ni línea sobre el mapa: el hecho de InSight Crime no da trazados."
+    },
+    "plaza": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "horizonte": "montanas",
+      "semilla": 1218,
+      "tamano_m": 600,
+      "estilo": "contorno",
+      "sonido": "amb-pueblo",
+      "protagonista": "reunion",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "reunion",
+          "tipo": "reunioncomunitaria",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "asistentes": 24,
+          "policias": 2,
+          "patrulla": true,
+          "llegada": 0,
+          "personajes": true,
+          "montanas": true,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 0.6,
+          "radio_m": 140,
+          "semilla": 4
+        },
+        {
+          "id": "vecina-llega",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "desde": [
+            14,
+            -15
+          ],
+          "hacia": [
+            8.2,
+            -4.6
+          ],
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 65.0,
+              "s": 0,
+              "dice": "En 2016"
+            },
+            {
+              "t": 73.6,
+              "s": "100%",
+              "dice": "policía"
+            }
+          ]
+        },
+        {
+          "id": "nina",
+          "tipo": "actor",
+          "objeto": "nina",
+          "junto_a": "vecina-llega",
+          "lado_m": 0.9,
+          "pose": "caminar"
+        },
+        {
+          "id": "abuela",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "lugar": [
+            9.6,
+            -8.0
+          ],
+          "rumbo": 270,
+          "pose": "hablar"
+        },
+        {
+          "id": "vecino-charla",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "lugar": [
+            9.6,
+            -9.3
+          ],
+          "rumbo": 90,
+          "pose": "gesticular"
+        },
+        {
+          "id": "vendedora",
+          "tipo": "actor",
+          "objeto": "vendedora_mercado",
+          "desde": [
+            16.4,
+            -16
+          ],
+          "hacia": [
+            16.4,
+            4
+          ],
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 65.6,
+              "s": 0,
+              "dice": "autoridades"
+            },
+            {
+              "t": 74.0,
+              "s": "100%",
+              "dice": "policía"
+            }
+          ]
+        },
+        {
+          "id": "gallina-1",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": [
+            11.2,
+            -11.0
+          ],
+          "rumbo": 90,
+          "pose": "comer"
+        },
+        {
+          "id": "gallina-2",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": [
+            11.9,
+            -10.3
+          ],
+          "rumbo": 300,
+          "pose": "caminar"
+        }
+      ],
+      "escena": {
+        "que_pasa": "una comunidad del altiplano organizada: los vecinos se reúnen con su comité frente al salón comunal y dos agentes de la policía llegan a conversar con ellos",
+        "quien": "vecinos y vecinas del pueblo, el comité en su mesa, una vecina que habla de pie y dos agentes de policía",
+        "con_que": "la mesa del comité, sillas en filas, el corredor del salón comunal, una patrulla estacionada en la calle",
+        "se_mueve": "la vecina habla y gesticula, los vecinos escuchan y asienten, los dos agentes caminan de la patrulla a la mesa y se quedan conversando con el comité; alrededor, una vecina llega con su niña por la plaza, dos vecinos conversan en la orilla, una vendedora pasa por la banqueta y dos gallinas picotean",
+        "sostiene": [
+          {
+            "que": "la comunidad organizada: vecinos y su comité de coordinación",
+            "hecho": "visual-plaza-h03"
+          },
+          {
+            "que": "los vecinos que conversan con los agentes de policía",
+            "hecho": "visual-plaza-h01"
+          },
+          {
+            "que": "agentes de la PNC sentados a conversar con líderes comunitarios, como práctica (no ubicada en el altiplano)",
+            "hecho": "visual-plaza-h02"
+          },
+          {
+            "que": "el salón comunal, la mesa del comité, las sillas y la patrulla",
+            "generico": true
+          },
+          {
+            "que": "los uniformes y la patrulla, sin insignias ni texto",
+            "generico": true
+          },
+          {
+            "que": "la ropa de los vecinos, sin traje de ningún pueblo",
+            "generico": true
+          },
+          {
+            "que": "los vecinos que llegan, conversan y pasan, y las gallinas (ropa genérica, sin traje de ningún pueblo)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "rz-h09 sostiene la razón (organización comunitaria y comunicación con la policía) pero no una reunión ni un pueblo concretos: la escena es un ejemplo genérico, en contorno y con el aviso «Esquema · ilustración»"
+      },
+      "notas": "Entra con fundido desde el mapa (no acercamiento: no es un punto real del mapa). Titular al entrar: «Una comunidad del altiplano · ilustración» (C3D16). Ningún traje de pueblo (P4: la escena no es un pueblo concreto). Personajes de la biblioteca de cerca (C3D22). Sin hora: contorno va siempre de día."
+    }
+  },
+  "pie": "Fuente: Diálogos con datos de la PNC y proyecciones del INE · Límites: geoBoundaries · Relieve: Mapzen · Lugares: © OpenStreetMap",
+  "gancho": {
+    "id": "g1",
+    "familia": "revelacion",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, Izabal tiene la tasa más alta de homicidios de mujeres. Izabal marca 9.2 por cada cien mil mujeres; el país entero, 4.1. En 2025, la Policía registró 389 mujeres víctimas de homicidio. Detrás de Izabal vienen Escuintla, con 8.9, y el departamento de Guatemala, con 8.7. Les siguen Santa Rosa, Zacapa y Petén; después, Chiquimula, El Progreso y Suchitepéquez. Varios de ellos también encabezan los homicidios en general. En 2023, según InSight Crime, en Escuintla, Zacapa e Izabal grupos criminales armados se disputaban rutas del narcotráfico. Al otro lado del mapa, el occidente y las Verapaces casi no se encienden. Baja Verapaz no registró ni un homicidio de mujeres en todo el año; Totonicapán marcó 0.4 y Alta Verapaz, 0.8. Les siguen Huehuetenango, Quiché y Sololá; luego, San Marcos y Quetzaltenango. Sololá, Totonicapán, Baja Verapaz y Quiché tienen, históricamente, pocos homicidios. En 2016, autoridades locales lo atribuían a que sus comunidades se organizaban y a que la gente se comunicaba bien con la policía. En Izabal fueron 22 mujeres, y su tasa subió 97.7 %. ¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?",
+  "segundo_golpe_alt": "¿Y dónde casi no se registran?",
+  "aviso": "Esquema · ilustración",
+  "no_afirmar": [
+    "Ninguna ruta del narcotráfico, flecha ni trazo sobre el mapa: rz-h14 dice que grupos armados se disputan rutas en Escuintla, Zacapa e Izabal, no por dónde pasan.",
+    "Que el narcotráfico sea la causa de los homicidios de MUJERES: rz-h14 habla de homicidios en general en 2023; se dice como lo que InSight Crime describe en esos departamentos, nunca como causa deducida del mapa.",
+    "Llamar «femicidio» a estos homicidios: el dato es homicidio de mujeres (Diálogos/PNC); la tasa de femicidios del CIEN es otra medida.",
+    "Que la población indígena explique la baja violencia del occidente (rz-h11: no hay consenso).",
+    "Extender la razón de rz-h09 a Alta Verapaz, Huehuetenango, San Marcos o Quetzaltenango: solo nombra Sololá, Totonicapán, Baja Verapaz y Quiché.",
+    "«Casi se duplicó» o «el doble del país»: se dice el valor de la fuente (97.7 %), sin redondear ni derivar razones nuevas.",
+    "Un traje de pueblo en la plaza, un nombre de pueblo real o un rótulo de lugar: la escena es ilustrativa.",
+    "Víctimas, cuerpos, armas o escenas de crimen en 3D."
+  ],
+  "palabra_clave": "homicidios de mujeres",
+  "caption": {
+    "tiktok": "Homicidios de mujeres en Guatemala por departamento, 2025: Izabal 9.2 por cada cien mil mujeres; el país, 4.1. En Izabal fueron 22 mujeres y su tasa subió 97.7 % en un año.\n\n¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?\n\nHomicidios de mujeres por cada cien mil mujeres, por departamento (tasa interanual a diciembre de 2025; Diálogos con datos de la PNC):\nIzabal: 9.2\nEscuintla: 8.9\nGuatemala: 8.7\nSanta Rosa: 7.1\nZacapa: 6.9\nPetén: 6.3\nChiquimula: 6.1\nEl Progreso: 4.9\nSuchitepéquez: 4.9\nJalapa: 4.5\nRetalhuleu: 3.9\nJutiapa: 3.7\nSacatepéquez: 1.4\nChimaltenango: 1.4\nQuetzaltenango: 1.2\nSan Marcos: 1.2\nSololá: 1.1\nQuiché: 1\nHuehuetenango: 0.9\nAlta Verapaz: 0.8\nTotonicapán: 0.4\nBaja Verapaz: 0\n\n#Guatemala #homicidiosdemujeres #Izabal #datos",
+    "instagram": "Homicidios de mujeres en Guatemala, por departamento. En 2025 la PNC registró 389 mujeres víctimas de homicidio: 4.1 por cada cien mil mujeres en todo el país. Izabal encabeza con 9.2; Baja Verapaz no registró ninguna.\n\n¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?\n\nHomicidios de mujeres por cada cien mil mujeres, por departamento (tasa interanual a diciembre de 2025; Diálogos con datos de la PNC):\nIzabal: 9.2\nEscuintla: 8.9\nGuatemala: 8.7\nSanta Rosa: 7.1\nZacapa: 6.9\nPetén: 6.3\nChiquimula: 6.1\nEl Progreso: 4.9\nSuchitepéquez: 4.9\nJalapa: 4.5\nRetalhuleu: 3.9\nJutiapa: 3.7\nSacatepéquez: 1.4\nChimaltenango: 1.4\nQuetzaltenango: 1.2\nSan Marcos: 1.2\nSololá: 1.1\nQuiché: 1\nHuehuetenango: 0.9\nAlta Verapaz: 0.8\nTotonicapán: 0.4\nBaja Verapaz: 0\n\n#Guatemala #homicidiosdemujeres #Izabal #mapa",
+    "facebook": "En 2025, la PNC registró 389 mujeres víctimas de homicidio en Guatemala: 4.1 por cada cien mil mujeres. El mapa no es parejo: Izabal, Escuintla y el departamento de Guatemala encabezan, y el occidente y las Verapaces casi no se encienden. En Izabal fueron 22 mujeres y su tasa subió 97.7 % en un año.\n\n¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?\n\nHomicidios de mujeres por cada cien mil mujeres, por departamento (tasa interanual a diciembre de 2025; Diálogos con datos de la PNC):\nIzabal: 9.2\nEscuintla: 8.9\nGuatemala: 8.7\nSanta Rosa: 7.1\nZacapa: 6.9\nPetén: 6.3\nChiquimula: 6.1\nEl Progreso: 4.9\nSuchitepéquez: 4.9\nJalapa: 4.5\nRetalhuleu: 3.9\nJutiapa: 3.7\nSacatepéquez: 1.4\nChimaltenango: 1.4\nQuetzaltenango: 1.2\nSan Marcos: 1.2\nSololá: 1.1\nQuiché: 1\nHuehuetenango: 0.9\nAlta Verapaz: 0.8\nTotonicapán: 0.4\nBaja Verapaz: 0\n\n#Guatemala #homicidiosdemujeres",
+    "shorts": "Homicidios de mujeres por departamento en Guatemala: Izabal, 9.2 (2025)\n\nTodo el país, 4.1 por cada cien mil mujeres; 389 mujeres víctimas en 2025 (Diálogos con datos de la PNC).\n\n¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?\n\nHomicidios de mujeres por cada cien mil mujeres, por departamento (tasa interanual a diciembre de 2025; Diálogos con datos de la PNC):\nIzabal: 9.2\nEscuintla: 8.9\nGuatemala: 8.7\nSanta Rosa: 7.1\nZacapa: 6.9\nPetén: 6.3\nChiquimula: 6.1\nEl Progreso: 4.9\nSuchitepéquez: 4.9\nJalapa: 4.5\nRetalhuleu: 3.9\nJutiapa: 3.7\nSacatepéquez: 1.4\nChimaltenango: 1.4\nQuetzaltenango: 1.2\nSan Marcos: 1.2\nSololá: 1.1\nQuiché: 1\nHuehuetenango: 0.9\nAlta Verapaz: 0.8\nTotonicapán: 0.4\nBaja Verapaz: 0\n\n#Shorts #Guatemala #homicidiosdemujeres"
+  },
+  "portada_t": "evento",
+  "ajustes": [
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "3C12: alegato de 2016 atribuido con su año y en pasado (rz-h09)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Autoridades locales lo atribuyen a que sus comunidades se organizan"
+      },
+      "cambios": {
+        "frase": "En 2016, autoridades locales lo atribuían a que sus comunidades se organizaban"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "3C12: alegato de 2016 atribuido con su año y en pasado (rz-h09)",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "se organizan"
+      },
+      "cambios": {
+        "dice": "se organizaban"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "3C12: alegato de 2016 atribuido con su año y en pasado (rz-h09)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "y a que la gente se comunica bien con la policía."
+      },
+      "cambios": {
+        "frase": "y a que la gente se comunicaba bien con la policía."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "reunion.policias",
+        "dist_m": 13,
+        "azimut": 75,
+        "elevacion": 10,
+        "mira_lev_m": 1.3
+      },
+      "cambios": {
+        "mira": [
+          0.5,
+          3.6
+        ],
+        "dist_m": 13,
+        "azimut": 75,
+        "elevacion": 10,
+        "mira_lev_m": 0.2
+      },
+      "quita": [],
+      "por": "enriquecer: los agentes grandes y en cuadro cuando la voz dice «la policía»"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: la reunión desde el costado sur, el techo del corredor de canto y no a medio cuadro",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          3.0,
+          -2.0
+        ],
+        "dist_m": 28,
+        "azimut": 55,
+        "elevacion": 24,
+        "mira_lev_m": 1.0
+      },
+      "cambios": {
+        "mira": [
+          2.0,
+          -1.0
+        ],
+        "dist_m": 26,
+        "azimut": 25,
+        "elevacion": 18,
+        "mira_lev_m": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: la reunión desde el costado sur, el techo del corredor de canto y no a medio cuadro",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "reunion.mesa",
+        "dist_m": 15,
+        "azimut": 15,
+        "elevacion": 11,
+        "mira_lev_m": 1.2
+      },
+      "cambios": {
+        "mira": [
+          -0.5,
+          0.0
+        ],
+        "dist_m": 19,
+        "azimut": 25,
+        "elevacion": 12,
+        "mira_lev_m": 1.2
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer: los agentes de cerca junto a la mesa; la apertura sin follaje delante",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -1.5,
+          2.8
+        ],
+        "dist_m": 12,
+        "azimut": 5,
+        "elevacion": 10,
+        "mira_lev_m": 1.0
+      },
+      "cambios": {
+        "mira": [
+          -1.2,
+          3.0
+        ],
+        "dist_m": 11,
+        "azimut": 65,
+        "elevacion": 13,
+        "mira_lev_m": 0.9
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: los agentes de cerca junto a la mesa; la apertura sin follaje delante",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 26,
+        "azimut": 25
+      },
+      "cambios": {
+        "dist_m": 22,
+        "azimut": 35
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: la apertura sin la copa del árbol del arriate delante",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 35,
+        "dist_m": 22,
+        "elevacion": 18,
+        "mira_lev_m": 1.5
+      },
+      "cambios": {
+        "azimut": 20,
+        "dist_m": 20,
+        "elevacion": 16,
+        "mira_lev_m": 1.8
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [],
+      "por": "Corrección del crítico, vuelta 2: 3C14 portada E1, M3D5 E2, 3C5 E9, 3C2 E11, 3C11 E12",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "mapa.gt18"
+      },
+      "cambios": {
+        "mira": [
+          -89.6,
+          16.6
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 1,
+      "quita": [],
+      "por": "Corrección del crítico, vuelta 2: 3C14 portada E1, M3D5 E2, 3C5 E9, 3C2 E11, 3C11 E12",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "mapa.gt18"
+      },
+      "cambios": {
+        "mira": [
+          -89.6,
+          16.6
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "quita": [],
+      "por": "Corrección del crítico, vuelta 2: 3C14 portada E1, M3D5 E2, 3C5 E9, 3C2 E11, 3C11 E12",
+      "elemento": "cifras:1",
+      "antes": {
+        "dura": 3.5
+      },
+      "cambios": {
+        "dura": 4.2
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "Corrección del crítico, vuelta 2: 3C14 portada E1, M3D5 E2, 3C5 E9, 3C2 E11, 3C11 E12",
+      "elemento": "eventos:1",
+      "antes": {
+        "tipo": "mapear",
+        "pieza": "mapa",
+        "accion": "levantar",
+        "dice": "pocos homicidios",
+        "dur": 1.2,
+        "unidades": [
+          "gt07",
+          "gt08",
+          "gt15",
+          "gt14"
+        ],
+        "km": 5
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 9,
+      "quita": [],
+      "por": "Corrección del crítico, vuelta 2: 3C14 portada E1, M3D5 E2, 3C5 E9, 3C2 E11, 3C11 E12",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "tic"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "Corrección del crítico, vuelta 2: 3C14 portada E1, M3D5 E2, 3C5 E9, 3C2 E11, 3C11 E12",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -1.2,
+          3.0
+        ],
+        "dist_m": 11,
+        "azimut": 65,
+        "elevacion": 13
+      },
+      "cambios": {
+        "mira": "reunion.policias",
+        "dist_m": 27,
+        "azimut": 130,
+        "elevacion": 17
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "Corrección del crítico, vuelta 2: 3C14 portada E1, M3D5 E2, 3C5 E9, 3C2 E11, 3C11 E12",
+      "elemento": "eventos:2",
+      "antes": null,
+      "cambios": {
+        "tipo": "mapear",
+        "pieza": "mapa",
+        "accion": "encender",
+        "dice": "un año peor",
+        "dur": 0.8,
+        "unidades": [
+          "gt18"
+        ],
+        "sfx": "tic"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "mapa.gt18",
+        "azimut": 10,
+        "elevacion": 55,
+        "dist_km": 400
+      },
+      "cambios": {
+        "mira": [
+          -89.6,
+          16.6
+        ],
+        "azimut": 0,
+        "elevacion": 86,
+        "dist_km": 1000
+      },
+      "quita": [],
+      "por": "C3D10: el cierre vuelve al encuadre nuevo del gancho (3C14 portada)"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "En Izabal fueron 22 mujeres, y su tasa subió 97.7 %. El primer lugar del mapa tuvo un año peor que el anterior.",
+        "final": "El primer lugar del mapa tuvo un año peor que el anterior."
+      },
+      "cambios": {
+        "texto": "En Izabal fueron 22 mujeres, y su tasa subió 97.7 %. ¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?",
+        "final": "¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [
+        "al"
+      ],
+      "por": "usuario: la policía de cerca y grande, el techo ≤ 20 %",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": null,
+        "mira": "reunion.policias",
+        "dist_m": 27,
+        "azimut": 130,
+        "elevacion": 17,
+        "mira_lev_m": 0.9,
+        "al": "fin"
+      },
+      "cambios": {
+        "dice": "se comunicaba",
+        "mira": [
+          -1.8,
+          1.4
+        ],
+        "dist_m": 15,
+        "azimut": 80,
+        "elevacion": 11,
+        "mira_lev_m": 1.2
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "usuario: la policía de cerca y grande, el techo ≤ 20 %",
+      "elemento": "camara:1",
+      "antes": null,
+      "cambios": {
+        "dice": "la policía",
+        "mira": [
+          -3.4,
+          1.2
+        ],
+        "dist_m": 9,
+        "azimut": 95,
+        "elevacion": 8,
+        "mira_lev_m": 1.4
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "usuario: la policía de cerca y grande, el techo ≤ 20 %",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 3.2
+      },
+      "cambios": {
+        "dur": 2.4
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -3.4,
+          1.2
+        ],
+        "dist_m": 9,
+        "azimut": 95,
+        "elevacion": 8,
+        "mira_lev_m": 1.4
+      },
+      "cambios": {
+        "mira": [
+          -3.1,
+          1.7
+        ],
+        "dist_m": 10,
+        "azimut": 105,
+        "elevacion": 13,
+        "mira_lev_m": 0.3
+      },
+      "quita": [],
+      "por": "usuario: la policía de cerca, el techo ≤ 20 %"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "usuario: la policía de cerca, el techo ≤ 20 %",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": "se comunicaba",
+        "mira": [
+          -1.8,
+          1.4
+        ],
+        "dist_m": 15,
+        "azimut": 80,
+        "elevacion": 11,
+        "mira_lev_m": 1.2
+      },
+      "cambios": {
+        "dice": "y a que la gente",
+        "mira": [
+          -2.0,
+          1.5
+        ],
+        "dist_m": 15,
+        "azimut": 42,
+        "elevacion": 14,
+        "mira_lev_m": 0.8
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "usuario: la policía de cerca, el techo ≤ 20 %",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "la policía",
+        "mira": [
+          -3.1,
+          1.7
+        ],
+        "dist_m": 10,
+        "azimut": 105,
+        "elevacion": 13,
+        "mira_lev_m": 0.3
+      },
+      "cambios": {
+        "dice": "bien con",
+        "mira": [
+          -3.3,
+          1.3
+        ],
+        "dist_m": 8.5,
+        "azimut": 85,
+        "elevacion": 20,
+        "mira_lev_m": 0.0
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "quita": [],
+      "por": "usuario: la policía de cerca, el techo ≤ 20 %",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 2.4
+      },
+      "cambios": {
+        "dur": 2.0
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 11,
+      "elemento": "anotaciones:0",
+      "antes": {
+        "radio_m": 3.5,
+        "fuerza": 0.75
+      },
+      "cambios": {
+        "radio_m": 6,
+        "fuerza": 0.45
+      },
+      "quita": [],
+      "por": "usuario: los agentes junto al comité, los dos a la vista"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [
+        "unidades"
+      ],
+      "por": "usuario: el último cuadro no queda casi negro; el mapa entero se enciende para buscar tu departamento",
+      "elemento": "eventos:2",
+      "antes": {
+        "accion": "encender",
+        "dur": 0.8,
+        "dice": "tu departamento",
+        "unidades": [
+          "gt18"
+        ]
+      },
+      "cambios": {
+        "accion": "restaurar",
+        "dur": 1.2,
+        "dice": "en el mapa"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario: el cierre termina sobre lo encendido del mapa con Izabal; captions con el cierre c3",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          -89.6,
+          16.6
+        ],
+        "dist_km": 1000,
+        "azimut": 0,
+        "elevacion": 86
+      },
+      "cambios": {
+        "mira": [
+          -89.6,
+          15.6
+        ],
+        "dist_km": 860,
+        "azimut": 0,
+        "elevacion": 78
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": null,
+      "quita": [],
+      "por": "usuario: el cierre termina sobre lo encendido del mapa con Izabal; captions con el cierre c3",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Homicidios de mujeres en Guatemala por departamento, 2025: Izabal 9.2 por cada cien mil mujeres; el país, 4.1. En Izabal fueron 22 mujeres y su tasa subió 97.7 % en un año.\n\nEl primer lugar del mapa tuvo un año peor que el anterior.\n\nHomicidios de mujeres por cada cien mil mujeres, por departamento (tasa interanual a diciembre de 2025; Diálogos con datos de la PNC):\nIzabal: 9.2\nEscuintla: 8.9\nGuatemala: 8.7\nSanta Rosa: 7.1\nZacapa: 6.9\nPetén: 6.3\nChiquimula: 6.1\nEl Progreso: 4.9\nSuchitepéquez: 4.9\nJalapa: 4.5\nRetalhuleu: 3.9\nJutiapa: 3.7\nSacatepéquez: 1.4\nChimaltenango: 1.4\nQuetzaltenango: 1.2\nSan Marcos: 1.2\nSololá: 1.1\nQuiché: 1\nHuehuetenango: 0.9\nAlta Verapaz: 0.8\nTotonicapán: 0.4\nBaja Verapaz: 0\n\n#Guatemala #homicidiosdemujeres #Izabal #datos",
+        "instagram": "Homicidios de mujeres en Guatemala, por departamento. En 2025 la PNC registró 389 mujeres víctimas de homicidio: 4.1 por cada cien mil mujeres en todo el país. Izabal encabeza con 9.2; Baja Verapaz no registró ninguna.\n\nEl primer lugar del mapa tuvo un año peor que el anterior.\n\nHomicidios de mujeres por cada cien mil mujeres, por departamento (tasa interanual a diciembre de 2025; Diálogos con datos de la PNC):\nIzabal: 9.2\nEscuintla: 8.9\nGuatemala: 8.7\nSanta Rosa: 7.1\nZacapa: 6.9\nPetén: 6.3\nChiquimula: 6.1\nEl Progreso: 4.9\nSuchitepéquez: 4.9\nJalapa: 4.5\nRetalhuleu: 3.9\nJutiapa: 3.7\nSacatepéquez: 1.4\nChimaltenango: 1.4\nQuetzaltenango: 1.2\nSan Marcos: 1.2\nSololá: 1.1\nQuiché: 1\nHuehuetenango: 0.9\nAlta Verapaz: 0.8\nTotonicapán: 0.4\nBaja Verapaz: 0\n\n#Guatemala #homicidiosdemujeres #Izabal #mapa",
+        "facebook": "En 2025, la PNC registró 389 mujeres víctimas de homicidio en Guatemala: 4.1 por cada cien mil mujeres. El mapa no es parejo: Izabal, Escuintla y el departamento de Guatemala encabezan, y el occidente y las Verapaces casi no se encienden. En Izabal fueron 22 mujeres y su tasa subió 97.7 % en un año.\n\nEl primer lugar del mapa tuvo un año peor que el anterior.\n\nHomicidios de mujeres por cada cien mil mujeres, por departamento (tasa interanual a diciembre de 2025; Diálogos con datos de la PNC):\nIzabal: 9.2\nEscuintla: 8.9\nGuatemala: 8.7\nSanta Rosa: 7.1\nZacapa: 6.9\nPetén: 6.3\nChiquimula: 6.1\nEl Progreso: 4.9\nSuchitepéquez: 4.9\nJalapa: 4.5\nRetalhuleu: 3.9\nJutiapa: 3.7\nSacatepéquez: 1.4\nChimaltenango: 1.4\nQuetzaltenango: 1.2\nSan Marcos: 1.2\nSololá: 1.1\nQuiché: 1\nHuehuetenango: 0.9\nAlta Verapaz: 0.8\nTotonicapán: 0.4\nBaja Verapaz: 0\n\n#Guatemala #homicidiosdemujeres",
+        "shorts": "Homicidios de mujeres por departamento en Guatemala: Izabal, 9.2 (2025)\n\nTodo el país, 4.1 por cada cien mil mujeres; 389 mujeres víctimas en 2025 (Diálogos con datos de la PNC).\n\nEl primer lugar del mapa tuvo un año peor que el anterior.\n\nHomicidios de mujeres por cada cien mil mujeres, por departamento (tasa interanual a diciembre de 2025; Diálogos con datos de la PNC):\nIzabal: 9.2\nEscuintla: 8.9\nGuatemala: 8.7\nSanta Rosa: 7.1\nZacapa: 6.9\nPetén: 6.3\nChiquimula: 6.1\nEl Progreso: 4.9\nSuchitepéquez: 4.9\nJalapa: 4.5\nRetalhuleu: 3.9\nJutiapa: 3.7\nSacatepéquez: 1.4\nChimaltenango: 1.4\nQuetzaltenango: 1.2\nSan Marcos: 1.2\nSololá: 1.1\nQuiché: 1\nHuehuetenango: 0.9\nAlta Verapaz: 0.8\nTotonicapán: 0.4\nBaja Verapaz: 0\n\n#Shorts #Guatemala #homicidiosdemujeres"
+      },
+      "cambios": {
+        "tiktok": "Homicidios de mujeres en Guatemala por departamento, 2025: Izabal 9.2 por cada cien mil mujeres; el país, 4.1. En Izabal fueron 22 mujeres y su tasa subió 97.7 % en un año.\n\n¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?\n\nHomicidios de mujeres por cada cien mil mujeres, por departamento (tasa interanual a diciembre de 2025; Diálogos con datos de la PNC):\nIzabal: 9.2\nEscuintla: 8.9\nGuatemala: 8.7\nSanta Rosa: 7.1\nZacapa: 6.9\nPetén: 6.3\nChiquimula: 6.1\nEl Progreso: 4.9\nSuchitepéquez: 4.9\nJalapa: 4.5\nRetalhuleu: 3.9\nJutiapa: 3.7\nSacatepéquez: 1.4\nChimaltenango: 1.4\nQuetzaltenango: 1.2\nSan Marcos: 1.2\nSololá: 1.1\nQuiché: 1\nHuehuetenango: 0.9\nAlta Verapaz: 0.8\nTotonicapán: 0.4\nBaja Verapaz: 0\n\n#Guatemala #homicidiosdemujeres #Izabal #datos",
+        "instagram": "Homicidios de mujeres en Guatemala, por departamento. En 2025 la PNC registró 389 mujeres víctimas de homicidio: 4.1 por cada cien mil mujeres en todo el país. Izabal encabeza con 9.2; Baja Verapaz no registró ninguna.\n\n¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?\n\nHomicidios de mujeres por cada cien mil mujeres, por departamento (tasa interanual a diciembre de 2025; Diálogos con datos de la PNC):\nIzabal: 9.2\nEscuintla: 8.9\nGuatemala: 8.7\nSanta Rosa: 7.1\nZacapa: 6.9\nPetén: 6.3\nChiquimula: 6.1\nEl Progreso: 4.9\nSuchitepéquez: 4.9\nJalapa: 4.5\nRetalhuleu: 3.9\nJutiapa: 3.7\nSacatepéquez: 1.4\nChimaltenango: 1.4\nQuetzaltenango: 1.2\nSan Marcos: 1.2\nSololá: 1.1\nQuiché: 1\nHuehuetenango: 0.9\nAlta Verapaz: 0.8\nTotonicapán: 0.4\nBaja Verapaz: 0\n\n#Guatemala #homicidiosdemujeres #Izabal #mapa",
+        "facebook": "En 2025, la PNC registró 389 mujeres víctimas de homicidio en Guatemala: 4.1 por cada cien mil mujeres. El mapa no es parejo: Izabal, Escuintla y el departamento de Guatemala encabezan, y el occidente y las Verapaces casi no se encienden. En Izabal fueron 22 mujeres y su tasa subió 97.7 % en un año.\n\n¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?\n\nHomicidios de mujeres por cada cien mil mujeres, por departamento (tasa interanual a diciembre de 2025; Diálogos con datos de la PNC):\nIzabal: 9.2\nEscuintla: 8.9\nGuatemala: 8.7\nSanta Rosa: 7.1\nZacapa: 6.9\nPetén: 6.3\nChiquimula: 6.1\nEl Progreso: 4.9\nSuchitepéquez: 4.9\nJalapa: 4.5\nRetalhuleu: 3.9\nJutiapa: 3.7\nSacatepéquez: 1.4\nChimaltenango: 1.4\nQuetzaltenango: 1.2\nSan Marcos: 1.2\nSololá: 1.1\nQuiché: 1\nHuehuetenango: 0.9\nAlta Verapaz: 0.8\nTotonicapán: 0.4\nBaja Verapaz: 0\n\n#Guatemala #homicidiosdemujeres",
+        "shorts": "Homicidios de mujeres por departamento en Guatemala: Izabal, 9.2 (2025)\n\nTodo el país, 4.1 por cada cien mil mujeres; 389 mujeres víctimas en 2025 (Diálogos con datos de la PNC).\n\n¿Dónde quedó tu departamento en el mapa de homicidios de mujeres?\n\nHomicidios de mujeres por cada cien mil mujeres, por departamento (tasa interanual a diciembre de 2025; Diálogos con datos de la PNC):\nIzabal: 9.2\nEscuintla: 8.9\nGuatemala: 8.7\nSanta Rosa: 7.1\nZacapa: 6.9\nPetén: 6.3\nChiquimula: 6.1\nEl Progreso: 4.9\nSuchitepéquez: 4.9\nJalapa: 4.5\nRetalhuleu: 3.9\nJutiapa: 3.7\nSacatepéquez: 1.4\nChimaltenango: 1.4\nQuetzaltenango: 1.2\nSan Marcos: 1.2\nSololá: 1.1\nQuiché: 1\nHuehuetenango: 0.9\nAlta Verapaz: 0.8\nTotonicapán: 0.4\nBaja Verapaz: 0\n\n#Shorts #Guatemala #homicidiosdemujeres"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          -89.6,
+          15.6
+        ],
+        "elevacion": 78,
+        "dist_km": 860
+      },
+      "cambios": {
+        "mira": [
+          -89.6,
+          16.6
+        ],
+        "elevacion": 86,
+        "dist_km": 1000
+      },
+      "quita": [],
+      "por": "C3D10: el cierre vuelve al encuadre del gancho"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          -89.6,
+          16.6
+        ],
+        "dist_km": 1000,
+        "azimut": 0,
+        "elevacion": 86
+      },
+      "cambios": {
+        "mira": [
+          -89.6,
+          15.6
+        ],
+        "dist_km": 860,
+        "azimut": 0,
+        "elevacion": 78
+      },
+      "quita": [],
+      "por": "usuario: el último cuadro termina sobre Izabal encendido"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "elemento": "eventos:2",
+      "antes": {
+        "accion": "restaurar",
+        "orden": null,
+        "dur": 1.2
+      },
+      "cambios": {
+        "accion": "pintar",
+        "orden": "juntos",
+        "dur": 1.4
+      },
+      "quita": [],
+      "por": "usuario: el mundo se ve detrás de la frase final (el mapa entero a color para buscar tu departamento)"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "elemento": "velo",
+      "antes": {
+        "velo": 0.5
+      },
+      "cambios": {
+        "velo": 0.4
+      },
+      "quita": [],
+      "por": "usuario: que el mundo se vea detrás de la frase final (C3D10)"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario: el mapa entero encendido detrás de la frase final",
+      "elemento": "eventos:2",
+      "antes": {
+        "dice": "en el mapa",
+        "dur": 1.4
+      },
+      "cambios": {
+        "dice": "tu departamento",
+        "dur": 1.2
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 12,
+      "quita": [],
+      "por": "usuario: el mapa entero encendido detrás de la frase final",
+      "elemento": "eventos:3",
+      "antes": null,
+      "cambios": {
+        "tipo": "mapear",
+        "pieza": "mapa",
+        "accion": "restaurar",
+        "dice": "en el mapa",
+        "dur": 1.0
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 2,
+      "elemento": "cifras:1",
+      "antes": {
+        "rotulo": "por cada cien mil mujeres · todo el país"
+      },
+      "cambios": {
+        "rotulo": "el país entero · por cada cien mil"
+      },
+      "quita": [],
+      "por": "VOZ±: la cifra del país se alcanza a leer si la voz sale 15 % más rápida"
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 4,
+      "quita": [],
+      "por": "VOZ±: las cifras de Escuintla y Guatemala se alcanzan a leer si la voz sale 15 % más rápida",
+      "elemento": "cifras:0",
+      "antes": {
+        "rotulo": "por cada cien mil mujeres · Escuintla"
+      },
+      "cambios": {
+        "rotulo": "Escuintla · por cada cien mil"
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "escena": 4,
+      "quita": [],
+      "por": "VOZ±: las cifras de Escuintla y Guatemala se alcanzan a leer si la voz sale 15 % más rápida",
+      "elemento": "cifras:1",
+      "antes": {
+        "rotulo": "por cada cien mil mujeres · Guatemala"
+      },
+      "cambios": {
+        "rotulo": "Guatemala · por cada cien mil"
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c3",
+    "por": "usuario"
+  },
+  "id": "video3d-homicidios-mujeres-por-departamento",
+  "slug": "homicidios-mujeres-por-departamento",
+  "tema": "Dónde matan más mujeres en Guatemala: homicidios de mujeres por cada 100,000 mujeres, por departamento, 2025 (Diálogos con datos de la PNC)",
+  "fecha": "2026-12-18",
+  "paleta": "terracota",
+  "musica": "terracota-2",
+  "desde": null,
+  "modo": "relieve",
+  "motor": "three",
+  "duracion_s": 94.4,
+  "creditos_voz": 666
+}

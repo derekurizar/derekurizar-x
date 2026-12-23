@@ -1,0 +1,172 @@
+{
+ "tipo": "carrilreversible",
+ "clase": "evento",
+ "cuando": "paso por turnos junto a una obra: conos cierran un sentido y su fila espera; el otro usa el carril prestado, sus flechas giran; luego cambia el turno",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "laderaacceso"
+   ],
+   "requerido": true,
+   "descripcion": "la laderaacceso cuya vía se da por turnos (ponle `vehiculos: 0`: el tránsito lo pone el flujo)"
+  },
+  "flujo": {
+   "tipo": "pieza",
+   "piezas": [
+    "flujo"
+   ],
+   "requerido": true,
+   "descripcion": "el flujo que corre por los caminos de la pieza («<pieza>.carril-1…n» y «<pieza>.reversible»; no uses a la vez el carril-n y el reversible: son el mismo): el sentido que espera frena ante los conos y arranca en el cambio de turno"
+  },
+  "sentido": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "subida",
+    "bajada"
+   ],
+   "defecto": "subida",
+   "descripcion": "el sentido que PASA en este turno: «subida» = el de los carriles del lado de la ladera, que además toma el carril prestado (las flechas giran); «bajada» = el del muro (el sentido propio del reversible), que pasa por su carril mientras el otro espera. Convención del dibujo: la fuente no dice cuál sube"
+  },
+  "carril": {
+   "tipo": "texto",
+   "requerido": false,
+   "defecto": "reversible",
+   "descripcion": "el carril que se presta: «reversible» (el del muro) o «carril-N» de los del sentido del muro"
+  },
+  "espera_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 0.5,
+   "descripcion": "segundos con el paso interrumpido entre que los conos cierran (t + 1.4) y el ACENTO, cuando las flechas giran y el otro sentido toma el carril prestado (acento = t + 1.4 + espera_s); el cambio de turno va en t + dur − 1.2"
+  },
+  "tramo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    20,
+    160
+   ],
+   "defecto": 60,
+   "descripcion": "largo del tramo con el carril prestado, centrado en el pie de la ladera (ilustrativo; se recorta a lo que cabe en la vía)"
+  },
+  "agentes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    2
+   ],
+   "defecto": 2,
+   "descripcion": "agentes de tránsito genéricos: el que cierra junto a los conos y el que vigila el otro extremo del tramo"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "los agentes, del personaje «policia» de la biblioteca (false: el muñeco genérico)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo (el desorden de los conos, el desfase de los agentes)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "animar",
+  "gente"
+ ],
+ "usa": [
+  "policia",
+  "persona",
+  "carro"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "conos de 75 cm (base con chaflán, cuerpo naranja con dos franjas reflejantes) que se corren uno tras otro de su fila en la acera a una línea que atraviesa los carriles del sentido que espera, y conos de encauce sobre la raya que divide los sentidos",
+  "la fila del sentido que espera, que se detiene ante los conos y arranca en el cambio de turno (frenar y acelerar sobre el flujo)",
+  "flechas pintadas a lo largo del carril prestado que giran al sentido que pasa (con sobrepaso, una tras otra) y toman el acento",
+  "carros del carril vecino que se pasan al carril prestado cuando se cruzaron con el último carro detenido y vuelven antes de los conos, sin atravesar a nadie",
+  "dos agentes de tránsito genéricos (policía de la biblioteca, sin insignia): el que cierra camina de la acera a su puesto frente a la fila y regresa; el otro vigila el otro extremo",
+  "de noche: flechas encendidas, franjas reflejantes vivas y faros de los carros"
+ ],
+ "animado": "todo función de t: el agente camina a su puesto, los conos se corren con un arco y bambolean al posarse, la fila frena; en el acento las flechas giran 180° en ola y el carril prestado se llena con los carros que se pasan (su lugar, la mitad del hueco entre dos del flujo vecino); en el cambio de turno los conos vuelven en orden inverso, las flechas regresan y arranca la otra fila",
+ "gente": "agentes de tránsito (policia de la biblioteca): caminar y de_pie",
+ "distancia_m": [
+  60,
+  220
+ ],
+ "caja_m": [
+  90,
+  16,
+  2
+ ],
+ "poses": [
+  "caminar",
+  "de_pie"
+ ],
+ "necesita": [
+  {
+   "tipo": "laderaacceso",
+   "id": "ladera",
+   "vehiculos": 0,
+   "avance": 1,
+   "cortar_s": null,
+   "plan_s": null,
+   "polvo": 0.3
+  },
+  {
+   "tipo": "flujo",
+   "id": "trafico",
+   "carriles": [
+    "ladera.carril-1",
+    "ladera.carril-2",
+    "ladera.reversible"
+   ],
+   "vel_kmh": 30,
+   "densidad": 40,
+   "tipos": {
+    "carro": 0.85,
+    "camion": 0.15
+   },
+   "semilla": 3
+  }
+ ],
+ "camara_prueba": {
+  "mira": [
+   6.7,
+   12
+  ],
+  "azimut": 205,
+  "elevacion": 36,
+  "dist": 64
+ },
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 9.0,
+  "tipo": "carrilreversible",
+  "pieza": "ladera",
+  "flujo": "trafico",
+  "sentido": "subida",
+  "carril": "reversible",
+  "espera_s": 0.5,
+  "tramo_m": 50
+ },
+ "base_prueba": "esquema_liso"
+}

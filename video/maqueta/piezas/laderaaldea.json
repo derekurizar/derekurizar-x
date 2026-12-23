@@ -1,0 +1,284 @@
+{
+ "tipo": "laderaaldea",
+ "clase": "pieza",
+ "cuando": "ladera del altiplano con aldea dispersa: casas, milpa y hortalizas (planas o en terrazas), pinos, rebaño, gente en parcelas y patios",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la aldea (un lugar del mundo o [x, y] en metros en un esquema); el pie de la ladera queda ≈ 210 m hacia atrás de `rumbo` y las cumbres ≈ 610 m hacia adelante; lo habitado ocupa ≈ 600 × 600 m, hasta el pie"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "hacia dónde sube la ladera (grados; 0 = este, 90 = norte). Para verla de frente, ladera arriba: azimut = rumbo − 90, elevación 15–30°, dist 150–700 (mira «centro», «parcela», «rebano» o «pastor», que siguen al rebaño); de lado: azimut = rumbo ± 0 o ± 180",
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "escala de todo (1 = medidas reales: casas de 6–9 m, matas de milpa de 1.6–2.4 m, pinos de 9–20 m)",
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "casas chicas de adobe con teja o de block con lámina, mezcladas, en grupos pequeños (3–4) y algunas sueltas, cada una con su patio",
+   "rango": [
+    10,
+    40
+   ],
+   "defecto": 32
+  },
+  "parcelas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "parcelas chicas (18–34 × 26–56 m) de milpa o de hortalizas, en retazos por las curvas de nivel, cada una con lindero de piedra o de arbustos",
+   "rango": [
+    6,
+    30
+   ],
+   "defecto": 28
+  },
+  "hortalizas": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "la parte de las parcelas que son de hortalizas (camellones con repollos, hojas y cebollas); el resto, milpa. La parcela «parcela» siempre es milpa",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.35
+  },
+  "pinos": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "densidad de las manchas de pino (irregulares, por la ladera y en las cumbres; 0 = sin pinos)",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6
+  },
+  "ovejas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "ovejas del rebaño que pasta y avanza despacio; el lugar «rebano» lo sigue (0 = sin rebaño)",
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 14
+  },
+  "pastor": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "quien cuida el rebaño (un personaje con ropa de campo, sin traje de ningún pueblo) y su perro que lo rodea",
+   "defecto": true
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "gente trabajando: cosecha en la milpa, rastrilla las hortalizas, carga costales junto a la parcela y sube por la vereda",
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 6
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "la gente con los personajes de la biblioteca (campesino, campesina); false = las figuras simples persona y mujer",
+   "defecto": true
+  },
+  "perros": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "perros de patio, echados o quietos (además del perro del rebaño)",
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3
+  },
+  "gallinas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "gallinas de patio que caminan y picotean (tres por casa)",
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 12
+  },
+  "pendiente": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto sube la ladera (0 = suave, 8 %; 0.6 = 21 %; desde 0.6 se empina más rápido: 0.9 ≈ 42 %, 1 ≈ 56 %, una ladera del altiplano que se nota en el cuadro)",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "el azar fijo: dónde caen las casas, las parcelas, los pinos y el rebaño, y las ondas del terreno",
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1
+  },
+  "rebano_desde_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "defecto": 0,
+   "descripcion": "el segundo del video desde el que el rebaño empieza a avanzar (antes pasta en su sitio); los lugares «<id>.rebano» y «<id>.pastor» lo siguen en cualquier segundo (tramos), así la cámara y las marcas lo encuentran sin adivinar coordenadas"
+  },
+  "personas_patio": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 0,
+   "descripcion": "gente en los patios de las casas (aparte de `personas`), de cuerpo entero a 30–60 m: 1 tiende la ropa en un tendedero y 2 desgrana mazorcas en cuclillas sobre un petate (en el patio de una casa de adobe fija, el lugar «<id>.patio»); 3 rastrilla y barre un patio vecino; 4 tiende otra ropa al lado. 0 = la aldea de siempre"
+  },
+  "terrazas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "las parcelas de la ladera en TERRAZAS por las curvas de nivel (conservación de suelos): bancos planos de 1.5 m de alto con su talud al frente, muro de piedra o barrera viva en el labio y la siembra en hileras que siguen la curva; con > 0 las parcelas crecen y la milpa sube a la parte alta de la ladera en franjas de terrazas y llena el pasto entre las casas (≈ 18 × terrazas más). 0 = las parcelas planas de siempre; 1 = bancos del todo planos"
+  },
+  "personas_parcela": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 0,
+   "descripcion": "gente que se distingue cerca de los lugares (aparte de `personas`): 1 cosecha y 2 rastrilla en la parcela fija («<id>.parcela»); 3 y 4 cosechan o rastrillan en la parcela más cercana al patio (≤ 60 m de «<id>.patio»; si no hay, en la fija). Con terrazas, van por el labio de un banco"
+  },
+  "vereda_vestida": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "viste la vereda por donde se baja de la aldea: un sendero de tierra del patio («<id>.patio», con personas_patio > 0) hasta la vereda y, por la bajada hasta el llano, parcelas angostas de milpa u hortaliza a cada lado (hileras paralelas al camino), con cerco de varas o lindero de piedra del lado de la vereda y piedra o matas atrás, y matorral y piedras en los huecos; más alto = más tramos de parcela y matorral más tupido. Publica el camino «<id>.bajada» (para quien baja del patio) y el lugar «vereda» pasa a media ladera, entre esas parcelas (seguirlo de cerca: dist 30–60, elevación 12–20 y azimut ≈ rumbo − 130, de frente a quien baja, con la ladera detrás; desde atrás, azimut ≈ rumbo + 50, la cámara queda ladera arriba y con pendiente ≥ 0.6 necesita elevación ≥ 30° para no quedar bajo el terreno). 0 = la aldea de siempre"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "usa": [
+  "campesino",
+  "campesina",
+  "persona",
+  "mujer",
+  "perro",
+  "gallina"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "vereda",
+  "azimut": -40,
+  "elevacion": 16,
+  "dist": 40
+ },
+ "ejemplo": {
+  "id": "ladera",
+  "tipo": "laderaaldea",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 1,
+  "casas": 32,
+  "parcelas": 28,
+  "hortalizas": 0.35,
+  "pinos": 0.6,
+  "ovejas": 14,
+  "pastor": true,
+  "personas": 6,
+  "personajes": true,
+  "perros": 3,
+  "gallinas": 12,
+  "pendiente": 0.9,
+  "semilla": 1,
+  "rebano_desde_s": 0,
+  "personas_patio": 3,
+  "terrazas": 0.9,
+  "personas_parcela": 3,
+  "vereda_vestida": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la ladera que sube desde un llano, con un lomo y una hondonada suaves, y los cerros detrás con sus cumbres",
+  "pasto con manchas de tierra, matorral y piedras sueltas",
+  "casas chicas de adobe con techo de teja (cimiento de piedra, zócalo, corredor de postes) y de block con techo de lámina (solera, juntas), mezcladas, en grupos pequeños y algunas sueltas, sobre su terraza",
+  "cuartos anexos con techo de lámina, patios de tierra al frente y cercos de varas",
+  "muchas parcelas chicas en retazos por las curvas de nivel: milpa (matas con hojas y espiga) y hortalizas (camellones con repollos, hojas y cebollas)",
+  "linderos de piedra o de arbustos alrededor de cada parcela",
+  "con terrazas: bancos planos por las curvas de nivel con su talud, muro de piedra o barrera viva en el labio, hileras de milpa u hortalizas que siguen la curva, y franjas de milpa en terrazas en la parte alta de la ladera",
+  "costales de la cosecha junto a la parcela",
+  "manchas irregulares de pino por la ladera y en las cumbres (nunca un bloque)",
+  "un camino de tierra en zigzag con piedras a la orilla y una vereda que sube entre las casas",
+  "un rebaño de ovejas que pasta y avanza con quien lo cuida y su perro (los lugares «rebano» y «pastor» lo siguen)",
+  "gente trabajando (personajes de la biblioteca): cosechar, rastrillar, cargar; alguien que sube la vereda",
+  "perros de patio y gallinas",
+  "con personas_patio: patios con gente (tender la ropa en un tendedero que se mece, desgranar mazorcas en cuclillas sobre un petate con su canasto de grano, mazorcas y olotes, barrer con el rastrillo hasta un montoncito de hojas)",
+  "con personas_parcela: gente cosechando y rastrillando en la parcela fija y en la más cercana al patio",
+  "con vereda_vestida: el sendero de tierra del patio a la vereda y, por la bajada, parcelas angostas de milpa u hortaliza a cada lado con cerco de varas (horcones y dos varas, con su paso de piedras) o lindero de piedra, y matorral con piedras en los huecos",
+  "de noche: ventanas y puertas encendidas"
+ ],
+ "animado": "las ovejas pastan (bajan y suben la cabeza) y el rebaño avanza despacio con quien lo cuida detrás y el perro que trota alrededor; la gente cosecha (también la de personas_parcela, por el labio de los bancos), rastrilla avanzando por el camellón y carga costales; alguien sube y baja la vereda; las gallinas caminan y picotean; en los patios, quien tiende alza la ropa al alambre, quien desgrana mueve las manos sobre el canasto, quien barre va y viene, y la ropa tendida se mece; de noche las ventanas titilan (todo función de t)",
+ "gente": true,
+ "poses": [
+  "cosechar",
+  "rastrillar",
+  "cargar",
+  "caminar",
+  "de_pie",
+  "cuclillas"
+ ],
+ "distancia_m": [
+  40,
+  1400
+ ],
+ "caja_m": [
+  1660,
+  1320,
+  240
+ ]
+}

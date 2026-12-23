@@ -1,0 +1,75 @@
+{
+ "tipo": "pinoaltura",
+ "clase": "objeto",
+ "cuando": "pino de las alturas suelto y grande, de cerca: corteza parda rojiza en placas, copa abierta en penachos que se mecen; el pinar alto de los volcanes",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 17.0,
+  "ancho_m": 17.0,
+  "alto_m": 26.0
+ },
+ "poses": [
+  "mecer",
+  "quieto"
+ ],
+ "variantes": "variante del actor = el verde de las agujas: 0 verde pino hondo (el de la pieza pinaraltura), 1 algo amarillento, 2 gris verdoso",
+ "ejemplo": {
+  "objeto": "pinoaltura"
+ },
+ "camara_prueba": {
+  "azimut": 25,
+  "elevacion": 12,
+  "dist": 70
+ },
+ "uso": {
+  "id": "pino-alto",
+  "tipo": "actor",
+  "objeto": "pinoaltura",
+  "lugar": "pino",
+  "rumbo": 0,
+  "tamano": 1,
+  "variante": 0,
+  "pose": "mecer",
+  "pose_param": {
+   "tronco": 1,
+   "alto": 26,
+   "carga": 0.6
+  }
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "fuste grueso (más de 1 m de diámetro al pie) que se inclina y se tuerce, sin fuste recto obligatorio",
+  "corteza vieja parda rojiza en placas sobre fisuras oscuras, más clara arriba",
+  "doce ramas abiertas que salen casi horizontales y se levantan, con sus ramillas",
+  "las hojas en grupos en los ápices: un penacho de agujas en cada punta (núcleo, cerdas en abanico y su sombra)",
+  "el líder de la punta con su penacho grande",
+  "raíces que asoman al pie y muñones de ramas secas bajo la copa",
+  "tres formas por semilla: alto y casi derecho, inclinado con la copa cargada a un lado, viejo y ancho de punta aplanada"
+ ],
+ "animado": "pose mecer: la copa cabecea despacio con las rachas y cada rama sube y baja a su ritmo (los penachos de arriba y de las ramas largas, más); pose quieto: nada se mueve",
+ "gente": false,
+ "distancia_m": [
+  12,
+  250
+ ],
+ "caja_m": [
+  17,
+  17,
+  26
+ ],
+ "pose_param": {
+  "tronco": "la forma: 0 alto y casi derecho · 1 inclinado y torcido, la copa cargada a un lado · 2 viejo y ancho, punta aplanada (sin él, por semilla)",
+  "alto": "altura del árbol: 20–30 m (lo verificado; defecto 25)",
+  "carga": "fuerza del viento en la pose mecer: 0–1 (defecto 0.6); 0 = como quieto",
+  "periodo": "cada cuántos segundos vuelve la racha: 3–20 (defecto 7.3)",
+  "fase": "0–1: desfasa el meneo (sin él, por semilla)",
+  "nota": "actor quieto en un lugar; tamano 1 = medida real. De primer plano (12–60 m) junto a la pieza pinaraltura, un pino suelto delante de su ladera; varios en fila con `tronco` distinto. El viento sopla siempre del mismo lado del mundo, sea cual sea el giro del árbol. Los nombres (tronco, carga) son los que acepta el pose_param del actor"
+ }
+}

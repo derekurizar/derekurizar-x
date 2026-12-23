@@ -1,7 +1,7 @@
 {
  "tipo": "faldavolcan",
  "clase": "pieza",
- "cuando": "falda de volcán genérico con su pueblo al pie (barrancos, bosque, milpas; plaza, iglesia, casas de adobe y paja): lo que baja del monte sin erupción",
+ "cuando": "falda de volcán con su pueblo al pie (o la aldea de 1541: conventos, cercas de caña, cañadas y arroyos): lo que baja del monte sin erupción",
  "parametros": {
   "lugar": {
    "tipo": "lugar",
@@ -84,6 +84,42 @@
    "defecto": 0.2,
    "descripcion": "qué tan regular es el trazo: 0 = caminos que serpentean y casas sueltas mal alineadas; 1 = calles rectas en damero y casas a cordel"
   },
+  "canadas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    5
+   ],
+   "defecto": 1,
+   "descripcion": "cuántas cañadas bajan por la cara del pueblo: 1 = solo el cauce (la falda de siempre); hasta 4 más que convergen hacia el cauce al pie (sin nombres). El alud sigue bajando por el cauce"
+  },
+  "arroyos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    5
+   ],
+   "defecto": 0,
+   "descripcion": "cuántos arroyos corren (agua que baja, con rizos que se mueven) por el fondo del cauce, de las cañadas y de los barrancos vecinos y por el llano hasta la aldea; con `lluvia` van más anchos, turbios y rápidos. Publica los caminos «<id>.arroyo-N» y el lugar «arroyos»"
+  },
+  "conventos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 0,
+   "descripcion": "cuántos conventos genéricos hay en la aldea: nave sencilla de adobe con contrafuertes y techo de paja (sin torre, espadaña ni teja), cruz de madera en el hastial, patio cercado de caña con su árbol y una crujía baja al fondo; de noche, la puerta encendida. Publica «convento-1…3»; el alud los entierra como a las casas"
+  },
+  "plaza": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "false: sin plaza, sin su árbol, su farol ni la iglesia genérica (el centro se llena de solares) y la aldea queda dividida por cercas de caña a lo largo de los caminos; los lugares «plaza» e «iglesia» se siguen publicando (el centro de la aldea). Con traza 0 y teja 0: la aldea de 1541"
+  },
   "semilla": {
    "tipo": "entero",
    "requerido": false,
@@ -111,15 +147,19 @@
    0,
    0
   ],
-  "rumbo": 90,
+  "rumbo": 270,
   "tamano": 1,
   "casas": 30,
-  "lluvia": 0.3,
+  "lluvia": 0.5,
   "ventanas": true,
-  "personas": 6,
-  "teja": 0.1,
-  "traza": 0.2,
-  "semilla": 1
+  "personas": 0,
+  "teja": 0,
+  "traza": 0,
+  "semilla": 1,
+  "canadas": 5,
+  "arroyos": 5,
+  "conventos": 3,
+  "plaza": false
  },
  "nivel": "escenario",
  "contiene": [
@@ -136,9 +176,13 @@
   "humo de fogón por los techos de paja",
   "un farol de madera con su linterna en la plaza (de noche, encendido, con su charco de luz)",
   "de noche: ventanas y puertas encendidas, el frente de las casas y la calle bañados de luz cálida, la fachada de la iglesia iluminada y su atrio",
-  "lluvia en rayas con viento, si se pide"
+  "lluvia en rayas con viento, si se pide",
+  "con `canadas`: hasta cuatro cañadas más que bajan por la cara del pueblo y convergen hacia el cauce al pie",
+  "con `arroyos`: agua que corre por el fondo de las cañadas y por el llano hasta la aldea, con piedras mojadas en la orilla (más crecida con lluvia)",
+  "con `conventos`: nave sencilla de adobe y paja con contrafuertes y cruz de madera, patio cercado de caña con árbol y crujía baja",
+  "con `plaza: false`: la aldea sin plaza ni iglesia, dividida por cercas de caña a lo largo de los caminos"
  ],
- "animado": "la gente camina por la plaza y las calles (posición = función de t), el humo de los fogones sube y se lo lleva el viento, de noche la luz de las ventanas, las puertas y el farol tiembla y, con lluvia, las rayas caen sesgadas",
+ "animado": "la gente camina por la plaza y las calles (posición = función de t), el humo de los fogones sube y se lo lleva el viento, de noche la luz de las ventanas, las puertas y el farol tiembla y, con lluvia, las rayas caen sesgadas; los arroyos corren (rizos claros que bajan, fase = función de t; más rápidos con lluvia) y del fogón de cada convento sube humo",
  "gente": true,
  "distancia_m": [
   60,
@@ -148,5 +192,12 @@
   1600,
   1300,
   480
- ]
+ ],
+ "camara_prueba": {
+  "mira": "pueblo",
+  "azimut": 215,
+  "elevacion": 15,
+  "dist": 520
+ },
+ "base_prueba": "esquema_liso"
 }

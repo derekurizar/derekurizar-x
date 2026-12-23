@@ -228,6 +228,10 @@ TikTok y cubre las otras en publicaciones normales; las guías de anuncios de Me
   clave si el guion la trae.
 - **Texto**: `caption.md` con una sección por plataforma (`caption.tiktok|instagram|facebook|shorts`; V5 exige las
   cuatro; la primera línea de `shorts` es el título de YouTube, ≤ 100 caracteres, y lleva `#Shorts`).
+  **Los hashtags van siempre al final** de cada bloque (V5h, usuario 2026-12-13): después del primer hashtag no va
+  nada más, salvo el `#Shorts` del título de YouTube. Lo exigen los `guion --check` de todos los flujos de video y
+  `make validate` en todo `caption.md` entregado; `escribir_caption` y `/inyectar-anuncio` los dejan al final solos
+  (`scripts/hashtags.py`; `hashtags.py arreglar <caption.md>` corrige uno ya escrito).
 - **Miniatura**: una `portada_*.png` (1080×1920); lo importante va en el 3:4 central, que es lo que muestran las
   cuadrículas de perfil de Instagram y TikTok. En Shorts se elige en la app.
 - **Sonido**: −14 LUFS y −1 dBTP (V8) sirven en las cuatro; ninguna publica un objetivo.

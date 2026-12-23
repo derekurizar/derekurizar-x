@@ -12,7 +12,11 @@
 //   en anillo y flujos), caldera (la columna se corta, el paraguas se abre y se deshace a los lados; el cono se hunde y
 //   queda la olla vacía y gris), llenar (los ríos corren y el agua sube con el relleno), volcanes (crecen los conos del sur),
 //   piso (se enciende la línea del piso viejo), salidas (0–0.4: el borde se resalta cerrado; 0.4–1: gotas que bajan a la
-//   roca y vapor que sube). Sin lava, sin humo en los conos del sur, sin fallas, sin flecha al mar.
+//   roca y vapor que sube), olas (el agua se pica: crestas claras en la cara del corte y espuma en parches sobre el lago;
+//   las lanchas cabecean). Sin lava, sin humo en los conos del sur, sin fallas, sin flecha al mar.
+// - PARA LEER DE LEJOS (2–4 km de cámara): `lanchas_escala` agranda las lanchas y su estela, `estela: "larga"` les pone una
+//   estela en V larga y clara, `orilla_escala` agranda y llena los pueblos (casas con tejado), los muelles y el tul. Con
+//   sus defectos, la pieza de siempre. Publica también orilla-norte/sur/este/oeste a la altura del agua (calderacorte.py).
 // Sin colores escritos (ctx.tonos, ctx.COL, ctx.lin); sin texto ni números. La misma cuenta vive en calderacorte.py.
 (function (MAQ) {
   const TAU = 2 * Math.PI;
@@ -127,6 +131,8 @@
           return (q(ix, iy) * (1 - sx) + q(ix + 1, iy) * sx) * (1 - sy) + (q(ix, iy + 1) * (1 - sx) + q(ix + 1, iy + 1) * sx) * sy;
         };
         const NCONOS = clamp(p.conos_sur | 0, 0, 3), NRIOS = clamp(p.rios | 0, 0, 3), CEN = clamp(p.ceniza, 0, 1);
+        // lectura de lejos (defectos = la pieza de siempre): lanchas, estela y orilla
+        const LE = clamp(p.lanchas_escala || 1, 1, 4), OE = clamp(p.orilla_escala || 1, 1, 3), ESTELA = p.estela === "larga", OX = OE - 1;
         const mats = [], tintes = [];
         const cara = (acc, P, col, ref) => {
           const [A, B, , Dd] = P, e1 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], e2 = [Dd[0] - A[0], Dd[1] - A[1], Dd[2] - A[2]];
@@ -301,30 +307,49 @@
 
         // ================= la orilla de hoy: pueblos genéricos, muelles chicos, tul y lanchas
         const casas = malla.nueva(), focos = malla.nueva(), muelles = malla.nueva(), tul = malla.nueva(), DOCK = [];
-        PUEBLOS.forEach((ang, kp) => {
+        // un tejado a dos aguas (solo con `orilla_escala` > 1: la silueta de casa que se lee de lejos)
+        const tejado = (acc, u, v, a, b, z, hr, col) => {
+          const a2 = a / 2 + 1, b2 = b / 2 + 1;
+          cara(acc, [E(u - a2, v - b2, z), E(u + a2, v - b2, z), E(u + a2, v, z + hr), E(u - a2, v, z + hr)], col, wd(0, -1, 1.2));
+          cara(acc, [E(u + a2, v + b2, z), E(u - a2, v + b2, z), E(u - a2, v, z + hr), E(u + a2, v, z + hr)], col.clone().multiplyScalar(0.9), wd(0, 1, 1.2));
+          for (const sg of [-1, 1]) cara(acc, [E(u + sg * a / 2, v - b / 2, z), E(u + sg * a / 2, v + b / 2, z), E(u + sg * a / 2, v, z + hr), E(u + sg * a / 2, v, z + hr)], cMuro.clone().multiplyScalar(0.86), wd(sg, 0, 0));
+        };
+        const sC = 1 + 0.35 * OX, NCAS = Math.round(18 * (1 + 0.6 * OX)), NINT = Math.round(80 * (1 + 0.6 * OX));
+        (OE >= 1.5 ? PUEBLOS.concat([166]) : PUEBLOS).forEach((ang, kp) => {
           const th0 = ang * Math.PI / 180, rw = rhoEn(0, th0, ph, rel);
-          for (let i = 0, n = 0; i < 80 && n < 18; i++) {
-            const th = th0 + (hz(kp * 97 + i, 40) - 0.5) * 0.22, rho = rhoEn((12 + 70 * hz(kp * 97 + i, 41)), th, ph, rel), u = RU * rho * Math.cos(th), v = RV * rho * Math.sin(th);
+          for (let i = 0, n = 0; i < NINT && n < NCAS; i++) {
+            const th = th0 + (hz(kp * 97 + i, 40) - 0.5) * 0.22 * (1 + 0.3 * OX), rho = rhoEn((12 + 70 * hz(kp * 97 + i, 41)), th, ph, rel), u = RU * rho * Math.cos(th), v = RV * rho * Math.sin(th);
             if (v < 30 || distRio(u, v) < 60) continue;
-            const z = T(u, v), a = 14 + 8 * hz(i, 42), b = 10 + 5 * hz(i, 43), h = 7 + 3 * hz(i, 44);
-            const col = cMuro.clone().lerp(C("tierra_alta"), 0.3 * hz(i, 45)).multiplyScalar(0.9 + 0.15 * hz(i, 46));
-            caja(casas, u - a / 2, u + a / 2, v - b / 2, v + b / 2, z - 6 * ex, z + h, col, cTecho.clone().multiplyScalar(0.85 + 0.2 * hz(i, 47)));
-            if (noche && hz(i, 48) < 0.7) cara(focos, [E(u - 2.5, v - b / 2 - 0.4, z + 2.5), E(u + 2.5, v - b / 2 - 0.4, z + 2.5), E(u + 2.5, v - b / 2 - 0.4, z + 5.5), E(u - 2.5, v - b / 2 - 0.4, z + 5.5)], cLuz, wd(0, -1, 0));
+            if (OX > 0 && conoPos.some((q) => Math.hypot(u - q.u, v - q.v) < q.R * 0.95)) continue;
+            const z = T(u, v), a = (14 + 8 * hz(i, 42)) * sC, b = (10 + 5 * hz(i, 43)) * sC, h = (7 + 3 * hz(i, 44)) * sC;
+            const col = cMuro.clone().lerp(C("tierra_alta"), 0.3 * hz(i, 45)).multiplyScalar(0.9 + 0.15 * hz(i, 46)), cT = cTecho.clone().multiplyScalar(0.85 + 0.2 * hz(i, 47));
+            caja(casas, u - a / 2, u + a / 2, v - b / 2, v + b / 2, z - 6 * ex, z + h, col, OX > 0 ? col : cT);
+            if (OX > 0) tejado(casas, u, v, a, b, z + h, b * 0.42, cT);
+            if (noche && hz(i, 48) < 0.7) { const vf = v - b / 2 - 0.4, wf = 2.5 * sC, hf = 2.5 * sC;
+              cara(focos, [E(u - wf, vf, z + hf), E(u + wf, vf, z + hf), E(u + wf, vf, z + 2.2 * hf), E(u - wf, vf, z + 2.2 * hf)], cLuz, wd(0, -1, 0)); }
             n++;
           }
-          // dos muelles chicos que entran al agua (el agua más abajo que los muelles, sin muelles en seco)
+          // dos muelles que entran al agua (el agua más abajo que los muelles, sin muelles en seco); con `orilla_escala`, más anchos y largos
           for (let m = 0; m < 2; m++) {
-            const th = th0 + (m - 0.5) * 0.06, rIn = rw - 0.075, uA = RU * (rw + 0.01) * Math.cos(th), vA = RV * (rw + 0.01) * Math.sin(th), uB = RU * rIn * Math.cos(th), vB = RV * rIn * Math.sin(th);
-            const n = 8; for (let s = 0; s < n; s++) { const f0 = s / n, f1 = (s + 1) / n, ua = uA + (uB - uA) * f0, va = vA + (vB - vA) * f0, ub = uA + (uB - uA) * f1, vb = vA + (vB - vA) * f1;
-              const du = -(vB - vA), dv = uB - uA, dl = Math.hypot(du, dv) || 1, w = 3.2;
+            const th = th0 + (m - 0.5) * 0.06, rIn = rw - 0.075 * (1 + 0.4 * OX), uA = RU * (rw + 0.01) * Math.cos(th), vA = RV * (rw + 0.01) * Math.sin(th), uB = RU * rIn * Math.cos(th), vB = RV * rIn * Math.sin(th);
+            const n = 8, w = 3.2 * (1 + 0.8 * OX), pil = 1 + 0.8 * OX;
+            for (let s = 0; s < n; s++) { const f0 = s / n, f1 = (s + 1) / n, ua = uA + (uB - uA) * f0, va = vA + (vB - vA) * f0, ub = uA + (uB - uA) * f1, vb = vA + (vB - vA) * f1;
+              const du = -(vB - vA), dv = uB - uA, dl = Math.hypot(du, dv) || 1;
               cara(muelles, [E(ua - du / dl * w, va - dv / dl * w, 4 * ex), E(ub - du / dl * w, vb - dv / dl * w, 4 * ex), E(ub + du / dl * w, vb + dv / dl * w, 4 * ex), E(ua + du / dl * w, va + dv / dl * w, 4 * ex)], cMadera, [0, 1, 0]);
-              caja(muelles, ub - 1, ub + 1, vb - 1, vb + 1, -3 * ex, 4 * ex, cMadera.clone().multiplyScalar(0.7)); }
+              caja(muelles, ub - pil, ub + pil, vb - pil, vb + pil, -3 * ex, 4 * ex, cMadera.clone().multiplyScalar(0.7));
+              if (OX > 0) for (const sg of [-1, 1]) { const pu = ub + sg * du / dl * w, pv = vb + sg * dv / dl * w;      // pilotes a los lados
+                caja(muelles, pu - pil * 0.6, pu + pil * 0.6, pv - pil * 0.6, pv + pil * 0.6, -3 * ex, 4 * ex + 1.2 * sC, cMadera.clone().multiplyScalar(0.62)); } }
+            if (OX > 0) {   // el poste con su farol en la punta (de noche, encendido)
+              caja(muelles, uB - 0.7, uB + 0.7, vB - 0.7, vB + 0.7, 4 * ex, 4 * ex + 9 * sC, cMadera.clone().multiplyScalar(0.55));
+              if (noche) cara(focos, [E(uB - 1.6 * sC, vB - 1, 4 * ex + 8 * sC), E(uB + 1.6 * sC, vB - 1, 4 * ex + 8 * sC), E(uB + 1.6 * sC, vB - 1, 4 * ex + 11 * sC), E(uB - 1.6 * sC, vB - 1, 4 * ex + 11 * sC)], cLuz, wd(0, -1, 0));
+            }
             DOCK.push([uB, vB]);
           }
-          // tul en el agua somera, a los lados del pueblo
-          for (let i = 0; i < 70; i++) {
-            const th = th0 + (hz(kp * 131 + i, 50) - 0.5) * 0.5, rr = rhoEn(0, th, ph, rel) - 0.006 - 0.02 * hz(i, 51), u = RU * rr * Math.cos(th), v = RV * rr * Math.sin(th);
-            if (v < 6) continue; const B = E(u, v, 0); solid(tul, oct, [B[0], B[1] + 3 * M, B[2]], 5 + 4 * hz(i, 52), 5, 5 + 4 * hz(i, 53), TAU * hz(i, 54), cTul.clone().multiplyScalar(0.85 + 0.3 * hz(i, 55)));
+          // tul en el agua somera, a los lados del pueblo (en tramos, no en toda la orilla)
+          const NTUL = Math.round(70 * (1 + 0.8 * OX)), sT = 1 + 0.6 * OX;
+          for (let i = 0; i < NTUL; i++) {
+            const th = th0 + (hz(kp * 131 + i, 50) - 0.5) * 0.5, rr = rhoEn(0, th, ph, rel) - 0.006 - 0.02 * (1 + 0.5 * OX) * hz(i, 51), u = RU * rr * Math.cos(th), v = RV * rr * Math.sin(th);
+            if (v < 6) continue; const B = E(u, v, 0); solid(tul, oct, [B[0], B[1] + 3 * sT * M, B[2]], (5 + 4 * hz(i, 52)) * sT, 5 * sT, (5 + 4 * hz(i, 53)) * sT, TAU * hz(i, 54), cTul.clone().multiplyScalar(0.85 + 0.3 * hz(i, 55)));
           }
         });
         const mCasas = poner(casas, { desfase: 1 }, 3), mMuelles = poner(muelles, { desfase: 2 }, 5), mTul = poner(tul, { desfase: 4 }, 5);
@@ -344,6 +369,7 @@
           for (const [x, y] of [[-Lb / 2 + 4, -Wb / 2 + 0.6], [Lb / 2 - 12, -Wb / 2 + 0.6], [-Lb / 2 + 4, Wb / 2 - 0.6], [Lb / 2 - 12, Wb / 2 - 0.6]])
             quad([x - 0.4, y, 3], [x + 0.4, y, 3], [x + 0.4, y, 6.5], [x - 0.4, y, 6.5], cLanchaT.clone().multiplyScalar(0.8), [0, 0, 1]);
           const mat = malla.material({ desfase: 3 }); mats.push(mat); const m = malla.poner(acc, mat, 6);
+          m.scale.setScalar(LE); m.rotation.order = "YXZ";   // de lejos, más grande (lanchas_escala); cabecea con «olas»
           const a = Math.floor(hz(i, 61) * DOCK.length) % DOCK.length, b = (a + 1 + Math.floor(hz(i, 62) * (DOCK.length - 1))) % DOCK.length;
           LANCHAS.push({ m, A: DOCK[a], B: DOCK[b], f0: hz(i, 63), T: 26 + 12 * hz(i, 64) });
         }
@@ -437,18 +463,57 @@
         const gAgua = mkPts(NGOT + NRIOP + NEST, false, cAguaS, 9);
         const NVAP = 110, gVap = mkPts(NVAP, false, cVapor, 10);
         const gLuz = noche && LANCHAS.length ? mkPts(LANCHAS.length * 2, true, cLuz, 11) : null;
+        // ---- la espuma: la estela larga de las lanchas (`estela: "larga"`), las crestas en la cara del corte y los parches
+        // blancos sobre el lago (fase «olas»). Sin fase ni estela larga no se ve nada nuevo.
+        const cEsp = C("luz", "costa").lerp(tonos.agua, 0.12).lerp(tonos.muro, 0.15);
+        // una malla de espuma: tiras planas sobre el agua con su opacidad por vértice (aA), por delante del agua (polygonOffset)
+        const espuma = (nv, idx, uK, orden) => {
+          const g = new THREE.BufferGeometry();
+          g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(nv * 3), 3));
+          g.setAttribute("aA", new THREE.BufferAttribute(new Float32Array(nv), 1)); g.setIndex(idx);
+          const mat = new THREE.ShaderMaterial({ uniforms: { cA: { value: cEsp.clone() }, uK: { value: uK } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+            polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
+            vertexShader: "attribute float aA; varying float vA; void main(){ vA = aA; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+            fragmentShader: sRGB + "uniform vec3 cA; uniform float uK; varying float vA; void main(){ if (vA < 0.01) discard; gl_FragColor = vec4(srgb(cA), min(1.0, vA * uK)); }" });
+          const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = orden; m.visible = false; scene.add(m); return { g, m };
+        };
+        const NSG = 18, WK = ESTELA && LANCHAS.length ? (() => {
+          const nb = LANCHAS.length * 3, idx = [];
+          for (let b = 0; b < nb; b++) for (let j = 0; j < NSG; j++) { const q = (b * (NSG + 1) + j) * 2; idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); }
+          return Object.assign(espuma(nb * (NSG + 1) * 2, idx, noche ? 0.5 : 0.95, 7), { nb, NSG, LEN: 160 + 70 * LE });
+        })() : null;
+        // los parches de espuma sobre el lago (fase «olas»): rayas cortas, planas, que nacen y se deshacen (ilustrativas)
+        const NPAR = 170, PAR = (() => { const idx = []; for (let i = 0; i < NPAR; i++) { const q = i * 6; idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3, q + 2, q + 4, q + 3, q + 3, q + 4, q + 5); }
+          return espuma(NPAR * 6, idx, noche ? 0.45 : 0.85, 7); })();
+        // las crestas en la cara del corte: una tira delante del agua del corte (v = −2.4) cuyo borde de arriba es la ola
+        const OLAC = (() => {
+          const uL = -RU * rhoEn(0, Math.PI, ph, rel) * 0.995, uR = RU * rhoEn(0, 0, ph, rel) * 0.995, NC = 240, R = 5;
+          const g = new THREE.BufferGeometry(), idx = [];
+          g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(NC * R * 3), 3));
+          g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(NC * R * 3), 3));
+          for (let k = 0; k + 1 < R; k++) for (let j = 0; j + 1 < NC; j++) { const a = k * NC + j, b = a + 1, c = a + NC, d = c + 1; idx.push(a, c, b, b, c, d); }
+          g.setIndex(idx);
+          const mat = malla.material({ desfase: 4 }); mats.push(mat); const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 6; m.visible = false; scene.add(m);
+          const nw = wd(0, -1, 0), l = sombra(nw[0], nw[1], nw[2]);
+          // la ola del corte: tres trenes que corren a lo largo de la cara (sin rumbo), crestas agudas y valles anchos
+          const OL = [0, 1, 2].map((k) => ({ kx: TAU / (60 + 55 * hz(k, 150)) * (hz(k, 151) < 0.5 ? 1 : -1), w: TAU / (1.6 + 1.3 * hz(k, 152)), f: TAU * hz(k, 153), c: 1 / (1 + 0.4 * k) }));
+          const SC = OL.reduce((a, o) => a + o.c, 0);
+          const onda = (u, t) => { let x = 0; for (const o of OL) x += o.c * Math.sin(o.kx * u - o.w * t + o.f); const w = Math.max(-1, Math.min(1, 1.6 * x / SC)); return w > 0 ? Math.pow(w, 0.7) : 0.55 * w; };
+          return { m, g, uL, uR, NC, R, l, onda, cols: [cAguaH.clone().multiplyScalar(0.78), cAgua.clone(), cAgua.clone().lerp(cAguaS, 0.5), cAguaS.clone()] };
+        })();
+        const NESP = 0, gEsp = mkPts(60, false, cEsp.clone().multiplyScalar(noche ? 0.6 : 1), 10);
 
         const st = { id: p.id, CT, K, M, E, T, W2, wd, hz, ph, rel, ex, ZBd, ZO, mats, tintes, matFoc, uPx, mTop, mVeg, mLecho, mRio, matRio, DELTAS, CONOM, CV,
-          mCasas, mMuelles, mTul, mFocos, LANCHAS, AGUA, FONDO, TAGUA, TREL, TCONO, cBorde, cPiso, cPisoA, gCen, gFlu, NUBE, gAgua, gVap, gLuz,
+          mCasas, mMuelles, mTul, mFocos, LANCHAS, LE, WK, OLAC, gEsp, NESP, cEsp, PAR, NPAR, AGUA, FONDO, TAGUA, TREL, TCONO, cBorde, cPiso, cPisoA, gCen, gFlu, NUBE, gAgua, gVap, gLuz,
           CEN, NCOL, NANI, NFLU, NGOT, NRIOP, NEST, NVAP, RIOP, frente, ux, uy, conoPos, memo: { k: [] } };
         // el estado de las fases (lo leen sus eventos; una sola cuenta): pasado, lago, conos, cono viejo, gris
         st.estado = (t) => {
           const F = (n) => (ctx.cuadro ? ctx.fase(p.id, n) : 0);
-          const fe = F("epoca"), fr = F("erupcion"), fc = F("caldera"), fl = F("llenar"), fv = F("volcanes"), fp = F("piso"), fs = F("salidas"), fa = F("abrir");
+          const fe = F("epoca"), fr = F("erupcion"), fc = F("caldera"), fl = F("llenar"), fv = F("volcanes"), fp = F("piso"), fs = F("salidas"), fa = F("abrir"), fo = F("olas");
           const P = fe > 0 ? fe : (fr > 0 || fc > 0 || fl > 0 || fv > 0) ? 1 : 0;
           const lago = clamp(1 - P + fl, 0, 1), conos = clamp(1 - P + fv, 0, 1), viejo = P * (1 - fc);
           const gris = P > 0 ? clamp(0.7 * fr + fc, 0, 1) * (1 - 0.8 * Math.max(fl, fv)) : 0;
-          return { fe, fr, fc, fl, fv, fp, fs, fa, P, lago, conos, viejo, gris, hoy: lago > 0.97 && conos > 0.97 && viejo < 0.01 && gris < 0.1 };
+          return { fe, fr, fc, fl, fv, fp, fs, fa, fo, P, lago, conos, viejo, gris, hoy: lago > 0.97 && conos > 0.97 && viejo < 0.01 && gris < 0.1 };
         };
         MAQ.CALDERACORTE.piezas[p.id] = st;
         return st;
@@ -501,12 +566,16 @@
         s.cPiso.mat.uniforms.uAlfa.value = (0.55 + 0.45 * s.CT) * hayRel * (1 - S.fp);
         s.cPisoA.mat.uniforms.uAlfa.value = S.fp;
         // ---- las lanchas (solo hoy)
+        const kOla = zW > zF + 2 ? 1 : 0;
         s.LANCHAS.forEach((Lc, i) => {
           Lc.m.visible = S.hoy; if (!S.hoy) return;
           const f = ((Lc.f0 + t / Lc.T) % 1 + 1) % 1, ida = f < 0.5, g = liso(0.08, 0.42, ida ? f : f - 0.5), [a, b] = ida ? [Lc.A, Lc.B] : [Lc.B, Lc.A];
-          const u = a[0] + (b[0] - a[0]) * g, v = a[1] + (b[1] - a[1]) * g, P = s.E(u, v, 0.4 * ex), dw = s.wd(b[0] - a[0], b[1] - a[1], 0);
-          Lc.m.position.set(P[0], P[1], P[2]); Lc.m.rotation.y = Math.atan2(-dw[2], dw[0]);
-          Lc.pos = [u, v, b[0] - a[0], b[1] - a[1], g > 0.02 && g < 0.98 ? 1 : 0];
+          const u = a[0] + (b[0] - a[0]) * g, v = a[1] + (b[1] - a[1]) * g, dw = s.wd(b[0] - a[0], b[1] - a[1], 0);
+          // con «olas» la lancha sube, cabecea y se ladea (función de t; sin fase, quieta como siempre)
+          const fo = S.fo * kOla, sube = fo * 2.5 * ex * Math.sin(t * 2.3 + i * 1.7 + 0.8), P = s.E(u, v, 0.4 * ex + sube);
+          Lc.m.position.set(P[0], P[1], P[2]);
+          Lc.m.rotation.set(0.07 * fo * Math.sin(t * 1.9 + i), Math.atan2(-dw[2], dw[0]), 0.1 * fo * Math.sin(t * 2.3 + i * 1.7));
+          Lc.pos = [u, v, b[0] - a[0], b[1] - a[1], g > 0.02 && g < 0.98 ? 1 : 0, g * Math.hypot(b[0] - a[0], b[1] - a[1])];
         });
         // ---- la ceniza: columna que se abre en paraguas, fracturas en anillo y flujos
         { const P = s.gCen.attributes.position.array, Sz = s.gCen.attributes.aS.array, A = s.gCen.attributes.aA.array;
@@ -584,8 +653,8 @@
             } });
           s.LANCHAS.forEach((Lc) => { for (let j = 0; j < 8; j++, i++) {
             if (!S.hoy || !Lc.pos || !Lc.pos[4]) { A[i] = 0; continue; }
-            const [u, v, du, dv] = Lc.pos, dl = Math.hypot(du, dv) || 1, d = 22 + 9 * j; P.set(s.E(u - du / dl * d + (j % 2 ? 5 : -5), v - dv / dl * d, 0.6 * ex), i * 3);
-            Sz[i] = (12 + 2 * j) * s.K; A[i] = 0.7 * (1 - j / 8); } });
+            const [u, v, du, dv] = Lc.pos, dl = Math.hypot(du, dv) || 1, d = (22 + 9 * j) * s.LE; P.set(s.E(u - du / dl * d + (j % 2 ? 5 : -5) * s.LE, v - dv / dl * d, 0.6 * ex), i * 3);
+            Sz[i] = (12 + 2 * j) * s.K * s.LE; A[i] = 0.7 * (1 - j / 8); } });
           s.gAgua.attributes.position.needsUpdate = true; s.gAgua.attributes.aS.needsUpdate = true; s.gAgua.attributes.aA.needsUpdate = true; }
         // ---- el vapor que sube del lago (salidas)
         { const P = s.gVap.attributes.position.array, Sz = s.gVap.attributes.aS.array, A = s.gVap.attributes.aA.array, act = liso(0.4, 0.6, S.fs) * (zW > zF + 2 ? 1 : 0);
@@ -594,10 +663,56 @@
             P.set(s.E(RU * rr * Math.cos(th), Math.max(20, RV * rr * Math.sin(th)), zW * ex + 260 * f), i * 3); Sz[i] = (60 + 60 * f) * s.K; A[i] = act * 0.55 * liso(0, 0.12, f) * (1 - f);
           }
           s.gVap.attributes.position.needsUpdate = true; s.gVap.attributes.aS.needsUpdate = true; s.gVap.attributes.aA.needsUpdate = true; }
+        // ---- la estela larga: un rastro central y dos brazos en V detrás de la popa, hasta lo que la lancha lleva recorrido
+        if (s.WK) { const W = s.WK, P = W.g.attributes.position.array, A = W.g.attributes.aA.array, zE = zW * ex + 1.5 * ex; let q = 0;
+          s.LANCHAS.forEach((Lc) => {
+            const on = S.hoy && Lc.pos && Lc.pos[4] ? 1 : 0, [u, v, du, dv, , rec] = Lc.pos || [0, 0, 1, 0, 0, 0];
+            const dl = Math.hypot(du, dv) || 1, eu = du / dl, ev = dv / dl, nu = -ev, nv = eu, popa = 17 * s.LE, Lw = Math.max(1, Math.min(W.LEN, rec - popa));
+            for (let b = 0; b < 3; b++) for (let j = 0; j <= W.NSG; j++) {
+              const f = j / W.NSG, d = popa + Lw * f;
+              let cu = u - eu * d, cv = v - ev * d, w, a;
+              if (b === 0) { w = (4 + 0.035 * Lw * f) * s.LE; a = 0.95 * Math.pow(1 - f, 1.2); }
+              else { const lat = (b === 1 ? 1 : -1) * (3.5 * s.LE + 0.2 * Lw * f); cu += nu * lat; cv += nv * lat; w = 1.6 * s.LE * (1 + 0.5 * f); a = 0.6 * Math.pow(1 - f, 1.4) * liso(0, 0.1, f); }
+              for (const sg of [-1, 1]) { P.set(s.E(cu + nu * w * 0.5 * sg, Math.max(1.5, cv + nv * w * 0.5 * sg), zE), q * 3); A[q] = on * a * kOla; q++; }
+            }
+          });
+          W.g.attributes.position.needsUpdate = true; W.g.attributes.aA.needsUpdate = true; W.m.visible = S.hoy; }
+        // ---- «olas»: crestas en la cara del corte y parches de espuma sobre el lago
+        { const O = s.OLAC, fo = S.fo * kOla; O.m.visible = fo > 0.01;
+          if (O.m.visible) {
+            const P = O.g.attributes.position.array, CA = O.g.attributes.color.array, AO = 24 * Math.max(1, ex) * fo, zA = zW * ex, kE = liso(0.25, 0.8, fo), c = O.cols, cE = s.cEsp;
+            for (let j = 0; j < O.NC; j++) {
+              const u = O.uL + (O.uR - O.uL) * j / (O.NC - 1), fr = liso(0, 26, Math.min(u - O.uL, O.uR - u)), w = O.onda(u, t), h = AO * 0.67 * (0.55 + w) * fr;
+              const zs = [zA - 9 * ex, zA - 2 * ex, zA + 0.8 + h * 0.55, zA + 0.8 + h * 0.88, zA + 0.8 + h], sp = kE * liso(0.4, 0.85, w) * fr;
+              for (let k = 0; k < O.R; k++) { const n = (k * O.NC + j) * 3; P.set(s.E(u, -2.4, zs[k]), n);
+                const b = k < 4 ? c[k] : c[3], e = k === 4 ? sp : k === 3 ? 0.55 * sp : 0;
+                CA[n] = (b.r + (cE.r - b.r) * e) * O.l; CA[n + 1] = (b.g + (cE.g - b.g) * e) * O.l; CA[n + 2] = (b.b + (cE.b - b.b) * e) * O.l; }
+            }
+            O.g.attributes.position.needsUpdate = true; O.g.attributes.color.needsUpdate = true;
+          }
+          { const R = s.PAR, P = R.g.attributes.position.array, A = R.g.attributes.aA.array, zP = zW * ex + 1.2 * ex, kP = fo > 0.01 ? liso(0.3, 0.9, fo) : 0;
+            R.m.visible = kP > 0;
+            if (R.m.visible) for (let i = 0; i < s.NPAR; i++) {   // cada parche: una raya corta y curva (centro más ancho), con su vida
+              const th = 0.06 + (Math.PI - 0.12) * s.hz(i, 160), rr = Math.sqrt(0.04 + 0.96 * s.hz(i, 161)) * rhoEn(zW, th, s.ph, s.rel) * 0.9, f = ((s.hz(i, 162) + t / (1.6 + 1.4 * s.hz(i, 163))) % 1 + 1) % 1;
+              const cu = RU * rr * Math.cos(th), cv = Math.max(12, RV * rr * Math.sin(th)), an = TAU * s.hz(i, 164), du = Math.cos(an), dv = Math.sin(an);
+              const lg = (22 + 30 * s.hz(i, 165)) * (0.5 + 0.7 * f), an2 = (2 + 2.5 * s.hz(i, 166)) * (1 - 0.4 * f), cur = 5 * (s.hz(i, 167) - 0.5);
+              const vive = s.hz(i, 168) < 0.35 + 0.6 * fo ? 1 : 0, a = kP * vive * Math.pow(Math.sin(Math.PI * f), 1.2);
+              const pts = [[-1, 0], [0, 1], [1, 0]];
+              pts.forEach(([x, wk], j) => { const pu = cu + du * x * lg / 2 - dv * cur * (1 - x * x), pv = cv + dv * x * lg / 2 + du * cur * (1 - x * x), w = an2 * (0.25 + 0.75 * wk);
+                for (const sg of [-1, 1]) { const q = i * 6 + j * 2 + (sg + 1) / 2; P.set(s.E(pu - dv * w * sg, Math.max(2, pv + du * w * sg), zP), q * 3); A[q] = a * (0.35 + 0.65 * wk); } });
+            }
+            R.g.attributes.position.needsUpdate = true; R.g.attributes.aA.needsUpdate = true; }
+          const P = s.gEsp.attributes.position.array, Sz = s.gEsp.attributes.aS.array, A = s.gEsp.attributes.aA.array;
+          for (let k = 0; k < 60; k++) {          // la rociada en la punta de las crestas de la cara
+            const i = s.NESP + k, u = O.uL + (O.uR - O.uL) * s.hz(k, 166), w = O.onda(u, t), fr = liso(0, 26, Math.min(u - O.uL, O.uR - u));
+            const h = 24 * Math.max(1, ex) * fo * 0.67 * (0.55 + w) * fr;
+            P.set(s.E(u, -3.2, zW * ex + 0.8 + h + 2 * ex), i * 3); Sz[i] = (6 + 6 * s.hz(k, 167)) * s.K; A[i] = fo > 0.01 ? liso(0.35, 0.85, fo) * liso(0.55, 0.9, w) * fr : 0;
+          }
+          s.gEsp.attributes.position.needsUpdate = true; s.gEsp.attributes.aS.needsUpdate = true; s.gEsp.attributes.aA.needsUpdate = true; }
         // ---- luces de las lanchas de noche
         if (s.gLuz) { const P = s.gLuz.attributes.position.array, Sz = s.gLuz.attributes.aS.array, A = s.gLuz.attributes.aA.array;
           s.LANCHAS.forEach((Lc, i) => { for (let j = 0; j < 2; j++) { const k = i * 2 + j;
-            if (!S.hoy || !Lc.pos) { A[k] = 0; continue; } P.set([Lc.m.position.x, Lc.m.position.y + (4 + 3 * j) * s.M, Lc.m.position.z], k * 3); Sz[k] = 26 * s.K; A[k] = 1; } });
+            if (!S.hoy || !Lc.pos) { A[k] = 0; continue; } P.set([Lc.m.position.x, Lc.m.position.y + (4 + 3 * j) * s.M * s.LE, Lc.m.position.z], k * 3); Sz[k] = 26 * s.K * Math.sqrt(s.LE); A[k] = 1; } });
           s.gLuz.attributes.position.needsUpdate = true; s.gLuz.attributes.aS.needsUpdate = true; s.gLuz.attributes.aA.needsUpdate = true; }
       }
     },

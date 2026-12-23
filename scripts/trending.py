@@ -109,6 +109,9 @@ Gates de `importar`:
       idea_visual; express con plantilla admitida de su tipo en design/sets3d/express/ o, sin ella, A MEDIDA (usuario,
       2026-12-14: se construye en la corrida; pide idea_visual y lleva su propio reloj; sin idea_visual pasa a
       express_historia); express* solo con el hecho de ≤ EXPRESS_MAX_H horas
+  TR7 sin deporte (usuario, 2026-12-20): lo de deporte se descarta salvo que el video sea por corrupción o política (su
+      ángulo lo dice y trae `angulo_poder` {texto, url}); el deporte sin ese ángulo tampoco entra en el arrastre, el
+      pulso, las búsquedas de TikTok, «nadie cubrió» ni «ya lo tienes», y en el digesto sale marcado
 
 El reloj de cada opción (decisión del usuario, 2026-12-14: «menciona en cuánto tiempo debería estar listo para que sí
 funcione»; el formato no se cambia por la prisa): «límite» = corrida + vida_h (o el pico si cae después) y «mejor antes
@@ -275,6 +278,25 @@ CONSULTAS_TEMA = 2      # tendencias de X a las que además se les busca su tema
 YA_MAX = 5              # piezas del canal que salen en «ya lo tienes» desde las señales
 YA_MIN_DIAS = 3         # una pieza de menos días no es «volver a subir»: es lo que se acaba de producir
 SIN_RED = bool(os.environ.get("TRENDING_SIN_RED"))   # pruebas: nada baja de la web (ni contexto ni páginas)
+# TR7 (usuario, 2026-12-20): «que se omita todo lo de deporte a menos que sea por algo de corrupción o político». Se busca
+# sobre el texto sin tildes: palabras enteras, prefijos de palabra y frases; las raíces de 6 letras son las claves cortas
+# del `contexto` de una tendencia. Nada que choque con otra cosa: ni «deport» (deportados), ni «estadi» (estadística), ni
+# «contra», «entren» ni «jugado» (palabras de cualquier nota),
+# ni «Municipal» (la municipalidad), ni «Comunicaciones» (el ministerio), ni «tenis» (los zapatos)
+DEPORTE_PALABRAS = {"gol", "goles", "nba", "nfl", "mlb", "cremas", "superchivos", "mundialista"}
+DEPORTE_PREFIJOS = ("futbol", "golead", "torneo", "campeon", "subcampeon", "concacaf", "fifa", "estadio", "deporte", "deportiv", "deportista",
+                    "jugador", "entrenador", "delantero", "portero", "mediocampista", "arbitro", "xelaju", "boxeo", "boxeador", "beisbol", "basquet",
+                    "baloncesto", "tenista", "ciclismo", "ciclista", "maraton", "atletismo", "atleta", "olimpic", "laliga", "champions", "penalti")
+DEPORTE_FRASES = ("liga nacional", "liga de naciones", "seleccion nacional", "seleccion de guatemala", "copa del mundo", "mundial de futbol", "torneo apertura",
+                  "torneo clausura", "real madrid", "manchester", "antigua gfc", "coban imperial", "gol del ano")
+DEPORTE_RAICES6 = {"futbol", "golead", "torneo", "campeo", "concac", "xelaju", "superc", "olimpi", "beisbo", "basque", "balonc", "ciclis", "atleti"}
+PODER_PALABRAS = {"ley", "leyes", "tse", "mp", "feci", "cicig", "cdag", "cog", "arevalo", "juez"}
+PODER_PREFIJOS = ("corrup", "soborn", "lavado", "fraud", "malvers", "peculad", "desvi", "anomal", "amano", "amanad", "contralor", "fiscal", "jueza", "juec",
+                  "juzgad", "tribunal", "captur", "allana", "congres", "diputad", "gobierno", "ministr", "viceministr", "ejecutivo", "alcald", "eleccion",
+                  "electoral", "decreto", "presupuest", "politic", "impugn", "intervenc", "investigad", "acusad", "procesad", "imputad", "extradi")
+PODER_FRASES = ("fondos publicos", "plazas fantasma", "comite olimpico", "presidente de la republica", "ministerio publico", "dinero publico")
+PODER_RAICES6 = {"corrup", "soborn", "lavado", "fraude", "malver", "pecula", "fiscal", "congre", "diputa", "gobier", "minist", "ejecut", "alcald",
+                 "elecci", "electo", "decret", "presup", "politi", "captur", "allana", "tribun", "juzgad", "acusad", "extrad", "areval"}
 RE_ID = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 RE_FECHA = re.compile(r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$")
 VACIO = {"version": 1, "_comentario": "Tendencias propuestas por /trending. Lo escribe solo scripts/trending.py.", "corridas": []}
@@ -348,6 +370,42 @@ def horas_de(t, ahora):
 
 def es_de_guatemala(dominio):
     return dominio.endswith(".gt") or dominio in MEDIOS_GT
+
+
+def _toca(textos, palabras_, prefijos, frases, raices6):
+    t = " ".join(AG.plano(x) for x in textos if x)
+    if any(f in t for f in frases):
+        return True
+    return any(w in palabras_ or w.startswith(prefijos) or (len(w) == 6 and w in raices6) for w in re.findall(r"[a-zñ0-9]+", t))
+
+
+def es_deporte(*textos):
+    """TR7: ¿el texto habla de deporte? (un titular, el título de un candidato, un término de X con su contexto)"""
+    return _toca(textos, DEPORTE_PALABRAS, DEPORTE_PREFIJOS, DEPORTE_FRASES, DEPORTE_RAICES6)
+
+
+def es_poder(*textos):
+    """TR7: ¿el texto habla de corrupción o de política (un juez, el Congreso, el gobierno, fondos públicos)?"""
+    return _toca(textos, PODER_PALABRAS, PODER_PREFIJOS, PODER_FRASES, PODER_RAICES6)
+
+
+def deporte_fuera(*textos):
+    """Una señal o una pieza de deporte que no es por corrupción ni política: TR7 la deja fuera."""
+    return es_deporte(*textos) and not es_poder(*textos)
+
+
+def tr7(c):
+    """TR7 → el motivo del descarte (None si no es deporte, o si es deporte por corrupción o política con su fuente)."""
+    texto = texto_opcion(c) + " " + str((c.get("formato") or {}).get("protagonista") or "")
+    if not es_deporte(texto):
+        return None
+    ap = c.get("angulo_poder") if isinstance(c.get("angulo_poder"), dict) else {}
+    ap_ok = len(str(ap.get("texto") or "").strip()) >= 20 and re.match(r"https?://", str(ap.get("url") or "")) and es_poder(ap.get("texto"))
+    if ap_ok and es_poder(texto):
+        return None
+    falta = ("su ángulo no es de corrupción ni político" if not es_poder(texto) else "") + \
+            (" y " if not es_poder(texto) and not ap_ok else "") + ("sin angulo_poder {texto, url} que lo respalde" if not ap_ok else "")
+    return "TR7 deporte: solo entra por corrupción o política (usuario, 2026-12-20); %s" % falta
 
 
 def casa_termino(termino, texto, contexto=None):
@@ -671,12 +729,16 @@ def digesto(S):
          "Cita en `senales` de cada candidato los ids que casan con él (g = Google Trends, x = X, h = hecho en la prensa, t = TikTok).",
          "Un medio sin enlace viene de Google Noticias: busca la nota por su titular y cita la url del medio, nunca la de news.google.com.",
          "Si un hecho trae enlaces de DOS grupos de medios, cita los dos en `fuentes` (la cita puede ser el titular de la nota, tal cual): "
-         "con un solo medio el candidato queda sin confirmar.", ""]
+         "con un solo medio el candidato queda sin confirmar.",
+         "DEPORTE (TR7, usuario 2026-12-20): lo marcado DEPORTE no se propone, salvo que el video sea por corrupción o política (un juez, "
+         "fondos públicos, el Congreso, la CDAG): entonces trae `angulo_poder` {texto, url} con su fuente.", ""]
+    dep = lambda *t: " · DEPORTE (TR7)" if deporte_fuera(*t) else ""   # noqa: E731
     g = [t for t in S["terminos"] if t["id"].startswith("g")]
     if g:
         L.append("GOOGLE TRENDS · Guatemala (lo más buscado ahora)")
         for t in g:
-            L.append("  %s «%s» · %s · %s" % (t["id"], t["termino"], t.get("trafico") or "—", "; ".join("%s (%s)" % (n["titulo"][:70], n["medio"]) for n in t.get("notas", [])[:2]) or "sin notas"))
+            L.append("  %s «%s» · %s · %s%s" % (t["id"], t["termino"], t.get("trafico") or "—", "; ".join("%s (%s)" % (n["titulo"][:70], n["medio"]) for n in t.get("notas", [])[:2]) or "sin notas",
+                                              dep(t["termino"], " ".join(t.get("contexto") or []), " ".join(n["titulo"] for n in t.get("notas", [])[:2]))))
         L.append("")
     x = [t for t in S["terminos"] if t["id"].startswith("x")]
     if x:
@@ -684,7 +746,8 @@ def digesto(S):
         for t in x:
             L.append("  %s «%s» · %s%s%s" % (t["id"], t["termino"], t["linea"] or "—", " · %s publicaciones" % format(t["publicaciones"], ",") if t.get("publicaciones") else "",
                                              " · en la prensa hoy va con: %s" % ", ".join(t["contexto"][:5]) if t.get("contexto") else
-                                             " · una palabra suelta sin contexto en la prensa: suma la mitad" if "contexto" in t and una_palabra(t["termino"]) else ""))
+                                             " · una palabra suelta sin contexto en la prensa: suma la mitad" if "contexto" in t and una_palabra(t["termino"]) else "")
+                     + dep(t["termino"], " ".join(t.get("contexto") or [])))
         L.append("")
     hs = sorted(S["hechos"], key=fuerza_hecho, reverse=True)
     varios = [h for h in hs if len(h["dominios"]) >= 2][:32]
@@ -692,15 +755,15 @@ def digesto(S):
     if varios or sueltos:
         L.append("PRENSA · hechos de las últimas %d h (cuántos grupos de medios distintos lo publicaron)" % TITULAR_MAX_H)
         for h in varios + sueltos:
-            L.append("  %s %s · %d grupo(s), %d dominio(s)%s%s%s\n      %s" % (
-                h["id"], h["titulo"][:110], len(h["grupos"]), len(h["dominios"]), " · ÚLTIMA HORA" if h["ultima_hora"] else "",
+            L.append("  %s %s · %d grupo(s), %d dominio(s)%s%s%s%s\n      %s" % (
+                h["id"], h["titulo"][:110], len(h["grupos"]), len(h["dominios"]), " · ÚLTIMA HORA" if h["ultima_hora"] else "", dep(h["titulo"]),
                 "" if h["de_guatemala"] else " · medio de fuera", " · casa con %s" % ", ".join(h["terminos"]) if h.get("terminos") else "",
                 " · ".join(e["medio"] if "news.google.com" in e["url"] else "%s %s" % (e["medio"], e["url"]) for e in h["enlaces"][:3])))
         L.append("")
     if S["videos"]:
         L.append("TIKTOK · videos de ≤ %d h sobre Guatemala (por «me gusta»)" % TIKTOK_MAX_H)
         for v in S["videos"][:14]:
-            L.append("  %s %s «me gusta» · hace %s h · @%s · %s" % (v["id"], format(v["likes"], ","), ("%g" % v["horas"]), v["autor"][:24], v["texto"][:120]))
+            L.append("  %s %s «me gusta» · hace %s h · @%s · %s%s" % (v["id"], format(v["likes"], ","), ("%g" % v["horas"]), v["autor"][:24], v["texto"][:120], dep(v["texto"])))
         L.append("")
     if S["seguidores"]:
         L.append("LO QUE VEN LOS SEGUIDORES DEL CANAL (contexto de gustos; no es tendencia de Guatemala y no se cita en `senales`)")
@@ -761,6 +824,8 @@ def consultas_de_tema(S):
     out, vistos = [], []
     for t in sorted((t for t in (S or {}).get("terminos", []) if t["id"].startswith("x") and t.get("de_guatemala") and t.get("contexto")), key=lambda t: t.get("pos") or 99):
         fk = fichas(t["termino"]) | set(t["contexto"])
+        if deporte_fuera(t["termino"], " ".join(t["contexto"])):   # TR7: no se busca en TikTok lo que no puede ser opción
+            continue
         if any(len(fk & v) >= 2 for v in vistos):
             continue
         vistos.append(fk)
@@ -951,6 +1016,8 @@ def ya_lo_tienes(previos, S, TF, inv, vistas, pubs, hoy=None):
         if hoy and x.get("fecha") and (hoy - AG.fecha(x["fecha"])).days < YA_MIN_DIAS:
             continue
         tema = str(x.get("tema") or "") or x["slug"].replace("-", " ")
+        if deporte_fuera(tema, x["slug"].replace("-", " ")):   # TR7
+            continue
         todas, N = fichas(tema) | fichas(x["slug"].replace("-", " ")), nombres(tema)
         hits = [t for t, kt, pt in TF if casan_fichas(todas, N, kt, pt, estricto=True)]
         grupos = sorted({t["grupo"] for t in hits if t.get("clase")})
@@ -1006,12 +1073,14 @@ def senales_sin_opcion(S, opciones, descartadas, ya, descartes, hubo_repesca=Fal
                 continue
             suyos = [h for h in hechos if x["id"] in (h.get("terminos") or [])]   # su hecho: el que además habla de lo que dice su contexto
             h = next((h for h in suyos if len(set(x.get("contexto") or []) & set(h["claves"])) >= 2), None) or (suyos[0] if suyos and not x.get("contexto") else None)
+            if deporte_fuera(x["termino"], " ".join(x.get("contexto") or []), h["titulo"] if h else ""):   # TR7: el deporte no es una señal que falte cubrir
+                continue
             f, ftxt = fuerza_de([x])
             fuertes.append(([x["id"]] + ([h["id"]] if h else []), h["titulo"] if h else "«%s»" % x["termino"], f + (10 * len(h["grupos"]) if h else 0),
                             "%s «%s»%s%s" % ("X" if es_x else "Google Trends", x["termino"], " (%s)" % ftxt if ftxt else "", " · %d grupo(s) de medios" % len(h["grupos"]) if h else ""),
                             fichas(h["titulo"]) if h else fichas(x["termino"]) | set(x.get("contexto") or [])))
     for h in hechos:
-        if len(h["grupos"]) >= HECHO_FUERTE and h.get("de_guatemala") and not any(h["id"] in ids for ids, *_ in fuertes):
+        if len(h["grupos"]) >= HECHO_FUERTE and h.get("de_guatemala") and not any(h["id"] in ids for ids, *_ in fuertes) and not deporte_fuera(h["titulo"]):
             kt, pt = fichas(h["titulo"]), palabras(h["titulo"])
             if not any(casan_fichas(fk, N, kt, pt) or len(set(h["claves"]) & AG.claves(texto)) >= 3 for texto, fk, N in ops):
                 fuertes.append(([h["id"]], h["titulo"], 10 * len(h["grupos"]), "%d grupos de medios" % len(h["grupos"]), kt))
@@ -1122,6 +1191,8 @@ def validar_candidato(c):
         F.append("senales no es una lista de ids")
     if c.get("pico") not in (None, "") and not (momento(c.get("pico")) and "T" in str(c["pico"])):
         F.append("pico no es AAAA-MM-DDTHH:MM (o quítalo si no se conoce)")
+    if c.get("angulo_poder") not in (None, "") and not isinstance(c.get("angulo_poder"), dict):
+        F.append("angulo_poder no es {texto, url} (o quítalo)")
     if c.get("frente") == "viene" and not c.get("pico"):
         F.append("lo que viene lleva pico (AAAA-MM-DDTHH:MM: cuándo pasa)")
     return F
@@ -1506,6 +1577,9 @@ def gates(c, ahora, S, producidos, reg, express_ok):
     ang = c.get("angulo_gt") if isinstance(c.get("angulo_gt"), dict) else {}
     if c.get("de_guatemala") is not True and not (len(str(ang.get("texto") or "").strip()) >= 12 and re.match(r"https?://", str(ang.get("url") or ""))):
         return "TR4 no es de Guatemala y no trae angulo_gt con su fuente", None
+    m7 = tr7(c)
+    if m7:
+        return m7, None
     ks, del_id = claves_cand(c), AG.claves(str(c["id"]).replace("-", " "))
     for x in producidos:
         # el id dice de qué trata: «acatenango-…» no repite «la erupción del volcán de Fuego» aunque comparta «volcán» y «fuego»
@@ -1601,7 +1675,8 @@ def resumen(c, corrida_fecha):
             "fuentes": [{"medio": str(x.get("medio") or FW.dominio(str(x.get("url") or ""))), "url": x["url"], "fecha": str(x.get("fecha") or "")[:16],
                          "cita": re.sub(r"\s+", " ", str(x.get("cita") or "")).strip()[:200], **({"comprobada": x["comprobada"]} if "comprobada" in x else {})}
                         for x in c["fuentes"] if isinstance(x, dict) and re.match(r"https?://", str(x.get("url") or ""))][:6],
-            "en_canal": c.get("en_canal", []), "sigue": c.get("sigue"), "estado": "propuesta", "pieza": None, "nota": None, "fecha": corrida_fecha}
+            "en_canal": c.get("en_canal", []), "sigue": c.get("sigue"), "estado": "propuesta", "pieza": None, "nota": None, "fecha": corrida_fecha,
+            **({"angulo_poder": c["angulo_poder"]} if isinstance(c.get("angulo_poder"), dict) else {})}
 
 
 def mismo_tema(a, b):
@@ -1860,6 +1935,8 @@ def arrastrar(reg, actuales, ahora, S, TF, rel, cid, d=None, paginas=None, compr
         mejor, limite = marcas_de(t, c)
         if t["estado"] != "propuesta" or not limite or ahora >= limite or not 0 <= dias <= (VIENE_DIAS + 3 if t.get("frente") == "viene" else DIAS_SIGUE):
             continue
+        if tr7(t):   # lo de deporte propuesto antes de TR7 (o sin su ángulo de poder) no se arrastra
+            continue
         ks = AG.claves(t["titulo"], t["id"], (t.get("formato") or {}).get("tema"))
         if any(a["id"] == t["id"] or AG.parecido(claves_cand(a), ks) >= AG.UMBRAL_TEMA for a in actuales):
             continue
@@ -1962,6 +2039,8 @@ def cmd_pulso(a):
         antes = [b for b in hb if casa_claves(set(h["claves"]), set(b["claves"]))]
         pts, tv, vv = senal_hecho(h)
         x = dict(h, senal=pts, tendencia=tv, verificable=vv)
+        if deporte_fuera(h["titulo"]):   # TR7: el deporte no es noticia nueva para el canal
+            continue
         if not antes and momento(h["primera"]) > t0 and (h["de_guatemala"] or h.get("terminos")):
             # un boletín suelto de una oficina no es tendencia: entra lo que ya publicaron dos, lo que se busca y las alertas
             (nuevos if tv >= 2 or len(h["dominios"]) >= 2 or set(h["dominios"]) & ALERTAS else sueltos).append(x)
@@ -1995,7 +2074,8 @@ def cmd_pulso(a):
         opciones.append(o)
     P = {"ahora": ahora.strftime("%Y-%m-%dT%H:%M"), "base": base["id"] if base else None, "base_hora": base["hora"] if base else None,
          "nuevos": sorted(nuevos, key=orden)[:PULSO_NUEVOS], "subieron": sorted(subieron, key=orden)[:PULSO_NUEVOS], "sueltos": len(sueltos),
-         "terminos_nuevos": [t for t in S["terminos"] if t["id"].startswith("g") and AG.plano(t["termino"]) not in tb] if SB else [],
+         "terminos_nuevos": [t for t in S["terminos"] if t["id"].startswith("g") and AG.plano(t["termino"]) not in tb
+                             and not deporte_fuera(t["termino"], " ".join(n["titulo"] for n in t.get("notas", [])[:2]))] if SB else [],
          "opciones": opciones}
     escribir(os.path.join(d, "pulso.json"), P)
     txt = texto_pulso(P, ahora)

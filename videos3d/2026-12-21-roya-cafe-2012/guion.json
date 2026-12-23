@@ -1,0 +1,1789 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "cafetal",
+      "texto": "La roya llegó al setenta por ciento del café de Guatemala.",
+      "titular": {
+        "kicker": "LA ROYA DEL CAFÉ · 2012",
+        "texto": "7 de cada 10 hectáreas de café, con roya",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": [
+            2.0,
+            2.0
+          ],
+          "dist_m": 45,
+          "azimut": -5,
+          "elevacion": 50,
+          "mira_lev_m": 1.5,
+          "fov": 50
+        },
+        {
+          "al": "fin",
+          "mira": [
+            2.0,
+            2.0
+          ],
+          "dist_m": 110,
+          "azimut": 10,
+          "elevacion": 40,
+          "mira_lev_m": 1.5,
+          "fov": 50
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "pieza": "cafetal"
+        },
+        {
+          "t": 0,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "cafetal",
+          "nombre": "roya",
+          "de": 0,
+          "a": 1,
+          "sfx": "pulso"
+        }
+      ],
+      "fuente": "MAGA y Anacafé",
+      "hechos": [
+        "clima-h14"
+      ],
+      "cifras": [
+        {
+          "dice": "setenta por ciento",
+          "valor": "70 %",
+          "rotulo": "de la superficie de café con roya · nov. 2012",
+          "cifra": "clima-c07",
+          "dura": 4.3,
+          "fuente": "MAGA y Anacafé"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "cafetal",
+      "texto": "¿Y cómo llegó un hongo a fincas donde antes hacía frío? Sus esporas vuelan.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "cafetal.mata-1",
+          "azimut": 8,
+          "elevacion": 16,
+          "dist_m": 16
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Sus esporas vuelan",
+          "dur": 4,
+          "tipo": "esporas",
+          "pieza": "cafetal",
+          "modo": "viento",
+          "intensidad": 0.8,
+          "lluvia": 0,
+          "semilla": 2,
+          "sfx": "whoosh"
+        }
+      ],
+      "hechos": [
+        "clima-h16",
+        "hongo-h05"
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "cafetal",
+      "texto": "Al inicio de la cosecha de dos mil doce, el viento sopló más fuerte que de costumbre y las llevó lejos. Y los cortadores las pasaron de mata en mata.",
+      "camara": [
+        {
+          "dice": "Y los cortadores",
+          "para": true,
+          "mira": "cafetal.mata-1",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 22
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el viento sopló",
+          "dur": 4.5,
+          "tipo": "esporas",
+          "pieza": "cafetal",
+          "modo": "viento",
+          "intensidad": 0.9,
+          "lluvia": 0,
+          "semilla": 3,
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "la cosecha",
+          "dur": 9,
+          "tipo": "esporas",
+          "pieza": "cafetal",
+          "modo": "cortadores",
+          "semilla": 4
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la cosecha",
+          "lugar": "cafetal.mata-1",
+          "texto": "Cosecha de café",
+          "sub": "Viento más fuerte de lo usual",
+          "hasta_dice": "Y los cortadores"
+        }
+      ],
+      "fuente": "Avelino et al., Food Security",
+      "hechos": [
+        "clima-h09",
+        "hongo-h24",
+        "hongo-h06"
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "hoja",
+      "transicion": "oscuro",
+      "texto": "Donde caen, todo empieza en el envés de una hoja: la espora necesita agua sobre ella, y la oscuridad la ayuda a germinar.",
+      "camara": [
+        {
+          "mira": "hoja.enves",
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_m": 25
+        },
+        {
+          "dice": "la espora necesita",
+          "mira": "hoja.gota",
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_m": 10
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "agua sobre ella",
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "hoja",
+          "nombre": "mojar",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "la ayuda a germinar",
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "hoja",
+          "nombre": "germinar",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el envés",
+          "lugar": "hoja.enves",
+          "texto": "El envés",
+          "sub": "Hoja de cafeto, agrandada",
+          "hasta_dice": "la espora necesita"
+        },
+        {
+          "dice": "agua sobre ella",
+          "lugar": "hoja.espora",
+          "texto": "Espora",
+          "sub": "Agrandada",
+          "dura": 3.2,
+          "alto": 1
+        }
+      ],
+      "hechos": [
+        "hongo-h02",
+        "hongo-h07"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "hoja",
+      "texto": "Entra por los estomas, unas aberturas naturales del envés. Semanas después salen manchitas pálidas que crecen, se juntan y se vuelven polvo naranja.",
+      "camara": [
+        {
+          "mira": "hoja.estoma",
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_m": 6
+        },
+        {
+          "dice": "Semanas después",
+          "mira": "hoja.lesion",
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_m": 14
+        },
+        {
+          "al": "fin",
+          "mira": "hoja.enves",
+          "azimut": 0,
+          "elevacion": 52,
+          "dist_m": 25
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Entra por los estomas",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "hoja",
+          "nombre": "entrar",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "salen manchitas",
+          "dur": 3.2,
+          "tipo": "fase",
+          "pieza": "hoja",
+          "nombre": "manchar",
+          "de": 0,
+          "a": 0.8
+        },
+        {
+          "dice": "polvo naranja",
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "hoja",
+          "nombre": "esporular",
+          "de": 0,
+          "a": 0.8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "los estomas",
+          "lugar": "hoja.estoma",
+          "texto": "Estoma",
+          "sub": "Abertura natural del envés",
+          "hasta_dice": "Semanas después"
+        }
+      ],
+      "hechos": [
+        "hongo-h04",
+        "hongo-h02",
+        "hongo-h03"
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "hoja",
+      "texto": "Cada lesión pasa de cuatro a cinco meses soltando esporas: mil seiscientas por milímetro cuadrado.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "hoja.lesion",
+          "azimut": 12,
+          "elevacion": 50,
+          "dist_m": 9
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "de cuatro a cinco meses",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "hoja",
+          "nombre": "secar",
+          "de": 0,
+          "a": 0.5
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "pasa de cuatro a cinco meses",
+          "valor": "4–5",
+          "rotulo": "meses soltando esporas, cada lesión",
+          "cifra": "hongo-c06",
+          "fuente": "MAGA, Anacafé y OIRSA",
+          "hasta_dice": "mil seiscientas"
+        },
+        {
+          "dice": "mil seiscientas",
+          "valor": "1,600",
+          "rotulo": "esporas por mm² de hoja",
+          "cifra": "clima-c17",
+          "fuente": "Anacafé"
+        }
+      ],
+      "hechos": [
+        "clima-h26"
+      ],
+      "anotaciones": [
+        {
+          "dice": "Cada lesión",
+          "tipo": "foco",
+          "sobre": "hoja.lesion",
+          "radio_m": 2.5,
+          "dura": 5.5
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "montana",
+      "transicion": "oscuro",
+      "texto": "Antes se aceptaba que la roya no era problema arriba de mil o mil cien metros: allá hacía frío.",
+      "camara": [
+        {
+          "mira": "montana.limite",
+          "azimut": 338,
+          "elevacion": 28,
+          "dist_m": 2200
+        },
+        {
+          "dice": "allá hacía frío",
+          "mira": "montana.cumbre",
+          "azimut": 346,
+          "elevacion": 30,
+          "dist_m": 2000
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Antes se aceptaba",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "montana",
+          "nombre": "antes",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Antes se aceptaba",
+          "lugar": "montana.cumbre",
+          "texto": "Una montaña de café",
+          "sub": "Esquema",
+          "hasta_dice": "mil o mil cien metros"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "mil o mil cien metros",
+          "valor": "1,000–1,100",
+          "rotulo": "metros: arriba, la roya no era problema",
+          "cifra": "hongo-c12",
+          "dura": 3.2
+        }
+      ],
+      "hechos": [
+        "clima-h01",
+        "hongo-h11",
+        "clima-h16"
+      ],
+      "anotaciones": [
+        {
+          "dice": "mil o mil cien metros",
+          "tipo": "pulso",
+          "sobre": [
+            "montana.limite"
+          ],
+          "radio_m": 120,
+          "dura": 3
+        },
+        {
+          "dice": "allá hacía frío",
+          "tipo": "partes",
+          "cada_s": 0.6,
+          "de": [
+            {
+              "en": "montana.cumbre",
+              "texto": "Arriba, frío",
+              "hacia": "arriba-izq"
+            }
+          ],
+          "dura": 2.4
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "montana",
+      "texto": "En dos mil doce, en los cafetales del país, las noches fueron nueve décimas de grado más tibias, y los días, en cambio, un grado y dos décimas más frescos.",
+      "camara": [
+        {
+          "mira": "montana.hueco",
+          "azimut": 338,
+          "elevacion": 32,
+          "dist_m": 1700
+        },
+        {
+          "dice": "y los días",
+          "mira": "montana.banda-dia",
+          "azimut": 328,
+          "elevacion": 32,
+          "dist_m": 1600
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "las noches fueron",
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "montana",
+          "nombre": "clima2012",
+          "de": 0,
+          "a": 0.6
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "nueve décimas de grado",
+          "valor": "+0.9 °C",
+          "rotulo": "noches más tibias: la mínima diaria",
+          "cifra": "clima-c01",
+          "hasta_dice": "un grado y dos décimas"
+        },
+        {
+          "dice": "un grado y dos décimas",
+          "valor": "−1.2 °C",
+          "rotulo": "días más frescos: la máxima diaria",
+          "cifra": "clima-c02",
+          "dura": 3.2
+        }
+      ],
+      "hechos": [
+        "clima-h04"
+      ],
+      "anotaciones": [
+        {
+          "dice": "las noches fueron",
+          "hasta_dice": "y los días",
+          "tipo": "flecha",
+          "de": "montana.banda-noche",
+          "a": "montana.hueco",
+          "texto": "Noches más tibias"
+        },
+        {
+          "dice": "y los días",
+          "tipo": "flecha",
+          "de": "montana.banda-dia",
+          "a": "montana.hueco",
+          "texto": "Días más frescos",
+          "dura": 3.5
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "montana",
+      "texto": "Para los investigadores, esa diferencia más corta entre el día y la noche fue lo más constante de las epidemias en la región.",
+      "camara": [
+        {
+          "mira": "montana.hueco",
+          "azimut": 330,
+          "elevacion": 32,
+          "dist_m": 1600
+        },
+        {
+          "dice": "lo más constante",
+          "mira": "montana.hueco",
+          "azimut": 318,
+          "elevacion": 26,
+          "dist_m": 1600
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Esa diferencia más corta",
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "montana",
+          "nombre": "clima2012",
+          "de": 0.6,
+          "a": 1
+        }
+      ],
+      "fuente": "Avelino et al., Food Security",
+      "hechos": [
+        "clima-h05"
+      ],
+      "anotaciones": [
+        {
+          "dice": "Esa diferencia",
+          "tipo": "foco",
+          "sobre": "montana.hueco",
+          "radio_m": 260,
+          "dura": 5.5
+        },
+        {
+          "dice": "Esa diferencia",
+          "dura": 5,
+          "tipo": "partes",
+          "cada_s": 1.2,
+          "de": [
+            {
+              "en": "montana.banda-dia",
+              "texto": "Día",
+              "hacia": "arriba-der"
+            },
+            {
+              "en": "montana.banda-noche",
+              "texto": "Noche"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "montana",
+      "texto": "Ese año la roya atacó casi igual de cuatrocientos a mil cuatrocientos metros, y, según Anacafé, se perdieron setecientos mil quintales de café oro y cien mil empleos directos.",
+      "camara": [
+        {
+          "mira": "montana.limite",
+          "azimut": 338,
+          "elevacion": 28,
+          "dist_m": 2100
+        },
+        {
+          "mira": "montana.limite",
+          "azimut": 338,
+          "elevacion": 26,
+          "dist_m": 1300,
+          "dice": "se perdieron setecientos mil quintales"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "atacó casi igual",
+          "dur": 0.5,
+          "tipo": "fase",
+          "pieza": "montana",
+          "nombre": "roya",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal"
+        },
+        {
+          "dice": "se perdieron setecientos mil quintales",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "montana",
+          "nombre": "perdida",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "de cuatrocientos a mil cuatrocientos metros",
+          "valor": "400–1,400",
+          "rotulo": "metros: ataque casi igual",
+          "cifra": "hongo-c13",
+          "fuente": "Avelino et al., Food Security",
+          "hasta_dice": "se perdieron"
+        },
+        {
+          "dice": "se perdieron setecientos mil quintales",
+          "valor": "700,000",
+          "rotulo": "quintales de café oro perdidos",
+          "cifra": "crisis-c06",
+          "hasta_dice": "cien mil empleos"
+        },
+        {
+          "dice": "cien mil empleos",
+          "valor": "100,000",
+          "rotulo": "empleos directos perdidos",
+          "cifra": "crisis-c05",
+          "dura": 2.0
+        }
+      ],
+      "hechos": [
+        "clima-h02",
+        "hongo-h25",
+        "crisis-h11",
+        "crisis-h12"
+      ],
+      "anotaciones": [
+        {
+          "dice": "la roya atacó",
+          "hasta_dice": "setecientos mil quintales",
+          "tipo": "partes",
+          "cada_s": 0.8,
+          "de": [
+            {
+              "en": "montana.limite",
+              "texto": "Límite de antes",
+              "hacia": "der"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "cafetal",
+      "transicion": "fundido",
+      "texto": "No fue solo el clima: variedades sin resistencia, plantas viejas y poco abono por el precio bajo. Ese año, la altura dejó de proteger al café de Guatemala.",
+      "final": "Ese año, la altura dejó de proteger al café de Guatemala.",
+      "velo_dice": "Ese año, la altura",
+      "velo": 0.55,
+      "camara": [
+        {
+          "mira": [
+            -1.6,
+            -24.1
+          ],
+          "dist_m": 130,
+          "azimut": 0,
+          "elevacion": 40,
+          "mira_lev_m": 0.6
+        },
+        {
+          "mira": [
+            -1.6,
+            -24.1
+          ],
+          "dist_m": 130,
+          "azimut": 0,
+          "elevacion": 40,
+          "mira_lev_m": 0.6,
+          "dice": "Ese año, la altura"
+        },
+        {
+          "al": "fin",
+          "mira": [
+            2.0,
+            2.0
+          ],
+          "dist_m": 45,
+          "azimut": -5,
+          "elevacion": 50,
+          "mira_lev_m": 1.5,
+          "fov": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "No fue solo el clima",
+          "dur": 8,
+          "tipo": "fase",
+          "pieza": "cafetal",
+          "nombre": "salir",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "Ese año, la altura",
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "cafetal",
+          "nombre": "defoliar",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "No fue solo el clima",
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "cafetal",
+          "nombre": "roya",
+          "de": 0.6,
+          "a": 1
+        }
+      ],
+      "hechos": [
+        "clima-h18",
+        "clima-h24",
+        "clima-h20",
+        "clima-h21",
+        "clima-h15",
+        "clima-h13",
+        "hongo-h13"
+      ],
+      "anotaciones": [
+        {
+          "dice": "variedades sin resistencia",
+          "tipo": "partes",
+          "cada_s": 1.2,
+          "de": [
+            {
+              "en": "cafetal.mata-1",
+              "texto": "Variedades sin resistencia",
+              "hacia": "izq"
+            },
+            {
+              "en": "cafetal.tronco-viejo",
+              "texto": "Plantas viejas",
+              "hacia": "arriba-der"
+            },
+            {
+              "en": "cafetal.suelo",
+              "texto": "Poco abono",
+              "hacia": "der"
+            }
+          ],
+          "largo_px": 140,
+          "hasta_dice": "Ese año, la altura"
+        }
+      ],
+      "consecuencia": {
+        "mecanismo": "perdida",
+        "quien": "café",
+        "verbo": "dejó"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "El global es el del mundo de la idea visual, la hoja: en `noche` el envés queda a oscuras y el polvo naranja de las esporas es lo único en el acento, y la espora germina con agua libre y la oscuridad la favorece (hongo-h07), así que la noche es un hecho y no un adorno. El segundo mejor era `plano` (un mecanismo en corte), pero su azul de plano técnico apaga el naranja del hongo, que es lo que el espectador tiene que reconocer luego en la finca. Por mundo: `montana` en `plano` (un corte por altitud con su retícula, donde se leen las bandas de temperatura; el segundo, `color`, tiñe por altura pero no dibuja el corte ni la retícula de la medida) y `cafetal` con confianza baja entre `dia` y `contorno`, que decide el usuario con el mismo cuadro en los dos (C3D1: `dia` va en 3 de los últimos 6 videos). Primera opción `dia`: la finca en cosecha a la luz del día, con la sombra de los árboles sobre la hojarasca, la cereza roja que se lee en cada mata y el cortador que destaca sobre la tierra oscura; ahí el polvo naranja de las esporas tendrá contraste. `contorno` es el mejor distinto que dibuja de cerca (silueta en tinta, la ilustración marca que es una reconstrucción de la cosecha de 2012), pero aclara el suelo a un beige plano, el cortador se pierde entre las matas y la cereza se ensucia con la tinta. `plano` ya va en la montaña y su azul apaga el naranja; `color` es el mapa de día, no una escena de cerca; `voxel` no dibuja una mata.",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "contorno"
+    ],
+    "propuesta_por_mundo": {
+      "hoja": "noche",
+      "montana": "plano",
+      "cafetal": "dia"
+    },
+    "cuadros": {
+      "dia": "sesiones/video3d-roya-cafe-2012/estilos/dia/9x16_t000.500.png",
+      "contorno": "sesiones/video3d-roya-cafe-2012/estilos/contorno/9x16_t000.500.png"
+    },
+    "elegido_por_usuario": true
+  },
+  "idea_visual": "Una hoja de cafeto, enorme y a oscuras, cuyo envés revienta en polvo naranja: esas esporas son lo único encendido, y la misma mancha naranja aparece después en cafetos de todas las alturas de una montaña que en 2012 dejó de ser fría para el hongo.",
+  "protagonista": "hoja",
+  "mundos": {
+    "hoja": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "noche",
+      "sonido": "amb-noche",
+      "piezas": [
+        {
+          "id": "hoja",
+          "tipo": "hojaroya",
+          "mojar": 1,
+          "germinar": 1,
+          "entrar": 1,
+          "esporular": 0,
+          "sana": true,
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "manchar": 0,
+          "secar": 0,
+          "manchas": 8,
+          "semilla": 1,
+          "rama": true,
+          "vecinas": 3,
+          "roya_vecina": 0.8,
+          "cerezas": true,
+          "esporas_aire": 0.5,
+          "hifas_grosor": 0.55,
+          "hifas_opacidad": 0.6
+        }
+      ],
+      "protagonista": "hoja",
+      "escena": {
+        "que_pasa": "una gota de agua queda sobre el envés de una hoja de cafeto; la espora de roya germina, entra por un estoma, salen manchas pálidas que crecen, se juntan y se vuelven polvo naranja de esporas",
+        "quien": "nadie",
+        "con_que": "la hoja, el agua, la espora, el estoma",
+        "se_mueve": "la gota que se asienta, el tubo de la espora que crece hacia el estoma, las manchas que se expanden y el polvo naranja que se suelta",
+        "sostiene": [
+          {
+            "que": "polvo amarillo-naranja de esporas en el envés",
+            "hecho": "visual-hoja-h01"
+          },
+          {
+            "que": "lesión vieja que se seca con esporulación en el margen",
+            "hecho": "visual-hoja-h03"
+          },
+          {
+            "que": "espora agrandada",
+            "hecho": "visual-hoja-h04"
+          },
+          {
+            "que": "la espora entra por el estoma y un filamento genérico dentro",
+            "hecho": "visual-hoja-h05"
+          },
+          {
+            "que": "agua libre sobre la hoja y la hoja a oscuras",
+            "hecho": "visual-hoja-h06"
+          },
+          {
+            "que": "la mancha tarda semanas en volverse polvo",
+            "hecho": "visual-hoja-h07"
+          },
+          {
+            "que": "hoja de cafeto elíptica, verde y áspera",
+            "hecho": "visual-hoja-h08"
+          },
+          {
+            "que": "manchas pálidas en el envés que crecen y se unen",
+            "hecho": "hongo-h02"
+          },
+          {
+            "que": "cada lesión suelta esporas 4 a 5 meses, 1,600 por mm²",
+            "hecho": "clima-h26"
+          },
+          {
+            "que": "la hoja vecina sin roya, de contraste",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "esquema agrandado de una hoja: no es a escala y no cuenta esporas; las esporas que se ven ilustran, el número va en la capa"
+      },
+      "notas": "Esquema agrandado, no a escala. De noche: la espora germina con agua libre y la oscuridad la favorece (hongo-h07). La hoja sana de al lado es solo contraste (sin variedad)."
+    },
+    "montana": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "plano",
+      "horizonte": "montanas",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "montana",
+          "tipo": "laderacafe",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "alto_m": 1650,
+          "sombra": 0.6,
+          "casas": 0,
+          "bandas": true,
+          "antes": 0,
+          "clima2012": 0,
+          "roya": 0,
+          "semilla": 1,
+          "perdida": 0
+        }
+      ],
+      "protagonista": "montana",
+      "escena": {
+        "que_pasa": "una montaña de café en corte con fincas de abajo arriba: antes la roya pegaba en lo bajo y arriba de 1000-1100 m hacía frío para ella; en 2012 las mínimas subieron, las máximas bajaron y el ataque fue casi igual de 400 a 1400 m",
+        "quien": "nadie",
+        "con_que": "cafetos en bandas por altitud, la escala de metros, dos bandas de temperatura (la de la noche y la del día)",
+        "se_mueve": "la banda de la noche sube y la del día baja hasta acercarse; los cafetos se manchan de naranja en todas las alturas de la franja",
+        "sostiene": [
+          {
+            "que": "ladera de café con árboles de sombra de copa abierta genérica",
+            "hecho": "visual-montana-h01"
+          },
+          {
+            "que": "franja cafetalera rotulada en 400, 1000-1100 y 1400",
+            "hecho": "visual-montana-h03"
+          },
+          {
+            "que": "bandas de noche y día con el mismo corrimiento en todas las alturas",
+            "hecho": "visual-montana-h04"
+          },
+          {
+            "que": "la ladera es genérica",
+            "hecho": "visual-montana-h07"
+          },
+          {
+            "que": "antes no era problema arriba de 1000-1100 msnm",
+            "hecho": "clima-h01"
+          },
+          {
+            "que": "mínimas +0.9 °C y máximas -1.2 °C en 2012",
+            "hecho": "clima-h04"
+          },
+          {
+            "que": "menos diferencia entre día y noche, lo más constante",
+            "hecho": "clima-h05"
+          },
+          {
+            "que": "ataque casi igual de 400 a 1400 msnm",
+            "hecho": "clima-h02"
+          }
+        ],
+        "ilustrativa": "montaña genérica en corte: no es una región real; las alturas son las de los hechos y van en la capa"
+      },
+      "notas": "Aviso «Esquema». No dibujar la roya «subiendo» hasta 1400 como techo: en 2012 aparece casi igual en toda la franja 400-1400 a la vez.",
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      },
+      "tamano_m": 5000
+    },
+    "cafetal": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "horizonte": "montanas",
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "cafetal",
+          "tipo": "cafetal",
+          "hileras": 8,
+          "pendiente_m": 22,
+          "maduras": 0.8,
+          "personas": 2,
+          "sombra": 0.4,
+          "personajes": true,
+          "puntos": [
+            [
+              -60,
+              -50
+            ],
+            [
+              60,
+              -50
+            ],
+            [
+              64,
+              50
+            ],
+            [
+              -56,
+              54
+            ]
+          ],
+          "rumbo": 90,
+          "semilla": 1,
+          "roya": 0,
+          "defoliar": 0
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente"
+        },
+        {
+          "id": "cortadora",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": [
+            -38,
+            30
+          ],
+          "rumbo": 200,
+          "pose": "cosechar",
+          "tamano": 1.6
+        },
+        {
+          "id": "cortador",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": [
+            -30,
+            36
+          ],
+          "rumbo": 160,
+          "pose": "cargar",
+          "tamano": 1.6
+        },
+        {
+          "id": "camion",
+          "tipo": "actor",
+          "objeto": "camionsacos",
+          "lugar": [
+            78,
+            -46
+          ],
+          "rumbo": 90
+        },
+        {
+          "id": "cosechador",
+          "tipo": "actor",
+          "objeto": "cosechador",
+          "lugar": [
+            -22,
+            24
+          ],
+          "rumbo": 180
+        },
+        {
+          "id": "sombra-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -44,
+            40
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "mula",
+          "tipo": "actor",
+          "objeto": "mula",
+          "lugar": [
+            70,
+            -38
+          ],
+          "rumbo": 90
+        }
+      ],
+      "protagonista": "cafetal",
+      "escena": {
+        "que_pasa": "en la cosecha de 2012 la roya mancha las matas, el viento más fuerte que de costumbre lleva el polvo naranja entre las hileras y los cortadores lo pasan de mata en mata; al final los cortadores se van y las hojas enfermas caen",
+        "quien": "cortadores de café que cosechan con su costal",
+        "con_que": "cafetos con cereza, costales, árboles de sombra, viento, un camión de sacos",
+        "se_mueve": "los cortadores cosechan y pasan de una mata a otra, el polvo naranja sale con la ráfaga y con los cortadores, los cortadores se van por la vereda, las hojas caen",
+        "sostiene": [
+          {
+            "que": "cafetos bajos bajo árboles de sombra altos",
+            "hecho": "visual-cafetal-h01"
+          },
+          {
+            "que": "la cosecha de noviembre a marzo, en época seca",
+            "hecho": "visual-cafetal-h02"
+          },
+          {
+            "que": "corte manual, cereza por cereza",
+            "hecho": "visual-cafetal-h03"
+          },
+          {
+            "que": "costales con café en los surcos",
+            "hecho": "visual-cafetal-h04"
+          },
+          {
+            "que": "viento más fuerte al inicio de la cosecha de 2012",
+            "hecho": "clima-h09"
+          },
+          {
+            "que": "los cortadores esparcen la roya",
+            "hecho": "hongo-h06"
+          },
+          {
+            "que": "polvo amarillo-naranja en el envés",
+            "hecho": "visual-hoja-h01"
+          },
+          {
+            "que": "la hoja cae",
+            "hecho": "hongo-h13"
+          },
+          {
+            "que": "el camión de sacos, la mula, la pendiente y la densidad de sombra",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Abre el video (gancho) y lo cierra. La cosecha va sin lluvia (época seca): el viento y los cortadores llevan las esporas (clima-h09, hongo-h06); la lluvia como mecanismo no se dibuja aquí. La defoliación va al final, cuando los cortadores ya se fueron.",
+      "hora_razon": "el corte de café se hace con luz; la hora exacta es genérica"
+    }
+  },
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g4",
+    "familia": "escala",
+    "elegido_por": "usuario"
+  },
+  "narracion": "La roya llegó al setenta por ciento del café de Guatemala. ¿Y cómo llegó un hongo a fincas donde antes hacía frío? Sus esporas vuelan. Al inicio de la cosecha de dos mil doce, el viento sopló más fuerte que de costumbre y las llevó lejos. Y los cortadores las pasaron de mata en mata. Donde caen, todo empieza en el envés de una hoja: la espora necesita agua sobre ella, y la oscuridad la ayuda a germinar. Entra por los estomas, unas aberturas naturales del envés. Semanas después salen manchitas pálidas que crecen, se juntan y se vuelven polvo naranja. Cada lesión pasa de cuatro a cinco meses soltando esporas: mil seiscientas por milímetro cuadrado. Antes se aceptaba que la roya no era problema arriba de mil o mil cien metros: allá hacía frío. En dos mil doce, en los cafetales del país, las noches fueron nueve décimas de grado más tibias, y los días, en cambio, un grado y dos décimas más frescos. Para los investigadores, esa diferencia más corta entre el día y la noche fue lo más constante de las epidemias en la región. Ese año la roya atacó casi igual de cuatrocientos a mil cuatrocientos metros, y, según Anacafé, se perdieron setecientos mil quintales de café oro y cien mil empleos directos. No fue solo el clima: variedades sin resistencia, plantas viejas y poco abono por el precio bajo. Ese año, la altura dejó de proteger al café de Guatemala.",
+  "segundo_golpe_alt": "Siete de cada diez, en un país donde el frío de la montaña la frenaba.",
+  "no_afirmar": [
+    "que la exportación cayó de 4.8 a 4.1 millones de quintales (descartado: el volumen exportado no cayó)",
+    "que la caída de divisas fue por la roya (fue sobre todo por precio)",
+    "que la roya «subió a 1400 msnm»: en 2012 atacó casi igual entre 400 y 1400; antes no era problema sobre 1000-1100",
+    "un porcentaje del reparto entre clima y manejo: el clima, las variedades susceptibles, las plantas viejas y la poca fertilización, juntos",
+    "una cantidad de esporas o de matas enfermas contada en pantalla (lo que se mueve ilustra; los números van en la capa con su respaldo)",
+    "grados absolutos por altitud en la montaña (no hay dato de temperatura por altura); solo el +0.9 y el −1.2 de las fincas",
+    "los 2 °C de Anacafé (una sola voz, en disputa con la medición de 2012)",
+    "el 40 % que anunció el presidente para 2013-2014 (era una advertencia, no lo que pasó)",
+    "rasgos propios de la variedad Anacafé-14 en la hoja sana (solo «resistente a la roya»)",
+    "lluvia durante la cosecha soltando esporas en la misma escena (la cosecha es en época seca; visual-cafetal-h06)",
+    "polvo naranja en la ropa o el costal de los cortadores como hecho (es ilustrativo)",
+    "polvo rojo o blanco, o polvo sobre el haz",
+    "el tamaño de la espora o del estoma a escala, o horas y días exactos de mancha a polvo",
+    "rasgos de Anacafé 14 en una hoja",
+    "una línea de frío que cruce la montaña o grados absolutos por altitud",
+    "la roya subiendo de 400 a 1400 como ola: el ataque fue casi igual en toda la franja a la vez",
+    "fincas, casas, caminos o personas en el corte de la montaña; una región reconocible",
+    "densidad o especie de sombra, pendiente o hileras reales de la finca dibujada",
+    "que la hoja caiga durante la misma cosecha"
+  ],
+  "caption": {
+    "palabra_clave": "roya del café",
+    "tiktok": "Roya del café: en noviembre de 2012 estaba en el 70 % de la superficie cafetalera de Guatemala. Ese año las noches de los cafetales fueron 0.9 °C más tibias y los días 1.2 °C más frescos, y el hongo atacó casi igual de 400 a 1,400 metros, donde antes se aceptaba que no era problema. No fue solo el clima: variedades sin resistencia, plantas viejas y poco abono por el precio bajo. Ese año, la altura dejó de proteger al café de Guatemala. #Guatemala #café #roya #clima",
+    "instagram": "Roya del café en Guatemala, 2012.\n\nEl hongo vive en el envés de la hoja: necesita agua sobre ella, entra por los estomas y en semanas se vuelve polvo naranja. Cada lesión pasa de 4 a 5 meses soltando esporas: 1,600 por mm².\n\nAntes se aceptaba que arriba de 1,000–1,100 metros no era problema. En 2012 las noches fueron 0.9 °C más tibias y los días 1.2 °C más frescos, y la roya atacó casi igual de 400 a 1,400 metros. Se perdieron 700,000 quintales de café oro de la cosecha 2012-2013 y 100,000 empleos directos.\n\nNo fue solo el clima: variedades sin resistencia, plantas viejas y poco abono por el precio bajo.\n\nEse año, la altura dejó de proteger al café de Guatemala.\n\n#Guatemala #café #roya #caficultura #clima",
+    "facebook": "La roya del café llegó en 2012 al 70 % de la superficie cafetalera de Guatemala. Arriba de 1,000–1,100 metros antes no era problema; ese año atacó casi igual de 400 a 1,400 metros. Las noches más tibias (+0.9 °C) y los días más frescos (−1.2 °C) le ayudaron, junto a variedades sin resistencia, plantas viejas y poco abono por el precio bajo. Se perdieron 700,000 quintales de café oro de la cosecha 2012-2013 y 100,000 empleos directos. Ese año, la altura dejó de proteger al café de Guatemala. #Guatemala #café #roya",
+    "shorts": "Roya del café: cómo llegó a las fincas donde antes hacía frío\nEn 2012, la roya atacó casi igual de 400 a 1,400 metros en Guatemala y estaba en el 70 % de la superficie cafetalera. Ese año, la altura dejó de proteger al café de Guatemala. #Guatemala #café #roya #Shorts"
+  },
+  "palabra_clave": "roya del café",
+  "pie": "Fuente: Avelino et al. (Food Security), MAGA, Anacafé y OIRSA · Esquema, no a escala",
+  "portada_t": 3.5,
+  "ajustes": [
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "3C12: atribuir a Anacafé las pérdidas estimadas",
+      "elemento": "voz",
+      "antes": {
+        "frase": "y se perdieron setecientos mil quintales de café oro y, con ellos, cien mil empleos directos"
+      },
+      "cambios": {
+        "frase": "y, según Anacafé, se perdieron setecientos mil quintales de café oro y cien mil empleos directos"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: crítico (cafetal cierre, montana vida y borde 4:5)",
+      "elemento": "mundos.montana.montana",
+      "antes": {
+        "casas": 0,
+        "sombra": 0.5
+      },
+      "cambios": {
+        "casas": 6,
+        "sombra": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "quita": [],
+      "por": "enriquecer: crítico (cafetal cierre, montana vida y borde 4:5)",
+      "elemento": "camara:1",
+      "antes": null,
+      "cambios": {
+        "dice": "allá hacía frío",
+        "mira": "montana.cumbre",
+        "azimut": 346,
+        "elevacion": 30,
+        "dist_m": 2000
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "quita": [],
+      "por": "enriquecer: crítico (cafetal cierre, montana vida y borde 4:5)",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "dice": "mil o mil cien metros",
+        "tipo": "pulso",
+        "sobre": [
+          "montana.limite"
+        ],
+        "radio_m": 120,
+        "dura": 3
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 7,
+      "quita": [],
+      "por": "enriquecer: crítico (cafetal cierre, montana vida y borde 4:5)",
+      "elemento": "anotaciones:1",
+      "antes": null,
+      "cambios": {
+        "dice": "allá hacía frío",
+        "tipo": "partes",
+        "cada_s": 0.6,
+        "de": [
+          {
+            "en": "montana.cumbre",
+            "texto": "Arriba, frío",
+            "hacia": "arriba-izq"
+          }
+        ],
+        "dura": 2.4
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer: crítico (cafetal cierre, montana vida y borde 4:5)",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "dice": "las noches fueron",
+        "hasta_dice": "y los días",
+        "tipo": "flecha",
+        "de": "montana.banda-noche",
+        "a": "montana.hueco",
+        "texto": "Noches más tibias"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "enriquecer: crítico (cafetal cierre, montana vida y borde 4:5)",
+      "elemento": "anotaciones:1",
+      "antes": null,
+      "cambios": {
+        "dice": "y los días",
+        "tipo": "flecha",
+        "de": "montana.banda-dia",
+        "a": "montana.hueco",
+        "texto": "Días más frescos",
+        "dura": 3.5
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 9,
+      "quita": [],
+      "por": "enriquecer: crítico (cafetal cierre, montana vida y borde 4:5)",
+      "elemento": "camara:1",
+      "antes": null,
+      "cambios": {
+        "dice": "lo más constante",
+        "mira": "montana.hueco",
+        "azimut": 318,
+        "elevacion": 26,
+        "dist_m": 1600
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: crítico (cafetal cierre, montana vida y borde 4:5)",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "dice": "la roya atacó",
+        "hasta_dice": "setecientos mil quintales",
+        "tipo": "partes",
+        "cada_s": 0.8,
+        "de": [
+          {
+            "en": "montana.limite",
+            "texto": "Límite de antes",
+            "hacia": "der"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer: crítico (cafetal cierre, montana vida y borde 4:5)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "cafetal.mata-1",
+        "dist_m": 40,
+        "azimut": 10,
+        "elevacion": 18
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          -12
+        ],
+        "dist_m": 50,
+        "azimut": 180,
+        "elevacion": 40
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer: crítico (cafetal cierre, montana vida y borde 4:5)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "cafetal.mata-1",
+        "dist_m": 60,
+        "azimut": 20,
+        "elevacion": 26
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          -12
+        ],
+        "dist_m": 64,
+        "azimut": 192,
+        "elevacion": 44
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer: crítico (cafetal cierre, montana vida y borde 4:5)",
+      "elemento": "eventos:2",
+      "antes": null,
+      "cambios": {
+        "dice": "No fue solo el clima",
+        "dur": 3,
+        "tipo": "fase",
+        "pieza": "cafetal",
+        "nombre": "roya",
+        "de": 0.6,
+        "a": 1
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: b1 hifas visibles en la hoja; b2 pérdida de hoja en toda la franja (sin casas ni gente: no_afirmar de la montaña)",
+      "elemento": "mundos.hoja.hoja",
+      "antes": {
+        "hifas_grosor": null,
+        "hifas_opacidad": null
+      },
+      "cambios": {
+        "hifas_grosor": 0.55,
+        "hifas_opacidad": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: b1 hifas visibles en la hoja; b2 pérdida de hoja en toda la franja (sin casas ni gente: no_afirmar de la montaña)",
+      "elemento": "mundos.montana.montana",
+      "antes": {
+        "casas": 6,
+        "perdida": null
+      },
+      "cambios": {
+        "casas": 0,
+        "perdida": 0
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "enriquecer: b1 hifas visibles en la hoja; b2 pérdida de hoja en toda la franja (sin casas ni gente: no_afirmar de la montaña)",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "dice": "se perdieron setecientos mil quintales",
+        "dur": 2.5,
+        "tipo": "fase",
+        "pieza": "montana",
+        "nombre": "perdida",
+        "de": 0,
+        "a": 1
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [
+        "al"
+      ],
+      "por": "enriquecer: b1 hifas visibles en la hoja; b2 pérdida de hoja en toda la franja (sin casas ni gente: no_afirmar de la montaña)",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": null,
+        "mira": "montana.limite",
+        "azimut": 348,
+        "elevacion": 30,
+        "dist_m": 2400,
+        "al": "fin"
+      },
+      "cambios": {
+        "dice": "se perdieron setecientos mil quintales",
+        "mira": "montana.limite",
+        "azimut": 338,
+        "elevacion": 26,
+        "dist_m": 1300
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 2,
+      "quita": [],
+      "por": "crítico vuelta 2: mejoras probadas",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "whoosh"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico vuelta 2: mejoras probadas",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "whoosh"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico vuelta 2: mejoras probadas",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 24,
+        "dist_m": 2000
+      },
+      "cambios": {
+        "elevacion": 32,
+        "dist_m": 1700
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 8,
+      "quita": [],
+      "por": "crítico vuelta 2: mejoras probadas",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 22,
+        "dist_m": 1800
+      },
+      "cambios": {
+        "elevacion": 32,
+        "dist_m": 1600
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico vuelta 2: mejoras probadas",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 22,
+        "dist_m": 1800
+      },
+      "cambios": {
+        "elevacion": 32,
+        "dist_m": 1600
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico vuelta 2: mejoras probadas",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Esa diferencia más corta entre el día y la noche fue lo más constante de las epidemias en la región."
+      },
+      "cambios": {
+        "frase": "Para los investigadores, esa diferencia más corta entre el día y la noche fue lo más constante de las epidemias en la región."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico vuelta 2: mejoras probadas",
+      "elemento": "cifras:2",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 2.0
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "crítico vuelta 2: mejoras probadas",
+      "elemento": "caption",
+      "antes": {
+        "instagram": "Roya del café en Guatemala, 2012.\n\nEl hongo vive en el envés de la hoja: necesita agua sobre ella, entra por los estomas y en semanas se vuelve polvo naranja. Cada lesión suelta 1,600 esporas por mm².\n\nAntes se aceptaba que arriba de 1,000–1,100 metros no era problema. En 2012 las noches fueron 0.9 °C más tibias y los días 1.2 °C más frescos, y la roya atacó casi igual de 400 a 1,400 metros.\n\nSe perdieron 700,000 quintales de café oro y 100,000 empleos directos.\n\n#Guatemala #café #roya #caficultura #clima",
+        "facebook": "La roya del café llegó en 2012 al 70 % de la superficie cafetalera de Guatemala. Arriba de 1,000–1,100 metros antes no era problema; ese año atacó casi igual de 400 a 1,400 metros. Las noches más tibias (+0.9 °C) y los días más frescos (−1.2 °C) le ayudaron, junto a variedades sin resistencia, plantas viejas y poca fertilización. Se perdieron 700,000 quintales de café oro y 100,000 empleos directos. #Guatemala #café #roya"
+      },
+      "cambios": {
+        "instagram": "Roya del café en Guatemala, 2012.\n\nEl hongo vive en el envés de la hoja: necesita agua sobre ella, entra por los estomas y en semanas se vuelve polvo naranja. Cada lesión suelta 1,600 esporas por mm².\n\nAntes se aceptaba que arriba de 1,000–1,100 metros no era problema. En 2012 las noches fueron 0.9 °C más tibias y los días 1.2 °C más frescos, y la roya atacó casi igual de 400 a 1,400 metros.\n\nSegún Anacafé, se perdieron 700,000 quintales de café oro y 100,000 empleos directos.\n\n#Guatemala #café #roya #caficultura #clima",
+        "facebook": "La roya del café llegó en 2012 al 70 % de la superficie cafetalera de Guatemala. Arriba de 1,000–1,100 metros antes no era problema; ese año atacó casi igual de 400 a 1,400 metros. Las noches más tibias (+0.9 °C) y los días más frescos (−1.2 °C) le ayudaron, junto a variedades sin resistencia, plantas viejas y poca fertilización. Según Anacafé, se perdieron 700,000 quintales de café oro y 100,000 empleos directos. #Guatemala #café #roya"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 64,
+        "elevacion": 44
+      },
+      "cambios": {
+        "dist_m": 44,
+        "elevacion": 20
+      },
+      "quita": [],
+      "por": "crítico 3C14: media distancia sobre las matas (azimut 20 rompía M3D4; se conserva 192)"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "No fue solo el clima: variedades sin resistencia, plantas viejas y poco abono por el precio bajo. Ese año, la altura dejó de proteger al café de Guatemala.",
+        "final": "Ese año, la altura dejó de proteger al café de Guatemala."
+      },
+      "cambios": {
+        "texto": "No fue solo el clima: variedades sin resistencia, plantas viejas y poco abono por el precio bajo. Ese año, la altura dejó de proteger al café de Guatemala.",
+        "final": "Ese año, la altura dejó de proteger al café de Guatemala."
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [
+        "dura"
+      ],
+      "por": "3C6 bucle del cierre (partes hasta «Ese año, la altura», cámara sostenida y vuelta al gancho) · 3C11 roya de una vez en «atacó casi igual»",
+      "elemento": "anotaciones:0",
+      "antes": {
+        "hasta_dice": null,
+        "dura": 4
+      },
+      "cambios": {
+        "hasta_dice": "Ese año, la altura"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "3C6 bucle del cierre (partes hasta «Ese año, la altura», cámara sostenida y vuelta al gancho) · 3C11 roya de una vez en «atacó casi igual»",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          0.0,
+          -12
+        ],
+        "dist_m": 50,
+        "azimut": 180,
+        "elevacion": 40,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -1.6,
+          -24.1
+        ],
+        "dist_m": 130,
+        "azimut": 0,
+        "elevacion": 40,
+        "mira_lev_m": 0.6
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [
+        "al"
+      ],
+      "por": "3C6 bucle del cierre (partes hasta «Ese año, la altura», cámara sostenida y vuelta al gancho) · 3C11 roya de una vez en «atacó casi igual»",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          0.0,
+          -12
+        ],
+        "dist_m": 44,
+        "azimut": 192,
+        "elevacion": 20,
+        "mira_lev_m": null,
+        "dice": null,
+        "al": "fin"
+      },
+      "cambios": {
+        "mira": [
+          -1.6,
+          -24.1
+        ],
+        "dist_m": 130,
+        "azimut": 0,
+        "elevacion": 40,
+        "mira_lev_m": 0.6,
+        "dice": "Ese año, la altura"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "3C6 bucle del cierre (partes hasta «Ese año, la altura», cámara sostenida y vuelta al gancho) · 3C11 roya de una vez en «atacó casi igual»",
+      "elemento": "camara:2",
+      "antes": null,
+      "cambios": {
+        "al": "fin",
+        "mira": [
+          2.0,
+          2.0
+        ],
+        "dist_m": 45,
+        "azimut": -5,
+        "elevacion": 50,
+        "mira_lev_m": 1.5,
+        "fov": 50
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "3C6 bucle del cierre (partes hasta «Ese año, la altura», cámara sostenida y vuelta al gancho) · 3C11 roya de una vez en «atacó casi igual»",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "la roya atacó",
+        "dur": 3,
+        "curva": null
+      },
+      "cambios": {
+        "dice": "atacó casi igual",
+        "dur": 0.5,
+        "curva": "lineal"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "m495 captions desde el guion final con el cierre c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Roya del café: en noviembre de 2012 estaba en el 70 % de la superficie cafetalera de Guatemala. Las noches de los cafetales fueron 0.9 °C más tibias y los días 1.2 °C más frescos, y el hongo atacó casi igual de 400 a 1,400 metros, donde antes el frío lo frenaba. No fue solo el clima: variedades sin resistencia, plantas viejas y poca fertilización con el precio bajo. #Guatemala #café #roya #clima",
+        "instagram": "Roya del café en Guatemala, 2012.\n\nEl hongo vive en el envés de la hoja: necesita agua sobre ella, entra por los estomas y en semanas se vuelve polvo naranja. Cada lesión suelta 1,600 esporas por mm².\n\nAntes se aceptaba que arriba de 1,000–1,100 metros no era problema. En 2012 las noches fueron 0.9 °C más tibias y los días 1.2 °C más frescos, y la roya atacó casi igual de 400 a 1,400 metros.\n\nSegún Anacafé, se perdieron 700,000 quintales de café oro y 100,000 empleos directos.\n\n#Guatemala #café #roya #caficultura #clima",
+        "facebook": "La roya del café llegó en 2012 al 70 % de la superficie cafetalera de Guatemala. Arriba de 1,000–1,100 metros antes no era problema; ese año atacó casi igual de 400 a 1,400 metros. Las noches más tibias (+0.9 °C) y los días más frescos (−1.2 °C) le ayudaron, junto a variedades sin resistencia, plantas viejas y poca fertilización. Según Anacafé, se perdieron 700,000 quintales de café oro y 100,000 empleos directos. #Guatemala #café #roya",
+        "shorts": "Roya del café: cómo llegó a las fincas donde antes hacía frío\nEn 2012, la roya del café atacó casi igual de 400 a 1,400 metros en Guatemala, y estaba en el 70 % de la superficie cafetalera. #Guatemala #café #roya #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Roya del café: en noviembre de 2012 estaba en el 70 % de la superficie cafetalera de Guatemala. Ese año las noches de los cafetales fueron 0.9 °C más tibias y los días 1.2 °C más frescos, y el hongo atacó casi igual de 400 a 1,400 metros, donde antes se aceptaba que no era problema. No fue solo el clima: variedades sin resistencia, plantas viejas y poco abono por el precio bajo. Ese año, la altura dejó de proteger al café de Guatemala. #Guatemala #café #roya #clima",
+        "instagram": "Roya del café en Guatemala, 2012.\n\nEl hongo vive en el envés de la hoja: necesita agua sobre ella, entra por los estomas y en semanas se vuelve polvo naranja. Cada lesión pasa de 4 a 5 meses soltando esporas: 1,600 por mm².\n\nAntes se aceptaba que arriba de 1,000–1,100 metros no era problema. En 2012 las noches fueron 0.9 °C más tibias y los días 1.2 °C más frescos, y la roya atacó casi igual de 400 a 1,400 metros. Se perdieron 700,000 quintales de café oro de la cosecha 2012-2013 y 100,000 empleos directos.\n\nNo fue solo el clima: variedades sin resistencia, plantas viejas y poco abono por el precio bajo.\n\nEse año, la altura dejó de proteger al café de Guatemala.\n\n#Guatemala #café #roya #caficultura #clima",
+        "facebook": "La roya del café llegó en 2012 al 70 % de la superficie cafetalera de Guatemala. Arriba de 1,000–1,100 metros antes no era problema; ese año atacó casi igual de 400 a 1,400 metros. Las noches más tibias (+0.9 °C) y los días más frescos (−1.2 °C) le ayudaron, junto a variedades sin resistencia, plantas viejas y poco abono por el precio bajo. Se perdieron 700,000 quintales de café oro de la cosecha 2012-2013 y 100,000 empleos directos. Ese año, la altura dejó de proteger al café de Guatemala. #Guatemala #café #roya",
+        "shorts": "Roya del café: cómo llegó a las fincas donde antes hacía frío\nEn 2012, la roya atacó casi igual de 400 a 1,400 metros en Guatemala y estaba en el 70 % de la superficie cafetalera. Ese año, la altura dejó de proteger al café de Guatemala. #Guatemala #café #roya #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "elemento": "cifras:1",
+      "antes": {
+        "hasta_dice": "cien mil empleos"
+      },
+      "cambios": {
+        "hasta_dice": "empleos directos"
+      },
+      "quita": [],
+      "por": "VOZ± M3D5: la cifra 700,000 dura 2.1 s y se lee en 2.3 s con la voz 15 % más rápida"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "VOZ± M3D5: la cifra 700,000 entra desde «se perdieron» para leerse aun con la voz 15 % más rápida",
+      "elemento": "cifras:0",
+      "antes": {
+        "hasta_dice": "setecientos mil quintales"
+      },
+      "cambios": {
+        "hasta_dice": "se perdieron"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "quita": [],
+      "por": "VOZ± M3D5: la cifra 700,000 entra desde «se perdieron» para leerse aun con la voz 15 % más rápida",
+      "elemento": "cifras:1",
+      "antes": {
+        "dice": "setecientos mil quintales",
+        "hasta_dice": "empleos directos"
+      },
+      "cambios": {
+        "dice": "se perdieron setecientos mil quintales",
+        "hasta_dice": "cien mil empleos"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 4,
+      "elemento": "marcas:1",
+      "antes": {
+        "alto": null
+      },
+      "cambios": {
+        "alto": 1
+      },
+      "quita": [],
+      "por": "M3D4 [4:5]: «El envés» y «Espora» se pisan"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-roya-cafe-2012",
+  "slug": "roya-cafe-2012",
+  "tema": "¿Por qué la roya casi acaba con el café en 2012? El hongo en la hoja, las esporas que vuelan y el clima que lo dejó subir a fincas donde antes hacía frío",
+  "fecha": "2026-12-21",
+  "paleta": "maiz",
+  "musica": "maiz-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 94.0,
+  "creditos_voz": 1361
+}

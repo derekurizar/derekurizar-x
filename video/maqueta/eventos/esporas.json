@@ -1,0 +1,164 @@
+{
+ "tipo": "esporas",
+ "clase": "evento",
+ "cuando": "el polvo naranja de la roya sale de las matas manchadas de un cafetal: la lluvia lo suelta, la ráfaga lo lleva o los cortadores lo pasan a la mata siguiente",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "cafetal"
+   ],
+   "requerido": true,
+   "descripcion": "el cafetal de cuyas matas sale el polvo: solo sueltan las que su fase «roya» ya manchó (de mata-1 hacia afuera); con la roya en 0 no sale nada"
+  },
+  "modo": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "lluvia",
+    "viento",
+    "cortadores"
+   ],
+   "defecto": "lluvia",
+   "descripcion": "lluvia: gotas que salpican las copas y sueltan una nubecita desde el envés (deriva ≤ 2 m; la lluvia es el mecanismo general de la época lluviosa, no el clima de la cosecha: va en un momento aparte o se avisa como ilustrativa) · viento: rachas bajas y bocanadas que la ráfaga arrastra a lo largo de la calle (≤ 12 m, nunca ladera arriba) · cortadores: dos recolectores (campesino y campesina) cosechan la mata manchada, se les pega el polvo en la ropa y el costal (ilustrativo), caminan juntos a la mata siguiente de la hilera y la manchan; dale ≥ 8 s, usa la pieza con `personas: 0` y la cámara en mata-1 a ≈ 22 m (azimut ≈ rumbo del cafetal − 90 ± 10, elevación 14–18) para que quepan las dos matas"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "descripcion": "hacia dónde sopla (grados; 0 = este, 90 = norte): las rachas, la deriva del polvo y la inclinación de la lluvia. Sin él, a lo largo de las hileras (el rumbo del cafetal + 90)"
+  },
+  "intensidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuántas gotas pegan, cuántas bocanadas salen y cuánto polvo lleva cada una (ilustra, no cuenta esporas)"
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "cuánta lluvia cae de arriba: sin él, 0.8 en modo lluvia y 0 en los otros (viento con lluvia 0 = la ráfaga de la época seca)"
+  },
+  "matas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    12
+   ],
+   "defecto": 8,
+   "descripcion": "cuántas matas alrededor de mata-1 (su hilera y la de arriba) pueden soltar polvo; cada una suelta cuando la roya de la pieza la alcanza"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo de las gotas, las bocanadas y las motas"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "particulas",
+  "gente",
+  "animar"
+ ],
+ "usa": [
+  "campesino",
+  "campesina"
+ ],
+ "piezas": [
+  "cafetal"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "nivel": "evento",
+ "contiene": [
+  "lluvia en rayas inclinadas por el viento",
+  "gotas que salpican en la copa de cada mata",
+  "nubecitas de polvo amarillo-naranja que salen del envés de las matas manchadas",
+  "rachas de viento bajas que cruzan entre las hileras",
+  "bocanadas de polvo que la ráfaga arrastra a lo largo de la calle",
+  "dos recolectores (campesino y campesina) con su costal al costado",
+  "motas de polvo naranja en la camisa, el pantalón y el costal",
+  "motas naranja en la mata siguiente, del lado de la calle"
+ ],
+ "animado": "la lluvia cae y salpica y cada gota en una mata manchada suelta su nubecita que deriva; con viento, las rachas cruzan y las bocanadas salen escalonadas de mata en mata, viajan unos metros y se deshacen; los cortadores cosechan, el polvo se les pega mota a mota, caminan a la mata siguiente y la manchan (las motas se quedan); todo sale de t",
+ "gente": true,
+ "distancia_m": [
+  6,
+  60
+ ],
+ "caja_m": [
+  30,
+  14,
+  4
+ ],
+ "necesita": [
+  {
+   "tipo": "cafetal",
+   "id": "cafetal",
+   "puntos": [
+    [
+     -60,
+     -50
+    ],
+    [
+     60,
+     -50
+    ],
+    [
+     64,
+     50
+    ],
+    [
+     -56,
+     54
+    ]
+   ],
+   "hileras": 8,
+   "pendiente_m": 22,
+   "rumbo": 90,
+   "maduras": 0.8,
+   "sombra": 0.35,
+   "personas": 0,
+   "roya": 0.8
+  }
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "cafetal.mata-1",
+  "azimut": 8,
+  "elevacion": 16,
+  "dist": 16
+ },
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 8.0,
+  "tipo": "esporas",
+  "pieza": "cafetal",
+  "modo": "lluvia",
+  "intensidad": 0.8,
+  "semilla": 1
+ }
+}

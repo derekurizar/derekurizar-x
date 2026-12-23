@@ -1,7 +1,7 @@
 {
  "tipo": "cafetal",
  "clase": "pieza",
- "cuando": "una ladera de cafetal de cerca: cafetos con cereza roja y verde en un talud de tierra, bajo árboles de sombra si se pide; las maduras se avivan al resaltar",
+ "cuando": "ladera de cafetal de cerca: cereza, sombra y la cosecha (canasto a la cintura, costales); fases: roya, hoja que cae, recolectores que se van",
  "parametros": {
   "area": {
    "tipo": "texto",
@@ -83,7 +83,63 @@
     6
    ],
    "defecto": 0,
-   "descripcion": "recolectores (el objeto persona) de pie entre las hileras, repartidos por la ladera"
+   "descripcion": "recolectores repartidos por la ladera: sin `personajes`, el objeto cosechador de pie entre las hileras (lo de antes); con `personajes`, campesino y campesina en la hilera de abajo que cosechan una mata y pasan a la siguiente, con su costal en la calle. Su número no es un dato"
+  },
+  "roya": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánta roya se ve si ningún evento mueve la fase «roya» (0 = sana, lo de antes): de mata en mata desde mata-1, primero una mancha amarillo claro en el haz (sin polvo), luego el polvo amarillo-naranja en el envés, que crece, y al final la lesión vieja oscura con polvo en su margen. Ilustrativo: ninguna cantidad de manchas o esporas es un dato. Para moverla con la voz: evento `fase` {pieza, nombre: \"roya\", de: 0, a: 1}"
+  },
+  "defoliar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto ha caído la hoja si ningún evento mueve la fase «defoliar» (0 = nada, lo de antes): cada copa se va con sus cerezas, las más enfermas y las de abajo primero, y sus hojas caen revoloteando al suelo y se quedan; quedan el tallo y las ramas peladas sin cereza (≈ un tercio de los cafetos guarda la copa de arriba; mata-1 y el tronco viejo quedan pelados). Con evento `fase` {nombre: \"defoliar\"}: dale ≥ 4 s para que las hojas lleguen al suelo"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "los recolectores son personajes de la biblioteca (campesino y campesina, C3D22) que cosechan una mata y caminan a la siguiente, con su costal y la vereda por la que se van con la fase «salir» (evento `fase` {nombre: \"salir\"}, ≥ 8 s: caminan por la calle hasta la vereda y bajan por ella). Sin él (defecto), los cosechadores quietos de antes, que con «salir» solo dejan de verse"
+  },
+  "canastos": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la parte de los recolectores (`personas`) que cosechan con el canasto de bejuco amarrado a la cintura, al frente, lleno de cereza roja (va con el torso al inclinarse; la mano baja a su boca). 0 = sin canasto (lo de antes); 1 = todos. Ilustrativo: ni el canasto ni su carga son un dato"
+  },
+  "costales": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 0,
+   "descripcion": "costales de yute al pie de las hileras, en las calles (de la de abajo hacia arriba, de dos en dos): de pie amarrados de la boca, alguno recostado y uno de cada cuatro abierto con la cereza a la vista. 0 = ninguno (lo de antes; con `personajes` cada recolector deja además su costal en la calle). Su número no es un dato"
+  },
+  "escala_cereza": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.3,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "el tamaño de la cereza: 1 = la de antes (grande, para leerse de lejos); 0.3–0.5 = a escala de la mata (de 3 a 6 cm en la maqueta), en racimos más poblados en dos filas pegados a la rama, sin las cerezas gigantes en el primer plano. Úsalo bajo 0.5 cuando la cámara se acerca a menos de 20 m"
   }
  },
  "escalas": [
@@ -93,44 +149,60 @@
   "three"
  ],
  "usa": [
-  "cosechador"
+  "cosechador",
+  "campesino",
+  "campesina"
  ],
  "ejemplo": {
   "id": "cafetal",
   "tipo": "cafetal",
   "puntos": [
    [
-    -110,
-    -90
+    -60,
+    -50
    ],
    [
-    110,
-    -90
+    60,
+    -50
    ],
    [
-    120,
-    100
+    64,
+    50
    ],
    [
-    -100,
-    110
+    -56,
+    54
    ]
   ],
-  "hileras": 12,
-  "pendiente_m": 60,
+  "hileras": 8,
+  "pendiente_m": 22,
   "rumbo": 90,
   "maduras": 0.8,
-  "personas": 1,
-  "sombra": 0.4
+  "personas": 2,
+  "sombra": 0.35,
+  "roya": 0.8,
+  "defoliar": 0.12,
+  "personajes": true,
+  "canastos": 1,
+  "costales": 6,
+  "escala_cereza": 0.4
  },
  "nivel": "escenario",
  "contiene": [
-  "cafetos con cereza",
+  "cafetos con cereza (tallo, bandolas en pares cruzados y cuatro copas de hoja)",
   "árboles de sombra",
-  "suelo de hojarasca",
-  "recolectores"
+  "suelo de hojarasca con un caminito",
+  "recolectores (cosechador; o campesino y campesina con su costal)",
+  "la roya: manchas amarillo claro en el haz, polvo amarillo-naranja en el envés, lesión vieja oscura",
+  "hojas que caen y se quedan en el suelo",
+  "ramas peladas sin cereza",
+  "mata-1, el tronco viejo de un cafeto viejo, la rama pelada y el suelo como partes con nombre",
+  "la vereda por la que se van los recolectores (con personajes)",
+  "canasto de bejuco a la cintura de quien cosecha, con su cuerda y la cereza adentro (canastos)",
+  "costales de yute al pie de las hileras: amarrados, recostados o abiertos con la cereza (costales)",
+  "cereza a escala de la mata en racimos de dos filas (escala_cereza)"
  ],
- "animado": "los recolectores cosechan",
+ "animado": "los recolectores cosechan (con personajes: cosechan una mata, caminan a la siguiente y, con «salir», se van por la calle y la vereda); con «roya» las manchas salen de mata en mata y crecen; con «defoliar» las copas se van y sus hojas caen revoloteando al suelo; el canasto va con el torso de quien cosecha y la mano baja a él",
  "gente": true,
  "distancia_m": [
   15,
@@ -140,5 +212,19 @@
   2,
   2,
   3
+ ],
+ "fases": [
+  "roya",
+  "defoliar",
+  "salir"
+ ],
+ "camara_prueba": {
+  "mira": "mata-1",
+  "azimut": 10,
+  "elevacion": 14,
+  "dist": 34
+ },
+ "kits": [
+  "forma"
  ]
 }

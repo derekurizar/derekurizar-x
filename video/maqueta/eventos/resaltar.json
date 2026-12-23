@@ -1,7 +1,7 @@
 {
  "tipo": "resaltar",
  "clase": "evento",
- "cuando": "señalar una pieza (la falla, la ruta, la carretera), un edificio o una calle de ella, o un lugar, mientras la voz lo nombra",
+ "cuando": "señalar una pieza, un edificio o calle de ella, o un lugar, mientras la voz lo nombra; sobre un mapadato tiñe sus unidades con el acento",
  "parametros": {
   "pieza": {
    "tipo": "pieza",
@@ -17,6 +17,15 @@
    "tipo": "lugar",
    "requerido": false,
    "descripcion": "con `pieza` de edificios, calles o carretera: el edificio o la calle que está en ese lugar (el más cercano), en el acento"
+  },
+  "tinte": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "acento",
+    "blanco"
+   ],
+   "descripcion": "solo con `pieza` mapadato: acento (si se omite) = un velo semitransparente del acento sobre sus unidades y su contorno avivado, el gradiente y los nombres se siguen leyendo; blanco = el brillo de antes (sube la luz de toda la pieza)"
   }
  },
  "escalas": [

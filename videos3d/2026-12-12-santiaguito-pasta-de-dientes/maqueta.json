@@ -1,0 +1,2590 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "obsidiana",
+  "fps": 30,
+  "duracion_s": 89.7333,
+  "protagonista": "caliente",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "SANTIAGUITO · QUETZALTENANGO",
+        "texto": "Crece como pasta de dientes… y se derrumba",
+        "hasta": 4.4667
+      },
+      {
+        "t": 34.9,
+        "kicker": "ABRIL DE 2026",
+        "texto": "Turistas en zona restringida",
+        "hasta": 42.5
+      },
+      {
+        "t": 42.5,
+        "kicker": "28 DE ABRIL DE 2026",
+        "texto": "Madrugada",
+        "hasta": 49.0667
+      },
+      {
+        "t": 55.8333,
+        "kicker": "ANTES DE 1902",
+        "texto": "Un volcán dormido",
+        "hasta": 63.3667
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "5 km",
+        "rotulo": "de zona restringida",
+        "t": 32.6667,
+        "hasta": 35.2667
+      },
+      {
+        "valor": "2 a 4 km",
+        "rotulo": "recorrieron los flujos",
+        "t": 49.8,
+        "hasta": 55.8333
+      },
+      {
+        "valor": "1.5 km",
+        "rotulo": "de ancho",
+        "fuente": "Smithsonian GVP",
+        "t": 66.4,
+        "hasta": 69.1667
+      },
+      {
+        "valor": "1922",
+        "rotulo": "nace el Santiaguito",
+        "t": 70.5,
+        "hasta": 77.7667
+      },
+      {
+        "valor": "4 domos",
+        "rotulo": "solo uno activo",
+        "t": 77.7667,
+        "hasta": 82.0
+      }
+    ],
+    "palabras": [
+      {
+        "text": "El",
+        "start": 0.0,
+        "end": 0.1
+      },
+      {
+        "text": "Santiaguito,",
+        "start": 0.15,
+        "end": 0.803
+      },
+      {
+        "text": "en",
+        "start": 0.853,
+        "end": 0.953
+      },
+      {
+        "text": "Guatemala,",
+        "start": 1.003,
+        "end": 1.555
+      },
+      {
+        "text": "crece",
+        "start": 1.605,
+        "end": 1.855
+      },
+      {
+        "text": "como",
+        "start": 1.905,
+        "end": 2.106
+      },
+      {
+        "text": "pasta",
+        "start": 2.156,
+        "end": 2.407
+      },
+      {
+        "text": "de",
+        "start": 2.457,
+        "end": 2.557
+      },
+      {
+        "text": "dientes",
+        "start": 2.607,
+        "end": 2.958
+      },
+      {
+        "text": "hasta",
+        "start": 3.008,
+        "end": 3.259
+      },
+      {
+        "text": "que",
+        "start": 3.309,
+        "end": 3.46
+      },
+      {
+        "text": "se",
+        "start": 3.51,
+        "end": 3.61
+      },
+      {
+        "text": "derrumba.",
+        "start": 3.66,
+        "end": 4.162
+      },
+      {
+        "text": "Su",
+        "start": 4.748,
+        "end": 4.857
+      },
+      {
+        "text": "lava",
+        "start": 4.911,
+        "end": 5.129
+      },
+      {
+        "text": "es",
+        "start": 5.183,
+        "end": 5.292
+      },
+      {
+        "text": "tan",
+        "start": 5.347,
+        "end": 5.51
+      },
+      {
+        "text": "espesa",
+        "start": 5.565,
+        "end": 5.891
+      },
+      {
+        "text": "que",
+        "start": 5.946,
+        "end": 6.109
+      },
+      {
+        "text": "no",
+        "start": 6.164,
+        "end": 6.273
+      },
+      {
+        "text": "corre:",
+        "start": 6.328,
+        "end": 6.709
+      },
+      {
+        "text": "sale",
+        "start": 7.26,
+        "end": 7.465
+      },
+      {
+        "text": "en",
+        "start": 7.517,
+        "end": 7.619
+      },
+      {
+        "text": "bloques",
+        "start": 7.67,
+        "end": 8.029
+      },
+      {
+        "text": "que",
+        "start": 8.08,
+        "end": 8.235
+      },
+      {
+        "text": "se",
+        "start": 8.286,
+        "end": 8.389
+      },
+      {
+        "text": "apilan",
+        "start": 8.439,
+        "end": 8.748
+      },
+      {
+        "text": "en",
+        "start": 8.799,
+        "end": 8.901
+      },
+      {
+        "text": "lo",
+        "start": 8.952,
+        "end": 9.055
+      },
+      {
+        "text": "alto",
+        "start": 9.107,
+        "end": 9.311
+      },
+      {
+        "text": "del",
+        "start": 9.363,
+        "end": 9.517
+      },
+      {
+        "text": "domo",
+        "start": 9.568,
+        "end": 9.773
+      },
+      {
+        "text": "Caliente.",
+        "start": 9.825,
+        "end": 10.338
+      },
+      {
+        "text": "Por",
+        "start": 11.065,
+        "end": 11.235
+      },
+      {
+        "text": "dentro,",
+        "start": 11.292,
+        "end": 11.745
+      },
+      {
+        "text": "un",
+        "start": 11.802,
+        "end": 11.915
+      },
+      {
+        "text": "tapón",
+        "start": 11.971,
+        "end": 12.255
+      },
+      {
+        "text": "endurecido",
+        "start": 12.311,
+        "end": 12.877
+      },
+      {
+        "text": "de",
+        "start": 12.934,
+        "end": 13.047
+      },
+      {
+        "text": "dacita",
+        "start": 13.104,
+        "end": 13.444
+      },
+      {
+        "text": "sube",
+        "start": 13.5,
+        "end": 13.726
+      },
+      {
+        "text": "despacio",
+        "start": 13.783,
+        "end": 14.236
+      },
+      {
+        "text": "por",
+        "start": 14.293,
+        "end": 14.463
+      },
+      {
+        "text": "el",
+        "start": 14.519,
+        "end": 14.633
+      },
+      {
+        "text": "conducto",
+        "start": 14.689,
+        "end": 15.142
+      },
+      {
+        "text": "y",
+        "start": 15.198,
+        "end": 15.255
+      },
+      {
+        "text": "empuja",
+        "start": 15.312,
+        "end": 15.652
+      },
+      {
+        "text": "a",
+        "start": 15.708,
+        "end": 15.765
+      },
+      {
+        "text": "los",
+        "start": 15.821,
+        "end": 15.991
+      },
+      {
+        "text": "bloques",
+        "start": 16.048,
+        "end": 16.445
+      },
+      {
+        "text": "de",
+        "start": 16.501,
+        "end": 16.614
+      },
+      {
+        "text": "arriba.",
+        "start": 16.671,
+        "end": 17.124
+      },
+      {
+        "text": "Es",
+        "start": 17.664,
+        "end": 17.78
+      },
+      {
+        "text": "tan",
+        "start": 17.838,
+        "end": 18.013
+      },
+      {
+        "text": "viscosa",
+        "start": 18.07,
+        "end": 18.477
+      },
+      {
+        "text": "que",
+        "start": 18.535,
+        "end": 18.71
+      },
+      {
+        "text": "muchos",
+        "start": 18.768,
+        "end": 19.117
+      },
+      {
+        "text": "flujos",
+        "start": 19.175,
+        "end": 19.524
+      },
+      {
+        "text": "se",
+        "start": 19.582,
+        "end": 19.698
+      },
+      {
+        "text": "quedan",
+        "start": 19.756,
+        "end": 20.105
+      },
+      {
+        "text": "solidificados",
+        "start": 20.164,
+        "end": 20.919
+      },
+      {
+        "text": "en",
+        "start": 20.977,
+        "end": 21.094
+      },
+      {
+        "text": "los",
+        "start": 21.152,
+        "end": 21.326
+      },
+      {
+        "text": "costados.",
+        "start": 21.385,
+        "end": 21.965
+      },
+      {
+        "text": "Pero",
+        "start": 22.557,
+        "end": 22.792
+      },
+      {
+        "text": "lo",
+        "start": 22.85,
+        "end": 22.967
+      },
+      {
+        "text": "más",
+        "start": 23.026,
+        "end": 23.202
+      },
+      {
+        "text": "raro",
+        "start": 23.26,
+        "end": 23.495
+      },
+      {
+        "text": "del",
+        "start": 23.553,
+        "end": 23.728
+      },
+      {
+        "text": "Santiaguito",
+        "start": 23.787,
+        "end": 24.431
+      },
+      {
+        "text": "no",
+        "start": 24.49,
+        "end": 24.607
+      },
+      {
+        "text": "es",
+        "start": 24.665,
+        "end": 24.783
+      },
+      {
+        "text": "su",
+        "start": 24.841,
+        "end": 24.958
+      },
+      {
+        "text": "lava:",
+        "start": 25.016,
+        "end": 25.368
+      },
+      {
+        "text": "es",
+        "start": 25.915,
+        "end": 26.045
+      },
+      {
+        "text": "su",
+        "start": 26.109,
+        "end": 26.239
+      },
+      {
+        "text": "edad.",
+        "start": 26.304,
+        "end": 26.692
+      },
+      {
+        "text": "Está",
+        "start": 27.567,
+        "end": 27.8
+      },
+      {
+        "text": "en",
+        "start": 27.859,
+        "end": 27.975
+      },
+      {
+        "text": "Quetzaltenango,",
+        "start": 28.034,
+        "end": 28.968
+      },
+      {
+        "text": "y",
+        "start": 29.34,
+        "end": 29.396
+      },
+      {
+        "text": "en",
+        "start": 29.452,
+        "end": 29.564
+      },
+      {
+        "text": "abril",
+        "start": 29.619,
+        "end": 29.899
+      },
+      {
+        "text": "de",
+        "start": 29.955,
+        "end": 30.067
+      },
+      {
+        "text": "2026",
+        "start": 30.123,
+        "end": 31.129
+      },
+      {
+        "text": "la",
+        "start": 31.185,
+        "end": 31.297
+      },
+      {
+        "text": "Conred",
+        "start": 31.352,
+        "end": 31.688
+      },
+      {
+        "text": "restringía",
+        "start": 31.744,
+        "end": 32.302
+      },
+      {
+        "text": "el",
+        "start": 32.359,
+        "end": 32.47
+      },
+      {
+        "text": "paso",
+        "start": 32.526,
+        "end": 32.749
+      },
+      {
+        "text": "a",
+        "start": 32.806,
+        "end": 32.861
+      },
+      {
+        "text": "5",
+        "start": 32.918,
+        "end": 33.197
+      },
+      {
+        "text": "kilómetros",
+        "start": 33.253,
+        "end": 33.811
+      },
+      {
+        "text": "a",
+        "start": 33.868,
+        "end": 33.923
+      },
+      {
+        "text": "la",
+        "start": 33.979,
+        "end": 34.091
+      },
+      {
+        "text": "redonda.",
+        "start": 34.147,
+        "end": 34.65
+      },
+      {
+        "text": "Aun",
+        "start": 35.132,
+        "end": 35.294
+      },
+      {
+        "text": "así,",
+        "start": 35.348,
+        "end": 35.617
+      },
+      {
+        "text": "un",
+        "start": 35.672,
+        "end": 35.78
+      },
+      {
+        "text": "grupo",
+        "start": 35.834,
+        "end": 36.104
+      },
+      {
+        "text": "de",
+        "start": 36.157,
+        "end": 36.265
+      },
+      {
+        "text": "turistas",
+        "start": 36.319,
+        "end": 36.752
+      },
+      {
+        "text": "se",
+        "start": 36.805,
+        "end": 36.914
+      },
+      {
+        "text": "acercó",
+        "start": 36.967,
+        "end": 37.291
+      },
+      {
+        "text": "al",
+        "start": 37.345,
+        "end": 37.454
+      },
+      {
+        "text": "cráter.",
+        "start": 37.507,
+        "end": 37.939
+      },
+      {
+        "text": "Una",
+        "start": 38.44,
+        "end": 38.608
+      },
+      {
+        "text": "persona",
+        "start": 38.664,
+        "end": 39.056
+      },
+      {
+        "text": "grababa",
+        "start": 39.112,
+        "end": 39.504
+      },
+      {
+        "text": "cuando",
+        "start": 39.56,
+        "end": 39.896
+      },
+      {
+        "text": "hizo",
+        "start": 39.952,
+        "end": 40.175
+      },
+      {
+        "text": "erupción,",
+        "start": 40.232,
+        "end": 40.792
+      },
+      {
+        "text": "y",
+        "start": 40.848,
+        "end": 40.904
+      },
+      {
+        "text": "bajaron",
+        "start": 40.96,
+        "end": 41.352
+      },
+      {
+        "text": "apresurados.",
+        "start": 41.408,
+        "end": 42.135
+      },
+      {
+        "text": "El",
+        "start": 42.873,
+        "end": 42.976
+      },
+      {
+        "text": "28",
+        "start": 43.028,
+        "end": 43.545
+      },
+      {
+        "text": "de",
+        "start": 43.596,
+        "end": 43.7
+      },
+      {
+        "text": "abril,",
+        "start": 43.752,
+        "end": 44.113
+      },
+      {
+        "text": "en",
+        "start": 44.165,
+        "end": 44.268
+      },
+      {
+        "text": "la",
+        "start": 44.32,
+        "end": 44.424
+      },
+      {
+        "text": "madrugada,",
+        "start": 44.475,
+        "end": 45.044
+      },
+      {
+        "text": "empezaron",
+        "start": 45.095,
+        "end": 45.56
+      },
+      {
+        "text": "a",
+        "start": 45.612,
+        "end": 45.664
+      },
+      {
+        "text": "bajar",
+        "start": 45.715,
+        "end": 45.974
+      },
+      {
+        "text": "flujos",
+        "start": 46.025,
+        "end": 46.335
+      },
+      {
+        "text": "piroclásticos",
+        "start": 46.387,
+        "end": 47.059
+      },
+      {
+        "text": "por",
+        "start": 47.11,
+        "end": 47.265
+      },
+      {
+        "text": "los",
+        "start": 47.317,
+        "end": 47.472
+      },
+      {
+        "text": "flancos",
+        "start": 47.524,
+        "end": 47.885
+      },
+      {
+        "text": "sur",
+        "start": 47.937,
+        "end": 48.092
+      },
+      {
+        "text": "y",
+        "start": 48.144,
+        "end": 48.195
+      },
+      {
+        "text": "suroeste.",
+        "start": 48.247,
+        "end": 48.764
+      },
+      {
+        "text": "Recorrieron",
+        "start": 49.368,
+        "end": 49.997
+      },
+      {
+        "text": "de",
+        "start": 50.054,
+        "end": 50.169
+      },
+      {
+        "text": "2",
+        "start": 50.226,
+        "end": 50.398
+      },
+      {
+        "text": "a",
+        "start": 50.455,
+        "end": 50.512
+      },
+      {
+        "text": "4",
+        "start": 50.569,
+        "end": 50.912
+      },
+      {
+        "text": "kilómetros",
+        "start": 50.969,
+        "end": 51.541
+      },
+      {
+        "text": "por",
+        "start": 51.599,
+        "end": 51.77
+      },
+      {
+        "text": "la",
+        "start": 51.828,
+        "end": 51.942
+      },
+      {
+        "text": "pendiente,",
+        "start": 51.999,
+        "end": 52.629
+      },
+      {
+        "text": "y",
+        "start": 52.686,
+        "end": 52.743
+      },
+      {
+        "text": "la",
+        "start": 52.8,
+        "end": 52.915
+      },
+      {
+        "text": "ceniza",
+        "start": 52.972,
+        "end": 53.316
+      },
+      {
+        "text": "fina",
+        "start": 53.372,
+        "end": 53.601
+      },
+      {
+        "text": "cubrió",
+        "start": 53.659,
+        "end": 54.002
+      },
+      {
+        "text": "todo",
+        "start": 54.059,
+        "end": 54.288
+      },
+      {
+        "text": "el",
+        "start": 54.345,
+        "end": 54.459
+      },
+      {
+        "text": "volcán.",
+        "start": 54.517,
+        "end": 54.975
+      },
+      {
+        "text": "Su",
+        "start": 55.833,
+        "end": 55.97
+      },
+      {
+        "text": "edad",
+        "start": 56.038,
+        "end": 56.311
+      },
+      {
+        "text": "sorprende:",
+        "start": 56.38,
+        "end": 57.131
+      },
+      {
+        "text": "hasta",
+        "start": 57.619,
+        "end": 57.924
+      },
+      {
+        "text": "1902,",
+        "start": 57.985,
+        "end": 59.268
+      },
+      {
+        "text": "aquí",
+        "start": 59.68,
+        "end": 59.899
+      },
+      {
+        "text": "solo",
+        "start": 59.953,
+        "end": 60.173
+      },
+      {
+        "text": "había",
+        "start": 60.228,
+        "end": 60.502
+      },
+      {
+        "text": "un",
+        "start": 60.557,
+        "end": 60.667
+      },
+      {
+        "text": "volcán",
+        "start": 60.721,
+        "end": 61.051
+      },
+      {
+        "text": "dormido,",
+        "start": 61.106,
+        "end": 61.6
+      },
+      {
+        "text": "el",
+        "start": 61.98,
+        "end": 62.096
+      },
+      {
+        "text": "Santa",
+        "start": 62.155,
+        "end": 62.447
+      },
+      {
+        "text": "María.",
+        "start": 62.505,
+        "end": 62.914
+      },
+      {
+        "text": "En",
+        "start": 63.803,
+        "end": 63.909
+      },
+      {
+        "text": "octubre",
+        "start": 63.961,
+        "end": 64.332
+      },
+      {
+        "text": "de",
+        "start": 64.385,
+        "end": 64.49
+      },
+      {
+        "text": "ese",
+        "start": 64.543,
+        "end": 64.702
+      },
+      {
+        "text": "año",
+        "start": 64.755,
+        "end": 64.914
+      },
+      {
+        "text": "reventó",
+        "start": 64.967,
+        "end": 65.337
+      },
+      {
+        "text": "y",
+        "start": 65.389,
+        "end": 65.443
+      },
+      {
+        "text": "le",
+        "start": 65.496,
+        "end": 65.601
+      },
+      {
+        "text": "abrió",
+        "start": 65.654,
+        "end": 65.919
+      },
+      {
+        "text": "un",
+        "start": 65.971,
+        "end": 66.078
+      },
+      {
+        "text": "cráter",
+        "start": 66.13,
+        "end": 66.448
+      },
+      {
+        "text": "de",
+        "start": 66.5,
+        "end": 66.607
+      },
+      {
+        "text": "kilómetro",
+        "start": 66.659,
+        "end": 67.136
+      },
+      {
+        "text": "y",
+        "start": 67.189,
+        "end": 67.241
+      },
+      {
+        "text": "medio",
+        "start": 67.294,
+        "end": 67.559
+      },
+      {
+        "text": "en",
+        "start": 67.611,
+        "end": 67.718
+      },
+      {
+        "text": "su",
+        "start": 67.77,
+        "end": 67.876
+      },
+      {
+        "text": "flanco",
+        "start": 67.929,
+        "end": 68.247
+      },
+      {
+        "text": "suroeste.",
+        "start": 68.299,
+        "end": 68.829
+      },
+      {
+        "text": "20",
+        "start": 69.487,
+        "end": 69.833
+      },
+      {
+        "text": "años",
+        "start": 69.891,
+        "end": 70.122
+      },
+      {
+        "text": "después,",
+        "start": 70.179,
+        "end": 70.699
+      },
+      {
+        "text": "en",
+        "start": 70.757,
+        "end": 70.872
+      },
+      {
+        "text": "junio",
+        "start": 70.929,
+        "end": 71.219
+      },
+      {
+        "text": "de",
+        "start": 71.276,
+        "end": 71.391
+      },
+      {
+        "text": "1922,",
+        "start": 71.449,
+        "end": 73.008
+      },
+      {
+        "text": "dentro",
+        "start": 73.066,
+        "end": 73.339
+      },
+      {
+        "text": "de",
+        "start": 73.396,
+        "end": 73.511
+      },
+      {
+        "text": "ese",
+        "start": 73.569,
+        "end": 73.742
+      },
+      {
+        "text": "cráter",
+        "start": 73.8,
+        "end": 74.147
+      },
+      {
+        "text": "empezó",
+        "start": 74.204,
+        "end": 74.55
+      },
+      {
+        "text": "a",
+        "start": 74.609,
+        "end": 74.666
+      },
+      {
+        "text": "brotar",
+        "start": 74.724,
+        "end": 75.07
+      },
+      {
+        "text": "un",
+        "start": 75.128,
+        "end": 75.243
+      },
+      {
+        "text": "domo:",
+        "start": 75.301,
+        "end": 75.648
+      },
+      {
+        "text": "el",
+        "start": 76.295,
+        "end": 76.403
+      },
+      {
+        "text": "Santiaguito.",
+        "start": 76.458,
+        "end": 77.163
+      },
+      {
+        "text": "Hoy",
+        "start": 78.021,
+        "end": 78.191
+      },
+      {
+        "text": "son",
+        "start": 78.248,
+        "end": 78.418
+      },
+      {
+        "text": "4",
+        "start": 78.474,
+        "end": 78.814
+      },
+      {
+        "text": "domos,",
+        "start": 78.87,
+        "end": 79.267
+      },
+      {
+        "text": "y",
+        "start": 79.323,
+        "end": 79.379
+      },
+      {
+        "text": "solo",
+        "start": 79.437,
+        "end": 79.663
+      },
+      {
+        "text": "el",
+        "start": 79.719,
+        "end": 79.833
+      },
+      {
+        "text": "Caliente",
+        "start": 79.889,
+        "end": 80.342
+      },
+      {
+        "text": "sigue",
+        "start": 80.399,
+        "end": 80.682
+      },
+      {
+        "text": "activo.",
+        "start": 80.739,
+        "end": 81.191
+      },
+      {
+        "text": "Mientras",
+        "start": 82.0,
+        "end": 82.455
+      },
+      {
+        "text": "siga",
+        "start": 82.512,
+        "end": 82.739
+      },
+      {
+        "text": "saliendo",
+        "start": 82.796,
+        "end": 83.251
+      },
+      {
+        "text": "lava,",
+        "start": 83.308,
+        "end": 83.649
+      },
+      {
+        "text": "lo",
+        "start": 83.705,
+        "end": 83.82
+      },
+      {
+        "text": "que",
+        "start": 83.876,
+        "end": 84.047
+      },
+      {
+        "text": "se",
+        "start": 84.104,
+        "end": 84.217
+      },
+      {
+        "text": "apila",
+        "start": 84.275,
+        "end": 84.559
+      },
+      {
+        "text": "allá",
+        "start": 84.615,
+        "end": 84.843
+      },
+      {
+        "text": "arriba",
+        "start": 84.9,
+        "end": 85.241
+      },
+      {
+        "text": "tarde",
+        "start": 85.298,
+        "end": 85.582
+      },
+      {
+        "text": "o",
+        "start": 85.639,
+        "end": 85.696
+      },
+      {
+        "text": "temprano",
+        "start": 85.753,
+        "end": 86.208
+      },
+      {
+        "text": "baja.",
+        "start": 86.265,
+        "end": 86.605
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        27.5667,
+        55.8333
+      ]
+    },
+    "seguir": {
+      "t": 44.8667,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: INSIVUMEH, GVP (Smithsonian), Conred, Inguat, AGN · Mapa: geoBoundaries, OpenStreetMap, Mapzen · Esquema genérico",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 85.3,
+      "frase": "Lo que se apila allá arriba tarde o temprano baja.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-12",
+  "oficio": 3,
+  "mundos": {
+    "domo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "noche",
+      "horizonte": "montanas",
+      "protagonista": "caliente",
+      "escena": {
+        "que_pasa": "la lava, demasiado espesa para correr, sale por el respiradero en bloques que se apilan inestables en lo alto del domo; el frente empinado se derrumba y baja una avalancha de bloques y ceniza por el flanco",
+        "quien": "nadie",
+        "con_que": "el domo de lava, sus bloques, la ceniza",
+        "se_mueve": "los bloques que asoman y empujan a los de arriba, la pila que crece, el frente que cede, la avalancha que baja, las rocas que caen del frente, la bocanada de ceniza",
+        "sostiene": [
+          {
+            "que": "incandescencia de noche en el domo y en las avalanchas",
+            "hecho": "visual-domo-h01"
+          },
+          {
+            "que": "bloques angulares que se apilan en lo alto del domo",
+            "hecho": "visual-domo-h02"
+          },
+          {
+            "que": "el frente empinado que se derrumba en flujo de bloques y ceniza",
+            "hecho": "visual-domo-h03"
+          },
+          {
+            "que": "avalancha corta por el flanco suroeste",
+            "hecho": "visual-domo-h04"
+          },
+          {
+            "que": "espinas y lajas en la cumbre",
+            "hecho": "visual-domo-h05"
+          },
+          {
+            "que": "rocas que caen desde el frente",
+            "hecho": "visual-domo-h07"
+          },
+          {
+            "que": "bocanadas de gas y ceniza desde el respiradero",
+            "hecho": "visual-domo-h08"
+          },
+          {
+            "que": "el bosque de la falda y la forma del domo",
+            "generico": true
+          }
+        ]
+      },
+      "tamano_m": 3000,
+      "sonido": "amb-noche",
+      "piezas": [
+        {
+          "id": "caliente",
+          "tipo": "domobloques",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 225,
+          "tamano": 1,
+          "corte": false,
+          "extruir": 0.6,
+          "apilar": 0.7,
+          "derrumbar": 0,
+          "solidificar": 0,
+          "flujo": 0,
+          "flancos": [
+            270,
+            225
+          ],
+          "flujo_km": 2,
+          "sendero": false,
+          "bosque": 0.8,
+          "viento_rumbo": 45,
+          "bocanadas": 2,
+          "caidas": 3,
+          "semilla": 3
+        },
+        {
+          "id": "rodantes",
+          "tipo": "actor",
+          "objeto": "bloqueardiente",
+          "lugar": "caliente.frente",
+          "rumbo": 225,
+          "pose": "lanzar",
+          "pose_param": {
+            "alto": 20,
+            "alcance": 450,
+            "pila": 10,
+            "periodo": 7
+          }
+        },
+        {
+          "id": "ceniza",
+          "tipo": "actor",
+          "objeto": "bocanada",
+          "lugar": "caliente.respiradero",
+          "rumbo": 45,
+          "pose": "erupcion"
+        },
+        {
+          "id": "pino-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -900,
+            -300
+          ],
+          "tamano": 2
+        },
+        {
+          "id": "pino-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -700,
+            500
+          ],
+          "tamano": 2
+        },
+        {
+          "id": "milpa-1",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            1250,
+            1150
+          ]
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": [
+            1180,
+            1260
+          ],
+          "pose": "comer",
+          "tamano": 3
+        },
+        {
+          "id": "pino-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -1100,
+            200
+          ],
+          "tamano": 2
+        },
+        {
+          "id": "pino-4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -500,
+            900
+          ],
+          "tamano": 2
+        }
+      ],
+      "notas": "Domo genérico (Esquema): marcas genéricas, sin gente ni construcciones (visual-domo no_afirmar). Color de bloques y avalancha: el del estilo. Ritmo de bocanadas y caídas ilustrativo; ninguna cifra en el 3D. Noche por el estilo (sin hora): la incandescencia del domo y de las avalanchas de bloques solo se ve de noche (visual-domo-h01); la noche es decisión de estilo, sin hora afirmada"
+    },
+    "corte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "plano",
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      },
+      "tamano_m": 3000,
+      "sonido": "ninguno",
+      "protagonista": "caliente-corte",
+      "piezas": [
+        {
+          "id": "caliente-corte",
+          "tipo": "domobloques",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "corte": true,
+          "extruir": 0.3,
+          "apilar": 0.7,
+          "derrumbar": 0,
+          "solidificar": 0.6,
+          "flujo": 0,
+          "flancos": [
+            270,
+            225
+          ],
+          "flujo_km": 2,
+          "sendero": false,
+          "bosque": 1,
+          "viento_rumbo": 250,
+          "bocanadas": 2,
+          "caidas": 2,
+          "semilla": 3
+        },
+        {
+          "id": "humo-corte",
+          "tipo": "actor",
+          "objeto": "bocanada",
+          "lugar": "caliente-corte.respiradero",
+          "rumbo": 250,
+          "pose": "erupcion"
+        },
+        {
+          "id": "rocas-corte",
+          "tipo": "actor",
+          "objeto": "bloqueardiente",
+          "lugar": "caliente-corte.frente",
+          "rumbo": 180,
+          "pose": "lanzar",
+          "pose_param": {
+            "alto": 15,
+            "alcance": 350,
+            "pila": 8,
+            "periodo": 7
+          }
+        },
+        {
+          "id": "pino-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -1100,
+            600
+          ],
+          "tamano": 2
+        },
+        {
+          "id": "milpa-1",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            1200,
+            1100
+          ]
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": [
+            1100,
+            1220
+          ],
+          "pose": "comer",
+          "tamano": 3
+        }
+      ],
+      "escena": {
+        "que_pasa": "el domo abierto como bloque-diagrama: por un conducto esquemático sube despacio y a pasos un tapón endurecido de dacita que empuja los bloques de arriba; la lava muy viscosa queda solidificada en los costados",
+        "quien": "nadie",
+        "con_que": "conducto, tapón de dacita, domo de bloques, costados de lava solidificada",
+        "se_mueve": "el tapón que sube a pasos, los bloques que asoman arriba, las bocanadas desde el anillo de grietas",
+        "sostiene": [
+          {
+            "que": "conducto central con un tapón endurecido de dacita que sube a pasos",
+            "hecho": "visual-corte-h01"
+          },
+          {
+            "que": "anillo de fracturas por donde salen las bocanadas",
+            "hecho": "visual-corte-h02"
+          },
+          {
+            "que": "lava viscosa solidificada en los costados",
+            "hecho": "visual-corte-h05"
+          },
+          {
+            "que": "roca gris-café con espinas y lajas",
+            "hecho": "visual-corte-h06"
+          },
+          {
+            "que": "un solo conducto esquemático",
+            "hecho": "visual-corte-h08"
+          },
+          {
+            "que": "interior del domo ilustrativo",
+            "hecho": "visual-corte-h09"
+          }
+        ],
+        "ilustrativa": "un mecanismo en corte: el interior del domo nadie lo ha medido; proporciones del conducto y del tapón genéricas"
+      },
+      "notas": "Esquema por dentro, sin hora ni gente. Un solo conducto esquemático (el real salió de dos o más respiraderos). Sin profundidades ni medidas."
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "protagonista": "volcan",
+      "lugares": {
+        "santiaguito": {
+          "lon": -91.5683,
+          "lat": 14.7394,
+          "nombre": "Domo Caliente (Santiaguito)",
+          "fuente": "origen-lugar-caliente (GVP)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT09"
+        },
+        {
+          "id": "volcan",
+          "tipo": "volcanes",
+          "lugares": [
+            [
+              -91.5683,
+              14.7394
+            ]
+          ],
+          "radio_km": 4,
+          "alto_m": {
+            "0": 2500
+          },
+          "encendido": "queda"
+        }
+      ],
+      "notas": "Momento de mapa ≤ 8 s, sin mapa_razon: país → Quetzaltenango (GT09) → el punto del domo Caliente (GVP) con la medida del radio de 5 km (abril-h17)."
+    },
+    "turistas": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "horizonte": "montanas",
+      "protagonista": "caliente-sendero",
+      "escena": {
+        "que_pasa": "un grupo de turistas se acerca al cráter por un camino de tierra en zona restringida; una persona graba cuando el domo hace erupción, caen rocas de lo alto y el grupo baja de prisa",
+        "quien": "turistas",
+        "con_que": "un camino de tierra sin sendero marcado",
+        "se_mueve": "la persona que graba de pie, la bocanada que sale del cráter, las rocas que caen, el grupo que corre de vuelta camino abajo",
+        "sostiene": [
+          {
+            "que": "una persona del grupo grabando el cráter cuando hace erupción",
+            "hecho": "visual-turistas-h01"
+          },
+          {
+            "que": "rocas que caen desde lo alto durante la explosión",
+            "hecho": "visual-turistas-h02"
+          },
+          {
+            "que": "una columna densa de material volcánico",
+            "hecho": "visual-turistas-h03"
+          },
+          {
+            "que": "el grupo cerca del cráter en zona restringida",
+            "hecho": "visual-turistas-h04"
+          },
+          {
+            "que": "los turistas corriendo de vuelta tras la erupción",
+            "hecho": "visual-turistas-h05"
+          },
+          {
+            "que": "camino de tierra sin sendero, letreros ni infraestructura",
+            "hecho": "visual-turistas-h07"
+          },
+          {
+            "que": "la ropa y el número de personas del grupo",
+            "generico": true
+          }
+        ]
+      },
+      "tamano_m": 3000,
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "caliente-sendero",
+          "tipo": "domobloques",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 225,
+          "tamano": 1,
+          "corte": false,
+          "extruir": 0.5,
+          "apilar": 0.5,
+          "derrumbar": 0,
+          "solidificar": 0,
+          "flujo": 0,
+          "flancos": [
+            270,
+            225
+          ],
+          "flujo_km": 2,
+          "sendero": true,
+          "bosque": 0.8,
+          "viento_rumbo": 250,
+          "bocanadas": 3,
+          "caidas": 2,
+          "semilla": 3,
+          "sendero_fin_m": 140
+        },
+        {
+          "id": "t1",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "pose": "correr",
+          "camino": "caliente-sendero.sendero-bajada",
+          "lado_m": -0.6,
+          "claves": [
+            {
+              "t": 0,
+              "s": 12,
+              "vel_kmh": 0
+            },
+            {
+              "t": 39.9667,
+              "s": 12,
+              "vel_kmh": 0
+            },
+            {
+              "t": 40.9667,
+              "vel_kmh": 11
+            }
+          ],
+          "tamano": 1.8,
+          "variante": 4
+        },
+        {
+          "id": "t2",
+          "tipo": "actor",
+          "objeto": "universitaria",
+          "pose": "caminar",
+          "camino": "caliente-sendero.sendero-bajada",
+          "lado_m": 0.6,
+          "claves": [
+            {
+              "t": 0,
+              "s": 20
+            },
+            {
+              "t": 39.9667,
+              "s": 20
+            },
+            {
+              "t": 41.4,
+              "s": 30
+            }
+          ],
+          "tamano": 1.8
+        },
+        {
+          "id": "t3",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "pose": "grabar",
+          "camino": "caliente-sendero.sendero-bajada",
+          "lado_m": 0,
+          "claves": [
+            {
+              "t": 0,
+              "s": 4,
+              "vel_kmh": 0
+            },
+            {
+              "t": 39.9667,
+              "s": 4,
+              "vel_kmh": 0
+            },
+            {
+              "t": 40.9667,
+              "vel_kmh": 11
+            }
+          ],
+          "tamano": 1.8
+        },
+        {
+          "id": "estallido",
+          "tipo": "actor",
+          "objeto": "bocanada",
+          "lugar": "caliente-sendero.respiradero",
+          "rumbo": 250,
+          "pose": "erupcion"
+        },
+        {
+          "id": "pino-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -600,
+            -500
+          ],
+          "tamano": 2
+        }
+      ],
+      "notas": "Turistas de la biblioteca (genéricos: ropa y número ilustrativos, sin teléfono dibujado). Con la erupción bajan por el camino, lejos del cráter (visual-turistas-h05). Sin guía ni heridos.",
+      "hora_razon": "ninguna fuente da la hora del grupo: el día es decisión de dibujo para que la gente se lea de cerca (visual-turistas no_afirmar)"
+    },
+    "abril": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "noche",
+      "horizonte": "montanas",
+      "protagonista": "caliente-flancos",
+      "escena": {
+        "que_pasa": "de madrugada, lenguas de flujo bajan en pulsos por los flancos sur y suroeste del domo y recorren de dos a cuatro kilómetros por la pendiente; la ceniza fina envuelve el edificio y el viento la inclina al sur; al final queda el material gris depositado",
+        "quien": "nadie",
+        "con_que": "el domo, los flujos piroclásticos, la ceniza",
+        "se_mueve": "las lenguas que bajan en pulsos y se quedan, la columna de ceniza que el viento inclina, las rocas que caen del frente",
+        "sostiene": [
+          {
+            "que": "lenguas que bajan por los flancos sur y suroeste, de noche, en pulsos",
+            "hecho": "visual-abril-h01"
+          },
+          {
+            "que": "las lenguas recorren la pendiente de 2 a 4 km",
+            "hecho": "visual-abril-h02"
+          },
+          {
+            "que": "el edificio envuelto en ceniza fina",
+            "hecho": "visual-abril-h03"
+          },
+          {
+            "que": "ceniza que el viento inclina al sur y suroeste",
+            "hecho": "visual-abril-h04"
+          },
+          {
+            "que": "columna modesta de gas y ceniza",
+            "hecho": "visual-abril-h05"
+          },
+          {
+            "que": "material gris depositado al final",
+            "hecho": "visual-abril-h06"
+          },
+          {
+            "que": "sin gente, casas ni vehículos",
+            "hecho": "visual-abril-h08"
+          },
+          {
+            "que": "el número, ancho y brillo de las lenguas",
+            "generico": true
+          }
+        ]
+      },
+      "tamano_m": 6000,
+      "sonido": "amb-noche",
+      "piezas": [
+        {
+          "id": "caliente-flancos",
+          "tipo": "domobloques",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 225,
+          "tamano": 1,
+          "corte": false,
+          "extruir": 0.6,
+          "apilar": 0.6,
+          "derrumbar": 0,
+          "solidificar": 0,
+          "flujo": 0,
+          "flancos": [
+            270,
+            225
+          ],
+          "flujo_km": 4,
+          "sendero": false,
+          "bosque": 0.8,
+          "viento_rumbo": 270,
+          "bocanadas": 2,
+          "caidas": 3,
+          "semilla": 3
+        },
+        {
+          "id": "ceniza-abril",
+          "tipo": "actor",
+          "objeto": "bocanada",
+          "lugar": "caliente-flancos.respiradero",
+          "rumbo": 250,
+          "pose": "erupcion"
+        },
+        {
+          "id": "rodantes",
+          "tipo": "actor",
+          "objeto": "bloqueardiente",
+          "lugar": "caliente-flancos.frente",
+          "rumbo": 225,
+          "pose": "lanzar",
+          "pose_param": {
+            "alto": 20,
+            "alcance": 450,
+            "pila": 10,
+            "periodo": 7
+          }
+        },
+        {
+          "id": "pino-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -1500,
+            800
+          ],
+          "tamano": 3
+        },
+        {
+          "id": "pino-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            1200,
+            1300
+          ],
+          "tamano": 3
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": [
+            2500,
+            1500
+          ],
+          "pose": "echado",
+          "tamano": 3
+        },
+        {
+          "id": "pino-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -2000,
+            -200
+          ],
+          "tamano": 3
+        }
+      ],
+      "notas": "Flujos por los flancos sur (270) y suroeste (225), hasta 4 km. Brillo y forma ilustrativos (Esquema). Sin pueblos, fincas ni cauces con nombre (visual-abril no_afirmar). Noche por el estilo (sin hora): el descenso de flujos del 28 de abril de 2026 empezó a las 2:40 de la madrugada y siguió hasta las 6:00 (domo-h15, abril-h06, visual-abril-h01)"
+    },
+    "origen": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "horizonte": "montanas",
+      "protagonista": "santamaria",
+      "escena": {
+        "que_pasa": "un volcán grande y dormido revienta por su flanco suroeste con una columna vertical de ceniza y pómez, y deja un cráter de kilómetro y medio con su pared de capas; veinte años después asoma un domo dentro del cráter y luego otros, hasta cuatro, en fila",
+        "quien": "nadie",
+        "con_que": "el cono grande, el cráter en el flanco, los domos de lava",
+        "se_mueve": "la columna de ceniza y pómez que sube y cae, el flanco que se hunde, los domos que asoman uno tras otro, las bocanadas del domo activo",
+        "sostiene": [
+          {
+            "que": "cono de punta aguda con un cráter de 1.5 km en el flanco suroeste",
+            "hecho": "visual-origen-h01"
+          },
+          {
+            "que": "columna vertical de ceniza y pómez clara, sin lava",
+            "hecho": "visual-origen-h02"
+          },
+          {
+            "que": "pared del cráter con capas alternadas",
+            "hecho": "visual-origen-h03"
+          },
+          {
+            "que": "un domo que asoma dentro del cráter en 1922",
+            "hecho": "visual-origen-h05"
+          },
+          {
+            "que": "cuatro domos en fila que brotan uno tras otro, sin nombres",
+            "hecho": "visual-origen-h06"
+          },
+          {
+            "que": "domos grises con espinas y lajas",
+            "hecho": "visual-origen-h08"
+          },
+          {
+            "que": "el volcán entero antes de 1902",
+            "hecho": "visual-origen-h10"
+          },
+          {
+            "que": "la forma del cono y del cráter, el bosque",
+            "generico": true
+          }
+        ]
+      },
+      "tamano_m": 6000,
+      "piezas": [
+        {
+          "id": "santamaria",
+          "tipo": "flancocrater",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo_flanco": 225,
+          "tamano": 1,
+          "ancho_crater_m": 1500,
+          "reventar": 0,
+          "brotar": 0,
+          "domos": 4,
+          "activo": 4,
+          "bosque": 0.7,
+          "semilla": 2
+        },
+        {
+          "id": "pino-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -1800,
+            1200
+          ],
+          "tamano": 3
+        },
+        {
+          "id": "pino-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            1600,
+            1500
+          ],
+          "tamano": 3
+        },
+        {
+          "id": "milpa-1",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            2400,
+            2000
+          ]
+        },
+        {
+          "id": "caballo-1",
+          "tipo": "actor",
+          "objeto": "caballo",
+          "lugar": [
+            2300,
+            2150
+          ],
+          "pose": "comer",
+          "tamano": 3
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": [
+            2500,
+            1900
+          ],
+          "pose": "comer",
+          "tamano": 3
+        },
+        {
+          "id": "rocas-activo",
+          "tipo": "actor",
+          "objeto": "bloqueardiente",
+          "lugar": "santamaria.domo-4",
+          "rumbo": 225,
+          "pose": "lanzar",
+          "pose_param": {
+            "alto": 15,
+            "alcance": 300,
+            "pila": 8,
+            "periodo": 7
+          }
+        },
+        {
+          "id": "pino-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -2200,
+            -600
+          ],
+          "tamano": 3
+        },
+        {
+          "id": "pino-4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            2000,
+            400
+          ],
+          "tamano": 3
+        }
+      ],
+      "notas": "Cono genérico (Esquema). Sin hora: contorno, un tiempo que ya no existe (ninguna fuente da la hora de 1902). Domos sin nombres ni orden rotulado (visual-origen-h07 en disputa). Sin gente ni casas.",
+      "sonido": "amb-viento"
+    }
+  },
+  "tramos": [
+    {
+      "id": "domo-1",
+      "mundo": "domo",
+      "desde": 0.0,
+      "hasta": 10.7,
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "dist_m": 1500.0,
+          "azimut": 225,
+          "elevacion": 16,
+          "mira_lev_m": 380.0,
+          "t": 0.0
+        },
+        {
+          "mira": "caliente.pie",
+          "azimut": 230,
+          "elevacion": 14,
+          "dist_m": 1800,
+          "t": 4.1667
+        },
+        {
+          "mira": "caliente.respiradero",
+          "azimut": 200,
+          "elevacion": 34,
+          "dist_m": 900,
+          "t": 5.9
+        },
+        {
+          "mira": "caliente.cumbre",
+          "azimut": 240,
+          "elevacion": 22,
+          "dist_m": 1100,
+          "t": 8.7333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "caliente",
+          "nombre": "derrumbar",
+          "de": 0,
+          "a": 1,
+          "sfx": "derrumbe"
+        },
+        {
+          "t": 0.0,
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "caliente"
+        },
+        {
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "caliente",
+          "nombre": "extruir",
+          "de": 0.6,
+          "a": 1,
+          "t": 4.7333
+        },
+        {
+          "dur": 2.399,
+          "tipo": "fase",
+          "pieza": "caliente",
+          "nombre": "apilar",
+          "de": 0.7,
+          "a": 1,
+          "t": 8.3
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "caliente.cumbre",
+          "texto": "Domo de lava",
+          "sub": "Esquema",
+          "t": 7.0,
+          "hasta": 10.7
+        }
+      ]
+    },
+    {
+      "id": "corte-2",
+      "mundo": "corte",
+      "desde": 10.7,
+      "hasta": 27.5667,
+      "camara": [
+        {
+          "mira": "caliente-corte.respiradero",
+          "azimut": 10,
+          "elevacion": 8,
+          "dist_m": 1500,
+          "t": 10.7
+        },
+        {
+          "mira": "caliente-corte.respiradero",
+          "azimut": 0,
+          "elevacion": 8,
+          "dist_m": 1200,
+          "t": 17.1333
+        },
+        {
+          "mira": "caliente-corte.cumbre",
+          "azimut": 20,
+          "elevacion": 18,
+          "dist_m": 1700,
+          "t": 18.4667
+        },
+        {
+          "mira": "caliente-corte.cumbre",
+          "azimut": -20,
+          "elevacion": 24,
+          "dist_m": 2400,
+          "t": 23.5
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "caliente-corte",
+          "nombre": "extruir",
+          "de": 0.3,
+          "a": 1,
+          "sfx": "grave",
+          "t": 13.5
+        },
+        {
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "caliente-corte",
+          "nombre": "apilar",
+          "de": 0.7,
+          "a": 0.85,
+          "t": 15.3
+        },
+        {
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "caliente-corte",
+          "nombre": "solidificar",
+          "de": 0.6,
+          "a": 1,
+          "t": 19.5667
+        },
+        {
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "caliente-corte",
+          "nombre": "apilar",
+          "de": 0.85,
+          "a": 1,
+          "t": 24.5
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "caliente-corte.respiradero",
+          "texto": "Tapón de dacita",
+          "sub": "Esquema",
+          "t": 11.5667,
+          "hasta": 17.4
+        },
+        {
+          "lugar": "caliente-corte.pie",
+          "texto": "Lava solidificada",
+          "sub": "en los costados",
+          "t": 20.7333,
+          "hasta": 27.2667
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "donde-3",
+      "mundo": "donde",
+      "desde": 27.5667,
+      "hasta": 34.9,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 27.5667
+        },
+        {
+          "mira": [
+            -91.5,
+            14.9
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 68,
+          "t": 28.9667
+        },
+        {
+          "mira": [
+            -91.57,
+            14.66
+          ],
+          "dist_km": 140,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 34.6667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 27.5667,
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt09"
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "dur": 1.4,
+          "tipo": "cumbres",
+          "pieza": "volcan",
+          "t": 29.4667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ubicacion.gt09",
+          "texto": "Quetzaltenango",
+          "t": 27.9,
+          "hasta": 30.0
+        },
+        {
+          "lugar": "santiaguito",
+          "texto": "Santiaguito",
+          "alto": 190,
+          "t": 31.5,
+          "hasta": 34.9
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "medida",
+          "en": "santiaguito",
+          "radio_m": 5000,
+          "t": 32.6667,
+          "hasta": 34.9
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "turistas-4",
+      "mundo": "turistas",
+      "desde": 34.9,
+      "hasta": 42.5,
+      "camara": [
+        {
+          "mira": {
+            "actor": "t3"
+          },
+          "dist_m": 24,
+          "azimut": 205,
+          "elevacion": 10,
+          "mira_lev_m": 1.4,
+          "t": 34.9
+        },
+        {
+          "mira": {
+            "actor": "t3"
+          },
+          "azimut": 205,
+          "elevacion": 12,
+          "dist_m": 200,
+          "mira_lev_m": 1.4,
+          "t": 38.4333
+        },
+        {
+          "mira": "caliente-sendero.respiradero",
+          "azimut": 175,
+          "elevacion": 14,
+          "dist_m": 500,
+          "para": true,
+          "t": 39.9667
+        },
+        {
+          "mira": "caliente-sendero.fin-sendero",
+          "azimut": 155,
+          "elevacion": 12,
+          "dist_m": 260,
+          "t": 42.1333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "estallido",
+          "sfx": "erupcion",
+          "t": 39.9667
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "abril-5",
+      "mundo": "abril",
+      "desde": 42.5,
+      "hasta": 55.8333,
+      "camara": [
+        {
+          "mira": "caliente-flancos.cumbre",
+          "azimut": 320,
+          "elevacion": 22,
+          "dist_m": 3200,
+          "t": 42.5
+        },
+        {
+          "mira": "caliente-flancos.flanco-suroeste",
+          "azimut": 315,
+          "elevacion": 26,
+          "dist_m": 3800,
+          "t": 48.7667
+        },
+        {
+          "mira": "caliente-flancos.flanco-suroeste",
+          "azimut": 310,
+          "elevacion": 30,
+          "dist_m": 4200,
+          "t": 51.5333
+        },
+        {
+          "mira": "caliente-flancos.cumbre",
+          "azimut": 300,
+          "elevacion": 24,
+          "dist_m": 4600,
+          "t": 54.9667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 5.0,
+          "tipo": "fase",
+          "pieza": "caliente-flancos",
+          "nombre": "flujo",
+          "de": 0,
+          "a": 0.6,
+          "sfx": "retumbo",
+          "t": 45.1
+        },
+        {
+          "t": 49.0667,
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "caliente-flancos",
+          "nombre": "flujo",
+          "de": 0.6,
+          "a": 1
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "caliente-flancos",
+          "nombre": "solidificar",
+          "de": 0,
+          "a": 1,
+          "t": 52.8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "caliente-flancos.flanco-suroeste",
+          "texto": "Flancos sur y suroeste",
+          "t": 44.8333,
+          "hasta": 49.0667
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "origen-6",
+      "mundo": "origen",
+      "desde": 55.8333,
+      "hasta": 82.0,
+      "camara": [
+        {
+          "mira": "santamaria.cumbre",
+          "azimut": 315,
+          "elevacion": 14,
+          "dist_m": 5000,
+          "t": 55.8333
+        },
+        {
+          "mira": "santamaria.cumbre",
+          "azimut": 315,
+          "elevacion": 30,
+          "dist_m": 5000,
+          "t": 62.9
+        },
+        {
+          "mira": "santamaria.crater",
+          "azimut": 315,
+          "elevacion": 20,
+          "dist_m": 4200,
+          "t": 66.4333
+        },
+        {
+          "mira": "santamaria.crater",
+          "azimut": 315,
+          "elevacion": 18,
+          "dist_m": 3600,
+          "t": 69.1667
+        },
+        {
+          "mira": "santamaria.crater",
+          "azimut": 290,
+          "elevacion": 22,
+          "dist_m": 3200,
+          "t": 79.2667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "santamaria",
+          "nombre": "reventar",
+          "de": 0,
+          "a": 1,
+          "sfx": "erupcion",
+          "t": 64.9667
+        },
+        {
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "santamaria",
+          "nombre": "brotar",
+          "de": 0,
+          "a": 0.25,
+          "t": 74.2
+        },
+        {
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "santamaria",
+          "nombre": "brotar",
+          "de": 0.25,
+          "a": 1,
+          "t": 78.0333
+        },
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "rocas-activo",
+          "t": 80.4
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "santamaria.cumbre",
+          "texto": "Volcán grande",
+          "sub": "Esquema",
+          "alto": 60,
+          "t": 60.3,
+          "hasta": 63.3667
+        },
+        {
+          "lugar": "santamaria.domo-1",
+          "texto": "Domo de 1922",
+          "t": 76.0333,
+          "hasta": 79.6667
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "domo-7",
+      "mundo": "domo",
+      "desde": 82.0,
+      "hasta": 89.7333,
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "dist_m": 1750.0,
+          "azimut": 235,
+          "elevacion": 18,
+          "mira_lev_m": 380.0,
+          "t": 82.0
+        },
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "dist_m": 1750.0,
+          "azimut": 235,
+          "elevacion": 18,
+          "mira_lev_m": 380.0,
+          "t": 83.6333
+        },
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "dist_m": 1500.0,
+          "azimut": 225,
+          "elevacion": 16,
+          "mira_lev_m": 380.0,
+          "t": 86.6
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "caliente",
+          "nombre": "apilar",
+          "de": 0.7,
+          "a": 1,
+          "t": 82.5
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "caliente",
+          "nombre": "derrumbar",
+          "de": 0,
+          "a": 1,
+          "sfx": "derrumbe",
+          "t": 85.3
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    }
+  ]
+}

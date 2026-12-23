@@ -1,0 +1,2652 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "contorno",
+  "paleta": "jade",
+  "fps": 30,
+  "duracion_s": 90.5,
+  "protagonista": "pisos",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "DEL MAR A LA CUMBRE",
+        "texto": "¿Por qué tantos bosques en tan poco espacio?",
+        "hasta": 13.2
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "83 km",
+        "rotulo": "en línea recta (estimación)",
+        "fuente": "Cálculo con coordenadas de Champerico y la cumbre",
+        "t": 6.8667,
+        "hasta": 10.4333
+      },
+      {
+        "valor": "+4,200 m",
+        "rotulo": "de altura en la cumbre",
+        "t": 10.4333,
+        "hasta": 13.0333
+      },
+      {
+        "valor": "25–30 °C",
+        "rotulo": "de temperatura media en la costa, a la sombra",
+        "fuente": "FAO (1996)",
+        "t": 26.5333,
+        "hasta": 31.1333
+      },
+      {
+        "valor": "600–1,370 m",
+        "rotulo": "de altura del café Catuaí en la costa sur",
+        "fuente": "Anacafé",
+        "t": 43.2,
+        "hasta": 47.8
+      },
+      {
+        "valor": "5 %",
+        "rotulo": "del país es bosque nuboso",
+        "fuente": "INAB (2021)",
+        "t": 55.6,
+        "hasta": 59.8
+      },
+      {
+        "valor": "3,000 m",
+        "rotulo": "y hasta 4,000 m: bosque mixto con coníferas",
+        "fuente": "Islebe et al. (1994)",
+        "t": 59.8,
+        "hasta": 64.9667
+      },
+      {
+        "valor": "6.5 °C",
+        "rotulo": "menos por km de altura (atmósfera estándar)",
+        "fuente": "OACI",
+        "t": 71.8,
+        "hasta": 78.2
+      },
+      {
+        "valor": "14",
+        "rotulo": "zonas de vida (Holdridge)",
+        "fuente": "MAGA, mapa de De la Cruz",
+        "t": 79.9333,
+        "hasta": 82.1333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "¿Por",
+        "start": 0.0,
+        "end": 0.168
+      },
+      {
+        "text": "qué",
+        "start": 0.225,
+        "end": 0.394
+      },
+      {
+        "text": "Guatemala",
+        "start": 0.45,
+        "end": 0.955
+      },
+      {
+        "text": "tiene",
+        "start": 1.012,
+        "end": 1.293
+      },
+      {
+        "text": "tantos",
+        "start": 1.349,
+        "end": 1.686
+      },
+      {
+        "text": "bosques",
+        "start": 1.743,
+        "end": 2.136
+      },
+      {
+        "text": "distintos",
+        "start": 2.192,
+        "end": 2.698
+      },
+      {
+        "text": "en",
+        "start": 2.755,
+        "end": 2.866
+      },
+      {
+        "text": "tan",
+        "start": 2.923,
+        "end": 3.092
+      },
+      {
+        "text": "poco",
+        "start": 3.147,
+        "end": 3.373
+      },
+      {
+        "text": "espacio?",
+        "start": 3.429,
+        "end": 3.935
+      },
+      {
+        "text": "Del",
+        "start": 4.702,
+        "end": 4.87
+      },
+      {
+        "text": "mar",
+        "start": 4.926,
+        "end": 5.094
+      },
+      {
+        "text": "a",
+        "start": 5.15,
+        "end": 5.206
+      },
+      {
+        "text": "la",
+        "start": 5.262,
+        "end": 5.374
+      },
+      {
+        "text": "cumbre",
+        "start": 5.43,
+        "end": 5.766
+      },
+      {
+        "text": "del",
+        "start": 5.822,
+        "end": 5.991
+      },
+      {
+        "text": "Tajumulco",
+        "start": 6.046,
+        "end": 6.551
+      },
+      {
+        "text": "hay",
+        "start": 6.606,
+        "end": 6.774
+      },
+      {
+        "text": "unos",
+        "start": 6.831,
+        "end": 7.054
+      },
+      {
+        "text": "83",
+        "start": 7.111,
+        "end": 7.894
+      },
+      {
+        "text": "kilómetros,",
+        "start": 7.951,
+        "end": 8.622
+      },
+      {
+        "text": "pero",
+        "start": 8.847,
+        "end": 9.079
+      },
+      {
+        "text": "en",
+        "start": 9.136,
+        "end": 9.252
+      },
+      {
+        "text": "ese",
+        "start": 9.31,
+        "end": 9.483
+      },
+      {
+        "text": "tramo",
+        "start": 9.541,
+        "end": 9.831
+      },
+      {
+        "text": "el",
+        "start": 9.889,
+        "end": 10.005
+      },
+      {
+        "text": "suelo",
+        "start": 10.063,
+        "end": 10.352
+      },
+      {
+        "text": "sube",
+        "start": 10.411,
+        "end": 10.642
+      },
+      {
+        "text": "más",
+        "start": 10.7,
+        "end": 10.873
+      },
+      {
+        "text": "de",
+        "start": 10.931,
+        "end": 11.048
+      },
+      {
+        "text": "4,200",
+        "start": 11.105,
+        "end": 12.321
+      },
+      {
+        "text": "metros.",
+        "start": 12.38,
+        "end": 12.842
+      },
+      {
+        "text": "Esa",
+        "start": 13.545,
+        "end": 13.72
+      },
+      {
+        "text": "ladera",
+        "start": 13.779,
+        "end": 14.13
+      },
+      {
+        "text": "va",
+        "start": 14.188,
+        "end": 14.305
+      },
+      {
+        "text": "de",
+        "start": 14.364,
+        "end": 14.481
+      },
+      {
+        "text": "Champerico,",
+        "start": 14.539,
+        "end": 15.242
+      },
+      {
+        "text": "en",
+        "start": 15.3,
+        "end": 15.417
+      },
+      {
+        "text": "Retalhuleu,",
+        "start": 15.475,
+        "end": 16.178
+      },
+      {
+        "text": "hasta",
+        "start": 16.236,
+        "end": 16.529
+      },
+      {
+        "text": "el",
+        "start": 16.588,
+        "end": 16.705
+      },
+      {
+        "text": "volcán",
+        "start": 16.764,
+        "end": 17.115
+      },
+      {
+        "text": "Tajumulco,",
+        "start": 17.173,
+        "end": 17.816
+      },
+      {
+        "text": "en",
+        "start": 18.115,
+        "end": 18.208
+      },
+      {
+        "text": "San",
+        "start": 18.255,
+        "end": 18.395
+      },
+      {
+        "text": "Marcos.",
+        "start": 18.443,
+        "end": 18.817
+      },
+      {
+        "text": "Abajo,",
+        "start": 19.633,
+        "end": 20.068
+      },
+      {
+        "text": "donde",
+        "start": 20.13,
+        "end": 20.44
+      },
+      {
+        "text": "sube",
+        "start": 20.502,
+        "end": 20.751
+      },
+      {
+        "text": "y",
+        "start": 20.812,
+        "end": 20.874
+      },
+      {
+        "text": "baja",
+        "start": 20.936,
+        "end": 21.184
+      },
+      {
+        "text": "la",
+        "start": 21.247,
+        "end": 21.371
+      },
+      {
+        "text": "marea,",
+        "start": 21.432,
+        "end": 21.867
+      },
+      {
+        "text": "crece",
+        "start": 21.929,
+        "end": 22.24
+      },
+      {
+        "text": "el",
+        "start": 22.301,
+        "end": 22.426
+      },
+      {
+        "text": "manglar,",
+        "start": 22.488,
+        "end": 23.046
+      },
+      {
+        "text": "con",
+        "start": 23.255,
+        "end": 23.416
+      },
+      {
+        "text": "el",
+        "start": 23.47,
+        "end": 23.577
+      },
+      {
+        "text": "mangle",
+        "start": 23.631,
+        "end": 23.953
+      },
+      {
+        "text": "rojo",
+        "start": 24.007,
+        "end": 24.221
+      },
+      {
+        "text": "de",
+        "start": 24.275,
+        "end": 24.382
+      },
+      {
+        "text": "cara",
+        "start": 24.436,
+        "end": 24.651
+      },
+      {
+        "text": "al",
+        "start": 24.704,
+        "end": 24.811
+      },
+      {
+        "text": "agua.",
+        "start": 24.865,
+        "end": 25.188
+      },
+      {
+        "text": "Ahí",
+        "start": 25.817,
+        "end": 25.972
+      },
+      {
+        "text": "el",
+        "start": 26.024,
+        "end": 26.126
+      },
+      {
+        "text": "promedio",
+        "start": 26.177,
+        "end": 26.589
+      },
+      {
+        "text": "va",
+        "start": 26.641,
+        "end": 26.744
+      },
+      {
+        "text": "de",
+        "start": 26.795,
+        "end": 26.898
+      },
+      {
+        "text": "25",
+        "start": 26.949,
+        "end": 27.515
+      },
+      {
+        "text": "a",
+        "start": 27.567,
+        "end": 27.618
+      },
+      {
+        "text": "30",
+        "start": 27.67,
+        "end": 28.03
+      },
+      {
+        "text": "grados",
+        "start": 28.082,
+        "end": 28.39
+      },
+      {
+        "text": "a",
+        "start": 28.442,
+        "end": 28.493
+      },
+      {
+        "text": "la",
+        "start": 28.545,
+        "end": 28.647
+      },
+      {
+        "text": "sombra,",
+        "start": 28.699,
+        "end": 29.111
+      },
+      {
+        "text": "el",
+        "start": 29.162,
+        "end": 29.265
+      },
+      {
+        "text": "calor",
+        "start": 29.316,
+        "end": 29.574
+      },
+      {
+        "text": "de",
+        "start": 29.625,
+        "end": 29.728
+      },
+      {
+        "text": "la",
+        "start": 29.779,
+        "end": 29.883
+      },
+      {
+        "text": "costa.",
+        "start": 29.934,
+        "end": 30.294
+      },
+      {
+        "text": "Junto",
+        "start": 31.082,
+        "end": 31.309
+      },
+      {
+        "text": "al",
+        "start": 31.355,
+        "end": 31.445
+      },
+      {
+        "text": "manglar",
+        "start": 31.491,
+        "end": 31.808
+      },
+      {
+        "text": "quedan",
+        "start": 31.854,
+        "end": 32.126
+      },
+      {
+        "text": "parches",
+        "start": 32.172,
+        "end": 32.49
+      },
+      {
+        "text": "de",
+        "start": 32.535,
+        "end": 32.626
+      },
+      {
+        "text": "bosque",
+        "start": 32.672,
+        "end": 32.944
+      },
+      {
+        "text": "seco,",
+        "start": 32.989,
+        "end": 33.262
+      },
+      {
+        "text": "de",
+        "start": 33.601,
+        "end": 33.704
+      },
+      {
+        "text": "árboles",
+        "start": 33.755,
+        "end": 34.115
+      },
+      {
+        "text": "bajos",
+        "start": 34.166,
+        "end": 34.424
+      },
+      {
+        "text": "que",
+        "start": 34.475,
+        "end": 34.629
+      },
+      {
+        "text": "pierden",
+        "start": 34.681,
+        "end": 35.041
+      },
+      {
+        "text": "las",
+        "start": 35.092,
+        "end": 35.246
+      },
+      {
+        "text": "hojas",
+        "start": 35.298,
+        "end": 35.555
+      },
+      {
+        "text": "en",
+        "start": 35.606,
+        "end": 35.709
+      },
+      {
+        "text": "la",
+        "start": 35.761,
+        "end": 35.864
+      },
+      {
+        "text": "época",
+        "start": 35.915,
+        "end": 36.172
+      },
+      {
+        "text": "seca.",
+        "start": 36.224,
+        "end": 36.532
+      },
+      {
+        "text": "Más",
+        "start": 37.3,
+        "end": 37.455
+      },
+      {
+        "text": "arriba,",
+        "start": 37.507,
+        "end": 37.923
+      },
+      {
+        "text": "la",
+        "start": 37.975,
+        "end": 38.078
+      },
+      {
+        "text": "ladera",
+        "start": 38.13,
+        "end": 38.442
+      },
+      {
+        "text": "es",
+        "start": 38.494,
+        "end": 38.597
+      },
+      {
+        "text": "de",
+        "start": 38.649,
+        "end": 38.753
+      },
+      {
+        "text": "café,",
+        "start": 38.805,
+        "end": 39.115
+      },
+      {
+        "text": "un",
+        "start": 39.512,
+        "end": 39.638
+      },
+      {
+        "text": "cultivo",
+        "start": 39.702,
+        "end": 40.145
+      },
+      {
+        "text": "y",
+        "start": 40.208,
+        "end": 40.272
+      },
+      {
+        "text": "no",
+        "start": 40.335,
+        "end": 40.462
+      },
+      {
+        "text": "un",
+        "start": 40.525,
+        "end": 40.652
+      },
+      {
+        "text": "bosque:",
+        "start": 40.715,
+        "end": 41.222
+      },
+      {
+        "text": "en",
+        "start": 41.685,
+        "end": 41.795
+      },
+      {
+        "text": "esta",
+        "start": 41.851,
+        "end": 42.073
+      },
+      {
+        "text": "costa,",
+        "start": 42.128,
+        "end": 42.516
+      },
+      {
+        "text": "el",
+        "start": 42.572,
+        "end": 42.683
+      },
+      {
+        "text": "Catuaí",
+        "start": 42.738,
+        "end": 43.071
+      },
+      {
+        "text": "se",
+        "start": 43.126,
+        "end": 43.237
+      },
+      {
+        "text": "da",
+        "start": 43.293,
+        "end": 43.404
+      },
+      {
+        "text": "de",
+        "start": 43.459,
+        "end": 43.57
+      },
+      {
+        "text": "600",
+        "start": 43.625,
+        "end": 44.235
+      },
+      {
+        "text": "a",
+        "start": 44.291,
+        "end": 44.346
+      },
+      {
+        "text": "1,370",
+        "start": 44.402,
+        "end": 45.677
+      },
+      {
+        "text": "metros",
+        "start": 45.733,
+        "end": 46.065
+      },
+      {
+        "text": "de",
+        "start": 46.121,
+        "end": 46.232
+      },
+      {
+        "text": "altura.",
+        "start": 46.287,
+        "end": 46.731
+      },
+      {
+        "text": "Después,",
+        "start": 47.305,
+        "end": 47.818
+      },
+      {
+        "text": "la",
+        "start": 48.06,
+        "end": 48.163
+      },
+      {
+        "text": "montaña",
+        "start": 48.216,
+        "end": 48.581
+      },
+      {
+        "text": "se",
+        "start": 48.632,
+        "end": 48.737
+      },
+      {
+        "text": "mete",
+        "start": 48.789,
+        "end": 48.997
+      },
+      {
+        "text": "en",
+        "start": 49.049,
+        "end": 49.153
+      },
+      {
+        "text": "las",
+        "start": 49.205,
+        "end": 49.361
+      },
+      {
+        "text": "nubes",
+        "start": 49.413,
+        "end": 49.674
+      },
+      {
+        "text": "y",
+        "start": 49.726,
+        "end": 49.778
+      },
+      {
+        "text": "aparece",
+        "start": 49.831,
+        "end": 50.195
+      },
+      {
+        "text": "el",
+        "start": 50.247,
+        "end": 50.351
+      },
+      {
+        "text": "bosque",
+        "start": 50.403,
+        "end": 50.716
+      },
+      {
+        "text": "nuboso:",
+        "start": 50.768,
+        "end": 51.184
+      },
+      {
+        "text": "musgo,",
+        "start": 51.65,
+        "end": 52.131
+      },
+      {
+        "text": "orquídeas",
+        "start": 52.448,
+        "end": 53.085
+      },
+      {
+        "text": "y",
+        "start": 53.156,
+        "end": 53.227
+      },
+      {
+        "text": "helechos",
+        "start": 53.298,
+        "end": 53.864
+      },
+      {
+        "text": "gigantes.",
+        "start": 53.935,
+        "end": 54.643
+      },
+      {
+        "text": "Cubre",
+        "start": 55.205,
+        "end": 55.459
+      },
+      {
+        "text": "apenas",
+        "start": 55.51,
+        "end": 55.814
+      },
+      {
+        "text": "el",
+        "start": 55.865,
+        "end": 55.967
+      },
+      {
+        "text": "5 %",
+        "start": 56.018,
+        "end": 56.83
+      },
+      {
+        "text": "del",
+        "start": 56.881,
+        "end": 57.033
+      },
+      {
+        "text": "país",
+        "start": 57.084,
+        "end": 57.287
+      },
+      {
+        "text": "y",
+        "start": 57.338,
+        "end": 57.389
+      },
+      {
+        "text": "vive",
+        "start": 57.44,
+        "end": 57.642
+      },
+      {
+        "text": "de",
+        "start": 57.693,
+        "end": 57.795
+      },
+      {
+        "text": "la",
+        "start": 57.845,
+        "end": 57.947
+      },
+      {
+        "text": "neblina",
+        "start": 57.998,
+        "end": 58.353
+      },
+      {
+        "text": "que",
+        "start": 58.404,
+        "end": 58.556
+      },
+      {
+        "text": "atrapan",
+        "start": 58.607,
+        "end": 58.962
+      },
+      {
+        "text": "sus",
+        "start": 59.013,
+        "end": 59.166
+      },
+      {
+        "text": "hojas.",
+        "start": 59.216,
+        "end": 59.571
+      },
+      {
+        "text": "Sobre",
+        "start": 60.031,
+        "end": 60.265
+      },
+      {
+        "text": "los",
+        "start": 60.312,
+        "end": 60.453
+      },
+      {
+        "text": "3,000",
+        "start": 60.499,
+        "end": 60.874
+      },
+      {
+        "text": "metros",
+        "start": 60.921,
+        "end": 61.202
+      },
+      {
+        "text": "crece",
+        "start": 61.248,
+        "end": 61.482
+      },
+      {
+        "text": "un",
+        "start": 61.529,
+        "end": 61.623
+      },
+      {
+        "text": "bosque",
+        "start": 61.669,
+        "end": 61.95
+      },
+      {
+        "text": "mixto",
+        "start": 61.997,
+        "end": 62.231
+      },
+      {
+        "text": "con",
+        "start": 62.278,
+        "end": 62.418
+      },
+      {
+        "text": "coníferas:",
+        "start": 62.465,
+        "end": 62.98
+      },
+      {
+        "text": "el",
+        "start": 63.428,
+        "end": 63.523
+      },
+      {
+        "text": "pino",
+        "start": 63.57,
+        "end": 63.758
+      },
+      {
+        "text": "de",
+        "start": 63.805,
+        "end": 63.9
+      },
+      {
+        "text": "las",
+        "start": 63.946,
+        "end": 64.088
+      },
+      {
+        "text": "alturas,",
+        "start": 64.135,
+        "end": 64.559
+      },
+      {
+        "text": "el",
+        "start": 64.855,
+        "end": 64.981
+      },
+      {
+        "text": "pinabete",
+        "start": 65.044,
+        "end": 65.545
+      },
+      {
+        "text": "y",
+        "start": 65.606,
+        "end": 65.669
+      },
+      {
+        "text": "el",
+        "start": 65.732,
+        "end": 65.857
+      },
+      {
+        "text": "junípero.",
+        "start": 65.92,
+        "end": 66.546
+      },
+      {
+        "text": "Porque",
+        "start": 67.267,
+        "end": 67.619
+      },
+      {
+        "text": "el",
+        "start": 67.677,
+        "end": 67.794
+      },
+      {
+        "text": "país",
+        "start": 67.853,
+        "end": 68.088
+      },
+      {
+        "text": "sube",
+        "start": 68.146,
+        "end": 68.38
+      },
+      {
+        "text": "muy",
+        "start": 68.439,
+        "end": 68.615
+      },
+      {
+        "text": "rápido",
+        "start": 68.674,
+        "end": 69.026
+      },
+      {
+        "text": "del",
+        "start": 69.084,
+        "end": 69.26
+      },
+      {
+        "text": "mar",
+        "start": 69.319,
+        "end": 69.494
+      },
+      {
+        "text": "a",
+        "start": 69.553,
+        "end": 69.611
+      },
+      {
+        "text": "sus",
+        "start": 69.67,
+        "end": 69.846
+      },
+      {
+        "text": "volcanes,",
+        "start": 69.905,
+        "end": 70.491
+      },
+      {
+        "text": "y",
+        "start": 70.859,
+        "end": 70.918
+      },
+      {
+        "text": "el",
+        "start": 70.977,
+        "end": 71.096
+      },
+      {
+        "text": "aire",
+        "start": 71.155,
+        "end": 71.391
+      },
+      {
+        "text": "se",
+        "start": 71.45,
+        "end": 71.569
+      },
+      {
+        "text": "enfría",
+        "start": 71.629,
+        "end": 71.984
+      },
+      {
+        "text": "unos",
+        "start": 72.043,
+        "end": 72.28
+      },
+      {
+        "text": "6.5",
+        "start": 72.339,
+        "end": 73.287
+      },
+      {
+        "text": "grados",
+        "start": 73.347,
+        "end": 73.702
+      },
+      {
+        "text": "por",
+        "start": 73.761,
+        "end": 73.939
+      },
+      {
+        "text": "cada",
+        "start": 73.998,
+        "end": 74.235
+      },
+      {
+        "text": "kilómetro:",
+        "start": 74.294,
+        "end": 74.946
+      },
+      {
+        "text": "cada",
+        "start": 75.731,
+        "end": 75.969
+      },
+      {
+        "text": "altura",
+        "start": 76.029,
+        "end": 76.386
+      },
+      {
+        "text": "tiene",
+        "start": 76.445,
+        "end": 76.742
+      },
+      {
+        "text": "su",
+        "start": 76.801,
+        "end": 76.92
+      },
+      {
+        "text": "clima",
+        "start": 76.979,
+        "end": 77.277
+      },
+      {
+        "text": "y",
+        "start": 77.337,
+        "end": 77.396
+      },
+      {
+        "text": "su",
+        "start": 77.455,
+        "end": 77.574
+      },
+      {
+        "text": "bosque.",
+        "start": 77.634,
+        "end": 78.109
+      },
+      {
+        "text": "El",
+        "start": 78.951,
+        "end": 79.058
+      },
+      {
+        "text": "mapa",
+        "start": 79.111,
+        "end": 79.325
+      },
+      {
+        "text": "oficial",
+        "start": 79.379,
+        "end": 79.753
+      },
+      {
+        "text": "cuenta",
+        "start": 79.807,
+        "end": 80.128
+      },
+      {
+        "text": "14",
+        "start": 80.181,
+        "end": 80.555
+      },
+      {
+        "text": "zonas",
+        "start": 80.609,
+        "end": 80.876
+      },
+      {
+        "text": "de",
+        "start": 80.93,
+        "end": 81.037
+      },
+      {
+        "text": "vida",
+        "start": 81.091,
+        "end": 81.304
+      },
+      {
+        "text": "con",
+        "start": 81.358,
+        "end": 81.518
+      },
+      {
+        "text": "el",
+        "start": 81.571,
+        "end": 81.679
+      },
+      {
+        "text": "método",
+        "start": 81.731,
+        "end": 82.052
+      },
+      {
+        "text": "de",
+        "start": 82.106,
+        "end": 82.213
+      },
+      {
+        "text": "Holdridge.",
+        "start": 82.267,
+        "end": 82.855
+      },
+      {
+        "text": "En",
+        "start": 83.456,
+        "end": 83.571
+      },
+      {
+        "text": "una",
+        "start": 83.629,
+        "end": 83.801
+      },
+      {
+        "text": "ladera,",
+        "start": 83.859,
+        "end": 84.318
+      },
+      {
+        "text": "Guatemala",
+        "start": 84.375,
+        "end": 84.892
+      },
+      {
+        "text": "va",
+        "start": 84.95,
+        "end": 85.064
+      },
+      {
+        "text": "del",
+        "start": 85.122,
+        "end": 85.294
+      },
+      {
+        "text": "calor",
+        "start": 85.351,
+        "end": 85.639
+      },
+      {
+        "text": "del",
+        "start": 85.696,
+        "end": 85.869
+      },
+      {
+        "text": "mar",
+        "start": 85.926,
+        "end": 86.099
+      },
+      {
+        "text": "al",
+        "start": 86.156,
+        "end": 86.271
+      },
+      {
+        "text": "frío",
+        "start": 86.328,
+        "end": 86.558
+      },
+      {
+        "text": "de",
+        "start": 86.615,
+        "end": 86.731
+      },
+      {
+        "text": "la",
+        "start": 86.788,
+        "end": 86.902
+      },
+      {
+        "text": "cumbre.",
+        "start": 86.96,
+        "end": 87.42
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        19.6333,
+        67.2667
+      ]
+    },
+    "seguir": {
+      "t": 45.2667,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Lugares: © OpenStreetMap · Límites: geoBoundaries (CC BY 3.0 IGO)",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 83.4667,
+      "frase": "En una ladera, Guatemala va del calor del mar al frío de la cumbre.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-20",
+  "oficio": 6,
+  "mundos": {
+    "corte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "sonido": "ninguno",
+      "piezas": [
+        {
+          "id": "pisos",
+          "tipo": "pisosaltitud",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.6,
+          "exageracion": 1,
+          "niebla": 0.7,
+          "encendido": 1,
+          "termica": 0,
+          "aldea": false,
+          "semilla": 1,
+          "pisos": [
+            {
+              "id": "manglar",
+              "desde_m": 0,
+              "hasta_m": 15
+            },
+            {
+              "id": "seco",
+              "desde_m": 5,
+              "hasta_m": 800
+            },
+            {
+              "id": "cafetal",
+              "desde_m": 600,
+              "hasta_m": 1400
+            },
+            {
+              "id": "nuboso",
+              "desde_m": 1200,
+              "hasta_m": 2600
+            },
+            {
+              "id": "pinar",
+              "desde_m": 2400,
+              "hasta_m": 3700
+            },
+            {
+              "id": "cima",
+              "desde_m": 3600,
+              "hasta_m": 4200
+            }
+          ]
+        },
+        {
+          "id": "casa-orilla",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "pisos.manglar",
+          "lado_m": 5,
+          "tamano": 6
+        },
+        {
+          "id": "camion-cafe",
+          "tipo": "actor",
+          "objeto": "camion",
+          "lugar": "pisos.cafetal",
+          "tamano": 6,
+          "lado_m": -5
+        },
+        {
+          "id": "vaca-tierras",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": "pisos.seco",
+          "tamano": 8,
+          "pose": "comer"
+        },
+        {
+          "id": "niebla-nuboso",
+          "tipo": "actor",
+          "objeto": "banconiebla",
+          "lugar": "pisos.nuboso",
+          "tamano": 8,
+          "pose": "cruzar"
+        },
+        {
+          "id": "pino-pinar",
+          "tipo": "actor",
+          "objeto": "pinoaltura",
+          "lugar": "pisos.pinar",
+          "tamano": 8,
+          "pose": "mecer",
+          "lado_m": 4
+        }
+      ],
+      "protagonista": "pisos",
+      "escena": {
+        "que_pasa": "una ladera continua que sube del mar a una cima volcánica; la vegetación cambia por franjas de altitud",
+        "quien": "nadie",
+        "con_que": "nada: es un corte",
+        "se_mueve": "los pisos se encienden de abajo arriba con la voz; la niebla pasa por la franja nubosa; en el cierre la ladera se tiñe de cálido abajo a frío arriba",
+        "sostiene": [
+          {
+            "que": "manglar con mangle rojo hacia el agua",
+            "hecho": "visual-corte-h03"
+          },
+          {
+            "que": "el manglar en la zona de mareas",
+            "hecho": "visual-corte-h04"
+          },
+          {
+            "que": "cafetal en la franja media-baja",
+            "hecho": "visual-corte-h05"
+          },
+          {
+            "que": "franja nubosa con niebla",
+            "hecho": "visual-corte-h06"
+          },
+          {
+            "que": "coníferas arriba",
+            "hecho": "visual-corte-h01"
+          },
+          {
+            "que": "la ladera se tiñe de cálido a frío",
+            "hecho": "visual-corte-h07"
+          },
+          {
+            "que": "tierras cálidas abajo, sin nombrarlas bosque seco",
+            "hecho": "visual-corte-h08"
+          },
+          {
+            "que": "bordes en degradé, esquema no a escala",
+            "hecho": "visual-corte-h09"
+          },
+          {
+            "que": "casa, camión y vaca al margen",
+            "generico": true
+          },
+          {
+            "que": "la cima sin vegetación nombrada",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "es un esquema del mecanismo (la altitud ordena la vegetación); no a escala y sin nombres de lugares en la maqueta"
+      },
+      "notas": "aviso: «Esquema · no a escala». Nombres genéricos en la maqueta; Tajumulco solo en la voz. El piso «seco» se rotula «Tierras cálidas» (visual-corte-h10 y visual-seco-h08 no confirmados: no se afirma un bosque seco continuo en la ladera). Sin rótulos ni números en el 3D. Detalle (C3D23): al margen, una casa al pie de la orilla, una vaca genérica en las tierras cálidas y un camión en el piso del café (visual-cafetal-h04); la gente se ve de cerca en sus mundos propios. Sin aldea de la pieza (aldea:false): las figuras chicas del corte se quitaron porque a esta distancia eran puntos (M3D18).",
+      "tamano_m": 6000
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT11",
+          "tambien": [
+            "GT12"
+          ]
+        }
+      ],
+      "protagonista": "ubicacion",
+      "notas": "momento de mapa ≤ 8 s: país → Retalhuleu (Champerico) → San Marcos (Tajumulco). Sin línea a la cumbre: no hay coordenadas verificadas de la cumbre; el pin de Tajumulco es la cabecera del municipio donde está el volcán (geo-h03)."
+    },
+    "manglar": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-costa",
+      "piezas": [
+        {
+          "id": "manglar",
+          "tipo": "manglarcosta",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "densidad_raices": 0.8,
+          "aldea": true,
+          "redes": true,
+          "pescadores": 4,
+          "vecinos": 3,
+          "cayucos": 0,
+          "lanchas_mar": 2,
+          "marea": 0.5,
+          "oleaje": 0,
+          "boca": true,
+          "personajes": true,
+          "semilla": 3,
+          "lectura": 0.8,
+          "cangrejeros": 2
+        },
+        {
+          "id": "pescador-playa",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "lugar": "manglar.playa",
+          "pose": "cargar",
+          "tamano": 1.4
+        },
+        {
+          "id": "pescador-muelle",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "lugar": "manglar.muelle",
+          "pose": "cuclillas",
+          "tamano": 1.4,
+          "variante": 2
+        },
+        {
+          "id": "cangrejera",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": "manglar.cangrejera",
+          "pose": "cuclillas",
+          "tamano": 1.4
+        },
+        {
+          "id": "perro-aldea",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "manglar.aldea",
+          "pose": "trotar"
+        },
+        {
+          "id": "gallina-aldea",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "manglar.aldea",
+          "pose": "comer",
+          "lado_m": 2
+        }
+      ],
+      "protagonista": "manglar",
+      "escena": {
+        "que_pasa": "la orilla del Pacífico en la zona de mareas: el manglar entre el mar y la tierra, con su estero y la aldea de la barra",
+        "quien": "pescadores y vecinos de la aldea",
+        "con_que": "redes y lanchas pequeñas genéricas",
+        "se_mueve": "la rompiente del mar sube por la playa; dos cangrejeros recogen cangrejo entre las raíces; pescadores y vecinos trabajan en la orilla",
+        "sostiene": [
+          {
+            "que": "mangle rojo con raíces hacia el agua y otros mangles detrás",
+            "hecho": "visual-corte-h03"
+          },
+          {
+            "que": "manglar en la zona de mareas",
+            "hecho": "visual-corte-h04"
+          },
+          {
+            "que": "estero y bocabarra al mar; pescadores artesanales de la aldea",
+            "hecho": "visual-manglar-h03"
+          },
+          {
+            "que": "canal con muros verdes de manglar y lancha pequeña",
+            "hecho": "visual-manglar-h04"
+          },
+          {
+            "que": "redes de pesca artesanal",
+            "hecho": "visual-manglar-h05"
+          },
+          {
+            "que": "el aspecto de las casas de la aldea y de las lanchas",
+            "generico": true
+          },
+          {
+            "que": "dos cangrejeros que recogen cangrejo a mano en el barro, entre las raíces",
+            "hecho": "visual-manglar-h06"
+          },
+          {
+            "que": "perro y gallinas de la aldea",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Sin ola que entre al estero (no verificado) y sin cayucos (las fuentes dicen lancha pequeña). Cangrejeros de la pieza (cangrejeros: 2) y una vecina más en manglar.cangrejera; lectura 0.8 para que las raíces zancudas se lean."
+    },
+    "seco": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "seco",
+          "tipo": "bosqueseco",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 90,
+          "hojas": 0.35,
+          "racha": 0,
+          "camino": true,
+          "ganado": 2,
+          "semilla": 1
+        },
+        {
+          "id": "vaca-potrero",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": "seco.potrero",
+          "pose": "comer"
+        },
+        {
+          "id": "caballo-potrero",
+          "tipo": "actor",
+          "objeto": "caballo",
+          "lugar": "seco.potrero",
+          "pose": "comer",
+          "lado_m": 4
+        },
+        {
+          "id": "perro-camino",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "seco.camino",
+          "pose": "caminar"
+        },
+        {
+          "id": "cerca-lindero",
+          "tipo": "actor",
+          "objeto": "cercacana",
+          "lugar": "seco.lindero",
+          "pose": "cerca"
+        }
+      ],
+      "protagonista": "seco",
+      "escena": {
+        "que_pasa": "un parche de bosque seco de la costa junto al humedal, en la época seca: árboles bajos y dispersos que pierden la hoja",
+        "quien": "nadie",
+        "con_que": "un camino de tierra y un lindero",
+        "se_mueve": "las copas ralas se mecen y una racha tira las últimas hojas; el ganado genérico pasta en el potrero, fuera del bosque",
+        "sostiene": [
+          {
+            "que": "bosque seco como remanente de la costa junto al manglar",
+            "hecho": "visual-seco-h01"
+          },
+          {
+            "que": "humedal costero con bosque seco además de manglar",
+            "hecho": "visual-seco-h04"
+          },
+          {
+            "que": "árboles bajos y dispersos que pierden las hojas en la época seca",
+            "hecho": "visual-seco-h02"
+          },
+          {
+            "que": "la época seca de la estacionalidad",
+            "hecho": "visual-seco-h03"
+          },
+          {
+            "que": "camino, lindero, cerca, vaca, caballo y perro en el potrero",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "No se ubica como piso continuo de la ladera (visual-seco-h08 no confirmado): la voz lo pone junto al manglar."
+    },
+    "cafetal": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-campo",
+      "horizonte": "montanas",
+      "piezas": [
+        {
+          "id": "cafetal",
+          "tipo": "cafetal",
+          "puntos": [
+            [
+              -110,
+              -90
+            ],
+            [
+              110,
+              -90
+            ],
+            [
+              120,
+              100
+            ],
+            [
+              -100,
+              110
+            ]
+          ],
+          "hileras": 14,
+          "pendiente_m": 70,
+          "rumbo": 90,
+          "maduras": 0.8,
+          "sombra": 0.35,
+          "personas": 4,
+          "personajes": true,
+          "semilla": 7,
+          "canastos": 1,
+          "costales": 6,
+          "escala_cereza": 0.4
+        },
+        {
+          "id": "recolectora",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": "fila-baja",
+          "pose": "cosechar"
+        },
+        {
+          "id": "recolector",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "fila-alta",
+          "pose": "cargar"
+        },
+        {
+          "id": "camion-cafe",
+          "tipo": "actor",
+          "objeto": "camion",
+          "lugar": "camino",
+          "rumbo": 90
+        },
+        {
+          "id": "arbol-sombra",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "sombra",
+          "tamano": 1.6
+        }
+      ],
+      "protagonista": "cafetal",
+      "escena": {
+        "que_pasa": "una ladera de café bajo árboles de sombra donde se cosecha a mano la cereza madura",
+        "quien": "recolectores",
+        "con_que": "costales y canastos",
+        "se_mueve": "quienes cosechan cortan la cereza madura mata por mata y la echan al canasto que llevan a la cintura; los costales esperan al pie de las hileras",
+        "sostiene": [
+          {
+            "que": "café bajo árboles de sombra",
+            "hecho": "visual-cafetal-h01"
+          },
+          {
+            "que": "cafetos bajos con cereza roja (Catuaí)",
+            "hecho": "visual-cafetal-h02"
+          },
+          {
+            "que": "cosecha a mano, fruto por fruto",
+            "hecho": "visual-cafetal-h03"
+          },
+          {
+            "que": "costales y canastos",
+            "hecho": "visual-cafetal-h04"
+          },
+          {
+            "que": "zona cafetalera en la bocacosta de San Marcos",
+            "hecho": "visual-cafetal-h07"
+          },
+          {
+            "que": "la especie de los árboles de sombra y la ropa de la gente",
+            "generico": true
+          },
+          {
+            "que": "un vehículo genérico que lleva el café",
+            "hecho": "visual-cafetal-h04"
+          }
+        ]
+      },
+      "lugares": {
+        "ladera": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Cafetal"
+        },
+        "camino": {
+          "x": 0,
+          "y": -115,
+          "nombre": "Camino"
+        },
+        "sombra": {
+          "x": 40,
+          "y": 30,
+          "nombre": "Árbol de sombra"
+        },
+        "fila-baja": {
+          "x": -30,
+          "y": -20,
+          "nombre": "Fila baja"
+        },
+        "fila-alta": {
+          "x": 25,
+          "y": 35,
+          "nombre": "Fila alta"
+        }
+      }
+    },
+    "nuboso": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-selva",
+      "horizonte": "montanas",
+      "piezas": [
+        {
+          "id": "nuboso",
+          "tipo": "bosquenuboso",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 90,
+          "desnivel_m": 40,
+          "niebla": 0.85,
+          "frutos": 0,
+          "semilla": 5
+        },
+        {
+          "id": "arbol-nuboso",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            18,
+            24
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "helecho-1",
+          "tipo": "actor",
+          "objeto": "helechoarborescente",
+          "lugar": [
+            27,
+            17
+          ],
+          "rumbo": 60,
+          "pose": "mecer",
+          "tamano": 1.2
+        },
+        {
+          "id": "helecho-2",
+          "tipo": "actor",
+          "objeto": "helechoarborescente",
+          "lugar": [
+            24,
+            4
+          ],
+          "rumbo": 160,
+          "pose": "mecer",
+          "tamano": 1.1
+        },
+        {
+          "id": "epifitas-1",
+          "tipo": "actor",
+          "objeto": "arbolepifitas",
+          "lugar": [
+            30,
+            10
+          ],
+          "rumbo": 20,
+          "pose": "gotear",
+          "pose_desde": 10.4
+        },
+        {
+          "id": "niebla-nuboso",
+          "tipo": "actor",
+          "objeto": "banconiebla",
+          "lugar": [
+            36,
+            12
+          ],
+          "rumbo": 90,
+          "pose": "cerca",
+          "pose_param": {
+            "periodo": 60,
+            "sobre": 2,
+            "alto": 10
+          },
+          "lev_m": 0,
+          "tamano": 1,
+          "variante": 2
+        }
+      ],
+      "protagonista": "nuboso",
+      "escena": {
+        "que_pasa": "un bosque metido en la nube: la neblina cruza entre las copas y la humedad alimenta musgos, epífitas y helechos",
+        "quien": "nadie",
+        "con_que": "nada",
+        "se_mueve": "los bancos de niebla cruzan entre las copas; el musgo colgante y las frondas se mecen",
+        "sostiene": [
+          {
+            "que": "epífitas, musgos y helechos en ramas y troncos",
+            "hecho": "visual-nuboso-h01"
+          },
+          {
+            "que": "humedad constante por la neblina que intercepta",
+            "hecho": "visual-nuboso-h02"
+          },
+          {
+            "que": "helechos arborescentes",
+            "hecho": "visual-nuboso-h03"
+          },
+          {
+            "que": "las nubes bajan y cubren el bosque",
+            "hecho": "visual-nuboso-h05"
+          },
+          {
+            "que": "las especies de los árboles",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Sin fauna ni gente (no verificado); de día con niebla, genérico; frutos en 0. Detalle: helecho arborescente y árbol con epífitas en primer plano, banco de niebla que cruza. Retoque 2026-12-21 (pedido del usuario): cámara dentro del bosque a la altura de los troncos; árbol con epífitas, dos helechos arborescentes y el banco de niebla agrupados en el claro; el árbol gotea desde «vive de la neblina» (pose_desde 10.4 = segundos del tramo, que arranca en 47.03 s del video: «vive» con la voz real a ≈ 57.43 s).",
+      "lugares": {
+        "bosque": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Bosque nuboso"
+        },
+        "claro": {
+          "x": 22,
+          "y": 14,
+          "nombre": "Claro"
+        },
+        "epifitas": {
+          "x": 30,
+          "y": 10,
+          "nombre": "Árbol con epífitas"
+        },
+        "helechos": {
+          "x": 27,
+          "y": 17,
+          "nombre": "Helechos arborescentes"
+        },
+        "dosel": {
+          "x": 34,
+          "y": 12,
+          "nombre": "Bosque nuboso"
+        }
+      }
+    },
+    "pinar": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-viento",
+      "horizonte": "montanas",
+      "piezas": [
+        {
+          "id": "pinar",
+          "tipo": "pinaraltura",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 220,
+          "pinos": 130,
+          "pinabetes": 30,
+          "cedros": 22,
+          "zacate": 0.4,
+          "cumbre_cerca": 1,
+          "nubes_bajas": 0.6,
+          "viento": 0.4,
+          "semilla": 1
+        },
+        {
+          "id": "pinabete-1",
+          "tipo": "actor",
+          "objeto": "pinabete",
+          "lugar": "pinar.pinabete",
+          "pose": "mecer"
+        },
+        {
+          "id": "pino-1",
+          "tipo": "actor",
+          "objeto": "pinoaltura",
+          "lugar": "pinar.pino",
+          "pose": "mecer"
+        },
+        {
+          "id": "junipero-1",
+          "tipo": "actor",
+          "objeto": "junipero",
+          "lugar": "pinar.cedro",
+          "pose": "mecer"
+        },
+        {
+          "id": "niebla-pinar",
+          "tipo": "actor",
+          "objeto": "banconiebla",
+          "lugar": "pinar.cumbre",
+          "pose": "cruzar"
+        },
+        {
+          "id": "oveja-1",
+          "tipo": "actor",
+          "objeto": "oveja",
+          "pose": "comer",
+          "junto_a": "pinabete-1",
+          "lado_m": 4
+        },
+        {
+          "id": "oveja-2",
+          "tipo": "actor",
+          "objeto": "oveja",
+          "pose": "comer",
+          "rumbo": 120,
+          "junto_a": "pinabete-1",
+          "lado_m": -4
+        },
+        {
+          "id": "oveja-3",
+          "tipo": "actor",
+          "objeto": "oveja",
+          "pose": "caminar",
+          "rumbo": 250,
+          "junto_a": "pinabete-1",
+          "lado_m": 5
+        }
+      ],
+      "protagonista": "pinar",
+      "escena": {
+        "que_pasa": "la ladera alta del volcán: bosque de coníferas con pino de las alturas, pinabete en parches y junípero, con neblina pegada",
+        "quien": "nadie",
+        "con_que": "nada",
+        "se_mueve": "el viento mece los penachos de los pinos; los bancos de nubes cruzan por debajo de la cima; unas ovejas pastan al borde de un parche de pinabetes",
+        "sostiene": [
+          {
+            "que": "bosque mixto de pino, pinabete y junípero de 3,000 a 4,000 m en la Cadena Volcánica",
+            "hecho": "visual-pinar-h01"
+          },
+          {
+            "que": "pinabete en el volcán Tajumulco",
+            "hecho": "visual-pinar-h02"
+          },
+          {
+            "que": "pinabete de copa piramidal",
+            "hecho": "visual-pinar-h03"
+          },
+          {
+            "que": "pino de las alturas de corteza rojiza y copa en penachos",
+            "hecho": "visual-pinar-h05"
+          },
+          {
+            "que": "pinabete más abajo; pino y junípero más arriba",
+            "hecho": "visual-pinar-h06"
+          },
+          {
+            "que": "neblina pegada al pinar",
+            "hecho": "visual-pinar-h08"
+          },
+          {
+            "que": "la cumbre al fondo, sin vegetación nombrada",
+            "generico": true
+          },
+          {
+            "que": "ovejas que pastan al borde del parche de pinabetes",
+            "hecho": "visual-pinar-h09"
+          },
+          {
+            "que": "pinabetes en parches, no en masa continua",
+            "hecho": "visual-pinar-h10"
+          }
+        ]
+      },
+      "notas": "El junípero no se rotula «cedro»; la cima es genérica. Detalle: pinabete, pino de altura y junípero sueltos en primer plano, banco de niebla bajo la cima y ovejas al borde del parche (visual-pinar-h09).",
+      "lugares": {
+        "bosque": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Bosque de coníferas"
+        }
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "corte-1",
+      "mundo": "corte",
+      "desde": 0.0,
+      "hasta": 13.2,
+      "camara": [
+        {
+          "mira": "pisos.cafetal",
+          "azimut": 0,
+          "elevacion": 22,
+          "dist_m": 5000,
+          "fov": 60,
+          "t": 0.0
+        },
+        {
+          "mira": "pisos.nuboso",
+          "azimut": 8,
+          "elevacion": 24,
+          "dist_m": 4600,
+          "fov": 60,
+          "t": 3.9333
+        },
+        {
+          "mira": [
+            -862.8,
+            0.0
+          ],
+          "dist_m": 4370,
+          "azimut": -10,
+          "elevacion": 20,
+          "fov": 60,
+          "t": 6.6
+        },
+        {
+          "mira": "pisos.pinar",
+          "azimut": 8,
+          "elevacion": 22,
+          "dist_m": 4600,
+          "fov": 60,
+          "t": 12.8333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "pisos",
+          "nombre": "encender",
+          "de": 0,
+          "a": 0.6,
+          "sfx": "riser"
+        },
+        {
+          "t": 0.0,
+          "dur": 1.2,
+          "tipo": "resaltar",
+          "pieza": "pisos"
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "pisos",
+          "nombre": "encender",
+          "de": 0.6,
+          "a": 1,
+          "t": 4.7
+        },
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "pisos",
+          "sfx": "whoosh",
+          "t": 5.2667
+        }
+      ]
+    },
+    {
+      "id": "donde-2",
+      "mundo": "donde",
+      "desde": 13.2,
+      "hasta": 19.6333,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 13.2
+        },
+        {
+          "para": true,
+          "mira": [
+            -91.7,
+            14.75
+          ],
+          "dist_km": 450,
+          "azimut": 0,
+          "elevacion": 70,
+          "t": 15.4667
+        },
+        {
+          "mira": [
+            -91.85,
+            14.7
+          ],
+          "dist_km": 240,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 18.8333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt11"
+          ],
+          "sfx": "tic",
+          "t": 15.4667
+        },
+        {
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt11",
+            "gt12"
+          ],
+          "t": 18.2667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "champerico",
+          "texto": "Champerico",
+          "sub": "Retalhuleu",
+          "t": 14.3,
+          "hasta": 19.3667
+        },
+        {
+          "lugar": "tajumulco",
+          "texto": "Tajumulco",
+          "sub": "San Marcos",
+          "alto": 20,
+          "t": 16.3333,
+          "hasta": 19.3667
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "manglar-3",
+      "mundo": "manglar",
+      "desde": 19.6333,
+      "hasta": 30.7,
+      "camara": [
+        {
+          "mira": "manglar.borde",
+          "azimut": 0,
+          "elevacion": 26,
+          "dist_m": 120,
+          "t": 19.6333
+        },
+        {
+          "mira": "manglar.raices",
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 23,
+          "para": true,
+          "t": 23.4667
+        },
+        {
+          "mira": "manglar.aldea",
+          "azimut": 160,
+          "elevacion": 22,
+          "dist_m": 70,
+          "t": 30.3
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "manglar.borde",
+          "texto": "Manglar",
+          "sub": "A nivel del mar",
+          "t": 19.9,
+          "hasta": 22.0333
+        },
+        {
+          "lugar": "manglar.raices",
+          "texto": "Mangle rojo",
+          "alto": 190,
+          "t": 23.2333,
+          "hasta": 25.5
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "manglar.raices",
+          "radio_m": 14,
+          "t": 23.2333,
+          "hasta": 25.5
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.5
+    },
+    {
+      "id": "seco-4",
+      "mundo": "seco",
+      "desde": 30.7,
+      "hasta": 37.3,
+      "camara": [
+        {
+          "mira": "seco.potrero",
+          "azimut": 0,
+          "elevacion": 18,
+          "dist_m": 80,
+          "t": 30.7
+        },
+        {
+          "mira": [
+            0.0,
+            -11.7
+          ],
+          "dist_m": 47,
+          "azimut": 30,
+          "elevacion": 12,
+          "t": 34.6667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "seco",
+          "nombre": "racha",
+          "de": 0,
+          "a": 1,
+          "sfx": "hojas",
+          "t": 34.6667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "seco.arbol",
+          "texto": "Bosque seco",
+          "sub": "Junto al manglar",
+          "t": 30.7,
+          "hasta": 37.0333
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "cafetal-5",
+      "mundo": "cafetal",
+      "desde": 37.3,
+      "hasta": 47.0333,
+      "camara": [
+        {
+          "mira": "ladera",
+          "azimut": 320,
+          "elevacion": 30,
+          "dist_m": 80,
+          "t": 37.3
+        },
+        {
+          "mira": {
+            "actor": "recolectora"
+          },
+          "azimut": 320,
+          "elevacion": 12,
+          "dist_m": 18.0,
+          "mira_lev_m": 0.8,
+          "t": 42.5667
+        },
+        {
+          "mira": {
+            "actor": "recolectora"
+          },
+          "dist_m": 24,
+          "azimut": 335,
+          "elevacion": 14,
+          "mira_lev_m": 0.9,
+          "t": 46.7333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "cafetal",
+          "sfx": "lampara",
+          "t": 42.5667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ladera",
+          "texto": "Cafetal",
+          "sub": "Un cultivo bajo sombra",
+          "t": 37.5667,
+          "hasta": 40.5333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.5
+    },
+    {
+      "id": "nuboso-6",
+      "mundo": "nuboso",
+      "desde": 47.0333,
+      "hasta": 59.8,
+      "camara": [
+        {
+          "mira": [
+            28,
+            10
+          ],
+          "azimut": 80,
+          "elevacion": 18,
+          "dist_m": 46,
+          "mira_lev_m": 6,
+          "t": 47.0333
+        },
+        {
+          "mira": [
+            29,
+            10.5
+          ],
+          "azimut": 84,
+          "elevacion": 15,
+          "dist_m": 40,
+          "mira_lev_m": 5,
+          "t": 51.6333
+        },
+        {
+          "mira": [
+            28.5,
+            13.5
+          ],
+          "azimut": 90,
+          "elevacion": 9,
+          "dist_m": 30,
+          "para": true,
+          "mira_lev_m": 3.8,
+          "t": 53.3
+        },
+        {
+          "mira": "epifitas",
+          "azimut": 100,
+          "elevacion": 16,
+          "dist_m": 22,
+          "mira_lev_m": 10,
+          "t": 55.2
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "dosel",
+          "texto": "Bosque nuboso",
+          "sub": "Dentro de la nube",
+          "alto": 230,
+          "t": 48.9667,
+          "hasta": 51.6
+        },
+        {
+          "texto": "Musgo y orquídeas",
+          "sub": "Sobre las ramas",
+          "lugar": "epifitas",
+          "alto": 110,
+          "t": 51.4,
+          "hasta": 54.0
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "cada_s": 0.7,
+          "de": [
+            {
+              "en": "helechos",
+              "texto": "Helechos gigantes",
+              "hacia": "arriba-izq"
+            }
+          ],
+          "t": 53.0333,
+          "hasta": 54.9333
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "pinar-7",
+      "mundo": "pinar",
+      "desde": 59.8,
+      "hasta": 78.5333,
+      "camara": [
+        {
+          "mira": "pinar.pino",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 200,
+          "t": 59.8
+        },
+        {
+          "mira": "pinar.pino",
+          "dist_m": 120,
+          "azimut": 0,
+          "elevacion": 14,
+          "t": 63.4333
+        },
+        {
+          "mira": "pinar.pinabete",
+          "azimut": 10,
+          "elevacion": 14,
+          "dist_m": 80,
+          "t": 66.5333
+        },
+        {
+          "mira": "pinar.pinabete",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 120,
+          "t": 70.9667
+        },
+        {
+          "mira": "pinar.cumbre",
+          "azimut": 10,
+          "elevacion": 20,
+          "dist_m": 200,
+          "t": 78.1
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "pinar",
+          "nombre": "nubes",
+          "de": 0.3,
+          "a": 1,
+          "sfx": "whoosh",
+          "t": 61.5333
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "pinar",
+          "nombre": "viento",
+          "de": 0.4,
+          "a": 1,
+          "t": 70.9667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "bosque",
+          "texto": "Bosque mixto",
+          "sub": "Con coníferas",
+          "alto": 230,
+          "t": 59.8,
+          "hasta": 62.6333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "pinar.pino",
+              "texto": "Pino de altura"
+            },
+            {
+              "en": "pinar.pinabete",
+              "texto": "Pinabete",
+              "hacia": "arriba-der"
+            }
+          ],
+          "cada_s": 1.0,
+          "t": 63.1667,
+          "hasta": 67.2667
+        },
+        {
+          "tipo": "foco",
+          "sobre": "pinar.cedro",
+          "radio_m": 10,
+          "t": 65.4667,
+          "hasta": 67.2667
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "corte-8",
+      "mundo": "corte",
+      "desde": 78.5333,
+      "hasta": 90.5,
+      "camara": [
+        {
+          "mira": "pisos.nuboso",
+          "azimut": 8,
+          "elevacion": 24,
+          "dist_m": 4600,
+          "fov": 60,
+          "t": 78.5333
+        },
+        {
+          "mira": "pisos.cafetal",
+          "azimut": 4,
+          "elevacion": 21,
+          "dist_m": 4900,
+          "fov": 60,
+          "t": 83.4667
+        },
+        {
+          "mira": "pisos.cafetal",
+          "azimut": 0,
+          "elevacion": 22,
+          "dist_m": 5000,
+          "fov": 60,
+          "t": 87.4333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "pisos",
+          "nombre": "termica",
+          "de": 0,
+          "a": 0.85,
+          "sfx": "riser",
+          "t": 78.9667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "pisos.cafetal",
+          "texto": "Del mar a la cumbre",
+          "t": 78.8333,
+          "hasta": 83.2667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    }
+  ]
+}

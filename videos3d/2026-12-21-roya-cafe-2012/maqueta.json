@@ -1,0 +1,2213 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "maiz",
+  "fps": 30,
+  "duracion_s": 94.0,
+  "protagonista": "hoja",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "LA ROYA DEL CAFÉ · 2012",
+        "texto": "7 de cada 10 hectáreas de café, con roya",
+        "hasta": 9.2
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "70 %",
+        "rotulo": "de la superficie de café con roya · nov. 2012",
+        "fuente": "MAGA y Anacafé",
+        "t": 0.7,
+        "hasta": 5.0
+      },
+      {
+        "valor": "4–5",
+        "rotulo": "meses soltando esporas, cada lesión",
+        "fuente": "MAGA, Anacafé y OIRSA",
+        "t": 37.6333,
+        "hasta": 40.8333
+      },
+      {
+        "valor": "1,600",
+        "rotulo": "esporas por mm² de hoja",
+        "fuente": "Anacafé",
+        "t": 40.8333,
+        "hasta": 44.2
+      },
+      {
+        "valor": "1,000–1,100",
+        "rotulo": "metros: arriba, la roya no era problema",
+        "t": 47.2667,
+        "hasta": 50.4667
+      },
+      {
+        "valor": "+0.9 °C",
+        "rotulo": "noches más tibias: la mínima diaria",
+        "t": 54.5,
+        "hasta": 58.0
+      },
+      {
+        "valor": "−1.2 °C",
+        "rotulo": "días más frescos: la máxima diaria",
+        "t": 58.0,
+        "hasta": 61.2
+      },
+      {
+        "valor": "400–1,400",
+        "rotulo": "metros: ataque casi igual",
+        "fuente": "Avelino et al., Food Security",
+        "t": 70.4667,
+        "hasta": 74.9
+      },
+      {
+        "valor": "700,000",
+        "rotulo": "quintales de café oro perdidos",
+        "t": 74.9,
+        "hasta": 78.0333
+      },
+      {
+        "valor": "100,000",
+        "rotulo": "empleos directos perdidos",
+        "t": 78.0333,
+        "hasta": 80.0333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "La",
+        "start": 0.0,
+        "end": 0.114
+      },
+      {
+        "text": "roya",
+        "start": 0.17,
+        "end": 0.396
+      },
+      {
+        "text": "llegó",
+        "start": 0.453,
+        "end": 0.735
+      },
+      {
+        "text": "al",
+        "start": 0.793,
+        "end": 0.905
+      },
+      {
+        "text": "setenta",
+        "start": 0.963,
+        "end": 1.358
+      },
+      {
+        "text": "por",
+        "start": 1.415,
+        "end": 1.585
+      },
+      {
+        "text": "ciento",
+        "start": 1.642,
+        "end": 1.981
+      },
+      {
+        "text": "del",
+        "start": 2.038,
+        "end": 2.207
+      },
+      {
+        "text": "café",
+        "start": 2.265,
+        "end": 2.491
+      },
+      {
+        "text": "de",
+        "start": 2.547,
+        "end": 2.661
+      },
+      {
+        "text": "Guatemala.",
+        "start": 2.717,
+        "end": 3.34
+      },
+      {
+        "text": "¿Y",
+        "start": 4.245,
+        "end": 4.301
+      },
+      {
+        "text": "cómo",
+        "start": 4.358,
+        "end": 4.584
+      },
+      {
+        "text": "llegó",
+        "start": 4.641,
+        "end": 4.923
+      },
+      {
+        "text": "un",
+        "start": 4.98,
+        "end": 5.093
+      },
+      {
+        "text": "hongo",
+        "start": 5.149,
+        "end": 5.432
+      },
+      {
+        "text": "a",
+        "start": 5.488,
+        "end": 5.545
+      },
+      {
+        "text": "fincas",
+        "start": 5.601,
+        "end": 5.941
+      },
+      {
+        "text": "donde",
+        "start": 5.997,
+        "end": 6.28
+      },
+      {
+        "text": "antes",
+        "start": 6.336,
+        "end": 6.619
+      },
+      {
+        "text": "hacía",
+        "start": 6.675,
+        "end": 6.958
+      },
+      {
+        "text": "frío?",
+        "start": 7.015,
+        "end": 7.354
+      },
+      {
+        "text": "Sus",
+        "start": 7.991,
+        "end": 8.152
+      },
+      {
+        "text": "esporas",
+        "start": 8.205,
+        "end": 8.582
+      },
+      {
+        "text": "vuelan.",
+        "start": 8.635,
+        "end": 9.065
+      },
+      {
+        "text": "Al",
+        "start": 9.312,
+        "end": 9.411
+      },
+      {
+        "text": "inicio",
+        "start": 9.461,
+        "end": 9.759
+      },
+      {
+        "text": "de",
+        "start": 9.808,
+        "end": 9.908
+      },
+      {
+        "text": "la",
+        "start": 9.957,
+        "end": 10.057
+      },
+      {
+        "text": "cosecha",
+        "start": 10.106,
+        "end": 10.455
+      },
+      {
+        "text": "de",
+        "start": 10.505,
+        "end": 10.604
+      },
+      {
+        "text": "dos",
+        "start": 10.654,
+        "end": 10.803
+      },
+      {
+        "text": "mil",
+        "start": 10.852,
+        "end": 11.001
+      },
+      {
+        "text": "doce,",
+        "start": 11.051,
+        "end": 11.349
+      },
+      {
+        "text": "el",
+        "start": 11.568,
+        "end": 11.67
+      },
+      {
+        "text": "viento",
+        "start": 11.721,
+        "end": 12.026
+      },
+      {
+        "text": "sopló",
+        "start": 12.077,
+        "end": 12.331
+      },
+      {
+        "text": "más",
+        "start": 12.382,
+        "end": 12.535
+      },
+      {
+        "text": "fuerte",
+        "start": 12.585,
+        "end": 12.89
+      },
+      {
+        "text": "que",
+        "start": 12.941,
+        "end": 13.094
+      },
+      {
+        "text": "de",
+        "start": 13.145,
+        "end": 13.246
+      },
+      {
+        "text": "costumbre",
+        "start": 13.297,
+        "end": 13.755
+      },
+      {
+        "text": "y",
+        "start": 13.805,
+        "end": 13.856
+      },
+      {
+        "text": "las",
+        "start": 13.906,
+        "end": 14.059
+      },
+      {
+        "text": "llevó",
+        "start": 14.11,
+        "end": 14.365
+      },
+      {
+        "text": "lejos.",
+        "start": 14.415,
+        "end": 14.771
+      },
+      {
+        "text": "Y",
+        "start": 15.285,
+        "end": 15.339
+      },
+      {
+        "text": "los",
+        "start": 15.393,
+        "end": 15.553
+      },
+      {
+        "text": "cortadores",
+        "start": 15.606,
+        "end": 16.14
+      },
+      {
+        "text": "las",
+        "start": 16.193,
+        "end": 16.354
+      },
+      {
+        "text": "pasaron",
+        "start": 16.406,
+        "end": 16.78
+      },
+      {
+        "text": "de",
+        "start": 16.834,
+        "end": 16.941
+      },
+      {
+        "text": "mata",
+        "start": 16.994,
+        "end": 17.207
+      },
+      {
+        "text": "en",
+        "start": 17.261,
+        "end": 17.367
+      },
+      {
+        "text": "mata.",
+        "start": 17.421,
+        "end": 17.741
+      },
+      {
+        "text": "Donde",
+        "start": 18.567,
+        "end": 18.845
+      },
+      {
+        "text": "caen,",
+        "start": 18.9,
+        "end": 19.234
+      },
+      {
+        "text": "todo",
+        "start": 19.289,
+        "end": 19.512
+      },
+      {
+        "text": "empieza",
+        "start": 19.568,
+        "end": 19.957
+      },
+      {
+        "text": "en",
+        "start": 20.013,
+        "end": 20.124
+      },
+      {
+        "text": "el",
+        "start": 20.179,
+        "end": 20.291
+      },
+      {
+        "text": "envés",
+        "start": 20.347,
+        "end": 20.625
+      },
+      {
+        "text": "de",
+        "start": 20.68,
+        "end": 20.791
+      },
+      {
+        "text": "una",
+        "start": 20.847,
+        "end": 21.014
+      },
+      {
+        "text": "hoja:",
+        "start": 21.069,
+        "end": 21.403
+      },
+      {
+        "text": "la",
+        "start": 21.886,
+        "end": 22.007
+      },
+      {
+        "text": "espora",
+        "start": 22.067,
+        "end": 22.429
+      },
+      {
+        "text": "necesita",
+        "start": 22.489,
+        "end": 22.971
+      },
+      {
+        "text": "agua",
+        "start": 23.031,
+        "end": 23.272
+      },
+      {
+        "text": "sobre",
+        "start": 23.333,
+        "end": 23.634
+      },
+      {
+        "text": "ella,",
+        "start": 23.695,
+        "end": 24.057
+      },
+      {
+        "text": "y",
+        "start": 24.275,
+        "end": 24.338
+      },
+      {
+        "text": "la",
+        "start": 24.399,
+        "end": 24.524
+      },
+      {
+        "text": "oscuridad",
+        "start": 24.586,
+        "end": 25.147
+      },
+      {
+        "text": "la",
+        "start": 25.209,
+        "end": 25.333
+      },
+      {
+        "text": "ayuda",
+        "start": 25.396,
+        "end": 25.707
+      },
+      {
+        "text": "a",
+        "start": 25.769,
+        "end": 25.831
+      },
+      {
+        "text": "germinar.",
+        "start": 25.893,
+        "end": 26.516
+      },
+      {
+        "text": "Entra",
+        "start": 27.342,
+        "end": 27.601
+      },
+      {
+        "text": "por",
+        "start": 27.652,
+        "end": 27.808
+      },
+      {
+        "text": "los",
+        "start": 27.86,
+        "end": 28.015
+      },
+      {
+        "text": "estomas,",
+        "start": 28.067,
+        "end": 28.532
+      },
+      {
+        "text": "unas",
+        "start": 28.913,
+        "end": 29.117
+      },
+      {
+        "text": "aberturas",
+        "start": 29.168,
+        "end": 29.625
+      },
+      {
+        "text": "naturales",
+        "start": 29.676,
+        "end": 30.133
+      },
+      {
+        "text": "del",
+        "start": 30.184,
+        "end": 30.337
+      },
+      {
+        "text": "envés.",
+        "start": 30.388,
+        "end": 30.743
+      },
+      {
+        "text": "Semanas",
+        "start": 31.212,
+        "end": 31.621
+      },
+      {
+        "text": "después",
+        "start": 31.679,
+        "end": 32.086
+      },
+      {
+        "text": "salen",
+        "start": 32.144,
+        "end": 32.436
+      },
+      {
+        "text": "manchitas",
+        "start": 32.494,
+        "end": 33.018
+      },
+      {
+        "text": "pálidas",
+        "start": 33.077,
+        "end": 33.484
+      },
+      {
+        "text": "que",
+        "start": 33.542,
+        "end": 33.717
+      },
+      {
+        "text": "crecen,",
+        "start": 33.775,
+        "end": 34.241
+      },
+      {
+        "text": "se",
+        "start": 34.3,
+        "end": 34.416
+      },
+      {
+        "text": "juntan",
+        "start": 34.474,
+        "end": 34.824
+      },
+      {
+        "text": "y",
+        "start": 34.882,
+        "end": 34.941
+      },
+      {
+        "text": "se",
+        "start": 34.999,
+        "end": 35.115
+      },
+      {
+        "text": "vuelven",
+        "start": 35.173,
+        "end": 35.581
+      },
+      {
+        "text": "polvo",
+        "start": 35.64,
+        "end": 35.931
+      },
+      {
+        "text": "naranja.",
+        "start": 35.989,
+        "end": 36.513
+      },
+      {
+        "text": "Cada",
+        "start": 37.154,
+        "end": 37.393
+      },
+      {
+        "text": "lesión",
+        "start": 37.452,
+        "end": 37.811
+      },
+      {
+        "text": "pasa",
+        "start": 37.871,
+        "end": 38.11
+      },
+      {
+        "text": "de",
+        "start": 38.169,
+        "end": 38.288
+      },
+      {
+        "text": "cuatro",
+        "start": 38.348,
+        "end": 38.706
+      },
+      {
+        "text": "a",
+        "start": 38.766,
+        "end": 38.825
+      },
+      {
+        "text": "cinco",
+        "start": 38.885,
+        "end": 39.183
+      },
+      {
+        "text": "meses",
+        "start": 39.243,
+        "end": 39.541
+      },
+      {
+        "text": "soltando",
+        "start": 39.601,
+        "end": 40.079
+      },
+      {
+        "text": "esporas:",
+        "start": 40.139,
+        "end": 40.676
+      },
+      {
+        "text": "mil",
+        "start": 41.094,
+        "end": 41.266
+      },
+      {
+        "text": "seiscientas",
+        "start": 41.323,
+        "end": 41.955
+      },
+      {
+        "text": "por",
+        "start": 42.012,
+        "end": 42.184
+      },
+      {
+        "text": "milímetro",
+        "start": 42.241,
+        "end": 42.759
+      },
+      {
+        "text": "cuadrado.",
+        "start": 42.816,
+        "end": 43.39
+      },
+      {
+        "text": "Antes",
+        "start": 44.2,
+        "end": 44.502
+      },
+      {
+        "text": "se",
+        "start": 44.562,
+        "end": 44.683
+      },
+      {
+        "text": "aceptaba",
+        "start": 44.743,
+        "end": 45.147
+      },
+      {
+        "text": "que",
+        "start": 45.208,
+        "end": 45.389
+      },
+      {
+        "text": "la",
+        "start": 45.449,
+        "end": 45.57
+      },
+      {
+        "text": "roya",
+        "start": 45.63,
+        "end": 45.872
+      },
+      {
+        "text": "no",
+        "start": 45.932,
+        "end": 46.053
+      },
+      {
+        "text": "era",
+        "start": 46.113,
+        "end": 46.294
+      },
+      {
+        "text": "problema",
+        "start": 46.354,
+        "end": 46.836
+      },
+      {
+        "text": "arriba",
+        "start": 46.897,
+        "end": 47.259
+      },
+      {
+        "text": "de",
+        "start": 47.319,
+        "end": 47.44
+      },
+      {
+        "text": "mil",
+        "start": 47.5,
+        "end": 47.681
+      },
+      {
+        "text": "o",
+        "start": 47.742,
+        "end": 47.802
+      },
+      {
+        "text": "mil",
+        "start": 47.862,
+        "end": 48.044
+      },
+      {
+        "text": "cien",
+        "start": 48.104,
+        "end": 48.345
+      },
+      {
+        "text": "metros:",
+        "start": 48.405,
+        "end": 48.888
+      },
+      {
+        "text": "allá",
+        "start": 49.398,
+        "end": 49.673
+      },
+      {
+        "text": "hacía",
+        "start": 49.742,
+        "end": 50.085
+      },
+      {
+        "text": "frío.",
+        "start": 50.154,
+        "end": 50.566
+      },
+      {
+        "text": "En",
+        "start": 51.361,
+        "end": 51.468
+      },
+      {
+        "text": "dos",
+        "start": 51.52,
+        "end": 51.68
+      },
+      {
+        "text": "mil",
+        "start": 51.733,
+        "end": 51.893
+      },
+      {
+        "text": "doce,",
+        "start": 51.946,
+        "end": 52.265
+      },
+      {
+        "text": "en",
+        "start": 52.318,
+        "end": 52.424
+      },
+      {
+        "text": "los",
+        "start": 52.478,
+        "end": 52.637
+      },
+      {
+        "text": "cafetales",
+        "start": 52.69,
+        "end": 53.169
+      },
+      {
+        "text": "del",
+        "start": 53.221,
+        "end": 53.381
+      },
+      {
+        "text": "país,",
+        "start": 53.434,
+        "end": 53.753
+      },
+      {
+        "text": "las",
+        "start": 53.806,
+        "end": 53.966
+      },
+      {
+        "text": "noches",
+        "start": 54.019,
+        "end": 54.338
+      },
+      {
+        "text": "fueron",
+        "start": 54.39,
+        "end": 54.709
+      },
+      {
+        "text": "nueve",
+        "start": 54.763,
+        "end": 55.029
+      },
+      {
+        "text": "décimas",
+        "start": 55.081,
+        "end": 55.454
+      },
+      {
+        "text": "de",
+        "start": 55.507,
+        "end": 55.613
+      },
+      {
+        "text": "grado",
+        "start": 55.666,
+        "end": 55.932
+      },
+      {
+        "text": "más",
+        "start": 55.985,
+        "end": 56.144
+      },
+      {
+        "text": "tibias,",
+        "start": 56.198,
+        "end": 56.623
+      },
+      {
+        "text": "y",
+        "start": 56.904,
+        "end": 56.966
+      },
+      {
+        "text": "los",
+        "start": 57.028,
+        "end": 57.212
+      },
+      {
+        "text": "días,",
+        "start": 57.274,
+        "end": 57.645
+      },
+      {
+        "text": "en",
+        "start": 57.707,
+        "end": 57.83
+      },
+      {
+        "text": "cambio,",
+        "start": 57.892,
+        "end": 58.178
+      },
+      {
+        "text": "un",
+        "start": 58.239,
+        "end": 58.363
+      },
+      {
+        "text": "grado",
+        "start": 58.425,
+        "end": 58.734
+      },
+      {
+        "text": "y",
+        "start": 58.796,
+        "end": 58.858
+      },
+      {
+        "text": "dos",
+        "start": 58.919,
+        "end": 59.105
+      },
+      {
+        "text": "décimas",
+        "start": 59.167,
+        "end": 59.599
+      },
+      {
+        "text": "más",
+        "start": 59.661,
+        "end": 59.847
+      },
+      {
+        "text": "frescos.",
+        "start": 59.909,
+        "end": 60.464
+      },
+      {
+        "text": "Para",
+        "start": 61.214,
+        "end": 61.421
+      },
+      {
+        "text": "los",
+        "start": 61.473,
+        "end": 61.629
+      },
+      {
+        "text": "investigadores,",
+        "start": 61.681,
+        "end": 62.511
+      },
+      {
+        "text": "esa",
+        "start": 62.563,
+        "end": 62.719
+      },
+      {
+        "text": "diferencia",
+        "start": 62.771,
+        "end": 63.29
+      },
+      {
+        "text": "más",
+        "start": 63.342,
+        "end": 63.498
+      },
+      {
+        "text": "corta",
+        "start": 63.55,
+        "end": 63.809
+      },
+      {
+        "text": "entre",
+        "start": 63.861,
+        "end": 64.121
+      },
+      {
+        "text": "el",
+        "start": 64.172,
+        "end": 64.276
+      },
+      {
+        "text": "día",
+        "start": 64.328,
+        "end": 64.484
+      },
+      {
+        "text": "y",
+        "start": 64.536,
+        "end": 64.588
+      },
+      {
+        "text": "la",
+        "start": 64.64,
+        "end": 64.743
+      },
+      {
+        "text": "noche",
+        "start": 64.795,
+        "end": 65.055
+      },
+      {
+        "text": "fue",
+        "start": 65.107,
+        "end": 65.262
+      },
+      {
+        "text": "lo",
+        "start": 65.314,
+        "end": 65.419
+      },
+      {
+        "text": "más",
+        "start": 65.471,
+        "end": 65.626
+      },
+      {
+        "text": "constante",
+        "start": 65.678,
+        "end": 66.145
+      },
+      {
+        "text": "de",
+        "start": 66.197,
+        "end": 66.301
+      },
+      {
+        "text": "las",
+        "start": 66.352,
+        "end": 66.509
+      },
+      {
+        "text": "epidemias",
+        "start": 66.561,
+        "end": 67.028
+      },
+      {
+        "text": "en",
+        "start": 67.08,
+        "end": 67.183
+      },
+      {
+        "text": "la",
+        "start": 67.235,
+        "end": 67.339
+      },
+      {
+        "text": "región.",
+        "start": 67.391,
+        "end": 67.806
+      },
+      {
+        "text": "Ese",
+        "start": 68.575,
+        "end": 68.767
+      },
+      {
+        "text": "año",
+        "start": 68.832,
+        "end": 69.025
+      },
+      {
+        "text": "la",
+        "start": 69.089,
+        "end": 69.218
+      },
+      {
+        "text": "roya",
+        "start": 69.283,
+        "end": 69.54
+      },
+      {
+        "text": "atacó",
+        "start": 69.605,
+        "end": 69.927
+      },
+      {
+        "text": "casi",
+        "start": 69.991,
+        "end": 70.249
+      },
+      {
+        "text": "igual",
+        "start": 70.314,
+        "end": 70.635
+      },
+      {
+        "text": "de",
+        "start": 70.7,
+        "end": 70.829
+      },
+      {
+        "text": "cuatrocientos",
+        "start": 70.893,
+        "end": 71.73
+      },
+      {
+        "text": "a",
+        "start": 71.795,
+        "end": 71.859
+      },
+      {
+        "text": "mil",
+        "start": 71.924,
+        "end": 72.117
+      },
+      {
+        "text": "cuatrocientos",
+        "start": 72.181,
+        "end": 73.018
+      },
+      {
+        "text": "metros,",
+        "start": 73.083,
+        "end": 73.598
+      },
+      {
+        "text": "y,",
+        "start": 73.663,
+        "end": 73.856
+      },
+      {
+        "text": "según",
+        "start": 73.92,
+        "end": 74.243
+      },
+      {
+        "text": "Anacafé,",
+        "start": 74.307,
+        "end": 74.886
+      },
+      {
+        "text": "se",
+        "start": 75.137,
+        "end": 75.255
+      },
+      {
+        "text": "perdieron",
+        "start": 75.315,
+        "end": 75.848
+      },
+      {
+        "text": "setecientos",
+        "start": 75.907,
+        "end": 76.558
+      },
+      {
+        "text": "mil",
+        "start": 76.618,
+        "end": 76.795
+      },
+      {
+        "text": "quintales",
+        "start": 76.855,
+        "end": 77.388
+      },
+      {
+        "text": "de",
+        "start": 77.447,
+        "end": 77.565
+      },
+      {
+        "text": "café",
+        "start": 77.625,
+        "end": 77.862
+      },
+      {
+        "text": "oro",
+        "start": 77.921,
+        "end": 78.099
+      },
+      {
+        "text": "y",
+        "start": 78.158,
+        "end": 78.217
+      },
+      {
+        "text": "cien",
+        "start": 78.276,
+        "end": 78.514
+      },
+      {
+        "text": "mil",
+        "start": 78.573,
+        "end": 78.75
+      },
+      {
+        "text": "empleos",
+        "start": 78.809,
+        "end": 79.225
+      },
+      {
+        "text": "directos.",
+        "start": 79.284,
+        "end": 79.875
+      },
+      {
+        "text": "No",
+        "start": 80.6,
+        "end": 80.71
+      },
+      {
+        "text": "fue",
+        "start": 80.765,
+        "end": 80.931
+      },
+      {
+        "text": "solo",
+        "start": 80.985,
+        "end": 81.206
+      },
+      {
+        "text": "el",
+        "start": 81.262,
+        "end": 81.372
+      },
+      {
+        "text": "clima:",
+        "start": 81.427,
+        "end": 81.813
+      },
+      {
+        "text": "variedades",
+        "start": 82.362,
+        "end": 82.955
+      },
+      {
+        "text": "sin",
+        "start": 83.014,
+        "end": 83.191
+      },
+      {
+        "text": "resistencia,",
+        "start": 83.25,
+        "end": 84.02
+      },
+      {
+        "text": "plantas",
+        "start": 84.079,
+        "end": 84.493
+      },
+      {
+        "text": "viejas",
+        "start": 84.553,
+        "end": 84.907
+      },
+      {
+        "text": "y",
+        "start": 84.966,
+        "end": 85.025
+      },
+      {
+        "text": "poco",
+        "start": 85.085,
+        "end": 85.322
+      },
+      {
+        "text": "abono",
+        "start": 85.381,
+        "end": 85.677
+      },
+      {
+        "text": "por",
+        "start": 85.736,
+        "end": 85.914
+      },
+      {
+        "text": "el",
+        "start": 85.973,
+        "end": 86.091
+      },
+      {
+        "text": "precio",
+        "start": 86.151,
+        "end": 86.505
+      },
+      {
+        "text": "bajo.",
+        "start": 86.565,
+        "end": 86.92
+      },
+      {
+        "text": "Ese",
+        "start": 87.521,
+        "end": 87.689
+      },
+      {
+        "text": "año,",
+        "start": 87.745,
+        "end": 88.026
+      },
+      {
+        "text": "la",
+        "start": 88.083,
+        "end": 88.195
+      },
+      {
+        "text": "altura",
+        "start": 88.251,
+        "end": 88.588
+      },
+      {
+        "text": "dejó",
+        "start": 88.645,
+        "end": 88.869
+      },
+      {
+        "text": "de",
+        "start": 88.925,
+        "end": 89.038
+      },
+      {
+        "text": "proteger",
+        "start": 89.094,
+        "end": 89.544
+      },
+      {
+        "text": "al",
+        "start": 89.6,
+        "end": 89.712
+      },
+      {
+        "text": "café",
+        "start": 89.768,
+        "end": 89.993
+      },
+      {
+        "text": "de",
+        "start": 90.049,
+        "end": 90.162
+      },
+      {
+        "text": "Guatemala.",
+        "start": 90.218,
+        "end": 90.835
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        18.5667,
+        60.8333
+      ]
+    },
+    "seguir": {
+      "t": 47.0,
+      "dur": 3.0
+    },
+    "pie": "Fuente: Avelino et al. (Food Security), MAGA, Anacafé y OIRSA · Esquema, no a escala",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 87.5333,
+      "frase": "Ese año, la altura dejó de proteger al café de Guatemala.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ],
+      "velo": 0.55
+    }
+  },
+  "fecha": "2026-12-20",
+  "oficio": 6,
+  "mundos": {
+    "hoja": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "noche",
+      "sonido": "amb-noche",
+      "piezas": [
+        {
+          "id": "hoja",
+          "tipo": "hojaroya",
+          "mojar": 1,
+          "germinar": 1,
+          "entrar": 1,
+          "esporular": 0,
+          "sana": true,
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "manchar": 0,
+          "secar": 0,
+          "manchas": 8,
+          "semilla": 1,
+          "rama": true,
+          "vecinas": 3,
+          "roya_vecina": 0.8,
+          "cerezas": true,
+          "esporas_aire": 0.5,
+          "hifas_grosor": 0.55,
+          "hifas_opacidad": 0.6
+        }
+      ],
+      "protagonista": "hoja",
+      "escena": {
+        "que_pasa": "una gota de agua queda sobre el envés de una hoja de cafeto; la espora de roya germina, entra por un estoma, salen manchas pálidas que crecen, se juntan y se vuelven polvo naranja de esporas",
+        "quien": "nadie",
+        "con_que": "la hoja, el agua, la espora, el estoma",
+        "se_mueve": "la gota que se asienta, el tubo de la espora que crece hacia el estoma, las manchas que se expanden y el polvo naranja que se suelta",
+        "sostiene": [
+          {
+            "que": "polvo amarillo-naranja de esporas en el envés",
+            "hecho": "visual-hoja-h01"
+          },
+          {
+            "que": "lesión vieja que se seca con esporulación en el margen",
+            "hecho": "visual-hoja-h03"
+          },
+          {
+            "que": "espora agrandada",
+            "hecho": "visual-hoja-h04"
+          },
+          {
+            "que": "la espora entra por el estoma y un filamento genérico dentro",
+            "hecho": "visual-hoja-h05"
+          },
+          {
+            "que": "agua libre sobre la hoja y la hoja a oscuras",
+            "hecho": "visual-hoja-h06"
+          },
+          {
+            "que": "la mancha tarda semanas en volverse polvo",
+            "hecho": "visual-hoja-h07"
+          },
+          {
+            "que": "hoja de cafeto elíptica, verde y áspera",
+            "hecho": "visual-hoja-h08"
+          },
+          {
+            "que": "manchas pálidas en el envés que crecen y se unen",
+            "hecho": "hongo-h02"
+          },
+          {
+            "que": "cada lesión suelta esporas 4 a 5 meses, 1,600 por mm²",
+            "hecho": "clima-h26"
+          },
+          {
+            "que": "la hoja vecina sin roya, de contraste",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "esquema agrandado de una hoja: no es a escala y no cuenta esporas; las esporas que se ven ilustran, el número va en la capa"
+      },
+      "notas": "Esquema agrandado, no a escala. De noche: la espora germina con agua libre y la oscuridad la favorece (hongo-h07). La hoja sana de al lado es solo contraste (sin variedad)."
+    },
+    "montana": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "plano",
+      "horizonte": "montanas",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "montana",
+          "tipo": "laderacafe",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "alto_m": 1650,
+          "sombra": 0.6,
+          "casas": 0,
+          "bandas": true,
+          "antes": 0,
+          "clima2012": 0,
+          "roya": 0,
+          "semilla": 1,
+          "perdida": 0
+        }
+      ],
+      "protagonista": "montana",
+      "escena": {
+        "que_pasa": "una montaña de café en corte con fincas de abajo arriba: antes la roya pegaba en lo bajo y arriba de 1000-1100 m hacía frío para ella; en 2012 las mínimas subieron, las máximas bajaron y el ataque fue casi igual de 400 a 1400 m",
+        "quien": "nadie",
+        "con_que": "cafetos en bandas por altitud, la escala de metros, dos bandas de temperatura (la de la noche y la del día)",
+        "se_mueve": "la banda de la noche sube y la del día baja hasta acercarse; los cafetos se manchan de naranja en todas las alturas de la franja",
+        "sostiene": [
+          {
+            "que": "ladera de café con árboles de sombra de copa abierta genérica",
+            "hecho": "visual-montana-h01"
+          },
+          {
+            "que": "franja cafetalera rotulada en 400, 1000-1100 y 1400",
+            "hecho": "visual-montana-h03"
+          },
+          {
+            "que": "bandas de noche y día con el mismo corrimiento en todas las alturas",
+            "hecho": "visual-montana-h04"
+          },
+          {
+            "que": "la ladera es genérica",
+            "hecho": "visual-montana-h07"
+          },
+          {
+            "que": "antes no era problema arriba de 1000-1100 msnm",
+            "hecho": "clima-h01"
+          },
+          {
+            "que": "mínimas +0.9 °C y máximas -1.2 °C en 2012",
+            "hecho": "clima-h04"
+          },
+          {
+            "que": "menos diferencia entre día y noche, lo más constante",
+            "hecho": "clima-h05"
+          },
+          {
+            "que": "ataque casi igual de 400 a 1400 msnm",
+            "hecho": "clima-h02"
+          }
+        ],
+        "ilustrativa": "montaña genérica en corte: no es una región real; las alturas son las de los hechos y van en la capa"
+      },
+      "notas": "Aviso «Esquema». No dibujar la roya «subiendo» hasta 1400 como techo: en 2012 aparece casi igual en toda la franja 400-1400 a la vez.",
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      },
+      "tamano_m": 5000
+    },
+    "cafetal": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "horizonte": "montanas",
+      "sonido": "amb-campo",
+      "piezas": [
+        {
+          "id": "cafetal",
+          "tipo": "cafetal",
+          "hileras": 8,
+          "pendiente_m": 22,
+          "maduras": 0.8,
+          "personas": 2,
+          "sombra": 0.4,
+          "personajes": true,
+          "puntos": [
+            [
+              -60,
+              -50
+            ],
+            [
+              60,
+              -50
+            ],
+            [
+              64,
+              50
+            ],
+            [
+              -56,
+              54
+            ]
+          ],
+          "rumbo": 90,
+          "semilla": 1,
+          "roya": 0,
+          "defoliar": 0
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente"
+        },
+        {
+          "id": "cortadora",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": [
+            -38,
+            30
+          ],
+          "rumbo": 200,
+          "pose": "cosechar",
+          "tamano": 1.6
+        },
+        {
+          "id": "cortador",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": [
+            -30,
+            36
+          ],
+          "rumbo": 160,
+          "pose": "cargar",
+          "tamano": 1.6
+        },
+        {
+          "id": "camion",
+          "tipo": "actor",
+          "objeto": "camionsacos",
+          "lugar": [
+            78,
+            -46
+          ],
+          "rumbo": 90
+        },
+        {
+          "id": "cosechador",
+          "tipo": "actor",
+          "objeto": "cosechador",
+          "lugar": [
+            -22,
+            24
+          ],
+          "rumbo": 180
+        },
+        {
+          "id": "sombra-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -44,
+            40
+          ],
+          "tamano": 1.6
+        },
+        {
+          "id": "mula",
+          "tipo": "actor",
+          "objeto": "mula",
+          "lugar": [
+            70,
+            -38
+          ],
+          "rumbo": 90
+        }
+      ],
+      "protagonista": "cafetal",
+      "escena": {
+        "que_pasa": "en la cosecha de 2012 la roya mancha las matas, el viento más fuerte que de costumbre lleva el polvo naranja entre las hileras y los cortadores lo pasan de mata en mata; al final los cortadores se van y las hojas enfermas caen",
+        "quien": "cortadores de café que cosechan con su costal",
+        "con_que": "cafetos con cereza, costales, árboles de sombra, viento, un camión de sacos",
+        "se_mueve": "los cortadores cosechan y pasan de una mata a otra, el polvo naranja sale con la ráfaga y con los cortadores, los cortadores se van por la vereda, las hojas caen",
+        "sostiene": [
+          {
+            "que": "cafetos bajos bajo árboles de sombra altos",
+            "hecho": "visual-cafetal-h01"
+          },
+          {
+            "que": "la cosecha de noviembre a marzo, en época seca",
+            "hecho": "visual-cafetal-h02"
+          },
+          {
+            "que": "corte manual, cereza por cereza",
+            "hecho": "visual-cafetal-h03"
+          },
+          {
+            "que": "costales con café en los surcos",
+            "hecho": "visual-cafetal-h04"
+          },
+          {
+            "que": "viento más fuerte al inicio de la cosecha de 2012",
+            "hecho": "clima-h09"
+          },
+          {
+            "que": "los cortadores esparcen la roya",
+            "hecho": "hongo-h06"
+          },
+          {
+            "que": "polvo amarillo-naranja en el envés",
+            "hecho": "visual-hoja-h01"
+          },
+          {
+            "que": "la hoja cae",
+            "hecho": "hongo-h13"
+          },
+          {
+            "que": "el camión de sacos, la mula, la pendiente y la densidad de sombra",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Abre el video (gancho) y lo cierra. La cosecha va sin lluvia (época seca): el viento y los cortadores llevan las esporas (clima-h09, hongo-h06); la lluvia como mecanismo no se dibuja aquí. La defoliación va al final, cuando los cortadores ya se fueron.",
+      "hora_razon": "el corte de café se hace con luz; la hora exacta es genérica"
+    }
+  },
+  "tramos": [
+    {
+      "id": "cafetal-1",
+      "mundo": "cafetal",
+      "desde": 0.0,
+      "hasta": 18.5667,
+      "camara": [
+        {
+          "mira": [
+            2.0,
+            2.0
+          ],
+          "dist_m": 45,
+          "azimut": -5,
+          "elevacion": 50,
+          "mira_lev_m": 1.5,
+          "fov": 50,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            2.0,
+            2.0
+          ],
+          "dist_m": 110,
+          "azimut": 10,
+          "elevacion": 40,
+          "mira_lev_m": 1.5,
+          "fov": 50,
+          "t": 3.3333
+        },
+        {
+          "mira": "cafetal.mata-1",
+          "azimut": 8,
+          "elevacion": 16,
+          "dist_m": 16,
+          "t": 9.0667
+        },
+        {
+          "para": true,
+          "mira": "cafetal.mata-1",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 22,
+          "t": 15.3
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "pieza": "cafetal"
+        },
+        {
+          "t": 0.0,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "cafetal",
+          "nombre": "roya",
+          "de": 0,
+          "a": 1,
+          "sfx": "pulso"
+        },
+        {
+          "dur": 4,
+          "tipo": "esporas",
+          "pieza": "cafetal",
+          "modo": "viento",
+          "intensidad": 0.8,
+          "lluvia": 0,
+          "semilla": 2,
+          "sfx": "whoosh",
+          "t": 8.0
+        },
+        {
+          "dur": 8.6,
+          "tipo": "esporas",
+          "pieza": "cafetal",
+          "modo": "cortadores",
+          "semilla": 4,
+          "t": 9.9667
+        },
+        {
+          "dur": 4.5,
+          "tipo": "esporas",
+          "pieza": "cafetal",
+          "modo": "viento",
+          "intensidad": 0.9,
+          "lluvia": 0,
+          "semilla": 3,
+          "sfx": "whoosh",
+          "t": 11.5667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cafetal.mata-1",
+          "texto": "Cosecha de café",
+          "sub": "Viento más fuerte de lo usual",
+          "t": 9.7,
+          "hasta": 16.5333
+        }
+      ]
+    },
+    {
+      "id": "hoja-2",
+      "mundo": "hoja",
+      "desde": 18.5667,
+      "hasta": 44.2,
+      "camara": [
+        {
+          "mira": "hoja.enves",
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_m": 25,
+          "t": 18.5667
+        },
+        {
+          "mira": "hoja.gota",
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_m": 10,
+          "t": 21.9
+        },
+        {
+          "mira": "hoja.estoma",
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_m": 6,
+          "t": 26.9333
+        },
+        {
+          "mira": "hoja.lesion",
+          "azimut": 0,
+          "elevacion": 55,
+          "dist_m": 14,
+          "t": 31.2
+        },
+        {
+          "mira": "hoja.enves",
+          "azimut": 0,
+          "elevacion": 52,
+          "dist_m": 25,
+          "t": 36.5
+        },
+        {
+          "mira": "hoja.lesion",
+          "azimut": 12,
+          "elevacion": 50,
+          "dist_m": 9,
+          "t": 43.4
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "hoja",
+          "nombre": "mojar",
+          "de": 0,
+          "a": 1,
+          "t": 23.0333
+        },
+        {
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "hoja",
+          "nombre": "germinar",
+          "de": 0,
+          "a": 1,
+          "t": 25.2
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "hoja",
+          "nombre": "entrar",
+          "de": 0,
+          "a": 1,
+          "t": 27.3333
+        },
+        {
+          "dur": 3.2,
+          "tipo": "fase",
+          "pieza": "hoja",
+          "nombre": "manchar",
+          "de": 0,
+          "a": 0.8,
+          "t": 32.1333
+        },
+        {
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "hoja",
+          "nombre": "esporular",
+          "de": 0,
+          "a": 0.8,
+          "t": 35.6333
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "hoja",
+          "nombre": "secar",
+          "de": 0,
+          "a": 0.5,
+          "t": 38.1667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "hoja.enves",
+          "texto": "El envés",
+          "sub": "Hoja de cafeto, agrandada",
+          "t": 19.9333,
+          "hasta": 23.3667
+        },
+        {
+          "lugar": "hoja.espora",
+          "texto": "Espora",
+          "sub": "Agrandada",
+          "alto": 1,
+          "t": 22.7667,
+          "hasta": 25.9667
+        },
+        {
+          "lugar": "hoja.estoma",
+          "texto": "Estoma",
+          "sub": "Abertura natural del envés",
+          "t": 27.6,
+          "hasta": 32.5
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "hoja.lesion",
+          "radio_m": 2.5,
+          "t": 36.9,
+          "hasta": 42.4
+        }
+      ],
+      "transicion": "oscuro"
+    },
+    {
+      "id": "montana-3",
+      "mundo": "montana",
+      "desde": 44.2,
+      "hasta": 80.6,
+      "camara": [
+        {
+          "mira": "montana.limite",
+          "azimut": 338,
+          "elevacion": 28,
+          "dist_m": 2200,
+          "t": 44.2
+        },
+        {
+          "mira": "montana.cumbre",
+          "azimut": 346,
+          "elevacion": 30,
+          "dist_m": 2000,
+          "t": 49.4
+        },
+        {
+          "mira": "montana.hueco",
+          "azimut": 338,
+          "elevacion": 32,
+          "dist_m": 1700,
+          "t": 50.9667
+        },
+        {
+          "mira": "montana.banda-dia",
+          "azimut": 328,
+          "elevacion": 32,
+          "dist_m": 1600,
+          "t": 56.9
+        },
+        {
+          "mira": "montana.hueco",
+          "azimut": 330,
+          "elevacion": 32,
+          "dist_m": 1600,
+          "t": 60.8333
+        },
+        {
+          "mira": "montana.hueco",
+          "azimut": 318,
+          "elevacion": 26,
+          "dist_m": 1600,
+          "t": 65.3
+        },
+        {
+          "mira": "montana.limite",
+          "azimut": 338,
+          "elevacion": 28,
+          "dist_m": 2100,
+          "t": 68.2
+        },
+        {
+          "mira": "montana.limite",
+          "azimut": 338,
+          "elevacion": 26,
+          "dist_m": 1300,
+          "t": 75.1333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "montana",
+          "nombre": "antes",
+          "de": 0,
+          "a": 1,
+          "t": 44.2
+        },
+        {
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "montana",
+          "nombre": "clima2012",
+          "de": 0,
+          "a": 0.6,
+          "t": 53.8
+        },
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "montana",
+          "nombre": "clima2012",
+          "de": 0.6,
+          "a": 1,
+          "t": 62.5667
+        },
+        {
+          "dur": 0.5,
+          "tipo": "fase",
+          "pieza": "montana",
+          "nombre": "roya",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal",
+          "t": 69.6
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "montana",
+          "nombre": "perdida",
+          "de": 0,
+          "a": 1,
+          "t": 75.1333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "montana.cumbre",
+          "texto": "Una montaña de café",
+          "sub": "Esquema",
+          "t": 44.2,
+          "hasta": 49.3
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "montana.limite"
+          ],
+          "radio_m": 120,
+          "t": 47.2667,
+          "hasta": 50.2667
+        },
+        {
+          "tipo": "partes",
+          "cada_s": 0.6,
+          "de": [
+            {
+              "en": "montana.cumbre",
+              "texto": "Arriba, frío",
+              "hacia": "arriba-izq"
+            }
+          ],
+          "t": 49.1333,
+          "hasta": 51.5333
+        },
+        {
+          "tipo": "flecha",
+          "de": "montana.banda-noche",
+          "a": "montana.hueco",
+          "texto": "Noches más tibias",
+          "t": 53.5667,
+          "hasta": 58.0333
+        },
+        {
+          "tipo": "flecha",
+          "de": "montana.banda-dia",
+          "a": "montana.hueco",
+          "texto": "Días más frescos",
+          "t": 56.6667,
+          "hasta": 60.1667
+        },
+        {
+          "tipo": "foco",
+          "sobre": "montana.hueco",
+          "radio_m": 260,
+          "t": 62.3,
+          "hasta": 67.8
+        },
+        {
+          "tipo": "partes",
+          "cada_s": 1.2,
+          "de": [
+            {
+              "en": "montana.banda-dia",
+              "texto": "Día",
+              "hacia": "arriba-der"
+            },
+            {
+              "en": "montana.banda-noche",
+              "texto": "Noche"
+            }
+          ],
+          "t": 62.3,
+          "hasta": 67.3
+        },
+        {
+          "tipo": "partes",
+          "cada_s": 0.8,
+          "de": [
+            {
+              "en": "montana.limite",
+              "texto": "Límite de antes",
+              "hacia": "der"
+            }
+          ],
+          "t": 68.8333,
+          "hasta": 77.8
+        }
+      ],
+      "transicion": "oscuro"
+    },
+    {
+      "id": "cafetal-4",
+      "mundo": "cafetal",
+      "desde": 80.6,
+      "hasta": 94.0,
+      "camara": [
+        {
+          "mira": [
+            -1.6,
+            -24.1
+          ],
+          "dist_m": 130,
+          "azimut": 0,
+          "elevacion": 40,
+          "mira_lev_m": 0.6,
+          "t": 80.6
+        },
+        {
+          "mira": [
+            -1.6,
+            -24.1
+          ],
+          "dist_m": 130,
+          "azimut": 0,
+          "elevacion": 40,
+          "mira_lev_m": 0.6,
+          "t": 87.5333
+        },
+        {
+          "mira": [
+            2.0,
+            2.0
+          ],
+          "dist_m": 45,
+          "azimut": -5,
+          "elevacion": 50,
+          "mira_lev_m": 1.5,
+          "fov": 50,
+          "t": 90.8333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 8,
+          "tipo": "fase",
+          "pieza": "cafetal",
+          "nombre": "salir",
+          "de": 0,
+          "a": 1,
+          "t": 80.6
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "cafetal",
+          "nombre": "roya",
+          "de": 0.6,
+          "a": 1,
+          "t": 80.6
+        },
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "cafetal",
+          "nombre": "defoliar",
+          "de": 0,
+          "a": 1,
+          "t": 87.5333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "cada_s": 1.2,
+          "de": [
+            {
+              "en": "cafetal.mata-1",
+              "texto": "Variedades sin resistencia",
+              "hacia": "izq"
+            },
+            {
+              "en": "cafetal.tronco-viejo",
+              "texto": "Plantas viejas",
+              "hacia": "arriba-der"
+            },
+            {
+              "en": "cafetal.suelo",
+              "texto": "Poco abono",
+              "hacia": "der"
+            }
+          ],
+          "largo_px": 140,
+          "t": 82.1,
+          "hasta": 89.0
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

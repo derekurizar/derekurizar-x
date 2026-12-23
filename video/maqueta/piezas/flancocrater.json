@@ -1,0 +1,161 @@
+{
+ "tipo": "flancocrater",
+ "clase": "pieza",
+ "cuando": "volcán dormido cuyo flanco revienta y deja un cráter abierto con pared de capas; luego brotan domos en fila y solo uno queda encendido",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "la cumbre (un lugar del mundo o [x, y] en metros en un esquema). El cono mide 3.2 km de radio × tamano: va mejor en la receta campo sin `ambiente` alrededor"
+  },
+  "rumbo_flanco": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 225,
+   "descripcion": "hacia dónde queda el flanco que revienta y se abre el cráter (grados; 0 = este, 90 = norte; suroeste = 225). De frente: mira «crater», azimut ≈ rumbo_flanco + 90, elevación 12–22°, dist 6000–9000; la pared de cerca: mira «pared», dist 2500–3500"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = cono de 1300 m sobre el suelo y 3.2 km de radio: una maqueta, no a escala; lleva «Esquema»)"
+  },
+  "ancho_crater_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    500,
+    2000
+   ],
+   "defecto": 1500,
+   "descripcion": "ancho del cráter de lado a lado (m × tamano); es forma, no una cifra en pantalla: la cifra va en la capa"
+  },
+  "reventar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "sin evento, cuánto ha reventado el flanco (0 = volcán entero; 1 = cráter abierto y la columna ya ida). Con un evento `fase` {nombre: \"reventar\"} manda la fase: la columna vertical sube en 0.04–0.5, el flanco se hunde en 0.08–0.45, el paraguas se abre y cae pómez, y la columna se va en 0.72–1. Sin lava ni bloques encendidos"
+  },
+  "brotar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "sin evento, cuántos domos han brotado (1 / domos cada uno: 0.25 con cuatro). Con un evento `fase` {nombre: \"brotar\"} manda la fase. brotar > 0 da el cráter por abierto"
+  },
+  "domos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 4,
+   "descripcion": "cuántos domos brotan, en fila de este a oeste: el primero en el centro del hueco y los siguientes hacia el oeste (sin nombres: la capa no rotula el orden)"
+  },
+  "activo": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 0,
+   "descripcion": "cuál domo queda encendido y con vida al terminar de brotar (1–4; 0 = el último). Los demás quedan grises y quietos"
+  },
+  "bosque": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "bosque genérico (sin especie) en la falda media y baja (0 = ralo; 1 ≈ 470 árboles). El que queda dentro del cráter se va cuando revienta"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    9999
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: cárcavas, vegetación, forma de los domos, calendario de bocanadas y rocas"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "fases": [
+  "reventar",
+  "brotar"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": [
+   -300,
+   -300
+  ],
+  "azimut": 315,
+  "elevacion": 16,
+  "dist": 5000
+ },
+ "ejemplo": {
+  "id": "santamaria",
+  "tipo": "flancocrater",
+  "lugar": [
+   700,
+   700
+  ],
+  "rumbo_flanco": 225,
+  "tamano": 1,
+  "ancho_crater_m": 1500,
+  "reventar": 1,
+  "brotar": 1,
+  "domos": 4,
+  "activo": 0,
+  "bosque": 0.7,
+  "semilla": 2
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "un cono grande de punta aguda (forma genérica: no la del volcán real), con costillas y diez cárcavas radiales: roca y arena arriba, zacate y abajo bosque genérico",
+  "el flanco que revienta: una columna VERTICAL de ceniza y pómez clara que sube, se abre en paraguas que oscurece el cielo cercano y suelta pómez (fase reventar; sin lava ni bloques encendidos)",
+  "el cráter abierto pendiente abajo, con su pared empinada de capas alternadas, piso de escombro y un abanico de pómez clara saliendo por la boca",
+  "hasta cuatro domos grises que brotan uno tras otro en fila de este a oeste (fase brotar), con espinas y lajas en la cumbre y bloques al pie",
+  "el domo activo: bocanadas regulares de gas y ceniza oscura, un hilo de gas y rocas que caen por su frente pendiente abajo; de noche, grietas y frente incandescentes con su resplandor",
+  "un anillo de lomas bajas al fondo",
+  "lugares que se nombran: cumbre, flanco, crater, pared y domo-1…domo-N",
+  "nadie: sin personas, casas, vehículos ni máquinas"
+ ],
+ "animado": "la fase reventar sube la columna vertical de ceniza y pómez, abre su paraguas, hace caer pómez y hunde el flanco hasta dejar el cráter; la fase brotar hace crecer los domos uno tras otro. Con un domo activo: bocanadas de gas y ceniza oscura cada ≈ 30 s a ritmo irregular (ilustrativo, no el real), un hilo de gas y rocas que ruedan por su frente, todo función de t. De noche brillan el domo que crece o el activo y las rocas que caen; los demás domos quedan apagados",
+ "gente": false,
+ "distancia_m": [
+  2000,
+  10000
+ ],
+ "caja_m": [
+  9600,
+  9600,
+  4200
+ ]
+}

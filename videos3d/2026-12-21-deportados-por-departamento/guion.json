@@ -1,0 +1,1982 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "¿Por qué tantos retornados de Guatemala viven en el occidente?",
+      "titular": {
+        "kicker": "EL MAPA DE · 8",
+        "texto": "¿Por qué tantos retornados viven en el occidente?",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "azimut": 0,
+          "elevacion": 86,
+          "dist_km": 1050
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.55,
+            15.2
+          ],
+          "azimut": 8,
+          "elevacion": 58,
+          "dist_km": 420
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "unidades": [
+            "gt13",
+            "gt12",
+            "gt09"
+          ],
+          "orden": "juntos",
+          "sfx": "whoosh"
+        },
+        {
+          "t": 1.0,
+          "dur": 1.6,
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "unidades": [
+            "gt13",
+            "gt12",
+            "gt09"
+          ],
+          "km": 8
+        }
+      ],
+      "hechos": [
+        "rz-h01"
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "En todo el país fueron 362.6 por cada cien mil. En uno solo del occidente, 838.3.",
+      "camara": [
+        {
+          "dice": "362.6",
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 80,
+          "para": true
+        },
+        {
+          "dice": "En uno solo",
+          "al": "fin",
+          "mira": [
+            -91.5,
+            15.3
+          ],
+          "dist_km": 520,
+          "azimut": 6,
+          "elevacion": 66
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dice": "En todo el país",
+          "dur": 1.0
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "En uno solo",
+          "dur": 1.0,
+          "unidades": [
+            "gt13"
+          ],
+          "sfx": "tic"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "dice": "En uno solo",
+          "sobre": [
+            "mapa.gt13"
+          ],
+          "radio_m": 40000,
+          "periodo_s": 1.4,
+          "anillos": 2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "362.6",
+          "valor": "362.6",
+          "rotulo": "retornados por cada cien mil · todo el país",
+          "cifra": "tasa-c23",
+          "fuente": "IGM e INE · enero a noviembre de 2026",
+          "hasta_dice": "838.3"
+        },
+        {
+          "dice": "838.3",
+          "valor": "838.3",
+          "rotulo": "retornados por cada cien mil · un departamento",
+          "cifra": "tasa-c13",
+          "fuente": "IGM e INE · enero a noviembre de 2026",
+          "dura": 3.6
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "mapa",
+      "texto": "De enero a noviembre de 2026 volvieron 66,396 desde Estados Unidos y México.",
+      "hechos": [
+        "ret-h01"
+      ],
+      "camara": [
+        {
+          "dice": "De enero a noviembre",
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1050,
+          "azimut": 0,
+          "elevacion": 84
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.25,
+            15.2
+          ],
+          "dist_km": 980,
+          "azimut": -4,
+          "elevacion": 80
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "pintar",
+          "dice": "volvieron",
+          "dur": 2.4,
+          "orden": "juntos"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "neutro",
+          "dice": "Estados Unidos y México",
+          "dur": 1.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "66,396",
+          "valor": "66,396",
+          "rotulo": "personas retornadas · todo el país",
+          "cifra": "ret-c23",
+          "fuente": "IGM e INE · enero a noviembre de 2026"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Uno por uno, de menos a más: Sacatepéquez, con 65.9. El departamento de Guatemala, con 98.6, y Escuintla, con {218:m}.",
+      "camara": [
+        {
+          "dice": "Sacatepéquez",
+          "mira": [
+            -90.75,
+            14.5
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 70,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.75,
+            14.45
+          ],
+          "dist_km": 600,
+          "azimut": 4,
+          "elevacion": 70
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Sacatepéquez",
+          "dur": 0.8,
+          "unidades": [
+            "gt03"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "El departamento de Guatemala",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Escuintla",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Sacatepéquez",
+          "lugar": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "hasta_dice": "El departamento de Guatemala",
+          "alto": 40
+        },
+        {
+          "dice": "El departamento de Guatemala",
+          "lugar": "mapa.gt01",
+          "texto": "Guatemala",
+          "hasta_dice": "Escuintla",
+          "alto": 190
+        },
+        {
+          "dice": "Escuintla",
+          "lugar": "mapa.gt05",
+          "texto": "Escuintla",
+          "alto": 40
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "65.9",
+          "valor": "65.9",
+          "rotulo": "Sacatepéquez",
+          "cifra": "tasa-c03",
+          "fuente": "IGM e INE · enero a noviembre de 2026",
+          "hasta_dice": "98.6"
+        },
+        {
+          "dice": "98.6",
+          "valor": "98.6",
+          "rotulo": "Guatemala",
+          "cifra": "tasa-c01",
+          "fuente": "IGM e INE · enero a noviembre de 2026",
+          "hasta_dice": "{218:m}"
+        },
+        {
+          "dice": "{218:m}",
+          "valor": "218",
+          "rotulo": "Escuintla",
+          "cifra": "tasa-c05",
+          "fuente": "IGM e INE · enero a noviembre de 2026"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "mapa",
+      "texto": "Les siguen Alta Verapaz, Zacapa e Izabal. Luego, Chimaltenango y Santa Rosa.",
+      "camara": [
+        {
+          "dice": "Alta Verapaz",
+          "mira": [
+            -90.1,
+            15.0
+          ],
+          "dist_km": 820,
+          "azimut": 0,
+          "elevacion": 76,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.25,
+            15.1
+          ],
+          "dist_km": 900,
+          "azimut": 2,
+          "elevacion": 78
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Alta Verapaz",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Zacapa",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Izabal",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Chimaltenango",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Santa Rosa",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06"
+          ]
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "dice": "Alta Verapaz",
+          "sigue": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "sub": "226.3"
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "Izabal",
+          "sigue": "mapa.gt18",
+          "texto": "Izabal",
+          "sub": "251.1"
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "Santa Rosa",
+          "sigue": "mapa.gt06",
+          "texto": "Santa Rosa",
+          "sub": "256.2",
+          "dura": 1.9
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Zacapa",
+          "lugar": "mapa.gt19",
+          "texto": "Zacapa",
+          "sub": "237.9",
+          "alto": 40,
+          "dura": 1.8
+        },
+        {
+          "dice": "Chimaltenango",
+          "lugar": "mapa.gt04",
+          "texto": "Chimaltenango",
+          "sub": "252.8",
+          "alto": 40,
+          "dura": 1.8
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "texto": "En 2005, la OIM ya ponía a Sacatepéquez, Chimaltenango y Alta Verapaz entre los que menos migraban.",
+      "hechos": [
+        "rz-h10"
+      ],
+      "camara": [
+        {
+          "dice": "Sacatepéquez",
+          "mira": [
+            -90.5,
+            15.0
+          ],
+          "dist_km": 640,
+          "azimut": 0,
+          "elevacion": 72,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.35,
+            15.2
+          ],
+          "dist_km": 900,
+          "azimut": -2,
+          "elevacion": 78
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "En 2005",
+          "dur": 1.0,
+          "unidades": [
+            "gt03",
+            "gt04",
+            "gt16"
+          ],
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Sacatepéquez",
+          "lugar": "mapa.gt03",
+          "texto": "Sacatepéquez",
+          "alto": 230
+        },
+        {
+          "dice": "Chimaltenango",
+          "lugar": "mapa.gt04",
+          "texto": "Chimaltenango",
+          "alto": 80
+        },
+        {
+          "dice": "Alta Verapaz",
+          "lugar": "mapa.gt16",
+          "texto": "Alta Verapaz",
+          "alto": 200
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 5,
+      "mundo": "mapa",
+      "texto": "En medio, seis más. Arriba quedan ocho, desde Jalapa. Le siguen Chiquimula y Baja Verapaz; después, Quetzaltenango y Petén.",
+      "camara": [
+        {
+          "dice": "seis más",
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 80,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.5,
+            15.7
+          ],
+          "dist_km": 960,
+          "azimut": -4,
+          "elevacion": 78
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "En medio",
+          "dur": 0.6,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "seis más",
+          "dur": 1.6,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11"
+          ],
+          "orden": "peor-al-final"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Desde Jalapa",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21"
+          ],
+          "sfx": "tic"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Chiquimula",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Baja Verapaz",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20",
+            "gt15"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Quetzaltenango",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20",
+            "gt15",
+            "gt09"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Petén",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20",
+            "gt15",
+            "gt09",
+            "gt17"
+          ]
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "dice": "desde Jalapa",
+          "hasta_dice": "Le siguen",
+          "sobre": [
+            "mapa.gt21"
+          ],
+          "radio_m": 30000,
+          "periodo_s": 1.4,
+          "anillos": 2
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "Baja Verapaz",
+          "sigue": "mapa.gt15",
+          "texto": "Baja Verapaz",
+          "sub": "462.2"
+        },
+        {
+          "tipo": "etiqueta",
+          "dice": "Petén",
+          "sigue": "mapa.gt17",
+          "texto": "Petén",
+          "sub": "525.5",
+          "dura": 1.8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Desde Jalapa",
+          "lugar": "mapa.gt21",
+          "texto": "Jalapa",
+          "sub": "381.2",
+          "alto": 40,
+          "dura": 1.8
+        },
+        {
+          "dice": "Chiquimula",
+          "lugar": "mapa.gt20",
+          "texto": "Chiquimula",
+          "sub": "416.3",
+          "alto": 190,
+          "dura": 1.8
+        },
+        {
+          "dice": "Quetzaltenango",
+          "lugar": "mapa.gt09",
+          "texto": "Quetzaltenango",
+          "sub": "482.1",
+          "alto": 40,
+          "dura": 1.8
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "mapa",
+      "texto": "Quiché llega a 596.5. San Marcos, a 737.3. Y Huehuetenango, a 838.3.",
+      "camara": [
+        {
+          "dice": "596.5",
+          "mira": [
+            -91.2,
+            15.3
+          ],
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 72,
+          "para": true
+        },
+        {
+          "dice": "Y Huehuetenango",
+          "al": "fin",
+          "mira": [
+            -91.5,
+            15.2
+          ],
+          "dist_km": 435,
+          "azimut": 10,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Quiché",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20",
+            "gt15",
+            "gt09",
+            "gt17",
+            "gt14"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "San Marcos",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20",
+            "gt15",
+            "gt09",
+            "gt17",
+            "gt14",
+            "gt12"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "Y Huehuetenango",
+          "dur": 0.8,
+          "unidades": [
+            "gt03",
+            "gt01",
+            "gt05",
+            "gt16",
+            "gt19",
+            "gt18",
+            "gt04",
+            "gt06",
+            "gt02",
+            "gt07",
+            "gt22",
+            "gt10",
+            "gt08",
+            "gt11",
+            "gt21",
+            "gt20",
+            "gt15",
+            "gt09",
+            "gt17",
+            "gt14",
+            "gt12",
+            "gt13"
+          ]
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "838.3",
+          "dur": 1.4,
+          "peores": 1,
+          "km": 10,
+          "sfx": "grave"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Quiché",
+          "lugar": "mapa.gt14",
+          "texto": "Quiché",
+          "hasta_dice": "San Marcos",
+          "alto": 40
+        },
+        {
+          "dice": "San Marcos",
+          "lugar": "mapa.gt12",
+          "texto": "San Marcos",
+          "hasta_dice": "Y Huehuetenango",
+          "alto": 40
+        },
+        {
+          "dice": "Y Huehuetenango",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 120
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "596.5",
+          "valor": "596.5",
+          "rotulo": "Quiché",
+          "cifra": "tasa-c14",
+          "fuente": "IGM e INE · enero a noviembre de 2026",
+          "hasta_dice": "737.3"
+        },
+        {
+          "dice": "737.3",
+          "valor": "737.3",
+          "rotulo": "San Marcos",
+          "cifra": "tasa-c12",
+          "fuente": "IGM e INE · enero a noviembre de 2026",
+          "hasta_dice": "838.3"
+        },
+        {
+          "dice": "838.3",
+          "valor": "838.3",
+          "rotulo": "Huehuetenango",
+          "cifra": "tasa-c13",
+          "fuente": "IGM e INE · enero a noviembre de 2026"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "mapa",
+      "texto": "Porque, según el PNUD, el occidente, con Huehuetenango, San Marcos y Quetzaltenango, concentra históricamente los niveles más altos de migración.",
+      "hechos": [
+        "rz-h01"
+      ],
+      "camara": [
+        {
+          "dice": "el occidente",
+          "mira": [
+            -91.6,
+            15.0
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 62,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.6,
+            15.0
+          ],
+          "dist_km": 460,
+          "azimut": -6,
+          "elevacion": 64
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "bajar",
+          "dice": "Porque",
+          "dur": 0.8
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "el occidente",
+          "dur": 1.0,
+          "unidades": [
+            "gt13",
+            "gt12",
+            "gt09"
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "concentra",
+          "dur": 1.2,
+          "unidades": [
+            "gt13",
+            "gt12",
+            "gt09"
+          ],
+          "km": 8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "con Huehuetenango",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 120
+        },
+        {
+          "dice": "San Marcos",
+          "lugar": "mapa.gt12",
+          "texto": "San Marcos",
+          "alto": 40
+        },
+        {
+          "dice": "Quetzaltenango",
+          "lugar": "mapa.gt09",
+          "texto": "Quetzaltenango",
+          "alto": 40
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 7,
+      "mundo": "aldea",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "En los municipios que más migran, la gente vive sobre todo en el campo, con menos desarrollo humano.",
+      "hechos": [
+        "rz-h05"
+      ],
+      "camara": [
+        {
+          "mira": "ladera.parcela",
+          "dist_m": 130,
+          "azimut": -10,
+          "elevacion": 34
+        },
+        {
+          "dice": "la gente vive",
+          "mira": "ladera.parcela",
+          "dist_m": 50,
+          "azimut": 0,
+          "elevacion": 32,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": "ladera.patio",
+          "dist_m": 106,
+          "azimut": 12,
+          "elevacion": 30
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ladera.parcela",
+          "texto": "Esquema · una aldea de ladera",
+          "hasta_dice": "la gente vive",
+          "alto": 30
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 7,
+      "mundo": "aldea",
+      "texto": "El analista Fernando Castro atribuye que tantos se vayan a la falta de empleo formal y a la pobreza crónica.",
+      "hechos": [
+        "rz-h06"
+      ],
+      "camara": [
+        {
+          "dice": "atribuye",
+          "mira": {
+            "actor": "campesina"
+          },
+          "dist_m": 40,
+          "azimut": -20,
+          "elevacion": 16,
+          "mira_lev_m": 1.2
+        },
+        {
+          "al": "fin",
+          "mira": {
+            "actor": "campesina"
+          },
+          "dist_m": 40,
+          "azimut": 24,
+          "elevacion": 22,
+          "mira_lev_m": 1.2
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mover",
+          "actor": "campesina",
+          "a": "ladera.vereda",
+          "dice": "atribuye",
+          "dur": 6.5
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "dice": "la falta de empleo",
+          "sobre": {
+            "actor": "campesina"
+          },
+          "radio_m": 7,
+          "fuerza": 0.45
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 8,
+      "mundo": "mapa",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "En Huehuetenango viven 12,858 retornados. A ningún otro departamento regresan tantos vecinos deportados.",
+      "final": "A ningún otro departamento regresan tantos vecinos deportados.",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 82
+        },
+        {
+          "al": "fin",
+          "mira": "mapa.gt13",
+          "dist_km": 560,
+          "azimut": 6,
+          "elevacion": 68
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "encender",
+          "dice": "En Huehuetenango",
+          "dur": 1.0,
+          "unidades": [
+            "gt13"
+          ],
+          "sfx": "grave"
+        },
+        {
+          "tipo": "mapear",
+          "pieza": "mapa",
+          "accion": "levantar",
+          "dice": "A ningún otro departamento",
+          "dur": 1.2,
+          "unidades": [
+            "gt13"
+          ],
+          "km": 10
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Huehuetenango",
+          "lugar": "mapa.gt13",
+          "texto": "Huehuetenango",
+          "alto": 40
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "12,858",
+          "valor": "12,858",
+          "rotulo": "retornados que viven en Huehuetenango",
+          "cifra": "ret-c01",
+          "fuente": "IGM e INE · enero a noviembre de 2026",
+          "dura": 2.4
+        }
+      ],
+      "velo_dice": "A ningún otro departamento",
+      "velo": 0.4,
+      "consecuencia": {
+        "mecanismo": "quien",
+        "quien": "vecinos",
+        "verbo": "regresan"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual es encender: el país a oscuras y cada departamento que se prende cuando la voz lo nombra, con el acento solo en lo encendido; `noche` es el único que hace del apagado el fondo. El segundo mejor, `voxel` (lo que se cuenta), mide cantidad pero rompe la forma de los departamentos que el espectador tiene que reconocer; `color` (el mapa de día) no deja que lo encendido gane. La aldea va en `dia`: es una escena de cerca de hoy, gente trabajando sus parcelas a pleno sol; `contorno` diría un tiempo que ya no existe.",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "voxel",
+      "color"
+    ],
+    "propuesta_por_mundo": {
+      "mapa": "noche",
+      "aldea": "dia"
+    }
+  },
+  "idea_visual": "El país a oscuras y los 22 departamentos que se encienden uno por uno, de menos a más retornados por cada cien mil, hasta que el occidente se levanta; en medio, una aldea de ladera de las que más migran.",
+  "protagonista": "mapa",
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 2.5,
+      "estilo": "noche",
+      "protagonista": "mapa",
+      "mapa_razon": "Lo contado es el territorio: un dato por cada uno de los 22 departamentos, que se encienden uno por uno de menos a más; solo desde arriba se ve que lo más alto se junta en el occidente.",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "mapa",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "pintado",
+          "valores": {
+            "gt01": 98.6,
+            "gt02": 264.9,
+            "gt03": 65.9,
+            "gt04": 252.8,
+            "gt05": 218.0,
+            "gt06": 256.2,
+            "gt07": 283.9,
+            "gt08": 358.9,
+            "gt09": 482.1,
+            "gt10": 333.9,
+            "gt11": 367.8,
+            "gt12": 737.3,
+            "gt13": 838.3,
+            "gt14": 596.5,
+            "gt15": 462.2,
+            "gt16": 226.3,
+            "gt17": 525.5,
+            "gt18": 251.1,
+            "gt19": 237.9,
+            "gt20": 416.3,
+            "gt21": 381.2,
+            "gt22": 316.3
+          }
+        }
+      ],
+      "notas": "Pie: IGM (retornados) e INE (población) · límites: geoBoundaries. Arriba 8: gt13, gt12, gt14, gt17, gt09, gt15, gt20, gt21; abajo 8: gt03, gt01, gt05, gt16, gt19, gt18, gt04, gt06. Gancho sin pintar: el occidente se levanta a color sobre el país en gris (la hoja del g3 mostraba manchas del relleno en el cuadro 0).",
+      "sonido": "ninguno"
+    },
+    "aldea": {
+      "escala": "esquema",
+      "receta": "campo",
+      "hora": "dia",
+      "estilo": "dia",
+      "sonido": "amb-campo",
+      "protagonista": "ladera",
+      "piezas": [
+        {
+          "id": "ladera",
+          "tipo": "laderaaldea",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "casas": 30,
+          "parcelas": 26,
+          "hortalizas": 0.35,
+          "pinos": 0.6,
+          "ovejas": 14,
+          "pastor": true,
+          "personas": 10,
+          "personajes": true,
+          "perros": 3,
+          "gallinas": 20,
+          "pendiente": 0.9,
+          "semilla": 7,
+          "personas_patio": 4,
+          "terrazas": 0.9,
+          "personas_parcela": 4,
+          "vereda_vestida": 1
+        },
+        {
+          "id": "campesina",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "pose": "cargar",
+          "tamano": 1.8,
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%",
+              "vel_kmh": 0
+            }
+          ],
+          "camino": "ladera.bajada"
+        },
+        {
+          "id": "campesino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "ladera.parcela",
+          "rumbo": 160,
+          "pose": "rastrillar",
+          "tamano": 1.5
+        },
+        {
+          "id": "nino",
+          "tipo": "actor",
+          "objeto": "nino",
+          "junto_a": "campesina",
+          "lado_m": -1.2,
+          "rumbo": 200,
+          "pose": "de_pie",
+          "tamano": 1.6
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "junto_a": "campesina",
+          "lado_m": 2.5,
+          "rumbo": 90,
+          "pose": "trotar",
+          "tamano": 1.6
+        },
+        {
+          "id": "abuela",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "lugar": "ladera.patio",
+          "lado_m": 3.5,
+          "rumbo": 220,
+          "pose": "sentado",
+          "tamano": 1.5
+        },
+        {
+          "id": "cerdo",
+          "tipo": "actor",
+          "objeto": "cerdo",
+          "lugar": "ladera.patio",
+          "lado_m": -4.5,
+          "rumbo": 120,
+          "pose": "comer",
+          "tamano": 1.3
+        }
+      ],
+      "escena": {
+        "que_pasa": "una aldea dispersa de ladera trabaja su día: la gente cosecha y rastrilla sus parcelas de milpa, carga costales hacia la casa y el rebaño pasta con su pastor",
+        "quien": "campesinos y campesinas de la aldea, una abuela, un niño y un pastor",
+        "con_que": "parcelas de milpa y hortalizas, costales, rastrillo, ovejas, perros, gallinas, casas, cercos de varas y linderos de piedra",
+        "se_mueve": "la gente cosecha y rastrilla en las parcelas, una campesina baja con su costal por la vereda entre las parcelas cercadas, el rebaño avanza con su pastor y el perro; la abuela descansa sentada en el patio y un cerdo come junto a la casa",
+        "sostiene": [
+          {
+            "que": "una aldea rural en ladera",
+            "hecho": "visual-aldea-h01"
+          },
+          {
+            "que": "parcelas de milpa en ladera",
+            "hecho": "visual-aldea-h02"
+          },
+          {
+            "que": "milpa en la parte alta",
+            "hecho": "visual-aldea-h03"
+          },
+          {
+            "que": "rebaño de ovejas",
+            "hecho": "visual-aldea-h04"
+          },
+          {
+            "que": "pastor a pie",
+            "hecho": "visual-aldea-h05"
+          },
+          {
+            "que": "casas, perros, gallinas, un cerdo de patio y la abuela, sin material ni traje afirmado; cercos de varas y linderos de piedra genéricos",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: aldea genérica sin nombre ni traje; sin retornado dibujado (no_afirmar). Cámara 14–160 m.",
+      "horizonte": "montanas"
+    }
+  },
+  "pie": "Fuente: IGM (retornados) e INE (población proyectada) · Límites: geoBoundaries · Relieve: Mapzen · Lugares: © OpenStreetMap",
+  "gancho": {
+    "id": "g3",
+    "familia": "caida",
+    "elegido_por": "usuario",
+    "respuesta": {
+      "dato": "rz-h01",
+      "texto": "Porque, según el PNUD, el occidente (Huehuetenango, San Marcos y Quetzaltenango) concentra históricamente los niveles más altos de migración.",
+      "pista_en": 2,
+      "pago_en": 9
+    },
+    "pista_en": 2,
+    "pago_en": 10
+  },
+  "narracion": "¿Por qué tantos retornados de Guatemala viven en el occidente? En todo el país fueron 362.6 por cada cien mil. En uno solo del occidente, 838.3. De enero a noviembre de 2026 volvieron 66,396 desde Estados Unidos y México. Uno por uno, de menos a más: Sacatepéquez, con 65.9. El departamento de Guatemala, con 98.6, y Escuintla, con {218:m}. Les siguen Alta Verapaz, Zacapa e Izabal. Luego, Chimaltenango y Santa Rosa. En 2005, la OIM ya ponía a Sacatepéquez, Chimaltenango y Alta Verapaz entre los que menos migraban. En medio, seis más. Arriba quedan ocho, desde Jalapa. Le siguen Chiquimula y Baja Verapaz; después, Quetzaltenango y Petén. Quiché llega a 596.5. San Marcos, a 737.3. Y Huehuetenango, a 838.3. Porque, según el PNUD, el occidente, con Huehuetenango, San Marcos y Quetzaltenango, concentra históricamente los niveles más altos de migración. En los municipios que más migran, la gente vive sobre todo en el campo, con menos desarrollo humano. El analista Fernando Castro atribuye que tantos se vayan a la falta de empleo formal y a la pobreza crónica. En Huehuetenango viven 12,858 retornados. A ningún otro departamento regresan tantos vecinos deportados.",
+  "segundo_golpe_alt": "Si el país entero está en 362.6 por cada cien mil, ¿dónde se llega a 838.3?",
+  "portada_t": "evento",
+  "no_afirmar": [
+    "Que alguien de la aldea sea un retornado o que llegue así a su comunidad",
+    "Traje o tejido regional, o un municipio concreto: aldea genérica sin nombre ni traje",
+    "Materiales de las casas (adobe, teja, lámina) como rasgo verificado",
+    "Que toda la gente de la escena viva de la milpa o del rebaño",
+    "Ovejas como rasgo de todos los departamentos con muchos retornados",
+    "Hora o estación concretas (siembra o cosecha)",
+    "Que la escena muestre el retorno o el trayecto desde Estados Unidos o México",
+    "El alegato de empleo y pobreza (rz-h06) se atribuye a Fernando Castro, no se cuenta como hecho"
+  ],
+  "palabra_clave": "deportados",
+  "caption": {
+    "tiktok": "Deportados por departamento en Guatemala: Huehuetenango, 838.3 retornados por cada cien mil habitantes de enero a noviembre de 2026; el país, 362.6.\n\nEn Huehuetenango viven 12,858 retornados. A ningún otro departamento regresan tantos vecinos deportados.\n\nRetornados desde EE. UU. y México de enero a noviembre de 2026 por cada cien mil habitantes, por departamento donde viven (IGM; población proyectada del INE):\nHuehuetenango: 838.3\nSan Marcos: 737.3\nQuiché: 596.5\nPetén: 525.5\nQuetzaltenango: 482.1\nBaja Verapaz: 462.2\nChiquimula: 416.3\nJalapa: 381.2\nRetalhuleu: 367.8\nTotonicapán: 358.9\nSuchitepéquez: 333.9\nJutiapa: 316.3\nSololá: 283.9\nEl Progreso: 264.9\nSanta Rosa: 256.2\nChimaltenango: 252.8\nIzabal: 251.1\nZacapa: 237.9\nAlta Verapaz: 226.3\nEscuintla: 218\nGuatemala: 98.6\nSacatepéquez: 65.9\n\n#Guatemala #deportados #migración #Huehuetenango",
+    "instagram": "Deportados por departamento en Guatemala: de dónde son los que volvieron en 2026.\n\nDe enero a noviembre de 2026 volvieron 66,396 guatemaltecos deportados desde Estados Unidos y México: 362.6 por cada cien mil habitantes. Huehuetenango llega a 838.3; Sacatepéquez, a 65.9.\n\nEn Huehuetenango viven 12,858 retornados. A ningún otro departamento regresan tantos vecinos deportados.\n\nRetornados desde EE. UU. y México de enero a noviembre de 2026 por cada cien mil habitantes, por departamento donde viven (IGM; población proyectada del INE):\nHuehuetenango: 838.3\nSan Marcos: 737.3\nQuiché: 596.5\nPetén: 525.5\nQuetzaltenango: 482.1\nBaja Verapaz: 462.2\nChiquimula: 416.3\nJalapa: 381.2\nRetalhuleu: 367.8\nTotonicapán: 358.9\nSuchitepéquez: 333.9\nJutiapa: 316.3\nSololá: 283.9\nEl Progreso: 264.9\nSanta Rosa: 256.2\nChimaltenango: 252.8\nIzabal: 251.1\nZacapa: 237.9\nAlta Verapaz: 226.3\nEscuintla: 218\nGuatemala: 98.6\nSacatepéquez: 65.9\n\n#Guatemala #deportados #migración #datos",
+    "facebook": "De enero a noviembre de 2026 volvieron 66,396 guatemaltecos deportados desde Estados Unidos y México: 362.6 por cada cien mil habitantes. Huehuetenango llega a 838.3; Sacatepéquez, a 65.9. Según el PNUD, el occidente concentra históricamente los niveles más altos de migración.\n\nEn Huehuetenango viven 12,858 retornados. A ningún otro departamento regresan tantos vecinos deportados.\n\nRetornados desde EE. UU. y México de enero a noviembre de 2026 por cada cien mil habitantes, por departamento donde viven (IGM; población proyectada del INE):\nHuehuetenango: 838.3\nSan Marcos: 737.3\nQuiché: 596.5\nPetén: 525.5\nQuetzaltenango: 482.1\nBaja Verapaz: 462.2\nChiquimula: 416.3\nJalapa: 381.2\nRetalhuleu: 367.8\nTotonicapán: 358.9\nSuchitepéquez: 333.9\nJutiapa: 316.3\nSololá: 283.9\nEl Progreso: 264.9\nSanta Rosa: 256.2\nChimaltenango: 252.8\nIzabal: 251.1\nZacapa: 237.9\nAlta Verapaz: 226.3\nEscuintla: 218\nGuatemala: 98.6\nSacatepéquez: 65.9\n\n#Guatemala #deportados #migración",
+    "shorts": "Deportados en Guatemala: Huehuetenango, 838.3 por cada cien mil (2026)\n\nDe enero a noviembre de 2026 volvieron 66,396 guatemaltecos deportados desde Estados Unidos y México: 362.6 por cada cien mil habitantes. Huehuetenango llega a 838.3; Sacatepéquez, a 65.9.\n\nEn Huehuetenango viven 12,858 retornados. A ningún otro departamento regresan tantos vecinos deportados.\n\nRetornados desde EE. UU. y México de enero a noviembre de 2026 por cada cien mil habitantes, por departamento donde viven (IGM; población proyectada del INE):\nHuehuetenango: 838.3\nSan Marcos: 737.3\nQuiché: 596.5\nPetén: 525.5\nQuetzaltenango: 482.1\nBaja Verapaz: 462.2\nChiquimula: 416.3\nJalapa: 381.2\nRetalhuleu: 367.8\nTotonicapán: 358.9\nSuchitepéquez: 333.9\nJutiapa: 316.3\nSololá: 283.9\nEl Progreso: 264.9\nSanta Rosa: 256.2\nChimaltenango: 252.8\nIzabal: 251.1\nZacapa: 237.9\nAlta Verapaz: 226.3\nEscuintla: 218\nGuatemala: 98.6\nSacatepéquez: 65.9\n\n#Guatemala #deportados #Shorts"
+  },
+  "portada_encuadre": {
+    "acercar": 0.6
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-12-20",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": null
+      },
+      "cambios": {
+        "acercar": 0.7
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 12,
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -91.55,
+          15.2
+        ],
+        "azimut": 8,
+        "elevacion": 58,
+        "dist_km": 420
+      },
+      "cambios": {
+        "mira": [
+          -90.25,
+          15.25
+        ],
+        "azimut": 0,
+        "elevacion": 86,
+        "dist_km": 1050
+      },
+      "quita": [],
+      "por": "C3D10: el cierre vuelve al encuadre del gancho"
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": {
+          "acercar": 0.7
+        }
+      },
+      "cambios": {
+        "acercar": 0.6
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico: 3C12 e7, 3C11 e10, 3C5 e11, 3C14 e12",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Desde Jalapa, los ocho de arriba pasan la cifra del país."
+      },
+      "cambios": {
+        "frase": "Arriba quedan ocho, desde Jalapa."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico: 3C12 e7, 3C11 e10, 3C5 e11, 3C14 e12",
+      "elemento": "anotaciones:0",
+      "antes": {
+        "dice": "pasan la cifra"
+      },
+      "cambios": {
+        "dice": "desde Jalapa"
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 7,
+      "quita": [],
+      "por": "crítico: 3C12 e7, 3C11 e10, 3C5 e11, 3C14 e12",
+      "elemento": "marcas:1",
+      "antes": {
+        "alto": 40
+      },
+      "cambios": {
+        "alto": 190
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico: 3C12 e7, 3C11 e10, 3C5 e11, 3C14 e12",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 90
+      },
+      "cambios": {
+        "dist_m": 50
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: 3C12 e7, 3C11 e10, 3C5 e11, 3C14 e12",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "ladera.patio",
+        "dist_m": 60,
+        "azimut": 20,
+        "elevacion": 30,
+        "mira_lev_m": 1
+      },
+      "cambios": {
+        "mira": {
+          "actor": "campesina"
+        },
+        "dist_m": 60,
+        "azimut": 20,
+        "elevacion": 30,
+        "mira_lev_m": 1.2
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: 3C12 e7, 3C11 e10, 3C5 e11, 3C14 e12",
+      "elemento": "marcas:0",
+      "antes": {
+        "dice": "El analista",
+        "lugar": "ladera.patio",
+        "texto": "Fernando Castro, analista",
+        "sub": "su lectura",
+        "alto": 20
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: 3C12 e7, 3C11 e10, 3C5 e11, 3C14 e12",
+      "elemento": "voz",
+      "antes": {
+        "frase": "El analista Fernando Castro lo atribuye a la falta de empleo formal y a la pobreza crónica."
+      },
+      "cambios": {
+        "frase": "El analista Fernando Castro atribuye que tantos se vayan a la falta de empleo formal y a la pobreza crónica."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: 3C12 e7, 3C11 e10, 3C5 e11, 3C14 e12",
+      "elemento": "camara:0",
+      "antes": {
+        "dice": "lo atribuye"
+      },
+      "cambios": {
+        "dice": "atribuye"
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": 12,
+      "quita": [],
+      "por": "crítico: 3C12 e7, 3C11 e10, 3C5 e11, 3C14 e12",
+      "elemento": "marcas:0",
+      "antes": {
+        "alto": 120
+      },
+      "cambios": {
+        "alto": 40
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "escena": null,
+      "quita": [],
+      "por": "escena floja aldea (vida 2, detalle 3): ladera más empinada y más gente en las parcelas",
+      "elemento": "mundos.aldea.ladera",
+      "antes": {
+        "pendiente": 0.6,
+        "personas": 8
+      },
+      "cambios": {
+        "pendiente": 0.9,
+        "personas": 10
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer aldea: cámara baja tras la campesina, foco al caminar",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": {
+          "actor": "campesina"
+        },
+        "dist_m": 60,
+        "azimut": 20,
+        "elevacion": 30,
+        "mira_lev_m": 1.2
+      },
+      "cambios": {
+        "mira": {
+          "actor": "campesina"
+        },
+        "dist_m": 40,
+        "azimut": 20,
+        "elevacion": 18,
+        "mira_lev_m": 1.2
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer aldea: cámara baja tras la campesina, foco al caminar",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          23.2,
+          -45.3
+        ],
+        "dist_m": 50,
+        "azimut": 24,
+        "elevacion": 27,
+        "mira_lev_m": 2.0
+      },
+      "cambios": {
+        "mira": {
+          "actor": "campesina"
+        },
+        "dist_m": 40,
+        "azimut": 40,
+        "elevacion": 16,
+        "mira_lev_m": 1.2
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "enriquecer aldea: cámara baja tras la campesina, foco al caminar",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "tipo": "foco",
+        "dice": "la falta de empleo",
+        "sobre": {
+          "actor": "campesina"
+        },
+        "radio_m": 7,
+        "fuerza": 0.45
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "crítico: 3C14 esc 11 (seguir a la campesina) y 3C6 esc 12 (bucle)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": {
+          "actor": "campesina"
+        },
+        "dist_m": 40,
+        "azimut": -40,
+        "elevacion": 16,
+        "mira_lev_m": 1.2
+      },
+      "cambios": {
+        "mira": {
+          "actor": "campesina"
+        },
+        "dist_m": 55,
+        "azimut": 24,
+        "elevacion": 27,
+        "mira_lev_m": 1.2
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 12,
+      "quita": [],
+      "por": "crítico: 3C14 esc 11 (seguir a la campesina) y 3C6 esc 12 (bucle)",
+      "elemento": "camara:1",
+      "antes": {},
+      "cambios": {}
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "En Huehuetenango viven 12,858 retornados: más que en ningún otro departamento.",
+        "final": "En Huehuetenango viven 12,858 retornados: más que en ningún otro departamento."
+      },
+      "cambios": {
+        "texto": "En Huehuetenango viven 12,858 retornados. A ningún otro departamento regresan tantos vecinos deportados.",
+        "final": "A ningún otro departamento regresan tantos vecinos deportados."
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 12,
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          -90.25,
+          15.25
+        ],
+        "dist_km": 1050,
+        "azimut": 0,
+        "elevacion": 86
+      },
+      "cambios": {
+        "mira": "mapa.gt13",
+        "dist_km": 560,
+        "azimut": 6,
+        "elevacion": 68
+      },
+      "quita": [],
+      "por": "C3D10: el cierre termina sobre Huehuetenango encendido, a la vista bajo el velo (corrección del usuario)"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 12,
+      "elemento": "velo",
+      "antes": {
+        "velo": 0.5
+      },
+      "cambios": {
+        "velo": 0.4
+      },
+      "quita": [],
+      "por": "C3D10: velo más leve para que Huehuetenango se vea bajo la frase final (corrección del usuario)"
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "aldea más viva (corrección del usuario, escena 11): la campesina con el niño y el perro echa a andar desde «atribuye», más grande y la cámara a 40 m, menos pasto al centro",
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": "la falta de empleo",
+        "dur": 4.0
+      },
+      "cambios": {
+        "dice": "atribuye",
+        "dur": 6.5
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "aldea más viva (corrección del usuario, escena 11): la campesina con el niño y el perro echa a andar desde «atribuye», más grande y la cámara a 40 m, menos pasto al centro",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 40,
+        "elevacion": 18,
+        "azimut": -30
+      },
+      "cambios": {
+        "dist_m": 40,
+        "elevacion": 16,
+        "azimut": -20
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 11,
+      "quita": [],
+      "por": "aldea más viva (corrección del usuario, escena 11): la campesina con el niño y el perro echa a andar desde «atribuye», más grande y la cámara a 40 m, menos pasto al centro",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 55,
+        "elevacion": 27,
+        "azimut": 24
+      },
+      "cambios": {
+        "dist_m": 40,
+        "elevacion": 22,
+        "azimut": 24
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "aldea más viva (corrección del usuario, escena 11): la campesina con el niño y el perro echa a andar desde «atribuye», más grande y la cámara a 40 m, menos pasto al centro",
+      "elemento": "mundos.aldea.campesina",
+      "antes": {
+        "tamano": 1.5
+      },
+      "cambios": {
+        "tamano": 1.8
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "aldea más viva (corrección del usuario, escena 11): la campesina con el niño y el perro echa a andar desde «atribuye», más grande y la cámara a 40 m, menos pasto al centro",
+      "elemento": "mundos.aldea.nino",
+      "antes": {
+        "tamano": 1.3
+      },
+      "cambios": {
+        "tamano": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "aldea más viva (corrección del usuario, escena 11): la campesina con el niño y el perro echa a andar desde «atribuye», más grande y la cámara a 40 m, menos pasto al centro",
+      "elemento": "mundos.aldea.perro",
+      "antes": {
+        "tamano": null
+      },
+      "cambios": {
+        "tamano": 1.6
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": null,
+      "quita": [],
+      "por": "m495: captions rehechos desde el guion final, con el cierre c2 elegido por el usuario",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Deportados por departamento en Guatemala: Huehuetenango, 838.3 retornados por cada cien mil habitantes; el país, 362.6.\n\nRetornados desde EE. UU. y México de enero a noviembre de 2026 por cada cien mil habitantes, por departamento donde viven (IGM; población proyectada del INE):\nHuehuetenango: 838.3\nSan Marcos: 737.3\nQuiché: 596.5\nPetén: 525.5\nQuetzaltenango: 482.1\nBaja Verapaz: 462.2\nChiquimula: 416.3\nJalapa: 381.2\nRetalhuleu: 367.8\nTotonicapán: 358.9\nSuchitepéquez: 333.9\nJutiapa: 316.3\nSololá: 283.9\nEl Progreso: 264.9\nSanta Rosa: 256.2\nChimaltenango: 252.8\nIzabal: 251.1\nZacapa: 237.9\nAlta Verapaz: 226.3\nEscuintla: 218\nGuatemala: 98.6\nSacatepéquez: 65.9\n\n#Guatemala #deportados #migración #Huehuetenango",
+        "instagram": "Deportados por departamento en Guatemala: de dónde son los que volvieron en 2026.\n\nDe enero a noviembre de 2026 volvieron 66,396 guatemaltecos deportados desde Estados Unidos y México: 362.6 por cada cien mil habitantes. Huehuetenango llega a 838.3; Sacatepéquez, a 65.9.\n\nRetornados desde EE. UU. y México de enero a noviembre de 2026 por cada cien mil habitantes, por departamento donde viven (IGM; población proyectada del INE):\nHuehuetenango: 838.3\nSan Marcos: 737.3\nQuiché: 596.5\nPetén: 525.5\nQuetzaltenango: 482.1\nBaja Verapaz: 462.2\nChiquimula: 416.3\nJalapa: 381.2\nRetalhuleu: 367.8\nTotonicapán: 358.9\nSuchitepéquez: 333.9\nJutiapa: 316.3\nSololá: 283.9\nEl Progreso: 264.9\nSanta Rosa: 256.2\nChimaltenango: 252.8\nIzabal: 251.1\nZacapa: 237.9\nAlta Verapaz: 226.3\nEscuintla: 218\nGuatemala: 98.6\nSacatepéquez: 65.9\n\n#Guatemala #deportados #migración #datos",
+        "facebook": "De enero a noviembre de 2026 volvieron 66,396 guatemaltecos deportados desde Estados Unidos y México: 362.6 por cada cien mil habitantes. Huehuetenango llega a 838.3; Sacatepéquez, a 65.9. Según el PNUD, el occidente concentra históricamente los niveles más altos de migración.\n\nRetornados desde EE. UU. y México de enero a noviembre de 2026 por cada cien mil habitantes, por departamento donde viven (IGM; población proyectada del INE):\nHuehuetenango: 838.3\nSan Marcos: 737.3\nQuiché: 596.5\nPetén: 525.5\nQuetzaltenango: 482.1\nBaja Verapaz: 462.2\nChiquimula: 416.3\nJalapa: 381.2\nRetalhuleu: 367.8\nTotonicapán: 358.9\nSuchitepéquez: 333.9\nJutiapa: 316.3\nSololá: 283.9\nEl Progreso: 264.9\nSanta Rosa: 256.2\nChimaltenango: 252.8\nIzabal: 251.1\nZacapa: 237.9\nAlta Verapaz: 226.3\nEscuintla: 218\nGuatemala: 98.6\nSacatepéquez: 65.9\n\n#Guatemala #deportados #migración",
+        "shorts": "Deportados en Guatemala: Huehuetenango, 838.3 por cada cien mil (2026)\n\nDe enero a noviembre de 2026 volvieron 66,396 guatemaltecos deportados desde Estados Unidos y México: 362.6 por cada cien mil habitantes. Huehuetenango llega a 838.3; Sacatepéquez, a 65.9.\n\nRetornados desde EE. UU. y México de enero a noviembre de 2026 por cada cien mil habitantes, por departamento donde viven (IGM; población proyectada del INE):\nHuehuetenango: 838.3\nSan Marcos: 737.3\nQuiché: 596.5\nPetén: 525.5\nQuetzaltenango: 482.1\nBaja Verapaz: 462.2\nChiquimula: 416.3\nJalapa: 381.2\nRetalhuleu: 367.8\nTotonicapán: 358.9\nSuchitepéquez: 333.9\nJutiapa: 316.3\nSololá: 283.9\nEl Progreso: 264.9\nSanta Rosa: 256.2\nChimaltenango: 252.8\nIzabal: 251.1\nZacapa: 237.9\nAlta Verapaz: 226.3\nEscuintla: 218\nGuatemala: 98.6\nSacatepéquez: 65.9\n\n#Guatemala #deportados #Shorts"
+      },
+      "cambios": {
+        "tiktok": "Deportados por departamento en Guatemala: Huehuetenango, 838.3 retornados por cada cien mil habitantes de enero a noviembre de 2026; el país, 362.6.\n\nEn Huehuetenango viven 12,858 retornados. A ningún otro departamento regresan tantos vecinos deportados.\n\nRetornados desde EE. UU. y México de enero a noviembre de 2026 por cada cien mil habitantes, por departamento donde viven (IGM; población proyectada del INE):\nHuehuetenango: 838.3\nSan Marcos: 737.3\nQuiché: 596.5\nPetén: 525.5\nQuetzaltenango: 482.1\nBaja Verapaz: 462.2\nChiquimula: 416.3\nJalapa: 381.2\nRetalhuleu: 367.8\nTotonicapán: 358.9\nSuchitepéquez: 333.9\nJutiapa: 316.3\nSololá: 283.9\nEl Progreso: 264.9\nSanta Rosa: 256.2\nChimaltenango: 252.8\nIzabal: 251.1\nZacapa: 237.9\nAlta Verapaz: 226.3\nEscuintla: 218\nGuatemala: 98.6\nSacatepéquez: 65.9\n\n#Guatemala #deportados #migración #Huehuetenango",
+        "instagram": "Deportados por departamento en Guatemala: de dónde son los que volvieron en 2026.\n\nDe enero a noviembre de 2026 volvieron 66,396 guatemaltecos deportados desde Estados Unidos y México: 362.6 por cada cien mil habitantes. Huehuetenango llega a 838.3; Sacatepéquez, a 65.9.\n\nEn Huehuetenango viven 12,858 retornados. A ningún otro departamento regresan tantos vecinos deportados.\n\nRetornados desde EE. UU. y México de enero a noviembre de 2026 por cada cien mil habitantes, por departamento donde viven (IGM; población proyectada del INE):\nHuehuetenango: 838.3\nSan Marcos: 737.3\nQuiché: 596.5\nPetén: 525.5\nQuetzaltenango: 482.1\nBaja Verapaz: 462.2\nChiquimula: 416.3\nJalapa: 381.2\nRetalhuleu: 367.8\nTotonicapán: 358.9\nSuchitepéquez: 333.9\nJutiapa: 316.3\nSololá: 283.9\nEl Progreso: 264.9\nSanta Rosa: 256.2\nChimaltenango: 252.8\nIzabal: 251.1\nZacapa: 237.9\nAlta Verapaz: 226.3\nEscuintla: 218\nGuatemala: 98.6\nSacatepéquez: 65.9\n\n#Guatemala #deportados #migración #datos",
+        "facebook": "De enero a noviembre de 2026 volvieron 66,396 guatemaltecos deportados desde Estados Unidos y México: 362.6 por cada cien mil habitantes. Huehuetenango llega a 838.3; Sacatepéquez, a 65.9. Según el PNUD, el occidente concentra históricamente los niveles más altos de migración.\n\nEn Huehuetenango viven 12,858 retornados. A ningún otro departamento regresan tantos vecinos deportados.\n\nRetornados desde EE. UU. y México de enero a noviembre de 2026 por cada cien mil habitantes, por departamento donde viven (IGM; población proyectada del INE):\nHuehuetenango: 838.3\nSan Marcos: 737.3\nQuiché: 596.5\nPetén: 525.5\nQuetzaltenango: 482.1\nBaja Verapaz: 462.2\nChiquimula: 416.3\nJalapa: 381.2\nRetalhuleu: 367.8\nTotonicapán: 358.9\nSuchitepéquez: 333.9\nJutiapa: 316.3\nSololá: 283.9\nEl Progreso: 264.9\nSanta Rosa: 256.2\nChimaltenango: 252.8\nIzabal: 251.1\nZacapa: 237.9\nAlta Verapaz: 226.3\nEscuintla: 218\nGuatemala: 98.6\nSacatepéquez: 65.9\n\n#Guatemala #deportados #migración",
+        "shorts": "Deportados en Guatemala: Huehuetenango, 838.3 por cada cien mil (2026)\n\nDe enero a noviembre de 2026 volvieron 66,396 guatemaltecos deportados desde Estados Unidos y México: 362.6 por cada cien mil habitantes. Huehuetenango llega a 838.3; Sacatepéquez, a 65.9.\n\nEn Huehuetenango viven 12,858 retornados. A ningún otro departamento regresan tantos vecinos deportados.\n\nRetornados desde EE. UU. y México de enero a noviembre de 2026 por cada cien mil habitantes, por departamento donde viven (IGM; población proyectada del INE):\nHuehuetenango: 838.3\nSan Marcos: 737.3\nQuiché: 596.5\nPetén: 525.5\nQuetzaltenango: 482.1\nBaja Verapaz: 462.2\nChiquimula: 416.3\nJalapa: 381.2\nRetalhuleu: 367.8\nTotonicapán: 358.9\nSuchitepéquez: 333.9\nJutiapa: 316.3\nSololá: 283.9\nEl Progreso: 264.9\nSanta Rosa: 256.2\nChimaltenango: 252.8\nIzabal: 251.1\nZacapa: 237.9\nAlta Verapaz: 226.3\nEscuintla: 218\nGuatemala: 98.6\nSacatepéquez: 65.9\n\n#Guatemala #deportados #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "escena": 10,
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "ladera.patio",
+        "dist_m": 80,
+        "azimut": 12,
+        "elevacion": 30
+      },
+      "cambios": {
+        "mira": "ladera.patio",
+        "dist_m": 106,
+        "azimut": 12,
+        "elevacion": 30
+      },
+      "quita": [],
+      "por": "M3D3 con la voz real: paneo 0.91 > 0.85 de la clave 2 a la 3 del tramo aldea; encuadre #1 (más lejos)"
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c2",
+    "por": "usuario"
+  },
+  "id": "video3d-deportados-por-departamento",
+  "slug": "deportados-por-departamento",
+  "tema": "De dónde son los deportados: retornados de enero a noviembre de 2026 por cada 100,000 habitantes, según el departamento donde viven",
+  "fecha": "2026-12-21",
+  "paleta": "cielo",
+  "musica": "cielo-2",
+  "desde": null,
+  "modo": "relieve",
+  "motor": "three",
+  "duracion_s": 104.7,
+  "creditos_voz": 739.91
+}

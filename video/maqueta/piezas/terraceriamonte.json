@@ -1,0 +1,268 @@
+{
+ "tipo": "terraceriamonte",
+ "clase": "pieza",
+ "cuando": "terracería rural hasta una aldea que la lluvia daña: lodazal, alud de lodo, rocas y troncos en la vía, orilla hundida; vecinos entre el lodo",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del camino (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en la receta campo con horizonte montanas"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde sube el camino (grados; 0 = este, 90 = norte). El monte, el talud y la aldea quedan a la izquierda de quien sube; la orilla y el barranco, a su derecha. Para verlo desde el valle: azimut ≈ rumbo − 20 a rumbo + 10, elevación 18–30°, dist_m 150–260 mirando «lodazal»; de cerca, mira «derrumbe», «lodazal» o «hundimiento» con dist_m 25–60"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: firme de ≈ 7.4 m, 340 m de camino, pinos de 8–16 m, casas de 5–8 m)"
+  },
+  "curvas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "cuántas curvas hace el camino (medias ondas: 1 = una curva amplia; 2 = una S; 3 = tres curvas)"
+  },
+  "pendiente_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    5,
+    80
+   ],
+   "defecto": 30,
+   "descripcion": "cuánto sube el camino de punta a punta (m). La pieza publica la calzada como relieve: un actor o un flujo en «<id>.carril-1» o «<id>.carril-2» sube con ella"
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "FASE «lluvia» (un evento `fase` la mueve; el número fijo vale si nadie la escribe): cae la lluvia, baja la neblina, el firme se oscurece, se llenan los charcos de las rodadas y corre agua por la cuneta"
+  },
+  "lodo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "FASE «lodo»: el lodo se junta en un lodazal a media subida («lodazal»); el pickup que llega se hunde en él con las llantas girando y salpicando, y quienes esperan a la orilla lo empujan"
+  },
+  "derrumbe": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "FASE «derrumbe»: el talud cede en «derrumbe» y baja un alud de lodo café oscuro con bloques de roca, troncos rotos con sus raíces y dos pinos que se atraviesa en la vía y deja libre solo la orilla del barranco (queda la cicatriz en el talud); con él, los vecinos que bajan se regresan frente al derrumbe"
+  },
+  "hundimiento": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "FASE «hundimiento»: la orilla del lado del barranco se hunde en «hundimiento» (un escalón en el firme y la orilla que se va hacia abajo)"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    6,
+    30
+   ],
+   "defecto": 14,
+   "descripcion": "casas genéricas de la aldea dispersa arriba (adobe o block, techo de lámina, alguna con corredor, leña, humo de cocina)"
+  },
+  "vecinos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 6,
+   "descripcion": "vecinos con mochila o bulto que bajan por el camino desde la vereda en grupos de 2–3; con el derrumbe, se paran frente a él, hacen señas y se regresan; sin él, siguen de largo"
+  },
+  "caminantes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "caminantes con su carga a la espalda (carga genérica) que bajan de la aldea por la vereda y siguen a pie por la berma del barranco: rodean el derrumbe y cruzan el lodo"
+  },
+  "empujan": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "quienes esperan a la orilla del lodazal y, cuando el pickup se atasca (fase lodo), van a empujarlo por detrás"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente con los personajes de la biblioteca (vecinos con mochila, campesinos); false = el muñeco"
+  },
+  "entre_lodo": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "vecinos que van y vienen a pie entre el lodo por la orilla: los pares sobre el pie del derrumbe, los nones por la orilla del monte del lodazal (se ven de cerca mirando «derrumbe» o «lodazal»); 0 = ninguno"
+  },
+  "claro_aldea": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto se despeja de pinos la ladera entre el camino y la aldea (1 = un claro de pasto alrededor de las casas y la ladera alta rala: la aldea se ve desde el camino y mirando «aldea» de cerca; 0 = el bosque de antes)"
+  },
+  "pickup": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el pickup de doble tracción genérico (cabina doble, palangana; sin marca ni color dicho) que sube por el carril-1 y se detiene en el lodazal"
+  },
+  "pickup_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.2,
+   "descripcion": "dónde va el pickup en t = 0 (fracción del camino; sube a 4 m/s y se detiene en el lodazal, a ≈ 0.44 del camino: 0.44 o más = ya está ahí)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: pinos, casas, rocas, charcos y la gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "migrante_mujer",
+  "migrante_joven",
+  "migrante_mayor",
+  "campesino",
+  "campesina",
+  "persona"
+ ],
+ "kits": [
+  "gente",
+  "animar",
+  "particulas"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "derrumbe",
+  "azimut": -55,
+  "elevacion": 20,
+  "dist": 95
+ },
+ "ejemplo": {
+  "id": "terraceria",
+  "tipo": "terraceriamonte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "curvas": 2,
+  "pendiente_m": 30,
+  "lluvia": 0.8,
+  "lodo": 0.8,
+  "derrumbe": 1,
+  "hundimiento": 1,
+  "casas": 14,
+  "vecinos": 6,
+  "caminantes": 2,
+  "empujan": 2,
+  "personajes": true,
+  "pickup": true,
+  "pickup_s": 0.44,
+  "semilla": 1,
+  "entre_lodo": 3,
+  "claro_aldea": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "terracería de dos huellas que sube en curvas: firme de tierra y grava sin pintura, orillas irregulares y huellas de rodada marcadas",
+  "cuneta de tierra al pie del talud (con la lluvia, agua que corre) y talud cortado de tierra con vetas y rocas",
+  "ladera de monte con pinos en grupos, matorral y claros de pasto que cae al barranco; un claro de pasto alrededor de la aldea para que se vea desde el camino; la sierra al fondo",
+  "aldea dispersa arriba: casas genéricas de adobe o block con techo de lámina, alguna con corredor, leña apilada y humo de cocina; la vereda que baja al camino",
+  "charcos en las rodadas y un lodazal a media subida (fase lodo)",
+  "el derrumbe: el talud cede y baja un alud de lodo café oscuro con bloques de roca claros, troncos rotos con sus raíces y dos pinos, atravesado en la vía hasta la orilla, con su cicatriz en el talud (fase derrumbe)",
+  "el hundimiento de la orilla del lado del barranco: un escalón en el firme y la orilla que baja (fase hundimiento)",
+  "la lluvia que cae, la neblina sobre la ladera y el firme mojado (fase lluvia)",
+  "un pickup de doble tracción genérico que sube y se atasca en el lodazal, con las llantas girando y salpicando, empujado por vecinos",
+  "vecinos con mochila o bulto que se regresan frente al derrumbe, vecinos que van y vienen entre el lodo por la orilla y caminantes con su carga que siguen a pie por la berma",
+  "de noche: ventanas encendidas en la aldea y los faros del pickup"
+ ],
+ "animado": "la lluvia cae y la neblina se mueve; el humo de las cocinas sube; el pickup sube y se detiene en el lodazal, se hunde con el lodo, sus llantas giran y salpican y lo empujan; los vecinos bajan, se paran frente al derrumbe y se regresan; los caminantes bajan por la vereda y siguen por la berma; otros vecinos van y vienen entre el lodo por la orilla del derrumbe y del lodazal; con cada fase, el lodo crece, el talud se viene abajo (lodo, bloques de roca que ruedan, troncos y pinos que caen, polvo) y la orilla se hunde; todo función de t y de sus fases",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie",
+  "hablar",
+  "gesticular",
+  "empujar"
+ ],
+ "distancia_m": [
+  25,
+  280
+ ],
+ "caja_m": [
+  340,
+  260,
+  70
+ ]
+}

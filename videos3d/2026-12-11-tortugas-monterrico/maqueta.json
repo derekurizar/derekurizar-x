@@ -1,0 +1,2010 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "jade",
+  "fps": 30,
+  "duracion_s": 75.5667,
+  "protagonista": "playa",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "MONTERRICO · GUATEMALA",
+        "texto": "Nacen lejos del nido de su madre",
+        "hasta": 4.0333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "35",
+        "rotulo": "huevos por hueco, en promedio",
+        "fuente": "Prensa Libre",
+        "t": 8.7667,
+        "hasta": 12.0667
+      },
+      {
+        "valor": "45 días",
+        "rotulo": "aprox. bajo la arena",
+        "fuente": "AGN",
+        "t": 32.6667,
+        "hasta": 37.3333
+      },
+      {
+        "valor": "29 °C",
+        "rotulo": "en muchas tortugas: más calor, más hembras",
+        "t": 37.3333,
+        "hasta": 41.3667
+      },
+      {
+        "valor": "35 °C",
+        "rotulo": "límite que aguantan los embriones",
+        "fuente": "CONAP",
+        "t": 45.4,
+        "hasta": 50.0333
+      },
+      {
+        "valor": "20 %",
+        "rotulo": "de cada nido de parlama, al tortugario",
+        "t": 55.8667,
+        "hasta": 60.7667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.147,
+        "end": 0.253
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.305,
+        "end": 0.886
+      },
+      {
+        "text": "estas",
+        "start": 0.939,
+        "end": 1.203
+      },
+      {
+        "text": "tortugas",
+        "start": 1.255,
+        "end": 1.678
+      },
+      {
+        "text": "nacen",
+        "start": 1.731,
+        "end": 1.995
+      },
+      {
+        "text": "lejos",
+        "start": 2.047,
+        "end": 2.312
+      },
+      {
+        "text": "del",
+        "start": 2.365,
+        "end": 2.523
+      },
+      {
+        "text": "nido",
+        "start": 2.575,
+        "end": 2.787
+      },
+      {
+        "text": "que",
+        "start": 2.84,
+        "end": 2.998
+      },
+      {
+        "text": "cavó",
+        "start": 3.051,
+        "end": 3.262
+      },
+      {
+        "text": "su",
+        "start": 3.315,
+        "end": 3.421
+      },
+      {
+        "text": "madre.",
+        "start": 3.474,
+        "end": 3.843
+      },
+      {
+        "text": "Las",
+        "start": 4.225,
+        "end": 4.395
+      },
+      {
+        "text": "sembraron",
+        "start": 4.451,
+        "end": 4.961
+      },
+      {
+        "text": "aquí,",
+        "start": 5.017,
+        "end": 5.357
+      },
+      {
+        "text": "hueco",
+        "start": 5.692,
+        "end": 5.949
+      },
+      {
+        "text": "por",
+        "start": 6.001,
+        "end": 6.154
+      },
+      {
+        "text": "hueco,",
+        "start": 6.206,
+        "end": 6.564
+      },
+      {
+        "text": "los",
+        "start": 6.788,
+        "end": 6.938
+      },
+      {
+        "text": "guardarrecursos",
+        "start": 6.987,
+        "end": 7.734
+      },
+      {
+        "text": "de",
+        "start": 7.783,
+        "end": 7.883
+      },
+      {
+        "text": "la",
+        "start": 7.933,
+        "end": 8.032
+      },
+      {
+        "text": "reserva:",
+        "start": 8.082,
+        "end": 8.531
+      },
+      {
+        "text": "unos",
+        "start": 9.005,
+        "end": 9.227
+      },
+      {
+        "text": "35",
+        "start": 9.282,
+        "end": 10.112
+      },
+      {
+        "text": "huevos",
+        "start": 10.168,
+        "end": 10.5
+      },
+      {
+        "text": "en",
+        "start": 10.555,
+        "end": 10.666
+      },
+      {
+        "text": "cada",
+        "start": 10.721,
+        "end": 10.943
+      },
+      {
+        "text": "uno.",
+        "start": 10.999,
+        "end": 11.275
+      },
+      {
+        "text": "Su",
+        "start": 12.367,
+        "end": 12.478
+      },
+      {
+        "text": "madre,",
+        "start": 12.533,
+        "end": 12.92
+      },
+      {
+        "text": "una",
+        "start": 12.976,
+        "end": 13.141
+      },
+      {
+        "text": "parlama,",
+        "start": 13.197,
+        "end": 13.695
+      },
+      {
+        "text": "había",
+        "start": 13.75,
+        "end": 14.028
+      },
+      {
+        "text": "salido",
+        "start": 14.083,
+        "end": 14.415
+      },
+      {
+        "text": "de",
+        "start": 14.47,
+        "end": 14.581
+      },
+      {
+        "text": "las",
+        "start": 14.636,
+        "end": 14.802
+      },
+      {
+        "text": "olas",
+        "start": 14.858,
+        "end": 15.079
+      },
+      {
+        "text": "de",
+        "start": 15.134,
+        "end": 15.245
+      },
+      {
+        "text": "noche,",
+        "start": 15.3,
+        "end": 15.688
+      },
+      {
+        "text": "sobre",
+        "start": 15.743,
+        "end": 16.02
+      },
+      {
+        "text": "la",
+        "start": 16.076,
+        "end": 16.186
+      },
+      {
+        "text": "arena",
+        "start": 16.241,
+        "end": 16.519
+      },
+      {
+        "text": "negra",
+        "start": 16.574,
+        "end": 16.85
+      },
+      {
+        "text": "volcánica,",
+        "start": 16.906,
+        "end": 17.515
+      },
+      {
+        "text": "y",
+        "start": 17.75,
+        "end": 17.806
+      },
+      {
+        "text": "subió",
+        "start": 17.86,
+        "end": 18.135
+      },
+      {
+        "text": "más",
+        "start": 18.189,
+        "end": 18.355
+      },
+      {
+        "text": "allá",
+        "start": 18.409,
+        "end": 18.629
+      },
+      {
+        "text": "de",
+        "start": 18.684,
+        "end": 18.794
+      },
+      {
+        "text": "la",
+        "start": 18.849,
+        "end": 18.959
+      },
+      {
+        "text": "marea",
+        "start": 19.014,
+        "end": 19.289
+      },
+      {
+        "text": "más",
+        "start": 19.343,
+        "end": 19.508
+      },
+      {
+        "text": "alta.",
+        "start": 19.563,
+        "end": 19.892
+      },
+      {
+        "text": "Con",
+        "start": 20.652,
+        "end": 20.832
+      },
+      {
+        "text": "las",
+        "start": 20.892,
+        "end": 21.073
+      },
+      {
+        "text": "aletas",
+        "start": 21.133,
+        "end": 21.493
+      },
+      {
+        "text": "traseras",
+        "start": 21.553,
+        "end": 22.034
+      },
+      {
+        "text": "cavó",
+        "start": 22.094,
+        "end": 22.334
+      },
+      {
+        "text": "su",
+        "start": 22.394,
+        "end": 22.514
+      },
+      {
+        "text": "nido,",
+        "start": 22.574,
+        "end": 22.935
+      },
+      {
+        "text": "puso",
+        "start": 22.995,
+        "end": 23.235
+      },
+      {
+        "text": "sus",
+        "start": 23.295,
+        "end": 23.476
+      },
+      {
+        "text": "huevos",
+        "start": 23.536,
+        "end": 23.896
+      },
+      {
+        "text": "y",
+        "start": 23.956,
+        "end": 24.016
+      },
+      {
+        "text": "volvió",
+        "start": 24.076,
+        "end": 24.437
+      },
+      {
+        "text": "al",
+        "start": 24.497,
+        "end": 24.617
+      },
+      {
+        "text": "agua.",
+        "start": 24.677,
+        "end": 25.037
+      },
+      {
+        "text": "Esa",
+        "start": 25.8,
+        "end": 25.965
+      },
+      {
+        "text": "playa",
+        "start": 26.019,
+        "end": 26.293
+      },
+      {
+        "text": "es",
+        "start": 26.347,
+        "end": 26.456
+      },
+      {
+        "text": "Monterrico,",
+        "start": 26.512,
+        "end": 27.168
+      },
+      {
+        "text": "en",
+        "start": 27.223,
+        "end": 27.333
+      },
+      {
+        "text": "Santa",
+        "start": 27.387,
+        "end": 27.661
+      },
+      {
+        "text": "Rosa:",
+        "start": 27.715,
+        "end": 28.044
+      },
+      {
+        "text": "una",
+        "start": 28.524,
+        "end": 28.718
+      },
+      {
+        "text": "reserva",
+        "start": 28.783,
+        "end": 29.235
+      },
+      {
+        "text": "desde",
+        "start": 29.299,
+        "end": 29.623
+      },
+      {
+        "text": "1977.",
+        "start": 29.687,
+        "end": 31.382
+      },
+      {
+        "text": "Bajo",
+        "start": 31.833,
+        "end": 32.053
+      },
+      {
+        "text": "la",
+        "start": 32.108,
+        "end": 32.218
+      },
+      {
+        "text": "arena",
+        "start": 32.273,
+        "end": 32.548
+      },
+      {
+        "text": "pasan",
+        "start": 32.602,
+        "end": 32.878
+      },
+      {
+        "text": "unos",
+        "start": 32.932,
+        "end": 33.152
+      },
+      {
+        "text": "45",
+        "start": 33.207,
+        "end": 34.087
+      },
+      {
+        "text": "días,",
+        "start": 34.141,
+        "end": 34.471
+      },
+      {
+        "text": "y",
+        "start": 34.769,
+        "end": 34.821
+      },
+      {
+        "text": "el",
+        "start": 34.872,
+        "end": 34.976
+      },
+      {
+        "text": "calor",
+        "start": 35.028,
+        "end": 35.287
+      },
+      {
+        "text": "decide",
+        "start": 35.339,
+        "end": 35.65
+      },
+      {
+        "text": "si",
+        "start": 35.701,
+        "end": 35.805
+      },
+      {
+        "text": "nacen",
+        "start": 35.857,
+        "end": 36.116
+      },
+      {
+        "text": "hembras",
+        "start": 36.168,
+        "end": 36.531
+      },
+      {
+        "text": "o",
+        "start": 36.582,
+        "end": 36.634
+      },
+      {
+        "text": "machos:",
+        "start": 36.686,
+        "end": 37.101
+      },
+      {
+        "text": "por",
+        "start": 37.585,
+        "end": 37.754
+      },
+      {
+        "text": "encima",
+        "start": 37.811,
+        "end": 38.149
+      },
+      {
+        "text": "de",
+        "start": 38.205,
+        "end": 38.318
+      },
+      {
+        "text": "unos",
+        "start": 38.374,
+        "end": 38.599
+      },
+      {
+        "text": "29",
+        "start": 38.655,
+        "end": 39.275
+      },
+      {
+        "text": "grados,",
+        "start": 39.331,
+        "end": 39.782
+      },
+      {
+        "text": "salen",
+        "start": 39.839,
+        "end": 40.121
+      },
+      {
+        "text": "más",
+        "start": 40.176,
+        "end": 40.345
+      },
+      {
+        "text": "hembras.",
+        "start": 40.401,
+        "end": 40.909
+      },
+      {
+        "text": "En",
+        "start": 41.809,
+        "end": 41.919
+      },
+      {
+        "text": "2018,",
+        "start": 41.973,
+        "end": 43.011
+      },
+      {
+        "text": "en",
+        "start": 43.067,
+        "end": 43.176
+      },
+      {
+        "text": "otra",
+        "start": 43.23,
+        "end": 43.449
+      },
+      {
+        "text": "playa",
+        "start": 43.504,
+        "end": 43.777
+      },
+      {
+        "text": "de",
+        "start": 43.831,
+        "end": 43.941
+      },
+      {
+        "text": "Santa",
+        "start": 43.996,
+        "end": 44.269
+      },
+      {
+        "text": "Rosa,",
+        "start": 44.324,
+        "end": 44.652
+      },
+      {
+        "text": "la",
+        "start": 44.707,
+        "end": 44.816
+      },
+      {
+        "text": "arena",
+        "start": 44.87,
+        "end": 45.144
+      },
+      {
+        "text": "pasó",
+        "start": 45.199,
+        "end": 45.417
+      },
+      {
+        "text": "de",
+        "start": 45.472,
+        "end": 45.581
+      },
+      {
+        "text": "35",
+        "start": 45.636,
+        "end": 46.456
+      },
+      {
+        "text": "grados,",
+        "start": 46.51,
+        "end": 46.948
+      },
+      {
+        "text": "el",
+        "start": 47.241,
+        "end": 47.346
+      },
+      {
+        "text": "límite",
+        "start": 47.399,
+        "end": 47.713
+      },
+      {
+        "text": "que",
+        "start": 47.765,
+        "end": 47.922
+      },
+      {
+        "text": "aguantan",
+        "start": 47.975,
+        "end": 48.394
+      },
+      {
+        "text": "los",
+        "start": 48.447,
+        "end": 48.604
+      },
+      {
+        "text": "embriones.",
+        "start": 48.657,
+        "end": 49.233
+      },
+      {
+        "text": "¿Por",
+        "start": 50.033,
+        "end": 50.191
+      },
+      {
+        "text": "qué",
+        "start": 50.243,
+        "end": 50.401
+      },
+      {
+        "text": "lejos",
+        "start": 50.453,
+        "end": 50.716
+      },
+      {
+        "text": "del",
+        "start": 50.769,
+        "end": 50.926
+      },
+      {
+        "text": "nido?",
+        "start": 50.979,
+        "end": 51.293
+      },
+      {
+        "text": "Porque",
+        "start": 52.109,
+        "end": 52.409
+      },
+      {
+        "text": "la",
+        "start": 52.459,
+        "end": 52.559
+      },
+      {
+        "text": "ley",
+        "start": 52.609,
+        "end": 52.759
+      },
+      {
+        "text": "permite",
+        "start": 52.809,
+        "end": 53.159
+      },
+      {
+        "text": "consumir",
+        "start": 53.209,
+        "end": 53.609
+      },
+      {
+        "text": "los",
+        "start": 53.659,
+        "end": 53.809
+      },
+      {
+        "text": "huevos",
+        "start": 53.859,
+        "end": 54.159
+      },
+      {
+        "text": "de",
+        "start": 54.209,
+        "end": 54.309
+      },
+      {
+        "text": "parlama",
+        "start": 54.359,
+        "end": 54.709
+      },
+      {
+        "text": "si",
+        "start": 54.759,
+        "end": 54.859
+      },
+      {
+        "text": "de",
+        "start": 54.909,
+        "end": 55.009
+      },
+      {
+        "text": "cada",
+        "start": 55.059,
+        "end": 55.259
+      },
+      {
+        "text": "nido",
+        "start": 55.309,
+        "end": 55.509
+      },
+      {
+        "text": "se",
+        "start": 55.559,
+        "end": 55.659
+      },
+      {
+        "text": "entrega",
+        "start": 55.709,
+        "end": 56.059
+      },
+      {
+        "text": "el",
+        "start": 56.109,
+        "end": 56.209
+      },
+      {
+        "text": "20 %",
+        "start": 56.259,
+        "end": 57.109
+      },
+      {
+        "text": "a",
+        "start": 57.159,
+        "end": 57.209
+      },
+      {
+        "text": "un",
+        "start": 57.259,
+        "end": 57.359
+      },
+      {
+        "text": "tortugario.",
+        "start": 57.409,
+        "end": 58.009
+      },
+      {
+        "text": "Los",
+        "start": 58.751,
+        "end": 58.91
+      },
+      {
+        "text": "de",
+        "start": 58.962,
+        "end": 59.068
+      },
+      {
+        "text": "baule",
+        "start": 59.121,
+        "end": 59.385
+      },
+      {
+        "text": "se",
+        "start": 59.438,
+        "end": 59.543
+      },
+      {
+        "text": "entregan",
+        "start": 59.596,
+        "end": 60.019
+      },
+      {
+        "text": "todos.",
+        "start": 60.072,
+        "end": 60.442
+      },
+      {
+        "text": "Por",
+        "start": 61.059,
+        "end": 61.21
+      },
+      {
+        "text": "la",
+        "start": 61.26,
+        "end": 61.361
+      },
+      {
+        "text": "tarde,",
+        "start": 61.411,
+        "end": 61.763
+      },
+      {
+        "text": "con",
+        "start": 61.814,
+        "end": 61.964
+      },
+      {
+        "text": "la",
+        "start": 62.015,
+        "end": 62.115
+      },
+      {
+        "text": "luz",
+        "start": 62.166,
+        "end": 62.317
+      },
+      {
+        "text": "ya",
+        "start": 62.367,
+        "end": 62.468
+      },
+      {
+        "text": "baja,",
+        "start": 62.518,
+        "end": 62.819
+      },
+      {
+        "text": "los",
+        "start": 63.085,
+        "end": 63.241
+      },
+      {
+        "text": "guardarrecursos",
+        "start": 63.294,
+        "end": 64.079
+      },
+      {
+        "text": "las",
+        "start": 64.131,
+        "end": 64.288
+      },
+      {
+        "text": "sueltan",
+        "start": 64.34,
+        "end": 64.706
+      },
+      {
+        "text": "en",
+        "start": 64.759,
+        "end": 64.863
+      },
+      {
+        "text": "la",
+        "start": 64.916,
+        "end": 65.02
+      },
+      {
+        "text": "arena,",
+        "start": 65.072,
+        "end": 65.354
+      },
+      {
+        "text": "y",
+        "start": 65.407,
+        "end": 65.459
+      },
+      {
+        "text": "corren",
+        "start": 65.511,
+        "end": 65.825
+      },
+      {
+        "text": "solas",
+        "start": 65.877,
+        "end": 66.139
+      },
+      {
+        "text": "hacia",
+        "start": 66.191,
+        "end": 66.452
+      },
+      {
+        "text": "el",
+        "start": 66.505,
+        "end": 66.609
+      },
+      {
+        "text": "agua,",
+        "start": 66.661,
+        "end": 66.976
+      },
+      {
+        "text": "el",
+        "start": 67.289,
+        "end": 67.411
+      },
+      {
+        "text": "horizonte",
+        "start": 67.472,
+        "end": 68.02
+      },
+      {
+        "text": "más",
+        "start": 68.082,
+        "end": 68.265
+      },
+      {
+        "text": "brillante.",
+        "start": 68.326,
+        "end": 68.996
+      },
+      {
+        "text": "Las",
+        "start": 69.595,
+        "end": 69.736
+      },
+      {
+        "text": "hembras",
+        "start": 69.783,
+        "end": 70.112
+      },
+      {
+        "text": "que",
+        "start": 70.158,
+        "end": 70.299
+      },
+      {
+        "text": "lleguen",
+        "start": 70.345,
+        "end": 70.675
+      },
+      {
+        "text": "a",
+        "start": 70.721,
+        "end": 70.768
+      },
+      {
+        "text": "adultas",
+        "start": 70.815,
+        "end": 71.143
+      },
+      {
+        "text": "suelen",
+        "start": 71.19,
+        "end": 71.472
+      },
+      {
+        "text": "volver",
+        "start": 71.518,
+        "end": 71.8
+      },
+      {
+        "text": "a",
+        "start": 71.846,
+        "end": 71.894
+      },
+      {
+        "text": "esta",
+        "start": 71.94,
+        "end": 72.128
+      },
+      {
+        "text": "costa,",
+        "start": 72.175,
+        "end": 72.503
+      },
+      {
+        "text": "a",
+        "start": 72.837,
+        "end": 72.896
+      },
+      {
+        "text": "cavar",
+        "start": 72.955,
+        "end": 73.252
+      },
+      {
+        "text": "su",
+        "start": 73.312,
+        "end": 73.43
+      },
+      {
+        "text": "propio",
+        "start": 73.489,
+        "end": 73.845
+      },
+      {
+        "text": "nido.",
+        "start": 73.905,
+        "end": 74.26
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        25.8,
+        50.0333
+      ]
+    },
+    "seguir": {
+      "t": 37.8,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: CONAP, CECON-USAC, Prensa Libre, NOAA, La Hora · Mapa: Mapzen, geoBoundaries, © OpenStreetMap · Esquema genérico",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 70.5,
+      "frase": "Las que lleguen a adultas suelen volver a esta costa.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-11",
+  "oficio": 3,
+  "mundos": {
+    "playa-noche": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "noche",
+      "sonido": "amb-costa",
+      "protagonista": "playa",
+      "piezas": [
+        {
+          "id": "playa",
+          "tipo": "playaanidacion",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "ancho_playa_m": 40,
+          "escena": "anidacion",
+          "llegar": 0,
+          "cavar": 0,
+          "poner": 0,
+          "volver": 0,
+          "liberar": 0,
+          "al_mar": 0,
+          "crias": 60,
+          "personajes": true,
+          "publico": false,
+          "barrera": false,
+          "semilla": 1,
+          "oleaje": 0.7
+        },
+        {
+          "id": "casa-1",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "playa.duna",
+          "lado_m": -5
+        },
+        {
+          "id": "casa-2",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "playa.duna",
+          "lado_m": 5
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "playa.duna",
+          "lado_m": -3
+        },
+        {
+          "id": "bici",
+          "tipo": "actor",
+          "objeto": "bicicleta",
+          "lugar": "playa.duna",
+          "lado_m": -4
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "playa.duna",
+          "lado_m": -5
+        }
+      ],
+      "escena": {
+        "que_pasa": "una parlama sale del oleaje de noche, se arrastra sobre la marca de marea alta, cava con las aletas traseras, pone y vuelve al mar",
+        "quien": "nadie",
+        "con_que": "sus aletas; la arena negra volcánica",
+        "se_mueve": "el oleaje, la parlama que sube dejando su rastro, la arena que vuela del hoyo, los huevos, la parlama que regresa",
+        "sostiene": [
+          {
+            "que": "playa de arena negra volcánica, plana",
+            "hecho": "lugar-h05"
+          },
+          {
+            "que": "anida de noche por encima de la marea más alta",
+            "hecho": "lugar-h08"
+          },
+          {
+            "que": "orden: sale, se arrastra, cava con las traseras, pone y vuelve",
+            "hecho": "visual-playa-noche-h04"
+          },
+          {
+            "que": "parlama pequeña, caparazón en corazón",
+            "hecho": "visual-playa-noche-h01"
+          },
+          {
+            "que": "rastro de 70 a 80 cm con huellas alternadas",
+            "hecho": "visual-playa-noche-h06"
+          },
+          {
+            "que": "duna baja con vegetación escasa",
+            "hecho": "lugar-h14"
+          },
+          {
+            "que": "playa a oscuras, sin luces propias",
+            "hecho": "visual-playa-noche-h07"
+          },
+          {
+            "que": "la forma del hoyo, el brillo del mar y el oleaje de esa noche",
+            "generico": true
+          },
+          {
+            "que": "casas y bosque seco detrás de la duna",
+            "hecho": "lugar-h13"
+          },
+          {
+            "que": "una bicicleta junto a las casas de atrás",
+            "generico": true
+          },
+          {
+            "que": "una gallina junto a las casas de atrás",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "De noche por el estilo noche: la hembra anida de noche por encima de la marea más alta (lugar-h08).",
+      "horizonte": "mar"
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "lugares": {
+        "monterrico": {
+          "lon": -90.4813711,
+          "lat": 13.8910884,
+          "nombre": "Monterrico",
+          "hecho": "lugar-h02"
+        }
+      },
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT06"
+        }
+      ],
+      "notas": "Un momento ≤ 8 s: país entero → enciende GT06 (Santa Rosa) → baja al punto de Monterrico. Sin mapa_razon."
+    },
+    "nido-corte": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "plano",
+      "sonido": "ninguno",
+      "protagonista": "nido",
+      "piezas": [
+        {
+          "id": "nido",
+          "tipo": "nidocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "tamano": 1,
+          "profundidad_cm": 45,
+          "ancho_cm": 30,
+          "huevos": 50,
+          "abierto": 0,
+          "calor": 0,
+          "sombra": 0,
+          "rastro": true,
+          "vegetacion": false,
+          "semilla": 1,
+          "capas": true,
+          "sol": true,
+          "sensor": true,
+          "umbrales": true,
+          "escala": true,
+          "nido_l": 0.35
+        }
+      ],
+      "escena": {
+        "que_pasa": "los huevos se incuban bajo la arena; el calor que baja desde la superficie decide el sexo y puede pasar el límite de los embriones",
+        "quien": "nadie",
+        "con_que": "la arena seca y la húmeda, el sol, un sensor de temperatura en el nido",
+        "se_mueve": "el corte que se abre, el sol encima, el tinte de calor que baja por las capas de arena hasta la cámara y el medidor que sube hasta las marcas de 29 y 35",
+        "sostiene": [
+          {
+            "que": "nido a unos 45 cm y 30 cm de ancho (CONAP)",
+            "hecho": "visual-nido-corte-h01"
+          },
+          {
+            "que": "huevos en la cámara, cantidad genérica",
+            "hecho": "visual-nido-corte-h09"
+          },
+          {
+            "que": "tinte de calor que baja, sin escala de grados",
+            "hecho": "visual-nido-corte-h08"
+          },
+          {
+            "que": "más calor, más hembras",
+            "hecho": "visual-nido-corte-h05"
+          },
+          {
+            "que": "arena medida a 30 cm, El Banco 2018",
+            "hecho": "visual-nido-corte-h04"
+          },
+          {
+            "que": "cantidad de huevos, capas de arena seca y húmeda, el sol y la escala de profundidad",
+            "generico": true
+          },
+          {
+            "que": "sensor y medidor con las marcas 29 y 35 (los valores van en la capa)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un corte de mecanismo: solo la arena en capas, el nido, los huevos, la escala de profundidad, el sol, el sensor y el calor que baja hasta las marcas de 29 y 35; nada de decoración alrededor. Los números van en la capa."
+      },
+      "horizonte": "llano",
+      "notas": "Retoque 2026-12-11 (usuario): fuera la casa, el árbol, el cayuco y el ambiente (postes y cables); el fondo queda limpio, sin horizonte de casas. El detalle son cosas que explican: capas, sol, sensor, medidor 29/35 y escala."
+    },
+    "tortugario": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-costa",
+      "protagonista": "vivero",
+      "piezas": [
+        {
+          "id": "vivero",
+          "tipo": "tortugario",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "huecos": 36,
+          "sembrar": 0.5,
+          "emerger": 0,
+          "hueco_emerger": 10,
+          "personas": 3,
+          "crias": 10,
+          "techo": 0.5,
+          "kiosco": true,
+          "personajes": true,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 150,
+          "semilla": 2
+        },
+        {
+          "id": "casa-1",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "vivero.kiosco",
+          "lado_m": -5
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "vivero.duna",
+          "lado_m": 3
+        },
+        {
+          "id": "cayuco",
+          "tipo": "actor",
+          "objeto": "cayuco",
+          "lugar": "vivero.mar",
+          "lado_m": 4
+        }
+      ],
+      "escena": {
+        "que_pasa": "en el vivero del tortugario, las crías salen de un hueco mientras los guardarrecursos siembran otros huevos hueco por hueco",
+        "quien": "guardarrecursos (3) que caminan, se agachan y siembran",
+        "con_que": "el vivero con techo de sombra, los huecos en la arena, un marcador genérico por hueco",
+        "se_mueve": "las crías que emergen de un hueco; los guardarrecursos que caminan y siembran",
+        "sostiene": [
+          {
+            "que": "vivero rectangular, suelo de arena, paredes de media altura y techo de sombra",
+            "hecho": "visual-tortugario-h01"
+          },
+          {
+            "que": "vivero detrás de la franja de arena, perpendicular a la costa",
+            "hecho": "visual-tortugario-h03"
+          },
+          {
+            "que": "huevos que llegan y se siembran en el área de nidos",
+            "hecho": "visual-tortugario-h04"
+          },
+          {
+            "que": "huecos de 25 a 35 cm con unos 35 huevos",
+            "hecho": "visual-tortugario-h05"
+          },
+          {
+            "que": "guardarrecursos del CECON y kiosco frente a la playa",
+            "hecho": "visual-tortugario-h09"
+          },
+          {
+            "que": "material de paredes y techo, marcadores sin texto, ropa de trabajo neutra",
+            "generico": true
+          },
+          {
+            "que": "árboles y casas detrás (ambiente)",
+            "generico": true
+          },
+          {
+            "que": "una casa, un árbol y un cayuco alrededor",
+            "generico": true
+          }
+        ]
+      },
+      "hora_razon": "Las crías del tortugario nacen de día y los guardarrecursos siembran en el vivero a la luz (visual-tortugario-h06)."
+    },
+    "playa-tarde": {
+      "escala": "esquema",
+      "receta": "costa",
+      "estilo": "dia",
+      "hora": "atardecer",
+      "hora_razon": "La liberación se hace por la tarde, con la luz del sol ya baja (visual-playa-tarde-h01).",
+      "sonido": "amb-costa",
+      "protagonista": "playa",
+      "piezas": [
+        {
+          "id": "playa",
+          "tipo": "playaanidacion",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "ancho_playa_m": 40,
+          "escena": "liberacion",
+          "llegar": 0,
+          "cavar": 0,
+          "poner": 0,
+          "volver": 0,
+          "liberar": 0,
+          "al_mar": 0,
+          "crias": 60,
+          "personajes": true,
+          "publico": true,
+          "barrera": false,
+          "semilla": 1,
+          "cria_escala": 4,
+          "oleaje": 0.6
+        },
+        {
+          "id": "casa-1",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "playa.duna",
+          "lado_m": 5
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "playa.duna",
+          "lado_m": 3
+        },
+        {
+          "id": "cayuco",
+          "tipo": "actor",
+          "objeto": "cayuco",
+          "lugar": "playa.marea-alta",
+          "lado_m": -5,
+          "rumbo": 90
+        },
+        {
+          "id": "visitante-1",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": "playa.publico",
+          "lado_m": -1.5,
+          "pose": "de_pie"
+        },
+        {
+          "id": "visitante-2",
+          "tipo": "actor",
+          "objeto": "nina",
+          "lugar": "playa.publico",
+          "lado_m": -2.5,
+          "pose": "de_pie"
+        },
+        {
+          "id": "bici",
+          "tipo": "actor",
+          "objeto": "bicicleta",
+          "lugar": "playa.duna",
+          "lado_m": -4
+        }
+      ],
+      "escena": {
+        "que_pasa": "los guardarrecursos sueltan las crías del tortugario en la arena y ellas cruzan solas la playa hacia el mar; los visitantes miran detrás",
+        "quien": "guardarrecursos (≥ 2) y un grupo pequeño de visitantes",
+        "con_que": "recipientes grandes genéricos de donde salen las crías",
+        "se_mueve": "las crías que corren hacia el agua, las olas que llegan, los guardarrecursos que las sueltan",
+        "sostiene": [
+          {
+            "que": "luz baja de tarde sobre la arena negra",
+            "hecho": "visual-playa-tarde-h01"
+          },
+          {
+            "que": "visitantes que participan tras las instrucciones",
+            "hecho": "visual-playa-tarde-h03"
+          },
+          {
+            "que": "recipientes grandes genéricos",
+            "hecho": "visual-playa-tarde-h04"
+          },
+          {
+            "que": "las olas a veces devuelven crías a la arena",
+            "hecho": "visual-playa-tarde-h06"
+          },
+          {
+            "que": "crías hacia el horizonte más brillante",
+            "hecho": "visual-playa-tarde-h07"
+          },
+          {
+            "que": "crías que cruzan la playa solas",
+            "hecho": "visual-playa-tarde-h08"
+          },
+          {
+            "que": "la cantidad de crías y la ropa de los guardarrecursos",
+            "generico": true
+          },
+          {
+            "que": "casas, árboles y un cayuco detrás; visitantes genéricos",
+            "generico": true
+          }
+        ]
+      },
+      "horizonte": "mar"
+    }
+  },
+  "tramos": [
+    {
+      "id": "tortugario-1",
+      "mundo": "tortugario",
+      "desde": 0.0,
+      "hasta": 12.3667,
+      "camara": [
+        {
+          "mira": "vivero.hueco",
+          "azimut": 100,
+          "elevacion": 45,
+          "dist_m": 7,
+          "t": 0.0
+        },
+        {
+          "mira": "vivero.hilera",
+          "azimut": 100,
+          "elevacion": 30,
+          "dist_m": 8,
+          "t": 3.8333
+        },
+        {
+          "mira": "vivero.hilera",
+          "azimut": 110,
+          "elevacion": 30,
+          "dist_m": 7,
+          "t": 5.7
+        },
+        {
+          "mira": "vivero.vivero",
+          "azimut": 90,
+          "elevacion": 30,
+          "dist_m": 15,
+          "t": 11.2667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "vivero",
+          "nombre": "emerger",
+          "de": 0.3,
+          "a": 1,
+          "sfx": "crujido"
+        },
+        {
+          "t": 0.0,
+          "dur": 1.6,
+          "tipo": "resaltar",
+          "lugar": "vivero.hueco"
+        },
+        {
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "vivero",
+          "nombre": "sembrar",
+          "de": 0.5,
+          "a": 1,
+          "t": 4.2333
+        }
+      ]
+    },
+    {
+      "id": "playa-noche-2",
+      "mundo": "playa-noche",
+      "desde": 12.3667,
+      "hasta": 25.8,
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            -10.5
+          ],
+          "azimut": 180,
+          "elevacion": 8,
+          "dist_m": 15.5,
+          "mira_lev_m": 0.2,
+          "t": 12.3667
+        },
+        {
+          "mira": [
+            0.0,
+            -10.0
+          ],
+          "azimut": 182,
+          "elevacion": 10,
+          "dist_m": 18,
+          "t": 19.9
+        },
+        {
+          "mira": [
+            0.0,
+            -7.0
+          ],
+          "azimut": 185,
+          "elevacion": 15,
+          "dist_m": 22,
+          "para": true,
+          "t": 22.1
+        },
+        {
+          "mira": [
+            0.0,
+            -12.0
+          ],
+          "azimut": 185,
+          "elevacion": 13,
+          "dist_m": 27,
+          "t": 25.0333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 12.3667,
+          "dur": 6,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "llegar",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh"
+        },
+        {
+          "dur": 2.2,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "cavar",
+          "de": 0,
+          "a": 1,
+          "t": 22.1
+        },
+        {
+          "dur": 1.4,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "poner",
+          "de": 0,
+          "a": 1,
+          "t": 23.0
+        },
+        {
+          "dur": 1.733,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "volver",
+          "de": 0,
+          "a": 1,
+          "t": 24.0667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "playa.nido",
+          "texto": "Playa de anidación",
+          "sub": "De noche",
+          "t": 12.7,
+          "hasta": 15.3667
+        },
+        {
+          "lugar": "playa.marea-alta",
+          "texto": "Marea alta",
+          "t": 18.6,
+          "hasta": 20.2667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "mapa-3",
+      "mundo": "mapa",
+      "desde": 25.8,
+      "hasta": 31.8333,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 25.8
+        },
+        {
+          "mira": [
+            -90.35,
+            14.2
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 70,
+          "para": true,
+          "t": 27.2333
+        },
+        {
+          "mira": [
+            -90.48,
+            13.8
+          ],
+          "dist_km": 150,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 31.3667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt06"
+          ],
+          "sfx": "whoosh",
+          "t": 27.2333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ubicacion.gt06",
+          "texto": "Santa Rosa",
+          "alto": 40,
+          "t": 26.9667,
+          "hasta": 28.5667
+        },
+        {
+          "lugar": "monterrico",
+          "texto": "Monterrico",
+          "sub": "Reserva de la USAC desde 1977",
+          "alto": 190,
+          "t": 29.0333,
+          "hasta": 31.8333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.5
+    },
+    {
+      "id": "nido-corte-4",
+      "mundo": "nido-corte",
+      "desde": 31.8333,
+      "hasta": 50.0333,
+      "camara": [
+        {
+          "mira": [
+            0.6,
+            0.1
+          ],
+          "azimut": 0,
+          "elevacion": 24,
+          "dist_m": 6.5,
+          "mira_lev_m": 0.2,
+          "t": 31.8333
+        },
+        {
+          "mira": [
+            0.6,
+            0.1
+          ],
+          "azimut": 8,
+          "elevacion": 22,
+          "dist_m": 6.5,
+          "mira_lev_m": 0.2,
+          "t": 40.9
+        },
+        {
+          "mira": [
+            0.6,
+            0.1
+          ],
+          "azimut": 4,
+          "elevacion": 22,
+          "dist_m": 6.5,
+          "mira_lev_m": 0.2,
+          "t": 44.7
+        },
+        {
+          "mira": [
+            0.6,
+            0.1
+          ],
+          "azimut": 0,
+          "elevacion": 24,
+          "dist_m": 6.8,
+          "mira_lev_m": 0.2,
+          "t": 49.2333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 31.8333,
+          "dur": 1.4,
+          "tipo": "fase",
+          "pieza": "nido",
+          "nombre": "abrir",
+          "de": 0,
+          "a": 1,
+          "sfx": "roce"
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "nido",
+          "nombre": "calentar",
+          "de": 0,
+          "a": 0.3,
+          "t": 34.8667
+        },
+        {
+          "dur": 1.6,
+          "tipo": "fase",
+          "pieza": "nido",
+          "nombre": "calentar",
+          "de": 0.3,
+          "a": 0.5,
+          "t": 37.6
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "nido",
+          "nombre": "calentar",
+          "de": 0.5,
+          "a": 0.82,
+          "sfx": "marcador",
+          "t": 44.7
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "nido.camara",
+          "texto": "El nido, bajo la arena",
+          "t": 31.8333,
+          "hasta": 36.0333
+        },
+        {
+          "lugar": "nido.umbral-29",
+          "texto": "29 °C",
+          "t": 37.3333,
+          "hasta": 41.3667
+        },
+        {
+          "lugar": "nido.sensor",
+          "texto": "Arena medida, más arriba que los huevos",
+          "sub": "Otra playa de Santa Rosa · 2018",
+          "t": 42.8333,
+          "hasta": 50.0333
+        }
+      ],
+      "transicion": "oscuro"
+    },
+    {
+      "id": "playa-tarde-5",
+      "mundo": "playa-tarde",
+      "desde": 50.0333,
+      "hasta": 75.5667,
+      "camara": [
+        {
+          "mira": [
+            16.0,
+            -13.0
+          ],
+          "azimut": 180,
+          "elevacion": 13,
+          "dist_m": 14,
+          "mira_lev_m": 0.8,
+          "t": 50.0333
+        },
+        {
+          "mira": [
+            16.0,
+            -15.0
+          ],
+          "azimut": 190,
+          "elevacion": 13,
+          "dist_m": 14,
+          "t": 60.4333
+        },
+        {
+          "mira": [
+            16.0,
+            -14.0
+          ],
+          "azimut": 150,
+          "elevacion": 40,
+          "dist_m": 15,
+          "t": 64.1333
+        },
+        {
+          "mira": [
+            16.0,
+            -17.0
+          ],
+          "azimut": 180,
+          "elevacion": 36,
+          "dist_m": 14,
+          "t": 65.4
+        },
+        {
+          "mira": "playa.crias",
+          "azimut": 185,
+          "elevacion": 36,
+          "dist_m": 15,
+          "t": 69.0
+        },
+        {
+          "mira": "playa.crias",
+          "azimut": 185,
+          "elevacion": 36,
+          "dist_m": 15,
+          "t": 74.2667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 50.0333,
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "liberar",
+          "de": 0,
+          "a": 0.25,
+          "sfx": "whoosh"
+        },
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "visitante-2",
+          "t": 52.1
+        },
+        {
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "liberar",
+          "de": 0.25,
+          "a": 0.4,
+          "t": 58.7667
+        },
+        {
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "liberar",
+          "de": 0.4,
+          "a": 1,
+          "t": 64.1333
+        },
+        {
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "al_mar",
+          "de": 0,
+          "a": 0.7,
+          "sfx": "roce",
+          "t": 65.4
+        },
+        {
+          "t": 69.3,
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "al_mar",
+          "de": 0.7,
+          "a": 0.8
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "playa",
+          "nombre": "al_mar",
+          "de": 0.8,
+          "a": 0.85,
+          "t": 72.8333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "playa.liberacion",
+          "texto": "¿Por qué lejos del nido?",
+          "t": 50.0333,
+          "hasta": 53.1667
+        }
+      ],
+      "transicion": "oscuro"
+    }
+  ]
+}

@@ -1,0 +1,540 @@
+{
+  "_comentario": "La única fuente de precios, rondas, plazos, pagos y términos de videos-comprados/. La leen scripts/comprados.py y la cotización en PDF. Montos en quetzales, sin el 5 % del Régimen de Pequeño Contribuyente (se suma al facturar). Acordado con el usuario el 2026-12-13 (tabla A, paquetes redondos: el minuto baja de Q1,200 a Q550; piso calculado con su hora a Q150: Q600 por proyecto + ≈ Q295 por minuto). Reglas y tono revisados con el usuario el 2026-12-13: rondas 3/2/2, reglas que dan tranquilidad, «con qué cuenta el cliente» al frente. Documento técnico (2026-12-13): cada fase lleva objetivo, por qué importa, actividades, lo que aporta el cliente y su criterio de aceptación. 2026-12-13: sin locutor ni miniatura; plazos fijos guion 3 · storyboard 3 · video 3 días hábiles (2026-12-13, cambiado de 5); el Gantt es el ejemplo con el cliente que revisa el mismo día, sin importar la duración.",
+  "moneda": "Q",
+  "validez_dias": 15,
+  "impuesto": {
+    "tasa": 0.05,
+    "nombre": "Régimen de Pequeño Contribuyente (SAT)",
+    "nota": "Los precios no incluyen el 5 % del Régimen de Pequeño Contribuyente (SAT); se suma al facturar."
+  },
+  "tramos": [
+    {
+      "hasta_s": 60,
+      "precio": 1200,
+      "etiqueta": "Video 3D de hasta 1 minuto"
+    },
+    {
+      "hasta_s": 120,
+      "precio": 1900,
+      "etiqueta": "Video 3D de hasta 2 minutos"
+    },
+    {
+      "hasta_s": 180,
+      "precio": 2500,
+      "etiqueta": "Video 3D de hasta 3 minutos"
+    },
+    {
+      "hasta_s": 300,
+      "precio": 3500,
+      "etiqueta": "Video 3D de hasta 5 minutos"
+    },
+    {
+      "hasta_s": 480,
+      "precio": 4800,
+      "etiqueta": "Video 3D de hasta 8 minutos"
+    },
+    {
+      "hasta_s": 600,
+      "precio": 5500,
+      "etiqueta": "Video 3D de hasta 10 minutos"
+    }
+  ],
+  "minuto_adicional": 500,
+  "formatos_incluidos": 1,
+  "formatos_validos": [
+    "16:9",
+    "9:16",
+    "4:5",
+    "1:1"
+  ],
+  "urgencia": {
+    "recargo": 0.3,
+    "descripcion": "Entrega urgente: los plazos de cada fase se reducen a la mitad"
+  },
+  "extras": {
+    "formato_extra": {
+      "precio": 300,
+      "descripcion": "Formato adicional del mismo video (por ejemplo 9:16 además del 16:9)",
+      "unidad": "por formato"
+    },
+    "subtitulos_idioma": {
+      "precio": 300,
+      "descripcion": "Subtítulos en otro idioma",
+      "unidad": "por idioma"
+    },
+    "ronda_guion": {
+      "precio": 300,
+      "descripcion": "Ronda adicional de cambios al guion",
+      "unidad": "por ronda"
+    },
+    "ronda_storyboard": {
+      "precio": 300,
+      "descripcion": "Ronda adicional de cambios al storyboard",
+      "unidad": "por ronda"
+    },
+    "ronda_video": {
+      "precio": 500,
+      "descripcion": "Ronda adicional de cambios al video (también después de la entrega final)",
+      "unidad": "por ronda"
+    },
+    "hora_adicional": {
+      "precio": 150,
+      "descripcion": "Reunión o trabajo adicional fuera del alcance",
+      "unidad": "por hora"
+    }
+  },
+  "incluye": [
+    "Guion escrito a partir de la información del cliente",
+    "Storyboard con los cuadros clave, el estilo 3D y una muestra de la voz",
+    "Animación 3D completa con narración en voz sintética (IA) en español",
+    "Música y efectos de sonido de la biblioteca del productor",
+    "Subtítulos en español (archivo .srt)",
+    "Un formato de entrega en MP4 (16:9, 9:16, 4:5 o 1:1)"
+  ],
+  "fases": [
+    {
+      "id": "descubrimiento",
+      "nombre": "Descubrimiento",
+      "entregable": "Resumen del proyecto por escrito",
+      "rondas": 0,
+      "plazo_dias": null,
+      "pago": null,
+      "nombre_largo": "Reunión inicial",
+      "objetivo": "Entender qué necesita comunicar, a quién va dirigido y dónde se va a usar el video.",
+      "por_que": "Un video se construye alrededor de una idea central. Definirla desde el inicio evita rehacer trabajo más adelante: la mayoría de los cambios grandes en un proyecto audiovisual nacen de un objetivo que no quedó claro.",
+      "actividades": [
+        "Llamada de 20 a 30 minutos",
+        "Revisión de referencias y material existente",
+        "Definición de duración, formato y canal de publicación"
+      ],
+      "cliente": "Tiempo para la llamada y, si los tiene, ejemplos de videos que le gustan.",
+      "aceptacion": "Usted confirma que el resumen describe lo que necesita.",
+      "nombre_corto": "Reunión inicial"
+    },
+    {
+      "id": "propuesta",
+      "nombre": "Propuesta y cotización",
+      "entregable": "Cotización con su nombre y el monto",
+      "rondas": 1,
+      "plazo_dias": 2,
+      "pago": "anticipo",
+      "nombre_largo": "Propuesta y cotización",
+      "objetivo": "Fijar por escrito el alcance, el precio, el calendario y las condiciones antes de empezar.",
+      "por_que": "Ambas partes saben desde el primer día qué se entrega, cuánto cuesta y cuánto tarda. Es la referencia para cualquier decisión durante el proyecto.",
+      "actividades": [
+        "Cotización con el video descrito y el monto exacto",
+        "Un ajuste a la cotización, si hace falta"
+      ],
+      "cliente": "Revisar la propuesta, aprobarla por escrito y pagar el anticipo.",
+      "aceptacion": "Aprobación por escrito y pago del anticipo.",
+      "nombre_corto": "Propuesta"
+    },
+    {
+      "id": "insumos",
+      "nombre": "Información del cliente",
+      "entregable": "Lista de insumos completa",
+      "rondas": 0,
+      "plazo_dias": null,
+      "pago": null,
+      "nombre_largo": "Información del proyecto",
+      "objetivo": "Reunir todo lo que el video tiene que decir y mostrar.",
+      "por_que": "Es la materia prima del guion. Con la información completa el calendario se cumple; la que llega por partes obliga a reescribir. Por eso los plazos de producción empiezan a contar aquí.",
+      "actividades": [
+        "Lista de información a la medida del proyecto",
+        "Revisión de que esté completa",
+        "Aclaración de dudas en una sola conversación"
+      ],
+      "cliente": "Datos, textos, cifras, logotipos, imágenes de referencia y una persona de contacto.",
+      "aceptacion": "Todos los puntos obligatorios de la lista entregados.",
+      "nombre_corto": "Información"
+    },
+    {
+      "id": "guion",
+      "nombre": "Guion",
+      "entregable": "Guion para aprobar",
+      "rondas": 3,
+      "plazo_dias": 3,
+      "pago": null,
+      "nombre_largo": "Guion",
+      "objetivo": "Escribir lo que dirá la voz y describir lo que se verá en cada escena.",
+      "por_que": "El guion es el plano del video. Ajustar una frase aquí toma minutos; ajustarla con el video animado obliga a grabar la voz y rehacer escenas. Es la fase en la que los cambios cuestan menos.",
+      "actividades": [
+        "Estructura: inicio, desarrollo y cierre",
+        "Narración completa",
+        "Descripción visual por escena",
+        "Revisión de cada dato contra la información entregada"
+      ],
+      "cliente": "Revisar contenido, tono y exactitud; enviar los comentarios de cada revisión en una sola lista.",
+      "aceptacion": "Aprobación por escrito del texto final.",
+      "nombre_corto": "Guion"
+    },
+    {
+      "id": "storyboard",
+      "nombre": "Storyboard",
+      "entregable": "Cuadros clave, estilo y voz",
+      "rondas": 2,
+      "plazo_dias": 3,
+      "pago": "storyboard",
+      "nombre_largo": "Storyboard",
+      "objetivo": "Mostrar cómo se verá el video antes de animarlo completo.",
+      "por_que": "Permite decidir el estilo 3D, los colores, la composición y la voz viendo imágenes reales, cuando todavía es rápido cambiarlos. La versión final no trae sorpresas.",
+      "actividades": [
+        "Cuadros clave de cada escena",
+        "Propuesta de estilo y paleta",
+        "Muestra de la voz narradora",
+        "Propuesta de música"
+      ],
+      "cliente": "Revisar estilo, voz y composición.",
+      "aceptacion": "Aprobación por escrito y pago del segundo desembolso.",
+      "nombre_corto": "Storyboard"
+    },
+    {
+      "id": "video",
+      "nombre": "Video",
+      "entregable": "Video completo con marca de agua y ajustes incluidos",
+      "rondas": 2,
+      "plazo_dias": 3,
+      "pago": null,
+      "nombre_largo": "Producción del video",
+      "objetivo": "Animar el video completo según el guion y el storyboard aprobados.",
+      "por_que": "Aquí se concentra la producción. Usted ve el video completo, con marca de agua, y los ajustes que pida en esta fase no tienen costo.",
+      "actividades": [
+        "Animación 3D de todas las escenas",
+        "Grabación de la narración",
+        "Música, efectos y mezcla",
+        "Subtítulos y control de calidad"
+      ],
+      "cliente": "Revisar el video completo y enviar los ajustes de cada revisión en una sola lista.",
+      "aceptacion": "Aprobación por escrito de la versión final.",
+      "nombre_corto": "Producción"
+    },
+    {
+      "id": "entrega",
+      "nombre": "Entrega final",
+      "entregable": "MP4 final y subtítulos",
+      "rondas": 0,
+      "plazo_dias": 1,
+      "pago": "final",
+      "nombre_largo": "Entrega final",
+      "objetivo": "Entregar los archivos listos para publicar.",
+      "por_que": "Cierra el proyecto con todo lo necesario para usar el video de inmediato en los canales acordados.",
+      "actividades": [
+        "Exportación en el formato acordado, sin marca de agua",
+        "Subtítulos en archivo .srt",
+        "Enlace de descarga"
+      ],
+      "cliente": "Pago del desembolso final.",
+      "aceptacion": "Archivos recibidos.",
+      "nombre_corto": "Entrega final"
+    },
+    {
+      "id": "garantia",
+      "nombre": "Garantía",
+      "entregable": "Arreglo de errores técnicos",
+      "rondas": 0,
+      "plazo_dias": null,
+      "pago": null,
+      "nombre_largo": "Garantía",
+      "objetivo": "Corregir cualquier error técnico que aparezca al publicar el video.",
+      "por_que": "Cada plataforma muestra el video de forma distinta; este periodo cubre los errores de producción sin costo.",
+      "actividades": [
+        "Corrección de erratas, cortes de audio o fallas de exportación"
+      ],
+      "cliente": "Reportar el error dentro del periodo de garantía.",
+      "aceptacion": "Archivo corregido entregado.",
+      "nombre_corto": "Garantía"
+    }
+  ],
+  "pagos": [
+    {
+      "id": "anticipo",
+      "porcentaje": 50,
+      "cuando": "Al aceptar la cotización; arranca el proyecto"
+    },
+    {
+      "id": "storyboard",
+      "porcentaje": 30,
+      "cuando": "Al aprobar el storyboard"
+    },
+    {
+      "id": "final",
+      "porcentaje": 20,
+      "cuando": "Contra la entrega final, sin marca de agua"
+    }
+  ],
+  "plazos": {
+    "respuesta_cliente_dias": 3,
+    "pausa_dias": 20,
+    "cierre_dias": 60,
+    "garantia_dias_naturales": 7,
+    "archivo_dias": 90,
+    "ejemplo_revision_dias": 0,
+    "_ejemplo": "El Gantt de las propuestas es un ejemplo: el cliente devuelve sus correcciones el mismo día que recibe cada entregable (ejemplo_revision_dias = 0); cada día que tarde corre el calendario.",
+    "aprobacion_tacita_dias": 10,
+    "descarga_dias": 30
+  },
+  "terminos": [
+    {
+      "grupo": "Plazos y revisiones",
+      "titulo": "Plazos",
+      "texto": "Los plazos se cuentan en días hábiles (de lunes a viernes, sin asuetos oficiales) desde que la información del proyecto está completa y desde cada lista de cambios. Así el tiempo de producción se dedica por completo al video y no se consume esperando material."
+    },
+    {
+      "grupo": "Plazos y revisiones",
+      "titulo": "Tiempo de respuesta",
+      "texto": "Cada revisión tiene su espacio: si una respuesta toma más de {respuesta_cliente_dias} días hábiles, la fecha de entrega se mueve lo mismo, sin penalización. Si mientras se espera información o un pago pasan {pausa_dias} días hábiles sin noticias, el proyecto se pausa y se retoma en cuanto usted lo indique, según la agenda disponible; a los {cierre_dias}, se da por cerrado y lo pagado cubre el trabajo realizado."
+    },
+    {
+      "grupo": "Plazos y revisiones",
+      "titulo": "Aprobaciones",
+      "texto": "Cada fase se aprueba por escrito (correo o WhatsApp) antes de pasar a la siguiente. La aprobación de la persona de contacto vale por todo el cliente; los comentarios de otras personas llegan a través de ella. Si después se quiere volver a una fase aprobada, se hace como ronda adicional."
+    },
+    {
+      "grupo": "Plazos y revisiones",
+      "titulo": "Aprobación sin respuesta",
+      "texto": "Si un entregable no recibe comentarios en {aprobacion_tacita_dias} días hábiles, o si se publica o se usa, se considera aprobado y el proyecto sigue con la fase siguiente y su pago."
+    },
+    {
+      "grupo": "Plazos y revisiones",
+      "titulo": "Rondas de cambios",
+      "texto": "Cada ronda reúne en una sola lista todos los comentarios de esa revisión; lo que llegue después de enviada la lista pasa a la ronda siguiente. Una ronda ajusta lo que ya está en el entregable. Agregar escenas, temas o personajes, cambiar un estilo ya aprobado o alargar el video es un cambio de alcance, y con gusto se cotiza aparte."
+    },
+    {
+      "grupo": "Plazos y revisiones",
+      "titulo": "Voz y guion",
+      "texto": "La voz se graba con el guion aprobado. Si el texto cambia después de aprobar el storyboard, la voz se graba de nuevo como ronda adicional."
+    },
+    {
+      "grupo": "Plazos y revisiones",
+      "titulo": "Duración",
+      "texto": "La duración la fija el guion aprobado; el video final puede variar hasta un 10 % sin cambio de precio. Si un cambio que usted pide lleva el video a un tramo de precio mayor, se cobra la diferencia."
+    },
+    {
+      "grupo": "Plazos y revisiones",
+      "titulo": "Ajustes y garantía",
+      "texto": "Entre la versión preliminar y la entrega final hay rondas de ajustes incluidas, sin costo. Solo se cobran los cambios que se pidan después de la entrega final ({ronda_video} por ronda). Durante {garantia_dias_naturales} días naturales después de la entrega se corrigen sin costo las fallas técnicas y las diferencias con lo aprobado; la garantía no cubre cambios de opinión ni lo que ya estaba en el guion o el storyboard aprobados."
+    },
+    {
+      "grupo": "Plazos y revisiones",
+      "titulo": "Reuniones y mensajes",
+      "texto": "Incluye la llamada inicial y, cuando haga falta, una llamada de hasta 30 minutos por fase. Las reuniones adicionales se cobran a {hora_adicional} por hora. Los mensajes se responden en días hábiles, en un máximo de un día hábil."
+    },
+    {
+      "grupo": "Pagos y facturación",
+      "titulo": "Forma de pago",
+      "texto": "Cada pago se hace por transferencia o depósito bancario a nombre del productor, y por cada uno se emite factura electrónica. Las comisiones bancarias corren por cuenta de quien envía el pago."
+    },
+    {
+      "grupo": "Pagos y facturación",
+      "titulo": "Impuesto",
+      "texto": "Los precios no incluyen el 5 % del Régimen de Pequeño Contribuyente; se suma en cada factura. Si su empresa es agente de retención, la retención y su constancia se manejan según la ley vigente."
+    },
+    {
+      "grupo": "Pagos y facturación",
+      "titulo": "Pagos y avance",
+      "texto": "Cada fase con pago inicia cuando ese pago está acreditado. Un pago atrasado detiene el trabajo y mueve las fechas lo mismo que dure el atraso. Los archivos finales sin marca de agua se entregan cuando el último pago está acreditado."
+    },
+    {
+      "grupo": "Derechos y uso",
+      "titulo": "Derechos de uso",
+      "texto": "Con el pago completo, usted recibe una licencia de uso del video final, sin límite de tiempo ni de territorio, para comunicar a su organización: redes, sitio web, anuncios pagados, presentaciones y eventos. No incluye revender el video, licenciarlo a terceros ni usar sus escenas o personajes en otras piezas. Puede recortar o editar el MP4 para su propio uso; las versiones editadas por terceros quedan fuera de la garantía."
+    },
+    {
+      "grupo": "Derechos y uso",
+      "titulo": "Versión con marca de agua",
+      "texto": "Es solo para revisión: no se publica ni se comparte fuera de su organización. Si se publica, se considera aprobada y el pago final se vuelve exigible."
+    },
+    {
+      "grupo": "Derechos y uso",
+      "titulo": "Archivos y herramientas",
+      "texto": "Los archivos fuente (escenas 3D y proyecto) no se entregan. Los modelos, la biblioteca y las herramientas siguen siendo del productor, que puede reutilizar sus elementos genéricos en otros trabajos; nunca su información, sus logotipos ni su guion."
+    },
+    {
+      "grupo": "Derechos y uso",
+      "titulo": "Voz y música",
+      "texto": "La voz es sintética, generada con inteligencia artificial, y la música y los efectos salen de la biblioteca del productor."
+    },
+    {
+      "grupo": "Derechos y uso",
+      "titulo": "Portafolio y confidencialidad",
+      "texto": "Su información interna se usa solo para este proyecto y no se comparte. El video puede formar parte del portafolio del productor, siempre después de que usted lo haya publicado. Si usted lo pide por escrito, el video no se muestra en el portafolio."
+    },
+    {
+      "grupo": "Responsabilidades",
+      "titulo": "Contenido del cliente",
+      "texto": "La información, los datos, los logotipos y las imágenes que usted entrega deben ser veraces y contar con los derechos para usarse, y usted responde por ellos frente a terceros. El productor revisa que el guion sea fiel a lo entregado y le señala lo que no cuadre, pero no certifica los datos."
+    },
+    {
+      "grupo": "Responsabilidades",
+      "titulo": "Contenido que no se produce",
+      "texto": "El productor puede declinar contenido difamatorio, engañoso, ilegal o que infrinja derechos de terceros. Si aparece a mitad del proyecto, este se cierra y lo pagado cubre el trabajo realizado."
+    },
+    {
+      "grupo": "Responsabilidades",
+      "titulo": "Alcance de la responsabilidad",
+      "texto": "La responsabilidad del productor se limita al monto pagado por el proyecto. Los resultados del video (alcance, vistas, ventas) y las decisiones de las plataformas no dependen de la producción y no se garantizan."
+    },
+    {
+      "grupo": "Responsabilidades",
+      "titulo": "Fuerza mayor",
+      "texto": "Si un hecho fuera del control de las partes (una enfermedad, un corte de servicios, la falla de un proveedor) detiene el trabajo, se avisa de inmediato y las fechas se mueven lo que dure."
+    },
+    {
+      "grupo": "Cancelación y cierre",
+      "titulo": "Cancelación",
+      "texto": "El anticipo reserva el espacio en la agenda y cubre el arranque; no se reembolsa una vez aceptada la propuesta. Si el proyecto se cancela después de aprobar el storyboard se paga el 80 %, y después de entregar el video con marca de agua, el 100 %. Usted recibe lo producido hasta ese momento, con la licencia al completar el pago."
+    },
+    {
+      "grupo": "Cancelación y cierre",
+      "titulo": "Si el productor no puede terminar",
+      "texto": "Si por causa del productor el proyecto no se puede terminar, se devuelve lo pagado por las fases que no se entregaron."
+    },
+    {
+      "grupo": "Cancelación y cierre",
+      "titulo": "Archivo y nuevas versiones",
+      "texto": "El enlace de descarga está disponible {descarga_dias} días; conviene guardar los archivos. El proyecto se conserva {archivo_dias} días después de la entrega; pasado ese plazo, una versión nueva se cotiza como trabajo nuevo."
+    },
+    {
+      "grupo": "Cancelación y cierre",
+      "titulo": "Validez y acuerdos",
+      "texto": "Esta cotización vale {validez_dias} días desde su fecha. Precios en quetzales. Cualquier diferencia se busca resolver primero conversando; si no se logra, se somete a las leyes y a los tribunales de Guatemala."
+    }
+  ],
+  "a_favor": [
+    {
+      "titulo": "Rondas de cambios en cada fase",
+      "texto": "{rondas_guion} en el guion, {rondas_storyboard} en el storyboard y {rondas_video} en el video, incluidas en el precio."
+    },
+    {
+      "titulo": "Ve el video antes del último pago",
+      "texto": "Recibe el video completo, con marca de agua, y los ajustes de esa revisión no tienen costo. El {pago_final} % final se paga cuando el video ya le convence."
+    },
+    {
+      "titulo": "Solo se cobra lo que va después",
+      "texto": "Los cambios con costo son los que se piden una vez entregado el video final, o las rondas que pasen de las incluidas, y siempre se avisan antes."
+    },
+    {
+      "titulo": "Garantía de {garantia_dias_naturales} días",
+      "texto": "Después de la entrega, cualquier error técnico de la producción (una errata, un corte de audio) se corrige sin costo."
+    },
+    {
+      "titulo": "Nada avanza sin su visto bueno",
+      "texto": "Cada fase se aprueba antes de pasar a la siguiente: guion, storyboard y video se construyen sobre lo que usted ya aprobó."
+    },
+    {
+      "titulo": "Pagos por avance",
+      "texto": "{pago_anticipo} % para arrancar, {pago_storyboard} % al aprobar el storyboard y {pago_final} % contra la entrega final."
+    }
+  ],
+  "fuera_alcance": [
+    "Archivos fuente del proyecto (escenas 3D y archivos de edición)",
+    "Filmación con cámara, actores o locaciones",
+    "Traducción del guion a otro idioma",
+    "Publicación, pauta o administración de redes sociales",
+    "Diseño de marca o de logotipo",
+    "Nuevas escenas, temas o duraciones después de aprobado el guion (se cotizan aparte)",
+    "Verificación independiente de los datos que entrega el cliente"
+  ],
+  "supuestos": [
+    "La información que entrega el cliente es veraz y está completa al iniciar el guion.",
+    "Una sola persona de contacto reúne los comentarios del cliente en cada revisión.",
+    "Las revisiones se responden en {respuesta_cliente_dias} días hábiles.",
+    "La comunicación es por correo o WhatsApp, y las aprobaciones quedan por escrito.",
+    "El video se produce en español.",
+    "Los días hábiles son de lunes a viernes, sin los asuetos oficiales de Guatemala."
+  ],
+  "especificaciones": "MP4 (H.264) en 1080 píxeles de lado menor, 30 cuadros por segundo, audio estéreo y subtítulos en archivo .srt.",
+  "formatos": [
+    {
+      "id": "16:9",
+      "nombre": "Horizontal",
+      "pixeles": "1920 × 1080",
+      "donde": "YouTube, sitio web, presentaciones, pantallas de eventos",
+      "mejor": "Videos largos y todo lo que se ve en computadora, proyector o pantalla grande.",
+      "ojo": "En el teléfono vertical ocupa solo una franja."
+    },
+    {
+      "id": "9:16",
+      "nombre": "Vertical",
+      "pixeles": "1080 × 1920",
+      "donde": "TikTok, Reels, YouTube Shorts, historias y estados de WhatsApp",
+      "mejor": "Videos cortos para el teléfono: llena la pantalla completa.",
+      "ojo": "Los botones de cada aplicación tapan los bordes; textos y subtítulos van en la zona segura."
+    },
+    {
+      "id": "4:5",
+      "nombre": "Vertical de feed",
+      "pixeles": "1080 × 1350",
+      "donde": "Feed de Instagram, Facebook y LinkedIn",
+      "mejor": "Publicaciones en el feed: ocupa más pantalla que un video horizontal o cuadrado.",
+      "ojo": "En TikTok o Reels se ve con franjas."
+    },
+    {
+      "id": "1:1",
+      "nombre": "Cuadrado",
+      "pixeles": "1080 × 1080",
+      "donde": "Feeds, anuncios, WhatsApp y correos",
+      "mejor": "Un solo archivo que se vea bien en muchos lugares.",
+      "ojo": "No llena la pantalla en ninguno."
+    }
+  ],
+  "formatos_recomendacion": [
+    "Si el video se verá sobre todo en YouTube, en un sitio web o en una presentación, elija 16:9.",
+    "Si vivirá en redes y se verá en el teléfono, elija 9:16.",
+    "La combinación más pedida es 16:9 + 9:16: el mismo video para pantalla grande y para el teléfono."
+  ],
+  "preguntas": [
+    {
+      "p": "¿Qué necesito tener listo para empezar?",
+      "r": "Al aceptar la propuesta recibe una lista a la medida del proyecto: los datos y textos del tema, las cifras, sus logotipos, imágenes de referencia y una persona de contacto. El cronograma arranca el día en que esa lista está completa."
+    },
+    {
+      "p": "¿Qué es el storyboard y por qué se aprueba antes del video?",
+      "r": "Es el video en cuadros fijos: un cuadro clave por escena, el estilo 3D, los colores, una muestra de la voz y la música. Aprobarlo antes de animar evita descubrir en el video terminado que algo no era lo esperado, cuando cambiarlo cuesta más."
+    },
+    {
+      "p": "¿Cómo suena la voz? ¿Puedo elegirla?",
+      "r": "Es una voz sintética en español, clara y natural. En el storyboard escucha una muestra con su guion; si no le convence, se propone otra dentro de las rondas incluidas. También se corrige la pronunciación de nombres y siglas."
+    },
+    {
+      "p": "¿Qué pasa si no me gusta el resultado?",
+      "r": "El estilo y la voz se deciden en el storyboard, antes de animar, y el video tiene dos rondas de ajustes incluidas. Usted ve el video completo con marca de agua antes del último pago."
+    },
+    {
+      "p": "¿Qué cuenta como una ronda?",
+      "r": "Una lista con todos los comentarios de una revisión, enviada de una sola vez. Diez cambios en una lista son una ronda; diez mensajes sueltos a lo largo de la semana se reúnen y también cuentan como una."
+    },
+    {
+      "p": "¿Puedo cambiar la duración a mitad del proyecto?",
+      "r": "Sí. Si el nuevo largo cae en otro tramo de precio, se ajusta la diferencia y el calendario, y se deja por escrito antes de seguir."
+    },
+    {
+      "p": "¿Cuánto tarda?",
+      "r": "En el mejor caso, con respuestas el mismo día, unos {total_ejemplo} días hábiles desde que la información está completa. Cada día que tome una revisión se suma al calendario. Con entrega urgente los plazos se reducen a la mitad."
+    },
+    {
+      "p": "¿Qué formato me conviene?",
+      "r": "Depende de dónde se verá: 16:9 para YouTube, web o presentaciones; 9:16 para redes en el teléfono; 4:5 para el feed. La sección de formatos lo explica con ejemplos. Un formato va incluido y cada uno adicional cuesta {formato_extra}."
+    },
+    {
+      "p": "¿En dónde puedo usar el video?",
+      "r": "En la comunicación de su organización: redes, sitio web, anuncios pagados, presentaciones y eventos, sin límite de tiempo. Para televisión o cine, avísenos antes para confirmar las licencias."
+    },
+    {
+      "p": "¿Me entregan los archivos 3D para editarlos?",
+      "r": "No: se entrega el video final en MP4 y sus subtítulos. Puede recortarlo o editarlo para su propio uso; para una versión nueva con otros textos o escenas, se cotiza aparte."
+    },
+    {
+      "p": "¿Cómo se paga y se factura?",
+      "r": "En tres pagos, por transferencia o depósito, con factura electrónica por cada uno. Al precio se suma el 5 % del Régimen de Pequeño Contribuyente, que no es IVA."
+    },
+    {
+      "p": "¿Qué pasa si encuentro un error después de la entrega?",
+      "r": "Durante {garantia_dias_naturales} días se corrigen sin costo las fallas técnicas y lo que no coincida con lo aprobado. Un cambio de contenido después de la entrega cuesta {ronda_video} por ronda."
+    },
+    {
+      "p": "¿Van a mostrar mi video?",
+      "r": "Puede formar parte del portafolio del productor, y nunca antes de que usted lo publique. Si usted lo pide, no se muestra en el portafolio: basta con pedirlo por escrito."
+    }
+  ]
+}

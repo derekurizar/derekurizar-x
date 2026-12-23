@@ -1,0 +1,53 @@
+{
+ "tipo": "lanchamotor",
+ "clase": "objeto",
+ "cuando": "lancha de motor fuera de borda sin toldo, con lanchero y 0–4 pasajeros: navega con proa alzada y estela larga (se lee de lejos), quieta o amarrada",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 7.0,
+  "ancho_m": 1.8,
+  "alto_m": 1.45
+ },
+ "ejemplo": {
+  "objeto": "lanchamotor"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "casco de fibra abierto con pantoque en V, proa larga y alta (arrufo), espejo de popa, regala, defensa de goma y roda; sin toldo, sin franja de color, sin rótulo",
+  "tres bancas de borda a borda con su pata, piso de listones",
+  "motor fuera de borda con capota, abrazadera, pierna, placa, cola con hélice y aleta; la caña con su puño; tanque de combustible con manguera",
+  "lanchero sin rostro sentado a popa por estribor, con gorra y la mano en la caña",
+  "de 0 a 4 pasajeros sin rostro sentados en las dos bancas de adelante; con la pose `_chaleco`, la gente con chaleco salvavidas (cuello y correa)",
+  "cubierta corta de proa con bita, ancla y cabo enrollado; bitas de popa",
+  "luz blanca de popa en su asta y luz bicolor de proa (encendidas de noche)",
+  "estela larga: espuma revuelta del motor y brazos en V; ola de proa con salpicadura; anillos en el agua cuando está quieta",
+  "amarras a babor hacia el muelle (amarrada)"
+ ],
+ "animado": "navegando la proa va alzada (más con la velocidad del actor), el casco vibra y golpetea, la caña y el motor corrigen el rumbo, los pasajeros van echados hacia atrás y la estela y la ola de proa crecen con la marcha; quieta, el motor queda abajo y parado y el casco se mece con un oleaje suave (`periodo`, `alto`), con anillos que laten en el agua; amarrada, el motor se levanta, las amarras se tienden a babor y el lanchero suelta la caña",
+ "gente": true,
+ "distancia_m": [
+  8,
+  720
+ ],
+ "caja_m": [
+  7.9,
+  1.9,
+  1.45
+ ],
+ "poses": [
+  "navegar",
+  "quieta",
+  "amarrada",
+  "navegar_chaleco",
+  "quieta_chaleco",
+  "amarrada_chaleco"
+ ],
+ "notas": "Va sobre el agua (actor con `puntos` o `desde`/`hacia` sobre el río o el lago, o con `lugar` y `rumbo` si está quieta o amarrada; el origen es la línea de flotación). De lejos (300–720 m) se lee con `tamano` 6–8 en el actor (esquema, no a escala): el casco claro, la proa alzada y la estela larga dibujan el rumbo; de cerca (8–250 m), sin `tamano`. Desde el actor: `pose` (navegar | quieta | amarrada; con sufijo `_chaleco` la gente lleva chaleco salvavidas, por defecto no porque no se afirma) y `pose_param: {carga: 3, periodo: 3.5, alto: 0.3}` (carga = pasajeros 0–4, defecto 2 —para 0 pasajeros, junto con otro valor > 0: `{carga: 0, periodo: 4}`—; periodo (s) y alto (m, 0.05–0.6, ilustrativo) = el mecido de quieta). Una pieza con ctx.flota pasa la pose como objeto con `pasajeros`, `chalecos` (true), `periodo` y `alto`. Sin pose: navega si avanza (> 0.3 m/s) o si nadie da la velocidad; si no, quieta. El muelle va a BABOR (a la izquierda del rumbo): las amarras salen por ese lado, a ≈ 1.9 m del eje y 0.55 m sobre el agua. Genérica: sin marca, nombre, número, toldo ni color afirmado; tamaño, bancas y motor ilustrativos (ninguna cifra de capacidad). La gente va dibujada en el objeto, sin rostro ni traje de pueblo (una flota de personajes no se cuelga de otra flota). De noche: luz blanca de popa y bicolor de proa en los tonos bien y mal del estilo."
+}

@@ -1,0 +1,1926 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "campamento",
+      "secuencia": 1,
+      "protagonista": "campamento",
+      "texto": "El Inguat pide frenar las excursiones al volcán Acatenango, en Guatemala.",
+      "titular": {
+        "kicker": "ACATENANGO · 14 DIC 2026",
+        "texto": "Inguat pide frenar las excursiones"
+      },
+      "camara": [
+        {
+          "mira": [
+            -7,
+            55
+          ],
+          "dist_m": 300,
+          "azimut": 0,
+          "elevacion": 8,
+          "mira_lev_m": 16
+        },
+        {
+          "al": "fin",
+          "mira": "campamento.campamento",
+          "azimut": 10,
+          "elevacion": 12,
+          "dist_m": 35
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "campamento",
+          "nombre": "niebla",
+          "de": 1,
+          "a": 0.3,
+          "sfx": "whoosh"
+        },
+        {
+          "t": 0,
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "campamento.refugios"
+        }
+      ],
+      "marcas": [],
+      "cifras": [],
+      "hechos_voz": [
+        "nx-h01"
+      ],
+      "n": 1,
+      "tipo": "gancho"
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "mundo": "campamento",
+      "secuencia": 1,
+      "texto": "Allá arriba, un estudio de Conred halló cabañas y campamentos informales con alta vulnerabilidad física y estructural.",
+      "hechos": [
+        "nx-h05",
+        "nx-h06",
+        "visual-campamento-h01"
+      ],
+      "camara": [
+        {
+          "dice": "cabañas y campamentos informales",
+          "al": "fin",
+          "mira": "campamento.refugios",
+          "azimut": -20,
+          "elevacion": 8,
+          "dist_m": 50,
+          "mira_lev_m": 4
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "campamento",
+          "nombre": "viento",
+          "de": 0.4,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "campamento.refugios",
+          "texto": "Ladera alta del volcán",
+          "sub": "Infraestructura informal",
+          "hasta_dice": "alta vulnerabilidad",
+          "dice": "cabañas y campamentos informales"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "cabañas y campamentos informales",
+          "tipo": "foco",
+          "sobre": "campamento.refugios",
+          "radio_m": 14,
+          "fuerza": 0.6
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "mundo": "campamento",
+      "secuencia": 1,
+      "texto": "Entre sus amenazas: flujos piroclásticos, caída de ceniza, deslizamientos y frío extremo. Por eso recomienda quitar esas cabañas.",
+      "hechos": [
+        "nx-h07",
+        "nx-h06"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -9.4,
+            12.7
+          ],
+          "dist_m": 140,
+          "azimut": -30,
+          "elevacion": 9,
+          "mira_lev_m": 16
+        },
+        {
+          "dice": "Por eso recomienda",
+          "al": "fin",
+          "mira": "campamento.refugios",
+          "dist_m": 50,
+          "azimut": -15,
+          "elevacion": 8,
+          "mira_lev_m": 4
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.3,
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "campamento",
+          "nombre": "niebla",
+          "de": 0.15,
+          "a": 0.45
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "dice": "Entre sus amenazas",
+          "hasta_dice": "Por eso recomienda",
+          "de": [
+            {
+              "en": "campamento.cabana-1",
+              "texto": "Flujos piroclásticos",
+              "hacia": "arriba-izq"
+            },
+            {
+              "en": "campamento.cabana-2",
+              "texto": "Caída de ceniza",
+              "hacia": "arriba-der"
+            },
+            {
+              "en": "campamento.cabana-3",
+              "texto": "Deslizamientos",
+              "hacia": "izq"
+            },
+            {
+              "en": "campamento.cabana-4",
+              "texto": "Frío extremo",
+              "hacia": "der"
+            }
+          ],
+          "cada_s": 1.0,
+          "largo_px": 130
+        },
+        {
+          "dice": "Por eso recomienda",
+          "tipo": "foco",
+          "sobre": "campamento.refugios",
+          "radio_m": 16,
+          "fuerza": 0.6
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "donde",
+      "secuencia": 2,
+      "transicion": "fundido",
+      "fundido_s": 0.5,
+      "texto": "En Chimaltenango, el estudio abarcó más de 5,282 hectáreas de la zona de veda del volcán.",
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "el estudio abarcó",
+          "mira": [
+            -90.85,
+            14.65
+          ],
+          "dist_km": 500,
+          "azimut": 0,
+          "elevacion": 72,
+          "para": true
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.876,
+            14.44
+          ],
+          "dist_km": 85,
+          "azimut": 0,
+          "elevacion": 44
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Chimaltenango",
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt04"
+          ],
+          "sfx": "alfiler"
+        },
+        {
+          "dice": "zona de veda",
+          "dur": 1.4,
+          "tipo": "cumbres",
+          "pieza": "volcan"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "abarcó más de",
+          "valor": "más de 5,282",
+          "rotulo": "hectáreas de zona de veda estudiadas",
+          "cifra": "nx-c01",
+          "fuente": "Conred"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Chimaltenango",
+          "lugar": "ubicacion.gt04",
+          "texto": "Chimaltenango",
+          "hasta_dice": "hectáreas"
+        },
+        {
+          "dice": "zona de veda",
+          "lugar": [
+            -90.876,
+            14.501
+          ],
+          "texto": "Volcán Acatenango",
+          "dura": 1.2,
+          "alto": 0
+        }
+      ],
+      "hechos": [
+        "nx-h05"
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "salida",
+      "secuencia": 3,
+      "texto": "Con datos hasta las seis y cincuenta y cinco de la tarde, el Inguat recomienda no subir y dice que verificará que los operadores estén registrados.",
+      "hechos": [
+        "nx-h01",
+        "nx-h03"
+      ],
+      "camara": [
+        {
+          "dice": "recomienda no subir",
+          "mira": "salida.grupos",
+          "azimut": 265,
+          "elevacion": 24,
+          "dist_m": 50
+        },
+        {
+          "dice": "verificará",
+          "al": "fin",
+          "mira": [
+            -4.4,
+            -3.3
+          ],
+          "dist_m": 30,
+          "azimut": 250,
+          "elevacion": 20,
+          "mira_lev_m": 0.9
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.2,
+          "dur": 2.5,
+          "tipo": "mover",
+          "actor": "guia-s",
+          "a": "salida.grupos"
+        },
+        {
+          "dice": "verificará",
+          "t": 6.5,
+          "tipo": "fase",
+          "pieza": "salida",
+          "nombre": "registro",
+          "de": 0,
+          "a": 1,
+          "dur": 1.2,
+          "sfx": "sello"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Con datos",
+          "lugar": "salida.parqueo",
+          "texto": "Salida del sendero",
+          "hasta_dice": "recomienda no subir",
+          "alto": 230
+        },
+        {
+          "dice": "verificará",
+          "lugar": "salida.mesa",
+          "texto": "Registro de operadores"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "dice": "recomienda no subir",
+          "hasta_dice": "verificará",
+          "sobre": "salida.grupos",
+          "radio_m": 10,
+          "fuerza": 0.5
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "salida",
+      "secuencia": 3,
+      "texto": "No es un cierre: quien suba, lo hará por su cuenta y riesgo.",
+      "hechos": [
+        "nx-h02"
+      ],
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "salida.inicio",
+          "azimut": 265,
+          "elevacion": 24,
+          "dist_m": 55
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "quien suba",
+          "t": 1.2,
+          "dur": 2.6,
+          "tipo": "mover",
+          "actor": "solo",
+          "a": "salida.inicio"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "quien suba",
+          "lugar": "salida.inicio",
+          "texto": "Inicio del sendero"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "cierre",
+      "acto": 3,
+      "mundo": "campamento",
+      "secuencia": 4,
+      "transicion": "corte",
+      "texto": "Conred aclara que su estudio no es una declaratoria de alto riesgo, sino una herramienta para que el Conap ordene el turismo en el volcán.",
+      "hechos": [
+        "nx-h08"
+      ],
+      "final": "Ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.",
+      "camara": [
+        {
+          "mira": [
+            1.2,
+            18.8
+          ],
+          "azimut": 5,
+          "elevacion": 8,
+          "dist_m": 69,
+          "mira_lev_m": 5
+        },
+        {
+          "dice": "herramienta",
+          "mira": [
+            1.2,
+            18.8
+          ],
+          "azimut": 3,
+          "elevacion": 9,
+          "dist_m": 120,
+          "mira_lev_m": 6
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -7,
+            55
+          ],
+          "dist_m": 250,
+          "azimut": 0,
+          "elevacion": 9,
+          "mira_lev_m": 14
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.4,
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "campamento",
+          "nombre": "viento",
+          "de": 0.4,
+          "a": 0.8
+        },
+        {
+          "dice": "el Conap",
+          "t": 5.0,
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "campamento.refugios"
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "La idea es ver de cerca qué tan frágiles son unas cabañas de palo y lámina en una ladera alta: eso se lee con luz de día, sombras asentadas y materiales reconocibles (madera, lámina, lona). El segundo mejor es `noche` (fogatas y cabañas encendidas, el frío de la madrugada), pero ningún hecho verificado dice a qué hora se acampa ni sostiene una escena de noche (C3D19) y `noche` acaba de usarse en luces-campero; `contorno` es para un tiempo que ya no existe y esto es hoy. El mapa del dónde va en `color` (relieve con tinta por altura: se lee el volcán en su cordillera); no en Blender porque usa ubicacion y mapear, que Blender no dibuja.",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "noche"
+    ],
+    "propuesta_por_mundo": {
+      "campamento": "dia",
+      "donde": "color",
+      "salida": "dia"
+    }
+  },
+  "idea_visual": "Las cabañas de palo y lámina en la ladera alta del Acatenango, con excursionistas que siguen subiendo hacia ellas: el lugar que Conred halló frágil y al que el Inguat pide no ir.",
+  "protagonista": "campamento",
+  "mundos": {
+    "campamento": {
+      "escala": "esquema",
+      "receta": "campo",
+      "hora": "dia",
+      "estilo": "dia",
+      "sonido": "amb-viento",
+      "protagonista": "campamento",
+      "piezas": [
+        {
+          "id": "campamento",
+          "tipo": "campamentovolcan",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "cabanas": 5,
+          "tiendas": 0,
+          "gente": 16,
+          "personajes": true,
+          "niebla": 0.15,
+          "viento": 0.4,
+          "fogata_encendida": false,
+          "fondo": true,
+          "semilla": 1,
+          "separacion": 0.6,
+          "tamano_gente": 1.5,
+          "enseres": true,
+          "cumbre_cerca": 1,
+          "cono_alto": 1
+        },
+        {
+          "id": "sube",
+          "tipo": "actor",
+          "objeto": "excursionista",
+          "camino": "campamento.sendero",
+          "claves": [
+            {
+              "t": 0,
+              "s": "5%",
+              "vel_kmh": 3.2
+            }
+          ],
+          "pose": "caminar",
+          "tamano": 2.0
+        },
+        {
+          "id": "guia",
+          "tipo": "actor",
+          "objeto": "excursionista",
+          "junto_a": "sube",
+          "lado_m": 1.2,
+          "pose": "caminar",
+          "pose_param": {
+            "mochila": 1
+          },
+          "tamano": 2.0
+        },
+        {
+          "id": "visitante-1",
+          "tipo": "actor",
+          "objeto": "universitaria",
+          "lugar": "campamento.fogata",
+          "lado_m": 1.5,
+          "rumbo": 200,
+          "pose": "sentado"
+        },
+        {
+          "id": "visitante-2",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "lugar": "campamento.cabana-1",
+          "lado_m": 2,
+          "rumbo": 160,
+          "pose": "de_pie"
+        },
+        {
+          "id": "visitante-4",
+          "tipo": "actor",
+          "objeto": "universitario",
+          "lugar": "campamento.fogata",
+          "lado_m": 2.5,
+          "rumbo": 30,
+          "pose": "sentado"
+        },
+        {
+          "id": "visitante-6",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "campamento.cabana-2",
+          "lado_m": 2,
+          "rumbo": 220,
+          "pose": "de_pie"
+        },
+        {
+          "id": "guia-2",
+          "tipo": "actor",
+          "objeto": "excursionista",
+          "lugar": "campamento.cabana-3",
+          "lado_m": 2,
+          "rumbo": 200,
+          "pose": "gesticular",
+          "pose_param": {
+            "mochila": 1
+          },
+          "tamano": 1.3
+        },
+        {
+          "id": "acomoda",
+          "tipo": "actor",
+          "objeto": "excursionista",
+          "lugar": "campamento.cabana-1",
+          "lado_m": -2.5,
+          "rumbo": 140,
+          "pose": "cuclillas",
+          "tamano": 1.3
+        },
+        {
+          "id": "baja",
+          "tipo": "actor",
+          "objeto": "excursionista",
+          "camino": "campamento.sendero",
+          "claves": [
+            {
+              "t": 0,
+              "s": "35%",
+              "vel_kmh": 2.6
+            }
+          ],
+          "pose": "caminar",
+          "tamano": 2.0
+        },
+        {
+          "id": "pino-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "campamento.sendero",
+          "lado_m": 4,
+          "tamano": 1.2
+        }
+      ],
+      "notas": "Esquema: lugares con nombres genéricos (cabañas, sendero, cumbre, barranca, ladera). Ningún humo, ceniza, lava ni flujo dibujado: el volcán quieto (NX10). Nadie se acerca a la barranca. Sin tiendas de campaña (solo las mencionan guías de operadores) y la fogata apagada.",
+      "escena": {
+        "que_pasa": "En la ladera alta del volcán hay cabañas y campamentos informales donde se queda la gente que sube de excursión; Conred halló que esa infraestructura tiene alta vulnerabilidad física y estructural.",
+        "quien": "excursionistas que suben y acampan, y guías que los llevan",
+        "con_que": "cabañas genéricas de infraestructura informal juntas en un grupo, con su toldo de lona, banco, mochilas con colchoneta, bastones y garrafa; una fogata pequeña apagada",
+        "se_mueve": "el excursionista y su guía suben por el sendero; en las puertas de las cabañas la gente platica, gesticula y acomoda mochilas; los toldos, lonas y láminas sueltas se mueven con el viento; la niebla cruza la ladera",
+        "sostiene": [
+          {
+            "que": "cabañas y campamentos con infraestructura informal en la zona de veda, genéricos",
+            "hecho": "visual-campamento-h01"
+          },
+          {
+            "que": "su alta vulnerabilidad física y estructural (rotulada, sin material afirmado)",
+            "hecho": "nx-h06"
+          },
+          {
+            "que": "guías y operadores con ropa genérica de montaña",
+            "hecho": "visual-campamento-h10"
+          },
+          {
+            "que": "fogata pequeña genérica, apagada",
+            "hecho": "visual-campamento-h09"
+          },
+          {
+            "que": "las amenazas solo como rótulos: ninguna se dibuja ocurriendo",
+            "hecho": "nx-h07"
+          },
+          {
+            "que": "la forma de la ladera, el sendero, la cumbre y la barranca (Esquema)",
+            "generico": true
+          },
+          {
+            "que": "visitantes jóvenes de pie y sentados, pinos dispersos",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "protagonista": "volcan",
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT04"
+        },
+        {
+          "id": "volcan",
+          "tipo": "volcanes",
+          "lugares": [
+            [
+              -90.876,
+              14.501
+            ]
+          ],
+          "radio_km": 11,
+          "alto_m": {
+            "0": 3976
+          },
+          "tono": "acento",
+          "forma": "cono",
+          "encendido": "queda",
+          "realce": 1.3
+        }
+      ],
+      "notas": "Momento ≤ 8 s: país entero → mapear encender GT04 cuando la voz dice «Chimaltenango» → baja al cono; la cifra nx-c01 en la capa con su fuente. Sin polígono de la zona de veda: el set no lo trae y no está verificado."
+    },
+    "salida": {
+      "escala": "esquema",
+      "receta": "campo",
+      "hora": "dia",
+      "estilo": "dia",
+      "sonido": "amb-campo",
+      "protagonista": "salida",
+      "piezas": [
+        {
+          "id": "salida",
+          "tipo": "salidasendero",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "furgones": 2,
+          "sin_furgones": false,
+          "grupos": 3,
+          "caminantes": 5,
+          "registro": 0,
+          "personajes": true,
+          "semilla": 1
+        },
+        {
+          "id": "furgon1",
+          "tipo": "actor",
+          "objeto": "furgon",
+          "camino": "salida.entrada",
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%",
+              "vel_kmh": 18
+            }
+          ],
+          "pose": "marcha"
+        },
+        {
+          "id": "registra",
+          "tipo": "actor",
+          "objeto": "excursionista",
+          "lugar": "salida.toldo",
+          "rumbo": 300,
+          "pose": "sentado_escribir",
+          "pose_param": {
+            "mochila": 1,
+            "mesa": 1
+          }
+        },
+        {
+          "id": "visitante-3",
+          "tipo": "actor",
+          "objeto": "universitario",
+          "lugar": "salida.grupos",
+          "lado_m": 2,
+          "rumbo": 180,
+          "pose": "de_pie"
+        },
+        {
+          "id": "pino-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "salida.letrero",
+          "lado_m": 5,
+          "tamano": 1.3
+        },
+        {
+          "id": "solo",
+          "tipo": "actor",
+          "objeto": "excursionista",
+          "rumbo": 20,
+          "pose": "de_pie",
+          "desde": "salida.grupos",
+          "hacia": "salida.inicio"
+        },
+        {
+          "id": "guia-s",
+          "tipo": "actor",
+          "objeto": "excursionista",
+          "rumbo": 200,
+          "pose": "de_pie",
+          "pose_param": {
+            "mochila": 1
+          },
+          "desde": "salida.parqueo",
+          "hacia": "salida.grupos"
+        },
+        {
+          "id": "visitante-5",
+          "tipo": "actor",
+          "objeto": "universitaria",
+          "lugar": "salida.grupos",
+          "lado_m": 3.5,
+          "rumbo": 160,
+          "pose": "hablar"
+        },
+        {
+          "id": "guia-c",
+          "tipo": "actor",
+          "objeto": "excursionista",
+          "desde": "salida.grupos",
+          "hacia": "salida.toldo",
+          "pose": "de_pie",
+          "pose_param": {
+            "mochila": 1
+          }
+        },
+        {
+          "id": "guia-h",
+          "tipo": "actor",
+          "objeto": "excursionista",
+          "lugar": "salida.grupos",
+          "lado_m": 1.6,
+          "rumbo": 0,
+          "pose": "gesticular",
+          "pose_param": {
+            "mochila": 1
+          }
+        },
+        {
+          "id": "chucho",
+          "tipo": "actor",
+          "objeto": "perro",
+          "desde": "salida.parqueo",
+          "hacia": "salida.grupos",
+          "pose": "caminar"
+        }
+      ],
+      "notas": "Esquema genérico. No dibujar barreras, policías ni un cierre: no hay cierre ordenado (nx-h02). No dibujar grupos que se dan la vuelta: no está verificado que se cumpla el pedido.",
+      "escena": {
+        "que_pasa": "En el punto donde empieza el sendero, los operadores de excursiones llegan con sus grupos; el Inguat les pidió suspender temporalmente las excursiones y dice que verificará que estén registrados.",
+        "quien": "operadores y guías de excursiones, grupos de visitantes",
+        "con_que": "furgones, una mesa de registro bajo un toldo sin logos, mochilas, bastones, un letrero en blanco",
+        "se_mueve": "llega un furgón y se detiene; un guía revisa una lista en la mesa; un grupo espera con sus mochilas; una persona sola empieza el sendero",
+        "sostiene": [
+          {
+            "que": "la mesa de registro en el acceso, genérica y sin logos",
+            "hecho": "visual-salida-h01"
+          },
+          {
+            "que": "un guía que revisa la lista del grupo",
+            "hecho": "visual-salida-h02"
+          },
+          {
+            "que": "operadores con grupos de visitantes",
+            "hecho": "visual-salida-h03"
+          },
+          {
+            "que": "el pedido a los operadores",
+            "hecho": "nx-h01"
+          },
+          {
+            "que": "quien suba lo hará por su cuenta y riesgo",
+            "hecho": "nx-h02"
+          },
+          {
+            "que": "el parqueo, los furgones, el toldo y el letrero en blanco",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un punto de salida genérico: no afirma cuál de los accesos al volcán ni que los grupos ya se detuvieron"
+      }
+    }
+  },
+  "aviso": "Esquema · no a escala · datos preliminares 18:55",
+  "gancho": {
+    "id": "g3",
+    "familia": "caida",
+    "elegido_por": "usuario"
+  },
+  "narracion": "El Inguat pide frenar las excursiones al volcán Acatenango, en Guatemala. Allá arriba, un estudio de Conred halló cabañas y campamentos informales con alta vulnerabilidad física y estructural. Entre sus amenazas: flujos piroclásticos, caída de ceniza, deslizamientos y frío extremo. Por eso recomienda quitar esas cabañas. En Chimaltenango, el estudio abarcó más de 5,282 hectáreas de la zona de veda del volcán. Con datos hasta las seis y cincuenta y cinco de la tarde, el Inguat recomienda no subir y dice que verificará que los operadores estén registrados. No es un cierre: quien suba, lo hará por su cuenta y riesgo. Conred aclara que su estudio no es una declaratoria de alto riesgo, sino una herramienta para que el Conap ordene el turismo en el volcán.",
+  "segundo_golpe_alt": "¿Qué encontró Conred allá arriba?",
+  "corte_dice": "Con datos hasta las seis y cincuenta y cinco de la tarde",
+  "no_afirmar": [
+    "Ninguna erupción, humo, ceniza, flujo piroclástico, deslizamiento ni lava dibujados: son amenazas del estudio, no algo que pasó (nx-h07); van solo como rótulos",
+    "Ningún cierre, barrera, policía ni prohibición: el Conap no dispuso el cierre (nx-h02) y lo del Inguat es recomendación (nx-h01)",
+    "Ningún grupo que se da la vuelta ni cabañas que se desmontan: no está verificado que se cumpla ni que se hayan removido",
+    "Que el informe sea una declaratoria de alto riesgo (nx-h08): la voz solo lo dice para negarlo, como lo aclaró Conred",
+    "Sin polígono de la zona de veda: no hay geodato verificado",
+    "Sin el volcán de Fuego al fondo ni actividad volcánica: ninguna fuente de esta noticia la sostiene",
+    "Ningún herido, muerto ni accidente",
+    "Material de las cabañas (palo, lámina, alambre), terrazas, tiendas, número o distancia entre cabañas y altura del campamento: sin fuente",
+    "Escena de noche, frío mostrado o fogatas encendidas: la hora de acampar no está verificada",
+    "Hora del comunicado del Inguat: solo se dice la hora de corte (18:55)",
+    "Que los operadores se detuvieron, cuál acceso es el permitido o un registro en papel"
+  ],
+  "caption": {
+    "tiktok": "El Inguat pide frenar las excursiones al volcán Acatenango. Datos a las 18:55: recomienda no subir y pide a los operadores suspenderlas por ahora. No es un cierre: quien suba lo hará por su cuenta y riesgo. Un estudio de Conred en más de 5,282 hectáreas de zona de veda halló alta vulnerabilidad en cabañas y campamentos informales. Conred aclara que su estudio no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Volcan #Conred #Inguat",
+    "instagram": "El Inguat pide frenar las excursiones al volcán Acatenango.\n\nDatos a las 18:55: recomienda a los visitantes no subir y pide a los operadores suspender temporalmente las excursiones. Un estudio de Conred halló alta vulnerabilidad física y estructural en las cabañas y campamentos informales de la zona de veda (más de 5,282 hectáreas). Entre sus amenazas: flujos piroclásticos, caída de ceniza, deslizamientos y frío extremo.\n\nConred aclara que su estudio no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Volcan #Conred #Inguat #Turismo",
+    "facebook": "El Inguat pide frenar las excursiones al volcán Acatenango. Datos a las 18:55: recomienda a los visitantes no subir y pide a los operadores suspender temporalmente las excursiones. No es un cierre: quien suba lo hará por su cuenta y riesgo.\n\nEl estudio de Conred, pedido por el Conap, abarcó más de 5,282 hectáreas de zona de veda y halló alta vulnerabilidad en las cabañas y campamentos informales. Conred aclara que su estudio no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Conred",
+    "shorts": "El Inguat pide frenar las excursiones al volcán Acatenango\nDatos a las 18:55. Conred aclara que su estudio no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Shorts"
+  },
+  "palabra_clave": "Acatenango",
+  "portada_encuadre": {
+    "acercar": 0.6
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "elemento": "portada_encuadre",
+      "antes": {
+        "portada_encuadre": null
+      },
+      "cambios": {
+        "acercar": 0.6
+      },
+      "quita": [],
+      "por": "m599 portada vacía"
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "cabañas y campamentos informales"
+      },
+      "cambios": {
+        "dice": "halló"
+      },
+      "quita": [],
+      "por": "VOZ± foco"
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "salida.parqueo"
+      },
+      "cambios": {
+        "mira": {
+          "actor": "furgon1"
+        }
+      },
+      "quita": [],
+      "por": ""
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "quita": [],
+      "por": "crítico 3C11 y 3C12 (probados)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "campamento.campamento",
+        "dist_m": 65,
+        "azimut": -30,
+        "elevacion": 22
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          35.0
+        ],
+        "dist_m": 160,
+        "azimut": -15,
+        "elevacion": 10
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "crítico 3C11 y 3C12 (probados)",
+      "elemento": "mundos.campamento.campamento",
+      "antes": {
+        "niebla": 0.35,
+        "gente": 12
+      },
+      "cambios": {
+        "niebla": 0.15,
+        "gente": 16
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico 3C11 y 3C12 (probados)",
+      "elemento": "voz",
+      "antes": {
+        "frase": "En Chimaltenango, el estudio abarcó más de 5,282 hectáreas de zona de veda del volcán."
+      },
+      "cambios": {
+        "frase": "Volcán en Chimaltenango: el estudio abarcó más de 5,282 hectáreas de su zona de veda."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 5,
+      "quita": [],
+      "por": "3C11: la niebla de la escena 5 parte de la base nueva (0.15) y no vuelve a tapar la ladera",
+      "elemento": "eventos:0",
+      "antes": {
+        "de": 0.35,
+        "a": 0.8
+      },
+      "cambios": {
+        "de": 0.15,
+        "a": 0.45
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 5,
+      "quita": [],
+      "por": "enriquecer: encuadres de salida sin furgones al frente, campamento centrado, foco en el grupo",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "campamento.campamento",
+        "dist_m": 85,
+        "azimut": -30,
+        "elevacion": 20
+      },
+      "cambios": {
+        "mira": [
+          -9.4,
+          12.7
+        ],
+        "dist_m": 62,
+        "azimut": 15,
+        "elevacion": 20
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 2,
+      "quita": [],
+      "por": "enriquecer: encuadres de salida sin furgones al frente, campamento centrado, foco en el grupo",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 40,
+        "elevacion": 13
+      },
+      "cambios": {
+        "dist_m": 55,
+        "elevacion": 24
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 3,
+      "quita": [],
+      "por": "enriquecer: encuadres de salida sin furgones al frente, campamento centrado, foco en el grupo",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 46,
+        "elevacion": 13
+      },
+      "cambios": {
+        "dist_m": 50,
+        "elevacion": 24
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 3,
+      "quita": [],
+      "por": "enriquecer: encuadres de salida sin furgones al frente, campamento centrado, foco en el grupo",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 26.0,
+        "elevacion": 14
+      },
+      "cambios": {
+        "dist_m": 30,
+        "elevacion": 20
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 3,
+      "quita": [],
+      "por": "enriquecer: encuadres de salida sin furgones al frente, campamento centrado, foco en el grupo",
+      "elemento": "anotaciones:0",
+      "antes": null,
+      "cambios": {
+        "tipo": "foco",
+        "dice": "recomienda no subir",
+        "hasta_dice": "verificará",
+        "sobre": "salida.grupos",
+        "radio_m": 10,
+        "fuerza": 0.5
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "enriquecer: quien acomoda la mochila sale de debajo del rótulo",
+      "elemento": "mundos.campamento.acomoda",
+      "antes": {
+        "lugar": "campamento.cabana-4",
+        "lado_m": 1.8
+      },
+      "cambios": {
+        "lugar": "campamento.cabana-1",
+        "lado_m": -2.5
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 5,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C11 escena 5 y 3C14 sonidos",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -9.4,
+          12.7
+        ],
+        "dist_m": 62,
+        "azimut": 15,
+        "elevacion": 20
+      },
+      "cambios": {
+        "mira": [
+          -9.4,
+          12.7
+        ],
+        "dist_m": 85,
+        "azimut": -30,
+        "elevacion": 20
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C11 escena 5 y 3C14 sonidos",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "sello"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico vuelta 2: 3C11 escena 5 y 3C14 sonidos",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "alfiler"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "por": "gancho g3 elegido por el usuario abre en «campamento»: C3D13 pide que el mundo del gancho no vuelva salvo en el cierre; las escenas del campamento siguen al gancho, la salida después, y el cierre vuelve al campamento (bucle C3D10). La frase del Inguat nombra su sujeto.",
+      "reorden": {
+        "antes": [
+          1,
+          4,
+          5,
+          3,
+          2,
+          6,
+          7
+        ],
+        "ahora": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "gancho g3 elegido: cuadro 0 con evento visible (M3D9) y cierre de vuelta al campamento (M3D6)",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          2.5,
+          37.5
+        ],
+        "dist_m": 60
+      },
+      "cambios": {
+        "mira": [
+          1.2,
+          18.8
+        ],
+        "dist_m": 69
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "gancho g3 elegido: cuadro 0 con evento visible (M3D9) y cierre de vuelta al campamento (M3D6)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": [
+          2.5,
+          37.5
+        ]
+      },
+      "cambios": {
+        "mira": [
+          1.2,
+          18.8
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "gancho g3 elegido: cuadro 0 con evento visible (M3D9) y cierre de vuelta al campamento (M3D6)",
+      "elemento": "eventos:1",
+      "antes": {
+        "dice": "el Conap",
+        "t": 5.0,
+        "dur": 2.5,
+        "tipo": "mover",
+        "actor": "sube",
+        "a": "campamento.refugios"
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "gancho g3 elegido: cuadro 0 con evento visible (M3D9) y cierre de vuelta al campamento (M3D6)",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "dice": "el Conap",
+        "t": 5.0,
+        "dur": 2.4,
+        "tipo": "resaltar",
+        "lugar": "campamento.refugios"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "gancho g3 elegido: cuadro 0 con evento visible (M3D9) y cierre de vuelta al campamento (M3D6)",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "t": 0,
+        "dur": 3.0,
+        "tipo": "resaltar",
+        "lugar": "campamento.refugios"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Conred aclara que no es una declaratoria de alto riesgo, sino una herramienta para que el Conap ordene el turismo en el volcán.",
+        "final": "Ahora el informe sirve al Conap para ordenar el turismo en el Acatenango."
+      },
+      "cambios": {
+        "texto": "Conred aclara que no es una declaratoria de alto riesgo, sino una herramienta para que el Conap ordene el turismo en el volcán.",
+        "final": "Ahora el informe sirve al Conap para ordenar el turismo en el Acatenango."
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "captions desde el guion final: gancho g3 y cierre c1",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Acatenango: el Inguat pide a los operadores frenar las subidas tras el estudio de Conred. No es un cierre: quien suba lo hará por su cuenta y riesgo. El estudio abarcó más de 5,282 hectáreas de zona de veda y halló alta vulnerabilidad en cabañas y campamentos informales. Datos a las 18:55.\n\n#Guatemala #Acatenango #Volcan #Conred #Inguat",
+        "instagram": "Acatenango: el Inguat recomienda no subir al volcán y pide a los operadores suspender temporalmente las excursiones.\n\nUn estudio de Conred halló alta vulnerabilidad física y estructural en las cabañas y campamentos informales de la zona de veda (más de 5,282 hectáreas). Conred aclara que no es una declaratoria de alto riesgo. Datos a las 18:55.\n\n#Guatemala #Acatenango #Volcan #Conred #Inguat #Turismo",
+        "facebook": "Acatenango: el Inguat recomienda a los visitantes no subir y pide a los operadores suspender temporalmente las excursiones. No es un cierre: quien suba lo hará por su cuenta y riesgo.\n\nEl estudio de Conred, pedido por el Conap, abarcó más de 5,282 hectáreas de zona de veda y halló alta vulnerabilidad en las cabañas y campamentos informales. Datos a las 18:55.\n\n#Guatemala #Acatenango #Conred",
+        "shorts": "Acatenango: Inguat pide frenar las subidas tras estudio de Conred\nDatos a las 18:55. No es un cierre: quien suba lo hará por su cuenta y riesgo.\n\n#Guatemala #Acatenango #Shorts"
+      },
+      "cambios": {
+        "tiktok": "El Inguat pide frenar las excursiones al volcán Acatenango. Datos a las 18:55: recomienda no subir y pide a los operadores suspenderlas por ahora. No es un cierre: quien suba lo hará por su cuenta y riesgo. Un estudio de Conred en más de 5,282 hectáreas de zona de veda halló alta vulnerabilidad en cabañas y campamentos informales. Conred aclara que no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Volcan #Conred #Inguat",
+        "instagram": "El Inguat pide frenar las excursiones al volcán Acatenango.\n\nDatos a las 18:55: recomienda a los visitantes no subir y pide a los operadores suspender temporalmente las excursiones. Un estudio de Conred halló alta vulnerabilidad física y estructural en las cabañas y campamentos informales de la zona de veda (más de 5,282 hectáreas). Entre sus amenazas: flujos piroclásticos, caída de ceniza, deslizamientos y frío extremo.\n\nConred aclara que no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Volcan #Conred #Inguat #Turismo",
+        "facebook": "El Inguat pide frenar las excursiones al volcán Acatenango. Datos a las 18:55: recomienda a los visitantes no subir y pide a los operadores suspender temporalmente las excursiones. No es un cierre: quien suba lo hará por su cuenta y riesgo.\n\nEl estudio de Conred, pedido por el Conap, abarcó más de 5,282 hectáreas de zona de veda y halló alta vulnerabilidad en las cabañas y campamentos informales. Conred aclara que no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Conred",
+        "shorts": "El Inguat pide frenar las excursiones al volcán Acatenango\nDatos a las 18:55. Conred aclara que no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "elemento": "marcas:0",
+      "antes": {
+        "alto": null
+      },
+      "cambios": {
+        "alto": 230
+      },
+      "quita": [],
+      "por": "M3D20 la marca tapa a guia-s en 4:5"
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 6,
+      "elemento": "marcas:1",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 1.2
+      },
+      "quita": [],
+      "por": "VOZ± M3D13 la marca cruza el fundido al cierre"
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "elemento": "reordenar",
+      "antes": {
+        "orden": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "cambios": {
+        "orden": [
+          1,
+          2,
+          3,
+          6,
+          4,
+          5,
+          7
+        ]
+      },
+      "quita": [],
+      "por": "usuario 2026-12-14: el mapa (antes la 6) pasa a la 4, tras «Por eso recomienda quitar esas cabañas.», para que lo del estudio de Conred vaya junto; las voces de 4 y 5 pasan a 5 y 6 sin cambiar (audio corrido con ellas)"
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-14: voz del mapa y del cierre dictadas; el volcán de referencia, más visible",
+      "elemento": "voz",
+      "antes": {
+        "frase": "Volcán en Chimaltenango: el estudio abarcó más de 5,282 hectáreas de su zona de veda."
+      },
+      "cambios": {
+        "frase": "En Chimaltenango, el estudio abarcó más de 5,282 hectáreas de la zona de veda del volcán."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "usuario 2026-12-14: voz del mapa y del cierre dictadas; el volcán de referencia, más visible",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Conred aclara que no es una declaratoria de alto riesgo, sino una herramienta para que el Conap ordene el turismo en el volcán.",
+        "final": "Ahora el informe sirve al Conap para ordenar el turismo en el Acatenango."
+      },
+      "cambios": {
+        "texto": "Conred aclara que su estudio no es una declaratoria de alto riesgo, sino una herramienta para que el Conap ordene el turismo en el volcán.",
+        "final": "Ahora el informe sirve al Conap para ordenar el turismo en el Acatenango."
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "usuario 2026-12-14: voz del mapa y del cierre dictadas; el volcán de referencia, más visible",
+      "elemento": "mundos.donde.volcan",
+      "antes": {
+        "radio_km": 5
+      },
+      "cambios": {
+        "radio_km": 8
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-14: voz del mapa y del cierre dictadas; el volcán de referencia, más visible",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_km": 160,
+        "elevacion": 62,
+        "mira": [
+          -90.876,
+          14.42
+        ]
+      },
+      "cambios": {
+        "dist_km": 90,
+        "elevacion": 38,
+        "mira": [
+          -90.876,
+          14.45
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-14: voz del mapa y del cierre dictadas; el volcán de referencia, más visible",
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": "zona de veda"
+      },
+      "cambios": {
+        "hasta_dice": "hectáreas"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "captions con la voz nueva del cierre",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "El Inguat pide frenar las excursiones al volcán Acatenango. Datos a las 18:55: recomienda no subir y pide a los operadores suspenderlas por ahora. No es un cierre: quien suba lo hará por su cuenta y riesgo. Un estudio de Conred en más de 5,282 hectáreas de zona de veda halló alta vulnerabilidad en cabañas y campamentos informales. Conred aclara que no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Volcan #Conred #Inguat",
+        "instagram": "El Inguat pide frenar las excursiones al volcán Acatenango.\n\nDatos a las 18:55: recomienda a los visitantes no subir y pide a los operadores suspender temporalmente las excursiones. Un estudio de Conred halló alta vulnerabilidad física y estructural en las cabañas y campamentos informales de la zona de veda (más de 5,282 hectáreas). Entre sus amenazas: flujos piroclásticos, caída de ceniza, deslizamientos y frío extremo.\n\nConred aclara que no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Volcan #Conred #Inguat #Turismo",
+        "facebook": "El Inguat pide frenar las excursiones al volcán Acatenango. Datos a las 18:55: recomienda a los visitantes no subir y pide a los operadores suspender temporalmente las excursiones. No es un cierre: quien suba lo hará por su cuenta y riesgo.\n\nEl estudio de Conred, pedido por el Conap, abarcó más de 5,282 hectáreas de zona de veda y halló alta vulnerabilidad en las cabañas y campamentos informales. Conred aclara que no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Conred",
+        "shorts": "El Inguat pide frenar las excursiones al volcán Acatenango\nDatos a las 18:55. Conred aclara que no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Shorts"
+      },
+      "cambios": {
+        "tiktok": "El Inguat pide frenar las excursiones al volcán Acatenango. Datos a las 18:55: recomienda no subir y pide a los operadores suspenderlas por ahora. No es un cierre: quien suba lo hará por su cuenta y riesgo. Un estudio de Conred en más de 5,282 hectáreas de zona de veda halló alta vulnerabilidad en cabañas y campamentos informales. Conred aclara que su estudio no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Volcan #Conred #Inguat",
+        "instagram": "El Inguat pide frenar las excursiones al volcán Acatenango.\n\nDatos a las 18:55: recomienda a los visitantes no subir y pide a los operadores suspender temporalmente las excursiones. Un estudio de Conred halló alta vulnerabilidad física y estructural en las cabañas y campamentos informales de la zona de veda (más de 5,282 hectáreas). Entre sus amenazas: flujos piroclásticos, caída de ceniza, deslizamientos y frío extremo.\n\nConred aclara que su estudio no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Volcan #Conred #Inguat #Turismo",
+        "facebook": "El Inguat pide frenar las excursiones al volcán Acatenango. Datos a las 18:55: recomienda a los visitantes no subir y pide a los operadores suspender temporalmente las excursiones. No es un cierre: quien suba lo hará por su cuenta y riesgo.\n\nEl estudio de Conred, pedido por el Conap, abarcó más de 5,282 hectáreas de zona de veda y halló alta vulnerabilidad en las cabañas y campamentos informales. Conred aclara que su estudio no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Conred",
+        "shorts": "El Inguat pide frenar las excursiones al volcán Acatenango\nDatos a las 18:55. Conred aclara que su estudio no es una declaratoria de alto riesgo: ahora el informe sirve al Conap para ordenar el turismo en el Acatenango.\n\n#Guatemala #Acatenango #Shorts"
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          -90.876,
+          14.45
+        ],
+        "dist_km": 90,
+        "azimut": 0,
+        "elevacion": 38
+      },
+      "cambios": {
+        "mira": [
+          -90.901,
+          14.597
+        ],
+        "dist_km": 28,
+        "azimut": 0,
+        "elevacion": 38
+      },
+      "quita": [],
+      "por": "usuario: el volcán de referencia se ve poco; la cámara baja hasta el cono"
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          -90.901,
+          14.597
+        ],
+        "dist_km": 28,
+        "azimut": 0,
+        "elevacion": 38
+      },
+      "cambios": {
+        "mira": [
+          -90.876,
+          14.44
+        ],
+        "dist_km": 70,
+        "azimut": 0,
+        "elevacion": 34
+      },
+      "quita": [],
+      "por": "usuario: el volcán de referencia, en perfil y sobre la cifra"
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "usuario 2026-12-14: el volcán de referencia, más alto (realce del constructor, b1)",
+      "elemento": "mundos.donde.volcan",
+      "antes": {
+        "realce": null
+      },
+      "cambios": {
+        "realce": 1.5
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario 2026-12-14: el volcán de referencia, más alto (realce del constructor, b1)",
+      "elemento": "marcas:1",
+      "antes": {
+        "alto": null
+      },
+      "cambios": {
+        "alto": 0
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "realce 1.5 dejaba una aguja en el storyboard; 1.3 se lee como volcán más alto que el relieve vecino",
+      "elemento": "mundos.donde.volcan",
+      "antes": {
+        "realce": 1.5
+      },
+      "cambios": {
+        "realce": 1.3
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "retoque usuario 2026-12-14: cámara más baja para que el cono se lea",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          2.5,
+          37.5
+        ],
+        "dist_m": 160,
+        "azimut": 0,
+        "elevacion": 25,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          2,
+          55
+        ],
+        "dist_m": 160,
+        "azimut": 0,
+        "elevacion": 9,
+        "mira_lev_m": 8
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque usuario 2026-12-14: cámara más baja para que el cono se lea",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          2.5,
+          37.5
+        ],
+        "dist_m": 160,
+        "azimut": 0,
+        "elevacion": 25,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          2,
+          55
+        ],
+        "dist_m": 160,
+        "azimut": 0,
+        "elevacion": 9,
+        "mira_lev_m": 8
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "retoque usuario: las cabañas no pegadas al borde izquierdo en el cuadro 0",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          2,
+          55
+        ]
+      },
+      "cambios": {
+        "mira": [
+          -7,
+          55
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque usuario: las cabañas no pegadas al borde izquierdo en el cuadro 0",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": [
+          2,
+          55
+        ]
+      },
+      "cambios": {
+        "mira": [
+          -7,
+          55
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 2,
+      "quita": [],
+      "por": "retoque usuario 2026-12-14: cámaras del campamento más bajas para que el cono se lea",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 15,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "elevacion": 8,
+        "mira_lev_m": 4
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 3,
+      "quita": [],
+      "por": "retoque usuario 2026-12-14: cámaras del campamento más bajas para que el cono se lea",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 20,
+        "dist_m": 85,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "elevacion": 9,
+        "dist_m": 110,
+        "mira_lev_m": 6
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 3,
+      "quita": [],
+      "por": "retoque usuario 2026-12-14: cámaras del campamento más bajas para que el cono se lea",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 14,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "elevacion": 8,
+        "mira_lev_m": 4
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque usuario 2026-12-14: cámaras del campamento más bajas para que el cono se lea",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 16,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "elevacion": 8,
+        "mira_lev_m": 5
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "retoque usuario 2026-12-14: cámaras del campamento más bajas para que el cono se lea",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 20,
+        "dist_m": 95,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "elevacion": 9,
+        "dist_m": 120,
+        "mira_lev_m": 6
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": null,
+      "quita": [],
+      "por": "usuario 2026-12-14: el volcán más alto (cono_alto) y la toma abierta más lejos",
+      "elemento": "mundos.campamento.campamento",
+      "antes": {
+        "cono_alto": null
+      },
+      "cambios": {
+        "cono_alto": 1
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "quita": [],
+      "por": "usuario 2026-12-14: el volcán más alto (cono_alto) y la toma abierta más lejos",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 160,
+        "elevacion": 9
+      },
+      "cambios": {
+        "dist_m": 220,
+        "elevacion": 10
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "quita": [],
+      "por": "usuario 2026-12-14: el volcán más alto (cono_alto) y la toma abierta más lejos",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 160,
+        "elevacion": 9
+      },
+      "cambios": {
+        "dist_m": 220,
+        "elevacion": 10
+      }
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 1,
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 220,
+        "elevacion": 10,
+        "mira_lev_m": 8
+      },
+      "cambios": {
+        "dist_m": 250,
+        "elevacion": 9,
+        "mira_lev_m": 14
+      },
+      "quita": [],
+      "por": "usuario: la cima entera en el cuadro 0"
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 7,
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 220,
+        "elevacion": 10,
+        "mira_lev_m": 8
+      },
+      "cambios": {
+        "dist_m": 250,
+        "elevacion": 9,
+        "mira_lev_m": 14
+      },
+      "quita": [],
+      "por": "usuario: la cima entera en la toma abierta del cierre (bucle con el cuadro 0)"
+    },
+    {
+      "fecha": "2026-12-14",
+      "escena": 3,
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 110,
+        "mira_lev_m": 6
+      },
+      "cambios": {
+        "dist_m": 140,
+        "mira_lev_m": 16
+      },
+      "quita": [],
+      "por": "usuario: que el cono alto se lea detrás de las cabañas"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 1,
+      "elemento": "camara:0",
+      "antes": {
+        "mira_lev_m": 14,
+        "dist_m": 250
+      },
+      "cambios": {
+        "mira_lev_m": 10,
+        "dist_m": 270
+      },
+      "quita": [],
+      "por": "crítico 3C14: la cima del cono pegada al titular y el tercio inferior solo pasto"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 1,
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 9
+      },
+      "cambios": {
+        "elevacion": 16
+      },
+      "quita": [],
+      "por": "crítico 3C14: cámara más alta para bajar la cima del cono bajo el titular"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 1,
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 16,
+        "mira_lev_m": 10,
+        "dist_m": 270
+      },
+      "cambios": {
+        "elevacion": 8,
+        "mira_lev_m": 16,
+        "dist_m": 300
+      },
+      "quita": [],
+      "por": "crítico 3C14: alejar y bajar la cámara para que la cima quede bajo el titular"
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 4,
+      "quita": [],
+      "por": "el cono del mapa se veía como una aguja (cámara a 34° y 70 km con realce 1.3); usuario 2026-12-14: el volcán de referencia más alto, no una aguja",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_km": 70,
+        "elevacion": 34
+      },
+      "cambios": {
+        "dist_km": 110,
+        "elevacion": 52
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": null,
+      "quita": [],
+      "por": "el cono del mapa se veía como una aguja (cámara a 34° y 70 km con realce 1.3); usuario 2026-12-14: el volcán de referencia más alto, no una aguja",
+      "elemento": "mundos.donde.volcan",
+      "antes": {
+        "realce": 1.3
+      },
+      "cambios": {
+        "realce": 1
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": 4,
+      "quita": [],
+      "por": "punto intermedio: el cono del mapa ni aguja ni plano",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_km": 110,
+        "elevacion": 52
+      },
+      "cambios": {
+        "dist_km": 85,
+        "elevacion": 44
+      }
+    },
+    {
+      "fecha": "2026-12-15",
+      "escena": null,
+      "quita": [],
+      "por": "punto intermedio: el cono del mapa ni aguja ni plano",
+      "elemento": "mundos.donde.volcan",
+      "antes": {
+        "realce": 1,
+        "radio_km": 8
+      },
+      "cambios": {
+        "realce": 1.3,
+        "radio_km": 11
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "propio",
+    "por": "usuario"
+  },
+  "id": "video3d-acatenango-cabanas-conred",
+  "slug": "acatenango-cabanas-conred",
+  "tema": "Inguat pide frenar las excursiones al volcán Acatenango tras el estudio de Conred que halló muy vulnerables las cabañas y campamentos informales",
+  "fecha": "2026-12-14",
+  "paleta": "jade",
+  "musica": "jade-1",
+  "desde": null,
+  "modo": "express",
+  "evento": {
+    "tipo": "desastre",
+    "que": "Inguat pidió frenar las excursiones al volcán Acatenango tras el estudio de Conred que halló muy vulnerables las cabañas y campamentos informales",
+    "cuando": "2026-12-14T12:00",
+    "donde": "volcán Acatenango",
+    "corte": "2026-12-14T18:55",
+    "minutos": 101,
+    "a_medida": true
+  },
+  "motor": "three",
+  "duracion_s": 53.9,
+  "creditos_voz": 513
+}

@@ -1,0 +1,63 @@
+{
+ "tipo": "cercacana",
+ "clase": "objeto",
+ "cuando": "un tramo de cerca de caña (varas atadas a dos travesaños) que divide solares entre ranchos; con lluvia, variante 3–4 la oscurece",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 20.0,
+  "ancho_m": 0.3,
+  "alto_m": 1.6
+ },
+ "poses": [
+  "cerca"
+ ],
+ "variantes": "variante del actor = el color de la caña: 0 nueva (paja verdosa), 1 seca, 2 vieja (gris), 3 mojada, 4 empapada; con lluvia, 3 o 4; sin variante, una al azar por id: pásala siempre",
+ "ejemplo": {
+  "objeto": "cercacana"
+ },
+ "uso": {
+  "id": "cerca-solar-1",
+  "tipo": "actor",
+  "objeto": "cercacana",
+  "lugar": "solar-1",
+  "rumbo": 15,
+  "variante": 3,
+  "pose": "cerca",
+  "pose_param": {
+   "trecho": 24,
+   "alto": 1.7
+  }
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "varas de caña verticales con su hueco y nudos",
+  "dos travesaños horizontales",
+  "amarres de bejuco en los cruces",
+  "horcones con horqueta cada 3 m y uno de remate"
+ ],
+ "animado": "el viento mece cada paño un poco (≈ 0.5°), desfasado a lo largo del tramo",
+ "gente": false,
+ "distancia_m": [
+  8,
+  400
+ ],
+ "caja_m": [
+  20,
+  0.3,
+  1.6
+ ],
+ "pose_param": {
+  "trecho": "largo del tramo: 5–60 m (defecto 20)",
+  "alto": "alto de las varas: 1–2.5 m (defecto 1.6)",
+  "nota": "actor quieto: lugar + rumbo (hacia dónde corre la cerca); pose «cerca» opcional; varios tramos en línea para dividir solares"
+ },
+ "notas": "Genérica: caña y bejuco, sin alambre ni postes aserrados (vale para el siglo XVI). Con lluvia, variante 3 (mojada) o 4 (empapada): el color es de la instancia y no cambia con el tiempo dentro del tramo.",
+ "usa": []
+}

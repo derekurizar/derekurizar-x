@@ -1,0 +1,196 @@
+{
+ "tipo": "tortugario",
+ "clase": "pieza",
+ "cuando": "tortugario de playa: vivero con techo de sombra donde guardarrecursos siembran huevos hueco por hueco con estacas; las crías emergen de un hueco",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del vivero (un lugar del mundo o [x, y] en metros en un esquema). La pieza trae su propio suelo en 60 m a la redonda (playa de arena negra, duna, mar, llanura con bosque seco, cultivos y casas): sin `ambiente` alrededor"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el mar desde el vivero (grados; 0 = este, 90 = norte): el vivero es perpendicular a la costa, con la entrada hacia la playa. De frente desde la playa: azimut = rumbo + 90. Los huecos de cerca: mira «<id>.hueco» o «<id>.hilera», dist 3–6, elevación 20–35°; el vivero entero: mira «<id>.vivero», dist 12–20, elevación 20–35°; con la playa y el mar: dist 30–60"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = vivero de 13 × 9 m, block a 0.6 m, malla a 1.4 m, techo a 2.4 m, huecos de 30 cm, personas de 1.7 m; una maqueta, no a escala)"
+  },
+  "huecos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    72
+   ],
+   "defecto": 36,
+   "descripcion": "cuántos huecos se siembran (y cuántas estacas quedan) en 6 hileras de 12, hilera por hilera. Ilustrativo: ninguna fuente da el número de huecos de un vivero; un número que la voz dice pasa por el respaldo de las cifras"
+  },
+  "sembrar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "la fase «sembrar» (evento `fase` de 0 a 1; LA FASE MANDA, sin evento vale este parámetro): el primer 10 % los guardarrecursos llegan de la playa por la entrada; después, hueco por hueco: se cava, bajan los huevos, se tapa y se clava la estaca, y cada quien camina a su siguiente hueco. 0 = el vivero vacío con la gente en la playa; 1 = todas las estacas"
+  },
+  "emerger": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «emerger» (evento `fase` de 0 a 1; la fase manda): la arena del hueco `hueco_emerger` tiembla y se abre (0–0.45) y salen las crías una tras otra y se arrastran alrededor (0.3–1). Con emerger > 0 la gente mira el hueco. No dice a qué hora nacen: la hora es del mundo"
+  },
+  "hueco_emerger": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    71
+   ],
+   "defecto": 10,
+   "descripcion": "qué hueco emerge (0 = el del fondo de la primera hilera; 10 = el penúltimo de la primera hilera, cerca de la entrada y fuera del techo); se publica como «<id>.hueco». Debe ser menor que `huecos`"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "cuántos guardarrecursos (ropa de trabajo neutra, sin insignia ni uniforme)"
+  },
+  "crias": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    16
+   ],
+   "defecto": 10,
+   "descripcion": "cuántas crías se dibujan saliendo del hueco (ilustrativo, no un conteo; pequeñas y oscuras, al doble de su tamaño para leerse)"
+  },
+  "techo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "qué parte del largo del vivero cubre el sarán del techo de sombra, desde el fondo (corte de maqueta: 1 = todo cubierto; el resto queda en armazón para ver los huecos)"
+  },
+  "kiosco": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el kiosco frente a la playa (genérico; de noche, su foco es la única luz)"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente de la biblioteca de personajes (vecino_urbano y vecina_urbana: camisa y pantalón, sin insignia); false = `persona` sin rostro"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "variación fija de la vegetación, los troncos, los tonos y las crías"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "vecino_urbano",
+  "vecina_urbana",
+  "persona"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "vivero",
+  "azimut": 115,
+  "elevacion": 26,
+  "dist": 13
+ },
+ "ejemplo": {
+  "id": "tortugario",
+  "tipo": "tortugario",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "huecos": 36,
+  "sembrar": 0.55,
+  "emerger": 0,
+  "hueco_emerger": 10,
+  "personas": 3,
+  "crias": 10,
+  "techo": 0.5,
+  "kiosco": true,
+  "personajes": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el vivero rectangular de 13 × 9 m, perpendicular a la costa, con el piso de arena rastrillada en surcos y la vereda pisada de la entrada al fondo",
+  "las paredes de media altura: block en tres hiladas con la del medio calada (huecos de ventilación), la solera, la malla de acero encima con su pasamanos de tubo y los postes con su dado",
+  "la entrada hacia la playa con su marco y la hoja de malla abierta",
+  "el techo de sombra: vigas y alambres de tubo; el sarán oscuro con su caída cubre la parte de atrás (corte de maqueta) y adelante solo el armazón",
+  "las hileras de huecos: cada uno se cava (el hoyo de 30 cm y la arena sacada), recibe el racimo de huevos, se tapa con su montículo y se marca con una estaca lisa, sin texto",
+  "las crías pequeñas y oscuras que salen del hueco que emerge y se arrastran aleteando, con la arena que tiembla",
+  "dos a cuatro guardarrecursos de la biblioteca de personajes (ropa neutra, sin insignia) que llegan por la playa, se agachan a sembrar y caminan al siguiente hueco",
+  "el cuarto de block junto al vivero, con su puerta de lámina y su techo, y dos recipientes grandes genéricos al frente",
+  "el kiosco frente a la playa: horcones, mostrador, techo de paja a cuatro aguas y dos bancas",
+  "la playa plana de arena negra volcánica con la franja mojada, troncos varados y las olas que entran y se hunden en la arena; el mar más hondo a lo lejos",
+  "la duna baja detrás del vivero con matas y rastreras escasas; atrás, bosque seco disperso, cultivos en surcos y unas casas",
+  "de noche: solo el foco del kiosco y su charco de luz (la playa, sin luces propias)"
+ ],
+ "animado": "la fase «sembrar» trae a los guardarrecursos de la playa y siembra hueco por hueco (cavan agachados, bajan los huevos, tapan, la estaca se clava) mientras caminan al siguiente; la fase «emerger» hace temblar e inflarse la arena de un hueco, que se abre, y salen las crías que se arrastran aleteando; las olas entran y se hunden en la arena sin parar",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "cuclillas",
+  "de_pie"
+ ],
+ "distancia_m": [
+  3,
+  60
+ ],
+ "caja_m": [
+  120,
+  120,
+  4
+ ]
+}

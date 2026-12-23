@@ -1,0 +1,87 @@
+{
+ "tipo": "plantasumergida",
+ "clase": "objeto",
+ "cuando": "pradera de plantas sumergidas genéricas (cintas y tallos) que la corriente dobla o deja quietas: el fondo somero de un río, delta o lago en corte",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 16.0,
+  "ancho_m": 4.0,
+  "alto_m": 1.6
+ },
+ "poses": [
+  "pradera"
+ ],
+ "variantes": "variante del actor = el verde: 0 verde de agua, 1 verde oliva, 2 verde claro (brotes), 3 pardo verdoso; el protagonista va en el acento",
+ "ejemplo": {
+  "objeto": "plantasumergida"
+ },
+ "uso": {
+  "id": "pradera-ensanche",
+  "tipo": "actor",
+  "objeto": "plantasumergida",
+  "lugar": [
+   150,
+   -112.2
+  ],
+  "rumbo": 0,
+  "lev_m": 79.2,
+  "tamano": 2.5,
+  "variante": 0,
+  "pose": "pradera",
+  "pose_param": {
+   "trecho": 40,
+   "alcance": 1.6,
+   "alto": 2.4,
+   "pila": 60,
+   "dobla": 0.7,
+   "periodo": 5.5
+  }
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "matas de cintas: rosetas de 6 a 10 hojas largas, planas y retorcidas, que se afinan en la punta",
+  "matas de tallos largos con hojitas lanceoladas alternas (más grandes arriba) y una roseta chica al pie",
+  "tres tonos por hoja (base oscura, medio, punta clara) y dos caras",
+  "montículo de lodo al pie de cada mata, con piedritas",
+  "reparto en rejilla corrida por semilla: alto, sitio y forma distintos en cada mata"
+ ],
+ "animado": "la corriente las tiende río abajo (`dobla`): la base apenas, el medio más y la punta más todavía; una ola cruza la pradera a lo largo del agua (`periodo`) y cada mata tiembla con su propio desfase; con `dobla` ≈ 0 (bajo la cuña de agua salada) quedan casi quietas",
+ "gente": false,
+ "distancia_m": [
+  3,
+  720
+ ],
+ "caja_m": [
+  16.0,
+  4.0,
+  1.6
+ ],
+ "camara_prueba": {
+  "mira": [
+   0,
+   0
+  ],
+  "azimut": 0,
+  "elevacion": 14,
+  "dist": 26
+ },
+ "pose_param": {
+  "trecho": "largo de la pradera a lo largo de la corriente: 2–200 m (defecto 16)",
+  "alcance": "ancho de la pradera, de través: 0.5–80 m (defecto 4); en la cara de un corte, angosta (1–3 m) y pegada a la cara",
+  "alto": "alto de las cintas más altas: 0.3–8 m (defecto 1.6; cada mata entre 72 y 110 % de eso)",
+  "pila": "cuántas matas (la densidad): 6–80 (defecto 64); cada mata, 2–4 rosetas de cintas o 3–5 tallos en fila de través",
+  "dobla": "la corriente, 0–1: 0 = casi quietas (bajo la cuña de agua de mar), 0.6 = la capa dulce que corre, 1 = tendidas (defecto 0.6)",
+  "periodo": "segundos del vaivén de la ola que cruza la pradera: 2–12 (defecto 5.5)",
+  "fase": "desfase del vaivén, 0–1 (dos praderas que no se mecen juntas)",
+  "nota": "actor quieto: `lugar` + `rumbo` = hacia dónde corre el agua (se doblan hacia allá); la corriente no cambia en el tiempo: para el antes y el después, dos actores con `aparecer`/`desaparecer`"
+ },
+ "notas": "Sin especie (visual-lago-h03 es de una fuente y nombra la flora, no la forma): cintas y tallos genéricos, sin flores. Para leerse a 300–720 m: `tamano` 2–4 con `alto` 2–5 (la mata más alta, 5–20 m en pantalla de esquema) y `pila` 50–80. En la cara del corte de `estuariocorte` (rumbo r, `lugar` L, `tamano` k): la cara pasa por v = 0 y lo que está detrás de ella no se ve, así que la pradera va DELANTE de la cara, angosta (`alcance` 1–2) y centrada a ≈ alcance/2 + 0.3 m del plano de la cara hacia el ojo, con `rumbo` = r y `lev_m` = el `lev` del fondo en ese punto (p. ej. con lugar [0, 0], rumbo 0, tamano 1, tramo todo: el ensanche, s ≈ 620–680, queda en x = s − 500, y ≈ −110 − 1.1, lev_m ≈ 79; el fondo del delta, s ≈ 80–150, lev_m ≈ 92). El fondo del corte ondula ±0.9 m: un `trecho` ≤ 60 no se despega. Esa pieza ya dibuja sus propias cintas en la cara: esta pradera se suma a ellas (más densa y más alta), no las quita. En el estilo `dia` la sombra de contacto del núcleo es un disco del tamaño de `medidas` bajo el origen: en la cara de un corte queda en el aire delante del bloque (ver NÚCLEO). Sin texto, sin luces.",
+ "base_prueba": "esquema_liso"
+}

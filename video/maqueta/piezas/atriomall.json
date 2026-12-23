@@ -1,0 +1,214 @@
+{
+ "tipo": "atriomall",
+ "clase": "pieza",
+ "cuando": "interior cerrado de un mall de varios niveles con una o dos plazas bajo tragaluces: porcelanato, barandas de vidrio, gradas, vitrinas que se encienden, anclas",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del escenario (un lugar del mundo, o [x, y] en metros): huella ≈ 38 × 79 m con dos plazas (38 × 57 con una) por `tamano`; trae su propio piso (con `cerrado`, también alrededor)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira el frente abierto (corte de maqueta; grados, 0 = este, 90 = norte). De frente: azimut = rumbo + 90. Todo el atrio: mira «<id>.atrio» (a media altura), dist 55–90, elevación 12–25°; una plaza: mira «<id>.vacio», dist 35–55; las gradas de cerca: mira «<id>.gradas», dist 14–22; un ancla: mira «<id>.ancla-1», dist 18–30; la cubierta: mira «<id>.tragaluz», dist 30–45, elevación 8–12"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = niveles de 5.4 m, galerías de 5.5 m, tiendas de 10 m de fondo, personas de 1.7 m; una maqueta, no a escala)"
+  },
+  "niveles": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    6
+   ],
+   "defecto": 5,
+   "descripcion": "cuántos niveles tiene el atrio (contando la planta baja); publica nivel-1 … nivel-N con su altura"
+  },
+  "plazas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    2
+   ],
+   "defecto": 2,
+   "descripcion": "cuántas plazas (vacíos) tiene: 2 = dos vacíos lado a lado con un puente de galería entre ellos (publica vacio y vacio-2); 1 = un vacío ancho"
+  },
+  "vitrinas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "qué parte de las vitrinas está encendida sin evento (0 = todas apagadas). Con la fase «vitrinas» (evento `fase`, 0–1) la fase manda: se encienden una a una en un orden fijo por semilla. El número de vitrinas dibujadas solo ilustra: no es una cifra"
+  },
+  "anclas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    2
+   ],
+   "defecto": 2,
+   "descripcion": "cuántas vitrinas grandes de ancla, de doble altura y sin logo (la 1 con ropa, maniquíes y un fondo de hogar; la 2 con góndolas y cajas): ancla-1 detrás de la primera plaza y ancla-2 detrás de la segunda. El lado y el nivel son de la maqueta, no de la fuente"
+  },
+  "abrir": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto se han abierto las anclas sin evento (0 = tapial y adentro apagado; 1 = abiertas). Con la fase «anclas» (0–1) la fase manda: la primera abre en la primera mitad y la segunda en la otra (el tapial baja, el interior se enciende)"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    80
+   ],
+   "defecto": 36,
+   "descripcion": "cuántos visitantes hay en galerías y plaza (caminan con bolsas sin marca, se asoman a la baranda, miran vitrinas), y una persona en cada grada eléctrica si hay alguno. Ilustran: no es una cifra"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente con personajes urbanos de la biblioteca (vecina_urbana, vecino_urbano, joven_urbano, universitaria, universitario, cliente, nina, nino; C3D22); false = el muñeco `persona`"
+  },
+  "tragaluz": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto se ve la cubierta de cada vacío (brocal de plafón, banda de vidrio con montantes y bóveda de vidrio sobre su retícula de costillas y correas): 1 = el vidrio con más cuerpo; 0 = sin cubierta. Forma, número y posición genéricos (la fuente dice «tragaluces», no cómo son). De día deja un paño de luz cenital con la sombra de la retícula sobre el piso de la plaza"
+  },
+  "macetas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 8,
+   "descripcion": "cuántas macetas grandes con plantas (matas o tallos con su copa): primero 4 alrededor de cada plaza, luego en el frente de la planta baja y después en los puentes de los niveles. Nada se planta en el suelo: el piso es porcelanato"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "varía el ancho y el giro de cada tienda, su mercancía, el orden en que se encienden las vitrinas y la gente"
+  },
+  "cerrado": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el resto del mall alrededor del corte: el porcelanato sigue 95 m hacia el ojo y 65 m a cada lado (con franjas de piedra), la cubierta sigue 260 m detrás y a los lados a la altura del techo (con sus juntas y cajas de máquinas) y a los lados del corte va el muro del frente de piso a techo: el piso se posa plano sobre lo más alto del relieve de la huella; un interior cerrado, sin suelo del mundo en el piso ni detrás del techo. false = la maqueta suelta sobre el suelo del mundo"
+  }
+ },
+ "escalas": [
+  "ciudad",
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "vecina_urbana",
+  "vecino_urbano",
+  "joven_urbano",
+  "universitaria",
+  "universitario",
+  "cliente",
+  "nina",
+  "nino",
+  "persona"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "atrio",
+  "azimut": 90,
+  "elevacion": 14,
+  "dist": 74
+ },
+ "ejemplo": {
+  "id": "atrio",
+  "tipo": "atriomall",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "niveles": 5,
+  "plazas": 2,
+  "vitrinas": 0.7,
+  "anclas": 2,
+  "abrir": 1,
+  "gente": 36,
+  "personajes": true,
+  "semilla": 1,
+  "tragaluz": 1,
+  "macetas": 8,
+  "cerrado": true
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la planta baja y cada nivel con piso de porcelanato claro pulido con juntas finas, franjas de piedra que enmarcan cada vacío y el reflejo de las vitrinas y las columnas sobre el piso",
+  "una o dos plazas (vacíos) de 3 a 6 niveles, con un puente de galería entre las dos; losas con canto claro y un faldón de plafón bajo cada borde (también en el corte), con su franja de luz",
+  "barandas de vidrio con pasamanos y postes en cada borde del vacío, con el paso a las placas de las gradas",
+  "gradas eléctricas en cruz de un nivel al otro, dos por tramo (sube y baja): armadura, costados de vidrio, pasamanos de hule, peines y los peldaños que corren",
+  "vitrinas sin marca en el fondo y en los costados de cada nivel: pilastras, franja lisa sin rótulo con su línea de luz, zócalo, vidrio con puerta; adentro, percheros con ropa, maniquíes, estantes, mesas o mostradores",
+  "dos anclas de doble altura con su tapial: ropa con maniquíes y un fondo de hogar; góndolas con producto y cajas",
+  "sobre cada vacío, la cubierta de tragaluz: brocal forrado de plafón con su luz, banda de vidrio con montantes y una bóveda de vidrio sobre su retícula de costillas, correas y tensores",
+  "la luz cenital del tragaluz sobre el piso de la plaza (de día), con la sombra de la retícula",
+  "columnas redondas de piso a techo con su base en cada nivel; los plafones con luces en las galerías",
+  "la plaza de abajo sin pasto ni árboles en el suelo: una banca redonda de piedra y madera con una maceta grande al centro, bancas largas de piedra y madera, y macetas grandes con matas o tallos con copa",
+  "visitantes de la biblioteca de personajes que caminan con bolsas de compras sin marca, se asoman a la baranda o miran vitrinas, y uno en cada grada",
+  "los muros de afuera de paneles con juntas y el techo con su pretil",
+  "con `cerrado`: el porcelanato con franjas de piedra afuera del corte hasta el borde del cuadro, la cubierta del resto del mall con juntas y cajas de máquinas, y el muro del frente a cada lado del corte"
+ ],
+ "animado": "los peldaños de cada grada corren (puro de t) y en cada una alguien sube o baja; la gente camina por las galerías con su pose y la bolsa que se mece; la fase «vitrinas» enciende las vitrinas una a una (o el parámetro `vitrinas`) y la fase «anclas» baja el tapial y enciende cada ancla (o el parámetro `abrir`)",
+ "gente": true,
+ "distancia_m": [
+  12,
+  120
+ ],
+ "caja_m": [
+  38,
+  80,
+  31
+ ],
+ "poses": [
+  "caminar",
+  "de_pie"
+ ]
+}

@@ -83,6 +83,7 @@ import fuentes_web as FW  # noqa: E402
 import numeros_es as NE  # noqa: E402
 import verificacion as VM  # noqa: E402
 import video as VD  # noqa: E402
+import hashtags as HT  # noqa: E402
 from mesa_nucleo import INSTITUCION, es_persona, claves_personaje, retrato_de_personaje  # noqa: E402,F401  (las personas: núcleo común con la mesa)
 
 # ---- formato (decisiones del usuario, 2026-10-24) ----
@@ -3180,6 +3181,7 @@ def revisar_verdad(g, H, valores, sin_shorts=False):
     if VETADAS.search(cap):
         f.append("H3 caption: «%s» sin sentencia firme" % VETADAS.search(cap).group())
     f += revisar_hashtags(g.get("caption") or {}, sin_shorts)
+    f += HT.revisar_captions(g.get("caption") or {})   # V5h (usuario, 2026-12-13): los hashtags van al final
     f += revisar_huecos(g)
     f += revisar_desenlaces(g, hechos)
     return f

@@ -1,0 +1,2166 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "domo",
+      "secuencia": 1,
+      "protagonista": "caliente",
+      "texto": "El Santiaguito, en Guatemala, crece como pasta de dientes hasta que se derrumba.",
+      "titular": {
+        "kicker": "SANTIAGUITO · QUETZALTENANGO",
+        "texto": "Crece como pasta de dientes… y se derrumba"
+      },
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "dist_m": 1500.0,
+          "azimut": 225,
+          "elevacion": 16,
+          "mira_lev_m": 380.0
+        },
+        {
+          "al": "fin",
+          "mira": "caliente.pie",
+          "azimut": 230,
+          "elevacion": 14,
+          "dist_m": 1800
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "caliente",
+          "nombre": "derrumbar",
+          "de": 0,
+          "a": 1,
+          "sfx": "derrumbe"
+        },
+        {
+          "t": 0,
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "caliente"
+        }
+      ],
+      "hechos_voz": [
+        "domo-h08",
+        "domo-h11",
+        "domo-h23"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "hechos": [
+        "domo-h08",
+        "domo-h11",
+        "domo-h10"
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "domo",
+      "texto": "Su lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente.",
+      "hechos": [
+        "domo-h08",
+        "domo-h23",
+        "abril-h13"
+      ],
+      "camara": [
+        {
+          "dice": "Su lava es tan espesa",
+          "al": "fin",
+          "mira": "caliente.respiradero",
+          "azimut": 200,
+          "elevacion": 34,
+          "dist_m": 900
+        },
+        {
+          "dice": "se apilan",
+          "al": "fin",
+          "mira": "caliente.cumbre",
+          "azimut": 240,
+          "elevacion": 22,
+          "dist_m": 1100
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Su lava es tan espesa",
+          "dur": 2.6,
+          "tipo": "fase",
+          "pieza": "caliente",
+          "nombre": "extruir",
+          "de": 0.6,
+          "a": 1
+        },
+        {
+          "dice": "se apilan",
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "caliente",
+          "nombre": "apilar",
+          "de": 0.7,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "sale en bloques",
+          "lugar": "caliente.cumbre",
+          "texto": "Domo de lava",
+          "sub": "Esquema"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "corte",
+      "transicion": "oscuro",
+      "fundido_s": 0.6,
+      "texto": "Por dentro, un tapón endurecido de dacita sube despacio por el conducto y empuja a los bloques de arriba.",
+      "hechos": [
+        "domo-h07"
+      ],
+      "camara": [
+        {
+          "mira": "caliente-corte.respiradero",
+          "azimut": 10,
+          "elevacion": 8,
+          "dist_m": 1500
+        },
+        {
+          "al": "fin",
+          "mira": "caliente-corte.respiradero",
+          "azimut": 0,
+          "elevacion": 8,
+          "dist_m": 1200
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "sube despacio",
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "caliente-corte",
+          "nombre": "extruir",
+          "de": 0.3,
+          "a": 1,
+          "sfx": "grave"
+        },
+        {
+          "dice": "empuja",
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "caliente-corte",
+          "nombre": "apilar",
+          "de": 0.7,
+          "a": 0.85
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "un tapón endurecido",
+          "lugar": "caliente-corte.respiradero",
+          "texto": "Tapón de dacita",
+          "sub": "Esquema"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "corte",
+      "texto": "Es tan viscosa que muchos flujos se quedan solidificados en los costados. Pero lo más raro del Santiaguito no es su lava: es su edad.",
+      "hechos": [
+        "domo-h25",
+        "domo-h23"
+      ],
+      "camara": [
+        {
+          "dice": "Es tan viscosa",
+          "al": "fin",
+          "mira": "caliente-corte.cumbre",
+          "azimut": 20,
+          "elevacion": 18,
+          "dist_m": 1700
+        },
+        {
+          "dice": "Pero lo más raro",
+          "al": "fin",
+          "mira": "caliente-corte.cumbre",
+          "azimut": -20,
+          "elevacion": 24,
+          "dist_m": 2400
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "se quedan solidificados",
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "caliente-corte",
+          "nombre": "solidificar",
+          "de": 0.6,
+          "a": 1
+        },
+        {
+          "dice": "no es su lava",
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "caliente-corte",
+          "nombre": "apilar",
+          "de": 0.85,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "en los costados",
+          "lugar": "caliente-corte.pie",
+          "texto": "Lava solidificada",
+          "sub": "en los costados"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "donde",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Está en Quetzaltenango, y en abril de 2026 la Conred restringía el paso a 5 kilómetros a la redonda.",
+      "hechos": [
+        "abril-h10",
+        "abril-h17"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "Está en Quetzaltenango",
+          "al": "fin",
+          "mira": [
+            -91.5,
+            14.9
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 68
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.57,
+            14.66
+          ],
+          "dist_km": 140,
+          "azimut": 0,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.2,
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt09"
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "en abril de 2026",
+          "dur": 1.4,
+          "tipo": "cumbres",
+          "pieza": "volcan"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Quetzaltenango",
+          "lugar": "ubicacion.gt09",
+          "texto": "Quetzaltenango",
+          "dura": 2.2
+        },
+        {
+          "dice": "restringía el paso",
+          "lugar": "santiaguito",
+          "texto": "Santiaguito",
+          "alto": 190
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "5 kilómetros a la redonda",
+          "tipo": "medida",
+          "en": "santiaguito",
+          "radio_m": 5000
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "5 kilómetros",
+          "valor": "5 km",
+          "rotulo": "de zona restringida",
+          "cifra": "abril-c02",
+          "dura": 2.6
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "turistas",
+      "transicion": "corte",
+      "texto": "Aun así, un grupo de turistas se acercó al cráter. Una persona grababa cuando hizo erupción, y bajaron apresurados.",
+      "hechos": [
+        "abril-h02",
+        "abril-h01",
+        "abril-h03"
+      ],
+      "titular": {
+        "kicker": "ABRIL DE 2026",
+        "texto": "Turistas en zona restringida"
+      },
+      "camara": [
+        {
+          "mira": {
+            "actor": "t3"
+          },
+          "dist_m": 24,
+          "azimut": 205,
+          "elevacion": 10,
+          "mira_lev_m": 1.4
+        },
+        {
+          "dice": "Una persona grababa",
+          "mira": {
+            "actor": "t3"
+          },
+          "azimut": 205,
+          "elevacion": 12,
+          "dist_m": 200,
+          "mira_lev_m": 1.4
+        },
+        {
+          "mira": "caliente-sendero.respiradero",
+          "azimut": 175,
+          "elevacion": 14,
+          "dist_m": 500,
+          "dice": "hizo erupción",
+          "para": true
+        },
+        {
+          "dice": "bajaron apresurados",
+          "mira": "caliente-sendero.fin-sendero",
+          "azimut": 155,
+          "elevacion": 12,
+          "dist_m": 260,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "hizo erupción",
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "estallido",
+          "sfx": "erupcion"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "abril",
+      "transicion": "oscuro",
+      "fundido_s": 0.8,
+      "texto": "El 28 de abril, en la madrugada, empezaron a bajar flujos piroclásticos por los flancos sur y suroeste.",
+      "hechos": [
+        "domo-h15",
+        "abril-h06"
+      ],
+      "titular": {
+        "kicker": "28 DE ABRIL DE 2026",
+        "texto": "Madrugada"
+      },
+      "camara": [
+        {
+          "mira": "caliente-flancos.cumbre",
+          "azimut": 320,
+          "elevacion": 22,
+          "dist_m": 3200
+        },
+        {
+          "al": "fin",
+          "mira": "caliente-flancos.flanco-suroeste",
+          "azimut": 315,
+          "elevacion": 26,
+          "dist_m": 3800
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "empezaron a bajar",
+          "dur": 5.0,
+          "tipo": "fase",
+          "pieza": "caliente-flancos",
+          "nombre": "flujo",
+          "de": 0,
+          "a": 0.6,
+          "sfx": "retumbo"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "empezaron a bajar",
+          "lugar": "caliente-flancos.flanco-suroeste",
+          "texto": "Flancos sur y suroeste",
+          "hasta": 7
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "abril",
+      "texto": "Recorrieron de 2 a 4 kilómetros por la pendiente, y la ceniza fina cubrió todo el volcán.",
+      "hechos": [
+        "abril-h07",
+        "abril-h08"
+      ],
+      "camara": [
+        {
+          "dice": "Recorrieron de 2 a 4 kilómetros",
+          "al": "fin",
+          "mira": "caliente-flancos.flanco-suroeste",
+          "azimut": 310,
+          "elevacion": 30,
+          "dist_m": 4200
+        },
+        {
+          "al": "fin",
+          "mira": "caliente-flancos.cumbre",
+          "azimut": 300,
+          "elevacion": 24,
+          "dist_m": 4600
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "caliente-flancos",
+          "nombre": "flujo",
+          "de": 0.6,
+          "a": 1
+        },
+        {
+          "dice": "la ceniza fina",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "caliente-flancos",
+          "nombre": "solidificar",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "de 2 a 4 kilómetros",
+          "valor": "2 a 4 km",
+          "rotulo": "recorrieron los flujos",
+          "cifra": "abril-c01"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "origen",
+      "transicion": "oscuro",
+      "fundido_s": 0.8,
+      "texto": "Su edad sorprende: hasta 1902, aquí solo había un volcán dormido, el Santa María.",
+      "hechos": [
+        "origen-h03",
+        "origen-h16"
+      ],
+      "titular": {
+        "kicker": "ANTES DE 1902",
+        "texto": "Un volcán dormido"
+      },
+      "camara": [
+        {
+          "mira": "santamaria.cumbre",
+          "azimut": 315,
+          "elevacion": 14,
+          "dist_m": 5000
+        },
+        {
+          "al": "fin",
+          "mira": "santamaria.cumbre",
+          "azimut": 315,
+          "elevacion": 30,
+          "dist_m": 5000
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "dice": "un volcán dormido",
+          "lugar": "santamaria.cumbre",
+          "texto": "Volcán grande",
+          "sub": "Esquema",
+          "hasta": 9,
+          "alto": 60
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "origen",
+      "texto": "En octubre de ese año reventó y le abrió un cráter de kilómetro y medio en su flanco suroeste.",
+      "hechos": [
+        "origen-h05",
+        "origen-h08",
+        "origen-h16"
+      ],
+      "camara": [
+        {
+          "dice": "un cráter",
+          "al": "fin",
+          "mira": "santamaria.crater",
+          "azimut": 315,
+          "elevacion": 20,
+          "dist_m": 4200
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "reventó",
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "santamaria",
+          "nombre": "reventar",
+          "de": 0,
+          "a": 1,
+          "sfx": "erupcion"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "kilómetro y medio",
+          "valor": "1.5 km",
+          "rotulo": "de ancho",
+          "cifra": "origen-c08",
+          "fuente": "Smithsonian GVP"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "origen",
+      "texto": "20 años después, en junio de 1922, dentro de ese cráter empezó a brotar un domo: el Santiaguito. Hoy son 4 domos, y solo el Caliente sigue activo.",
+      "hechos": [
+        "origen-h10",
+        "domo-h01",
+        "origen-h13",
+        "origen-h17",
+        "domo-h05"
+      ],
+      "camara": [
+        {
+          "mira": "santamaria.crater",
+          "azimut": 315,
+          "elevacion": 18,
+          "dist_m": 3600
+        },
+        {
+          "dice": "Hoy son 4 domos",
+          "al": "fin",
+          "mira": "santamaria.crater",
+          "azimut": 290,
+          "elevacion": 22,
+          "dist_m": 3200
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "empezó a brotar",
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "santamaria",
+          "nombre": "brotar",
+          "de": 0,
+          "a": 0.25
+        },
+        {
+          "dice": "Hoy son 4 domos",
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "santamaria",
+          "nombre": "brotar",
+          "de": 0.25,
+          "a": 1
+        },
+        {
+          "dice": "sigue activo",
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "rocas-activo"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el Santiaguito",
+          "lugar": "santamaria.domo-1",
+          "texto": "Domo de 1922",
+          "hasta_dice": "Hoy son 4 domos"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "en junio de 1922",
+          "valor": "1922",
+          "rotulo": "nace el Santiaguito",
+          "cifra": "origen-c12",
+          "hasta_dice": "Hoy son 4 domos"
+        },
+        {
+          "dice": "Hoy son 4 domos",
+          "valor": "4 domos",
+          "rotulo": "solo uno activo",
+          "cifra": "origen-c19"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "domo",
+      "transicion": "oscuro",
+      "fundido_s": 0.8,
+      "texto": "Mientras siga saliendo lava, lo que se apila allá arriba tarde o temprano baja.",
+      "hechos": [
+        "domo-h11",
+        "domo-h09"
+      ],
+      "final": "Lo que se apila allá arriba tarde o temprano baja.",
+      "velo_dice": "tarde o temprano",
+      "camara": [
+        {
+          "dice": "Mientras siga saliendo lava",
+          "al": "fin",
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "dist_m": 1750.0,
+          "azimut": 235,
+          "elevacion": 18,
+          "mira_lev_m": 380.0
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "dist_m": 1500.0,
+          "azimut": 225,
+          "elevacion": 16,
+          "mira_lev_m": 380.0
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "siga saliendo lava",
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "caliente",
+          "nombre": "apilar",
+          "de": 0.7,
+          "a": 1
+        },
+        {
+          "dice": "tarde o temprano baja",
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "caliente",
+          "nombre": "derrumbar",
+          "de": 0,
+          "a": 1,
+          "sfx": "derrumbe"
+        }
+      ],
+      "consecuencia": {
+        "mecanismo": "despues"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual es la roca encendida que se exprime y se derrumba: solo de noche el bloque incandescente es lo único en el acento y el resto del domo se apaga; además el derrumbe del 28 de abril empezó a las 2:40 de la madrugada (domo-h15). El segundo mejor era `plano`, que dibuja bien el mecanismo en corte pero apaga el brillo de los bloques y vuelve abstracta la avalancha; por eso `plano` va solo en el mundo `corte`. Por mundo: domo y abril en `noche` (incandescencia y la hora real), corte en `plano` (un mecanismo por dentro; no `noche` porque el corte necesita leer capas y conducto), origen en `contorno` (1902–1922, un tiempo que ya no existe; no `papel` porque Blender no dibuja una pieza a medida que revienta y brota), donde en `color` (dónde queda: geografía de día; no `diorama` porque `ubicacion`, `mapear` y la `medida` del radio no los dibuja Blender), turistas en `dia` (gente de cerca que sube y baja un sendero; no `noche` porque las figuras sin luz no se leen).",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "plano"
+    ],
+    "propuesta_por_mundo": {
+      "domo": "noche",
+      "corte": "plano",
+      "origen": "contorno",
+      "donde": "color",
+      "turistas": "dia",
+      "abril": "noche"
+    }
+  },
+  "idea_visual": "Un domo de roca encendida en la noche que se exprime como pasta de dientes: los bloques salen, se apilan, el frente cede y una avalancha de bloques y ceniza baja por el flanco.",
+  "protagonista": "caliente",
+  "mundos": {
+    "domo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "noche",
+      "horizonte": "montanas",
+      "protagonista": "caliente",
+      "escena": {
+        "que_pasa": "la lava, demasiado espesa para correr, sale por el respiradero en bloques que se apilan inestables en lo alto del domo; el frente empinado se derrumba y baja una avalancha de bloques y ceniza por el flanco",
+        "quien": "nadie",
+        "con_que": "el domo de lava, sus bloques, la ceniza",
+        "se_mueve": "los bloques que asoman y empujan a los de arriba, la pila que crece, el frente que cede, la avalancha que baja, las rocas que caen del frente, la bocanada de ceniza",
+        "sostiene": [
+          {
+            "que": "incandescencia de noche en el domo y en las avalanchas",
+            "hecho": "visual-domo-h01"
+          },
+          {
+            "que": "bloques angulares que se apilan en lo alto del domo",
+            "hecho": "visual-domo-h02"
+          },
+          {
+            "que": "el frente empinado que se derrumba en flujo de bloques y ceniza",
+            "hecho": "visual-domo-h03"
+          },
+          {
+            "que": "avalancha corta por el flanco suroeste",
+            "hecho": "visual-domo-h04"
+          },
+          {
+            "que": "espinas y lajas en la cumbre",
+            "hecho": "visual-domo-h05"
+          },
+          {
+            "que": "rocas que caen desde el frente",
+            "hecho": "visual-domo-h07"
+          },
+          {
+            "que": "bocanadas de gas y ceniza desde el respiradero",
+            "hecho": "visual-domo-h08"
+          },
+          {
+            "que": "el bosque de la falda y la forma del domo",
+            "generico": true
+          }
+        ]
+      },
+      "tamano_m": 3000,
+      "sonido": "amb-noche",
+      "piezas": [
+        {
+          "id": "caliente",
+          "tipo": "domobloques",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 225,
+          "tamano": 1,
+          "corte": false,
+          "extruir": 0.6,
+          "apilar": 0.7,
+          "derrumbar": 0,
+          "solidificar": 0,
+          "flujo": 0,
+          "flancos": [
+            270,
+            225
+          ],
+          "flujo_km": 2,
+          "sendero": false,
+          "bosque": 0.8,
+          "viento_rumbo": 45,
+          "bocanadas": 2,
+          "caidas": 3,
+          "semilla": 3
+        },
+        {
+          "id": "rodantes",
+          "tipo": "actor",
+          "objeto": "bloqueardiente",
+          "lugar": "caliente.frente",
+          "rumbo": 225,
+          "pose": "lanzar",
+          "pose_param": {
+            "alto": 20,
+            "alcance": 450,
+            "pila": 10,
+            "periodo": 7
+          }
+        },
+        {
+          "id": "ceniza",
+          "tipo": "actor",
+          "objeto": "bocanada",
+          "lugar": "caliente.respiradero",
+          "rumbo": 45,
+          "pose": "erupcion"
+        },
+        {
+          "id": "pino-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -900,
+            -300
+          ],
+          "tamano": 2
+        },
+        {
+          "id": "pino-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -700,
+            500
+          ],
+          "tamano": 2
+        },
+        {
+          "id": "milpa-1",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            1250,
+            1150
+          ]
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": [
+            1180,
+            1260
+          ],
+          "pose": "comer",
+          "tamano": 3
+        },
+        {
+          "id": "pino-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -1100,
+            200
+          ],
+          "tamano": 2
+        },
+        {
+          "id": "pino-4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -500,
+            900
+          ],
+          "tamano": 2
+        }
+      ],
+      "notas": "Domo genérico (Esquema): marcas genéricas, sin gente ni construcciones (visual-domo no_afirmar). Color de bloques y avalancha: el del estilo. Ritmo de bocanadas y caídas ilustrativo; ninguna cifra en el 3D. Noche por el estilo (sin hora): la incandescencia del domo y de las avalanchas de bloques solo se ve de noche (visual-domo-h01); la noche es decisión de estilo, sin hora afirmada"
+    },
+    "corte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "plano",
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      },
+      "tamano_m": 3000,
+      "sonido": "ninguno",
+      "protagonista": "caliente-corte",
+      "piezas": [
+        {
+          "id": "caliente-corte",
+          "tipo": "domobloques",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "corte": true,
+          "extruir": 0.3,
+          "apilar": 0.7,
+          "derrumbar": 0,
+          "solidificar": 0.6,
+          "flujo": 0,
+          "flancos": [
+            270,
+            225
+          ],
+          "flujo_km": 2,
+          "sendero": false,
+          "bosque": 1,
+          "viento_rumbo": 250,
+          "bocanadas": 2,
+          "caidas": 2,
+          "semilla": 3
+        },
+        {
+          "id": "humo-corte",
+          "tipo": "actor",
+          "objeto": "bocanada",
+          "lugar": "caliente-corte.respiradero",
+          "rumbo": 250,
+          "pose": "erupcion"
+        },
+        {
+          "id": "rocas-corte",
+          "tipo": "actor",
+          "objeto": "bloqueardiente",
+          "lugar": "caliente-corte.frente",
+          "rumbo": 180,
+          "pose": "lanzar",
+          "pose_param": {
+            "alto": 15,
+            "alcance": 350,
+            "pila": 8,
+            "periodo": 7
+          }
+        },
+        {
+          "id": "pino-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -1100,
+            600
+          ],
+          "tamano": 2
+        },
+        {
+          "id": "milpa-1",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            1200,
+            1100
+          ]
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": [
+            1100,
+            1220
+          ],
+          "pose": "comer",
+          "tamano": 3
+        }
+      ],
+      "escena": {
+        "que_pasa": "el domo abierto como bloque-diagrama: por un conducto esquemático sube despacio y a pasos un tapón endurecido de dacita que empuja los bloques de arriba; la lava muy viscosa queda solidificada en los costados",
+        "quien": "nadie",
+        "con_que": "conducto, tapón de dacita, domo de bloques, costados de lava solidificada",
+        "se_mueve": "el tapón que sube a pasos, los bloques que asoman arriba, las bocanadas desde el anillo de grietas",
+        "sostiene": [
+          {
+            "que": "conducto central con un tapón endurecido de dacita que sube a pasos",
+            "hecho": "visual-corte-h01"
+          },
+          {
+            "que": "anillo de fracturas por donde salen las bocanadas",
+            "hecho": "visual-corte-h02"
+          },
+          {
+            "que": "lava viscosa solidificada en los costados",
+            "hecho": "visual-corte-h05"
+          },
+          {
+            "que": "roca gris-café con espinas y lajas",
+            "hecho": "visual-corte-h06"
+          },
+          {
+            "que": "un solo conducto esquemático",
+            "hecho": "visual-corte-h08"
+          },
+          {
+            "que": "interior del domo ilustrativo",
+            "hecho": "visual-corte-h09"
+          }
+        ],
+        "ilustrativa": "un mecanismo en corte: el interior del domo nadie lo ha medido; proporciones del conducto y del tapón genéricas"
+      },
+      "notas": "Esquema por dentro, sin hora ni gente. Un solo conducto esquemático (el real salió de dos o más respiraderos). Sin profundidades ni medidas."
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "protagonista": "volcan",
+      "lugares": {
+        "santiaguito": {
+          "lon": -91.5683,
+          "lat": 14.7394,
+          "nombre": "Domo Caliente (Santiaguito)",
+          "fuente": "origen-lugar-caliente (GVP)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT09"
+        },
+        {
+          "id": "volcan",
+          "tipo": "volcanes",
+          "lugares": [
+            [
+              -91.5683,
+              14.7394
+            ]
+          ],
+          "radio_km": 4,
+          "alto_m": {
+            "0": 2500
+          },
+          "encendido": "queda"
+        }
+      ],
+      "notas": "Momento de mapa ≤ 8 s, sin mapa_razon: país → Quetzaltenango (GT09) → el punto del domo Caliente (GVP) con la medida del radio de 5 km (abril-h17)."
+    },
+    "turistas": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "dia",
+      "hora": "dia",
+      "horizonte": "montanas",
+      "protagonista": "caliente-sendero",
+      "escena": {
+        "que_pasa": "un grupo de turistas se acerca al cráter por un camino de tierra en zona restringida; una persona graba cuando el domo hace erupción, caen rocas de lo alto y el grupo baja de prisa",
+        "quien": "turistas",
+        "con_que": "un camino de tierra sin sendero marcado",
+        "se_mueve": "la persona que graba de pie, la bocanada que sale del cráter, las rocas que caen, el grupo que corre de vuelta camino abajo",
+        "sostiene": [
+          {
+            "que": "una persona del grupo grabando el cráter cuando hace erupción",
+            "hecho": "visual-turistas-h01"
+          },
+          {
+            "que": "rocas que caen desde lo alto durante la explosión",
+            "hecho": "visual-turistas-h02"
+          },
+          {
+            "que": "una columna densa de material volcánico",
+            "hecho": "visual-turistas-h03"
+          },
+          {
+            "que": "el grupo cerca del cráter en zona restringida",
+            "hecho": "visual-turistas-h04"
+          },
+          {
+            "que": "los turistas corriendo de vuelta tras la erupción",
+            "hecho": "visual-turistas-h05"
+          },
+          {
+            "que": "camino de tierra sin sendero, letreros ni infraestructura",
+            "hecho": "visual-turistas-h07"
+          },
+          {
+            "que": "la ropa y el número de personas del grupo",
+            "generico": true
+          }
+        ]
+      },
+      "tamano_m": 3000,
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "caliente-sendero",
+          "tipo": "domobloques",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 225,
+          "tamano": 1,
+          "corte": false,
+          "extruir": 0.5,
+          "apilar": 0.5,
+          "derrumbar": 0,
+          "solidificar": 0,
+          "flujo": 0,
+          "flancos": [
+            270,
+            225
+          ],
+          "flujo_km": 2,
+          "sendero": true,
+          "bosque": 0.8,
+          "viento_rumbo": 250,
+          "bocanadas": 3,
+          "caidas": 2,
+          "semilla": 3,
+          "sendero_fin_m": 140
+        },
+        {
+          "id": "t1",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "pose": "correr",
+          "camino": "caliente-sendero.sendero-bajada",
+          "lado_m": -0.6,
+          "claves": [
+            {
+              "t": 0,
+              "s": 12,
+              "vel_kmh": 0
+            },
+            {
+              "t": 4.8,
+              "s": 12,
+              "vel_kmh": 0,
+              "dice": "hizo erupción"
+            },
+            {
+              "t": 5.8,
+              "vel_kmh": 11,
+              "dice": "bajaron"
+            }
+          ],
+          "tamano": 1.8,
+          "variante": 4
+        },
+        {
+          "id": "t2",
+          "tipo": "actor",
+          "objeto": "universitaria",
+          "pose": "caminar",
+          "camino": "caliente-sendero.sendero-bajada",
+          "lado_m": 0.6,
+          "claves": [
+            {
+              "t": 0,
+              "s": 20
+            },
+            {
+              "t": 4.8,
+              "s": 20,
+              "dice": "hizo erupción"
+            },
+            {
+              "t": 6.4,
+              "s": 30,
+              "dice": "apresurados"
+            }
+          ],
+          "tamano": 1.8
+        },
+        {
+          "id": "t3",
+          "tipo": "actor",
+          "objeto": "joven_urbano",
+          "pose": "grabar",
+          "camino": "caliente-sendero.sendero-bajada",
+          "lado_m": 0,
+          "claves": [
+            {
+              "t": 0,
+              "s": 4,
+              "vel_kmh": 0
+            },
+            {
+              "t": 4.8,
+              "s": 4,
+              "vel_kmh": 0,
+              "dice": "hizo erupción"
+            },
+            {
+              "t": 5.8,
+              "vel_kmh": 11,
+              "dice": "bajaron"
+            }
+          ],
+          "tamano": 1.8
+        },
+        {
+          "id": "estallido",
+          "tipo": "actor",
+          "objeto": "bocanada",
+          "lugar": "caliente-sendero.respiradero",
+          "rumbo": 250,
+          "pose": "erupcion"
+        },
+        {
+          "id": "pino-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -600,
+            -500
+          ],
+          "tamano": 2
+        }
+      ],
+      "notas": "Turistas de la biblioteca (genéricos: ropa y número ilustrativos, sin teléfono dibujado). Con la erupción bajan por el camino, lejos del cráter (visual-turistas-h05). Sin guía ni heridos.",
+      "hora_razon": "ninguna fuente da la hora del grupo: el día es decisión de dibujo para que la gente se lea de cerca (visual-turistas no_afirmar)"
+    },
+    "abril": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "noche",
+      "horizonte": "montanas",
+      "protagonista": "caliente-flancos",
+      "escena": {
+        "que_pasa": "de madrugada, lenguas de flujo bajan en pulsos por los flancos sur y suroeste del domo y recorren de dos a cuatro kilómetros por la pendiente; la ceniza fina envuelve el edificio y el viento la inclina al sur; al final queda el material gris depositado",
+        "quien": "nadie",
+        "con_que": "el domo, los flujos piroclásticos, la ceniza",
+        "se_mueve": "las lenguas que bajan en pulsos y se quedan, la columna de ceniza que el viento inclina, las rocas que caen del frente",
+        "sostiene": [
+          {
+            "que": "lenguas que bajan por los flancos sur y suroeste, de noche, en pulsos",
+            "hecho": "visual-abril-h01"
+          },
+          {
+            "que": "las lenguas recorren la pendiente de 2 a 4 km",
+            "hecho": "visual-abril-h02"
+          },
+          {
+            "que": "el edificio envuelto en ceniza fina",
+            "hecho": "visual-abril-h03"
+          },
+          {
+            "que": "ceniza que el viento inclina al sur y suroeste",
+            "hecho": "visual-abril-h04"
+          },
+          {
+            "que": "columna modesta de gas y ceniza",
+            "hecho": "visual-abril-h05"
+          },
+          {
+            "que": "material gris depositado al final",
+            "hecho": "visual-abril-h06"
+          },
+          {
+            "que": "sin gente, casas ni vehículos",
+            "hecho": "visual-abril-h08"
+          },
+          {
+            "que": "el número, ancho y brillo de las lenguas",
+            "generico": true
+          }
+        ]
+      },
+      "tamano_m": 6000,
+      "sonido": "amb-noche",
+      "piezas": [
+        {
+          "id": "caliente-flancos",
+          "tipo": "domobloques",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 225,
+          "tamano": 1,
+          "corte": false,
+          "extruir": 0.6,
+          "apilar": 0.6,
+          "derrumbar": 0,
+          "solidificar": 0,
+          "flujo": 0,
+          "flancos": [
+            270,
+            225
+          ],
+          "flujo_km": 4,
+          "sendero": false,
+          "bosque": 0.8,
+          "viento_rumbo": 270,
+          "bocanadas": 2,
+          "caidas": 3,
+          "semilla": 3
+        },
+        {
+          "id": "ceniza-abril",
+          "tipo": "actor",
+          "objeto": "bocanada",
+          "lugar": "caliente-flancos.respiradero",
+          "rumbo": 250,
+          "pose": "erupcion"
+        },
+        {
+          "id": "rodantes",
+          "tipo": "actor",
+          "objeto": "bloqueardiente",
+          "lugar": "caliente-flancos.frente",
+          "rumbo": 225,
+          "pose": "lanzar",
+          "pose_param": {
+            "alto": 20,
+            "alcance": 450,
+            "pila": 10,
+            "periodo": 7
+          }
+        },
+        {
+          "id": "pino-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -1500,
+            800
+          ],
+          "tamano": 3
+        },
+        {
+          "id": "pino-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            1200,
+            1300
+          ],
+          "tamano": 3
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": [
+            2500,
+            1500
+          ],
+          "pose": "echado",
+          "tamano": 3
+        },
+        {
+          "id": "pino-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -2000,
+            -200
+          ],
+          "tamano": 3
+        }
+      ],
+      "notas": "Flujos por los flancos sur (270) y suroeste (225), hasta 4 km. Brillo y forma ilustrativos (Esquema). Sin pueblos, fincas ni cauces con nombre (visual-abril no_afirmar). Noche por el estilo (sin hora): el descenso de flujos del 28 de abril de 2026 empezó a las 2:40 de la madrugada y siguió hasta las 6:00 (domo-h15, abril-h06, visual-abril-h01)"
+    },
+    "origen": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "horizonte": "montanas",
+      "protagonista": "santamaria",
+      "escena": {
+        "que_pasa": "un volcán grande y dormido revienta por su flanco suroeste con una columna vertical de ceniza y pómez, y deja un cráter de kilómetro y medio con su pared de capas; veinte años después asoma un domo dentro del cráter y luego otros, hasta cuatro, en fila",
+        "quien": "nadie",
+        "con_que": "el cono grande, el cráter en el flanco, los domos de lava",
+        "se_mueve": "la columna de ceniza y pómez que sube y cae, el flanco que se hunde, los domos que asoman uno tras otro, las bocanadas del domo activo",
+        "sostiene": [
+          {
+            "que": "cono de punta aguda con un cráter de 1.5 km en el flanco suroeste",
+            "hecho": "visual-origen-h01"
+          },
+          {
+            "que": "columna vertical de ceniza y pómez clara, sin lava",
+            "hecho": "visual-origen-h02"
+          },
+          {
+            "que": "pared del cráter con capas alternadas",
+            "hecho": "visual-origen-h03"
+          },
+          {
+            "que": "un domo que asoma dentro del cráter en 1922",
+            "hecho": "visual-origen-h05"
+          },
+          {
+            "que": "cuatro domos en fila que brotan uno tras otro, sin nombres",
+            "hecho": "visual-origen-h06"
+          },
+          {
+            "que": "domos grises con espinas y lajas",
+            "hecho": "visual-origen-h08"
+          },
+          {
+            "que": "el volcán entero antes de 1902",
+            "hecho": "visual-origen-h10"
+          },
+          {
+            "que": "la forma del cono y del cráter, el bosque",
+            "generico": true
+          }
+        ]
+      },
+      "tamano_m": 6000,
+      "piezas": [
+        {
+          "id": "santamaria",
+          "tipo": "flancocrater",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo_flanco": 225,
+          "tamano": 1,
+          "ancho_crater_m": 1500,
+          "reventar": 0,
+          "brotar": 0,
+          "domos": 4,
+          "activo": 4,
+          "bosque": 0.7,
+          "semilla": 2
+        },
+        {
+          "id": "pino-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -1800,
+            1200
+          ],
+          "tamano": 3
+        },
+        {
+          "id": "pino-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            1600,
+            1500
+          ],
+          "tamano": 3
+        },
+        {
+          "id": "milpa-1",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            2400,
+            2000
+          ]
+        },
+        {
+          "id": "caballo-1",
+          "tipo": "actor",
+          "objeto": "caballo",
+          "lugar": [
+            2300,
+            2150
+          ],
+          "pose": "comer",
+          "tamano": 3
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": [
+            2500,
+            1900
+          ],
+          "pose": "comer",
+          "tamano": 3
+        },
+        {
+          "id": "rocas-activo",
+          "tipo": "actor",
+          "objeto": "bloqueardiente",
+          "lugar": "santamaria.domo-4",
+          "rumbo": 225,
+          "pose": "lanzar",
+          "pose_param": {
+            "alto": 15,
+            "alcance": 300,
+            "pila": 8,
+            "periodo": 7
+          }
+        },
+        {
+          "id": "pino-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -2200,
+            -600
+          ],
+          "tamano": 3
+        },
+        {
+          "id": "pino-4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            2000,
+            400
+          ],
+          "tamano": 3
+        }
+      ],
+      "notas": "Cono genérico (Esquema). Sin hora: contorno, un tiempo que ya no existe (ninguna fuente da la hora de 1902). Domos sin nombres ni orden rotulado (visual-origen-h07 en disputa). Sin gente ni casas.",
+      "sonido": "amb-viento"
+    }
+  },
+  "pie": "Fuentes: INSIVUMEH, GVP (Smithsonian), Conred, Inguat, AGN · Mapa: geoBoundaries, OpenStreetMap, Mapzen · Esquema genérico",
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g1",
+    "familia": "ruptura",
+    "elegido_por": "usuario"
+  },
+  "narracion": "El Santiaguito, en Guatemala, crece como pasta de dientes hasta que se derrumba. Su lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente. Por dentro, un tapón endurecido de dacita sube despacio por el conducto y empuja a los bloques de arriba. Es tan viscosa que muchos flujos se quedan solidificados en los costados. Pero lo más raro del Santiaguito no es su lava: es su edad. Está en Quetzaltenango, y en abril de 2026 la Conred restringía el paso a 5 kilómetros a la redonda. Aun así, un grupo de turistas se acercó al cráter. Una persona grababa cuando hizo erupción, y bajaron apresurados. El 28 de abril, en la madrugada, empezaron a bajar flujos piroclásticos por los flancos sur y suroeste. Recorrieron de 2 a 4 kilómetros por la pendiente, y la ceniza fina cubrió todo el volcán. Su edad sorprende: hasta 1902, aquí solo había un volcán dormido, el Santa María. En octubre de ese año reventó y le abrió un cráter de kilómetro y medio en su flanco suroeste. 20 años después, en junio de 1922, dentro de ese cráter empezó a brotar un domo: el Santiaguito. Hoy son 4 domos, y solo el Caliente sigue activo. Mientras siga saliendo lava, lo que se apila allá arriba tarde o temprano baja.",
+  "promesa": {
+    "pregunta": "¿Qué edad tiene este volcán?",
+    "abre": 4,
+    "paga": 11
+  },
+  "no_afirmar": [
+    "El día exacto de la erupción de 1902 (24 o 25 de octubre en disputa): solo «octubre de 1902».",
+    "Que el domo Caliente nació en 1922: en 1922 empezó el complejo; Caliente es el único activo desde 1977.",
+    "La altura de la columna de 1902, la del Santa María (3,772 vs 3,745 m), la distancia a Quetzaltenango (9 vs 18 km) y el volumen de 1902.",
+    "Un mirador del Santa María; los nombres de ríos o barrancas por donde bajaron los flujos de 2026.",
+    "Que el flujo de abril salió «desde la base» del domo: bajó por la pendiente.",
+    "Que el radio de 5 km está vigente hoy: lo verificado es abril de 2026.",
+    "Las 40 a 100 explosiones diarias y las 150 personas por fin de semana (una sola fuente): no se dicen en este guion.",
+    "Color de bloques, avalancha y ceniza; forma real del domo y del cráter (Esquema).",
+    "Qué domo va en cada extremo de la fila ni sus nombres en orden (visual-origen-h07 en disputa).",
+    "Gente, casas o víctimas en 1902; pueblos, fincas o personas en la escena de abril.",
+    "El número de turistas, su ropa, teléfonos, guía, heridos o su ruta; que un flujo los alcanzó.",
+    "Profundidades, diámetro y velocidad del conducto y del tapón; brillo en el corte.",
+    "Que los flujos de abril se vieran o brillaran: el brillo y la forma son ilustrativos.",
+    "Cifras dentro del 3D: todas en la capa."
+  ],
+  "palabra_clave": "volcán Santiaguito",
+  "caption": {
+    "tiktok": "Volcán Santiaguito: por qué crece como pasta de dientes y se derrumba. #Guatemala #Santiaguito #volcanes #Quetzaltenango\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente cede. El 28 de abril de 2026 bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste. Y no siempre estuvo ahí: empezó a brotar en 1922, dentro del cráter que el Santa María se abrió en 1902.\n\nMientras siga saliendo lava, lo que se apila allá arriba tarde o temprano baja.",
+    "instagram": "Volcán Santiaguito: crece como pasta de dientes hasta que se derrumba.\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente. En abril de 2026 la Conred restringía el paso a 5 km a la redonda, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km. Es un volcán joven: brotó en 1922 en el cráter de kilómetro y medio que el Santa María se abrió en 1902.\n\n#Guatemala #Santiaguito #volcanes #Quetzaltenango #geologia\n\nMientras siga saliendo lava, lo que se apila allá arriba tarde o temprano baja.",
+    "facebook": "El Santiaguito, en Quetzaltenango, crece como pasta de dientes: su lava es tan espesa que no corre, sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente se derrumba.\n\nEn abril de 2026 la Conred restringía el paso a 5 km a la redonda, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste.\n\nHasta 1902 ahí solo había un volcán dormido, el Santa María. Ese año reventó por su flanco suroeste, y en 1922 dentro de su cráter empezó a brotar el Santiaguito. Hoy son 4 domos, y solo el Caliente sigue activo.\n\nMientras siga saliendo lava, lo que se apila allá arriba tarde o temprano baja.",
+    "shorts": "Santiaguito: el volcán que crece como pasta de dientes #Shorts #Guatemala\nSu lava es tan espesa que no corre: sale en bloques que se apilan y se derrumban. Brotó en 1922, dentro del cráter que el Santa María se abrió en 1902. Mientras siga saliendo lava, lo que se apila allá arriba tarde o temprano baja."
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-12-12",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico 3C11: escenas 3, 6 y 9",
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 2300,
+        "elevacion": 12
+      },
+      "cambios": {
+        "dist_m": 1500,
+        "elevacion": 8
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico 3C11: escenas 3, 6 y 9",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 1900,
+        "elevacion": 14
+      },
+      "cambios": {
+        "dist_m": 1200,
+        "elevacion": 8
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico 3C11: escenas 3, 6 y 9",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          200.7,
+          493.9
+        ],
+        "dist_m": 120,
+        "azimut": 250,
+        "elevacion": 10,
+        "mira_lev_m": 0.7
+      },
+      "cambios": {
+        "mira": {
+          "actor": "t2"
+        },
+        "dist_m": 30,
+        "azimut": 200,
+        "elevacion": 10,
+        "mira_lev_m": 1.2
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico 3C11: escenas 3, 6 y 9",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "caliente-sendero.respiradero",
+        "dist_m": 700,
+        "azimut": 200,
+        "elevacion": 14
+      },
+      "cambios": {
+        "mira": [
+          107,
+          254
+        ],
+        "dist_m": 700,
+        "azimut": 200,
+        "elevacion": 14
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico 3C11: escenas 3, 6 y 9",
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 16
+      },
+      "cambios": {
+        "elevacion": 30
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "escena floja corte: costados solidificados y más bosque",
+      "elemento": "mundos.corte.caliente-corte",
+      "antes": {
+        "solidificar": 0,
+        "apilar": 0.5,
+        "bosque": 0.8
+      },
+      "cambios": {
+        "solidificar": 0.6,
+        "apilar": 0.7,
+        "bosque": 1
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 9,
+      "quita": [],
+      "por": "3C11 escena 9: el Santa María entero en «el Santa María» (la ladera tapaba el cono)",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "santamaria.flanco",
+        "dist_m": 4600,
+        "azimut": 300,
+        "elevacion": 30
+      },
+      "cambios": {
+        "mira": "santamaria.cumbre",
+        "dist_m": 5000,
+        "azimut": 315,
+        "elevacion": 30
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 9,
+      "quita": [],
+      "por": "3C11 escena 9: el Santa María entero en «el Santa María» (la ladera tapaba el cono)",
+      "elemento": "marcas:0",
+      "antes": {
+        "lugar": "santamaria.flanco"
+      },
+      "cambios": {
+        "lugar": "santamaria.cumbre"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 6,
+      "quita": [],
+      "por": "corrección: b2 joven_urbano (pose grabar → correr)",
+      "elemento": "mundos.turistas.t1,t3",
+      "antes": {
+        "t1": "universitario caminar",
+        "t3": "joven_urbano caminar"
+      },
+      "cambios": {
+        "t1": "joven_urbano correr variante 4",
+        "t3": "joven_urbano grabar, arranca en «bajaron»"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 3,
+      "quita": [],
+      "por": "corrección aprobada: faltas 1 y 2 (con sendero_fin_m del constructor), mejoras 3 y 4",
+      "elemento": "eventos:1",
+      "antes": null,
+      "cambios": {
+        "dice": "empuja",
+        "dur": 2.0,
+        "tipo": "fase",
+        "pieza": "caliente-corte",
+        "nombre": "apilar",
+        "de": 0.7,
+        "a": 0.85
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 4,
+      "quita": [],
+      "por": "corrección aprobada: faltas 1 y 2 (con sendero_fin_m del constructor), mejoras 3 y 4",
+      "elemento": "eventos:1",
+      "antes": {
+        "de": 0.5
+      },
+      "cambios": {
+        "de": 0.85
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "corrección aprobada: faltas 1 y 2 (con sendero_fin_m del constructor), mejoras 3 y 4",
+      "elemento": "mundos.turistas.caliente-sendero",
+      "antes": {
+        "sendero_fin_m": null
+      },
+      "cambios": {
+        "sendero_fin_m": 140
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "corrección aprobada: faltas 1 y 2 (con sendero_fin_m del constructor), mejoras 3 y 4",
+      "elemento": "mundos.turistas.t3",
+      "antes": {
+        "camino": "caliente-sendero.sendero",
+        "lado_m": 0,
+        "claves": [
+          {
+            "t": 0,
+            "s": "93%",
+            "vel_kmh": 0
+          },
+          {
+            "t": 2.2,
+            "s": "93%",
+            "vel_kmh": 0,
+            "dice": "hizo erupción"
+          },
+          {
+            "t": 3.0,
+            "vel_kmh": 11,
+            "dice": "bajaron"
+          }
+        ]
+      },
+      "cambios": {
+        "camino": "caliente-sendero.sendero-bajada",
+        "lado_m": 0,
+        "claves": [
+          {
+            "t": 0,
+            "s": 4,
+            "vel_kmh": 0
+          },
+          {
+            "t": 4.8,
+            "s": 4,
+            "vel_kmh": 0,
+            "dice": "hizo erupción"
+          },
+          {
+            "t": 5.8,
+            "vel_kmh": 11,
+            "dice": "bajaron"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "corrección aprobada: faltas 1 y 2 (con sendero_fin_m del constructor), mejoras 3 y 4",
+      "elemento": "mundos.turistas.t1",
+      "antes": {
+        "camino": "caliente-sendero.sendero",
+        "lado_m": -0.6,
+        "claves": [
+          {
+            "t": 0,
+            "s": "97%",
+            "vel_kmh": 0
+          },
+          {
+            "t": 2.2,
+            "s": "97%",
+            "vel_kmh": 0,
+            "dice": "hizo erupción"
+          },
+          {
+            "t": 2.6,
+            "vel_kmh": 11,
+            "dice": "bajaron"
+          }
+        ]
+      },
+      "cambios": {
+        "camino": "caliente-sendero.sendero-bajada",
+        "lado_m": -0.6,
+        "claves": [
+          {
+            "t": 0,
+            "s": 12,
+            "vel_kmh": 0
+          },
+          {
+            "t": 4.8,
+            "s": 12,
+            "vel_kmh": 0,
+            "dice": "hizo erupción"
+          },
+          {
+            "t": 5.8,
+            "vel_kmh": 11,
+            "dice": "bajaron"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "corrección aprobada: faltas 1 y 2 (con sendero_fin_m del constructor), mejoras 3 y 4",
+      "elemento": "mundos.turistas.t2",
+      "antes": {
+        "camino": "caliente-sendero.sendero",
+        "lado_m": 0.6,
+        "pose": "caminar",
+        "claves": [
+          {
+            "t": 0,
+            "s": "95%"
+          },
+          {
+            "t": 2.8000000000000003,
+            "s": "95%",
+            "dice": "bajaron"
+          },
+          {
+            "t": 6.7,
+            "s": "60%",
+            "dice": "apresurados"
+          }
+        ]
+      },
+      "cambios": {
+        "camino": "caliente-sendero.sendero-bajada",
+        "lado_m": 0.6,
+        "pose": "caminar",
+        "claves": [
+          {
+            "t": 0,
+            "s": 20
+          },
+          {
+            "t": 4.8,
+            "s": 20,
+            "dice": "hizo erupción"
+          },
+          {
+            "t": 6.4,
+            "s": 30,
+            "dice": "apresurados"
+          }
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 6,
+      "quita": [
+        "para"
+      ],
+      "por": "corrección aprobada: faltas 1 y 2 (con sendero_fin_m del constructor), mejoras 3 y 4",
+      "elemento": "camara:1",
+      "antes": {
+        "dice": "hizo erupción",
+        "mira": [
+          107,
+          254
+        ],
+        "dist_m": 700,
+        "azimut": 200,
+        "elevacion": 14,
+        "mira_lev_m": null,
+        "para": true
+      },
+      "cambios": {
+        "dice": "Una persona grababa",
+        "mira": {
+          "actor": "t3"
+        },
+        "dist_m": 200,
+        "azimut": 205,
+        "elevacion": 12,
+        "mira_lev_m": 1.4
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 6,
+      "quita": [
+        "al"
+      ],
+      "por": "corrección aprobada: faltas 1 y 2 (con sendero_fin_m del constructor), mejoras 3 y 4",
+      "elemento": "camara:2",
+      "antes": {
+        "dice": null,
+        "mira": "caliente-sendero.respiradero",
+        "azimut": 206,
+        "elevacion": 15,
+        "dist_m": 760,
+        "para": null,
+        "al": "fin"
+      },
+      "cambios": {
+        "dice": "hizo erupción",
+        "mira": "caliente-sendero.respiradero",
+        "azimut": 175,
+        "elevacion": 14,
+        "dist_m": 500,
+        "para": true
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 6,
+      "quita": [],
+      "por": "corrección aprobada: faltas 1 y 2 (con sendero_fin_m del constructor), mejoras 3 y 4",
+      "elemento": "camara:3",
+      "antes": null,
+      "cambios": {
+        "dice": "bajaron apresurados",
+        "mira": "caliente-sendero.fin-sendero",
+        "azimut": 155,
+        "elevacion": 12,
+        "dist_m": 260,
+        "al": "fin"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección aprobada: faltas 1 y 2 (con sendero_fin_m del constructor), mejoras 3 y 4",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "retumbo"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección aprobada: faltas 1 y 2 (con sendero_fin_m del constructor), mejoras 3 y 4",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "derrumbe"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "corrección aprobada: faltas 1 y 2 (con sendero_fin_m del constructor), mejoras 3 y 4",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Volcán Santiaguito: por qué crece como pasta de dientes y se derrumba. #Guatemala #Santiaguito #volcanes #Quetzaltenango\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente cede. El 28 de abril de 2026 bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste. Y el volcán nació en junio de 1922, dentro del cráter de 1.5 km que el Santa María abrió en octubre de 1902.",
+        "instagram": "Volcán Santiaguito: crece como pasta de dientes hasta que se derrumba.\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente. En abril de 2026 la Conred mantenía una zona restringida de 5 km, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km. Empezó a formarse en junio de 1922, dentro del cráter que el Santa María abrió en octubre de 1902.\n\n#Guatemala #Santiaguito #volcanes #Quetzaltenango #geologia",
+        "facebook": "El Santiaguito, en Quetzaltenango, crece como pasta de dientes: su lava es tan espesa que no corre, sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente se derrumba.\n\nEn abril de 2026 la Conred mantenía una zona restringida de 5 km a la redonda, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste.\n\nY es un volcán joven: empezó a formarse en junio de 1922, 20 años después de que el Santa María abriera en octubre de 1902 un cráter de 1.5 km en su flanco suroeste. Hoy son 4 domos y solo el Caliente sigue activo.",
+        "shorts": "Santiaguito: el volcán que crece como pasta de dientes\nSu lava es tan espesa que no corre: sale en bloques que se apilan y se derrumban. Nació en 1922 dentro del cráter que el Santa María abrió en 1902. #Shorts #Guatemala #Santiaguito"
+      },
+      "cambios": {
+        "tiktok": "Volcán Santiaguito: por qué crece como pasta de dientes y se derrumba. #Guatemala #Santiaguito #volcanes #Quetzaltenango\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente cede. El 28 de abril de 2026 bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste. Pero lo más raro del Santiaguito no es su lava: es su edad.",
+        "instagram": "Volcán Santiaguito: crece como pasta de dientes hasta que se derrumba.\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente. En abril de 2026 la Conred mantenía una zona restringida de 5 km, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km. Pero lo más raro del Santiaguito no es su lava: es su edad.\n\n#Guatemala #Santiaguito #volcanes #Quetzaltenango #geologia",
+        "facebook": "El Santiaguito, en Quetzaltenango, crece como pasta de dientes: su lava es tan espesa que no corre, sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente se derrumba.\n\nEn abril de 2026 la Conred mantenía una zona restringida de 5 km a la redonda, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste.\n\nPero lo más raro del Santiaguito no es su lava: es su edad.",
+        "shorts": "Santiaguito: el volcán que crece como pasta de dientes\nSu lava es tan espesa que no corre: sale en bloques que se apilan y se derrumban. Lo más raro es su edad. #Shorts #Guatemala #Santiaguito"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 7,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 y 3C12",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": "retumbo"
+      },
+      "cambios": {
+        "sfx": "retumbo"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 12,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 y 3C12",
+      "elemento": "eventos:1",
+      "antes": {
+        "sfx": "derrumbe"
+      },
+      "cambios": {
+        "sfx": "derrumbe"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "corrección del crítico: 3C14 y 3C12",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Volcán Santiaguito: por qué crece como pasta de dientes y se derrumba. #Guatemala #Santiaguito #volcanes #Quetzaltenango\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente cede. El 28 de abril de 2026 bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste. Pero lo más raro del Santiaguito no es su lava: es su edad.",
+        "instagram": "Volcán Santiaguito: crece como pasta de dientes hasta que se derrumba.\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente. En abril de 2026 la Conred mantenía una zona restringida de 5 km, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km. Pero lo más raro del Santiaguito no es su lava: es su edad.\n\n#Guatemala #Santiaguito #volcanes #Quetzaltenango #geologia",
+        "facebook": "El Santiaguito, en Quetzaltenango, crece como pasta de dientes: su lava es tan espesa que no corre, sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente se derrumba.\n\nEn abril de 2026 la Conred mantenía una zona restringida de 5 km a la redonda, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste.\n\nPero lo más raro del Santiaguito no es su lava: es su edad.",
+        "shorts": "Santiaguito: el volcán que crece como pasta de dientes\nSu lava es tan espesa que no corre: sale en bloques que se apilan y se derrumban. Lo más raro es su edad. #Shorts #Guatemala #Santiaguito"
+      },
+      "cambios": {
+        "tiktok": "Volcán Santiaguito: por qué crece como pasta de dientes y se derrumba. #Guatemala #Santiaguito #volcanes #Quetzaltenango\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente cede. El 28 de abril de 2026 bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste. Pero lo más raro del Santiaguito no es su lava: es su edad.",
+        "instagram": "Volcán Santiaguito: crece como pasta de dientes hasta que se derrumba.\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente. En abril de 2026 la Conred mantenía una zona restringida de 5 km, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km. Pero lo más raro del Santiaguito no es su lava: es su edad.\n\n#Guatemala #Santiaguito #volcanes #Quetzaltenango #geologia",
+        "facebook": "El Santiaguito, en Quetzaltenango, crece como pasta de dientes: su lava es tan espesa que no corre, sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente se derrumba.\n\nEn abril de 2026 la Conred mantenía una zona restringida de 5 km a la redonda, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste.\n\nPero lo más raro del Santiaguito no es su lava: es su edad.",
+        "shorts": "Santiaguito: el volcán que crece como pasta de dientes\nSu lava es tan espesa que no corre: sale en bloques que se apilan y se derrumban. Lo más raro es su edad. #Shorts #Guatemala #Santiaguito"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Mientras siga saliendo lava, lo que se apila allá arriba tarde o temprano baja.",
+        "final": "Lo que se apila allá arriba tarde o temprano baja."
+      },
+      "cambios": {
+        "texto": "Mientras siga saliendo lava, lo que se apila allá arriba tarde o temprano baja.",
+        "final": "Lo que se apila allá arriba tarde o temprano baja."
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "captions desde el guion final con el cierre c1 (m495)",
+      "elemento": "caption",
+      "antes": {
+        "tiktok": "Volcán Santiaguito: por qué crece como pasta de dientes y se derrumba. #Guatemala #Santiaguito #volcanes #Quetzaltenango\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente cede. El 28 de abril de 2026 bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste. Pero lo más raro del Santiaguito no es su lava: es su edad.",
+        "instagram": "Volcán Santiaguito: crece como pasta de dientes hasta que se derrumba.\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente. En abril de 2026 la Conred mantenía una zona restringida de 5 km, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km. Pero lo más raro del Santiaguito no es su lava: es su edad.\n\n#Guatemala #Santiaguito #volcanes #Quetzaltenango #geologia",
+        "facebook": "El Santiaguito, en Quetzaltenango, crece como pasta de dientes: su lava es tan espesa que no corre, sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente se derrumba.\n\nEn abril de 2026 la Conred mantenía una zona restringida de 5 km a la redonda, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste.\n\nPero lo más raro del Santiaguito no es su lava: es su edad.",
+        "shorts": "Santiaguito: el volcán que crece como pasta de dientes\nSu lava es tan espesa que no corre: sale en bloques que se apilan y se derrumban. Lo más raro es su edad. #Shorts #Guatemala #Santiaguito"
+      },
+      "cambios": {
+        "tiktok": "Volcán Santiaguito: por qué crece como pasta de dientes y se derrumba. #Guatemala #Santiaguito #volcanes #Quetzaltenango\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente cede. El 28 de abril de 2026 bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste. Y no siempre estuvo ahí: empezó a brotar en 1922, dentro del cráter que el Santa María se abrió en 1902.\n\nMientras siga saliendo lava, lo que se apila allá arriba tarde o temprano baja.",
+        "instagram": "Volcán Santiaguito: crece como pasta de dientes hasta que se derrumba.\n\nSu lava es tan espesa que no corre: sale en bloques que se apilan en lo alto del domo Caliente. En abril de 2026 la Conred restringía el paso a 5 km a la redonda, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km. Es un volcán joven: brotó en 1922 en el cráter de kilómetro y medio que el Santa María se abrió en 1902.\n\n#Guatemala #Santiaguito #volcanes #Quetzaltenango #geologia\n\nMientras siga saliendo lava, lo que se apila allá arriba tarde o temprano baja.",
+        "facebook": "El Santiaguito, en Quetzaltenango, crece como pasta de dientes: su lava es tan espesa que no corre, sale en bloques que se apilan en lo alto del domo Caliente hasta que el frente se derrumba.\n\nEn abril de 2026 la Conred restringía el paso a 5 km a la redonda, y el 28 de abril bajaron flujos piroclásticos de 2 a 4 km por los flancos sur y suroeste.\n\nHasta 1902 ahí solo había un volcán dormido, el Santa María. Ese año reventó por su flanco suroeste, y en 1922 dentro de su cráter empezó a brotar el Santiaguito. Hoy son 4 domos, y solo el Caliente sigue activo.\n\nMientras siga saliendo lava, lo que se apila allá arriba tarde o temprano baja.",
+        "shorts": "Santiaguito: el volcán que crece como pasta de dientes #Shorts #Guatemala\nSu lava es tan espesa que no corre: sale en bloques que se apilan y se derrumban. Brotó en 1922, dentro del cráter que el Santa María se abrió en 1902. Mientras siga saliendo lava, lo que se apila allá arriba tarde o temprano baja."
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario",
+    "cola": "larga"
+  },
+  "id": "video3d-santiaguito-pasta-de-dientes",
+  "slug": "santiaguito-pasta-de-dientes",
+  "tema": "¿Por qué Santiaguito crece como pasta de dientes? La lava tan espesa que no corre: sale en bloques que se apilan en el domo Caliente hasta que se derrumban en flujos piroclásticos. Es un volcán que no existía antes de 1922, nacido del costado que reventó el Santa María en 1902. Abril de 2026: flujos de 2–4 km y turistas que huyeron; radio restringido de 5 km.",
+  "fecha": "2026-12-12",
+  "paleta": "obsidiana",
+  "musica": "obsidiana-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 89.7,
+  "creditos_voz": 1306
+}

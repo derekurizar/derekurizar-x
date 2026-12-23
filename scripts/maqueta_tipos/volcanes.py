@@ -50,6 +50,7 @@ def resolver(p, X, que):
     altos = p.get("alto_m") or {}
     crater = bool(p.get("crater", True))
     liso = p.get("forma") == "cono"
+    realce = min(3.0, max(1.0, float(p.get("realce") or 1.0)))
     cumbres, nombres, lugares = [], [], {}
     for i, ref in enumerate(p["lugares"]):
         l = X.lugar(ref, "%s → lugares[%d]" % (que, i))
@@ -67,6 +68,9 @@ def resolver(p, X, que):
         top = top_m / 1000.0 * exag
         base = min(suelo(x + R * math.cos(2 * math.pi * j / 32), y + R * math.sin(2 * math.pi * j / 32)) for j in range(32))
         base = min(base, top - 0.3 * exag)            # al menos 300 m de cono
+        # `realce` (1–3, defecto 1 = como siempre): estira lo que el cono sube sobre su pie, solo en esta pieza (el
+        # mundo pais no deja cambiar su `exageracion`); `alto_m` sigue siendo el real y el «no a escala» va en la capa 2D
+        top = base + (top - base) * realce
         cumbres.append([round(x, 3), round(y, 3), round(R, 3), round(top, 4), round(max(0.0, base), 4), i])
         nombres.append(ref if isinstance(ref, str) else "")
         lid = "volcan-%s" % (ref if isinstance(ref, str) else i + 1)

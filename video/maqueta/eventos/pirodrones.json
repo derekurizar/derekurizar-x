@@ -1,0 +1,238 @@
+{
+ "tipo": "pirodrones",
+ "clase": "evento",
+ "cuando": "show de pirodrones: el enjambre con luz despega, sube a su altura, forma una figura genérica (nunca un logo) y suelta chispas",
+ "parametros": {
+  "desde": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "de dónde despegan y bajo qué punto se arma la figura: un lugar (p. ej. «show.despegue» de un campomarteshow o «lanzamiento.filas» de una plataformapirodrones) o [lon, lat]. El punto exacto del despegue es ilustrativo"
+  },
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "campomarteshow",
+    "plataformapirodrones"
+   ],
+   "requerido": false,
+   "descripcion": "la pieza de la que salen: con un campomarteshow, de su zona de despegue (pon `drones: 0` en la pieza) y la figura mira a su público; con una plataformapirodrones, de SUS drones (escribe su fase «despegar» con la subida y «ceder»; `cuantos` lo dan sus filas × por_fila). Sin pieza, de un disco alrededor de `desde`"
+  },
+  "cuantos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    400
+   ],
+   "defecto": 300,
+   "descripcion": "cuántos drones (300 es el dato de 2023, siempre con su año; con plataforma manda la pieza)"
+  },
+  "subida_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    120
+   ],
+   "defecto": 45,
+   "descripcion": "segundos de la subida en el video (45 s es el dato de 2023). Si no cabe en `dur` con la figura, se acorta a lo que cabe"
+  },
+  "forma_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    30
+   ],
+   "defecto": 4,
+   "descripcion": "segundos en que pasan de la nube a la figura, cada uno con su retardo"
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    15,
+    400
+   ],
+   "defecto": 190,
+   "descripcion": "la cima de la figura sobre el suelo, en metros (190 m es el dato de 2023, con su año)"
+  },
+  "ancho_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    300
+   ],
+   "defecto": 110,
+   "descripcion": "ILUSTRATIVO: ancho y alto de la figura en metros (no es un dato; se encoge si no cabe bajo alto_m)"
+  },
+  "figura": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "estrella",
+    "arbol",
+    "pollito",
+    "corazon",
+    "mundo",
+    "ninguna"
+   ],
+   "defecto": "estrella",
+   "descripcion": "la figura genérica, en puntos de luz; nunca un logo (las fuentes de 2023 dicen pollito, figuras navideñas, corazones y un mundo). «mundo» es un globo 3D (paralelos y meridianos de puntos) que se lee como esfera desde cualquier lado. «ninguna»: se quedan en una nube. Para encuadrarla ENTERA: mira = `desde`, mira_lev_m = alto_m − ancho_m/2 (su centro; 135 con 190 y 110) y dist_m ≥ 2.2 × ancho_m en 9:16 (fov 50)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "descripcion": "hacia dónde mira la figura (grados; 0 = este, 90 = norte). Sin él: al público del campomarteshow; con una plataformapirodrones, hacia su mesa (rumbo de la pieza + 180: la cámara de la pieza, azimut = rumbo − 90, la ve de frente); si no, al sur (270). De frente: azimut = rumbo + 90"
+  },
+  "girar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    -30,
+    30
+   ],
+   "defecto": 0,
+   "descripcion": "grados por segundo que la figura ya formada gira sobre su eje vertical (0 = quieta). Con «mundo», 4–8 hace que el globo se lea como esfera"
+  },
+  "chispas": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "figura",
+    "subida",
+    "no"
+   ],
+   "defecto": "figura",
+   "descripcion": "cuándo suelta chispas el módulo de cada dron: al quedar la figura, desde que despega o nunca"
+  },
+  "color": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "figura",
+    "luces",
+    "acento",
+    "secundario"
+   ],
+   "defecto": "figura",
+   "descripcion": "el tono de las luces en la figura (del estilo, nunca escrito): «figura» da a cada parte el suyo; al subir van en el de las luces"
+  },
+  "bajar_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    60
+   ],
+   "defecto": 0,
+   "descripcion": "si > 0, los últimos segundos del evento la figura se deshace y cada dron regresa a su base (la fuente solo dice que regresan a su posición original)"
+  },
+  "radio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    200
+   ],
+   "defecto": 0,
+   "descripcion": "sin pieza: el radio del disco de despegue en metros (0 = el que piden los drones)"
+  },
+  "tamano_dron": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    4
+   ],
+   "defecto": 1,
+   "descripcion": "escala del dron (1 ≈ 0.7 m de envergadura) y de su punto de luz (núcleo casi blanco con halo del color; de noche los halos se suman)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    999
+   ],
+   "defecto": 1,
+   "descripcion": "otra semilla, otro reparto y otros retardos (siempre los mismos para la misma)"
+  }
+ },
+ "kits": [
+  "particulas"
+ ],
+ "escalas": [
+  "ciudad",
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "nivel": "evento",
+ "contiene": [
+  "hasta 400 pirodrones genéricos: cuerpo octagonal con tapa, brazos en X, motores, aspas que giran, patas, cartucho de fuegos genérico bajo el cuerpo y la luz de abajo",
+  "el punto de luz de cada dron: núcleo chico casi blanco y halo ancho de su color, que se lee a 190 m (aditivo de noche: los halos se suman en trazos de luz)",
+  "la subida escalonada (cada uno a su tiempo, nunca en bloque) con polvo al despegar",
+  "la figura genérica en puntos: estrella, árbol, pollito, corazón o un mundo como globo 3D (paralelos y meridianos), con el tono de cada parte y giro opcional",
+  "las chispas del módulo de cada dron (kit particulas)",
+  "el regreso opcional a su base"
+ ],
+ "animado": "los drones despegan cada uno a su tiempo con polvo, suben abriéndose en una nube, pasan a la figura con retardos, se mecen en el aire (y la figura puede girar despacio) con las aspas girando, las luces titilan apenas y cada módulo suelta chispas en ráfagas",
+ "gente": false,
+ "distancia_m": [
+  15,
+  700
+ ],
+ "caja_m": [
+  120,
+  120,
+  190
+ ],
+ "necesita": [
+  {
+   "tipo": "campomarteshow",
+   "id": "show",
+   "lugar": [
+    0,
+    0
+   ],
+   "rumbo": 0,
+   "gente": 200,
+   "llenar": 1,
+   "escenario": 1,
+   "drones": 0
+  }
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "show.publico",
+  "azimut": -20,
+  "elevacion": 5,
+  "dist": 700
+ },
+ "ejemplo": {
+  "t": 0.5,
+  "dur": 14,
+  "tipo": "pirodrones",
+  "desde": "show.despegue",
+  "pieza": "show",
+  "cuantos": 300,
+  "subida_s": 6,
+  "forma_s": 4,
+  "alto_m": 190,
+  "ancho_m": 110,
+  "figura": "pollito",
+  "chispas": "figura",
+  "color": "figura",
+  "semilla": 1
+ }
+}

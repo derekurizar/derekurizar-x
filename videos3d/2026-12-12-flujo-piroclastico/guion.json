@@ -1,0 +1,2284 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "carrera",
+      "secuencia": 1,
+      "protagonista": "flujo",
+      "texto": "En Guatemala, esta nube del Fuego baja por la barranca a la par de un carro.",
+      "titular": {
+        "kicker": "FLUJO PIROCLÁSTICO · ESQUEMA",
+        "texto": "Baja a la par de un carro"
+      },
+      "camara": [
+        {
+          "mira": [
+            315.0,
+            -21.6
+          ],
+          "azimut": 270,
+          "elevacion": 12,
+          "dist_m": 450,
+          "mira_lev_m": 48.9
+        },
+        {
+          "al": "fin",
+          "mira": "flujo.carro",
+          "azimut": 290,
+          "elevacion": 15,
+          "dist_m": 1100
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "lugar": "flujo.frente",
+          "sfx": "ninguno"
+        },
+        {
+          "t": 0,
+          "dur": 6.0,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "carrera",
+          "de": 0,
+          "a": 0.35,
+          "curva": "lineal",
+          "sfx": "derrumbe"
+        }
+      ],
+      "hechos_voz": [
+        "alerta-h20",
+        "alerta-h22"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1,
+      "marcas": [
+        {
+          "lugar": "flujo.carro",
+          "texto": "Carro",
+          "dura": 2.5
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "carrera",
+      "texto": "Se llama flujo piroclástico y suele ir a más de ochenta kilómetros por hora: el máximo de un carro en carretera.",
+      "hechos": [
+        "flujo-h01",
+        "alerta-h20",
+        "alerta-h22"
+      ],
+      "camara": [
+        {
+          "dice": "más de ochenta",
+          "mira": "flujo.frente",
+          "azimut": 285,
+          "elevacion": 18,
+          "dist_m": 800
+        },
+        {
+          "al": "fin",
+          "mira": "flujo.carro",
+          "azimut": 295,
+          "elevacion": 16,
+          "dist_m": 550
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Se llama",
+          "dur": 7.0,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "carrera",
+          "de": 0.35,
+          "a": 0.7,
+          "curva": "lineal"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Se llama flujo piroclástico",
+          "lugar": "flujo.frente",
+          "texto": "Flujo piroclástico",
+          "dura": 2.5,
+          "alto": 40
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "más de ochenta kilómetros por hora",
+          "valor": "+80 km/h",
+          "rotulo": "velocidad típica de un flujo piroclástico",
+          "cifra": "flujo-c01",
+          "fuente": "USGS"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "el máximo de un carro",
+          "tipo": "etiqueta",
+          "sigue": "flujo.carro",
+          "texto": "80 km/h",
+          "sub": "máximo en carretera"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "carrera",
+      "texto": "En autopista, el límite es cien. Usain Bolt, en su récord, promedió treinta y siete punto seis. Si nadie le gana corriendo, ¿qué es lo que salva?",
+      "hechos": [
+        "alerta-h22",
+        "flujo-h15",
+        "flujo-h08"
+      ],
+      "camara": [
+        {
+          "dice": "Usain Bolt",
+          "mira": "flujo.corredor",
+          "azimut": 285,
+          "elevacion": 16,
+          "dist_m": 500
+        },
+        {
+          "al": "fin",
+          "mira": "flujo.frente",
+          "azimut": 285,
+          "elevacion": 20,
+          "dist_m": 700
+        },
+        {
+          "dice": "qué es lo que salva",
+          "mira": "flujo.meta",
+          "azimut": 285,
+          "elevacion": 20,
+          "dist_m": 700
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "En autopista",
+          "dur": 8.5,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "carrera",
+          "de": 0.7,
+          "a": 1.0,
+          "curva": "lineal"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Usain Bolt",
+          "lugar": "flujo.corredor",
+          "texto": "Corredor",
+          "sub": "sin parecido",
+          "dura": 2.5
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "el límite es cien",
+          "valor": "100 km/h",
+          "rotulo": "máximo en autopista",
+          "cifra": "alerta-c09",
+          "fuente": "Reglamento de Tránsito, art. 113",
+          "hasta_dice": "Usain Bolt"
+        },
+        {
+          "dice": "treinta y siete punto seis",
+          "valor": "37.6 km/h",
+          "rotulo": "promedio de Bolt en su récord de 100 m",
+          "cifra": "flujo-c15",
+          "fuente": "NPR (cálculo derivado)"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "corte",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Por dentro es una mezcla caliente de ceniza, roca y gas: abajo va lo pesado, pegado al suelo; encima, una nube que se enrosca.",
+      "hechos": [
+        "flujo-h01",
+        "flujo-h02",
+        "flujo-h07"
+      ],
+      "camara": [
+        {
+          "mira": "flujo.centro",
+          "azimut": 15,
+          "elevacion": 16,
+          "dist_m": 1815
+        },
+        {
+          "dice": "abajo va lo pesado",
+          "para": true,
+          "mira": [
+            -205.0,
+            -199.0
+          ],
+          "azimut": 15,
+          "elevacion": 12,
+          "dist_m": 1960,
+          "mira_lev_m": 67.6
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Por dentro",
+          "dur": 8.0,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "correr",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal",
+          "sfx": "derrumbe"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "flujo.centro",
+          "texto": "Un volcán en corte",
+          "sub": "Esquema",
+          "dura": 2.5
+        },
+        {
+          "dice": "abajo va lo pesado",
+          "lugar": "flujo.base",
+          "texto": "Base densa",
+          "dura": 2.0
+        },
+        {
+          "dice": "una nube que se enrosca",
+          "lugar": "flujo.nube",
+          "texto": "Nube turbulenta",
+          "alto": 60
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "corte",
+      "texto": "Nace cuando la columna del volcán ya no puede subir y se desploma, o cuando se derrumba lo que se acumuló en la ladera.",
+      "hechos": [
+        "flujo-h03",
+        "flujo-h04",
+        "flujo-h11"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -280.0,
+            -180.0
+          ],
+          "azimut": 15,
+          "elevacion": 22,
+          "dist_m": 1980,
+          "mira_lev_m": 12.1
+        },
+        {
+          "dice": "o cuando se derrumba",
+          "al": "fin",
+          "mira": [
+            -235.0,
+            -199.0
+          ],
+          "azimut": 25,
+          "elevacion": 18,
+          "dist_m": 1830,
+          "mira_lev_m": 20.0
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Nace cuando",
+          "dur": 3.8,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "columna",
+          "de": 0,
+          "a": 1
+        },
+        {
+          "dice": "o cuando se derrumba",
+          "dur": 3.2,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "derrumbe",
+          "de": 0,
+          "a": 1,
+          "sfx": "derrumbe"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "corte",
+      "texto": "Como el agua, busca lo bajo: las barrancas. Y quema: de doscientos a setecientos grados, según el Servicio Geológico de Estados Unidos.",
+      "hechos": [
+        "flujo-h05",
+        "flujo-h06",
+        "flujo-h17"
+      ],
+      "camara": [
+        {
+          "mira": "flujo.cauce",
+          "azimut": 80,
+          "elevacion": 45,
+          "dist_m": 2130,
+          "dice": "busca lo bajo"
+        },
+        {
+          "dice": "Y quema",
+          "mira": "flujo.cauce",
+          "azimut": 100,
+          "elevacion": 16,
+          "dist_m": 1100
+        },
+        {
+          "dice": "según el Servicio Geológico",
+          "al": "fin",
+          "mira": "flujo.base",
+          "azimut": 115,
+          "elevacion": 12,
+          "dist_m": 800
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Como el agua",
+          "dur": 3.0,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "cauce",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "las barrancas",
+          "lugar": "flujo.cauce",
+          "texto": "La barranca",
+          "dura": 2.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "de doscientos a setecientos grados",
+          "valor": "200 a 700 °C",
+          "rotulo": "dentro de un flujo piroclástico",
+          "cifra": "alerta-c15",
+          "fuente": "USGS"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "donde",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "El tres de junio de dos mil dieciocho, los pulsos del Fuego bajaron por la barranca Las Lajas, llegaron a las comunidades y enterraron casas bajo ceniza y roca.",
+      "hechos": [
+        "flujo-h11",
+        "flujo-h12",
+        "lajas-h01",
+        "flujo-h13",
+        "lajas-h07",
+        "flujo-h16"
+      ],
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78
+        },
+        {
+          "dice": "los pulsos del Fuego",
+          "para": true,
+          "mira": "cumbre-fuego",
+          "dist_km": 260,
+          "azimut": 0,
+          "elevacion": 62
+        },
+        {
+          "mira": [
+            -90.85,
+            14.42
+          ],
+          "dist_km": 80,
+          "azimut": 0,
+          "elevacion": 58,
+          "dice": "la barranca Las Lajas"
+        },
+        {
+          "dice": "llegaron a las comunidades",
+          "mira": "aldea18.barranca-alta",
+          "azimut": 200,
+          "elevacion": 18,
+          "dist_m": 900
+        },
+        {
+          "al": "fin",
+          "mira": [
+            294.9,
+            161.5
+          ],
+          "azimut": 220,
+          "elevacion": 24,
+          "dist_m": 1440
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "los pulsos del Fuego",
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt03"
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "bajaron por la barranca",
+          "dur": 1.4,
+          "tipo": "resaltar",
+          "pieza": "laslajas"
+        },
+        {
+          "dice": "bajaron por la barranca",
+          "dur": 2.4,
+          "tipo": "descenso",
+          "pieza": "laslajas",
+          "pulsos": 2,
+          "hasta": 1,
+          "queda": true
+        },
+        {
+          "dur": 4.5,
+          "tipo": "piroclastico",
+          "pieza": "aldea18",
+          "pulsos": 3,
+          "desborde": 0.7,
+          "cubre": 0.4,
+          "bloques": 20,
+          "humo": true,
+          "vacia": true,
+          "gente": 0,
+          "queda": true,
+          "semilla": 18,
+          "dice": "llegaron a las comunidades",
+          "puente_roto": true,
+          "brasas": 0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "los pulsos del Fuego",
+          "lugar": "cumbre-fuego",
+          "texto": "Volcán de Fuego",
+          "alto": 40,
+          "hasta_dice": "por la barranca Las Lajas"
+        },
+        {
+          "dice": "por la barranca Las Lajas",
+          "lugar": "laslajas.medio",
+          "texto": "Barranca Las Lajas",
+          "alto": 110,
+          "hasta_dice": "llegaron a las comunidades"
+        },
+        {
+          "dice": "llegaron a las comunidades",
+          "lugar": "aldea18.barranca-alta",
+          "texto": "Reconstrucción",
+          "sub": "Esquema",
+          "dura": 2.5
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "dos mil dieciocho",
+          "valor": "2018",
+          "rotulo": "flujos piroclásticos del Fuego",
+          "cifra": "anio-2018",
+          "fuente": "GVP (Smithsonian)",
+          "hasta_dice": "los pulsos del Fuego"
+        }
+      ],
+      "cambios": [
+        {
+          "dice": "llegaron a las comunidades",
+          "mundo": "lajas2018",
+          "transicion": "fundido"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "lajas2018",
+      "texto": "A un año, la Conred contaba doscientos un fallecidos y doscientos veintinueve desaparecidos.",
+      "hechos": [
+        "lajas-h09"
+      ],
+      "camara": [
+        {
+          "mira": "aldea18.aldea",
+          "azimut": 220,
+          "elevacion": 30,
+          "dist_m": 1100,
+          "dice": "la Conred contaba"
+        },
+        {
+          "al": "fin",
+          "mira": "aldea18.aldea",
+          "azimut": 235,
+          "elevacion": 36,
+          "dist_m": 450
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "doscientos un fallecidos",
+          "valor": "201",
+          "rotulo": "fallecidos y 229 desaparecidos · cifra oficial a un año",
+          "cifra": "lajas-c05",
+          "fuente": "Conred"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "A un año",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "aldea18.aldea"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "alerta2026",
+      "transicion": "oscuro",
+      "fundido_s": 0.8,
+      "texto": "Lo que salva es salir antes: de un flujo así es casi imposible escapar, por eso se evacúa antes de que baje.",
+      "hechos": [
+        "flujo-h08",
+        "flujo-h09"
+      ],
+      "camara": [
+        {
+          "mira": "aldea26.aldea",
+          "azimut": 160,
+          "elevacion": 22,
+          "dist_m": 700
+        },
+        {
+          "al": "fin",
+          "mira": "aldea26.salon",
+          "azimut": 165,
+          "elevacion": 18,
+          "dist_m": 450
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Lo que salva",
+          "dur": 5.0,
+          "tipo": "mover",
+          "actor": "fam-2",
+          "a": "evacuacion.puerta"
+        },
+        {
+          "dice": "se evacúa antes",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "aldea26.salon"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "aldea26.aldea",
+          "texto": "Una aldea de la falda",
+          "sub": "Esquema · de noche",
+          "dura": 3.2
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "alerta2026",
+      "texto": "En agosto de dos mil veintiséis, el Insivumeh vio subir la ceniza, las señales sísmicas y los flujos, y pidió avisar a diez kilómetros a la redonda.",
+      "hechos": [
+        "alerta-h01",
+        "alerta-h02",
+        "alerta-h04"
+      ],
+      "camara": [
+        {
+          "dice": "el Insivumeh vio",
+          "mira": "aldea26.volcan",
+          "azimut": 170,
+          "elevacion": 10,
+          "dist_m": 1730
+        },
+        {
+          "dice": "pidió avisar",
+          "al": "fin",
+          "mira": "aldea26.aldea",
+          "azimut": 150,
+          "elevacion": 22,
+          "dist_m": 600
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "vio subir la ceniza",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "aldea26.volcan",
+          "sfx": "retumbo"
+        },
+        {
+          "dice": "y pidió avisar",
+          "dur": 1.8,
+          "tipo": "mover",
+          "actor": "fam-4",
+          "a": "evacuacion.puerta"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "dos mil veintiséis",
+          "valor": "2026",
+          "rotulo": "erupción del Fuego",
+          "cifra": "anio-2026",
+          "fuente": "INSIVUMEH vía AGN",
+          "hasta_dice": "vio subir la ceniza"
+        },
+        {
+          "dice": "diez kilómetros a la redonda",
+          "valor": "10 km",
+          "rotulo": "radio de las comunidades a informar",
+          "cifra": "alerta-c01",
+          "fuente": "INSIVUMEH",
+          "dura": 3.0
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "alerta2026",
+      "texto": "De noche, los bomberos sacaron en buses a familias de las faldas. Y esa madrugada, el material bajó por las barrancas Las Lajas y Honda.",
+      "hechos": [
+        "alerta-h08",
+        "alerta-h09",
+        "alerta-h03",
+        "alerta-h15"
+      ],
+      "camara": [
+        {
+          "dice": "los bomberos",
+          "mira": "evacuacion.fila",
+          "azimut": 190,
+          "elevacion": 18,
+          "dist_m": 170
+        },
+        {
+          "dice": "Y esa madrugada",
+          "mira": "evacuacion.puerta",
+          "azimut": 200,
+          "elevacion": 20,
+          "dist_m": 230
+        },
+        {
+          "al": "fin",
+          "mira": [
+            287.1,
+            -331.6
+          ],
+          "azimut": 190,
+          "elevacion": 28,
+          "dist_m": 1000
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "los bomberos",
+          "dur": 2.5,
+          "tipo": "mover",
+          "actor": "fam-3",
+          "a": "evacuacion.fila"
+        },
+        {
+          "dice": "a familias de las faldas",
+          "dur": 2.5,
+          "tipo": "mover",
+          "actor": "fam-1",
+          "a": "evacuacion.fila"
+        },
+        {
+          "dice": "el material bajó",
+          "dur": 4.0,
+          "tipo": "piroclastico",
+          "pieza": "aldea26",
+          "pulsos": 2,
+          "desborde": 0,
+          "cubre": 0,
+          "bloques": 10,
+          "humo": true,
+          "vacia": false,
+          "gente": 0,
+          "queda": true,
+          "semilla": 26,
+          "brasas": 0
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "carrera",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Contra algo que baja a la par de un carro, no gana quien corre: gana quien ya se fue.",
+      "hechos": [
+        "flujo-h08",
+        "alerta-h20"
+      ],
+      "final": "Contra esa nube no gana quien corre: gana quien ya se fue.",
+      "camara": [
+        {
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "azimut": 288,
+          "elevacion": 22,
+          "dist_m": 1100,
+          "mira_lev_m": 310.0
+        },
+        {
+          "dice": "no gana quien corre",
+          "mira": [
+            0.0,
+            0.0
+          ],
+          "azimut": 288,
+          "elevacion": 22,
+          "dist_m": 1100,
+          "mira_lev_m": 310.0
+        },
+        {
+          "dice": "gana quien ya se fue",
+          "al": "fin",
+          "mira": [
+            315.0,
+            -21.6
+          ],
+          "azimut": 270,
+          "elevacion": 12,
+          "dist_m": 450,
+          "mira_lev_m": 48.9
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4.5,
+          "tipo": "fase",
+          "pieza": "flujo",
+          "nombre": "carrera",
+          "de": 0,
+          "a": 0.4,
+          "curva": "lineal"
+        }
+      ],
+      "consecuencia": {
+        "mecanismo": "quien",
+        "quien": "quien",
+        "verbo": "se fue"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "El global es el del mundo de la idea visual (ladera): de día la nube gris se lee como cuerpo, con su sombra sobre la barranca y su base pegada al suelo; de noche (el segundo mejor) solo brillaría el borde y unas brasas y se perdería justo lo que el video quiere mostrar, que baja y no sube. Por mundo: corte en plano (un mecanismo en corte, por dentro); carrera en dia (velocidades que se comparan sobre una carretera real de sol, no en lámina); donde en color (el mapa de día, geografía; los estilos de Blender no dibujan ubicacion, barranca ni descenso); lajas2018 en contorno (reconstrucción de un tiempo que ya no existe: quita realismo y morbo; dia lo haría parecer una toma); alerta2026 en noche (la evacuación en buses fue la noche del 3 de agosto: ventanas, faros y el brillo del volcán).",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "noche",
+      "contorno"
+    ],
+    "propuesta_por_mundo": {
+      "ladera": "dia",
+      "corte": "plano",
+      "carrera": "dia",
+      "donde": "color",
+      "lajas2018": "contorno",
+      "alerta2026": "noche"
+    }
+  },
+  "idea_visual": "Una nube gris que no sube sino que baja pegada a la barranca, más rápido que un carro en carretera: lo único que gana esa carrera es la alerta que se da antes de verla.",
+  "protagonista": "flujo",
+  "mundos": {
+    "carrera": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "flujo",
+      "piezas": [
+        {
+          "id": "flujo",
+          "tipo": "barrancacarrera",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 1500,
+          "ancho_barranca_m": 50,
+          "vel_flujo_kmh": 80,
+          "vel_corredor_kmh": 37.6,
+          "vel_carro_kmh": 80,
+          "carrera": 0,
+          "tamano_gente": 2,
+          "semilla": 1,
+          "tamano_carro": 4
+        },
+        {
+          "id": "vecino-meta",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "flujo.meta",
+          "lado_m": 5,
+          "pose": "de_pie"
+        },
+        {
+          "id": "vecina-meta",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "lugar": "flujo.meta",
+          "lado_m": -5,
+          "pose": "de_pie"
+        },
+        {
+          "id": "moto-1",
+          "tipo": "actor",
+          "objeto": "moto",
+          "camino": "flujo.carretera",
+          "claves": [
+            {
+              "t": 0,
+              "s": "60%",
+              "vel_kmh": 40
+            }
+          ]
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": "flujo.meta",
+          "lado_m": -5,
+          "tamano": 1
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.9,
+          "centro": [
+            150,
+            -30
+          ],
+          "radio_m": 450,
+          "semilla": 3,
+          "evitar": [
+            [
+              -900,
+              -30,
+              85
+            ],
+            [
+              -800,
+              -30,
+              85
+            ],
+            [
+              -700,
+              -30,
+              85
+            ],
+            [
+              -600,
+              -30,
+              85
+            ],
+            [
+              -500,
+              -30,
+              85
+            ],
+            [
+              -400,
+              -30,
+              85
+            ],
+            [
+              -300,
+              -30,
+              85
+            ],
+            [
+              -200,
+              -30,
+              85
+            ],
+            [
+              -100,
+              -30,
+              85
+            ],
+            [
+              0,
+              -30,
+              85
+            ],
+            [
+              100,
+              -30,
+              85
+            ],
+            [
+              200,
+              -30,
+              85
+            ],
+            [
+              300,
+              -30,
+              85
+            ],
+            [
+              400,
+              -30,
+              85
+            ],
+            [
+              500,
+              -30,
+              85
+            ],
+            [
+              600,
+              -30,
+              85
+            ],
+            [
+              700,
+              -30,
+              85
+            ],
+            [
+              800,
+              -30,
+              85
+            ],
+            [
+              900,
+              -30,
+              85
+            ]
+          ]
+        },
+        {
+          "id": "perro-c",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "flujo.meta",
+          "lado_m": 4,
+          "pose": "echado"
+        },
+        {
+          "id": "caballo-c",
+          "tipo": "actor",
+          "objeto": "caballo",
+          "lugar": "flujo.meta",
+          "lado_m": -4,
+          "pose": "comer"
+        }
+      ],
+      "escena": {
+        "que_pasa": "comparación ilustrativa: el frente de un flujo baja por la barranca a la par de un carro a 80 km/h en la carretera paralela; una persona que corre se queda atrás",
+        "quien": "una persona que corre por la carretera, el conductor del carro y dos vecinos que miran desde abajo, lejos del cauce",
+        "con_que": "carro, carretera de dos carriles con su rótulo de velocidad sin texto",
+        "se_mueve": "el carro, el frente gris con su nube, la persona que corre",
+        "sostiene": [
+          {
+            "que": "frente gris más oscuro que el vapor, pegado a la ladera",
+            "hecho": "visual-carrera-h01"
+          },
+          {
+            "que": "cauce de arena gris oscura con crestas de bloques",
+            "hecho": "visual-carrera-h03"
+          },
+          {
+            "que": "árboles chamuscados y barandal junto al cauce",
+            "hecho": "visual-carrera-h04"
+          },
+          {
+            "que": "de día",
+            "hecho": "visual-carrera-h05"
+          },
+          {
+            "que": "frente a más de 80 km/h junto a un carro a 80; el corredor se queda atrás",
+            "hecho": "visual-carrera-h06"
+          },
+          {
+            "que": "frente con fragmentos y bloques, no solo humo",
+            "hecho": "visual-carrera-h07"
+          },
+          {
+            "que": "corredor a 37.6 km/h, sin parecido",
+            "hecho": "visual-carrera-c01"
+          },
+          {
+            "que": "la carretera paralela a la barranca, la moto y los vecinos",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "una comparación de velocidades, no un lugar ni un evento real"
+      },
+      "notas": "Comparación ilustrativa de velocidades típicas: no afirma que un carro escape o no; el corredor no es Bolt.",
+      "sonido": "amb-campo"
+    },
+    "corte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "plano",
+      "protagonista": "flujo",
+      "piezas": [
+        {
+          "id": "flujo",
+          "tipo": "flujocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "fase": "correr",
+          "alto_columna": 1,
+          "densidad_nube": 0.8,
+          "semilla": 1,
+          "contraste": 1
+        },
+        {
+          "id": "rancho",
+          "tipo": "actor",
+          "objeto": "ranchoadobe",
+          "lugar": [
+            780,
+            330
+          ],
+          "rumbo": 20
+        },
+        {
+          "id": "milpa-1",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": [
+            650,
+            340
+          ]
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": [
+            720,
+            300
+          ]
+        },
+        {
+          "id": "caballo-1",
+          "tipo": "actor",
+          "objeto": "caballo",
+          "lugar": [
+            560,
+            300
+          ]
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            600,
+            360
+          ]
+        }
+      ],
+      "escena": {
+        "que_pasa": "el flujo por dentro: abajo la parte densa de fragmentos gruesos pegada al suelo, encima la nube turbulenta de ceniza; nace de una columna que se vuelve demasiado densa y cae, o del derrumbe de lo acumulado en el cono",
+        "quien": "nadie",
+        "con_que": "ninguno",
+        "se_mueve": "la columna que sube, se frena y se desploma; las dos capas que corren cuesta abajo y buscan el cauce",
+        "sostiene": [
+          {
+            "que": "base densa pegada al suelo y nube turbulenta encima",
+            "hecho": "visual-corte-h01"
+          },
+          {
+            "que": "la columna sube, se enfría y cae",
+            "hecho": "visual-corte-h03"
+          },
+          {
+            "que": "lo acumulado en el flanco se derrumba por gravedad",
+            "hecho": "visual-corte-h04"
+          },
+          {
+            "que": "la base sigue el relieve y entra al cauce",
+            "hecho": "visual-corte-h07"
+          },
+          {
+            "que": "bloques, pómez, ceniza y gas en la base",
+            "hecho": "visual-corte-h08"
+          },
+          {
+            "que": "nube gris más oscura que el vapor",
+            "hecho": "visual-corte-h09"
+          },
+          {
+            "que": "rancho, milpa, vaca y caballo del llano",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "un mecanismo en corte, genérico: no es el perfil del Fuego"
+      },
+      "notas": "Esquema genérico en corte: no es el perfil del Fuego; aviso «Esquema». En el llano, lejos del cauce: un rancho de adobe, milpa, una vaca, un caballo y árboles (C3D23); sin figuras humanas.",
+      "horizonte": "llano"
+    },
+    "donde": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "protagonista": "laslajas",
+      "lugares": {
+        "cumbre-fuego": {
+          "nombre": "Volcán de Fuego",
+          "lon": -90.8806,
+          "lat": 14.4741,
+          "hecho": "lajas-lugar-cumbre"
+        },
+        "puente-lajas": {
+          "nombre": "Puente Las Lajas",
+          "lon": -90.82571,
+          "lat": 14.4185964,
+          "hecho": "lajas-lugar-puente"
+        }
+      },
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT03"
+        },
+        {
+          "id": "laslajas",
+          "tipo": "barranca",
+          "nombre": "Las Lajas",
+          "puntos": [
+            [
+              -90.8806,
+              14.4741
+            ],
+            [
+              -90.8463,
+              14.4495
+            ],
+            [
+              -90.8257,
+              14.4186
+            ]
+          ],
+          "ancho_km": 0.3,
+          "profundidad_m": 40,
+          "esquematica": true
+        }
+      ],
+      "notas": "Momento de ≤ 8 s sin mapa_razon: país → Sacatepéquez (el puente de Las Lajas cae en GT03 según divisiones del set) → la cumbre → la barranca. Traza esquemática."
+    },
+    "lajas2018": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "contorno",
+      "horizonte": "montanas",
+      "protagonista": "aldea18",
+      "piezas": [
+        {
+          "id": "aldea18",
+          "tipo": "aldeabarranca",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 30,
+          "tamano": 1.1,
+          "casas": 50,
+          "personas": 0,
+          "vehiculos": 0,
+          "ancho_barranca_m": 90,
+          "volcan_activo": true,
+          "semilla": 18
+        },
+        {
+          "id": "arbol-l1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "aldea18.salon",
+          "lado_m": 5
+        },
+        {
+          "id": "arbol-l2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "aldea18.escuela",
+          "lado_m": -5
+        },
+        {
+          "id": "milpa-l1",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": "aldea18.cisterna",
+          "lado_m": 5
+        },
+        {
+          "id": "bodega-l",
+          "tipo": "actor",
+          "objeto": "bodega",
+          "lugar": "aldea18.escuela",
+          "lado_m": 5
+        },
+        {
+          "id": "carro-l",
+          "tipo": "actor",
+          "objeto": "carro",
+          "lugar": "aldea18.salon",
+          "lado_m": -4,
+          "rumbo": 40
+        }
+      ],
+      "escena": {
+        "que_pasa": "reconstrucción del 3 de junio de 2018: los pulsos bajan por la barranca, se salen del cauce y cubren casas a alturas distintas; luego el depósito gris queda quieto",
+        "quien": "nadie",
+        "con_que": "casas, carretera y puente",
+        "se_mueve": "los pulsos y el desborde con su nube; después, solo el hilo de vapor del depósito",
+        "sostiene": [
+          {
+            "que": "los pulsos bajan por la barranca",
+            "hecho": "flujo-h11"
+          },
+          {
+            "que": "se desbordan del cauce",
+            "hecho": "flujo-h13"
+          },
+          {
+            "que": "el puente de la carretera roto por los primeros pulsos",
+            "hecho": "visual-lajas2018-h01"
+          },
+          {
+            "que": "casas semienterradas a alturas distintas",
+            "hecho": "visual-lajas2018-h08"
+          },
+          {
+            "que": "depósito gris oscuro con bloques grandes",
+            "hecho": "visual-lajas2018-h06"
+          },
+          {
+            "que": "ladera verde con la franja gris del depósito",
+            "hecho": "visual-lajas2018-h11"
+          },
+          {
+            "que": "de tarde, con luz de día",
+            "hecho": "visual-lajas2018-h09"
+          },
+          {
+            "que": "la forma de la aldea, las casas, la bodega, el carro, la milpa y los árboles",
+            "generico": true
+          },
+          {
+            "que": "casas cubiertas por el depósito, hasta 2 m",
+            "hecho": "lajas-h07"
+          }
+        ]
+      },
+      "notas": "Contorno = reconstrucción genérica, no San Miguel Los Lotes. Ninguna figura humana. El puente queda roto tras el primer pulso (puente_roto, visual-lajas2018-h01); depósito gris sin vetas (brasas 0).",
+      "sonido": "amb-viento"
+    },
+    "alerta2026": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "noche",
+      "horizonte": "montanas",
+      "sonido": "amb-noche",
+      "protagonista": "aldea26",
+      "piezas": [
+        {
+          "id": "aldea26",
+          "tipo": "aldeabarranca",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 300,
+          "tamano": 1,
+          "casas": 35,
+          "personas": 0,
+          "vehiculos": 0,
+          "ancho_barranca_m": 70,
+          "volcan_activo": true,
+          "ventanas": 0.8,
+          "personajes": true,
+          "semilla": 26
+        },
+        {
+          "id": "evacuacion",
+          "tipo": "evacuacionbus",
+          "lugar": "aldea26.salon",
+          "rumbo": 300,
+          "buses": 2,
+          "familias": 8,
+          "rescatistas": 3,
+          "pickups": 1,
+          "luz": 1,
+          "tamano_gente": 2,
+          "personajes": true,
+          "entorno": false,
+          "calle": true,
+          "semilla": 26
+        },
+        {
+          "id": "fam-1",
+          "tipo": "actor",
+          "objeto": "campesina",
+          "pose": "caminar",
+          "desde": "evacuacion.final",
+          "hacia": "evacuacion.fila",
+          "tamano": 2
+        },
+        {
+          "id": "fam-2",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "pose": "caminar",
+          "desde": "aldea26.aldea",
+          "hacia": "evacuacion.puerta",
+          "tamano": 2.6
+        },
+        {
+          "id": "fam-3",
+          "tipo": "actor",
+          "objeto": "nina",
+          "pose": "caminar",
+          "desde": "evacuacion.final",
+          "hacia": "evacuacion.fila",
+          "tamano": 2
+        },
+        {
+          "id": "fam-4",
+          "tipo": "actor",
+          "objeto": "anciana",
+          "pose": "caminar",
+          "desde": "aldea26.cisterna",
+          "hacia": "evacuacion.puerta",
+          "tamano": 4
+        },
+        {
+          "id": "chucho26",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "aldea26.cisterna",
+          "lado_m": 3,
+          "pose": "echado"
+        }
+      ],
+      "escena": {
+        "que_pasa": "evacuación preventiva de noche: las familias de la falda suben por su pie a los buses de los bomberos; de madrugada el material baja por la barranca sin salirse del cauce",
+        "quien": "familias de la falda, los pilotos de los buses y rescatistas que ayudan a subir",
+        "con_que": "buses de pasajeros, pickups 4x4 de rescate, linternas de los rescatistas",
+        "se_mueve": "la fila de familias que sube a los buses, las que llegan caminando, un bus que sale; los pulsos que bajan por la barranca sin desborde",
+        "sostiene": [
+          {
+            "que": "buses de pasajeros genéricos que trasladan a las familias",
+            "hecho": "visual-alerta2026-h01"
+          },
+          {
+            "que": "pickups 4x4 de rescate junto a los buses, sin cifras",
+            "hecho": "visual-alerta2026-h02"
+          },
+          {
+            "que": "las familias suben por su pie: la evacuación es voluntaria",
+            "hecho": "visual-alerta2026-h05"
+          },
+          {
+            "que": "de noche, familias que suben por su pie, sin empujones",
+            "hecho": "visual-alerta2026-h03"
+          },
+          {
+            "que": "brillo solo en el cráter",
+            "hecho": "visual-alerta2026-h07"
+          },
+          {
+            "que": "aldeas en las faldas, sin nombre",
+            "hecho": "visual-alerta2026-h09"
+          },
+          {
+            "que": "descenso por la barranca sin desborde",
+            "hecho": "alerta-h03"
+          },
+          {
+            "que": "casas, ropa y rostros de las familias, el perro",
+            "generico": true
+          },
+          {
+            "que": "rescatistas genéricos con casco, chaqueta reflectiva y linterna, sin insignias",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema sin nombre (no es El Porvenir ni Las Lajitas). Entra con oscuro (salto 2018 → 2026). piroclastico sin desborde y sin cubrir; vacia false (hubo quien no quiso salir)."
+    }
+  },
+  "pie": "Fuentes: USGS, INSIVUMEH, Conred, Reglamento de Tránsito · Mapa: geoBoundaries, OpenStreetMap, Mapzen · Esquema genérico",
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g4",
+    "familia": "recorrido",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, esta nube del Fuego baja por la barranca a la par de un carro. Se llama flujo piroclástico y suele ir a más de ochenta kilómetros por hora: el máximo de un carro en carretera. En autopista, el límite es cien. Usain Bolt, en su récord, promedió treinta y siete punto seis. Si nadie le gana corriendo, ¿qué es lo que salva? Por dentro es una mezcla caliente de ceniza, roca y gas: abajo va lo pesado, pegado al suelo; encima, una nube que se enrosca. Nace cuando la columna del volcán ya no puede subir y se desploma, o cuando se derrumba lo que se acumuló en la ladera. Como el agua, busca lo bajo: las barrancas. Y quema: de doscientos a setecientos grados, según el Servicio Geológico de Estados Unidos. El tres de junio de dos mil dieciocho, los pulsos del Fuego bajaron por la barranca Las Lajas, llegaron a las comunidades y enterraron casas bajo ceniza y roca. A un año, la Conred contaba doscientos un fallecidos y doscientos veintinueve desaparecidos. Lo que salva es salir antes: de un flujo así es casi imposible escapar, por eso se evacúa antes de que baje. En agosto de dos mil veintiséis, el Insivumeh vio subir la ceniza, las señales sísmicas y los flujos, y pidió avisar a diez kilómetros a la redonda. De noche, los bomberos sacaron en buses a familias de las faldas. Y esa madrugada, el material bajó por las barrancas Las Lajas y Honda. Contra algo que baja a la par de un carro, no gana quien corre: gana quien ya se fue.",
+  "promesa": {
+    "pregunta": "¿Qué es lo que salva?",
+    "abre": 3,
+    "paga": 9
+  },
+  "no_afirmar": [
+    "10 km de la cumbre a San Miguel Los Lotes (son unos 9; en disputa): no se dice ni se mide",
+    "velocidad en km/h o tiempo en minutos del flujo de 2018: no hay medida",
+    "que un carro escapa o no escapa de un flujo: solo se comparan velocidades típicas",
+    "los 200–700 °C sin atribuir al USGS",
+    "cifras de víctimas distintas de la oficial de la Conred a un año (201 y 229); ni las de 2021 ni las de activistas",
+    "que en agosto de 2026 hubo casas enterradas o víctimas: el flujo va sin desborde",
+    "que la aldea del esquema es Los Lotes, El Porvenir o Las Lajitas",
+    "el departamento de Los Lotes hasta verificarlo",
+    "la forma del cráter real del Fuego (los conos son genéricos)",
+    "que el puente de Las Lajas quedó entero tras 2018",
+    "que la aldea de 2026 quedó vacía: hubo quien no quiso evacuar",
+    "cuántas personas llevaba cada bus ni que salieron horas antes del descenso",
+    "brillo o incandescencia en la barranca de noche, ni en el frente de día",
+    "que la carretera real corre paralela a la barranca (la RN-14 la cruza por un puente)",
+    "que el corredor es Bolt o se le parece; que un carro escapa o no"
+  ],
+  "palabra_clave": "flujo piroclástico",
+  "caption": {
+    "tiktok": "Flujo piroclástico: la nube del Volcán de Fuego que baja pegada a la barranca a más de 80 km/h (USGS). #Guatemala #VolcanDeFuego #FlujoPiroclastico #volcanes\n\nAbajo va lo pesado, pegado al suelo; encima, una nube que se enrosca, de 200 a 700 °C según el USGS. El 3 de junio de 2018 bajó por la barranca Las Lajas: a un año, la Conred contaba 201 fallecidos y 229 desaparecidos.\n\nContra esa nube no gana quien corre: gana quien ya se fue.",
+    "instagram": "Flujo piroclástico: lo más peligroso del Volcán de Fuego no sube, baja pegado a la barranca.\n\nSuele ir a más de 80 km/h (USGS): el máximo de un carro en carretera en Guatemala; en autopista, 100 (Reglamento de Tránsito). Usain Bolt promedió 37.6 km/h en su récord. Por dentro, de 200 a 700 °C, según el USGS.\n\nEl 3 de junio de 2018 los pulsos bajaron por la barranca Las Lajas y llegaron a las comunidades: a un año, la Conred contaba 201 fallecidos y 229 desaparecidos. En agosto de 2026, el INSIVUMEH pidió avisar a las comunidades a 10 km a la redonda y los bomberos sacaron en buses a familias de las faldas.\n\nContra esa nube no gana quien corre: gana quien ya se fue.\n\nFuentes: USGS, INSIVUMEH, Conred, Reglamento de Tránsito.\n#Guatemala #VolcanDeFuego #FlujoPiroclastico #volcanes #Conred",
+    "facebook": "¿Qué es un flujo piroclástico? La nube del Volcán de Fuego que no sube: baja pegada a la barranca, a más de 80 km/h según el USGS, y por dentro está de 200 a 700 °C.\n\nEl 3 de junio de 2018 bajó por la barranca Las Lajas; a un año, la Conred contaba 201 fallecidos y 229 desaparecidos. Por eso la evacuación se hace antes: en agosto de 2026, los bomberos sacaron en buses a familias de las faldas.\n\nContra esa nube no gana quien corre: gana quien ya se fue.\n\nFuentes: USGS, INSIVUMEH, Conred, Reglamento de Tránsito.",
+    "shorts": "Flujo piroclástico: la nube del Fuego que baja más rápido de lo que corres\n\nBaja a más de 80 km/h (USGS), de 200 a 700 °C. En 2018 bajó por Las Lajas; a un año, la Conred contaba 201 fallecidos y 229 desaparecidos.\n\nContra esa nube no gana quien corre: gana quien ya se fue.\n\n#Shorts #Guatemala #VolcanDeFuego #FlujoPiroclastico"
+  },
+  "portada_t": 3.0,
+  "ajustes": [
+    {
+      "fecha": "2026-12-12",
+      "escena": 1,
+      "quita": [],
+      "por": "3C11 carrera: cuadro cero a 450 m del frente y el carro; cierre en bucle",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "flujo.frente",
+        "dist_m": 1200,
+        "azimut": 285,
+        "elevacion": 18,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          315.0,
+          -21.6
+        ],
+        "dist_m": 450,
+        "azimut": 270,
+        "elevacion": 12,
+        "mira_lev_m": 48.9
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 12,
+      "quita": [],
+      "por": "3C11 carrera: cuadro cero a 450 m del frente y el carro; cierre en bucle",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "flujo.frente",
+        "dist_m": 1100,
+        "azimut": 285,
+        "elevacion": 18,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "dist_m": 1100,
+        "azimut": 288,
+        "elevacion": 22,
+        "mira_lev_m": 310.0
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 12,
+      "quita": [],
+      "por": "3C11 carrera: cuadro cero a 450 m del frente y el carro; cierre en bucle",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "flujo.carro",
+        "dist_m": 1100,
+        "azimut": 288,
+        "elevacion": 16,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          0.0,
+          0.0
+        ],
+        "dist_m": 1100,
+        "azimut": 288,
+        "elevacion": 22,
+        "mira_lev_m": 310.0
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 12,
+      "quita": [],
+      "por": "3C11 carrera: cuadro cero a 450 m del frente y el carro; cierre en bucle",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 6.0
+      },
+      "cambios": {
+        "dur": 5.0
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 12,
+      "quita": [],
+      "por": "3C11 carrera: cuadro cero a 450 m del frente y el carro; cierre en bucle",
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "flujo.frente",
+        "azimut": 285,
+        "elevacion": 18,
+        "dist_m": 1200,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          315.0,
+          -21.6
+        ],
+        "azimut": 270,
+        "elevacion": 12,
+        "dist_m": 450,
+        "mira_lev_m": 48.9
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 4,
+      "quita": [],
+      "por": "3C11 corte: cámara de cara al corte",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 40,
+        "dist_m": 2600
+      },
+      "cambios": {
+        "azimut": 15,
+        "dist_m": 1815
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 4,
+      "quita": [],
+      "por": "3C11 corte: cámara de cara al corte",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 40
+      },
+      "cambios": {
+        "azimut": 15
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 4,
+      "quita": [],
+      "por": "3C11 corte: cámara de cara al corte",
+      "elemento": "camara:2",
+      "antes": {
+        "azimut": 60
+      },
+      "cambios": {
+        "azimut": 15
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 5,
+      "quita": [],
+      "por": "3C11 corte: cámara de cara al corte",
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 30,
+        "dist_m": 3000
+      },
+      "cambios": {
+        "azimut": 15,
+        "dist_m": 1500
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 5,
+      "quita": [],
+      "por": "3C11 corte: cámara de cara al corte",
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 45,
+        "dist_m": 2800
+      },
+      "cambios": {
+        "azimut": 25,
+        "dist_m": 1500
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 7,
+      "quita": [],
+      "por": "3C5 escena 7: sin desborde no sostenido",
+      "elemento": "voz",
+      "antes": {
+        "frase": "se salieron del cauce"
+      },
+      "cambios": {
+        "frase": "llegaron a las comunidades"
+      },
+      "anclas": [
+        "camara:3.dice",
+        "eventos:3.dice",
+        "marcas:1.hasta_dice",
+        "marcas:2.dice",
+        "cambios:0.dice"
+      ]
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 8,
+      "quita": [],
+      "por": "3C11 lajas2018: la última clave a 450 m de la aldea",
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 1500
+      },
+      "cambios": {
+        "dist_m": 450
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 11,
+      "quita": [],
+      "por": "3C5 escena 11: alerta-h03",
+      "elemento": "voz",
+      "antes": {
+        "frase": "el material bajó por la barranca, sin salirse del cauce."
+      },
+      "cambios": {
+        "frase": "el material bajó por las barrancas Las Lajas y Honda."
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 11,
+      "quita": [],
+      "por": "3C11 alerta2026: de cerca al bus y la familia",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "aldea26.salon",
+        "dist_m": 200,
+        "azimut": 170,
+        "elevacion": 14,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -20.6,
+          24.9
+        ],
+        "dist_m": 180,
+        "azimut": 170,
+        "elevacion": 14,
+        "mira_lev_m": 2.4
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 11,
+      "quita": [],
+      "por": "3C11 alerta2026: de cerca al bus y la familia",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 3.5
+      },
+      "cambios": {
+        "dur": 2.5
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "3C11 alerta2026: de cerca al bus y la familia",
+      "elemento": "mundos.alerta2026.fam-4",
+      "antes": {
+        "tamano": 3.0
+      },
+      "cambios": {
+        "tamano": 4
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 10,
+      "quita": [],
+      "por": "3C11 alerta2026: de cerca al bus y la familia",
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 16
+      },
+      "cambios": {
+        "elevacion": 10
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 11,
+      "elemento": "camara:2",
+      "antes": {
+        "mira": "aldea26.barranca-alta",
+        "dist_m": 1000,
+        "azimut": 190,
+        "elevacion": 22
+      },
+      "cambios": {
+        "mira": [
+          287.1,
+          -331.6
+        ],
+        "dist_m": 1000,
+        "azimut": 190,
+        "elevacion": 28
+      },
+      "quita": [],
+      "por": "encuadre: piroclastico"
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [
+        "objeto",
+        "lugar",
+        "lado_m"
+      ],
+      "por": "correccion del critico: 3C11 carrera, 3C11 corte, 3C12 caption",
+      "elemento": "mundos.carrera.arbol-1",
+      "antes": {
+        "tipo": "actor",
+        "ambiente": null,
+        "densidad": null,
+        "centro": null,
+        "radio_m": null,
+        "semilla": null,
+        "evitar": null,
+        "objeto": "arbol",
+        "lugar": "flujo.salida",
+        "lado_m": 5
+      },
+      "cambios": {
+        "tipo": "ambiente",
+        "ambiente": "campo",
+        "densidad": 0.9,
+        "centro": [
+          150,
+          -30
+        ],
+        "radio_m": 450,
+        "semilla": 3,
+        "evitar": [
+          [
+            -900,
+            -30,
+            85
+          ],
+          [
+            -800,
+            -30,
+            85
+          ],
+          [
+            -700,
+            -30,
+            85
+          ],
+          [
+            -600,
+            -30,
+            85
+          ],
+          [
+            -500,
+            -30,
+            85
+          ],
+          [
+            -400,
+            -30,
+            85
+          ],
+          [
+            -300,
+            -30,
+            85
+          ],
+          [
+            -200,
+            -30,
+            85
+          ],
+          [
+            -100,
+            -30,
+            85
+          ],
+          [
+            0,
+            -30,
+            85
+          ],
+          [
+            100,
+            -30,
+            85
+          ],
+          [
+            200,
+            -30,
+            85
+          ],
+          [
+            300,
+            -30,
+            85
+          ],
+          [
+            400,
+            -30,
+            85
+          ],
+          [
+            500,
+            -30,
+            85
+          ],
+          [
+            600,
+            -30,
+            85
+          ],
+          [
+            700,
+            -30,
+            85
+          ],
+          [
+            800,
+            -30,
+            85
+          ],
+          [
+            900,
+            -30,
+            85
+          ]
+        ]
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "correccion del critico: 3C11 carrera, 3C11 corte, 3C12 caption",
+      "elemento": "mundos.corte.flujo",
+      "antes": {
+        "alto_columna": 0.7
+      },
+      "cambios": {
+        "alto_columna": 1
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "correccion del critico: 3C11 carrera, 3C11 corte, 3C12 caption",
+      "elemento": "caption",
+      "antes": {
+        "instagram": "Flujo piroclástico: lo más peligroso del Volcán de Fuego no sube, baja pegado a la barranca.\n\nSuele ir a más de 80 km/h (USGS): el máximo de un carro en carretera en Guatemala; en autopista, 100 (Reglamento de Tránsito). Usain Bolt promedió 37.6 km/h en su récord. Por dentro, de 200 a 700 °C, según el USGS.\n\nEl 3 de junio de 2018 los pulsos bajaron por la barranca Las Lajas y se salieron del cauce: a un año, la Conred contaba 201 fallecidos y 229 desaparecidos. En agosto de 2026, el INSIVUMEH pidió avisar a las comunidades a 10 km a la redonda y los bomberos sacaron en buses a familias de las faldas antes de que bajara el material.\n\nContra esa nube no gana quien corre: gana quien ya se fue.\n\nFuentes: USGS, INSIVUMEH, Conred, Reglamento de Tránsito.\n#Guatemala #VolcanDeFuego #FlujoPiroclastico #volcanes #Conred"
+      },
+      "cambios": {
+        "instagram": "Flujo piroclástico: lo más peligroso del Volcán de Fuego no sube, baja pegado a la barranca.\n\nSuele ir a más de 80 km/h (USGS): el máximo de un carro en carretera en Guatemala; en autopista, 100 (Reglamento de Tránsito). Usain Bolt promedió 37.6 km/h en su récord. Por dentro, de 200 a 700 °C, según el USGS.\n\nEl 3 de junio de 2018 los pulsos bajaron por la barranca Las Lajas y llegaron a las comunidades: a un año, la Conred contaba 201 fallecidos y 229 desaparecidos. En agosto de 2026, el INSIVUMEH pidió avisar a las comunidades a 10 km a la redonda y los bomberos sacaron en buses a familias de las faldas.\n\nContra esa nube no gana quien corre: gana quien ya se fue.\n\nFuentes: USGS, INSIVUMEH, Conred, Reglamento de Tránsito.\n#Guatemala #VolcanDeFuego #FlujoPiroclastico #volcanes #Conred"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 9,
+      "quita": [],
+      "por": "crítico: 3C12 escena 9 y 3C14 escena 10",
+      "elemento": "voz",
+      "antes": {
+        "frase": "de un flujo así casi nadie escapa"
+      },
+      "cambios": {
+        "frase": "de un flujo así es casi imposible escapar"
+      },
+      "anclas": []
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 10,
+      "quita": [],
+      "por": "crítico: 3C12 escena 9 y 3C14 escena 10",
+      "elemento": "eventos:0",
+      "antes": {
+        "sfx": null
+      },
+      "cambios": {
+        "sfx": "retumbo"
+      }
+    },
+    {
+      "mundo": "corte",
+      "set": {
+        "horizonte": "llano"
+      },
+      "por": "usuario: quitar las colinas detrás del cono"
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario: corte con las alturas nuevas de flujocorte (mira flujo.cauce en la clave de ≈37.2 s) y su tramo en cuadro",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "flujo.base",
+        "dist_m": 800,
+        "azimut": 15,
+        "elevacion": 12,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -205.0,
+          -199.0
+        ],
+        "dist_m": 1960,
+        "azimut": 15,
+        "elevacion": 12,
+        "mira_lev_m": 67.6
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 4,
+      "quita": [],
+      "por": "usuario: corte con las alturas nuevas de flujocorte (mira flujo.cauce en la clave de ≈37.2 s) y su tramo en cuadro",
+      "elemento": "camara:2",
+      "antes": {
+        "dice": "encima",
+        "mira": "flujo.nube",
+        "azimut": 15,
+        "elevacion": 14,
+        "dist_m": 900
+      },
+      "cambios": {},
+      "borrado": true
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 5,
+      "quita": [],
+      "por": "usuario: corte con las alturas nuevas de flujocorte (mira flujo.cauce en la clave de ≈37.2 s) y su tramo en cuadro",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "flujo.centro",
+        "dist_m": 1725,
+        "azimut": 15,
+        "elevacion": 16,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -280.0,
+          -180.0
+        ],
+        "dist_m": 1980,
+        "azimut": 15,
+        "elevacion": 22,
+        "mira_lev_m": 12.1
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 5,
+      "quita": [],
+      "por": "usuario: corte con las alturas nuevas de flujocorte (mira flujo.cauce en la clave de ≈37.2 s) y su tramo en cuadro",
+      "elemento": "camara:1",
+      "antes": {
+        "mira": "flujo.centro",
+        "dist_m": 1500,
+        "azimut": 25,
+        "elevacion": 18,
+        "mira_lev_m": null
+      },
+      "cambios": {
+        "mira": [
+          -235.0,
+          -199.0
+        ],
+        "dist_m": 1830,
+        "azimut": 25,
+        "elevacion": 18,
+        "mira_lev_m": 20.0
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 6,
+      "quita": [
+        "mira_lev_m"
+      ],
+      "por": "usuario: corte con las alturas nuevas de flujocorte (mira flujo.cauce en la clave de ≈37.2 s) y su tramo en cuadro",
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          90.0,
+          -196.7
+        ],
+        "azimut": 80,
+        "elevacion": 45,
+        "dist_m": 2130,
+        "mira_lev_m": 282.4
+      },
+      "cambios": {
+        "mira": "flujo.cauce",
+        "azimut": 80,
+        "elevacion": 45,
+        "dist_m": 2130
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 6,
+      "quita": [],
+      "por": "usuario: corte con las alturas nuevas de flujocorte (mira flujo.cauce en la clave de ≈37.2 s) y su tramo en cuadro",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 4.0
+      },
+      "cambios": {
+        "dur": 3.0
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 12,
+      "quita": [],
+      "por": "el cierre que eligió usuario",
+      "elemento": "cierre",
+      "antes": {
+        "texto": "Contra algo que baja a la par de un carro, no gana quien corre: gana quien ya se fue.",
+        "final": "Contra esa nube no gana quien corre: gana quien ya se fue."
+      },
+      "cambios": {
+        "texto": "Contra algo que baja a la par de un carro, no gana quien corre: gana quien ya se fue.",
+        "final": "Contra esa nube no gana quien corre: gana quien ya se fue."
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 3,
+      "quita": [],
+      "por": "crítico C9 (aprobado): un plano nuevo en «qué es lo que salva» (la meta) y en «según el Servicio Geológico» (la base caliente)",
+      "elemento": "camara:2",
+      "antes": null,
+      "cambios": {
+        "dice": "qué es lo que salva",
+        "mira": "flujo.meta",
+        "azimut": 285,
+        "elevacion": 20,
+        "dist_m": 700
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 6,
+      "quita": [
+        "al"
+      ],
+      "por": "crítico C9 (aprobado): un plano nuevo en «qué es lo que salva» (la meta) y en «según el Servicio Geológico» (la base caliente)",
+      "elemento": "camara:1",
+      "antes": {
+        "al": "fin"
+      },
+      "cambios": {}
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 6,
+      "quita": [],
+      "por": "crítico C9 (aprobado): un plano nuevo en «qué es lo que salva» (la meta) y en «según el Servicio Geológico» (la base caliente)",
+      "elemento": "camara:2",
+      "antes": null,
+      "cambios": {
+        "dice": "según el Servicio Geológico",
+        "al": "fin",
+        "mira": "flujo.base",
+        "azimut": 115,
+        "elevacion": 12,
+        "dist_m": 800
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": null,
+      "quita": [],
+      "por": "m495: el caption de Shorts termina con el cierre elegido (c1)",
+      "elemento": "caption",
+      "antes": {
+        "shorts": "Flujo piroclástico: la nube del Fuego que baja más rápido de lo que corres\n\nBaja a más de 80 km/h (USGS), de 200 a 700 °C. En 2018 bajó por Las Lajas; a un año, la Conred contaba 201 fallecidos y 229 desaparecidos. La única ventaja es salir antes.\n\n#Shorts #Guatemala #VolcanDeFuego #FlujoPiroclastico"
+      },
+      "cambios": {
+        "shorts": "Flujo piroclástico: la nube del Fuego que baja más rápido de lo que corres\n\nBaja a más de 80 km/h (USGS), de 200 a 700 °C. En 2018 bajó por Las Lajas; a un año, la Conred contaba 201 fallecidos y 229 desaparecidos.\n\nContra esa nube no gana quien corre: gana quien ya se fue.\n\n#Shorts #Guatemala #VolcanDeFuego #FlujoPiroclastico"
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 7,
+      "quita": [],
+      "por": "M3D3 donde-3 (zoom 260→60 km en 1.9 s) y M3D6 carrera-6 (evento 56 % en cámara) con la voz real",
+      "elemento": "camara:2",
+      "antes": {
+        "dist_km": 60
+      },
+      "cambios": {
+        "dist_km": 80
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "escena": 12,
+      "quita": [],
+      "por": "M3D3 donde-3 (zoom 260→60 km en 1.9 s) y M3D6 carrera-6 (evento 56 % en cámara) con la voz real",
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 5.0
+      },
+      "cambios": {
+        "dur": 4.5
+      }
+    }
+  ],
+  "cierre_elegido": {
+    "id": "c1",
+    "por": "usuario"
+  },
+  "id": "video3d-flujo-piroclastico",
+  "slug": "flujo-piroclastico",
+  "tema": "¿Qué es un flujo piroclástico y por qué nadie puede correr más rápido que él? La nube que no sube sino que baja pegada a la barranca, con su velocidad frente a la de un carro; por qué la alerta se da antes y no cuando se ve bajar; 2018 y Las Lajas con su cifra oficial, sin morbo",
+  "fecha": "2026-12-12",
+  "paleta": "obsidiana",
+  "musica": "obsidiana-1",
+  "desde": "sesiones/video3d-fuego-activo-agua-no",
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 100.9,
+  "creditos_voz": 723
+}

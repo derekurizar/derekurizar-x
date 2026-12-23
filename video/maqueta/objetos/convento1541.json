@@ -1,0 +1,68 @@
+{
+ "tipo": "convento1541",
+ "clase": "objeto",
+ "cuando": "un convento de aldea colonial temprana (1541): nave de adobe con paja a dos aguas, patio cercado de caña y ranchos; 3 variantes sin rótulo",
+ "parametros": {},
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 46.0,
+  "ancho_m": 28.0,
+  "alto_m": 9.4
+ },
+ "poses": [
+  "dominicos",
+  "mercedarios",
+  "franciscanos"
+ ],
+ "variantes": "variante del actor = el tono del adobe de la nave: 0 adobe crudo, 1 encalado, 2 adobe rojizo. La variante del CONJUNTO va en `pose`: dominicos (3 ranchos y cruz), mercedarios (2 ranchos largos, cruz y portal al costado de la nave), franciscanos (3 ranchos, cruz y pila); sin pose, una por el id. Ninguna afirma cómo era cada convento real: solo los distingue",
+ "ejemplo": {
+  "objeto": "convento1541"
+ },
+ "uso": {
+  "id": "convento-dominicos",
+  "tipo": "actor",
+  "objeto": "convento1541",
+  "lugar": [
+   60,
+   -40
+  ],
+  "rumbo": 90,
+  "variante": 0,
+  "pose": "dominicos"
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "nave de adobe con zócalo, contrafuertes, puerta con marco y dintel, ventanitas altas y óculo",
+  "techo de paja a dos aguas con alero, hiladas, fleco y caballete; hastiales de adobe",
+  "patio de tierra apisonada cercado de caña (postes, travesaños, cañas en pie) con entrada de horcones",
+  "dos o tres ranchos de bajareque con techo de paja, redondos o largos",
+  "cruz de madera sobre peana de piedra",
+  "fogón de piedras con leña, fuego y humo",
+  "árboles detrás de la nave",
+  "portal de horcones (mercedarios) o pila de piedra (franciscanos)"
+ ],
+ "animado": "el humo del fogón sube en borlas que crecen y se deshacen, el fuego tiembla; de noche se encienden la puerta, las ventanas, el óculo, las puertas de los ranchos y el fuego",
+ "gente": false,
+ "distancia_m": [
+  60,
+  300
+ ],
+ "caja_m": [
+  46,
+  28,
+  9.4
+ ],
+ "camara_prueba": {
+  "azimut": 130,
+  "elevacion": 22,
+  "dist": 85
+ },
+ "pose_param": {
+  "nota": "actor quieto: lugar + rumbo (hacia dónde mira la fachada); la variante del conjunto, en `pose` (dominicos · mercedarios · franciscanos); el tono del adobe, en `variante` (0–2); no usa pose_param"
+ }
+}

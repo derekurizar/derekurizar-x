@@ -132,6 +132,7 @@ for f in templates/base.html video/comun.css; do grep -q "font-family: .Archivo.
 if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   make catalogo (RAPIDO=1)"; else paso "make catalogo" make catalogo; fi
 paso "contar_x.py --vectores" python3 scripts/contar_x.py --vectores
 paso "contar_x.js --vectores" node scripts/contar_x.js --vectores
+paso "hashtags.py --vectores (V5h: los hashtags al final del caption)" python3 scripts/hashtags.py --vectores
 
 echo "== fixture"
 paso "materializar.py sesiones/_fixture" python3 scripts/materializar.py sesiones/_fixture
@@ -472,7 +473,7 @@ cal_importar() {
   cal_cmd --ver dia-mundial-agua | grep -q '"modo": "mapa"'
 }
 paso "calendario.py --importar (1 nueva, 1 repetida por id, 1 inválida por modo)" cal_importar
-paso "/trending (2026-12-14): feeds guardados, hechos por grupo de medios, última hora, capturas de X y TikTok, TR1–TR6, puntuación, saturado, sigue · día N, marcar, calibrar y --check, el reloj (listo en ≤ …, tiempos), el expediente y marcar sola, el pulso, la cobertura por titulares, el contexto de un término, las citas comprobadas, lo que viene, la clase (noticia no es tendencia) la verificación real (hechos por nombres, respaldo en titulares) las señales sin opción, la lista y la pregunta limpias y medir de verdad (TikTok por tema, publicación real, vida observada), sin web ni Chrome" python3 scripts/pruebas/trending.py
+paso "/trending (2026-12-14): feeds guardados, hechos por grupo de medios, última hora, capturas de X y TikTok, TR1–TR7 (sin deporte salvo por corrupción o política), puntuación, saturado, sigue · día N, marcar, calibrar y --check, el reloj (listo en ≤ …, tiempos), el expediente y marcar sola, el pulso, la cobertura por titulares, el contexto de un término, las citas comprobadas, lo que viene, la clase (noticia no es tendencia) la verificación real (hechos por nombres, respaldo en titulares) las señales sin opción, la lista y la pregunta limpias y medir de verdad (TikTok por tema, publicación real, vida observada), sin web ni Chrome" python3 scripts/pruebas/trending.py
 paso "/reconstruccion (motor fichas, 2026-12-17): RC0–RC13 con un negativo por regla sobre la maqueta, RC12 de las fotos, RC9 y locucion.json, las anclas en la voz, los tiempos estimados, la escena que resuelve el motor, la capa con el «Sígueme» y el cierre, el caption y, sin RAPIDO, hf → encuadre (RC11 en el navegador) → hoja → capas" python3 scripts/pruebas/reconstruccion.py
 cal_marcar() {
   cal_cmd --marcar dia-mundial-agua --estado hecha --pieza datos/2026-03-22-agua --fecha 2026-03-22 >/dev/null || return 1
@@ -2660,6 +2661,7 @@ paso "3c · miniaturas 3D (tope por video, three.js solo si hace falta) y /congr
 paso "3b · piezas para explicar: cada100, puntos, equivale, sigla, tacha, etapas, cambio y trayectoria con sus gates (y negativos), HTML y sonidos" python3 scripts/pruebas/mesa_explica.py
 paso "la mesa con oficio en el 16:9 de /youtube-long (2026-11-20): CSS de cada pieza, entradas, superficie y carpeta por acto, miniatura, sonidos y Portada A (YT26)" python3 scripts/pruebas/youtube_oficio.py
 paso "la pausa de anuncio (2026-11-30): dónde cae, quién puede, ficha de marca, plantillas, inyectar y quitar, AD1–AD8, /video-3d, caption y el mensaje del cierre" python3 scripts/pruebas/anuncio.py
+paso "videos-comprados/ (2026-12-13): precio por tramo, 5 % aparte, 50/30/20, ciclo de fases con rondas y pagos negados, fixture y la cotización en PDF (sin RAPIDO)" python3 scripts/pruebas/comprados.py
 paso "módulos de la mesa: catálogo coherente (K5) y la ficha y el lint del disco (mesa_modulo.py check --sin-render)" bash -c "python3 scripts/mesa_modulo.py --check >/dev/null && python3 scripts/mesa_modulo.py check disco --sin-render >/dev/null"
 paso "ola 1 · /video-3d (22 negativos M3D sin render, caption V5, srt, escuchar, 4:5, rotación)" python3 scripts/pruebas/ola1_video3d.py
 paso "ola I · /video-3d (tiempos reales intactos, aplicar caption/--agregar/--voz/--sugerir, veto H37, caption con respaldo, disputa, m535)" python3 scripts/pruebas/olai_video3d.py

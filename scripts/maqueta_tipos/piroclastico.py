@@ -16,7 +16,11 @@ Todo en METROS LOCALES de la pieza (u: hacia el volcán; v: a su izquierda); el 
   no vuelven; sin `vacia`, dos quedan al final fuera del depósito, mirándolo.
 Resuelto: {pieza, fx, fy, rumbo, k, tamano, base, cauce [[u, v, s, hw]], lado, s_spill, s_fin, fuente [[u, v, pen]],
 r_fin, caja [u0, u1, v0, v1], pulsos, desborde, cubre, bloques, humo, vacia, queda, semilla, gente [[u, v, du, dv, sale]],
-miran [[u, v, du, dv]], x_desb}."""
+miran [[u, v, du, dv]], x_desb, puente_roto, s_puente (la s del cruce del puente si `puente_roto`), brasas}.
+
+- PUENTE_ROTO (2026-12-12): el primer pulso llega hasta el puente y lo barre: el depósito sube sobre la losa en el cruce y
+  quedan trozos de losa ladeados aguas abajo (la pieza dibuja su puente fijo: el evento lo tapa, no lo quita).
+- BRASAS (0–1, defecto 1 = como siempre): cuánto tono rojizo llevan el depósito, el frente y los bloques; 0 = gris."""
 import math
 
 from maqueta_tipos import aldeabarranca as AB
@@ -115,6 +119,7 @@ def resolver(e, X, que):
             return (uu, vv, -1.0, 0.0)
         caja = [-300.0, 260.0, -260.0, 260.0]
         s_fin = S[-1]
+        s_b = 0.0
 
     # el alcance del lóbulo: la fracción `cubre` de la aldea queda dentro
     if desborde < 0.15:
@@ -142,6 +147,10 @@ def resolver(e, X, que):
                 a, b, _ = min(fuente, key=lambda f: math.hypot(uu - f[0], vv - f[1]) + f[2])
                 L = math.hypot(a - uu, b - vv) or 1.0
                 miran.append([round(uu + 1.2 * len(miran), 2), round(vv, 2), round((a - uu) / L, 3), round((b - vv) / L, 3)])
+    puente_roto = e.get("puente_roto", False) is True
+    if puente_roto and tipo != "aldeabarranca":
+        X.avisos.append("%s: `puente_roto` solo vale sobre una aldeabarranca (la faldavolcan no tiene puente); no hace nada" % que)
+        puente_roto = False
     if pz.get("personas"):
         X.avisos.append("%s: «%s» trae personas: %d; siguen caminando sobre el depósito. Ponle personas: 0 (la gente que sale "
                         "la pone este evento con `gente`)" % (que, pid, int(pz["personas"])))
@@ -156,7 +165,9 @@ def resolver(e, X, que):
             "pulsos": int(e.get("pulsos", 3)), "desborde": desborde, "cubre": cubre, "bloques": int(e.get("bloques", 15)),
             "humo": e.get("humo", True) is not False, "vacia": e.get("vacia", True) is not False,
             "queda": e.get("queda", True) is not False, "semilla": int(e.get("semilla", 1)),
-            "gente": gente, "miran": miran, "x_desb": X_DESB}
+            "gente": gente, "miran": miran, "x_desb": X_DESB,
+            "puente_roto": puente_roto, "s_puente": round(s_b, 2) if puente_roto else 0.0,
+            "brasas": max(0.0, min(1.0, float(e.get("brasas", 1.0))))}
 
 
 def _mundo(e, u, v):

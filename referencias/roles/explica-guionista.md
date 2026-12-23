@@ -77,7 +77,7 @@ Además:
 - **Secuencias**: grupos de 2–5 escenas consecutivas del mismo acto, sin el gancho ni el cierre; un giro o un rótulo
   solo pueden abrir una. Si no las escribes, el gate las deriva.
 - `contexto_superior` (≤ 40) y `caption {tiktok, instagram, facebook, shorts}`. Shorts: la primera línea ≤ 100 y
-  `#Shorts`.
+  `#Shorts`. **Los hashtags van siempre al final** (V5h, usuario 2026-12-13): después del primer hashtag no va nada más (ni la frase de cierre, ni «Publicidad:», ni «La Parte 1 está fijada…»); la única excepción es el `#Shorts` del título de YouTube.
 - **`palabra_clave` obligatoria (V19, m218)**: 1–3 palabras que la gente busca (el concepto: «interés compuesto»); suena
   en la voz de la escena 1 antes de 3 s, se lee en su pantalla, abre la 1.ª línea de cada caption y cae en los primeros
   100 caracteres de `caption.tiktok`.

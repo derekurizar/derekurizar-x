@@ -5,7 +5,10 @@
 def resolver(e, X, que):
     if e.get("pieza"):
         if e.get("elemento") is None:
-            return {"pieza": e["pieza"]}
+            r = {"pieza": e["pieza"]}
+            if e.get("tinte"):    # mapadato: velo del acento (defecto) o el brillo de antes (blanco)
+                r["tinte"] = e["tinte"]
+            return r
         # un edificio o una calle de la pieza: el que está en ese lugar (las reglas de su tipo saben buscarlo)
         pz = X.por_id.get(e["pieza"]) or next((p for p in X.piezas if p["id"] == e["pieza"]), None)
         rg = X.m3.reglas(pz["tipo"]) if pz else None

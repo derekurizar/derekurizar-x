@@ -40,6 +40,130 @@
           "Para los guatemaltecos, la"
         ]
       }
+    },
+    {
+      "id": "express-estado-de-sitio-escuintla-san-marcos",
+      "slug": "estado-de-sitio-escuintla-san-marcos",
+      "tema": "el estado de sitio se prorroga en Zacapa e Izabal y se extiende a Escuintla, Ixchiguán y Tajumulco",
+      "fecha": "2026-12-14",
+      "ruta": "express-historia/2026-12-14-estado-de-sitio-escuintla-san-marcos",
+      "modo": "express",
+      "evento": {
+        "tipo": "politica",
+        "que": "El Ejecutivo anunció que prorroga 30 días el estado de sitio en Zacapa e Izabal y que lo extiende a Escuintla y a Ixchiguán y Tajumulco, en San Marcos",
+        "cuando": "2026-12-14T13:28",
+        "donde": {
+          "nombre": "Escuintla",
+          "depto": "Escuintla"
+        },
+        "corte": "2026-12-14T13:28",
+        "minutos": 47
+      },
+      "paleta": "cielo",
+      "musica": "corrupcion-poder",
+      "duracion_s": 52.2,
+      "creditos_voz": 768,
+      "estado": "listo",
+      "frases": {
+        "gancho": "El estado de sitio en Guatemala llega a Escuintla y a dos municipios de San Marcos.",
+        "cierre": "Vecinos de cinco territorios quedan en estado de sitio: pueden limitarles circular.",
+        "cierre_tipo": "remate",
+        "cierre_forma": "consecuencia",
+        "cierre_mecanismo": "quien",
+        "visual": "foto",
+        "familia": "lugar",
+        "aperturas": [
+          "Permite restringir la circulación,",
+          "En Zacapa e Izabal",
+          "Según el diputado Gerson",
+          "Vecinos de cinco territorios"
+        ]
+      }
+    },
+    {
+      "id": "express-agresion-periodista-congreso-cog",
+      "slug": "agresion-periodista-congreso-cog",
+      "tema": "Un integrante del COG agrede a la reportera Dayana Rashón, de Emisoras Unidas, en el Congreso",
+      "fecha": "2026-12-15",
+      "ruta": "express-historia/2026-12-15-agresion-periodista-congreso-cog",
+      "modo": "express",
+      "evento": {
+        "tipo": "crimen",
+        "que": "Un integrante del COG agrede a la reportera Dayana Rashón, de Emisoras Unidas, en el Congreso tras una citación en la Comisión de Deportes",
+        "cuando": "2026-12-15T12:00",
+        "donde": {
+          "nombre": "Congreso de la República, zona 1, Ciudad de Guatemala",
+          "depto": "Guatemala"
+        },
+        "corte": "2026-12-15T21:50",
+        "minutos": 42
+      },
+      "paleta": "cielo",
+      "musica": "corrupcion-intriga",
+      "duracion_s": 52.3,
+      "creditos_voz": 758,
+      "estado": "listo",
+      "frases": {
+        "gancho": "Agresión a periodista este martes en el Congreso de Guatemala: ya investiga la Fiscalía.",
+        "cierre": "Lo que los guatemaltecos saben del Congreso lo cuenta gente como la periodista agredida.",
+        "cierre_tipo": "remate",
+        "cierre_forma": "consecuencia",
+        "cierre_mecanismo": "quien",
+        "visual": "foto",
+        "familia": "lugar",
+        "aperturas": [
+          "Fue minutos después de",
+          "Hasta las nueve y",
+          "Según Emisoras Unidas, una",
+          "Y gremios de periodistas",
+          "Lo que los guatemaltecos"
+        ]
+      }
+    },
+    {
+      "id": "express-orden-captura-roberto-arzu",
+      "slug": "orden-captura-roberto-arzu",
+      "tema": "Un juzgado giró orden de captura contra Roberto Arzú García-Granados en la investigación del MP por lavado de dinero ligada al CHN",
+      "fecha": "2026-12-18",
+      "ruta": "express-historia/2026-12-18-orden-captura-roberto-arzu",
+      "modo": "express",
+      "evento": {
+        "tipo": "justicia",
+        "que": "Un juzgado de lavado de dinero giró orden de captura contra el excandidato presidencial Roberto Arzú García-Granados, investigado por el MP por lavado de dinero y financiamiento electoral ilícito",
+        "cuando": "2026-12-18T08:00",
+        "donde": {
+          "nombre": "Ciudad de Guatemala",
+          "depto": "Guatemala"
+        },
+        "corte": "2026-12-18T10:32",
+        "minutos": 25
+      },
+      "paleta": "cielo",
+      "musica": "corrupcion-judicial",
+      "duracion_s": 53.2,
+      "creditos_voz": 767,
+      "estado": "listo",
+      "frases": {
+        "gancho": "Contra Roberto Arzú, un juzgado de Guatemala giró orden de captura este viernes.",
+        "cierre": "La gente oye la orden por la prensa y la negación de Arzú.",
+        "cierre_tipo": "remate",
+        "cierre_forma": "consecuencia",
+        "cierre_mecanismo": "perdida",
+        "visual": "foto",
+        "familia": "resultado",
+        "aperturas": [
+          "Todo nació de una",
+          "Y según Prensa Libre,",
+          "Arzú niega irregularidades y",
+          "La gente oye la"
+        ],
+        "gancho_elegido_por": "usuario",
+        "gancho_recomendado": "g1",
+        "gancho_id": "g1",
+        "cierre_elegido_por": "usuario",
+        "cierre_recomendado": "c1",
+        "cierre_id": "c4"
+      }
     }
   ]
 }

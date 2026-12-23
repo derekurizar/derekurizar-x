@@ -1,0 +1,221 @@
+{
+ "tipo": "milpaselva",
+ "clase": "pieza",
+ "cuando": "milpa plana de tierras bajas (Petén) quemada, con tocones, selva baja y rancho: esperan la lluvia y siembran a lo largo del surco",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la parcela (un lugar del mundo o [x, y] en metros en un esquema). Va mejor sobre un suelo liso sin `ambiente` en 100 m a la redonda: la pieza trae su propia selva"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corren los surcos (grados; 0 = este, 90 = norte). La selva alta queda a la izquierda de los surcos (rumbo + 90), al fondo y a los lados; del lado contrario, solo monte bajo. El rancho va en la esquina de la cabecera: de él a lo largo de los surcos, con la parcela al fondo, azimut = rumbo − 70, elevación 12–18°, dist 20–30, mira «rancho»; la parcela de frente con la selva atrás: azimut = rumbo, elevación 12–22°, dist 55–90; quien siembra de cerca: mira «surco», dist 10–18; desde arriba: elevación 50–70°, dist 90–130"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = surcos a 1.3 m, parcela de 40 m a lo largo; árboles de selva baja de 6–10 m, emergentes ≈ 13 m: una maqueta, no a escala)"
+  },
+  "surcos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    6,
+    24
+   ],
+   "defecto": 12,
+   "descripcion": "cuántos surcos tiene la parcela; ilustrativo, no es un dato"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "agricultores (campesino y campesina alternados, sin traje de ningún pueblo): esperan bajo el rancho (de pie, uno habla, otro en cuclillas); con la fase siembra, cada quien sale a su surco. Dramatización: ni número ni parentesco son un dato"
+  },
+  "rancho": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el rancho junto a la parcela (horcones y techo de hojas a dos aguas, abierto, con banca y un costal): genérico, sin afirmar material ni forma"
+  },
+  "selva": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.85,
+   "descripcion": "qué tan cerrado es el lindero de selva baja (0 = ralo, 1 = cerrado); ilustrativo"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente con los personajes de la biblioteca (campesino, campesina); false = las figuras simples persona y mujer"
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «lluvia» fija desde el principio (0 = seco; 1 = nublado, llueve y la tierra ya oscura). Un evento `fase` {pieza, nombre: \"lluvia\"} o `lluvia_desde` la mueven"
+  },
+  "lluvia_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que llegan las nubes: en `lluvia_s` se acercan desde el fondo, empieza a llover y la tierra se oscurece; ponlo en la frase que lo dice"
+  },
+  "lluvia_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    30
+   ],
+   "defecto": 4,
+   "descripcion": "cuánto tarda la fase «lluvia» en llegar a 1 (las nubes en la primera mitad, la lluvia desde el 15 %, la tierra mojada hacia el final)"
+  },
+  "siembra": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «siembra» fija (0 = esperan bajo el rancho; 1 = ya recorrieron su tramo de surco y quedaron los brotes). Un evento `fase` {pieza, nombre: \"siembra\"} o `siembra_desde` la mueven"
+  },
+  "siembra_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que salen a sembrar (que caiga en la frase que lo dice)"
+  },
+  "siembra_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    2,
+    60
+   ],
+   "defecto": 14,
+   "descripcion": "cuánto dura la fase «siembra»: el primer 28 % salen del rancho a su surco; luego, paso a paso (caminan, se agachan, dejan la semilla). Paso natural: ≈ 1.2 s por metro de `tramo_m`"
+  },
+  "tramo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    4,
+    38
+   ],
+   "defecto": 10,
+   "descripcion": "cuántos metros de surco recorre cada quien durante la fase siembra (un paso con semilla cada 1.1 m; detrás asoman brotes tenues)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "defecto": 1,
+   "descripcion": "el azar fijo: los árboles, los tocones, la ceniza, las nubes, quién es campesino o campesina"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "campesino",
+  "campesina",
+  "persona",
+  "mujer"
+ ],
+ "kits": [
+  "gente",
+  "particulas",
+  "animar"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "rancho",
+  "azimut": -70,
+  "elevacion": 15,
+  "dist": 24
+ },
+ "ejemplo": {
+  "id": "milpa",
+  "tipo": "milpaselva",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "surcos": 12,
+  "personas": 4,
+  "rancho": true,
+  "selva": 0.85,
+  "lluvia_desde": 0.2,
+  "lluvia_s": 1.5,
+  "siembra_desde": 1.6,
+  "siembra_s": 3.6,
+  "tramo_m": 5,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el suelo plano: la parcela quemada en lomos, tierra oscura con manchas de ceniza, la ronda de tierra limpia alrededor y la hojarasca afuera",
+  "tocones con su corte claro y la base quemada, troncos quemados tendidos y algunos árboles que quedaron en pie dentro de la parcela (no rasa)",
+  "el lindero de selva baja: árboles de copas en varios verdes, emergentes y palmas que se mecen; monte bajo del lado de la cámara",
+  "el rancho genérico: horcones, techo de hojas a dos aguas con fleco, abierto, con banca y un costal",
+  "el fogón de tres piedras al frente del rancho, con su leña y su humo (de noche, la brasa encendida)",
+  "agricultores (personajes campesino y campesina) que esperan bajo el rancho y luego siembran a lo largo del surco: caminan, se agachan y dejan la semilla",
+  "brotes tenues que asoman detrás de quien siembra",
+  "con la lluvia: nubes que llegan desde el fondo, la lluvia que cae y la tierra que se oscurece"
+ ],
+ "animado": "la selva se mece (más con la lluvia) y sube el humo del fogón; la gente respira y habla bajo el rancho; con la fase «lluvia» llegan las nubes, cae la lluvia y la tierra se oscurece; con la fase «siembra» cada quien sale a su surco y lo recorre en pasos (camina, se agacha, deja la semilla) y detrás asoman los brotes; todo función de t",
+ "gente": true,
+ "distancia_m": [
+  12,
+  130
+ ],
+ "caja_m": [
+  160,
+  120,
+  14
+ ],
+ "poses": [
+  "de_pie",
+  "hablar",
+  "gesticular",
+  "cuclillas",
+  "caminar"
+ ]
+}

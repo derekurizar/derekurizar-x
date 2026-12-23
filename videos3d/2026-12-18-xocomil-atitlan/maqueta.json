@@ -1,0 +1,1987 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "jade",
+  "fps": 30,
+  "duracion_s": 65.7667,
+  "protagonista": "lago-tarde",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "LAGO DE ATITLÁN",
+        "texto": "Así se rompe la calma: el xocomil",
+        "hasta": 8.6
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "2",
+        "rotulo": "turistas murieron · la lancha llevaba 7",
+        "t": 12.0,
+        "hasta": 16.5667
+      },
+      {
+        "valor": "1,556 m",
+        "rotulo": "altitud del lago de Atitlán sobre el mar",
+        "fuente": "USAC",
+        "t": 18.4667,
+        "hasta": 23.0333
+      },
+      {
+        "valor": "9.58 km",
+        "rotulo": "de agua para levantar olas",
+        "fuente": "USAC",
+        "t": 39.6333,
+        "hasta": 44.1667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "Así",
+        "start": 0.0,
+        "end": 0.184
+      },
+      {
+        "text": "rompe",
+        "start": 0.245,
+        "end": 0.552
+      },
+      {
+        "text": "el",
+        "start": 0.613,
+        "end": 0.735
+      },
+      {
+        "text": "xocomil",
+        "start": 0.797,
+        "end": 1.226
+      },
+      {
+        "text": "la",
+        "start": 1.287,
+        "end": 1.41
+      },
+      {
+        "text": "calma",
+        "start": 1.472,
+        "end": 1.778
+      },
+      {
+        "text": "del",
+        "start": 1.839,
+        "end": 2.024
+      },
+      {
+        "text": "lago",
+        "start": 2.085,
+        "end": 2.33
+      },
+      {
+        "text": "de",
+        "start": 2.391,
+        "end": 2.514
+      },
+      {
+        "text": "Atitlán,",
+        "start": 2.575,
+        "end": 3.127
+      },
+      {
+        "text": "en",
+        "start": 3.188,
+        "end": 3.311
+      },
+      {
+        "text": "Guatemala.",
+        "start": 3.372,
+        "end": 4.046
+      },
+      {
+        "text": "¿De",
+        "start": 4.671,
+        "end": 4.776
+      },
+      {
+        "text": "dónde",
+        "start": 4.829,
+        "end": 5.09
+      },
+      {
+        "text": "sale",
+        "start": 5.143,
+        "end": 5.352
+      },
+      {
+        "text": "ese",
+        "start": 5.405,
+        "end": 5.562
+      },
+      {
+        "text": "viento",
+        "start": 5.614,
+        "end": 5.929
+      },
+      {
+        "text": "que",
+        "start": 5.98,
+        "end": 6.138
+      },
+      {
+        "text": "suele",
+        "start": 6.19,
+        "end": 6.452
+      },
+      {
+        "text": "levantarse",
+        "start": 6.504,
+        "end": 7.028
+      },
+      {
+        "text": "después",
+        "start": 7.08,
+        "end": 7.447
+      },
+      {
+        "text": "del",
+        "start": 7.499,
+        "end": 7.657
+      },
+      {
+        "text": "mediodía?",
+        "start": 7.709,
+        "end": 8.232
+      },
+      {
+        "text": "En",
+        "start": 8.957,
+        "end": 9.074
+      },
+      {
+        "text": "enero",
+        "start": 9.132,
+        "end": 9.422
+      },
+      {
+        "text": "volcó",
+        "start": 9.479,
+        "end": 9.769
+      },
+      {
+        "text": "una",
+        "start": 9.827,
+        "end": 10.002
+      },
+      {
+        "text": "lancha",
+        "start": 10.059,
+        "end": 10.407
+      },
+      {
+        "text": "con",
+        "start": 10.465,
+        "end": 10.639
+      },
+      {
+        "text": "7",
+        "start": 10.697,
+        "end": 10.987
+      },
+      {
+        "text": "pasajeros",
+        "start": 11.045,
+        "end": 11.567
+      },
+      {
+        "text": "y",
+        "start": 11.625,
+        "end": 11.684
+      },
+      {
+        "text": "murieron",
+        "start": 11.742,
+        "end": 12.205
+      },
+      {
+        "text": "2",
+        "start": 12.264,
+        "end": 12.437
+      },
+      {
+        "text": "turistas;",
+        "start": 12.495,
+        "end": 13.075
+      },
+      {
+        "text": "las",
+        "start": 13.679,
+        "end": 13.832
+      },
+      {
+        "text": "autoridades",
+        "start": 13.882,
+        "end": 14.44
+      },
+      {
+        "text": "lo",
+        "start": 14.491,
+        "end": 14.593
+      },
+      {
+        "text": "atribuyeron",
+        "start": 14.643,
+        "end": 15.201
+      },
+      {
+        "text": "a",
+        "start": 15.252,
+        "end": 15.303
+      },
+      {
+        "text": "las",
+        "start": 15.354,
+        "end": 15.505
+      },
+      {
+        "text": "ráfagas.",
+        "start": 15.556,
+        "end": 16.013
+      },
+      {
+        "text": "El",
+        "start": 16.833,
+        "end": 16.957
+      },
+      {
+        "text": "lago",
+        "start": 17.018,
+        "end": 17.265
+      },
+      {
+        "text": "está",
+        "start": 17.326,
+        "end": 17.573
+      },
+      {
+        "text": "en",
+        "start": 17.634,
+        "end": 17.758
+      },
+      {
+        "text": "Sololá,",
+        "start": 17.82,
+        "end": 18.312
+      },
+      {
+        "text": "a",
+        "start": 18.59,
+        "end": 18.647
+      },
+      {
+        "text": "1,556",
+        "start": 18.705,
+        "end": 20.481
+      },
+      {
+        "text": "metros",
+        "start": 20.539,
+        "end": 20.883
+      },
+      {
+        "text": "sobre",
+        "start": 20.941,
+        "end": 21.227
+      },
+      {
+        "text": "el",
+        "start": 21.284,
+        "end": 21.399
+      },
+      {
+        "text": "mar,",
+        "start": 21.456,
+        "end": 21.742
+      },
+      {
+        "text": "con",
+        "start": 21.8,
+        "end": 21.972
+      },
+      {
+        "text": "volcanes",
+        "start": 22.03,
+        "end": 22.488
+      },
+      {
+        "text": "al",
+        "start": 22.545,
+        "end": 22.66
+      },
+      {
+        "text": "sur.",
+        "start": 22.717,
+        "end": 23.004
+      },
+      {
+        "text": "Según",
+        "start": 23.605,
+        "end": 23.868
+      },
+      {
+        "text": "Alex",
+        "start": 23.92,
+        "end": 24.13
+      },
+      {
+        "text": "Guerra,",
+        "start": 24.183,
+        "end": 24.603
+      },
+      {
+        "text": "del",
+        "start": 24.655,
+        "end": 24.812
+      },
+      {
+        "text": "Instituto",
+        "start": 24.865,
+        "end": 25.336
+      },
+      {
+        "text": "de",
+        "start": 25.389,
+        "end": 25.495
+      },
+      {
+        "text": "Cambio",
+        "start": 25.546,
+        "end": 25.862
+      },
+      {
+        "text": "Climático,",
+        "start": 25.914,
+        "end": 26.491
+      },
+      {
+        "text": "al",
+        "start": 26.544,
+        "end": 26.648
+      },
+      {
+        "text": "subir",
+        "start": 26.701,
+        "end": 26.963
+      },
+      {
+        "text": "la",
+        "start": 27.015,
+        "end": 27.121
+      },
+      {
+        "text": "temperatura",
+        "start": 27.173,
+        "end": 27.75
+      },
+      {
+        "text": "el",
+        "start": 27.803,
+        "end": 27.907
+      },
+      {
+        "text": "aire",
+        "start": 27.96,
+        "end": 28.17
+      },
+      {
+        "text": "de",
+        "start": 28.223,
+        "end": 28.327
+      },
+      {
+        "text": "tierra",
+        "start": 28.38,
+        "end": 28.695
+      },
+      {
+        "text": "firme",
+        "start": 28.747,
+        "end": 29.009
+      },
+      {
+        "text": "es",
+        "start": 29.062,
+        "end": 29.166
+      },
+      {
+        "text": "más",
+        "start": 29.219,
+        "end": 29.376
+      },
+      {
+        "text": "cálido",
+        "start": 29.429,
+        "end": 29.744
+      },
+      {
+        "text": "que",
+        "start": 29.796,
+        "end": 29.954
+      },
+      {
+        "text": "el",
+        "start": 30.006,
+        "end": 30.111
+      },
+      {
+        "text": "del",
+        "start": 30.164,
+        "end": 30.321
+      },
+      {
+        "text": "lago.",
+        "start": 30.374,
+        "end": 30.688
+      },
+      {
+        "text": "Ese",
+        "start": 31.24,
+        "end": 31.438
+      },
+      {
+        "text": "aire",
+        "start": 31.504,
+        "end": 31.767
+      },
+      {
+        "text": "cálido",
+        "start": 31.833,
+        "end": 32.228
+      },
+      {
+        "text": "atrae",
+        "start": 32.293,
+        "end": 32.622
+      },
+      {
+        "text": "al",
+        "start": 32.688,
+        "end": 32.819
+      },
+      {
+        "text": "frío,",
+        "start": 32.885,
+        "end": 33.279
+      },
+      {
+        "text": "la",
+        "start": 33.773,
+        "end": 33.888
+      },
+      {
+        "text": "presión",
+        "start": 33.945,
+        "end": 34.348
+      },
+      {
+        "text": "cambia",
+        "start": 34.405,
+        "end": 34.749
+      },
+      {
+        "text": "y",
+        "start": 34.808,
+        "end": 34.865
+      },
+      {
+        "text": "el",
+        "start": 34.922,
+        "end": 35.038
+      },
+      {
+        "text": "viento",
+        "start": 35.095,
+        "end": 35.439
+      },
+      {
+        "text": "corre",
+        "start": 35.497,
+        "end": 35.784
+      },
+      {
+        "text": "muy",
+        "start": 35.842,
+        "end": 36.014
+      },
+      {
+        "text": "rápido",
+        "start": 36.071,
+        "end": 36.417
+      },
+      {
+        "text": "sobre",
+        "start": 36.474,
+        "end": 36.761
+      },
+      {
+        "text": "el",
+        "start": 36.819,
+        "end": 36.934
+      },
+      {
+        "text": "agua.",
+        "start": 36.991,
+        "end": 37.336
+      },
+      {
+        "text": "El",
+        "start": 37.984,
+        "end": 38.09
+      },
+      {
+        "text": "viento",
+        "start": 38.143,
+        "end": 38.461
+      },
+      {
+        "text": "puede",
+        "start": 38.514,
+        "end": 38.779
+      },
+      {
+        "text": "levantar",
+        "start": 38.832,
+        "end": 39.257
+      },
+      {
+        "text": "olas",
+        "start": 39.31,
+        "end": 39.522
+      },
+      {
+        "text": "sobre",
+        "start": 39.575,
+        "end": 39.84
+      },
+      {
+        "text": "9.58",
+        "start": 39.893,
+        "end": 41.379
+      },
+      {
+        "text": "kilómetros",
+        "start": 41.431,
+        "end": 41.962
+      },
+      {
+        "text": "de",
+        "start": 42.015,
+        "end": 42.121
+      },
+      {
+        "text": "lago,",
+        "start": 42.174,
+        "end": 42.492
+      },
+      {
+        "text": "y",
+        "start": 42.934,
+        "end": 42.983
+      },
+      {
+        "text": "el",
+        "start": 43.031,
+        "end": 43.129
+      },
+      {
+        "text": "oleaje",
+        "start": 43.178,
+        "end": 43.47
+      },
+      {
+        "text": "llega",
+        "start": 43.519,
+        "end": 43.763
+      },
+      {
+        "text": "a",
+        "start": 43.812,
+        "end": 43.861
+      },
+      {
+        "text": "su",
+        "start": 43.909,
+        "end": 44.008
+      },
+      {
+        "text": "pico",
+        "start": 44.056,
+        "end": 44.251
+      },
+      {
+        "text": "hacia",
+        "start": 44.3,
+        "end": 44.544
+      },
+      {
+        "text": "las",
+        "start": 44.593,
+        "end": 44.739
+      },
+      {
+        "text": "2",
+        "start": 44.788,
+        "end": 44.934
+      },
+      {
+        "text": "de",
+        "start": 44.983,
+        "end": 45.08
+      },
+      {
+        "text": "la",
+        "start": 45.129,
+        "end": 45.227
+      },
+      {
+        "text": "tarde.",
+        "start": 45.276,
+        "end": 45.618
+      },
+      {
+        "text": "Por",
+        "start": 46.367,
+        "end": 46.532
+      },
+      {
+        "text": "eso",
+        "start": 46.587,
+        "end": 46.752
+      },
+      {
+        "text": "piden",
+        "start": 46.807,
+        "end": 47.082
+      },
+      {
+        "text": "salir",
+        "start": 47.137,
+        "end": 47.412
+      },
+      {
+        "text": "temprano,",
+        "start": 47.467,
+        "end": 48.018
+      },
+      {
+        "text": "con",
+        "start": 48.072,
+        "end": 48.238
+      },
+      {
+        "text": "chaleco",
+        "start": 48.292,
+        "end": 48.678
+      },
+      {
+        "text": "puesto,",
+        "start": 48.732,
+        "end": 49.089
+      },
+      {
+        "text": "sin",
+        "start": 49.144,
+        "end": 49.309
+      },
+      {
+        "text": "sobrecarga",
+        "start": 49.364,
+        "end": 49.914
+      },
+      {
+        "text": "y",
+        "start": 49.969,
+        "end": 50.024
+      },
+      {
+        "text": "sentados",
+        "start": 50.079,
+        "end": 50.455
+      },
+      {
+        "text": "en",
+        "start": 50.51,
+        "end": 50.62
+      },
+      {
+        "text": "medio",
+        "start": 50.675,
+        "end": 50.95
+      },
+      {
+        "text": "de",
+        "start": 51.005,
+        "end": 51.115
+      },
+      {
+        "text": "la",
+        "start": 51.17,
+        "end": 51.28
+      },
+      {
+        "text": "lancha.",
+        "start": 51.335,
+        "end": 51.775
+      },
+      {
+        "text": "Antes",
+        "start": 52.667,
+        "end": 52.949
+      },
+      {
+        "text": "de",
+        "start": 53.004,
+        "end": 53.117
+      },
+      {
+        "text": "entrar,",
+        "start": 53.173,
+        "end": 53.623
+      },
+      {
+        "text": "en",
+        "start": 53.68,
+        "end": 53.791
+      },
+      {
+        "text": "lancha",
+        "start": 53.848,
+        "end": 54.185
+      },
+      {
+        "text": "o",
+        "start": 54.241,
+        "end": 54.298
+      },
+      {
+        "text": "en",
+        "start": 54.354,
+        "end": 54.467
+      },
+      {
+        "text": "kayak,",
+        "start": 54.523,
+        "end": 54.917
+      },
+      {
+        "text": "mira",
+        "start": 55.262,
+        "end": 55.482
+      },
+      {
+        "text": "el",
+        "start": 55.538,
+        "end": 55.648
+      },
+      {
+        "text": "oleaje:",
+        "start": 55.702,
+        "end": 56.142
+      },
+      {
+        "text": "si",
+        "start": 56.62,
+        "end": 56.721
+      },
+      {
+        "text": "hay",
+        "start": 56.771,
+        "end": 56.922
+      },
+      {
+        "text": "ráfagas",
+        "start": 56.972,
+        "end": 57.326
+      },
+      {
+        "text": "más",
+        "start": 57.376,
+        "end": 57.528
+      },
+      {
+        "text": "fuertes",
+        "start": 57.578,
+        "end": 57.931
+      },
+      {
+        "text": "de",
+        "start": 57.982,
+        "end": 58.083
+      },
+      {
+        "text": "lo",
+        "start": 58.133,
+        "end": 58.234
+      },
+      {
+        "text": "normal,",
+        "start": 58.285,
+        "end": 58.689
+      },
+      {
+        "text": "no",
+        "start": 58.914,
+        "end": 59.031
+      },
+      {
+        "text": "salgas.",
+        "start": 59.09,
+        "end": 59.557
+      },
+      {
+        "text": "En",
+        "start": 60.213,
+        "end": 60.313
+      },
+      {
+        "text": "el",
+        "start": 60.363,
+        "end": 60.463
+      },
+      {
+        "text": "lago,",
+        "start": 60.513,
+        "end": 60.813
+      },
+      {
+        "text": "la",
+        "start": 60.863,
+        "end": 60.964
+      },
+      {
+        "text": "hora",
+        "start": 61.014,
+        "end": 61.214
+      },
+      {
+        "text": "pesa",
+        "start": 61.264,
+        "end": 61.464
+      },
+      {
+        "text": "tanto",
+        "start": 61.514,
+        "end": 61.765
+      },
+      {
+        "text": "como",
+        "start": 61.815,
+        "end": 62.015
+      },
+      {
+        "text": "el",
+        "start": 62.065,
+        "end": 62.165
+      },
+      {
+        "text": "chaleco.",
+        "start": 62.215,
+        "end": 62.666
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        16.8333,
+        46.3667
+      ]
+    },
+    "seguir": {
+      "t": 32.9,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Lugares y lagos: © OpenStreetMap · Límites: geoBoundaries (CC BY 3.0 IGO)",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 60.2,
+      "frase": "En el lago, la hora pesa tanto como el chaleco.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-18",
+  "oficio": 6,
+  "mundos": {
+    "lago": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 11,
+      "tamano_m": 1600,
+      "estilo": "dia",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "lago-tarde",
+          "tipo": "orillalago",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.4,
+          "tul": 0.6,
+          "seco": 0,
+          "construcciones": 0.7,
+          "epoca": "hoy",
+          "camino": "asfalto",
+          "personas": 8,
+          "dispersion": 0.6,
+          "gente_escala": 1.8,
+          "cayucos": 0,
+          "lanchas": 3,
+          "aves": 2,
+          "volcanes_fondo": 3,
+          "volcanes_lado": "centro",
+          "semilla": 7,
+          "vendedoras": 2,
+          "cargadores": 2,
+          "tul_tramo": 0.3,
+          "tul_lado": "der",
+          "lanchas_amarradas": 3,
+          "lanchas_escala": 1.5,
+          "cayucos_orilla": 2,
+          "en_muelle": 4,
+          "personajes": true
+        },
+        {
+          "id": "lancha-1",
+          "tipo": "actor",
+          "objeto": "lancha",
+          "lugar": "lago-tarde.agua-lejos",
+          "rumbo": 200,
+          "pose": "cabecear",
+          "pose_param": {
+            "carga": 8,
+            "periodo": 2.6
+          }
+        },
+        {
+          "id": "lancha-2",
+          "tipo": "actor",
+          "objeto": "lancha",
+          "lugar": "lago-tarde.agua-cerca",
+          "rumbo": 160,
+          "pose": "cabecear",
+          "pose_param": {
+            "carga": 8,
+            "periodo": 2.4
+          }
+        },
+        {
+          "id": "kayak-playa",
+          "tipo": "actor",
+          "objeto": "kayak",
+          "lugar": "lago-tarde.playa",
+          "rumbo": 95,
+          "pose": "varado",
+          "tamano": 2
+        },
+        {
+          "id": "pescador-muelle",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "pose": "caminar",
+          "desde": "lago-tarde.muelle",
+          "hacia": "lago-tarde.camino",
+          "claves": [
+            {
+              "t": 0,
+              "s": 0,
+              "vel_kmh": 0
+            }
+          ],
+          "tamano": 2
+        },
+        {
+          "id": "lancha-cruza",
+          "tipo": "actor",
+          "objeto": "lancha",
+          "desde": "lago-tarde.agua-abierta",
+          "hacia": "lago-tarde.agua-lejos",
+          "claves": [
+            {
+              "t": 0,
+              "s": 0,
+              "vel_kmh": 14
+            }
+          ],
+          "pose": "cabecear",
+          "pose_param": {
+            "carga": 8,
+            "periodo": 2.6
+          }
+        },
+        {
+          "id": "mira-agua",
+          "tipo": "actor",
+          "objeto": "universitaria",
+          "pose": "de_pie",
+          "tamano": 1.8,
+          "desde": "lago-tarde.playa",
+          "hacia": "lago-tarde.camino",
+          "claves": [
+            {
+              "t": 0,
+              "s": 0,
+              "vel_kmh": 0
+            }
+          ]
+        },
+        {
+          "id": "perro-playa",
+          "tipo": "actor",
+          "objeto": "perro",
+          "junto_a": "kayak-playa",
+          "lado_m": -1.6,
+          "pose": "quieto"
+        },
+        {
+          "id": "vecino-kayak",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "junto_a": "kayak-playa",
+          "lado_m": 1.6,
+          "pose": "cuclillas",
+          "tamano": 1.8
+        },
+        {
+          "id": "cayuco-vuelve",
+          "tipo": "actor",
+          "objeto": "cayuco",
+          "pose": "remar",
+          "desde": "lago-tarde.agua-lejos",
+          "hacia": "lago-tarde.muelle",
+          "claves": [
+            {
+              "t": 0,
+              "s": "0%",
+              "vel_kmh": 8
+            },
+            {
+              "t": 15,
+              "s": "100%",
+              "vel_kmh": 0
+            }
+          ],
+          "tamano": 2
+        }
+      ],
+      "protagonista": "lago-tarde",
+      "escena": {
+        "que_pasa": "Después del mediodía el viento barre el lago: la superficie quieta se pica en olas y las lanchas de pasajeros que cruzan cabecean; las amarradas se mecen en el muelle.",
+        "quien": "lancheros y pasajeros en las lanchas que cruzan, siempre lejos; vecinos en la orilla",
+        "con_que": "lanchas de pasajeros genéricas, sin marca ni nombre; un kayak varado; el muelle; un cayuco de remo que vuelve a la orilla",
+        "se_mueve": "el agua pasa de quieta a picada (fase oleaje), corren las rayas del viento, las lanchas cabecean con su estela, el tul y las copas se doblan; un cayuco rema de vuelta hacia el muelle",
+        "sostiene": [
+          {
+            "que": "el oleaje que se levanta después del mediodía",
+            "hecho": "xocomil-h02"
+          },
+          {
+            "que": "el lago turbulento, como mar",
+            "hecho": "xocomil-h04"
+          },
+          {
+            "que": "el máximo de oleaje hacia las 14:00",
+            "hecho": "xocomil-h17"
+          },
+          {
+            "que": "lanchas de pasajeros que cruzan entre pueblos del lago",
+            "hecho": "navegar-h13"
+          },
+          {
+            "que": "volcanes al otro lado del agua (al sur)",
+            "hecho": "xocomil-h12"
+          },
+          {
+            "que": "el tamaño de las olas: ilustrativo, sin altura",
+            "generico": true
+          },
+          {
+            "que": "las casas, el tul y el camino de la orilla",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Esquema: lugar genérico (M3D12), sin nombres de lugares reales en la maqueta; la voz sí nombra Atitlán. Con la frase del vuelco de enero (víctimas) las lanchas van lejos y nadie se acerca al agua; no se dibuja ningún vuelco.",
+      "hora": "dia",
+      "hora_razon": "El oleaje del xocomil se levanta después del mediodía y sus picos llegan hacia las 14:00 (xocomil-h02, xocomil-h17): la luz alta de la tarde es la hora del gancho y del cierre."
+    },
+    "cuenca": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "color",
+      "piezas": [
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT07"
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        },
+        {
+          "id": "volcanes",
+          "tipo": "volcanes",
+          "lugares": [
+            [
+              -91.2650276,
+              14.6567251
+            ],
+            [
+              -91.1892197,
+              14.6131508
+            ],
+            [
+              -91.1876836,
+              14.5825672
+            ]
+          ],
+          "radio_km": 4,
+          "realce": 1.3,
+          "tono": "acento",
+          "encendido": "queda"
+        }
+      ],
+      "protagonista": "lagos",
+      "notas": "Momento de mapa (≤ 8 s, C3D20): país → Sololá (GT07, mapear encender) → el lago con su marca; los tres volcanes (San Pedro, Tolimán, Atitlán; USGS, xocomil-h12; coordenadas de xocomil-lugar-*) se encienden con «tres volcanes» (cumbres). Sin alto_m: las alturas no están verificadas. La cifra 1,556 m (xocomil-c03) en la capa, separada de las marcas por dice/hasta_dice."
+    },
+    "viento": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 23,
+      "tamano_m": 6000,
+      "estilo": "plano",
+      "sonido": "amb-viento",
+      "piezas": [
+        {
+          "id": "cuenca-corte",
+          "tipo": "calderacorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.0,
+          "conos_sur": 3,
+          "exageracion_vertical": 2,
+          "relleno": 0.3,
+          "rios": 2,
+          "ceniza": 0.4,
+          "columna_tono": "claro",
+          "contraste": 1,
+          "semilla": 5,
+          "lanchas_escala": 3,
+          "estela": "larga",
+          "orilla_escala": 2
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 6000,
+          "semilla": 6
+        },
+        {
+          "id": "casas-rio-1",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "cuenca-corte.rio-1",
+          "tamano": 6
+        },
+        {
+          "id": "casas-rio-2",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "cuenca-corte.rio-2",
+          "tamano": 6
+        },
+        {
+          "id": "milpa-rio",
+          "tipo": "actor",
+          "objeto": "milpa",
+          "lugar": "cuenca-corte.rio-2",
+          "lado_m": 3,
+          "tamano": 6
+        },
+        {
+          "id": "lancha-centro",
+          "tipo": "actor",
+          "objeto": "lancha",
+          "lugar": "cuenca-corte.centro",
+          "rumbo": 30,
+          "pose": "navegar",
+          "tamano": 8
+        },
+        {
+          "id": "arbol-rio",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "cuenca-corte.rio-1",
+          "lado_m": -4,
+          "tamano": 8
+        }
+      ],
+      "protagonista": "cuenca-corte",
+      "escena": {
+        "que_pasa": "Un mecanismo: cuando sube la temperatura, el aire sobre tierra firme queda más cálido que el del lago; el cálido atrae al frío, la presión cambia y el viento corre muy rápido sobre el agua, que se pica en olas.",
+        "quien": "nadie",
+        "con_que": "nada: aire, agua y las laderas de la cuenca en corte",
+        "se_mueve": "paquetes de aire que se tiñen (cálido en tierra, frío en el agua), el aire frío que corre rozando el lago, la superficie que se pica y las olas que crecen a lo largo del agua",
+        "sostiene": [
+          {
+            "que": "vientos de tierra firme más cálidos que atraen a los del lago, más fríos, cuando sube la temperatura",
+            "hecho": "xocomil-h02"
+          },
+          {
+            "que": "la diferencia de presión entre los vientos del lago y de las montañas",
+            "hecho": "xocomil-h01"
+          },
+          {
+            "que": "cuando cambia la presión, el viento corre muy rápido y causa turbulencias",
+            "hecho": "xocomil-h04"
+          },
+          {
+            "que": "9.58 km de agua sobre los que el viento puede producir olas",
+            "hecho": "xocomil-h11"
+          },
+          {
+            "que": "el máximo de oleaje hacia las 14:00",
+            "hecho": "xocomil-h17"
+          },
+          {
+            "que": "conos al sur del lago",
+            "hecho": "xocomil-h12"
+          },
+          {
+            "que": "el rumbo de las flechas de aire: genérico, sin dirección geográfica",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "es un mecanismo en corte: la cuenca es genérica (Esquema · no a escala) y el rumbo del aire no afirma la dirección real del xocomil"
+      },
+      "notas": "Lleva el aviso «Esquema · no a escala». Un foco a la vez: la ladera cálida, luego el aire frío del lago, luego el agua que se pica. La cota de 9.58 km (xocomil-c04, fuente USAC) va sobre el agua del corte sin pretender escala; el reloj marca 14:00 (xocomil-h17, fuente AMSCLAE). En `plano` el aire frío no puede ir en azul sobre el azul del fondo: que el constructor lo resuelva en b4."
+    },
+    "muelle": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 31,
+      "tamano_m": 1200,
+      "estilo": "dia",
+      "hora": "amanecer",
+      "hora_razon": "La Municipalidad de Panajachel pide navegar en las primeras horas del día, antes de que el viento intensifique el oleaje (xocomil-h05, navegar-h11): la primera luz con el lago quieto es el consejo.",
+      "sonido": "amb-costa",
+      "piezas": [
+        {
+          "id": "muelle-manana",
+          "tipo": "orillalago",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 180,
+          "tamano": 1,
+          "tul": 0.6,
+          "seco": 0,
+          "construcciones": 0.6,
+          "epoca": "hoy",
+          "camino": "asfalto",
+          "personas": 10,
+          "vendedoras": 2,
+          "dispersion": 0.5,
+          "gente_escala": 1.6,
+          "cayucos": 4,
+          "lanchas": 2,
+          "aves": 3,
+          "volcanes_fondo": 3,
+          "volcanes_lado": "centro",
+          "semilla": 19,
+          "cargadores": 2,
+          "tul_tramo": 0.3,
+          "tul_lado": "izq",
+          "lanchas_amarradas": 2,
+          "lanchas_escala": 1.2,
+          "cayucos_orilla": 3,
+          "en_muelle": 4,
+          "personajes": true
+        },
+        {
+          "id": "lancha-muelle",
+          "tipo": "actor",
+          "objeto": "lancha",
+          "lugar": "muelle-manana.muelle",
+          "rumbo": 0,
+          "pose": "abordar",
+          "pose_desde": 0.4,
+          "pose_param": {
+            "carga": 8,
+            "periodo": 6
+          }
+        },
+        {
+          "id": "kayak-1",
+          "tipo": "actor",
+          "objeto": "kayak",
+          "rumbo": 200,
+          "pose": "remar",
+          "variante": 2,
+          "junto_a": "lancha-muelle",
+          "lado_m": 5,
+          "tamano": 1.5
+        },
+        {
+          "id": "vendedora",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "muelle-manana.playa",
+          "pose": "atender",
+          "tamano": 1.4
+        },
+        {
+          "id": "vecino-muelle",
+          "tipo": "actor",
+          "objeto": "vecino_urbano",
+          "junto_a": "vendedora",
+          "lado_m": 1.2,
+          "pose": "hablar",
+          "tamano": 1.4
+        },
+        {
+          "id": "pescador-playa",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "pose": "cargar",
+          "tamano": 1.4,
+          "lugar": "muelle-manana.playa",
+          "rumbo": 300
+        },
+        {
+          "id": "perro-muelle",
+          "tipo": "actor",
+          "objeto": "perro",
+          "junto_a": "vendedora",
+          "lado_m": -1.4,
+          "pose": "echado"
+        },
+        {
+          "id": "cayuco-1",
+          "tipo": "actor",
+          "objeto": "cayuco",
+          "pose": "remar",
+          "rumbo": 20,
+          "junto_a": "lancha-muelle",
+          "lado_m": -5,
+          "tamano": 1.5
+        }
+      ],
+      "protagonista": "muelle-manana",
+      "escena": {
+        "que_pasa": "Temprano, con el lago quieto, los pasajeros abordan con el chaleco puesto y se sientan repartidos al centro de la lancha, que sale sin carga de más; en la playa, quien va a entrar en kayak mira el agua antes de salir.",
+        "quien": "el lanchero y los pasajeros de la lancha que aborda, una kayakista que rema cerca de la orilla, vecinos en la orilla",
+        "con_que": "lancha de pasajeros con su lanchero, chalecos salvavidas, un kayak genérico, el muelle, cayucos de la orilla",
+        "se_mueve": "los pasajeros suben y se sientan al centro de la lancha; la kayakista rema sobre el agua quieta frente al muelle y un cayuco sale remando; los cayucos de la orilla avanzan; aves sobre el agua",
+        "sostiene": [
+          {
+            "que": "navegar en las primeras horas del día",
+            "hecho": "xocomil-h05"
+          },
+          {
+            "que": "chaleco puesto antes de abordar y durante el trayecto",
+            "hecho": "navegar-h08"
+          },
+          {
+            "que": "no sobrecargar la lancha",
+            "hecho": "navegar-h09"
+          },
+          {
+            "que": "pasajeros sentados y repartidos al centro",
+            "hecho": "xocomil-h07"
+          },
+          {
+            "que": "mirar el oleaje antes de entrar al lago",
+            "hecho": "xocomil-h04"
+          },
+          {
+            "que": "evitar el viaje si las ráfagas son mayores de lo normal",
+            "hecho": "xocomil-h06"
+          },
+          {
+            "que": "kayaks en el lago",
+            "hecho": "navegar-h01"
+          },
+          {
+            "que": "el color de los chalecos y la forma del muelle",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Personajes genéricos, sin traje de pueblo (esquema genérico). La lancha (objeto lancha) aborda con 8 pasajeros con chaleco: la carga es ilustrativa, ninguna cifra de capacidad. Agua quieta (oleaje 0, sin evento)."
+    }
+  },
+  "tramos": [
+    {
+      "id": "lago-1",
+      "mundo": "lago",
+      "desde": 0.0,
+      "hasta": 16.8333,
+      "camara": [
+        {
+          "mira": "lago-tarde.agua-cerca",
+          "dist_m": 88,
+          "azimut": 80,
+          "elevacion": 12,
+          "fov": 60,
+          "t": 0.0
+        },
+        {
+          "mira": "lago-tarde.agua-abierta",
+          "azimut": 88,
+          "elevacion": 11,
+          "dist_m": 350,
+          "fov": 60,
+          "t": 4.0333
+        },
+        {
+          "mira": "lago-tarde.agua-abierta",
+          "azimut": 70,
+          "elevacion": 16,
+          "dist_m": 260,
+          "t": 5.4
+        },
+        {
+          "mira": "lago-tarde.amarradas",
+          "dist_m": 220,
+          "azimut": 110,
+          "elevacion": 18,
+          "mira_lev_m": 2.7,
+          "t": 8.6
+        },
+        {
+          "mira": "lago-tarde.amarradas",
+          "dist_m": 205,
+          "azimut": 104,
+          "elevacion": 17,
+          "mira_lev_m": 2.7,
+          "t": 13.6667
+        },
+        {
+          "mira": "lago-tarde.amarradas",
+          "dist_m": 190,
+          "azimut": 100,
+          "elevacion": 16,
+          "mira_lev_m": 2.7,
+          "t": 16.0
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "lago-tarde",
+          "nombre": "oleaje",
+          "de": 0,
+          "a": 1,
+          "sfx": "impacto"
+        },
+        {
+          "t": 0.0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "lago-tarde.agua-cerca"
+        },
+        {
+          "dur": 0.8,
+          "tipo": "entrar",
+          "pieza": "lancha-cruza",
+          "peso": "medio",
+          "t": 4.6667
+        },
+        {
+          "dur": 4,
+          "tipo": "mover",
+          "actor": "pescador-muelle",
+          "a": "lago-tarde.camino",
+          "t": 8.9667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "lago-tarde.agua-abierta",
+          "texto": "El viento",
+          "t": 5.1667,
+          "hasta": 6.5667
+        },
+        {
+          "lugar": "lago-tarde.amarradas",
+          "texto": "Lanchas de pasajeros",
+          "t": 9.2333,
+          "hasta": 13.4667
+        }
+      ]
+    },
+    {
+      "id": "cuenca-2",
+      "mundo": "cuenca",
+      "desde": 16.8333,
+      "hasta": 23.3,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 16.8333
+        },
+        {
+          "para": true,
+          "mira": [
+            -91.2,
+            14.75
+          ],
+          "dist_km": 560,
+          "azimut": 0,
+          "elevacion": 70,
+          "t": 17.8333
+        },
+        {
+          "mira": [
+            -91.2,
+            14.6
+          ],
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 23.0
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.2,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt07"
+          ],
+          "sfx": "whoosh",
+          "t": 17.8333
+        },
+        {
+          "dur": 1.266,
+          "tipo": "cumbres",
+          "pieza": "volcanes",
+          "orden": "oeste-este",
+          "t": 22.0333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ubicacion.gt07",
+          "texto": "Sololá",
+          "t": 17.5667,
+          "hasta": 21.2667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.5
+    },
+    {
+      "id": "viento-3",
+      "mundo": "viento",
+      "desde": 23.3,
+      "hasta": 46.3667,
+      "camara": [
+        {
+          "mira": "cuenca-corte.aire-lago",
+          "azimut": 0,
+          "elevacion": 22,
+          "dist_m": 3000,
+          "t": 23.3
+        },
+        {
+          "mira": "cuenca-corte.aire-lago",
+          "azimut": -12,
+          "elevacion": 20,
+          "dist_m": 2700,
+          "t": 30.7
+        },
+        {
+          "mira": "cuenca-corte.aire-lago",
+          "azimut": -20,
+          "elevacion": 24,
+          "dist_m": 4030,
+          "t": 37.3333
+        },
+        {
+          "mira": "cuenca-corte.agua",
+          "azimut": -20,
+          "elevacion": 16,
+          "dist_m": 3060,
+          "t": 45.6333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3,
+          "tipo": "xocomil",
+          "pieza": "cuenca-corte",
+          "fase": "calentar",
+          "paquetes": 12,
+          "vel": 1,
+          "t": 26.5333
+        },
+        {
+          "dur": 2.5,
+          "tipo": "xocomil",
+          "pieza": "cuenca-corte",
+          "fase": "atraer",
+          "t": 32.3
+        },
+        {
+          "dur": 2.5,
+          "tipo": "xocomil",
+          "pieza": "cuenca-corte",
+          "fase": "soplar",
+          "sfx": "whoosh",
+          "t": 34.9333
+        },
+        {
+          "dur": 0.8,
+          "tipo": "entrar",
+          "pieza": "lancha-centro",
+          "peso": "medio",
+          "t": 38.0
+        },
+        {
+          "dur": 3,
+          "tipo": "xocomil",
+          "pieza": "cuenca-corte",
+          "fase": "olas",
+          "t": 38.8333
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "cuenca-corte",
+          "nombre": "olas",
+          "de": 0,
+          "a": 1,
+          "t": 38.8333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cuenca-corte.aire-lago",
+          "texto": "La cuenca, en corte",
+          "sub": "Esquema",
+          "t": 23.5667,
+          "hasta": 28.1333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "cuenca-corte.ladera-calida",
+              "texto": "Aire cálido"
+            },
+            {
+              "en": "cuenca-corte.aire-lago",
+              "texto": "Aire frío",
+              "hacia": "arriba-der"
+            }
+          ],
+          "cada_s": 1.5,
+          "t": 28.1333,
+          "hasta": 31.1
+        },
+        {
+          "tipo": "flecha",
+          "de": "cuenca-corte.aire-lago",
+          "a": "cuenca-corte.ladera-calida",
+          "texto": "El aire frío va a tierra",
+          "t": 33.5333,
+          "hasta": 36.2
+        },
+        {
+          "tipo": "foco",
+          "sobre": "cuenca-corte.agua",
+          "radio_m": 900,
+          "t": 34.6667,
+          "hasta": 37.6667
+        },
+        {
+          "tipo": "reloj",
+          "de": "14:00",
+          "rotulo": "Picos de oleaje",
+          "t": 42.7667,
+          "hasta": 46.1
+        },
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "cuenca-corte.agua",
+              "texto": "Olas"
+            }
+          ],
+          "t": 38.5667,
+          "hasta": 42.3667
+        },
+        {
+          "tipo": "cota",
+          "de": "cuenca-corte.orilla-sur",
+          "a": "cuenca-corte.orilla-norte",
+          "rotulo": "9.58 km",
+          "t": 39.6333,
+          "hasta": 44.1667
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "muelle-4",
+      "mundo": "muelle",
+      "desde": 46.3667,
+      "hasta": 52.2333,
+      "camara": [
+        {
+          "mira": {
+            "actor": "lancha-muelle"
+          },
+          "azimut": 244,
+          "elevacion": 14,
+          "dist_m": 66,
+          "mira_lev_m": 9,
+          "t": 46.3667
+        },
+        {
+          "mira": {
+            "actor": "lancha-muelle"
+          },
+          "azimut": 250,
+          "elevacion": 14,
+          "dist_m": 62,
+          "mira_lev_m": 9,
+          "t": 48.3
+        },
+        {
+          "mira": {
+            "actor": "lancha-muelle"
+          },
+          "azimut": 256,
+          "elevacion": 14,
+          "dist_m": 58,
+          "mira_lev_m": 9,
+          "t": 51.7667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 5.866,
+          "tipo": "salidasol",
+          "accion": "asomar",
+          "punto": "centro",
+          "detras_de": "muelle-manana.muelle",
+          "reflejo": true,
+          "alto_asoma": 0.3,
+          "t": 46.3667
+        },
+        {
+          "dur": 0.6,
+          "tipo": "entrar",
+          "pieza": "kayak-1",
+          "peso": "ligero",
+          "t": 47.1333
+        },
+        {
+          "dur": 0.8,
+          "tipo": "entrar",
+          "pieza": "cayuco-1",
+          "peso": "medio",
+          "t": 49.1333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "muelle-manana.muelle",
+          "texto": "Temprano",
+          "sub": "Primeras horas del día",
+          "t": 46.9,
+          "hasta": 49.5
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "muelle-manana.muelle",
+              "texto": "Chaleco puesto",
+              "hacia": "izq"
+            },
+            {
+              "en": "muelle-manana.muelle",
+              "texto": "Sin sobrecarga",
+              "hacia": "arriba"
+            },
+            {
+              "en": "muelle-manana.muelle",
+              "texto": "Sentados en medio",
+              "hacia": "der"
+            }
+          ],
+          "cada_s": 1.1,
+          "largo_px": 110,
+          "t": 48.0333,
+          "hasta": 52.2333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "lago-5",
+      "mundo": "lago",
+      "desde": 52.2333,
+      "hasta": 65.7667,
+      "camara": [
+        {
+          "mira": "lago-tarde.playa",
+          "azimut": 60,
+          "elevacion": 10,
+          "dist_m": 70,
+          "t": 52.2333
+        },
+        {
+          "mira": "lago-tarde.agua-cerca",
+          "azimut": 75,
+          "elevacion": 10,
+          "dist_m": 110,
+          "t": 55.2667
+        },
+        {
+          "mira": "lago-tarde.agua-cerca",
+          "azimut": 80,
+          "elevacion": 9,
+          "dist_m": 90,
+          "t": 58.9
+        },
+        {
+          "mira": "lago-tarde.agua-cerca",
+          "dist_m": 88,
+          "azimut": 80,
+          "elevacion": 12,
+          "fov": 60,
+          "t": 62.6667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 0.6,
+          "tipo": "entrar",
+          "pieza": "kayak-playa",
+          "peso": "ligero",
+          "t": 53.6667
+        },
+        {
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "lago-tarde",
+          "nombre": "oleaje",
+          "de": 0.4,
+          "a": 1,
+          "t": 55.2667
+        },
+        {
+          "dur": 4,
+          "tipo": "mover",
+          "actor": "mira-agua",
+          "a": "lago-tarde.camino",
+          "t": 58.9
+        },
+        {
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "lago-tarde.agua-cerca",
+          "t": 60.8667
+        },
+        {
+          "dur": 1.5,
+          "tipo": "entrar",
+          "pieza": "vecino-kayak",
+          "peso": "ligero",
+          "t": 61.5
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "lago-tarde.agua-cerca",
+          "radio_m": 40,
+          "t": 55.0,
+          "hasta": 59.9667
+        },
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "lago-tarde.agua-cerca",
+              "texto": "Lancha"
+            },
+            {
+              "en": "lago-tarde.playa",
+              "texto": "Kayak",
+              "hacia": "arriba-der"
+            }
+          ],
+          "cada_s": 0.6,
+          "t": 53.4333,
+          "hasta": 56.5333
+        }
+      ],
+      "transicion": "oscuro"
+    }
+  ]
+}

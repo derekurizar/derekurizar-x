@@ -242,7 +242,11 @@
       return new THREE.Color(f(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s), f(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s), f(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s)); },
     mezcla(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; },
   };
-  const SEP_FONDO = 0.15;   // lo mínimo (L de OKLab) entre el extremo bajo del gradiente y el fondo: probado en maqueta_mapadato_oficio.py
+  const SEP_FONDO = 0.15;
+  // una encendida a menos de esto (distancia en OKLab) de alguna apagada se marca con el acento (2026-12-18)
+  const CONTRASTE_MIN = 0.12, LATIDO_S = 0.9;
+  // el latido: sube rápido (22 %) y se apaga despacio; 0 al empezar y al terminar (puro de t)
+  const latido = (k) => { const s = (x) => x * x * (3 - 2 * x); return k < 0.22 ? s(k / 0.22) : 1 - s((k - 0.22) / 0.78); };   // lo mínimo (L de OKLab) entre el extremo bajo del gradiente y el fondo: probado en maqueta_mapadato_oficio.py
   // el gradiente del oficio 5, puro (sin three): también lo usa la prueba de contraste
   function gradiente5(fondo, acento) {
     const F = OK.deLin(fondo), A = OK.deLin(acento), oscuro = F[0] < 0.6;
@@ -268,6 +272,11 @@
         grad: (t) => OK.aLin(THREE, G.en(t)),
         // atenuada: hacia el fondo, sin color; conserva su claridad relativa (el orden se sigue leyendo)
         atenuar: (c, k) => { if (k <= 0.001) return c.clone(); const o = OK.deLin(c);
+          // en un estilo claro (contorno, día…) lo apagado va hacia el PAPEL, sin color propio (usuario, 2026-12-13: los
+          // encendidos del extremo bajo salían en el mismo lavanda claro que los apagados y solo el borde los separaba).
+          // El piso queda un poco más oscuro que el fondo: la forma del mapa y sus fronteras se siguen leyendo
+          if (!G.oscuro) { const kk = 0.9 * k, pisoL = G.F[0] - 0.055;
+            return OK.aLin(THREE, [o[0] + (pisoL - o[0]) * kk, o[1] + (G.F[1] * 0.6 - o[1]) * kk, o[2] + (G.F[2] * 0.6 - o[2]) * kk]); }
           // nunca baja hasta el fondo: el mapa apagado conserva su forma y sus fronteras se siguen leyendo
           const piso = G.F[0] + (G.oscuro ? 0.14 : -0.1), L = o[0] + (piso - o[0]) * 0.7 * k;
           return OK.aLin(THREE, [G.oscuro ? Math.max(L, piso * k + o[0] * (1 - k) - 0.02) : L, o[1] * (1 - 0.55 * k), o[2] * (1 - 0.55 * k)]); },
@@ -284,7 +293,7 @@
         "  float rel = clamp(1.0 + uRelK * (sl - s0) * 1.5, 0.56, 1.2); rel = mix(rel, 1.0, uPlano * 0.7);" +
         "  float sh = mix(rel, vSh, vPared);" +
         "  float d = distance(vPos.xz, uCentro), w = smoothstep(uFrente - uSuave, uFrente, d);" +
-        "  vec3 base = mix(cCol, cDe, w) * (1.0 + 0.22 * exp(-pow((d - uFrente + 0.5 * uSuave) / max(0.3 * uSuave, 1e-3), 2.0)) * (1.0 - vPared));" +
+        "  vec3 base = mix(cCol, cDe, w) * (1.0 + 0.22 * smoothstep(0.6 * uSuave, 1.8 * uSuave, uFrente) * exp(-pow((d - uFrente + 0.5 * uSuave) / max(0.3 * uSuave, 1e-3), 2.0)) * (1.0 - vPared));" +
         "  vec3 c = base * mix(sh, 0.62 + 0.38 * sh, uLuz * (1.0 - vPared)) * uBrillo; c *= mix(vec3(1.0), vec3(1.0) / max(uHora, vec3(0.05)), clamp(uLuz, 0.0, 1.0));" +
         // el grano del estilo, a una cuarta parte sobre el color del dato: en manchas grandes y lisas el h264 lo volvía
         // ruido que se mueve (uGrano es de uComun: se descuenta en vez de pisarlo)
@@ -349,12 +358,18 @@
             return { sm, ms, k, a: i ? 0.17 : 0.2 }; });
           // el contorno de lo encendido: al ras (sigue el relieve) y en la tapa (plana, a la altura del techo); los dos
           // suben con la unidad (position.y) y se cruzan según se aplana la tapa. Es también la arista clara del bloque
-          const ras = [], tapa = [];
+          // el halo (2026-12-18): una cinta ancha y tenue en el acento DEBAJO del contorno; solo se ve en las encendidas que
+          // apenas se separan de las apagadas (el extremo bajo del gradiente), con su latido al encenderse
+          const ras = [], tapa = [], halo = [];
           for (const an of u.anillos) {
+            const hr = ctx.cinta(denso(an, true, (x, y) => S(x, y) + lev), COL.acento, anchoF * (muni ? 3.2 : 4.2), 0, 3.5, { oculta: false });
+            halo.push({ c: hr, m: ultimo(), tapa: false });
+            const ht = ctx.cinta(denso(an, true, () => techo), COL.acento, anchoF * (muni ? 3.2 : 4.2), 0, 5.5, { oculta: false });
+            halo.push({ c: ht, m: ultimo(), tapa: true });
             const cr = ctx.cinta(denso(an, true, (x, y) => S(x, y) + lev), COL.secundario, anchoF * (muni ? 1.15 : 1.5), 0, 4, { oculta: false }); ras.push({ c: cr, m: ultimo() });
             const ct = ctx.cinta(denso(an, true, () => techo), COL.secundario, anchoF * (muni ? 1.15 : 1.5), 0, 6, { oculta: false }); tapa.push({ c: ct, m: ultimo() });
           }
-          return { u, m, mat, sombras, ras, tapa, rmax, techo };
+          return { u, m, mat, sombras, ras, tapa, halo, rmax, techo };
         });
         // las fronteras, una vez cada una (arcos de _arcos.py): las de adentro finas; el borde del mapa un poco más
         // En un estilo oscuro las de adentro van CLARAS y tenues (en el color del fondo, sobre caras oscuras, no se veían:
@@ -370,7 +385,9 @@
           return { c, lados: a.lados, borde, alfa };
         });
         const indice = new Map(U.map((s, i) => [s.u.id, i]));
-        const colorDe = (u, modo) => modo === "cambio" ? (u.cambio > 0 ? C.acento : u.cambio < 0 ? C.cambioMejor : C.neutro) : C.grad(u.t);
+        // `cambio` (2026-12-15, crítica de la electricidad por departamento: «el mapa se puso gris»): ya no es una gama propia
+        // (crema/acento), es la MISMA rampa del resto del video: de donde caía `antes` (ta) a donde cae `valores` (t)
+        const colorDe = (u, modo) => modo === "antes" ? C.grad(u.ta === undefined ? u.t : u.ta) : C.grad(u.t);
         return { v5: true, p, U, B, indice, evs, C, colorDe, noche: !!(ctx.ES && ctx.ES.noche) };
       });
     },
@@ -381,24 +398,49 @@
       for (const L of lista) {
         const { p, U, B, indice, evs, C, colorDe } = L;
         const est = U.map((s) => ({ col: p.inicio === "pintado" ? colorDe(s.u, "valor").clone() : C.neutro.clone(), lleno: null, lit: 1, lift: 0, foco: 0,
-          vis: p.inicio === "oculto" ? 0 : 1 }));
+          vis: p.inicio === "oculto" ? 0 : 1, pulso: 0, pint: p.inicio === "pintado", lat: 0 }));
         for (const e of evs) {
           if (t < e.t) break;
           const u0 = clamp((t - e.t) / Math.max(0.05, e.dur));
           const ids = e.unidades && e.unidades.length ? e.unidades : U.map((s) => s.u.id);
           const n = ids.length;
+          // el latido de encender o levantar: corto (LATIDO_S), en segundos desde el evento; pesa solo en las de tono bajo
+          const kLat = (t - e.t) / LATIDO_S, lat = kLat > 0 && kLat < 1 ? latido(kLat) : 0;
+          // cambio en dos tiempos: todas juntas se asientan en su tono de `antes` (el primer 18 %, sin frente), y luego cada
+          // una se llena desde su rótulo hasta su tono de `valores` con un latido de brillo si su valor se movió
+          const cam = e.accion === "cambio", FA = 0.18, ua = cam ? clamp(u0 / FA) : 0, ub = cam ? clamp((u0 - FA) / (1 - FA)) : u0;
           ids.forEach((id, j) => {
             const i = indice.get(id); if (i === undefined) return;
             const s = est[i], u = U[i].u;
             // escalonado más angosto que antes (0.22 del evento por unidad): unas pocas se llenan a la vez, no once
             const esc = (e.accion === "pintar" || e.accion === "cambio" || e.accion === "mostrar" || e.accion === "neutro") && n > 1 && e.orden !== "juntos";
-            const kl = clamp(esc ? (u0 - 0.78 * j / Math.max(1, n - 1)) / 0.22 : u0);
+            const pos = esc ? 0.78 * j / Math.max(1, n - 1) : 0;
+            const kl = clamp(esc ? (ub - pos) / 0.22 : ub);
+            if (cam) {
+              if (ua > 0) { if (s.lleno) { s.col = s.lleno.a; s.lleno = null; }
+                s.col = s.col.clone().lerp(colorDe(u, "antes"), suave(ua)); }
+              // el latido: sube rápido con el frente y se apaga despacio (≈ 0.4 del evento por unidad), solo si se movió
+              const kp = clamp(esc ? (ub - pos) / 0.4 : ub);
+              if (u.dir && kp > 0 && kp < 1) s.pulso = Math.max(s.pulso, kp < 0.25 ? suave(kp / 0.25) : 1 - suave((kp - 0.25) / 0.75));
+            }
             if (e.accion === "pintar" || e.accion === "cambio" || e.accion === "neutro") {
               if (kl <= 0) return;
               if (s.lleno) { s.col = s.lleno.a; s.lleno = null; }   // lo que quedaba a medias de antes se asienta
               const a = e.accion === "pintar" ? colorDe(u, "valor") : e.accion === "cambio" ? colorDe(u, "cambio") : C.neutro;
               if (kl >= 1) s.col = a.clone(); else s.lleno = { de: s.col.clone(), a: a.clone(), k: suave(kl) };
-            } else if (e.accion === "levantar") s.lift += (e.km - s.lift) * sube(kl);
+              s.pint = e.accion !== "neutro";
+              return;
+            }
+            // oficio 6 (usuario, 2026-12-16: «cuando empieza con un departamento marcado, aunque no se haya pintado el mapa
+            // aún, ese departamento debe estar a color»): lo que se levanta o se enciende por nombre y sigue en gris toma su
+            // color del dato, lleno desde su rótulo como en `pintar`; el `pintar` de después ya lo encuentra en su tono
+            if (p.marca_pinta && !s.pint && u0 > 0 && (e.accion === "levantar" || (e.accion === "encender" && e.unidades && e.unidades.length))) {
+              if (s.lleno) { s.col = s.lleno.a; s.lleno = null; }
+              const a = colorDe(u, "valor"), km = clamp(u0 / 0.6);
+              if (km >= 1) s.col = a.clone(); else s.lleno = { de: s.col.clone(), a: a.clone(), k: suave(km) };
+              s.pint = true;
+            }
+            if (e.accion === "levantar") { s.lift += (e.km - s.lift) * sube(kl); s.lat = Math.max(s.lat, lat); }
             else if (e.accion === "bajar") s.lift *= 1 - suave(kl);
             else if (e.accion === "mostrar") s.vis += (1 - s.vis) * suave(kl);
             else if (e.accion === "ocultar") s.vis *= 1 - suave(kl);
@@ -408,20 +450,33 @@
             est.forEach((s, i) => { const on = e.accion === "restaurar" ? true : e.accion === "encender" ? set.has(U[i].u.id) : !set.has(U[i].u.id);
               s.lit += ((on ? 1 : 0) - s.lit) * k;
               const fo = e.accion === "encender" && on ? 1 : 0;
-              s.foco += (fo - s.foco) * k; });
+              s.foco += (fo - s.foco) * k;
+              if (fo) s.lat = Math.max(s.lat, lat); });
           }
         }
         const br = ctx.cuadro.brillo[p.id] || 1;
+        // lo encendido de tono bajo (usuario/brief 2026-12-18, extorsiones por departamento: «los de abajo del gradiente
+        // quedan como un mapa marrón parejo que no se distingue de los apagados»): cuánto se separa el tono de cada unidad
+        // (el suyo, sin tocar) del de las apagadas (su tono atenuado del todo); una encendida a menos de CONTRASTE_MIN de
+        // alguna apagada lleva su contorno en el acento, un halo y su latido. El color sigue diciendo el valor
+        const tonoU = est.map((e) => OK.deLin(e.lleno ? e.lleno.a : e.col));
+        const apagU = est.map((e, j) => e.lit < 0.999 ? OK.deLin(C.atenuar(e.lleno ? e.lleno.a : e.col, 1)) : null);
+        const bajoU = est.map((e, i) => { let d = 1e9;
+          for (let j = 0; j < est.length; j++) { if (j === i || !apagU[j]) continue; const a = tonoU[i], b = apagU[j];
+            d = Math.min(d, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) + 0.6 * est[j].lit); }
+          return 1 - ctx.suave(CONTRASTE_MIN * 0.55, CONTRASTE_MIN, d); });
         const alfaU = U.map((s, i) => { const e = est[i]; return (1 - clamp(e.lift / 1.5)) * (e.vis > 0.5 ? 1 : e.vis * 2); });
         U.forEach((s, i) => {
           const e = est[i], uu = s.mat.uniforms;
-          const luz = Math.max(e.foco * e.lit, Math.min(1, e.lift / 4));
+          const rb = bajoU[i], lb = rb * e.lat;
+          const luz = Math.max(e.foco * e.lit, Math.min(1, e.lift / 4), 0.6 * e.pulso, lb);
           if (e.lleno) {
             uu.cCol.value.copy(C.atenuar(e.lleno.a, 1 - e.lit)); uu.cDe.value.copy(C.atenuar(e.lleno.de, 1 - e.lit));
             uu.uFrente.value = e.lleno.k * (s.rmax * 1.08 + uu.uSuave.value);
           } else { const c = C.atenuar(e.col, 1 - e.lit); uu.cCol.value.copy(c); uu.cDe.value.copy(c); uu.uFrente.value = 1e5; }
           uu.uLuz.value = luz;
-          uu.uBrillo.value = br * (0.55 + 0.45 * e.vis) * (1 + luz * (L.noche ? 0.34 : 0.08));
+          // el latido del cambio es brillo DENTRO de la rampa: el mismo tono, más luz (de noche, más)
+          uu.uBrillo.value = br * (0.55 + 0.45 * e.vis) * (1 + luz * (L.noche ? 0.34 : 0.08)) * (1 + e.pulso * (L.noche ? 0.45 : 0.22)) * (1 + lb * (L.noche ? 0.5 : 0.28));
           s.m.visible = e.vis > 0.02;
           const plano = ctx.suave(0, 1, clamp(e.lift / 3.5));
           uu.uLift.value = e.lift; uu.uPlano.value = plano;
@@ -438,8 +493,13 @@
           // el contorno: «estos» (encendidos) o la arista del bloque (levantado); encima del bloque cuando sube
           const marca = e.foco * e.lit, vis = e.vis > 0.5 ? 1 : e.vis * 2;
           const aRas = 0.95 * Math.max(marca, 0.75 * sb) * vis * (1 - plano), aTapa = 0.95 * Math.max(marca, 0.75 * sb) * vis * plano;
-          for (const o of s.ras) { o.c.mat.uniforms.uAlfa.value = aRas; o.m.position.y = e.lift; o.m.renderOrder = arriba ? 6 : 4; }
-          for (const o of s.tapa) { o.c.mat.uniforms.uAlfa.value = aTapa; o.m.position.y = e.lift; }
+          for (const o of s.ras) { o.c.mat.uniforms.uAlfa.value = aRas; o.m.position.y = e.lift; o.m.renderOrder = arriba ? 6 : 4;
+            o.c.mat.uniforms.cColor.value.copy(C.crema).lerp(C.acento, rb); }
+          for (const o of s.tapa) { o.c.mat.uniforms.uAlfa.value = aTapa; o.m.position.y = e.lift; o.c.mat.uniforms.cColor.value.copy(C.crema).lerp(C.acento, rb); }
+          // el halo: tenue en reposo, sube con el latido; solo en las de tono bajo (rb), donde el contorno es lo que dice «estas»
+          const aHalo = rb * Math.max(marca, 0.75 * sb) * vis * (0.26 + 0.5 * e.lat);
+          for (const o of s.halo) { o.c.mat.uniforms.uAlfa.value = aHalo * (o.tapa ? plano : 1 - plano); o.m.position.y = e.lift;
+            if (!o.tapa) o.m.renderOrder = arriba ? 5.5 : 3.5; }
         });
         for (const b of B) { let a = 1; for (const i of b.lados) a = Math.min(a, alfaU[i]); b.c.mat.uniforms.uAlfa.value = b.alfa * a; }
       }

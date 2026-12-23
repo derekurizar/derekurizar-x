@@ -1,0 +1,146 @@
+{
+ "tipo": "atascar",
+ "clase": "evento",
+ "cuando": "un pickup 4x4 se atasca en el centro del lodazal de una terraceriamonte: patina, salpica, se hunde y se ladea; el conductor baja a mirar",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "terraceriamonte"
+   ],
+   "requerido": true,
+   "descripcion": "la terraceriamonte por cuyo carril-1 sube el pickup. Ponla con `pickup: false` (su propio pickup no se cede a un evento y saldrían dos). Cámara de frente y del lado del barranco: azimut ≈ rumbo del camino en ese punto + 45 (en el lodazal de una pieza con rumbo 0 y 2 curvas, el camino va a −26°: azimut ≈ 20), elevación 16–24°, dist_m 20–40"
+  },
+  "en": {
+   "tipo": "texto",
+   "requerido": false,
+   "defecto": "lodazal",
+   "valores": [
+    "lodazal",
+    "hundimiento"
+   ],
+   "descripcion": "dónde se atasca: «lodazal» (en el CENTRO de la mancha grande de lodo a media subida, sobre el lugar `<pieza>.lodazal`, no en su borde: escribe la fase «lodo» de la pieza) o «hundimiento» (con las llantas del lado del barranco en la orilla hundida: escribe la fase «hundimiento»). Desde e.t; la pieza conserva su valor si ya era mayor"
+  },
+  "patina_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "defecto": 3,
+   "descripcion": "cuántos segundos patinan las llantas antes de quedarse quietas. El pickup llega en 2.6 s; con baja_conductor, el conductor tarda ≈ 5 s más: `dur` ≈ 2.6 + patina_s + 5.5"
+  },
+  "salpica": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuánto lodo salpican las cuatro llantas al patinar (gotas y terrones hacia atrás; 0 = nada)"
+  },
+  "baja_conductor": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "al quedarse atascado, se abre la puerta del conductor, baja un hombre genérico (personaje de la biblioteca), rodea el frente y se agacha frente a la llanta hundida; queda quieto"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: se queda atascado (todo quieto al final). false: tras patinar sale del lodo despacio y sigue unos metros (sin conductor que baje)"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el conductor con un personaje de la biblioteca (campesino); false = el muñeco"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "azar fijo: el tono del pickup, la carga tapada, el lodo pegado y las salpicaduras"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "campesino",
+  "persona"
+ ],
+ "kits": [
+  "gente",
+  "animar",
+  "particulas"
+ ],
+ "necesita": [
+  {
+   "tipo": "terraceriamonte",
+   "id": "terraceria",
+   "pickup": false,
+   "lluvia": 0.7,
+   "lodo": 0,
+   "derrumbe": 0,
+   "hundimiento": 0,
+   "empujan": 0,
+   "vecinos": 3,
+   "caminantes": 1
+  }
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": [
+   -19.36,
+   9.81
+  ],
+  "azimut": 20,
+  "elevacion": 18,
+  "dist": 30
+ },
+ "nivel": "evento",
+ "contiene": [
+  "un pickup de doble tracción genérico (cabina doble, palangana con una carga tapada con lona y amarrada, barra antivuelco, llantas de taco, defensas, sin marca ni color dicho)",
+  "las cuatro llantas que patinan en el lodo y se detienen",
+  "salpicaduras y terrones de lodo hacia atrás de cada llanta, y el humo del escape mientras acelera",
+  "el lodo que se le pega a los costados mientras patina",
+  "el pickup que se hunde y se ladea hacia el lado del barranco (en el centro del lodazal, con las cuatro llantas en el lodo, o en la orilla hundida)",
+  "la puerta del conductor que se abre (de noche, con la luz de cabina) y el conductor que baja, rodea el frente y se agacha a mirar la llanta",
+  "de noche: faros con su halo y pilotos tenues"
+ ],
+ "animado": "el pickup espera quieto hasta su segundo; llega frenando al lodo, patina (llantas que giran, vibración, salpicaduras, humo), se mece, se hunde y se ladea; las llantas se detienen, se abre la puerta, el conductor baja, rodea el frente y se agacha; al final todo queda quieto. Todo función de t − e.t",
+ "gente": "el conductor: un hombre genérico de la biblioteca (campesino), sin rostro ni traje afirmado",
+ "distancia_m": [
+  15,
+  120
+ ],
+ "caja_m": [
+  20,
+  8,
+  3
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 11.0,
+  "tipo": "atascar",
+  "pieza": "terraceria",
+  "en": "lodazal",
+  "patina_s": 3,
+  "salpica": 0.8,
+  "baja_conductor": true,
+  "queda": true,
+  "personajes": true,
+  "semilla": 1
+ }
+}

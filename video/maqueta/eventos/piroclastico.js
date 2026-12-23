@@ -11,6 +11,10 @@
 // - DESPUÉS: el depósito se oscurece (ceniza endurecida) y echa humo (`humo`); con `queda` se queda el resto del tramo.
 // - LA GENTE (`gente`, `vacia`): vecinos en las calles que, antes de que llegue, caminan de prisa y dejan la calle; nadie
 //   queda alcanzado. Sin `vacia`, dos vuelven al final a mirar desde fuera del depósito.
+// - PUENTE_ROTO (2026-12-12): el primer pulso llega hasta el puente (s_puente) y lo barre: el relleno sube sobre la losa
+//   en el cruce (solo asoman los estribos) y trozos de losa ladeados quedan sobre el depósito aguas abajo. La pieza dibuja
+//   su puente fijo: el evento lo tapa, no lo quita.
+// - BRASAS (0–1; 1 = como siempre): cuánto tono rojizo llevan el depósito, los bloques y el frente; 0 = gris, sin vetas.
 // Seek puro: todo sale de t (ningún estado entre cuadros); el azar es ctx.hash. Sin colores escritos.
 (function (MAQ) {
   const TAU = 2 * Math.PI, PASO = 4, NW = 23, S0 = 40;
@@ -26,7 +30,9 @@
       const ult = i === n - 1, x0 = n > 1 ? 0.42 * i / (n - 1) : 0;
       if (x < x0) { out.push(null); continue; }
       if (!ult) {
-        const S = e.s_spill * (0.5 + 0.4 * i / Math.max(1, n - 1)), p = (x - x0) / 0.26;
+        let S = e.s_spill * (0.5 + 0.4 * i / Math.max(1, n - 1));
+        if (i === 0 && e.puente_roto && e.s_puente > 0) S = Math.max(S, e.s_puente + 60);   // el primero barre el puente
+        const p = (x - x0) / 0.26;
         out.push({ s: S0 + (S - S0) * sale(p), mov: 1 - liso(0.75, 1, p), fin: x0 + 0.26 });
       } else if (x < XD) {
         const p = cl01((x - x0) / Math.max(0.05, XD - x0));
@@ -47,7 +53,7 @@
 
   function preparar(ctx, e, ie) {
     const { THREE, malla, tonos, lin, COL, ES, hash, scene, metros } = ctx;
-    const oscuro = ES.modo === 1, noche = !!ES.noche;
+    const oscuro = ES.modo === 1, noche = !!ES.noche, BR = e.brasas === undefined ? 1 : cl01(+e.brasas);
     const M = metros(1) * e.tamano, n = Math.max(1, e.pulsos | 0);
     const r = e.rumbo * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
     const W2 = (u, v) => [e.fx + (u * ux - v * uy) * M, e.fy + (u * uy + v * ux) * M];
@@ -69,7 +75,7 @@
     const cOxido = tonos.mal.clone().lerp(lin(COL.tierra_media), 0.6).multiplyScalar(0.75);
     const cMadera = oscuro ? tonos.linea.clone().lerp(tonos.muro, 0.55) : tonos.linea.clone().lerp(tonos.techo, 0.45);
     const cNubeB = cDep.clone().lerp(tonos.asfalto, 0.2).multiplyScalar(oscuro ? 0.7 : 1.05);
-    const cNubeA = tonos.muro.clone().lerp(tonos.arena, 0.35).lerp(cDep, 0.3).multiplyScalar(oscuro ? 0.62 : noche ? 0.8 : 1.08);
+    const cNubeA = tonos.muro.clone().lerp(tonos.arena, 0.35).lerp(cDep, 0.3).multiplyScalar(oscuro ? 0.62 : noche ? 0.8 * (0.75 + 0.25 * BR) : 1.08);   // sin brasas, la nube de noche no se enciende
 
     // ---- el cauce: punto, tangente y medio ancho a la distancia s
     const C = e.cauce, NC = C.length;
@@ -97,7 +103,7 @@
         const [x, y] = W2(uu, vv); cXY[q * 2] = x; cXY[q * 2 + 1] = y; cW[q] = w * sv;
         const n1 = ruido(s, w * F.hw, 9, 11), n2 = ruido(s, w * F.hw, 3.5, 12);
         cK[q] = n1 * 0.7 + n2 * 0.3;
-        const c = cDep.clone().lerp(cRojo, liso(0.62, 0.8, n2) * 0.7).multiplyScalar(0.9 + 0.18 * n1);
+        const c = cDep.clone().lerp(cRojo, liso(0.62, 0.8, n2) * 0.7 * BR).multiplyScalar(0.9 + 0.18 * n1);
         cB[q * 3] = c.r; cB[q * 3 + 1] = c.g; cB[q * 3 + 2] = c.b;
       }
     }
@@ -118,6 +124,19 @@
       const ds = RS[j] - e.s_spill, g = Math.exp(-sq(ds / (ds < 0 ? 70 : 32)));
       const meta = RV[j] + (0.6 + 1.8 * e.desborde) * M;
       BU[j] = e.desborde < 0.15 ? 0 : Math.max(0, meta - (FL[j] + 0.55 * HC[j])) * g;
+    }
+
+    // el puente barrido (puente_roto): el primer pulso sube sobre la losa en el cruce (la cota de la carretera a cada
+    // lado del cauce, más 1.6 m: la losa y su baranda quedan bajo el depósito; solo asoman los estribos)
+    const BP = new Float32Array(NS), SP = e.puente_roto && e.s_puente > 0 ? e.s_puente : 0;
+    if (SP) {
+      const F = enC(SP), nu = -F.tv, nv = F.tu, o = 1.25 * F.hw + 6;
+      const losa = Math.max(gz(F.u + nu * o, F.v + nv * o), gz(F.u - nu * o, F.v - nv * o)) + 1.6 * M;
+      const fr0 = n > 1 ? 0.55 / n * 0.6 : 0.55;
+      for (let j = 0; j < NS; j++) {
+        const ds = RS[j] - SP, g = Math.exp(-sq(ds / (ds < 0 ? 14 : 30)));
+        BP[j] = Math.max(0, losa - (FL[j] + fr0 * HC[j])) * g;
+      }
     }
 
     // ================= el lóbulo (malla en u, v locales sobre la caja que alcanza)
@@ -145,7 +164,7 @@
         const n1 = ruido(u, v, 13, 21), n2 = ruido(u, v, 4, 22);
         D[q] = fuera(u, v) ? Infinity : dist(u, v) + 14 * (n1 - 0.5);
         K[q] = 0.75 * n1 + 0.25 * n2;
-        const c = cDep.clone().lerp(cRojo, liso(0.64, 0.82, n2) * 0.6).multiplyScalar(0.88 + 0.2 * n1);
+        const c = cDep.clone().lerp(cRojo, liso(0.64, 0.82, n2) * 0.6 * BR).multiplyScalar(0.88 + 0.2 * n1);
         BC[q * 3] = c.r; BC[q * 3 + 1] = c.g; BC[q * 3 + 2] = c.b;
         if (D[q] < RF * 0.97) dentro.push(q);
       }
@@ -172,7 +191,7 @@
       const V = ICO.map((x, o) => x * [sx, sy, sz][o % 3] * rr);
       for (let o = 0; o < V.length; o += 3) { const k = 0.82 + 0.3 * hash(Math.round(ICO[o] * 97) * 7 + Math.round(ICO[o + 1] * 89) * 131 + Math.round(ICO[o + 2] * 83) * 1543 + i * 11, 7);
         V[o] *= k; V[o + 1] *= k; V[o + 2] *= k; }
-      const col = (hz(i, 8) < 0.35 ? cRojo : cRoca).clone().multiplyScalar(0.85 + 0.3 * hz(i, 9));
+      const col = (hz(i, 8) < 0.35 * BR ? cRojo : cRoca).clone().multiplyScalar(0.85 + 0.3 * hz(i, 9));
       const enLob = lob && lob.dentro.length && i % 3 !== 2;
       const c = { clase: "roca", r: rr, V, col, q0: new THREE.Quaternion().setFromEuler(new THREE.Euler(TAU * hz(i, 10), TAU * hz(i, 11), TAU * hz(i, 12))) };
       if (enLob) {
@@ -192,6 +211,16 @@
         const col = (lam ? (hz(k, 5) < 0.3 ? cOxido : cLam) : cMadera).clone().multiplyScalar(0.85 + 0.25 * hz(k, 6));
         cosas.push({ clase: "resto", V, col, u: lob.UV[q * 2], v: lob.UV[q * 2 + 1], d: lob.D[q], hund: lam ? 0.1 : 0.05,
           q0: new THREE.Quaternion().setFromEuler(new THREE.Euler(0.25 + 0.6 * (hz(k, 7) - 0.5), TAU * hz(k, 8), 0.5 * (hz(k, 9) - 0.5))) });
+      }
+    }
+    if (SP) {                                      // trozos de la losa del puente, ladeados sobre el depósito aguas abajo
+      const cLosa = tonos.pavimento.clone().lerp(tonos.muro, 0.35).multiplyScalar(oscuro ? 1.1 : 1.0);
+      for (let i = 0; i < 7; i++) {
+        const k = 400 + i, sc = [4.5 + 3.5 * hz(k, 1), 0.9 + 0.3 * hz(k, 2), 3.2 + 2.6 * hz(k, 3)];
+        const V = CAJA.map((x, o) => x * sc[o % 3]);
+        cosas.push({ clase: "losa", V, col: cLosa.clone().multiplyScalar(0.78 + 0.25 * hz(k, 4)), r: 1,
+          s: SP + 10 + 70 * Math.pow(hz(k, 5), 1.2), w: (hz(k, 6) - 0.5) * 1.3,
+          q0: new THREE.Quaternion().setFromEuler(new THREE.Euler(0.25 + 0.5 * hz(k, 7), TAU * hz(k, 8), (hz(k, 9) - 0.5) * 0.7)) });
       }
     }
     let NT = 0; for (const c of cosas) NT += c.V.length / 9;
@@ -214,7 +243,7 @@
     const lobPick = (i, k) => lob.dentro[Math.floor(hz(i + 1700, k) * lob.dentro.length)];
 
     return { KN, e, M, W2, gz, n, relleno, lob, restos, nube, ppos, pA, part, lobPick, uPx, cosas, dpos, dcol, grueso, dist, enC, sgn,
-      NS, NV, cXY, cW, cK, cB, RS, FL, HC, RV, RO, BU, HWs, PC, LC, SM, cFresco, cDep2,
+      NS, NV, cXY, cW, cK, cB, RS, FL, HC, RV, RO, BU, BP, HWs, BR, PC, LC, SM, cFresco, cDep2,
       tmp: { m: new THREE.Matrix4(), q: new THREE.Quaternion(), v: new THREE.Vector3(), s: new THREE.Vector3(), ax: new THREE.Vector3() } };
   }
 
@@ -229,6 +258,7 @@
       const a = liso(0, 40, d) * (1 + 0.35 * f.mov * Math.exp(-sq((d - 15) / 14)));
       h += fr * P.HC[j] * a;
       if (i === n - 1) h += P.BU[j] * liso(0, 30, d);
+      if (i === 0) h += P.BP[j] * liso(0, 25, d);
     }
     return h;
   }
@@ -236,6 +266,7 @@
   function dibujar(t, P, ctx) {
     const { e, M } = P, { sombra, THREE } = ctx, D = Math.max(0.5, e.dur), tr = t - e.t, x = tr / D;
     const F = frentes(e, x), R = radio(e, x), movL = 1 - liso(0.85, 0.98, x);
+    const KF = ctx.ES.noche ? 0.35 + 0.65 * P.BR : 1;          // de noche y sin brasas, el frente no se aclara (no brilla)
     const se = e.queda ? 1 : 1 - liso(D + 0.5, D + 2.5, tr);   // sin `queda`, el depósito se va al terminar
     const viejo = liso(D * 0.95, D * 0.95 + 4, tr);             // la ceniza se oscurece al enfriarse
     const vis = (pos, col, NA, NB) => {                          // normales y luz horneada de una lámina
@@ -262,7 +293,7 @@
           if (aw > 1) { const rim = w > 0 ? RV[j] : RO[j]; z = Math.min(z, rim + 0.8 * M * (1.3 - aw) / 0.3); }
           if (h < 0.15 * M) z = FL[j] - 3 * M; else alguno = true;
           pos[q * 3] = cXY[q * 2]; pos[q * 3 + 1] = z; pos[q * 3 + 2] = -cXY[q * 2 + 1];
-          const k = 0.6 * fres;
+          const k = 0.6 * fres * (KF);
           let rr = cB[q * 3], gg = cB[q * 3 + 1], bb = cB[q * 3 + 2];
           rr += (P.cDep2.r - rr) * viejo * 0.5; gg += (P.cDep2.g - gg) * viejo * 0.5; bb += (P.cDep2.b - bb) * viejo * 0.5;
           col[q * 3] = rr + (P.cFresco.r - rr) * k; col[q * 3 + 1] = gg + (P.cFresco.g - gg) * k; col[q * 3 + 2] = bb + (P.cFresco.b - bb) * k;
@@ -282,7 +313,7 @@
         const z = th > 0.12 ? L.G[q] + (th + ola) * M : L.G[q] - 1.5 * M;
         if (th > 0.12) alguno = true;
         pos[q * 3] = L.XY[q * 2]; pos[q * 3 + 1] = z; pos[q * 3 + 2] = -L.XY[q * 2 + 1];
-        const k = 0.65 * movL * Math.exp(-sq((R - d - 8) / 18));
+        const k = 0.65 * movL * Math.exp(-sq((R - d - 8) / 18)) * KF;
         let rr = L.BC[q * 3], gg = L.BC[q * 3 + 1], bb = L.BC[q * 3 + 2];
         rr += (P.cDep2.r - rr) * viejo * 0.5; gg += (P.cDep2.g - gg) * viejo * 0.5; bb += (P.cDep2.b - bb) * viejo * 0.5;
         col[q * 3] = rr + (P.cFresco.r - rr) * k; col[q * 3 + 1] = gg + (P.cFresco.g - gg) * k; col[q * 3 + 2] = bb + (P.cFresco.b - bb) * k;
@@ -326,6 +357,10 @@
           const f = Math.min(1, (R - c.pen) / Math.max(1, c.d - c.pen)), u = c.bu + (c.u - c.bu) * f, v = c.bv + (c.v - c.bv) * f;
           const camino = Math.hypot(c.u - c.bu, c.v - c.bv) * f, [X, Y] = P.W2(u, v);
           pegar(c, X, Y, sobreLob(u, v) + (0.25 - 0.15 * f) * c.r * M * se, rodar(c.u - c.bu, c.v - c.bv, -camino / c.r, c.q0));
+        } else if (c.clase === "losa") {
+          const f = F[0]; if (!f || se <= 0 || f.s < c.s + 4) continue;
+          const S = sobreCau(c.s, c.w); if (S.h < 0.3 * M) continue;
+          pegar(c, S.x, S.y, S.z + 0.1 * M, c.q0);
         } else if (c.clase === "roca") {
           const f = F[Math.max(0, Math.min(P.n - 1, c.pul))]; if (!f || se <= 0) continue;
           const s = Math.min(f.s - 6, c.s); if (s < 2) continue;

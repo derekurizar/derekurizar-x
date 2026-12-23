@@ -1,0 +1,58 @@
+{
+ "tipo": "manati",
+ "clase": "objeto",
+ "cuando": "manatí adulto (≈ 3 m, gris pardo, sin dorsal, cola en pala) que nada lento, pace en el fondo y sube a respirar: la fauna del agua dulce y salobre",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 3.0,
+  "ancho_m": 1.3,
+  "alto_m": 0.95
+ },
+ "ejemplo": {
+  "objeto": "manati"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "cuerpo voluminoso en huso por secciones (panza plana, sin aleta dorsal), en tres tonos: lomo, flanco y panza",
+  "cola en pala redonda y aplanada, con su borde, sobre un pedúnculo ancho",
+  "aletas pectorales en remo con codo y tres uñas claras",
+  "cabeza sin cuello marcado con pliegues de piel, hocico ancho y caído: almohadilla del labio partida con cerdas, labio de abajo, narinas arriba y ojos chicos",
+  "manchas de la piel por semilla",
+  "lodo que levanta al pacer; burbujas y anillos en la superficie al respirar"
+ ],
+ "animado": "nadar: la pala bate de arriba abajo (≈ 0.36 Hz), el pedúnculo y el cuerpo contestan y las aletas reman; pacer: baja la cabeza al fondo, masca (la almohadilla abre y cierra), apoya las aletas por turnos y levanta una nube de lodo; subir: en un ciclo de `periodo` s (8 por defecto) sube con el hocico arriba hasta dejar las narinas en la superficie (`alto`), suelta el aire (burbujas y anillos que crecen) y vuelve a bajar despacio; quieto: flota, se mece y respira",
+ "gente": false,
+ "distancia_m": [
+  4,
+  60
+ ],
+ "caja_m": [
+  3.0,
+  1.3,
+  0.95
+ ],
+ "poses": [
+  "nadar",
+  "pacer",
+  "subir",
+  "quieto"
+ ],
+ "usa": [],
+ "camara_prueba": {
+  "mira": [
+   0,
+   0
+  ],
+  "azimut": 30,
+  "elevacion": 22,
+  "dist": 14
+ },
+ "notas": "Va con un actor (`camino`/`puntos` para nadar, `lugar` para pacer o subir) sobre el FONDO de una pieza con agua que se vea por dentro (un corte del golfete o agua clara): el origen está en el suelo bajo la panza, así que `lev_m` = cuánto nada sobre el fondo (pacer: 0). En `subir`, `pose_param: {alto: <m del origen a la superficie>, periodo: <s del ciclo>}`: las narinas llegan justo a esa altura y ahí salen las burbujas y los anillos. Bajo agua opaca no se ve: ahí solo asoma al subir. Lo verificado (visual-golfete-h03, manati-c11): voluminoso, sin dorsal, gris o marrón, cola en pala, ≈ 3 m. El ritmo de subir es ilustrativo (la especie sube cada 3 a 5 min): sin cifra en la voz. No dice qué planta come: el fondo lo pone la pieza, genérico. Uno solo: sin grupos ni crías. Sin luces de noche. Sin texto."
+}

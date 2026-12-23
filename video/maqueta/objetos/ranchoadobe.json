@@ -1,0 +1,51 @@
+{
+  "tipo": "ranchoadobe",
+  "clase": "objeto",
+  "cuando": "casa de 1541 (Ciudad Vieja): adobe sobre piedra, hastiales de caña, techo de paja, puerta baja, sin teja ni vidrio; varias en el solar",
+  "parametros": {},
+  "escalas": [
+    "esquema"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 6.0,
+    "ancho_m": 8.6,
+    "alto_m": 5.8
+  },
+  "ejemplo": {
+    "objeto": "ranchoadobe"
+  },
+  "notas": "Va como ACTOR quieto: `lugar` (o x/y), `rumbo` = hacia dónde mira la puerta (grados: 0 = este, 90 = norte), `variante` 0–3 = el tono del adobe (0 el de faldavolcan, 1 más claro, 2 más terroso, 3 más rojizo). Lo que acompaña a cada casa (ramada de horcones en un costado, patio cercado de cañas detrás, troje de maíz en zancos; al menos una) sale de la semilla del id del actor; `pose_param: {fase: 0–1}` da otra combinación. El humo del fogón sale por la paja junto a la cumbrera y sube en bucle (seek puro). De noche, el resplandor del fogón en la puerta y el ventanuco. Para verla de frente: azimut = rumbo + 90. Genérica: no dibuja ninguna casa documentada en particular.",
+  "nivel": "objeto",
+  "contiene": [
+    "muros de adobe con hiladas, salpicadura de lodo y enlucido gastado sobre zócalo de piedra",
+    "hastiales de cañas verticales con su solera y amarre",
+    "techo de paja a dos aguas en tres capas, flecos en el alero y cumbrera amarrada; vigas con sus cabezas",
+    "puerta baja de tablas entreabierta con dintel, jambas y umbral; ventanuco sin vidrio con barrotes",
+    "tinaja de barro, banca de tronco, leña arrimada y fogón de tres piedras con comal",
+    "ramada de horcones, patio cercado de cañas o troje de maíz en zancos (por casa)",
+    "humo del fogón que sube por la paja"
+  ],
+  "animado": "el humo del fogón sale por la paja junto a la cumbrera en bocanadas que suben, se abren y derivan (bucle de 7–10 s, desfasado por casa)",
+  "gente": false,
+  "distancia_m": [
+    12,
+    250
+  ],
+  "caja_m": [
+    10,
+    14,
+    9
+  ],
+  "poses": [
+    "quieta"
+  ],
+  "camara_prueba": {
+    "azimut": 60,
+    "elevacion": 18,
+    "dist": 26
+  },
+  "usa": []
+}

@@ -1,7 +1,7 @@
 {
  "tipo": "aldeabarranca",
  "clase": "pieza",
- "cuando": "aldea rural al pie de un volcán con una barranca ancha de arena gris al lado y una carretera que la cruza por un puente: por donde baja lo del volcán",
+ "cuando": "aldea al pie de un volcán (activo o dormido) con una barranca de arena gris y una carretera que la cruza por un puente: por donde baja lo del volcán",
  "parametros": {
   "lugar": {
    "tipo": "lugar",
@@ -77,6 +77,56 @@
    ],
    "defecto": 1,
    "descripcion": "el azar fijo: la curva de la barranca y de la carretera, dónde caen las casas, de qué son y su techo (alguno oxidado), los árboles, las piedras y el color de los vehículos"
+  },
+  "volcan_rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "descripcion": "hacia dónde queda el cono desde la aldea (grados; 0 = este, 90 = norte) cuando no es `rumbo`: mueve solo el cono (la barranca y la carretera siguen con `rumbo`) y el terreno crece para que quepa. Para verlo detrás de la aldea con la cámara en azimut az: volcan_rumbo ≈ az + 90. Sin él, el cono va donde siempre"
+  },
+  "volcan_dist_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    700,
+    2400
+   ],
+   "descripcion": "a cuántos metros (× tamano) de la aldea queda la cumbre; sin él, ≈ 820 m. Con la cámara cerca de la aldea (≈ 270 m) y la cumbre en cuadro, 1500–2000 m con elevación ≤ 10° (el mundo de ≥ 5000 m)"
+  },
+  "volcan_activo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "false = el volcán dormido: oscuro y quieto, sin ceniza ni roca suelta arriba, con bosque cerrado de pinos arriba y latifoliadas abajo hasta cerca del borde del cráter (el cráter no brilla; nada sale de él)"
+  },
+  "ventanas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "de noche, cuántas ventanas se encienden y con cuánta fuerza (0.5 = como siempre). Arriba de 0.5 suma faroles en las calles de la aldea con su charco de luz en la tierra, aclara las calles y los vecinos siguen afuera (no se quedan la mitad)"
+  },
+  "tamano_gente": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    6
+   ],
+   "defecto": 1,
+   "descripcion": "escala de los vecinos para que se lean de lejos (1 = de tamaño real; 3–4 a 250–400 m). No toca las casas"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true = los vecinos con personajes genéricos de la biblioteca (vecinos, campesinos, ancianos, jóvenes; ningún traje de un pueblo), y los que platican hablan; false = `persona`, como siempre"
   }
  },
  "escalas": [
@@ -89,7 +139,14 @@
   "persona",
   "carro",
   "camion",
-  "bus"
+  "bus",
+  "vecina_urbana",
+  "vecino_urbano",
+  "campesina",
+  "campesino",
+  "anciana",
+  "anciano",
+  "joven_urbano"
  ],
  "ejemplo": {
   "id": "aldea",
@@ -108,7 +165,7 @@
  },
  "nivel": "escenario",
  "contiene": [
-  "el cono del volcán al fondo con su cráter, costillas, ceniza y roca arriba, zacatal y bosque de pinos y latifoliadas en la falda",
+  "el cono del volcán al fondo con su cráter y costillas; activo: ceniza y roca arriba, zacatal y bosque de pinos y latifoliadas en la falda; dormido (volcan_activo false): oscuro, sin ceniza, bosque cerrado hasta cerca del borde; se puede mover (volcan_rumbo, volcan_dist_m) y publica «volcan» para mirarlo",
   "la barranca ancha: fondo plano de arena gris con regueros, piedras y bloques, paredes de roca con vetas y árboles en la orilla",
   "la carretera asfaltada de dos carriles con raya central discontinua, orillas pintadas a ras y hombros de grava",
   "el puente de concreto: losa, bordillos, barandas con postes, pilas dobles con cabezal sobre el fondo y estribos",
@@ -125,7 +182,8 @@
   "con un lahar (o la fase «huyen»): los vecinos dejan sus calles y suben de prisa hacia la loma del sur, lejos del cauce y del puente, y se quedan mirando",
   "vehículos que van y vienen por la carretera y cruzan el puente",
   "humo de fogón que sale de algunas casas",
-  "de noche: ventanas, el salón, los postes de luz y los faros encendidos"
+  "de noche: ventanas (cuántas y qué tan fuerte, `ventanas`), el salón, los postes de luz y los faros encendidos",
+  "con ventanas > 0.5: faroles en las calles de la aldea con su charco de luz de noche"
  ],
  "animado": "los vecinos caminan por las calles y los que platican se quedan de pie (posición = función de t); si corre un lahar sobre la aldea, todos se van de prisa por las calles hacia la loma, lejos del cauce y del puente, y se quedan mirando, los vehículos van y vienen por la carretera y cruzan el puente, el humo de los fogones sube y se lo lleva el viento y, de noche, las ventanas tiemblan",
  "gente": true,
@@ -141,5 +199,8 @@
   2500,
   1720,
   500
+ ],
+ "kits": [
+  "gente"
  ]
 }

@@ -24,8 +24,16 @@
   const ejeB = (k, x, ph) => BARR[k][0] + 0.045 * Math.sin(x * 9 + k * 1.7 + ph);
   const hondo = (k, x) => { const f = Math.min(1, Math.max(0, (x - 0.1) / 0.86)); return BARR[k][1] * Math.pow(Math.sin(Math.PI * f), 0.8); };
   const anchoB = (k, x) => (9 + 24 * x) * BARR[k][2];
+  // b3 (2026-12-11): hasta cuatro CAÑADAS más que bajan por la cara del pueblo y CONVERGEN hacia el cauce al pie
+  // (`canadas` = 1 + cuántas; 1 = la falda de siempre). Entre los barrancos 1 y 2: nunca los cruzan. Se restan por máximo,
+  // no por suma, para no ahondar el cauce donde se juntan. La misma cuenta en faldavolcan.py.
+  const COFF = [-0.26, 0.3, -0.46, 0.5], CHON = [17, 18, 14, 15];
+  const lisoC = (a, b, x) => { const v = Math.min(1, Math.max(0, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
+  const ejeC = (j, x, ph) => BARR[0][0] + COFF[j] * (1 - 0.8 * lisoC(0.25, 0.98, x)) + 0.04 * Math.sin(x * 8 + j * 2.3 + ph);
+  const hondoC = (j, x) => { const f = Math.min(1, Math.max(0, (x - 0.12) / 0.84)); return CHON[j] * Math.pow(Math.sin(Math.PI * f), 0.8); };
+  const anchoC = (x) => (8 + 20 * x) * 0.85;
   // → [h (m sobre el suelo del mundo), g (0–1: cuánto fondo de barranco), x (r / RB), th (0 = hacia el pueblo)]
-  const alto = (u, v, ph) => {
+  const alto = (u, v, ph, nc) => {
     const du = u - US, r = Math.hypot(du, v), x = r / RB, th = Math.atan2(v, -du);
     if (x >= 1) return [0, 0, x, th];
     let h = HS * Math.pow(1 - x, 1.45);
@@ -39,10 +47,37 @@
       const m = dt * r / anchoB(k, x);
       if (Math.abs(m) < 3.5) { const e = Math.exp(-m * m); h -= d * e; g = Math.max(g, e * Math.min(1, d / 8)); }
     }
+    if (nc > 1) {
+      let dm = 0;
+      for (let j = 0; j < Math.min(4, nc - 1); j++) {
+        const d = hondoC(j, x); if (d <= 0) continue;
+        let dt = th - ejeC(j, x, ph) + Math.PI; dt = ((dt % TAU) + TAU) % TAU - Math.PI;
+        const m = dt * r / anchoC(x);
+        if (Math.abs(m) < 3.5) { const e = Math.exp(-m * m); dm = Math.max(dm, d * e); g = Math.max(g, e * Math.min(1, d / 8)); }
+      }
+      h -= dm;
+    }
     return [h, g, x, th];
   };
+  // b3: los ARROYOS (hasta 5): cada uno corre por el fondo de una cañada (el cauce, luego las cañadas que converjan, luego
+  // los barrancos 1–4) de x = 0.3 al pie y del pie, por el llano, hasta la aldea. → [[u, v], …] locales, de arriba abajo,
+  // y `pie` (el índice donde empieza el llano). La misma cuenta en faldavolcan.py (arroyo_local).
+  const LLANO_FIN = [PLAZA * 0.5 + 2, PLAZA * 0.3];
+  const fuentes = (nc) => { const f = [["b", 0]]; for (let j = 0; j < Math.min(4, nc - 1); j++) f.push(["c", j]); for (const k of [1, 2, 3, 4]) f.push(["b", k]); return f; };
+  const arroyo = (i, nc, ph) => {
+    const [cl, k] = fuentes(nc)[i], eje = (x) => (cl === "c" ? ejeC(k, x, ph) : ejeB(k, x, ph)), pol = (x) => { const th = eje(x); return [US - x * RB * Math.cos(th), x * RB * Math.sin(th)]; };
+    const pts = [];
+    for (let s = 0; s <= 69; s++) pts.push(pol(0.3 + 0.01 * s));
+    const pie = pol(1), ie = pts.length, p0 = [US - RB * Math.cos(ejeB(0, 1, ph)), RB * Math.sin(ejeB(0, 1, ph))];
+    const fin = cl === "b" && k === 0 ? LLANO_FIN : cl === "c" ? [p0[0] + 0.45 * (LLANO_FIN[0] - p0[0]), p0[1] + 0.45 * (LLANO_FIN[1] - p0[1])] : [100, pie[1] * 0.28];
+    const n = cl === "c" ? 6 : 14;
+    for (let s = 0; s <= n; s++) { const f = s / n; pts.push([pie[0] + (fin[0] - pie[0]) * f, pie[1] + (fin[1] - pie[1]) * f + 4 * Math.sin(Math.PI * f)]); }
+    return { pts, pie: ie };
+  };
+  // b3: los CONVENTOS (hasta 3): nave sencilla de adobe y paja con su patio cercado (u, v de la nave; lado del patio)
+  const CONV = [[-43, 34, 1], [-43, -34, -1], [-124, 34, 1]];
   // m305: la cuenta de la falda, publicada para los eventos que se posan sobre ella (alud): una sola copia en JS
-  MAQ.FALDA = { alto, fase, US, HS, RB, RC };
+  MAQ.FALDA = { alto, fase, US, HS, RB, RC, arroyo, CONV };
   // m533: la interfaz COMÚN de una ladera, por id de pieza, para los eventos que bajan por ella (alud): MAQ.LADERAS[id] =
   // {tipo, alto(u, v) → m (el relieve de la pieza sobre el suelo del mundo, en metros locales: u hacia el volcán, v a su
   // izquierda), ph, US, RB, HS (la cumbre, el radio de base y el alto del cono), x, y, rumbo, tamano (dónde está y cómo va
@@ -145,7 +180,11 @@
 
       return piezas.map((p, np) => {
         const K = p.tamano, M = metros(1) * K, ph = fase(p.semilla), TZ = clamp(p.traza, 0, 1);
-        MAQ.LADERAS[p.id] = { tipo: "faldavolcan", alto: (u, v) => alto(u, v, ph)[0], ph, US, RB, HS, x: p.x, y: p.y, rumbo: p.rumbo, tamano: K };
+        // b3: lo de 1541 (todo opcional; sin ello, la falda de siempre)
+        const NCA = clamp(p.canadas == null ? 1 : p.canadas | 0, 1, 5), PL = p.plaza !== false;
+        const NCONV = clamp(p.conventos | 0, 0, 3), NARR = clamp(p.arroyos | 0, 0, 5);
+        const arroyos = []; for (let i = 0; i < NARR; i++) arroyos.push(arroyo(i, NCA, ph));
+        MAQ.LADERAS[p.id] = { tipo: "faldavolcan", alto: (u, v) => alto(u, v, ph, NCA)[0], ph, US, RB, HS, x: p.x, y: p.y, rumbo: p.rumbo, tamano: K };
         const r = p.rumbo * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
         const sem = p.semilla * 7919 + np * 104729, hz = (i, k) => hash(i + sem, k);
         const moja = 1 - 0.12 * clamp(p.lluvia, 0, 1);
@@ -169,7 +208,7 @@
         for (let b = 0; b + 1 < BANDAS.length; b++) {
           const xm = (BANDAS[b] + BANDAS[b + 1]) / 2, dth = ARCO / (xm * RB), n = Math.floor(1.75 / dth);
           for (let q = -n; q < n; q++) {
-            const k = b * 97 + q + 400, t0 = q * dth, t1 = t0 + dth, [, g] = alto(...polar(xm, t0 + dth / 2), ph);
+            const k = b * 97 + q + 400, t0 = q * dth, t1 = t0 + dth, [, g] = alto(...polar(xm, t0 + dth / 2), ph, NCA);
             if (hz(k, 1) < 0.22 || g > 0.12) continue;
             const ins = 2.5 + 2.5 * hz(k, 2), kind = hz(k, 3);
             parcelas.push({ x0: BANDAS[b] + ins / RB, x1: BANDAS[b + 1] - ins / RB, t0: t0 + ins / (xm * RB), t1: t1 - ins / (xm * RB),
@@ -183,7 +222,7 @@
         for (let i = 0; i <= NR; i++) {
           const x = 0.004 + (1 - 0.004) * i / NR, fila = [], filc = [];
           for (let j = 0; j <= NS; j++) {
-            const th = -Math.PI + TAU * (j % NS) / NS, [u, v] = polar(x, th), [h, g] = alto(u, v, ph);
+            const th = -Math.PI + TAU * (j % NS) / NS, [u, v] = polar(x, th), [h, g] = alto(u, v, ph, NCA);
             fila.push(E(u, v, h - 0.6));
             const n1 = ruido(u, v, 70, 11), n2 = ruido(u, v, 14, 12);
             let c;
@@ -212,7 +251,7 @@
               const fila = [], filc = [];
               for (const xx of [xa, xb]) {
                 const f = [], fc = [];
-                for (let a = 0; a <= NA; a++) { const th = m.t0 + (m.t1 - m.t0) * a / NA, [u, v] = polar(xx, th); f.push(E(u, v, alto(u, v, ph)[0] - 0.6 + lev)); fc.push(cc); }
+                for (let a = 0; a <= NA; a++) { const th = m.t0 + (m.t1 - m.t0) * a / NA, [u, v] = polar(xx, th); f.push(E(u, v, alto(u, v, ph, NCA)[0] - 0.6 + lev)); fc.push(cc); }
                 fila.push(f); filc.push(fc);
               }
               lamina(milpa, fila, filc);
@@ -239,12 +278,12 @@
           const atras = Math.abs(th) > 1.9 ? 0.45 : 1, n = ruido(u, v, 60, 42);
           const ok = x < 0.66 ? n > 0.33 && hz(k, 43) < 0.75 * atras : n > 0.6 && hz(k, 43) < 0.55 * atras && !enMilpa(x, th);
           if (!ok) continue;
-          const [h] = alto(u, v, ph), P = E(u, v, h - 0.6), al = 12 + 10 * hz(k, 44);
+          const [h] = alto(u, v, ph, NCA), P = E(u, v, h - 0.6), al = 12 + 10 * hz(k, 44);
           if (x < 0.46 || (x < 0.6 && hz(k, 45) < 0.35)) pino(P, al, k); else frondoso(P, al * 0.9, k);
           nArb++;
         }
         for (let k = 0; k < 60; k++) {
-          const x = 0.08 + 0.14 * hz(k, 50), th = -Math.PI + TAU * hz(k, 51), [u, v] = polar(x, th), [h] = alto(u, v, ph), rr = 2 + 4 * hz(k, 52);
+          const x = 0.08 + 0.14 * hz(k, 50), th = -Math.PI + TAU * hz(k, 51), [u, v] = polar(x, th), [h] = alto(u, v, ph, NCA), rr = 2 + 4 * hz(k, 52);
           gema(solido, E(u, v, h - 0.6 + rr * 0.15), rr * 1.3 * M, rr * 0.7 * M, rr * M, TAU * hz(k, 53), cRoca.clone().multiplyScalar(0.75 + 0.35 * hz(k, 54)));
         }
 
@@ -351,8 +390,10 @@
         });
         for (const [i, c] of calles.entries()) franja(suelos, c.pts, c.w / 2, cCalle.clone().multiplyScalar(moja * moja), 0.05, i);
         // la plaza (con su atrio frente a la iglesia)
-        parche([[-PLAZA / 2, -PLAZA / 2], [PLAZA / 2, -PLAZA / 2], [PLAZA / 2, PLAZA / 2], [-PLAZA / 2, PLAZA / 2]], cPlaza.clone().multiplyScalar(moja), 0.07);
-        parche([[PLAZA / 2, -9], [PLAZA / 2 + 6.4, -9], [PLAZA / 2 + 6.4, 9], [PLAZA / 2, 9]], cPlaza.clone().multiplyScalar(0.93 * moja), 0.075);
+        if (PL) {
+          parche([[-PLAZA / 2, -PLAZA / 2], [PLAZA / 2, -PLAZA / 2], [PLAZA / 2, PLAZA / 2], [-PLAZA / 2, PLAZA / 2]], cPlaza.clone().multiplyScalar(moja), 0.07);
+          parche([[PLAZA / 2, -9], [PLAZA / 2 + 6.4, -9], [PLAZA / 2 + 6.4, 9], [PLAZA / 2, 9]], cPlaza.clone().multiplyScalar(0.93 * moja), 0.075);
+        }
         // el lecho del cauce al llano (piedra y arena), del pie hasta la plaza
         const thPie = ejeB(0, 1, ph), pie = polar(1, thPie), fin = [PLAZA * 0.5 + 2, PLAZA * 0.3];
         const lecho = [];
@@ -363,8 +404,39 @@
           gema(solido, E(u + 5 * (hz(k, 82) - 0.5), v + 5 * (hz(k, 83) - 0.5), 0.05), rr * M, rr * 0.5 * M, rr * 0.8 * M, TAU * hz(k, 84), cRoca.clone().multiplyScalar(0.8 + 0.3 * hz(k, 85)));
         }
 
+        // ---- b3: los arroyos (por el fondo de su cañada y por el llano hasta la aldea; más anchos y turbios con lluvia)
+        const LLv = clamp(p.lluvia, 0, 1), agua = nueva(), corr = { pos: [], ab: [], idx: [] };
+        const cAgua = lin(COL.costa).lerp(tonos.asfalto, 0.55).lerp(cTierra, 0.15 + 0.3 * LLv).multiplyScalar(oscuro ? 0.8 : 0.5);
+        arroyos.forEach((A, ia) => {
+          const P = [], C = [], n = A.pts.length; let S = 0;
+          for (let i = 0; i < n; i++) {
+            const [u, v] = A.pts[i], a = A.pts[Math.max(0, i - 1)], b = A.pts[Math.min(n - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+            const nu = -(b[1] - a[1]) / L, nv = (b[0] - a[0]) / L;
+            if (i) S += Math.hypot(u - A.pts[i - 1][0], v - A.pts[i - 1][1]);
+            const w = (0.8 + 1.3 * LLv) * (0.55 + 0.75 * i / n) * (ia === 0 ? 1.3 : 1);
+            let h = 0.11;
+            if (i < A.pie) {                     // sobre la malla radial: el fondo que ella interpola, no el exacto (que queda debajo)
+              const x = Math.hypot(u - US, v) / RB, c2 = 0.5 * TAU * x * RB / 240;
+              h = Math.max(...[-c2, 0, c2].map((d) => Math.max(0, alto(u + nu * d, v + nv * d, ph, NCA)[0] - 0.6))) + 0.3;
+            }
+            const f = [], fc = [];
+            for (const d of [-1, 0, 1]) {
+              f.push(E(u + nu * d * w, v + nv * d * w, h)); fc.push(cAgua.clone().multiplyScalar(d ? 0.85 : 1));
+              const q = E(u + nu * d * w * 0.8, v + nv * d * w * 0.8, h + 0.05); corr.pos.push(...q); corr.ab.push(S, d);
+            }
+            P.push(f); C.push(fc);
+            if (i) { const q0 = corr.pos.length / 3 - 6; for (let j = 0; j < 2; j++) { const a0 = q0 + j, b0 = q0 + 3 + j; corr.idx.push(a0, b0, a0 + 1, a0 + 1, b0, b0 + 1); } }
+          }
+          lamina(agua, P, C);
+          for (let k = 0; k < 14; k++) {                                 // piedras mojadas en la orilla
+            const i = A.pie - 8 + Math.floor(hz(ia * 50 + k, 86) * (n - A.pie + 8)), [u, v] = A.pts[Math.min(n - 1, Math.max(0, i))], rr = 0.25 + 0.5 * hz(ia * 50 + k, 87);
+            const lado = hz(ia * 50 + k, 88) < 0.5 ? -1 : 1, x = Math.hypot(u - US, v) / RB, hh = x < 1 ? Math.max(0, alto(u, v, ph, NCA)[0] - 0.6) : 0;
+            gema(solido, E(u + lado * (2.2 + 1.5 * LLv), v + lado * 1.2, hh + 0.1), rr * M, rr * 0.55 * M, rr * 0.8 * M, TAU * hz(ia * 50 + k, 89), cRoca.clone().multiplyScalar(0.62 + 0.2 * hz(ia * 50 + k, 90)));
+          }
+        });
+
         // ---- la iglesia (genérica): nave de adobe con contrafuertes, fachada con espadaña hacia la plaza
-        {
+        if (PL) {
           const B = marco(IG_U, 0, 0), F = B.F, L = 13, Wn = 5, Hn = 7.2, tejaI = p.teja >= 0.5;
           caja(muros, B, -L - 0.2, L + 0.2, -Wn - 0.2, Wn + 0.2, -0.4, 0.6, cZocalo);
           caja(muros, B, -L, L, -Wn, Wn, 0.6, Hn, cAdobe, true);
@@ -401,7 +473,7 @@
         }
 
         // ---- b2: el farol de la plaza (poste de madera y linterna; de noche, encendido, con su halo y su charco de luz)
-        { const B = marco(-4, -12, 0), F = B.F;
+        if (PL) { const B = marco(-4, -12, 0), F = B.F;
           caja(muros, B, -0.45, 0.45, -0.45, 0.45, -0.2, 0.35, cZocalo);
           tubo(solido, F(0, 0, 0.3), F(0, 0, 3.5), 0.12 * M, 12, cMadera);
           caja(solido, B, -0.36, 0.36, -0.36, 0.36, 3.35, 3.47, cMadera);
@@ -412,7 +484,7 @@
         }
 
         // ---- el árbol grande de la plaza
-        { const [x, y] = W2(-PLAZA / 2 + 6, PLAZA / 2 - 6), P = [x, ctx.suelo(x, y), -y], al = 13;
+        if (PL) { const [x, y] = W2(-PLAZA / 2 + 6, PLAZA / 2 - 6), P = [x, ctx.suelo(x, y), -y], al = 13;
           tubo(veg, [P[0], P[1] - 0.3 * M, P[2]], [P[0], P[1] + al * 0.55 * M, P[2]], 0.55 * M, 8, cTronco);
           for (let j = 0; j < 5; j++) { const a = TAU * j / 5 + 0.4, rr = j ? 3.6 : 0;
             gema(veg, [P[0] + Math.cos(a) * rr * M, P[1] + (al * 0.72 + (j ? -0.6 : 0.8)) * M, P[2] + Math.sin(a) * rr * M], 4.6 * M, 2.4 * M, 4.2 * M, a, cCopa.clone().multiplyScalar(0.88 + 0.2 * hz(j, 95))); } }
@@ -436,6 +508,13 @@
           const rr = 60 + 115 * Math.sqrt(hz(k, 105)), a = TAU * hz(k, 106), cu = rr * Math.cos(a) - 20, cv = rr * Math.sin(a);
           cand.push({ cu, cv, ang: TAU * hz(k, 107), k: 9000 + k, d: rr + 90 * hz(k, 108) });
         }
+        if (!PL) for (let k = 0; k < 10; k++) {            // b3: sin plaza, el centro también es de solares
+          const cu = (hz(k, 109) - 0.5) * 44, cv = (hz(k, 115) - 0.5) * 44;
+          cand.push({ cu, cv, ang: TAU * hz(k, 116), k: 9500 + k, d: Math.hypot(cu, cv) + 40 * hz(k, 117) });
+        }
+        // b3: lo que ocupa cada convento (la nave y su patio) y los arroyos del llano: ahí no va una casa
+        const convZ = CONV.slice(0, NCONV).map(([cu, cv, lado]) => [cu + 1, cv + lado * 9.5, 21]);
+        const arrLl = arroyos.map((A) => A.pts.slice(A.pie - 1));
         cand.sort((a, b) => a.d - b.d);
         const puestas = [];
         const N_CASAS = clamp(p.casas | 0, 0, 80);
@@ -446,8 +525,10 @@
           // el centro de lo que ocupa (casa + solar detrás) y su radio
           const ca = Math.cos(c.ang), sa = Math.sin(c.ang), tc = solar ? -(Wd + D) / 2 : 0;
           const ou = c.cu - sa * tc, ov = c.cv + ca * tc, rad = Math.hypot(L + 1.2, solar ? (Wd * 2 + D) / 2 : Wd) + 1.5;
-          if (Math.abs(ou) < PLAZA / 2 + rad && Math.abs(ov) < PLAZA / 2 + rad) continue;
-          if (ou > PLAZA / 2 - rad && ou < IG_U + 16 + rad && Math.abs(ov) < 9 + rad) continue;
+          if (PL && Math.abs(ou) < PLAZA / 2 + rad && Math.abs(ov) < PLAZA / 2 + rad) continue;
+          if (PL && ou > PLAZA / 2 - rad && ou < IG_U + 16 + rad && Math.abs(ov) < 9 + rad) continue;
+          if (convZ.some(([zu, zv, zr]) => Math.hypot(ou - zu, ov - zv) < zr + rad)) continue;
+          if (arrLl.some((q) => dPol(ou, ov, q) < 3.5 + rad)) continue;
           if (ou + rad > 108 || Math.hypot(ou, ov) > 210) continue;
           if (dPol(c.cu, c.cv, lecho) < 5 + Math.max(L, Wd)) continue;
           if (calles.some((q) => dPol(c.cu, c.cv, q.pts) < q.w / 2 + Wd + 0.6)) continue;
@@ -464,6 +545,83 @@
           for (let b = nb; b < brillos.length; b++) brG[b] = ic + 1;
           const [x, y] = W2(c.cu, c.cv);
           casasPub.push({ x, y, u: c.cu, v: c.cv, rad_m: Math.max(c.L, c.Wd) * K, alto_m: ((c.bajareque ? 2.4 : 2.7) + 0.6) * K });
+        });
+        // ---- b3: los conventos (después de las casas: son grupos NC+1…; el alud los entierra como a ellas). Nave sencilla de
+        // adobe con contrafuertes y techo de paja, sin torre ni espadaña; hastial con una cruz de madera; patio cercado de
+        // caña con su árbol, y al fondo del patio una crujía baja de adobe y paja. Genérico: ninguna fuente dice su planta.
+        CONV.slice(0, NCONV).forEach(([cu, cv, lado], j) => {
+          const ini = ACCS.map((a) => a.pos.length / 3), nb = brillos.length, ig = puestas.length + j + 1, k = 5000 + 37 * j;
+          dibujarConvento(cu, cv, lado, k);
+          ACCS.forEach((a, q) => malla.marcarGrupo(a, ini[q], ig));
+          for (let b = nb; b < brillos.length; b++) brG[b] = ig;
+          const [x, y] = W2(cu, cv);
+          casasPub.push({ x, y, u: cu, v: cv, rad_m: 12 * K, alto_m: 6.5 * K, convento: j + 1 });
+        });
+        function dibujarConvento(cu, cv, lado, k) {
+          const B = marco(cu, cv, 0), F = B.F, L = 11.5, Wn = 4.4, Hn = 5.4, pr = noche && p.ventanas;
+          const cm = cAdobe.clone().multiplyScalar(0.95 + 0.1 * hz(k, 1));
+          // el patio (suelo apisonado) y su cerca de caña, con la entrada hacia el poniente de la nave
+          const t0 = lado * (Wn + 0.6), t1 = lado * (Wn + 17), s0 = -L - 0.5, s1 = L + 3;
+          parche([[cu + s0, cv + t0], [cu + s1, cv + t0], [cu + s1, cv + t1], [cu + s0, cv + t1]], cSolar.clone().multiplyScalar(1.04 * moja), 0.045);
+          cerca(B, [[s0, t0], [s0, lado * (Wn + 6)]], 1.9, k + 1);
+          cerca(B, [[s0, lado * (Wn + 9)], [s0, t1], [s1, t1], [s1, t0]], 1.9, k + 2);
+          // la nave
+          caja(muros, B, -L - 0.2, L + 0.2, -Wn - 0.2, Wn + 0.2, -0.4, 0.5, cZocalo);
+          caja(muros, B, -L, L, -Wn, Wn, 0.5, Hn, cm, true);
+          for (const sc of [-6, 0, 6]) for (const sg of [1, -1]) {
+            caja(muros, B, sc - 0.55, sc + 0.55, sg > 0 ? Wn : -Wn - 0.8, sg > 0 ? Wn + 0.8 : -Wn, -0.3, 4.2, cm.clone().multiplyScalar(0.92));
+            cara(muros, [F(sc - 0.55, sg * (Wn + 0.8), 4.2), F(sc + 0.55, sg * (Wn + 0.8), 4.2), F(sc + 0.55, sg * Wn, 5.0), F(sc - 0.55, sg * Wn, 5.0)], cm.clone().multiplyScalar(0.84), null);
+          }
+          const yR = techo(B, L, Wn, Hn, true, 0.8, cPaja.clone().multiplyScalar(0.95 + 0.08 * hz(k, 2)), cm);
+          // el hastial de la fachada, un poco más alto que el techo, y la cruz de madera
+          caja(muros, B, -L - 0.7, -L + 0.1, -Wn - 0.5, Wn + 0.5, -0.3, Hn, cm.clone().multiplyScalar(1.04));
+          caja(muros, B, -L - 0.7, -L + 0.1, -Wn + 0.9, Wn - 0.9, Hn, yR - 0.6, cm.clone().multiplyScalar(1.04));
+          caja(muros, B, -L - 0.7, -L + 0.1, -1.4, 1.4, yR - 0.6, yR + 0.3, cm.clone().multiplyScalar(1.06));
+          caja(solido, B, -L - 0.42, -L - 0.22, -0.08, 0.08, yR + 0.3, yR + 2.1, cMadera);
+          caja(solido, B, -L - 0.42, -L - 0.22, -0.55, 0.55, yR + 1.35, yR + 1.52, cMadera);
+          // la puerta (de noche, abierta y encendida) y las ventanas altas
+          const sP = -L - 0.74;
+          cara(pr ? focos : huecos, [F(sP, -1.1, 0.5), F(sP, 1.1, 0.5), F(sP, 1.1, 3.4), F(sP, -1.1, 3.4)], pr ? cLuz.clone().multiplyScalar(0.75) : cHueco, neg(B.S));
+          for (const sc of [-3, 3]) for (const sg of [1, -1]) vano(B, sg * Wn, sg, sc - 0.35, sc + 0.35, 3.4, 4.3, pr && hz(k + sc, 3) < 0.7);
+          if (pr) {
+            brillos.push(F(-L - 1.4, 0, 2.0));
+            const sW = sP - 0.03, tW = Wn + 0.5, cB = cLuz.clone().multiplyScalar(0.36), cE = cLuz.clone().multiplyScalar(0.1), cA = cLuz.clone().multiplyScalar(0.04);
+            lavado([F(sW, -tW, -0.3), F(sW, 0, -0.3), F(sW, 0, Hn + 1), F(sW, -tW, Hn + 1)], [cE, cB, cA, negro]);
+            lavado([F(sW, 0, -0.3), F(sW, tW, -0.3), F(sW, tW, Hn + 1), F(sW, 0, Hn + 1)], [cB, cE, negro, cA]);
+            charco(B, -L - 4.5, 0, 8, 0.34);
+          }
+          // la crujía del fondo del patio: adobe bajo, paja, tres puertas al patio
+          { const Lc = 8.5, Wc = 2.3, Hc = 2.6, Bc = marco(cu + 1.5, cv + lado * (Wn + 13.6), 0), Fc = Bc.F;
+            caja(muros, Bc, -Lc - 0.12, Lc + 0.12, -Wc - 0.12, Wc + 0.12, -0.3, 0.4, cZocalo);
+            caja(muros, Bc, -Lc, Lc, -Wc, Wc, 0.4, Hc, cm.clone().multiplyScalar(0.96), true);
+            const yc = techo(Bc, Lc, Wc, Hc, true, 0.8, cPaja.clone().multiplyScalar(0.9), cm);
+            for (const [q, sc] of [-5, 0, 5].entries()) {
+              vano(Bc, -lado * Wc, -lado, sc - 0.45, sc + 0.45, 0.4, 2.0, false);
+              const on = pr && hz(k + q, 4) < 0.6;
+              vano(Bc, -lado * Wc, -lado, sc + 1.1, sc + 1.7, 1.2, 1.75, on);
+              if (on) charco(Bc, sc + 1.4, -lado * (Wc + 2), 3.2, 0.2);
+            }
+            humos.push({ P: Fc(Lc * 0.4, 0, yc + 0.2), f: hz(k, 5) });
+          }
+          // el árbol del patio y una cruz de madera chica en su centro
+          frondoso(F(4 + 3 * hz(k, 6), lado * (Wn + 7.5), 0), 8 + 2 * hz(k, 7), k + 11);
+          caja(solido, B, -4.1, -3.9, lado * (Wn + 8) - 0.08, lado * (Wn + 8) + 0.08, 0, 2.2, cMadera);
+          caja(solido, B, -4.1, -3.9, lado * (Wn + 8) - 0.6, lado * (Wn + 8) + 0.6, 1.5, 1.66, cMadera);
+        }
+        // ---- b3: sin plaza, la aldea dividida por cercas de caña a lo largo de los caminos (abiertas donde hay una casa)
+        if (!PL) calles.forEach((c, ic) => {
+          for (const lado of [1, -1]) for (let i = 2; i + 3 < c.pts.length; i += 3) {
+            const kk = ic * 3000 + i * 2 + (lado > 0 ? 0 : 1);
+            if (hz(kk, 150) < 0.3) continue;
+            const seg = [c.pts[i], c.pts[i + 3]].map(([u, v], q) => {
+              const a = c.pts[i + q * 3 - 1], b = c.pts[Math.min(c.pts.length - 1, i + q * 3 + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, o = c.w / 2 + 1.2;
+              return [u - (b[1] - a[1]) / L * lado * o, v + (b[0] - a[0]) / L * lado * o];
+            });
+            const mu = (seg[0][0] + seg[1][0]) / 2, mv = (seg[0][1] + seg[1][1]) / 2;
+            if (puestas.some((q) => Math.hypot(q.cu - mu, q.cv - mv) < q.L + 4)) continue;
+            if (convZ.some(([zu, zv, zr]) => Math.hypot(mu - zu, mv - zv) < zr) || arrLl.some((q) => dPol(mu, mv, q) < 4)) continue;
+            cerca(marco(0, 0, 0), seg, 1.5, kk);
+          }
         });
         function dibujarCasa(c) {
           const k = c.k, B = marco(c.cu, c.cv, c.ang), F = B.F, L = c.L, Wd = c.Wd;
@@ -517,6 +675,7 @@
         poner(tierra, { desfase: 0 }, 2);
         poner(milpa, { desfase: 2 }, 2);
         poner(suelos, { desfase: 3 }, 2);
+        if (agua.pos.length) poner(agua, { desfase: 5 }, 2);
         poner(muros, {}, 3);
         poner(techos, {}, 3);
         poner(solido, { desfase: 1 }, 3);
@@ -551,6 +710,17 @@
             vertexShader: "uniform float uPx, uT, uM; uniform vec2 uV; attribute vec2 aF; varying float vA; void main(){ float a = fract(uT / 8.0 + aF.x + aF.y); vec3 p = position + vec3(uV.x * a * a * 9.0, a * 12.0, uV.y * a * a * 9.0) * uM; vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = clamp((1.0 + 3.6 * a) * uM * uPx / max(1e-3, -mv.z), 1.0, 60.0); vA = (1.0 - a) * smoothstep(0.0, 0.15, a); }",
             fragmentShader: sRGB + "uniform vec3 cA; uniform float uK; varying float vA; void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard; float a = uK * vA * exp(-r * r * 2.6); if (a < 0.004) discard; gl_FragColor = vec4(srgb(cA), a); }" });
           const m = new THREE.Points(g, matH); m.frustumCulled = false; m.renderOrder = 8; scene.add(m);
+        }
+        // b3: la corriente de los arroyos: rizos claros que bajan por el agua (fase = función de t; más rápidos con lluvia)
+        if (corr.pos.length) {
+          const g = new THREE.BufferGeometry();
+          g.setAttribute("position", new THREE.Float32BufferAttribute(corr.pos, 3)); g.setAttribute("aB", new THREE.Float32BufferAttribute(corr.ab, 2)); g.setIndex(corr.idx);
+          const cE = cLluvia.clone().lerp(tonos.muro, 0.45);
+          const mat = new THREE.ShaderMaterial({ uniforms: { uT, uVel: { value: 1.6 + 2.4 * LLv }, cA: { value: cE }, uK: { value: (noche ? 0.18 : 0.38) + 0.12 * LLv } },
+            transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
+            vertexShader: "attribute vec2 aB; varying vec2 vB; void main(){ vB = aB; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+            fragmentShader: sRGB + "uniform float uT, uVel, uK; uniform vec3 cA; varying vec2 vB; void main(){ float c = abs(vB.y); float w = vB.x / 3.2 - uT * uVel / 3.2 + 0.31 * sin(vB.y * 5.0 + vB.x * 0.21); float f = smoothstep(0.7, 0.95, fract(w)) * (1.0 - smoothstep(0.95, 1.0, fract(w))); float g = smoothstep(0.55, 0.9, fract(vB.x / 7.7 - uT * uVel / 7.7 + 0.5 * c)); float a = uK * max(f, 0.6 * g * (1.0 - fract(vB.x / 7.7 - uT * uVel / 7.7 + 0.5 * c))) * (1.0 - 0.6 * c); if (a < 0.01) discard; gl_FragColor = vec4(srgb(cA), a); }" });
+          const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 7; scene.add(m);
         }
         let lluvia = null;
         const LL = clamp(p.lluvia, 0, 1);

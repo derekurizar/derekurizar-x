@@ -11,6 +11,12 @@
 // POSES (`est.pose`): `rodar` (por defecto: tolva abajo; se mece si avanza), `volcar` (una vez: sube la tolva desde t = 0.5 s,
 // la basura cae y queda arriba), `volcando` (ciclo de 14 s contado desde t = 0: sube a 1–5 s, vacía, baja a 10–13 s; el montón
 // crece ciclo a ciclo), `volcada` (ya arriba y vaciada, con el montón detrás). Todo es función pura de t (y de la velocidad que da quien lo lleva). Sin colores escritos.
+// LA CARGA (2026-12-21, brief de obra): basura (por defecto: los videos hechos no cambian), `tierra` (terrones y piedras
+// sobre un lomo de tierra; al volcar caen terrones y el montón es de tierra; el polvo de obra lo pone la pieza con el kit) o `grava` (piedra gris
+// menuda; cae en chorro y el montón es un cono de grava). Se pide con el sufijo de la pose (`volcar_tierra`,
+// `rodar_grava`…) o con la pose como objeto `{nombre, carga}` (`"tierra"`/`"grava"`, o 1/2 desde el `pose_param` del
+// actor). Cada material son sus propios grupos (`cargaT`, `caeT0…`, `montonT`; `cargaG`, `caeG0…`, `montonG`):
+// los del material que no va quedan en escala 0.
 (function (MAQ) {
   const B = (T, l, h, w, x, y, z) => new T.BoxGeometry(l, h, w).translate(x, y + h / 2, z);   // caja con la base en y
   const s3 = (u) => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
@@ -48,6 +54,33 @@
     };
   }
   const ELEGIR = (lista, u) => { let tot = 0; for (const e of lista) tot += e[1]; let a = u * tot; for (const e of lista) { a -= e[1]; if (a <= 0) return e[0]; } return lista[lista.length - 1][0]; };
+  // la carga mineral: tierra (los tonos de tierra del estilo, con su rojo de suelo) o grava (piedra gris); todo de ctx.COL/tonos
+  const CARGAS = ["basura", "tierra", "grava"];
+  function MINERAL(ctx) {
+    const { tonos, lin, COL, ES } = ctx, modoN = ES.modo === 1;
+    const C = (a, b) => lin(COL[a] || COL[b] || COL.secundario);
+    const sube = (c, k) => (modoN ? c.clone().lerp(tonos.muro, 0.3).multiplyScalar(k) : c.clone());
+    const tierra = sube(C("tierra_media", "tierra_alta").lerp(tonos.arena, 0.3).lerp(tonos.techo, 0.12).multiplyScalar(0.82), 1.5);
+    const gris = modoN ? sube(tonos.pavimento.clone().lerp(tonos.muro, 0.35).lerp(tonos.linea, 0.12), 1.35) : tonos.pavimento.clone().lerp(tonos.muro, 0.3).lerp(tonos.linea, 0.4).multiplyScalar(0.82);
+    return {
+      tierra, tierraO: tierra.clone().lerp(tonos.asfalto, 0.25).multiplyScalar(0.8),
+      terrones: [[tierra.clone().multiplyScalar(0.92), 5], [tierra.clone().lerp(tonos.arena, 0.35), 3], [tierra.clone().lerp(tonos.techo, 0.25).multiplyScalar(0.85), 2],
+        [tierra.clone().lerp(tonos.asfalto, 0.3).multiplyScalar(0.75), 2], [gris.clone().multiplyScalar(0.95), 0.8]],
+      grava: gris.clone().multiplyScalar(0.9),
+      piedras: [[gris, 5], [gris.clone().lerp(tonos.arena, 0.3), 3], [gris.clone().multiplyScalar(0.72), 3], [gris.clone().lerp(tonos.arena, 0.5), 1.5], [gris.clone().lerp(tonos.techo, 0.2), 1]],
+    };
+  }
+  // un terrón: un dodecaedro facetado y aplastado; una piedra de grava: un icosaedro chico ladeado
+  const TERRON = (T, r, x, y, z, a, b) => new T.DodecahedronGeometry(r, 0).scale(1.2 + 0.3 * a, 0.62 + 0.2 * b, 1.0 - 0.2 * a).rotateY(a * 5).rotateX(0.4 * (b - 0.5)).translate(x, y + r * 0.45, z);
+  const PIEDRA = (T, r, x, y, z, a, b) => new T.IcosahedronGeometry(r, 0).scale(1.15 + 0.3 * b, 0.7 + 0.2 * a, 0.95).rotateY(a * 6).rotateZ(0.5 * (b - 0.5)).translate(x, y + r * 0.5, z);
+  // la pose → [nombre, carga 0|1|2]: el sufijo `_tierra`/`_grava` o la clave `carga` de la pose como objeto
+  function leerPose(P) {
+    let nom = P && typeof P === "object" ? (P.nombre || P.pose) : P, carga = 0;
+    const c = P && typeof P === "object" ? P.carga : null;
+    if (typeof nom === "string") { const m = nom.match(/^(.*)_(basura|tierra|grava)$/); if (m) { nom = m[1]; carga = CARGAS.indexOf(m[2]); } }
+    if (c === "tierra" || c === 1) carga = 1; else if (c === "grava" || c === 2) carga = 2; else if (c === "basura") carga = 0;
+    return [nom, carga];
+  }
   // una botella tendida: cuerpo y cuello, girada en el plano del suelo
   const BOTELLA = (T, x, y, z, giro, tumbo) => [
     new T.CylinderGeometry(0.055, 0.055, 0.24, 8).rotateZ(Math.PI / 2 + tumbo).rotateY(giro).translate(x, y + 0.06, z),
@@ -81,11 +114,16 @@
   for (let k = 0; k < NP; k++) grupos["piston" + k] = k ? { pivote: [PX, PY, 0], padre: "piston" + (k - 1) } : { pivote: [PX, PY, 0] };
   for (let k = 0; k < NC; k++) grupos["cae" + k] = { pivote: [-5.0, 1.45, -0.8 + 0.32 * k] };
   for (let k = 0; k < NH; k++) grupos["humo" + k] = { pivote: [XE, YE, ZE] };
+  for (const m of ["T", "G"]) {
+    grupos["carga" + m] = { pivote: [-1.6, 1.3, 0], padre: "tolva" };
+    grupos["monton" + m] = { pivote: [-6.2, 0, 0] };
+    for (let k = 0; k < NC; k++) grupos["cae" + m + k] = { pivote: [-5.0, 1.45, -0.8 + 0.32 * k] };
+  }
 
   MAQ.OBJETOS.volteo = {
     medidas: { largo_m: 8.6, ancho_m: 2.5, alto_m: 3.3 },
     cabecea: true,                       // sobre el relieve de una pieza se inclina con la pendiente (motor.js: flota)
-    poses: ["rodar", "volcar", "volcando", "volcada"],
+    poses: ["rodar", "volcar", "volcando", "volcada", "rodar_tierra", "volcar_tierra", "volcando_tierra", "volcada_tierra", "rodar_grava", "volcar_grava", "volcando_grava", "volcada_grava"],
     faros: [[4.24, 1.2, -0.82], [4.24, 1.2, 0.82]], pilotos: [[-4.27, 0.82, -1.0], [-4.27, 0.82, 1.0]],
     grupos,
     variantes: (ctx) => ctx.tonos.vehiculos,
@@ -218,6 +256,54 @@
         else pon(CARTON(T, r, x, y, z, hash(k, 54), hash(k, 55)), BZ.carton, mg);
       }
       for (let k = 0; k < 8; k++) for (const geo of BOTELLA(T, -6.2 + 2.6 * (hash(k, 61) - 0.5), 0.05 + 0.25 * hash(k, 62), 2.2 * (hash(k, 63) - 0.5), hash(k, 64) * TAU, 0.2)) pon(geo, botellaC(hash(k, 65)), mg);
+      // ── LA CARGA MINERAL (grupos cargaT/cargaG, caeT·/caeG·, montonT/montonG): solo se ve la que pide la pose
+      const MN = MINERAL(ctx), terronC = (u) => ELEGIR(MN.terrones, u), piedraC = (u) => ELEGIR(MN.piedras, u);
+      const LOMO = (x, z, alto) => alto * (1 - Math.pow(Math.abs(z) / 1.25, 2)) * (1 - Math.pow(Math.abs(x + 1.6) / 2.7, 2));
+      // tierra: el relleno, un lomo redondo que sube sobre las barandas, terrones y alguna piedra encima
+      const cT = { grupo: "cargaT" };
+      pon(B(T, 4.85, 0.95, 2.28, -1.6, 1.3, 0), MN.tierraO, cT);
+      pon(new T.SphereGeometry(1, 20, 8, 0, TAU, 0, Math.PI / 2).scale(2.45, 0.62, 1.16).translate(-1.6, 2.2, 0), MN.tierra, cT);
+      for (let k = 0; k < 46; k++) {
+        const x = -3.95 + 4.7 * hash(k, 101), z = -1.05 + 2.1 * hash(k, 102), r = 0.11 + 0.17 * hash(k, 103) * hash(k, 104);
+        const y = 2.2 + Math.max(0, LOMO(x, z, 0.6)) - 0.06;
+        if (hash(k, 105) < 0.88) pon(TERRON(T, r, x, y, z, hash(k, 106), hash(k, 107)), terronC(hash(k, 108)).clone().multiplyScalar(0.88 + 0.24 * hash(k, 109)), cT);
+        else pon(PIEDRA(T, r * 0.8, x, y, z, hash(k, 106), hash(k, 107)), piedraC(hash(k, 108)), cT);
+      }
+      // grava: el relleno gris, un lomo más tendido y la piedra menuda que lo cubre
+      const cG = { grupo: "cargaG" };
+      pon(B(T, 4.85, 0.95, 2.28, -1.6, 1.3, 0), MN.grava.clone().multiplyScalar(0.85), cG);
+      pon(new T.SphereGeometry(1, 20, 8, 0, TAU, 0, Math.PI / 2).scale(2.45, 0.45, 1.16).translate(-1.6, 2.2, 0), MN.grava, cG);
+      for (let k = 0; k < 150; k++) {
+        const x = -3.95 + 4.7 * hash(k, 111), z = -1.08 + 2.16 * hash(k, 112), r = 0.05 + 0.06 * hash(k, 113);
+        const y = 2.2 + Math.max(0, LOMO(x, z, 0.45)) - 0.03;
+        pon(PIEDRA(T, r, x, y, z, hash(k, 114), hash(k, 115)), piedraC(hash(k, 116)), cG);
+      }
+      // lo que cae: un puñado de terrones o un chorro de piedras por grupo, en el labio de la tolva
+      for (let k = 0; k < NC; k++) {
+        const z = -0.8 + 0.32 * k;
+        for (let j = 0; j < 3; j++) {
+          const r = 0.13 + 0.1 * hash(k * 3 + j, 121), dx = 0.3 * j - 0.3, dy = 0.22 * (hash(k * 3 + j, 122) - 0.5);
+          pon(TERRON(T, r, -5.0 + dx, 1.4 - r * 0.5 + dy, z + 0.12 * (hash(k * 3 + j, 123) - 0.5), hash(k * 3 + j, 124), hash(k * 3 + j, 125)), terronC(hash(k * 3 + j, 126)), { grupo: "caeT" + k });
+        }
+        for (let j = 0; j < 7; j++) {
+          const r = 0.05 + 0.05 * hash(k * 7 + j, 131);
+          pon(PIEDRA(T, r, -5.0 + 0.5 * (hash(k * 7 + j, 132) - 0.5), 1.4 + 0.5 * (hash(k * 7 + j, 133) - 0.5), z + 0.25 * (hash(k * 7 + j, 134) - 0.5), hash(k * 7 + j, 135), hash(k * 7 + j, 136)), piedraC(hash(k * 7 + j, 137)), { grupo: "caeG" + k });
+        }
+      }
+      // el montón del suelo: de tierra (un lomo redondo con terrones que ruedan al pie) o de grava (un cono de reposo)
+      const mT = { grupo: "montonT" }, mGv = { grupo: "montonG" };
+      pon(new T.SphereGeometry(1.0, 18, 8, 0, TAU, 0, Math.PI / 2).scale(1.7, 0.85, 1.5).translate(-6.2, 0, 0), MN.tierra, mT);
+      for (let k = 0; k < 26; k++) {
+        const ang = hash(k, 141) * TAU, rr = 1.75 * Math.sqrt(hash(k, 142)), x = -6.2 + Math.cos(ang) * rr, z = Math.sin(ang) * rr * 0.9;
+        const q = rr / 1.7, y = 0.85 * Math.sqrt(Math.max(0, 1 - q * q)) - 0.08, r = 0.12 + 0.16 * hash(k, 143);
+        pon(TERRON(T, r, x, Math.max(0, y), z, hash(k, 144), hash(k, 145)), terronC(hash(k, 146)), mT);
+      }
+      pon(new T.ConeGeometry(1.75, 1.05, 22, 1, true).translate(-6.2, 0.525, 0), MN.grava, mGv);
+      for (let k = 0; k < 90; k++) {
+        const ang = hash(k, 151) * TAU, q = Math.sqrt(hash(k, 152)), rr = 1.72 * q, x = -6.2 + Math.cos(ang) * rr, z = Math.sin(ang) * rr;
+        const r = 0.05 + 0.06 * hash(k, 153);
+        pon(PIEDRA(T, r, x, 1.05 * (1 - q) - 0.04, z, hash(k, 154), hash(k, 155)), piedraC(hash(k, 156)), mGv);
+      }
       // ── EL HUMO del escape (grupos humo0…humo4): bocanadas que suben, se abren y se apagan
       // gris neutro (nunca la teja ni el acento: unas bolas de color sobre la tolva se leen como fruta)
       const humo = noche ? tonos.muro.clone().lerp(lin(COL.luz || COL.luces), 0.25) : lin(COL.luz || COL.luces).lerp(tonos.linea, 0.45);
@@ -227,7 +313,7 @@
     // la pose en t (pura): el mecido al rodar, el volcado (tolva, compuerta, pistón, carga, lo que cae, el montón) y el humo
     pose(t, i, ctx, est) {
       const E = est || {}, h = ctx.hash, vel = E.vel === undefined || E.vel === null ? 0 : Math.abs(E.vel);
-      const nom = E.pose && typeof E.pose === "object" ? (E.pose.nombre || E.pose.pose) : E.pose;
+      const [nom, mat] = leerPose(E.pose);
       const V = volcado(t, nom), th = TMAX * V.a;
       const kv = ctx.suave(0.3, 4, vel);                         // cuánto rueda (m/s): la cabina se mece y el humo se tiende
       const w = TAU * t / (0.9 + 0.3 * h(i, 71)) + h(i, 72) * TAU;
@@ -235,8 +321,12 @@
         cabina: [0.006 * Math.sin(w * 0.7) * kv, 0, 0.004 * Math.sin(w) * kv, 0, 0.018 * Math.sin(w * 1.3) * kv, 0],
         tolva: [0, 0, th, 0, 0.006 * Math.sin(w * 1.1 + 1) * kv * (1 - V.a), 0],
         compuerta: [0, 0, -th * 0.62],
-        carga: [0, 0, 0, 0, 0, 0, Math.max(0.001, V.c)],
-        monton: [0, 0, 0, 0, 0, 0, Math.max(0, V.m)],
+        carga: [0, 0, 0, 0, 0, 0, mat === 0 ? Math.max(0.001, V.c) : 0],
+        monton: [0, 0, 0, 0, 0, 0, mat === 0 ? Math.max(0, V.m) : 0],
+        cargaT: [0, 0, 0, 0, 0, 0, mat === 1 ? Math.max(0.001, V.c) : 0],
+        montonT: [0, 0, 0, 0, 0, 0, mat === 1 ? Math.max(0, V.m) : 0],
+        cargaG: [0, 0, 0, 0, 0, 0, mat === 2 ? Math.max(0.001, V.c) : 0],
+        montonG: [0, 0, 0, 0, 0, 0, mat === 2 ? Math.max(0, V.m) : 0],
       };
       // el pistón: del pie al enganche (que gira con la tolva), cada etapa sale un tercio de lo que falta
       const ax = PX - HX, ay = AY - HY, c = Math.cos(th), s = Math.sin(th);
@@ -249,7 +339,13 @@
       for (let k = 0; k < NC; k++) {
         const u = fr(t / (0.75 + 0.2 * h(k, 81)) + h(k, 82));
         const vive = V.f > 0 ? V.f : 0;
-        R["cae" + k] = [0, 0, 4 * u, (lx - (-5.0)) - 0.25 - 0.9 * u, (ly - 1.45) - (ly - 0.15) * u * u, 0.15 * (h(k, 83) - 0.5) * u, vive > 0 ? (u < 0.9 ? 1 : (1 - u) * 10) * vive : 0];
+        const R0 = [0, 0, 4 * u, (lx - (-5.0)) - 0.25 - 0.9 * u, (ly - 1.45) - (ly - 0.15) * u * u, 0.15 * (h(k, 83) - 0.5) * u, vive > 0 ? (u < 0.9 ? 1 : (1 - u) * 10) * vive : 0];
+        const nada = R0.slice(0, 6).concat([0]);
+        R["cae" + k] = mat === 0 ? R0 : nada;
+        // terrones: ruedan menos; la grava cae en chorro, más rápido y sin girar
+        R["caeT" + k] = mat === 1 ? [0, 0, 2 * u].concat(R0.slice(3)) : nada;
+        const ug = fr(t / (0.5 + 0.12 * h(k, 84)) + h(k, 85));
+        R["caeG" + k] = mat === 2 ? [0, 0, 0.6 * ug, (lx - (-5.0)) - 0.2 - 0.55 * ug, (ly - 1.45) - (ly - 0.12) * ug * ug, 0.1 * (h(k, 83) - 0.5) * ug, vive > 0 ? (ug < 0.9 ? 1 : (1 - ug) * 10) * vive : 0] : nada;
       }
       // el humo: sube, se abre y se apaga; al rodar se tiende hacia atrás
       for (let k = 0; k < NH; k++) {

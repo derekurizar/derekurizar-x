@@ -1,0 +1,161 @@
+{
+ "tipo": "fiestapatronal",
+ "clase": "pieza",
+ "cuando": "plaza genérica de pueblo del altiplano en fiesta patronal: iglesia con atrio, puestos y vecinos; el santo sale en andas y avanza entre la gente",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la plaza (un lugar del mundo, o [x, y] en metros en un esquema). La plaza ocupa ±30 m; la iglesia queda a −40 m (u) con su nave hasta −64 m; casas y calle hasta ±62 m. Va mejor en una receta llana sin `ambiente` en 70 m a la redonda"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira la fachada de la iglesia (grados; 0 = este, 90 = norte): la iglesia en −u, la procesión sale hacia +u por el andador central y dobla a la izquierda al final. Toda la plaza con la iglesia al fondo: mira «<id>.plaza», azimut = rumbo + 90 ± 25, elevación 12–25°, dist 60–90; la salida del santo: mira «<id>.puerta» o «<id>.andas», azimut = rumbo + 90 ± 30, elevación 8–18°, dist 14–28"
+  },
+  "publico": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    20,
+    200
+   ],
+   "defecto": 90,
+   "descripcion": "cuánta gente hay en la plaza (ilustrativo, no cuenta a nadie): en dos vallas a los lados del andador mirando pasar la imagen, en grupos por la plaza y el atrio, y unos devotos que caminan detrás de las andas; aparte, quien atiende cada puesto y unos niños que corren"
+  },
+  "puestos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 10,
+   "descripcion": "puestos de feria con toldo, genéricos (mostrador y bultos de colores, sin comida ni juego concreto), en dos hileras a los lados y una al frente"
+  },
+  "cargadores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    16
+   ],
+   "defecto": 8,
+   "descripcion": "cuántas personas cargan las andas a hombros, mitad por lado (ilustrativo: el número real no está verificado y no se rotula)"
+  },
+  "procesion": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase procesion cuando ningún evento la nombra (0 = la imagen todavía dentro de la iglesia; 0.2 ≈ cruzando el atrio; 1 = al final del andador, del lado izquierdo de la plaza). Con un evento `fase` (pieza: <id>, nombre: procesion, de, a) la imagen sale y avanza; la fase manda"
+  },
+  "municipal": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el edificio municipal de dos plantas con portal y una torre con reloj (sin números ni forma exacta), frente a la iglesia"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true = la gente con personajes genéricos de la biblioteca (vecinos, ancianos, jóvenes, campesinos, niños, comerciantes; ningún traje de un pueblo); false = `persona`"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: casas, lonas, dónde se para cada quien y qué personaje es"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente"
+ ],
+ "usa": [
+  "persona",
+  "vecina_urbana",
+  "vecino_urbano",
+  "anciana",
+  "anciano",
+  "joven_urbano",
+  "campesina",
+  "campesino",
+  "nino",
+  "nina",
+  "comerciante",
+  "vendedor_ambulante"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "plaza",
+  "azimut": 70,
+  "elevacion": 22,
+  "dist": 62
+ },
+ "ejemplo": {
+  "id": "fiesta",
+  "tipo": "fiestapatronal",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "publico": 90,
+  "puestos": 10,
+  "cargadores": 8,
+  "procesion": 0.3,
+  "municipal": true,
+  "personajes": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la plaza: piso de tierra apisonada con andadores de losa y sus juntas, bordillo, la calle alrededor y árboles",
+  "casas bajas de teja a dos aguas en tres lados, con zócalo, puerta y ventanas con su marco",
+  "la iglesia genérica al fondo (sin color ni fachada concreta): nave con contrafuertes y techo de teja, fachada con pilastras, cornisas, frontón y espadaña con dos campanas, la puerta abierta; el atrio de losa con su barda y el arco de entrada",
+  "el edificio municipal frente a la iglesia: dos plantas, portal de columnas y una torre con reloj sin números (`municipal`)",
+  "puestos de feria con toldo inclinado, mostrador con bultos de colores genéricos y un foco, con quien atiende",
+  "las andas: tablero de madera con faldón, dos varas largas, flores, cuatro faroles y la imagen genérica del santo (túnica y manto, sin atributos de un santo concreto), en el acento",
+  "los cargadores bajo las varas, quien lleva el incensario delante con su humo y los devotos que caminan detrás",
+  "los vecinos en dos vallas a los lados del andador y en grupos por la plaza y el atrio; niños que corren",
+  "cohetes sueltos durante la procesión: una estela y una bocanada de humo en lo alto",
+  "de noche: ventanas, la puerta de la iglesia, el reloj, los focos de los puestos y los faroles de las andas encendidos"
+ ],
+ "animado": "fase procesion (la escribe el evento `fase`): la imagen sale por la puerta en andas, cruza el atrio y avanza por el andador; los cargadores caminan con ella y la imagen se mece con el paso; el incensario echa humo; los devotos la siguen y la gente de las vallas se vuelve a mirarla cuando pasa; en el cielo, cohetes sueltos mientras dura; siempre: la gente conversa y gesticula, quien atiende se mueve, los niños corren entre los puestos",
+ "gente": true,
+ "distancia_m": [
+  10,
+  140
+ ],
+ "caja_m": [
+  134,
+  124,
+  18
+ ],
+ "poses": [
+  "de_pie",
+  "hablar",
+  "gesticular",
+  "atender",
+  "caminar"
+ ]
+}

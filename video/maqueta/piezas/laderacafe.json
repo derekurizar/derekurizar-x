@@ -1,0 +1,203 @@
+{
+ "tipo": "laderacafe",
+ "clase": "pieza",
+ "cuando": "montaña de café en bloque-diagrama, 400–1400 msnm: bandas de temperatura, roya por fases y la pérdida (la franja pierde hoja a la vez, fincas quietas)",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor sobre un suelo liso, sin `ambiente` en 1 km × tamano a la redonda. Publica pie, m400, m1000, m1100, m1400 (las marcas de la escala vertical, con lev: el rótulo con los metros va en la capa 2D), limite (la franja 1000–1100 en la ladera), cumbre, banda-noche, banda-dia y hueco (entre las bandas, en la cara del frente, con lev)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "hacia dónde sube la montaña, del pie a la cumbre (grados; 0 = este, 90 = norte). El corte del frente se ve de lado con azimut = rumbo (el pie y la escala a la izquierda, la cumbre a la derecha); elevación 12–25°",
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "escala de todo (1 = bloque de 1.12 km de largo y 0.6 km de ancho; la altitud va exagerada igual en toda la montaña: no son medidas reales). Para verlo entero en 9:16: dist_m ≈ 2700 × tamano, azimut ≈ rumbo − 22 (el ojo del lado del pie: la escala a la izquierda, la cumbre a la derecha y la ladera a la vista), elevación ≈ 28°",
+   "rango": [
+    0.4,
+    2
+   ],
+   "defecto": 1
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "la altitud de la cumbre en msnm (el pie está en 300). Sobre 1400 no hay cafetos: bosque genérico",
+   "rango": [
+    1500,
+    1800
+   ],
+   "defecto": 1650
+  },
+  "sombra": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuántos árboles de sombra de copa abierta genérica (sin especie ni densidad real) hay entre los cafetos, igual en todas las alturas (0 = ninguno)",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "casas de finca genéricas entre los cafetos, cada una con su patio de secado delante (piso, bordillo, café extendido y una estiba de sacos); ilustrativas, sin rótulo; 0 si la verificación no las respalda: el corte de 2012 es un esquema sin casas ni gente",
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 0
+  },
+  "bandas": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "las dos bandas translúcidas de temperatura que siguen la ladera a la misma distancia en todas las alturas: abajo la mínima de noche (fría), arriba la máxima de día (cálida). Sin grados: lo que se lee es el hueco entre ellas",
+   "defecto": true
+  },
+  "antes": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "la fase «antes» (0–1): manchas naranjas solo en los cafetos bajo la franja 1000–1100, que se marca en la ladera. Un evento `fase` la mueve: {pieza, nombre: \"antes\", de: 0, a: 1}; escrita, manda sobre este valor",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0
+  },
+  "clima2012": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "la fase «clima2012» (0–1): la banda de la noche sube y la del día baja, el mismo corrimiento en todas las alturas (las bandas se acercan). Evento `fase` con nombre \"clima2012\"",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0
+  },
+  "roya": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "la fase «roya» (0–1): de 400 a 1400 msnm los cafetos se manchan de naranja a la vez (escalonado por mata, nunca como ola que sube), igual con y sin sombra. Evento `fase` con nombre \"roya\"",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0
+  },
+  "perdida": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fase «perdida» (0–1): los cafetos de TODA la franja de 400 a 1400 msnm pierden hoja a la vez (escalonados por mata con un azar que no mira la altitud, nunca de abajo hacia arriba): la copa baja, quedan el tallo y las ramas con pocas hojas y la hoja seca aparece al pie; las manchas de roya caen con su hoja; los patios de las fincas (`casas`) se vacían de sacos y la gente (`gente_fincas`) deja de moverse. Evento `fase` con nombre \"perdida\""
+  },
+  "gente_fincas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "gente genérica en el patio de cada casa de finca (solo con `casas` > 0): 0 = nadie, 1 = cuatro por finca (dos cargan sacos del cafetal al patio, una rastrilla el café, otra de pie); figuras de muñeco agrandadas (≈ 2.4×) para leerse a 600–3600 m. Con la fase «perdida» se acercan a su sitio y se quedan quietas"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "el azar fijo: el relieve fino, los cafetos, los árboles, las manchas y las casas",
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "azimut": -22,
+  "elevacion": 28,
+  "dist": 2700
+ },
+ "ejemplo": {
+  "id": "montana",
+  "tipo": "laderacafe",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "alto_m": 1650,
+  "sombra": 0.5,
+  "casas": 4,
+  "bandas": true,
+  "antes": 0,
+  "clima2012": 1,
+  "roya": 1,
+  "perdida": 0.5,
+  "gente_fincas": 1,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la montaña en bloque: pastizal al pie, la franja de café de 400 a 1400 msnm y bosque genérico hasta la cumbre",
+  "cafetos en hileras a lo ancho de la ladera, del pie a 1400 msnm",
+  "árboles de sombra de copa abierta genérica entre los cafetos",
+  "la escala vertical delante del pie: un poste con marcas en 400, 1000, 1100 y 1400 y líneas de nivel que llegan a la ladera",
+  "las curvas de nivel de esas altitudes sobre la ladera y la franja 1000–1100 marcada",
+  "dos bandas translúcidas de temperatura que siguen la ladera: la mínima de noche (fría) y la máxima de día (cálida)",
+  "manchas naranjas de roya en los cafetos, por fases",
+  "las caras del corte: suelo oscuro arriba y roca en capas",
+  "casas de finca genéricas si se piden, con su ventana encendida de noche",
+  "el tallo y las ramas de cada cafeto, que quedan a la vista cuando pierde la hoja, y la hoja seca al pie",
+  "patios de secado delante de las casas: piso con bordillo, café extendido y una estiba de sacos",
+  "gente de finca genérica (si se pide): carga sacos del cafetal al patio, rastrilla el café, espera de pie"
+ ],
+ "animado": "las bandas de temperatura ondulan despacio y se acercan con la fase clima2012; las manchas de roya aparecen escalonadas por mata (a la vez en toda la franja con la fase roya) y laten apenas; la franja 1000–1100 se aviva con la fase antes; con la fase perdida las copas de los cafetos bajan por lotes al azar en toda la franja a la vez, la hoja seca aparece al pie, los sacos de los patios desaparecen uno a uno y la gente deja de caminar; la gente de las fincas camina cargando sacos y rastrilla (todo función de t y de las fases); de noche, las ventanas de las casas se encienden",
+ "gente": true,
+ "distancia_m": [
+  600,
+  3600
+ ],
+ "caja_m": [
+  1200,
+  600,
+  640
+ ],
+ "detalle": {
+  "semilla": "cafetos en hileras de 400 a 1400 msnm",
+  "sombra": "árboles de sombra entre los cafetos",
+  "alto_m": "bosque de la cumbre (sobre 1400 msnm)",
+  "bandas": "bandas de temperatura de noche y de día",
+  "tamano": "escala vertical en metros (poste con marcas y líneas de nivel)",
+  "casas": "patio de secado con sacos delante de cada casa",
+  "gente_fincas": "gente de finca en los patios"
+ },
+ "usa": [
+  "persona"
+ ],
+ "poses": [
+  "cargar",
+  "rastrillar",
+  "de_pie"
+ ]
+}

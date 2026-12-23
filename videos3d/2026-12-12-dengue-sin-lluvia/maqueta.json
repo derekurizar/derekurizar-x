@@ -1,0 +1,1887 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "contorno",
+  "paleta": "terracota",
+  "fps": 30,
+  "duracion_s": 80.6667,
+  "protagonista": "criadero",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "DENGUE · GUATEMALA 2026",
+        "texto": "Una razón de que bajara cabe aquí",
+        "hasta": 9.2333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "28 %",
+        "rotulo": "menos casos que el año pasado",
+        "fuente": "MSPAS",
+        "t": 6.2,
+        "hasta": 17.0333
+      },
+      {
+        "valor": "2 a 3",
+        "rotulo": "días para que salga la larva",
+        "fuente": "USAC",
+        "t": 24.9667,
+        "hasta": 29.6333
+      },
+      {
+        "valor": "7 a 10",
+        "rotulo": "días de huevo a adulto",
+        "fuente": "OPS",
+        "t": 29.6333,
+        "hasta": 38.0
+      },
+      {
+        "valor": "1/3",
+        "rotulo": "menos lluvia de lo normal este año",
+        "fuente": "INSIVUMEH",
+        "t": 50.8667,
+        "hasta": 56.1
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.106
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.16,
+        "end": 0.746
+      },
+      {
+        "text": "una",
+        "start": 0.8,
+        "end": 0.96
+      },
+      {
+        "text": "razón",
+        "start": 1.014,
+        "end": 1.28
+      },
+      {
+        "text": "de",
+        "start": 1.334,
+        "end": 1.44
+      },
+      {
+        "text": "que",
+        "start": 1.494,
+        "end": 1.654
+      },
+      {
+        "text": "bajara",
+        "start": 1.706,
+        "end": 2.026
+      },
+      {
+        "text": "el",
+        "start": 2.08,
+        "end": 2.186
+      },
+      {
+        "text": "dengue",
+        "start": 2.24,
+        "end": 2.56
+      },
+      {
+        "text": "cabe",
+        "start": 2.614,
+        "end": 2.826
+      },
+      {
+        "text": "en",
+        "start": 2.88,
+        "end": 2.986
+      },
+      {
+        "text": "un",
+        "start": 3.04,
+        "end": 3.146
+      },
+      {
+        "text": "tonel.",
+        "start": 3.2,
+        "end": 3.574
+      },
+      {
+        "text": "A",
+        "start": 4.146,
+        "end": 4.202
+      },
+      {
+        "text": "mediados",
+        "start": 4.258,
+        "end": 4.705
+      },
+      {
+        "text": "de",
+        "start": 4.76,
+        "end": 4.872
+      },
+      {
+        "text": "noviembre,",
+        "start": 4.928,
+        "end": 5.542
+      },
+      {
+        "text": "los",
+        "start": 5.598,
+        "end": 5.766
+      },
+      {
+        "text": "casos",
+        "start": 5.821,
+        "end": 6.1
+      },
+      {
+        "text": "iban",
+        "start": 6.157,
+        "end": 6.38
+      },
+      {
+        "text": "veintiocho",
+        "start": 6.436,
+        "end": 6.994
+      },
+      {
+        "text": "por",
+        "start": 7.05,
+        "end": 7.218
+      },
+      {
+        "text": "ciento",
+        "start": 7.273,
+        "end": 7.609
+      },
+      {
+        "text": "abajo",
+        "start": 7.664,
+        "end": 7.944
+      },
+      {
+        "text": "del",
+        "start": 7.999,
+        "end": 8.167
+      },
+      {
+        "text": "año",
+        "start": 8.223,
+        "end": 8.39
+      },
+      {
+        "text": "pasado.",
+        "start": 8.446,
+        "end": 8.893
+      },
+      {
+        "text": "El",
+        "start": 9.558,
+        "end": 9.666
+      },
+      {
+        "text": "Ministerio",
+        "start": 9.72,
+        "end": 10.259
+      },
+      {
+        "text": "de",
+        "start": 10.313,
+        "end": 10.421
+      },
+      {
+        "text": "Salud",
+        "start": 10.475,
+        "end": 10.744
+      },
+      {
+        "text": "lo",
+        "start": 10.798,
+        "end": 10.906
+      },
+      {
+        "text": "atribuyó",
+        "start": 10.96,
+        "end": 11.391
+      },
+      {
+        "text": "a",
+        "start": 11.445,
+        "end": 11.5
+      },
+      {
+        "text": "la",
+        "start": 11.553,
+        "end": 11.661
+      },
+      {
+        "text": "prevención,",
+        "start": 11.715,
+        "end": 12.362
+      },
+      {
+        "text": "a",
+        "start": 12.416,
+        "end": 12.47
+      },
+      {
+        "text": "las",
+        "start": 12.524,
+        "end": 12.686
+      },
+      {
+        "text": "defensas",
+        "start": 12.74,
+        "end": 13.171
+      },
+      {
+        "text": "de",
+        "start": 13.225,
+        "end": 13.332
+      },
+      {
+        "text": "quien",
+        "start": 13.387,
+        "end": 13.656
+      },
+      {
+        "text": "ya",
+        "start": 13.711,
+        "end": 13.818
+      },
+      {
+        "text": "tuvo",
+        "start": 13.872,
+        "end": 14.088
+      },
+      {
+        "text": "el",
+        "start": 14.141,
+        "end": 14.25
+      },
+      {
+        "text": "mismo",
+        "start": 14.303,
+        "end": 14.573
+      },
+      {
+        "text": "virus",
+        "start": 14.627,
+        "end": 14.897
+      },
+      {
+        "text": "y",
+        "start": 14.951,
+        "end": 15.004
+      },
+      {
+        "text": "a",
+        "start": 15.059,
+        "end": 15.112
+      },
+      {
+        "text": "la",
+        "start": 15.166,
+        "end": 15.274
+      },
+      {
+        "text": "falta",
+        "start": 15.328,
+        "end": 15.598
+      },
+      {
+        "text": "de",
+        "start": 15.651,
+        "end": 15.76
+      },
+      {
+        "text": "lluvia.",
+        "start": 15.813,
+        "end": 16.245
+      },
+      {
+        "text": "La",
+        "start": 17.033,
+        "end": 17.151
+      },
+      {
+        "text": "hembra",
+        "start": 17.211,
+        "end": 17.564
+      },
+      {
+        "text": "del",
+        "start": 17.622,
+        "end": 17.8
+      },
+      {
+        "text": "zancudo",
+        "start": 17.859,
+        "end": 18.271
+      },
+      {
+        "text": "deja",
+        "start": 18.33,
+        "end": 18.566
+      },
+      {
+        "text": "sus",
+        "start": 18.625,
+        "end": 18.801
+      },
+      {
+        "text": "huevos",
+        "start": 18.861,
+        "end": 19.214
+      },
+      {
+        "text": "pegados",
+        "start": 19.273,
+        "end": 19.686
+      },
+      {
+        "text": "a",
+        "start": 19.744,
+        "end": 19.803
+      },
+      {
+        "text": "la",
+        "start": 19.862,
+        "end": 19.981
+      },
+      {
+        "text": "pared,",
+        "start": 20.04,
+        "end": 20.451
+      },
+      {
+        "text": "unos",
+        "start": 20.905,
+        "end": 21.117
+      },
+      {
+        "text": "milímetros",
+        "start": 21.17,
+        "end": 21.7
+      },
+      {
+        "text": "arriba",
+        "start": 21.752,
+        "end": 22.071
+      },
+      {
+        "text": "del",
+        "start": 22.124,
+        "end": 22.282
+      },
+      {
+        "text": "agua.",
+        "start": 22.336,
+        "end": 22.653
+      },
+      {
+        "text": "Cuando",
+        "start": 23.259,
+        "end": 23.563
+      },
+      {
+        "text": "el",
+        "start": 23.614,
+        "end": 23.715
+      },
+      {
+        "text": "agua",
+        "start": 23.766,
+        "end": 23.969
+      },
+      {
+        "text": "sube",
+        "start": 24.019,
+        "end": 24.221
+      },
+      {
+        "text": "y",
+        "start": 24.272,
+        "end": 24.323
+      },
+      {
+        "text": "los",
+        "start": 24.374,
+        "end": 24.526
+      },
+      {
+        "text": "toca,",
+        "start": 24.577,
+        "end": 24.881
+      },
+      {
+        "text": "de",
+        "start": 25.203,
+        "end": 25.321
+      },
+      {
+        "text": "dos",
+        "start": 25.379,
+        "end": 25.554
+      },
+      {
+        "text": "a",
+        "start": 25.613,
+        "end": 25.671
+      },
+      {
+        "text": "tres",
+        "start": 25.73,
+        "end": 25.964
+      },
+      {
+        "text": "días",
+        "start": 26.022,
+        "end": 26.256
+      },
+      {
+        "text": "después",
+        "start": 26.315,
+        "end": 26.724
+      },
+      {
+        "text": "salen",
+        "start": 26.782,
+        "end": 27.075
+      },
+      {
+        "text": "las",
+        "start": 27.133,
+        "end": 27.309
+      },
+      {
+        "text": "larvas.",
+        "start": 27.368,
+        "end": 27.835
+      },
+      {
+        "text": "De",
+        "start": 28.507,
+        "end": 28.627
+      },
+      {
+        "text": "huevo",
+        "start": 28.687,
+        "end": 28.989
+      },
+      {
+        "text": "a",
+        "start": 29.049,
+        "end": 29.109
+      },
+      {
+        "text": "zancudo",
+        "start": 29.169,
+        "end": 29.59
+      },
+      {
+        "text": "son",
+        "start": 29.651,
+        "end": 29.832
+      },
+      {
+        "text": "de",
+        "start": 29.892,
+        "end": 30.012
+      },
+      {
+        "text": "siete",
+        "start": 30.073,
+        "end": 30.374
+      },
+      {
+        "text": "a",
+        "start": 30.434,
+        "end": 30.495
+      },
+      {
+        "text": "diez",
+        "start": 30.555,
+        "end": 30.796
+      },
+      {
+        "text": "días:",
+        "start": 30.856,
+        "end": 31.218
+      },
+      {
+        "text": "la",
+        "start": 31.732,
+        "end": 31.847
+      },
+      {
+        "text": "larva",
+        "start": 31.904,
+        "end": 32.19
+      },
+      {
+        "text": "crece",
+        "start": 32.248,
+        "end": 32.534
+      },
+      {
+        "text": "en",
+        "start": 32.591,
+        "end": 32.706
+      },
+      {
+        "text": "el",
+        "start": 32.763,
+        "end": 32.878
+      },
+      {
+        "text": "agua",
+        "start": 32.935,
+        "end": 33.164
+      },
+      {
+        "text": "hasta",
+        "start": 33.221,
+        "end": 33.507
+      },
+      {
+        "text": "volverse",
+        "start": 33.564,
+        "end": 34.022
+      },
+      {
+        "text": "pupa,",
+        "start": 34.079,
+        "end": 34.423
+      },
+      {
+        "text": "que",
+        "start": 34.48,
+        "end": 34.652
+      },
+      {
+        "text": "flota",
+        "start": 34.709,
+        "end": 34.996
+      },
+      {
+        "text": "sin",
+        "start": 35.053,
+        "end": 35.225
+      },
+      {
+        "text": "comer,",
+        "start": 35.282,
+        "end": 35.682
+      },
+      {
+        "text": "y",
+        "start": 35.962,
+        "end": 36.025
+      },
+      {
+        "text": "de",
+        "start": 36.088,
+        "end": 36.212
+      },
+      {
+        "text": "ahí",
+        "start": 36.275,
+        "end": 36.462
+      },
+      {
+        "text": "sale",
+        "start": 36.524,
+        "end": 36.774
+      },
+      {
+        "text": "el",
+        "start": 36.837,
+        "end": 36.961
+      },
+      {
+        "text": "zancudo.",
+        "start": 37.024,
+        "end": 37.585
+      },
+      {
+        "text": "Por",
+        "start": 38.4,
+        "end": 38.558
+      },
+      {
+        "text": "eso",
+        "start": 38.611,
+        "end": 38.769
+      },
+      {
+        "text": "el",
+        "start": 38.821,
+        "end": 38.926
+      },
+      {
+        "text": "dengue",
+        "start": 38.979,
+        "end": 39.295
+      },
+      {
+        "text": "sube",
+        "start": 39.348,
+        "end": 39.558
+      },
+      {
+        "text": "desde",
+        "start": 39.611,
+        "end": 39.875
+      },
+      {
+        "text": "mayo,",
+        "start": 39.927,
+        "end": 40.244
+      },
+      {
+        "text": "cuando",
+        "start": 40.295,
+        "end": 40.612
+      },
+      {
+        "text": "empiezan",
+        "start": 40.665,
+        "end": 41.085
+      },
+      {
+        "text": "las",
+        "start": 41.138,
+        "end": 41.296
+      },
+      {
+        "text": "lluvias.",
+        "start": 41.349,
+        "end": 41.823
+      },
+      {
+        "text": "El",
+        "start": 42.211,
+        "end": 42.318
+      },
+      {
+        "text": "agua",
+        "start": 42.373,
+        "end": 42.588
+      },
+      {
+        "text": "se",
+        "start": 42.642,
+        "end": 42.75
+      },
+      {
+        "text": "queda",
+        "start": 42.804,
+        "end": 43.074
+      },
+      {
+        "text": "en",
+        "start": 43.127,
+        "end": 43.235
+      },
+      {
+        "text": "llantas,",
+        "start": 43.289,
+        "end": 43.775
+      },
+      {
+        "text": "floreros,",
+        "start": 44.105,
+        "end": 44.726
+      },
+      {
+        "text": "pilas",
+        "start": 45.687,
+        "end": 45.866
+      },
+      {
+        "text": "y",
+        "start": 45.902,
+        "end": 45.937
+      },
+      {
+        "text": "toneles,",
+        "start": 45.973,
+        "end": 46.294
+      },
+      {
+        "text": "dentro",
+        "start": 46.601,
+        "end": 46.915
+      },
+      {
+        "text": "y",
+        "start": 46.967,
+        "end": 47.019
+      },
+      {
+        "text": "cerca",
+        "start": 47.072,
+        "end": 47.334
+      },
+      {
+        "text": "de",
+        "start": 47.386,
+        "end": 47.491
+      },
+      {
+        "text": "las",
+        "start": 47.543,
+        "end": 47.7
+      },
+      {
+        "text": "casas.",
+        "start": 47.753,
+        "end": 48.119
+      },
+      {
+        "text": "Y",
+        "start": 48.583,
+        "end": 48.641
+      },
+      {
+        "text": "según",
+        "start": 48.7,
+        "end": 48.993
+      },
+      {
+        "text": "el",
+        "start": 49.051,
+        "end": 49.169
+      },
+      {
+        "text": "Insivumeh,",
+        "start": 49.228,
+        "end": 49.871
+      },
+      {
+        "text": "llovió",
+        "start": 49.929,
+        "end": 50.281
+      },
+      {
+        "text": "alrededor",
+        "start": 50.339,
+        "end": 50.867
+      },
+      {
+        "text": "de",
+        "start": 50.925,
+        "end": 51.042
+      },
+      {
+        "text": "un",
+        "start": 51.101,
+        "end": 51.218
+      },
+      {
+        "text": "tercio",
+        "start": 51.277,
+        "end": 51.628
+      },
+      {
+        "text": "menos",
+        "start": 51.687,
+        "end": 51.979
+      },
+      {
+        "text": "de",
+        "start": 52.038,
+        "end": 52.155
+      },
+      {
+        "text": "lo",
+        "start": 52.213,
+        "end": 52.33
+      },
+      {
+        "text": "normal:",
+        "start": 52.389,
+        "end": 52.858
+      },
+      {
+        "text": "menos",
+        "start": 53.375,
+        "end": 53.666
+      },
+      {
+        "text": "agua",
+        "start": 53.724,
+        "end": 53.957
+      },
+      {
+        "text": "para",
+        "start": 54.015,
+        "end": 54.249
+      },
+      {
+        "text": "formar",
+        "start": 54.307,
+        "end": 54.656
+      },
+      {
+        "text": "criaderos.",
+        "start": 54.714,
+        "end": 55.354
+      },
+      {
+        "text": "Sin",
+        "start": 56.1,
+        "end": 56.265
+      },
+      {
+        "text": "agua",
+        "start": 56.32,
+        "end": 56.539
+      },
+      {
+        "text": "que",
+        "start": 56.594,
+        "end": 56.759
+      },
+      {
+        "text": "suba,",
+        "start": 56.814,
+        "end": 57.143
+      },
+      {
+        "text": "el",
+        "start": 57.198,
+        "end": 57.307
+      },
+      {
+        "text": "ciclo",
+        "start": 57.363,
+        "end": 57.637
+      },
+      {
+        "text": "se",
+        "start": 57.692,
+        "end": 57.802
+      },
+      {
+        "text": "detiene",
+        "start": 57.856,
+        "end": 58.241
+      },
+      {
+        "text": "en",
+        "start": 58.295,
+        "end": 58.405
+      },
+      {
+        "text": "el",
+        "start": 58.461,
+        "end": 58.57
+      },
+      {
+        "text": "huevo,",
+        "start": 58.625,
+        "end": 59.009
+      },
+      {
+        "text": "pero",
+        "start": 59.065,
+        "end": 59.284
+      },
+      {
+        "text": "no",
+        "start": 59.339,
+        "end": 59.449
+      },
+      {
+        "text": "se",
+        "start": 59.504,
+        "end": 59.614
+      },
+      {
+        "text": "acaba:",
+        "start": 59.668,
+        "end": 60.053
+      },
+      {
+        "text": "el",
+        "start": 60.506,
+        "end": 60.62
+      },
+      {
+        "text": "huevo",
+        "start": 60.676,
+        "end": 60.96
+      },
+      {
+        "text": "aguanta",
+        "start": 61.017,
+        "end": 61.415
+      },
+      {
+        "text": "seco",
+        "start": 61.472,
+        "end": 61.698
+      },
+      {
+        "text": "por",
+        "start": 61.755,
+        "end": 61.925
+      },
+      {
+        "text": "meses",
+        "start": 61.983,
+        "end": 62.266
+      },
+      {
+        "text": "y",
+        "start": 62.324,
+        "end": 62.38
+      },
+      {
+        "text": "despierta",
+        "start": 62.436,
+        "end": 62.877
+      },
+      {
+        "text": "cuando",
+        "start": 62.934,
+        "end": 63.275
+      },
+      {
+        "text": "el",
+        "start": 63.331,
+        "end": 63.445
+      },
+      {
+        "text": "agua",
+        "start": 63.502,
+        "end": 63.729
+      },
+      {
+        "text": "vuelve.",
+        "start": 63.785,
+        "end": 64.24
+      },
+      {
+        "text": "Y",
+        "start": 64.689,
+        "end": 64.744
+      },
+      {
+        "text": "la",
+        "start": 64.799,
+        "end": 64.91
+      },
+      {
+        "text": "sequía",
+        "start": 64.966,
+        "end": 65.299
+      },
+      {
+        "text": "puede",
+        "start": 65.354,
+        "end": 65.631
+      },
+      {
+        "text": "llevar",
+        "start": 65.687,
+        "end": 66.019
+      },
+      {
+        "text": "a",
+        "start": 66.075,
+        "end": 66.13
+      },
+      {
+        "text": "guardar",
+        "start": 66.186,
+        "end": 66.574
+      },
+      {
+        "text": "agua",
+        "start": 66.629,
+        "end": 66.851
+      },
+      {
+        "text": "en",
+        "start": 66.907,
+        "end": 67.018
+      },
+      {
+        "text": "toneles",
+        "start": 67.073,
+        "end": 67.461
+      },
+      {
+        "text": "y",
+        "start": 67.517,
+        "end": 67.572
+      },
+      {
+        "text": "pilas,",
+        "start": 67.628,
+        "end": 68.016
+      },
+      {
+        "text": "que",
+        "start": 68.071,
+        "end": 68.238
+      },
+      {
+        "text": "también",
+        "start": 68.293,
+        "end": 68.681
+      },
+      {
+        "text": "pueden",
+        "start": 68.737,
+        "end": 69.069
+      },
+      {
+        "text": "criar",
+        "start": 69.125,
+        "end": 69.402
+      },
+      {
+        "text": "zancudos.",
+        "start": 69.458,
+        "end": 70.012
+      },
+      {
+        "text": "Lo",
+        "start": 70.566,
+        "end": 70.667
+      },
+      {
+        "text": "que",
+        "start": 70.718,
+        "end": 70.869
+      },
+      {
+        "text": "sirve",
+        "start": 70.92,
+        "end": 71.174
+      },
+      {
+        "text": "es",
+        "start": 71.224,
+        "end": 71.326
+      },
+      {
+        "text": "taparlos",
+        "start": 71.377,
+        "end": 71.782
+      },
+      {
+        "text": "y",
+        "start": 71.832,
+        "end": 71.883
+      },
+      {
+        "text": "cepillar",
+        "start": 71.934,
+        "end": 72.339
+      },
+      {
+        "text": "la",
+        "start": 72.39,
+        "end": 72.491
+      },
+      {
+        "text": "pared,",
+        "start": 72.542,
+        "end": 72.897
+      },
+      {
+        "text": "donde",
+        "start": 72.948,
+        "end": 73.201
+      },
+      {
+        "text": "esperan",
+        "start": 73.251,
+        "end": 73.607
+      },
+      {
+        "text": "los",
+        "start": 73.657,
+        "end": 73.809
+      },
+      {
+        "text": "huevos.",
+        "start": 73.859,
+        "end": 74.265
+      },
+      {
+        "text": "Sin",
+        "start": 75.067,
+        "end": 75.219
+      },
+      {
+        "text": "huevos",
+        "start": 75.27,
+        "end": 75.577
+      },
+      {
+        "text": "en",
+        "start": 75.628,
+        "end": 75.729
+      },
+      {
+        "text": "la",
+        "start": 75.78,
+        "end": 75.882
+      },
+      {
+        "text": "pared,",
+        "start": 75.933,
+        "end": 76.29
+      },
+      {
+        "text": "la",
+        "start": 76.544,
+        "end": 76.656
+      },
+      {
+        "text": "próxima",
+        "start": 76.712,
+        "end": 77.104
+      },
+      {
+        "text": "lluvia",
+        "start": 77.159,
+        "end": 77.496
+      },
+      {
+        "text": "ya",
+        "start": 77.552,
+        "end": 77.664
+      },
+      {
+        "text": "no",
+        "start": 77.719,
+        "end": 77.831
+      },
+      {
+        "text": "tiene",
+        "start": 77.888,
+        "end": 78.168
+      },
+      {
+        "text": "a",
+        "start": 78.224,
+        "end": 78.279
+      },
+      {
+        "text": "quién",
+        "start": 78.336,
+        "end": 78.616
+      },
+      {
+        "text": "despertar.",
+        "start": 78.671,
+        "end": 79.288
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        17.0333,
+        56.1
+      ]
+    },
+    "seguir": {
+      "t": 40.3333,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: MSPAS, OPS, INSIVUMEH · Esquema genérico",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 76.2667,
+      "frase": "Sin huevos en la pared, la próxima lluvia ya no tiene a quién despertar.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-12",
+  "oficio": 3,
+  "mundos": {
+    "tonel": {
+      "escala": "esquema",
+      "receta": "campo",
+      "tamano_m": 300,
+      "semilla": 11,
+      "horizonte": "llano",
+      "estilo": "contorno",
+      "sonido": "ninguno",
+      "piezas": [
+        {
+          "id": "criadero",
+          "tipo": "criaderocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "recipiente": "tonel",
+          "alto_m": 2.4,
+          "huevos": 40,
+          "larvas": 10,
+          "tapa": false,
+          "nivel": 0,
+          "poner": 0,
+          "eclosionar": 0,
+          "pupar": 0,
+          "emerger": 0,
+          "secar": 0,
+          "cepillar": 0,
+          "semilla": 1
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "lugar": [
+            4.5,
+            -5
+          ],
+          "rumbo": 200,
+          "pose": "cargar"
+        },
+        {
+          "id": "nina",
+          "tipo": "actor",
+          "objeto": "nina",
+          "lugar": [
+            6,
+            -5.5
+          ],
+          "rumbo": 200,
+          "pose": "clasificar"
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": [
+            -4,
+            -3
+          ]
+        },
+        {
+          "id": "arbol",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -7,
+            -9
+          ]
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": [
+            -5,
+            -6
+          ],
+          "rumbo": 30,
+          "pose": "echado"
+        },
+        {
+          "id": "bici",
+          "tipo": "actor",
+          "objeto": "bicicleta",
+          "lugar": [
+            -6.5,
+            2
+          ],
+          "rumbo": 90
+        },
+        {
+          "id": "triciclo",
+          "tipo": "actor",
+          "objeto": "triciclo",
+          "lugar": [
+            6,
+            2.5
+          ],
+          "rumbo": 250
+        }
+      ],
+      "protagonista": "criadero",
+      "escena": {
+        "que_pasa": "dentro de un recipiente con agua estancada: la hembra pega sus huevos en la pared húmeda a milímetros sobre el agua; al subir el nivel los huevos tocan el agua y eclosionan; la larva vive en el agua hasta volverse pupa, que flota sin comer, y de ella sale el adulto; si el agua no sube, los huevos se quedan secos y viables en la pared",
+        "quien": "nadie (el zancudo: la hembra que pone y el adulto que sale)",
+        "con_que": "un tonel de agua en corte, su pared, el nivel del agua",
+        "se_mueve": "el nivel del agua sube y baja; los huevos se oscurecen y se abren; las larvas se retuercen; las pupas flotan; el adulto sale a la superficie y vuela; la hembra se posa y pone",
+        "sostiene": [
+          {
+            "que": "huevos negros alargados en fila en la pared húmeda, sobre el agua",
+            "hecho": "visual-tonel-h01"
+          },
+          {
+            "que": "huevo blanco al ponerse que se vuelve negro",
+            "hecho": "visual-tonel-h02"
+          },
+          {
+            "que": "el agua que sube y despierta los huevos",
+            "hecho": "ciclo-h02"
+          },
+          {
+            "que": "larva colgada de la superficie con sifón corto",
+            "hecho": "visual-tonel-h04"
+          },
+          {
+            "que": "pupa genérica que flota sin comer",
+            "hecho": "visual-tonel-h05"
+          },
+          {
+            "que": "adulto negro con marcas blancas y lira",
+            "hecho": "visual-tonel-h06"
+          },
+          {
+            "que": "anillos claros en las patas",
+            "hecho": "visual-tonel-h07"
+          },
+          {
+            "que": "el zancudo recién salido posado en la pared",
+            "hecho": "visual-tonel-h08"
+          },
+          {
+            "que": "huevos secos que aguantan meses",
+            "hecho": "ciclo-h03"
+          },
+          {
+            "que": "el cepillo que desprende los huevos",
+            "hecho": "ciclo-h19"
+          },
+          {
+            "que": "tonel genérico en corte, su color y su tamaño",
+            "generico": true
+          },
+          {
+            "que": "cuántos huevos, larvas y zancudos",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "es un mecanismo biológico en corte y no a escala: el recipiente se agranda para que se lean huevo, larva, pupa y adulto"
+      },
+      "notas": "Aviso: «Esquema · no a escala». El recipiente es un tonel genérico (OPS cita pilas, toneles, llantas y floreros: ciclo-h07/h08). El cierre vuelve aquí (C3D13 lo permite): el cepillo en la pared."
+    },
+    "patio": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "tamano_m": 300,
+      "semilla": 23,
+      "horizonte": "colinas",
+      "manzana_m": 50,
+      "altura_max_m": 8,
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-pueblo",
+      "piezas": [
+        {
+          "id": "patio",
+          "tipo": "patiocriaderos",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "toneles": 2,
+          "llantas": 4,
+          "floreros": 4,
+          "botes": 5,
+          "tendedero": true,
+          "llover": 0,
+          "secar": 0,
+          "guardar": 0,
+          "tapar": 0,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.5,
+          "radio_m": 120,
+          "semilla": 5
+        },
+        {
+          "id": "vecina",
+          "tipo": "actor",
+          "objeto": "vecina_urbana",
+          "pose": "cargar",
+          "tamano": 1.4,
+          "lugar": [
+            -3.4,
+            1.3
+          ],
+          "rumbo": 90
+        },
+        {
+          "id": "nina",
+          "tipo": "actor",
+          "objeto": "nina",
+          "pose": "cuclillas",
+          "tamano": 1.4,
+          "lugar": [
+            2.5,
+            -1.5
+          ],
+          "rumbo": 200
+        },
+        {
+          "id": "perro",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": [
+            -5,
+            -2
+          ],
+          "pose": "echado"
+        },
+        {
+          "id": "gallina",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": [
+            5,
+            -3
+          ]
+        },
+        {
+          "id": "arbol",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -8,
+            6
+          ]
+        }
+      ],
+      "protagonista": "patio",
+      "escena": {
+        "que_pasa": "el patio de una casa de barrio con los recipientes que juntan agua: en la época de lluvias se llenan y son criaderos; en el año seco quedan vacíos y con los huevos en la pared, salvo los toneles donde la familia guarda agua; la vecina tapa y cepilla el tonel",
+        "quien": "una vecina que cuida los recipientes y una niña que la ayuda a voltear botes",
+        "con_que": "llantas, toneles, pila de lavar, floreros, botes y cubetas, una tapa, un cepillo",
+        "se_mueve": "la lluvia que cae y llena los recipientes; el agua que se seca; la vecina que tapa y cepilla; la niña que voltea un bote",
+        "sostiene": [
+          {
+            "que": "pila y tonel con tapa",
+            "hecho": "visual-patio-h01"
+          },
+          {
+            "que": "llantas, botes y latas que juntan agua de lluvia",
+            "hecho": "visual-patio-h03"
+          },
+          {
+            "que": "pilas, toneles, llantas y floreros como criaderos",
+            "hecho": "ciclo-h08"
+          },
+          {
+            "que": "el agua que la gente guarda en sequía",
+            "hecho": "lluvia-h11"
+          },
+          {
+            "que": "sol de día: el zancudo es diurno",
+            "hecho": "visual-patio-h05"
+          },
+          {
+            "que": "la vecina junto al tonel",
+            "hecho": "visual-patio-h02"
+          },
+          {
+            "que": "una niña que ayuda en la casa",
+            "hecho": "visual-patio-h06"
+          },
+          {
+            "que": "toneles en sombra bajo la galera",
+            "hecho": "ciclo-h09"
+          },
+          {
+            "que": "forma y material de la pila, colores de toneles, llantas y floreros",
+            "generico": true
+          }
+        ]
+      },
+      "notas": "Barrio genérico de cualquier pueblo o colonia; nombres genéricos (patio, pila, tonel). Hora dia: el sol duro cuenta el año seco.",
+      "hora_razon": "el zancudo es diurno y la sequía se cuenta a pleno sol"
+    }
+  },
+  "tramos": [
+    {
+      "id": "tonel-1",
+      "mundo": "tonel",
+      "desde": 0.0,
+      "hasta": 38.4,
+      "camara": [
+        {
+          "mira": "criadero.hembra",
+          "azimut": 0,
+          "elevacion": 20,
+          "dist_m": 7,
+          "t": 0.0
+        },
+        {
+          "mira": "criadero.huevos",
+          "azimut": 0,
+          "elevacion": 18,
+          "dist_m": 6,
+          "t": 3.5667
+        },
+        {
+          "mira": "criadero.vista",
+          "azimut": 0,
+          "elevacion": 22,
+          "dist_m": 8,
+          "t": 8.9
+        },
+        {
+          "mira": "criadero.hembra",
+          "azimut": -15,
+          "elevacion": 20,
+          "dist_m": 6.5,
+          "t": 12.4
+        },
+        {
+          "mira": "criadero.nivel",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 6,
+          "t": 16.2333
+        },
+        {
+          "mira": "criadero.huevos",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 6,
+          "t": 17.0333
+        },
+        {
+          "mira": "criadero.larvas",
+          "azimut": 0,
+          "elevacion": 20,
+          "dist_m": 6.5,
+          "t": 27.8333
+        },
+        {
+          "mira": "criadero.pupa",
+          "azimut": 0,
+          "elevacion": 18,
+          "dist_m": 6,
+          "t": 33.2333
+        },
+        {
+          "mira": "criadero.zancudo",
+          "azimut": 0,
+          "elevacion": 24,
+          "dist_m": 6.5,
+          "t": 37.6
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "poner",
+          "de": 0.3,
+          "a": 0.85,
+          "sfx": "roce"
+        },
+        {
+          "t": 0.0,
+          "dur": 3.5,
+          "tipo": "resaltar",
+          "lugar": "criadero.huevos"
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "poner",
+          "de": 0.85,
+          "a": 1,
+          "t": 4.1333
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "secar",
+          "de": 0,
+          "a": 0.35,
+          "t": 15.0667
+        },
+        {
+          "dur": 1.5,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "secar",
+          "de": 0.35,
+          "a": 0,
+          "t": 23.2667
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "nivel",
+          "de": 0,
+          "a": 1,
+          "sfx": "crecida",
+          "t": 23.2667
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "eclosionar",
+          "de": 0,
+          "a": 1,
+          "t": 26.7667
+        },
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "pupar",
+          "de": 0,
+          "a": 1,
+          "t": 33.2333
+        },
+        {
+          "dur": 2.433,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "emerger",
+          "de": 0,
+          "a": 1,
+          "t": 35.9667
+        }
+      ]
+    },
+    {
+      "id": "patio-2",
+      "mundo": "patio",
+      "desde": 38.4,
+      "hasta": 75.0667,
+      "camara": [
+        {
+          "mira": "patio.patio",
+          "azimut": 0,
+          "elevacion": 30,
+          "dist_m": 22,
+          "t": 38.4
+        },
+        {
+          "mira": "patio.llanta",
+          "azimut": 15,
+          "elevacion": 30,
+          "dist_m": 16.2,
+          "t": 42.2
+        },
+        {
+          "mira": "patio.tonel",
+          "azimut": 15,
+          "elevacion": 16,
+          "dist_m": 14.4,
+          "t": 46.3
+        },
+        {
+          "mira": "patio.patio",
+          "azimut": 15,
+          "elevacion": 32,
+          "dist_m": 20,
+          "t": 48.3667
+        },
+        {
+          "mira": "patio.patio",
+          "azimut": 5,
+          "elevacion": 34,
+          "dist_m": 17,
+          "t": 55.3667
+        },
+        {
+          "mira": "patio.huevos-llanta",
+          "azimut": 0,
+          "elevacion": 32,
+          "dist_m": 6,
+          "t": 57.7
+        },
+        {
+          "mira": "patio.huevos-llanta",
+          "azimut": 20,
+          "elevacion": 28,
+          "dist_m": 6,
+          "t": 62.4333
+        },
+        {
+          "mira": [
+            0.6,
+            0.6
+          ],
+          "dist_m": 12,
+          "azimut": 0,
+          "elevacion": 16,
+          "mira_lev_m": 0.9,
+          "t": 64.4667
+        },
+        {
+          "mira": "patio.tonel",
+          "dist_m": 11.8,
+          "azimut": 0,
+          "elevacion": 20,
+          "t": 72.9
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "patio",
+          "nombre": "llover",
+          "de": 0,
+          "a": 1,
+          "sfx": "trueno",
+          "t": 40.3
+        },
+        {
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "patio.llanta",
+          "t": 42.2
+        },
+        {
+          "dur": 2,
+          "tipo": "resaltar",
+          "lugar": "patio.tonel",
+          "t": 45.7
+        },
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "patio",
+          "nombre": "secar",
+          "de": 0,
+          "a": 1,
+          "t": 50.3333
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "patio.huevos-llanta",
+          "t": 56.1
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "patio",
+          "nombre": "guardar",
+          "de": 0,
+          "a": 1,
+          "t": 66.2
+        },
+        {
+          "dur": 2,
+          "tipo": "fase",
+          "pieza": "patio",
+          "nombre": "tapar",
+          "de": 0,
+          "a": 1,
+          "t": 71.3667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "patio.patio",
+          "texto": "Un patio de barrio",
+          "sub": "Esquema",
+          "t": 38.8,
+          "hasta": 44.1667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "patio.huevos-llanta"
+          ],
+          "radio_m": 1,
+          "t": 58.8,
+          "hasta": 64.6333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "tonel-3",
+      "mundo": "tonel",
+      "desde": 75.0667,
+      "hasta": 80.6667,
+      "camara": [
+        {
+          "mira": "criadero.huevos",
+          "azimut": 0,
+          "elevacion": 18,
+          "dist_m": 6,
+          "t": 75.0667
+        },
+        {
+          "mira": "criadero.hembra",
+          "azimut": 0,
+          "elevacion": 20,
+          "dist_m": 7,
+          "t": 79.3
+        }
+      ],
+      "eventos": [
+        {
+          "t": 75.0667,
+          "dur": 3.5,
+          "tipo": "fase",
+          "pieza": "criadero",
+          "nombre": "cepillar",
+          "de": 0,
+          "a": 1
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

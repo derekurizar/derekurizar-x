@@ -264,6 +264,7 @@ Principios (los revisa V18 y el crítico en C12, puntaje `flujo`):
     viñetas «▸» con las cifras del video y una línea de fuentes («Fuentes: …», tomadas de las tarjetas). `shorts`:
     la primera línea es el **título de YouTube** (≤ 100 caracteres, con la cifra; se lee en buscadores), luego 1–2
     líneas de descripción y `#Shorts` con 1–2 hashtags más. Sus números también pasan por V2.
+    **Los hashtags van siempre al final** (V5h, usuario 2026-12-13): después del primer hashtag no va nada más (ni la frase de cierre, ni «Publicidad:», ni «La Parte 1 está fijada…»); la única excepción es el `#Shorts` del título de YouTube.
     **Los captions no adelantan el pago**: se leen mientras corre el video, así que abren la misma brecha que la
     promesa con la misma pregunta del tema («¿Qué año tuvo más hambre en el Corredor Seco?»; nunca «te lo digo al
     final» ni «mira hasta el final»: V5 lo rechaza), nunca la respuesta. Las viñetas de Facebook, que

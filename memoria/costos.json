@@ -12291,6 +12291,3763 @@
       "entrega": "videos3d/2026-12-11-migrante-san-marcos-ruta-norte",
       "minutos_pieza": 272.4,
       "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-oakland-mall",
+      "flujo": "video3d",
+      "run": "sesion-4159e7c0-oakland-mall",
+      "workflow": "sesion",
+      "fecha": "2026-12-11",
+      "inicio": "2026-12-11T22:07:41.862000+00:00",
+      "fin": "2026-12-12T03:30:34.705000+00:00",
+      "minutos": 17.9,
+      "minutos_activos": 17.9,
+      "agentes": 7,
+      "completados": 7,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 314,
+        "output": 150579,
+        "cache_read": 11477549,
+        "cache_create": 713428,
+        "total": 12341870
+      },
+      "herramientas": 195,
+      "pico_alto": 0,
+      "por_rol": {
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 3176565,
+          "salida": 24140,
+          "minutos": 9.4
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 5327756,
+          "salida": 79140,
+          "minutos": 10.6
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 3837549,
+          "salida": 47299,
+          "minutos": 7.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 1,
+          "tokens": 3176565,
+          "salida": 24140
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 9165305,
+          "salida": 126439
+        }
+      },
+      "minutos_producir": 15.6,
+      "entrega": "videos3d/2026-12-11-oakland-mall",
+      "minutos_pieza": 326.7,
+      "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-fuego-activo-agua-no",
+      "flujo": "video3d",
+      "run": "sesion-ee9b8fb0-fuego-activo-agua-no",
+      "workflow": "sesion",
+      "fecha": "2026-12-11",
+      "inicio": "2026-12-11T22:08:06.120000+00:00",
+      "fin": "2026-12-12T00:15:36.599000+00:00",
+      "minutos": 16.6,
+      "minutos_activos": 16.6,
+      "agentes": 12,
+      "completados": 12,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 584,
+        "output": 250686,
+        "cache_read": 19630517,
+        "cache_create": 1079836,
+        "total": 20961623
+      },
+      "herramientas": 307,
+      "pico_alto": 0,
+      "por_rol": {
+        "maqueta-constructor": {
+          "agentes": 6,
+          "tokens": 13539062,
+          "salida": 145034,
+          "minutos": 27.7
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 3019560,
+          "salida": 46486,
+          "minutos": 8.3
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 4403001,
+          "salida": 59166,
+          "minutos": 9.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 13539062,
+          "salida": 145034
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 7422561,
+          "salida": 105652
+        }
+      },
+      "minutos_producir": 7.2,
+      "entrega": "videos3d/2026-12-11-fuego-activo-agua-no",
+      "minutos_pieza": 171.7,
+      "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-fuego-activo-agua-no",
+      "flujo": "video3d",
+      "run": "wf_bc6118f2-f05",
+      "workflow": "video3d",
+      "fecha": "2026-12-11",
+      "inicio": "2026-12-11T22:15:16.688000+00:00",
+      "fin": "2026-12-12T01:23:20.508000+00:00",
+      "minutos": 188.1,
+      "minutos_activos": 132.8,
+      "agentes": 36,
+      "completados": 36,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1482,
+        "output": 785309,
+        "cache_read": 68707385,
+        "cache_create": 4022686,
+        "total": 73516862
+      },
+      "herramientas": 812,
+      "pico_alto": 6,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 17,
+          "tokens": 40192788,
+          "salida": 361975,
+          "minutos": 83.6
+        },
+        "historia-verificador": {
+          "agentes": 7,
+          "tokens": 4401896,
+          "salida": 60525,
+          "minutos": 8.2
+        },
+        "maqueta-constructor": {
+          "agentes": 8,
+          "tokens": 23361781,
+          "salida": 291270,
+          "minutos": 59.5
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 5560397,
+          "salida": 71539,
+          "minutos": 14.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 29,
+          "tokens": 69114966,
+          "salida": 724784
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 7,
+          "tokens": 4401896,
+          "salida": 60525
+        }
+      },
+      "minutos_producir": 7.2,
+      "entrega": "videos3d/2026-12-11-fuego-activo-agua-no",
+      "minutos_pieza": 171.7,
+      "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-oakland-mall",
+      "flujo": "video3d",
+      "run": "wf_b7e73b56-fa4",
+      "workflow": "video3d",
+      "fecha": "2026-12-11",
+      "inicio": "2026-12-11T22:16:23.456000+00:00",
+      "fin": "2026-12-12T03:21:00.143000+00:00",
+      "minutos": 304.6,
+      "minutos_activos": 227.5,
+      "agentes": 29,
+      "completados": 29,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1272,
+        "output": 753854,
+        "cache_read": 57810152,
+        "cache_create": 3784167,
+        "total": 62349445
+      },
+      "herramientas": 715,
+      "pico_alto": 6,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 10,
+          "tokens": 20048286,
+          "salida": 171486,
+          "minutos": 138.6
+        },
+        "historia-verificador": {
+          "agentes": 6,
+          "tokens": 6758290,
+          "salida": 80578,
+          "minutos": 11.8
+        },
+        "maqueta-constructor": {
+          "agentes": 9,
+          "tokens": 29013096,
+          "salida": 426911,
+          "minutos": 70.8
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 6529773,
+          "salida": 74879,
+          "minutos": 47.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 23,
+          "tokens": 55591155,
+          "salida": 673276
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 6758290,
+          "salida": 80578
+        }
+      },
+      "minutos_producir": 15.6,
+      "entrega": "videos3d/2026-12-11-oakland-mall",
+      "minutos_pieza": 326.7,
+      "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-tortugas-monterrico",
+      "flujo": "video3d",
+      "run": "sesion-d56941f7-tortugas-monterrico",
+      "workflow": "sesion",
+      "fecha": "2026-12-11",
+      "inicio": "2026-12-11T22:16:28.433000+00:00",
+      "fin": "2026-12-11T22:27:14.920000+00:00",
+      "minutos": 10.8,
+      "minutos_activos": 10.8,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 288,
+        "output": 138687,
+        "cache_read": 9921598,
+        "cache_create": 612816,
+        "total": 10673389
+      },
+      "herramientas": 173,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 6222552,
+          "salida": 81284,
+          "minutos": 12.9
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 4450837,
+          "salida": 57403,
+          "minutos": 11.1
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 10673389,
+          "salida": 138687
+        }
+      },
+      "minutos_producir": 11.5,
+      "entrega": "videos3d/2026-12-11-tortugas-monterrico",
+      "minutos_pieza": 287.6,
+      "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-tortugas-monterrico",
+      "flujo": "video3d",
+      "run": "wf_68a3d2e0-902",
+      "workflow": "video3d",
+      "fecha": "2026-12-11",
+      "inicio": "2026-12-11T22:27:31.666000+00:00",
+      "fin": "2026-12-12T00:44:14.913000+00:00",
+      "minutos": 136.7,
+      "minutos_activos": 90.9,
+      "agentes": 26,
+      "completados": 26,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1250,
+        "output": 595846,
+        "cache_read": 58862800,
+        "cache_create": 2828476,
+        "total": 62288372
+      },
+      "herramientas": 695,
+      "pico_alto": 5,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 10,
+          "tokens": 26332834,
+          "salida": 182108,
+          "minutos": 47.9
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 4508079,
+          "salida": 57800,
+          "minutos": 8.5
+        },
+        "maqueta-constructor": {
+          "agentes": 7,
+          "tokens": 24803871,
+          "salida": 274923,
+          "minutos": 50.3
+        },
+        "video-critico": {
+          "agentes": 5,
+          "tokens": 6643588,
+          "salida": 81015,
+          "minutos": 12.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 22,
+          "tokens": 57780293,
+          "salida": 538046
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 4508079,
+          "salida": 57800
+        }
+      },
+      "minutos_producir": 11.5,
+      "entrega": "videos3d/2026-12-11-tortugas-monterrico",
+      "minutos_pieza": 287.6,
+      "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-pueblos-con-san",
+      "flujo": "video3d",
+      "run": "sesion-f7926564-pueblos-con-san",
+      "workflow": "sesion",
+      "fecha": "2026-12-11",
+      "inicio": "2026-12-11T22:53:33.924000+00:00",
+      "fin": "2026-12-11T23:07:05.423000+00:00",
+      "minutos": 13.5,
+      "minutos_activos": 13.5,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 272,
+        "output": 130605,
+        "cache_read": 10501228,
+        "cache_create": 483271,
+        "total": 11115376
+      },
+      "herramientas": 155,
+      "pico_alto": 1,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 4644680,
+          "salida": 66659,
+          "minutos": 11.3
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 6470696,
+          "salida": 63946,
+          "minutos": 11.8
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 11115376,
+          "salida": 130605
+        }
+      },
+      "minutos_producir": 6.7,
+      "entrega": "videos3d/2026-12-11-pueblos-con-san",
+      "minutos_pieza": 134.9,
+      "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-pueblos-con-san",
+      "flujo": "video3d",
+      "run": "wf_09efc7fb-3b2",
+      "workflow": "video3d",
+      "fecha": "2026-12-11",
+      "inicio": "2026-12-11T23:07:10.107000+00:00",
+      "fin": "2026-12-12T00:33:11.870000+00:00",
+      "minutos": 86.0,
+      "minutos_activos": 73.7,
+      "agentes": 20,
+      "completados": 20,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 952,
+        "output": 495226,
+        "cache_read": 44575640,
+        "cache_create": 2340172,
+        "total": 47411990
+      },
+      "herramientas": 524,
+      "pico_alto": 5,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 8,
+          "tokens": 16964219,
+          "salida": 145654,
+          "minutos": 32.0
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 3746658,
+          "salida": 39437,
+          "minutos": 6.9
+        },
+        "maqueta-constructor": {
+          "agentes": 6,
+          "tokens": 24354422,
+          "salida": 278697,
+          "minutos": 46.6
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2346691,
+          "salida": 31438,
+          "minutos": 5.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 17,
+          "tokens": 43665332,
+          "salida": 455789
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 3746658,
+          "salida": 39437
+        }
+      },
+      "minutos_producir": 6.7,
+      "entrega": "videos3d/2026-12-11-pueblos-con-san",
+      "minutos_pieza": 134.9,
+      "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-pueblos-con-san",
+      "flujo": "video3d",
+      "run": "wf_f85ac404-d9a",
+      "workflow": "video3d",
+      "fecha": "2026-12-11",
+      "inicio": "2026-12-12T00:43:02.315000+00:00",
+      "fin": "2026-12-12T00:56:34.308000+00:00",
+      "minutos": 13.5,
+      "minutos_activos": 13.5,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 136,
+        "output": 29042,
+        "cache_read": 3500210,
+        "cache_create": 390415,
+        "total": 3919803
+      },
+      "herramientas": 71,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 3,
+          "tokens": 2242921,
+          "salida": 12900,
+          "minutos": 9.7
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 822839,
+          "salida": 8211,
+          "minutos": 2.3
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 854043,
+          "salida": 7931,
+          "minutos": 1.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 3919803,
+          "salida": 29042
+        }
+      },
+      "minutos_producir": 6.7,
+      "entrega": "videos3d/2026-12-11-pueblos-con-san",
+      "minutos_pieza": 134.9,
+      "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-tortugas-monterrico",
+      "flujo": "video3d",
+      "run": "wf_553a162a-88d",
+      "workflow": "video3d",
+      "fecha": "2026-12-11",
+      "inicio": "2026-12-12T01:12:30.149000+00:00",
+      "fin": "2026-12-12T02:54:09.646000+00:00",
+      "minutos": 101.7,
+      "minutos_activos": 55.4,
+      "agentes": 14,
+      "completados": 14,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 684,
+        "output": 226752,
+        "cache_read": 32025339,
+        "cache_create": 1485320,
+        "total": 33738095
+      },
+      "herramientas": 396,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 8,
+          "tokens": 14713839,
+          "salida": 83155,
+          "minutos": 29.3
+        },
+        "maqueta-constructor": {
+          "agentes": 3,
+          "tokens": 17405608,
+          "salida": 114129,
+          "minutos": 24.8
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1618648,
+          "salida": 29468,
+          "minutos": 4.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 14,
+          "tokens": 33738095,
+          "salida": 226752
+        }
+      },
+      "minutos_producir": 11.5,
+      "entrega": "videos3d/2026-12-11-tortugas-monterrico",
+      "minutos_pieza": 287.6,
+      "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-tortugas-monterrico",
+      "flujo": "video3d",
+      "run": "sesion-f7926564-tortugas-monterrico",
+      "workflow": "sesion",
+      "fecha": "2026-12-11",
+      "inicio": "2026-12-12T01:18:57.317000+00:00",
+      "fin": "2026-12-12T02:40:45.104000+00:00",
+      "minutos": 33.5,
+      "minutos_activos": 33.5,
+      "agentes": 2,
+      "completados": 2,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 412,
+        "output": 175535,
+        "cache_read": 36366289,
+        "cache_create": 785478,
+        "total": 37327714
+      },
+      "herramientas": 226,
+      "pico_alto": 1,
+      "por_rol": {
+        "maqueta-constructor": {
+          "agentes": 2,
+          "tokens": 37327714,
+          "salida": 175535,
+          "minutos": 86.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 37327714,
+          "salida": 175535
+        }
+      },
+      "minutos_producir": 11.5,
+      "entrega": "videos3d/2026-12-11-tortugas-monterrico",
+      "minutos_pieza": 287.6,
+      "registrado": "2026-12-11"
+    },
+    {
+      "pieza": "video3d-santiaguito-pasta-de-dientes",
+      "flujo": "video3d",
+      "run": "sesion-056c1a87-santiaguito-pasta-de-dientes",
+      "workflow": "sesion",
+      "fecha": "2026-12-12",
+      "inicio": "2026-12-12T17:11:52.698000+00:00",
+      "fin": "2026-12-12T18:52:04.511000+00:00",
+      "minutos": 19.9,
+      "minutos_activos": 19.9,
+      "agentes": 7,
+      "completados": 7,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 386,
+        "output": 204207,
+        "cache_read": 15357952,
+        "cache_create": 768406,
+        "total": 16330951
+      },
+      "herramientas": 220,
+      "pico_alto": 1,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 5039574,
+          "salida": 75387,
+          "minutos": 11.1
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 5576546,
+          "salida": 64297,
+          "minutos": 12.5
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 5714831,
+          "salida": 64523,
+          "minutos": 11.1
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 10616120,
+          "salida": 139684
+        },
+        "claude-opus-5-5": {
+          "agentes": 1,
+          "tokens": 5714831,
+          "salida": 64523
+        }
+      },
+      "minutos_producir": 7.3,
+      "entrega": "videos3d/2026-12-12-santiaguito-pasta-de-dientes",
+      "minutos_pieza": 119.1,
+      "registrado": "2026-12-12"
+    },
+    {
+      "pieza": "video3d-flujo-piroclastico",
+      "flujo": "video3d",
+      "run": "sesion-1a363d9e-flujo-piroclastico",
+      "workflow": "sesion",
+      "fecha": "2026-12-12",
+      "inicio": "2026-12-12T17:12:23.282000+00:00",
+      "fin": "2026-12-13T03:21:17.786000+00:00",
+      "minutos": 22.0,
+      "minutos_activos": 22.0,
+      "agentes": 7,
+      "completados": 7,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 406,
+        "output": 197188,
+        "cache_read": 17673254,
+        "cache_create": 772249,
+        "total": 18643097
+      },
+      "herramientas": 228,
+      "pico_alto": 1,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 5379695,
+          "salida": 80201,
+          "minutos": 11.6
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 4342841,
+          "salida": 56655,
+          "minutos": 8.8
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 8920561,
+          "salida": 60332,
+          "minutos": 14.1
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 9722536,
+          "salida": 136856
+        },
+        "claude-opus-5-5": {
+          "agentes": 1,
+          "tokens": 8920561,
+          "salida": 60332
+        }
+      },
+      "minutos_producir": 7.8,
+      "entrega": "videos3d/2026-12-12-flujo-piroclastico",
+      "minutos_pieza": 149.7,
+      "registrado": "2026-12-12"
+    },
+    {
+      "pieza": "video3d-dengue-sin-lluvia",
+      "flujo": "video3d",
+      "run": "sesion-2fbdb18f-dengue-sin-lluvia",
+      "workflow": "sesion",
+      "fecha": "2026-12-12",
+      "inicio": "2026-12-12T17:13:14.815000+00:00",
+      "fin": "2026-12-12T17:20:05.025000+00:00",
+      "minutos": 6.8,
+      "minutos_activos": 6.8,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 218,
+        "output": 97843,
+        "cache_read": 6543481,
+        "cache_create": 496451,
+        "total": 7137993
+      },
+      "herramientas": 135,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 3660150,
+          "salida": 46639,
+          "minutos": 7.6
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 3477843,
+          "salida": 51204,
+          "minutos": 8.6
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 7137993,
+          "salida": 97843
+        }
+      },
+      "minutos_producir": 8.4,
+      "entrega": "videos3d/2026-12-12-dengue-sin-lluvia",
+      "minutos_pieza": 60.5,
+      "registrado": "2026-12-12"
+    },
+    {
+      "pieza": "video3d-dengue-sin-lluvia",
+      "flujo": "video3d",
+      "run": "wf_b6e40596-c5e",
+      "workflow": "video3d",
+      "fecha": "2026-12-12",
+      "inicio": "2026-12-12T17:20:18.088000+00:00",
+      "fin": "2026-12-12T18:02:10.627000+00:00",
+      "minutos": 41.9,
+      "minutos_activos": 40.2,
+      "agentes": 16,
+      "completados": 16,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 484,
+        "output": 294833,
+        "cache_read": 17337313,
+        "cache_create": 1472755,
+        "total": 19105385
+      },
+      "herramientas": 276,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 8,
+          "tokens": 8961873,
+          "salida": 92860,
+          "minutos": 20.3
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2629123,
+          "salida": 30272,
+          "minutos": 4.5
+        },
+        "maqueta-constructor": {
+          "agentes": 3,
+          "tokens": 5628616,
+          "salida": 138636,
+          "minutos": 22.5
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1885773,
+          "salida": 33065,
+          "minutos": 5.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 14,
+          "tokens": 16476262,
+          "salida": 264561
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 2629123,
+          "salida": 30272
+        }
+      },
+      "minutos_producir": 8.4,
+      "entrega": "videos3d/2026-12-12-dengue-sin-lluvia",
+      "minutos_pieza": 60.5,
+      "registrado": "2026-12-12"
+    },
+    {
+      "pieza": "video3d-flujo-piroclastico",
+      "flujo": "video3d",
+      "run": "wf_54f219d0-218",
+      "workflow": "video3d",
+      "fecha": "2026-12-12",
+      "inicio": "2026-12-12T17:20:24.218000+00:00",
+      "fin": "2026-12-13T03:27:11.557000+00:00",
+      "minutos": 606.8,
+      "minutos_activos": 111.4,
+      "agentes": 27,
+      "completados": 27,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1420,
+        "output": 633096,
+        "cache_read": 68530409,
+        "cache_create": 3090610,
+        "total": 72255535
+      },
+      "herramientas": 773,
+      "pico_alto": 6,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 10,
+          "tokens": 33061653,
+          "salida": 198339,
+          "minutos": 53.2
+        },
+        "historia-verificador": {
+          "agentes": 5,
+          "tokens": 8269818,
+          "salida": 100858,
+          "minutos": 14.8
+        },
+        "maqueta-constructor": {
+          "agentes": 7,
+          "tokens": 19966557,
+          "salida": 238172,
+          "minutos": 41.2
+        },
+        "video-critico": {
+          "agentes": 5,
+          "tokens": 10957507,
+          "salida": 95727,
+          "minutos": 23.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 22,
+          "tokens": 63985717,
+          "salida": 532238
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 5,
+          "tokens": 8269818,
+          "salida": 100858
+        }
+      },
+      "minutos_producir": 7.8,
+      "entrega": "videos3d/2026-12-12-flujo-piroclastico",
+      "minutos_pieza": 149.7,
+      "registrado": "2026-12-12"
+    },
+    {
+      "pieza": "video3d-santiaguito-pasta-de-dientes",
+      "flujo": "video3d",
+      "run": "wf_e5835cd1-800",
+      "workflow": "video3d",
+      "fecha": "2026-12-12",
+      "inicio": "2026-12-12T17:20:53.777000+00:00",
+      "fin": "2026-12-13T03:04:03.768000+00:00",
+      "minutos": 583.2,
+      "minutos_activos": 81.2,
+      "agentes": 22,
+      "completados": 22,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 956,
+        "output": 512043,
+        "cache_read": 42232480,
+        "cache_create": 2403822,
+        "total": 45149301
+      },
+      "herramientas": 527,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 9,
+          "tokens": 17975481,
+          "salida": 162512,
+          "minutos": 38.0
+        },
+        "historia-verificador": {
+          "agentes": 5,
+          "tokens": 6340469,
+          "salida": 74920,
+          "minutos": 11.9
+        },
+        "maqueta-constructor": {
+          "agentes": 4,
+          "tokens": 13688646,
+          "salida": 200969,
+          "minutos": 33.3
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 7144705,
+          "salida": 73642,
+          "minutos": 16.2
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 17,
+          "tokens": 38808832,
+          "salida": 437123
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 5,
+          "tokens": 6340469,
+          "salida": 74920
+        }
+      },
+      "minutos_producir": 7.3,
+      "entrega": "videos3d/2026-12-12-santiaguito-pasta-de-dientes",
+      "minutos_pieza": 119.1,
+      "registrado": "2026-12-12"
+    },
+    {
+      "pieza": "video3d-analfabetismo-por-departamento",
+      "flujo": "video3d",
+      "run": "sesion-8dc9725c-analfabetismo-por-departamento",
+      "workflow": "sesion",
+      "fecha": "2026-12-13",
+      "inicio": "2026-12-13T17:59:30.304000+00:00",
+      "fin": "2026-12-13T18:08:34.437000+00:00",
+      "minutos": 8.8,
+      "minutos_activos": 8.8,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 148,
+        "output": 67941,
+        "cache_read": 4792988,
+        "cache_create": 332667,
+        "total": 5193744
+      },
+      "herramientas": 87,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 2601460,
+          "salida": 38926,
+          "minutos": 5.9
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2592284,
+          "salida": 29015,
+          "minutos": 4.7
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 5193744,
+          "salida": 67941
+        }
+      },
+      "minutos_producir": 3.2,
+      "entrega": "videos3d/2026-12-13-analfabetismo-por-departamento",
+      "minutos_pieza": 58.1,
+      "registrado": "2026-12-13"
+    },
+    {
+      "pieza": "video3d-informalidad-pueblo-100",
+      "flujo": "video3d",
+      "run": "sesion-eeb0f641-informalidad-pueblo-100",
+      "workflow": "sesion",
+      "fecha": "2026-12-13",
+      "inicio": "2026-12-13T18:02:44.680000+00:00",
+      "fin": "2026-12-13T18:08:08.898000+00:00",
+      "minutos": 5.3,
+      "minutos_activos": 5.3,
+      "agentes": 2,
+      "completados": 2,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 78,
+        "output": 34565,
+        "cache_read": 2495559,
+        "cache_create": 169070,
+        "total": 2699272
+      },
+      "herramientas": 44,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 1,
+          "tokens": 1101531,
+          "salida": 16356,
+          "minutos": 2.5
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 1597741,
+          "salida": 18209,
+          "minutos": 2.7
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 2699272,
+          "salida": 34565
+        }
+      },
+      "minutos_producir": 5.4,
+      "entrega": "videos3d/2026-12-13-informalidad-pueblo-100",
+      "minutos_pieza": 139.2,
+      "registrado": "2026-12-14"
+    },
+    {
+      "pieza": "video3d-informalidad-pueblo-100",
+      "flujo": "video3d",
+      "run": "wf_2ba0691a-df7",
+      "workflow": "video3d",
+      "fecha": "2026-12-13",
+      "inicio": "2026-12-13T18:08:27.588000+00:00",
+      "fin": "2026-12-13T19:15:52.791000+00:00",
+      "minutos": 67.4,
+      "minutos_activos": 46.8,
+      "agentes": 18,
+      "completados": 18,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 678,
+        "output": 223217,
+        "cache_read": 26595576,
+        "cache_create": 1619811,
+        "total": 28439282
+      },
+      "herramientas": 373,
+      "pico_alto": 1,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 10,
+          "tokens": 19736201,
+          "salida": 140032,
+          "minutos": 32.8
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 1125990,
+          "salida": 13057,
+          "minutos": 2.1
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 3840154,
+          "salida": 45149,
+          "minutos": 7.2
+        },
+        "maqueta-constructor": {
+          "agentes": 2,
+          "tokens": 3736937,
+          "salida": 24979,
+          "minutos": 5.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 16,
+          "tokens": 27313292,
+          "salida": 210160
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 1125990,
+          "salida": 13057
+        }
+      },
+      "minutos_producir": 5.4,
+      "entrega": "videos3d/2026-12-13-informalidad-pueblo-100",
+      "minutos_pieza": 139.2,
+      "registrado": "2026-12-14"
+    },
+    {
+      "pieza": "video3d-analfabetismo-por-departamento",
+      "flujo": "video3d",
+      "run": "wf_7e8446cf-12b",
+      "workflow": "video3d",
+      "fecha": "2026-12-13",
+      "inicio": "2026-12-13T18:08:40.923000+00:00",
+      "fin": "2026-12-13T18:52:02.090000+00:00",
+      "minutos": 43.4,
+      "minutos_activos": 28.3,
+      "agentes": 13,
+      "completados": 13,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 378,
+        "output": 137480,
+        "cache_read": 13491225,
+        "cache_create": 1061578,
+        "total": 14690661
+      },
+      "herramientas": 216,
+      "pico_alto": 1,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 10,
+          "tokens": 12175598,
+          "salida": 109312,
+          "minutos": 22.8
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1421254,
+          "salida": 20741,
+          "minutos": 3.4
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 1093809,
+          "salida": 7427,
+          "minutos": 2.2
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 13,
+          "tokens": 14690661,
+          "salida": 137480
+        }
+      },
+      "minutos_producir": 3.2,
+      "entrega": "videos3d/2026-12-13-analfabetismo-por-departamento",
+      "minutos_pieza": 58.1,
+      "registrado": "2026-12-13"
+    },
+    {
+      "pieza": "video3d-luces-campero-campo-de-marte",
+      "flujo": "video3d",
+      "run": "sesion-6d0f8026-luces-campero-campo-de-marte",
+      "workflow": "sesion",
+      "fecha": "2026-12-14",
+      "inicio": "2026-12-14T15:19:54.352000+00:00",
+      "fin": "2026-12-14T18:13:11.519000+00:00",
+      "minutos": 49.8,
+      "minutos_activos": 49.8,
+      "agentes": 8,
+      "completados": 8,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 422,
+        "output": 210444,
+        "cache_read": 16879919,
+        "cache_create": 963060,
+        "total": 18053845
+      },
+      "herramientas": 238,
+      "pico_alto": 1,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 2932514,
+          "salida": 39652,
+          "minutos": 6.8
+        },
+        "maqueta-constructor": {
+          "agentes": 2,
+          "tokens": 7041783,
+          "salida": 75095,
+          "minutos": 42.8
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 8079548,
+          "salida": 95697,
+          "minutos": 12.9
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 11012062,
+          "salida": 135349
+        },
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 7041783,
+          "salida": 75095
+        }
+      },
+      "minutos_producir": 13.1,
+      "entrega": "videos3d/2026-12-14-luces-campero-campo-de-marte",
+      "minutos_pieza": 334.7,
+      "registrado": "2026-12-14"
+    },
+    {
+      "pieza": "video3d-luces-campero-campo-de-marte",
+      "flujo": "video3d",
+      "run": "wf_45048f5d-744",
+      "workflow": "video3d",
+      "fecha": "2026-12-14",
+      "inicio": "2026-12-14T15:27:28.215000+00:00",
+      "fin": "2026-12-14T19:27:55.335000+00:00",
+      "minutos": 240.5,
+      "minutos_activos": 224.6,
+      "agentes": 24,
+      "completados": 24,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1104,
+        "output": 528270,
+        "cache_read": 50434909,
+        "cache_create": 2808876,
+        "total": 53773159
+      },
+      "herramientas": 610,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 11,
+          "tokens": 29738958,
+          "salida": 194309,
+          "minutos": 174.8
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 2743013,
+          "salida": 40594,
+          "minutos": 5.5
+        },
+        "maqueta-constructor": {
+          "agentes": 7,
+          "tokens": 17322613,
+          "salida": 244998,
+          "minutos": 40.9
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 3968575,
+          "salida": 48369,
+          "minutos": 20.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 21,
+          "tokens": 51030146,
+          "salida": 487676
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 2743013,
+          "salida": 40594
+        }
+      },
+      "minutos_producir": 13.1,
+      "entrega": "videos3d/2026-12-14-luces-campero-campo-de-marte",
+      "minutos_pieza": 334.7,
+      "registrado": "2026-12-14"
+    },
+    {
+      "pieza": "video3d-luces-campero-campo-de-marte",
+      "flujo": "video3d",
+      "run": "wf_da40b1d9-237",
+      "workflow": "video3d",
+      "fecha": "2026-12-14",
+      "inicio": "2026-12-14T19:49:25.331000+00:00",
+      "fin": "2026-12-14T20:47:42.892000+00:00",
+      "minutos": 58.3,
+      "minutos_activos": 58.3,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 130,
+        "output": 30752,
+        "cache_read": 4200548,
+        "cache_create": 307157,
+        "total": 4538587
+      },
+      "herramientas": 72,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 2,
+          "tokens": 2942491,
+          "salida": 15062,
+          "minutos": 48.4
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1596096,
+          "salida": 15690,
+          "minutos": 9.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 4,
+          "tokens": 4538587,
+          "salida": 30752
+        }
+      },
+      "minutos_producir": 13.1,
+      "entrega": "videos3d/2026-12-14-luces-campero-campo-de-marte",
+      "minutos_pieza": 334.7,
+      "registrado": "2026-12-14"
+    },
+    {
+      "pieza": "express-estado-de-sitio-escuintla-san-marcos",
+      "flujo": "express_historia",
+      "run": "wf_3c43e9c4-75e",
+      "workflow": "express_historia",
+      "fecha": "2026-12-14",
+      "inicio": "2026-12-15T00:26:32.274000+00:00",
+      "fin": "2026-12-15T00:31:16.790000+00:00",
+      "minutos": 4.7,
+      "minutos_activos": 4.7,
+      "agentes": 8,
+      "completados": 8,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 140,
+        "output": 49990,
+        "cache_read": 2875606,
+        "cache_create": 429241,
+        "total": 3354977
+      },
+      "herramientas": 78,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 862944,
+          "salida": 14109,
+          "minutos": 2.2
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 799350,
+          "salida": 10454,
+          "minutos": 1.2
+        },
+        "historia-guionista": {
+          "agentes": 4,
+          "tokens": 1353508,
+          "salida": 17602,
+          "minutos": 2.7
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 339175,
+          "salida": 7825,
+          "minutos": 1.1
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 1662294,
+          "salida": 24563
+        },
+        "claude-opus-5-5": {
+          "agentes": 5,
+          "tokens": 1692683,
+          "salida": 25427
+        }
+      },
+      "minutos_producir": 7.4,
+      "entrega": "express-historia/2026-12-14-estado-de-sitio-escuintla-san-marcos",
+      "minutos_pieza": 47.2,
+      "registrado": "2026-12-14"
+    },
+    {
+      "pieza": "express-estado-de-sitio-escuintla-san-marcos",
+      "flujo": "express_historia",
+      "run": "wf_bddce0c8-15b",
+      "workflow": "plano",
+      "fecha": "2026-12-14",
+      "inicio": "2026-12-15T01:02:36.785000+00:00",
+      "fin": "2026-12-15T01:05:13.741000+00:00",
+      "minutos": 2.6,
+      "minutos_activos": 2.6,
+      "agentes": 2,
+      "completados": 2,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 40,
+        "output": 17603,
+        "cache_read": 1656045,
+        "cache_create": 163004,
+        "total": 1836692
+      },
+      "herramientas": 24,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 1,
+          "tokens": 1735267,
+          "salida": 14667,
+          "minutos": 2.3
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 101425,
+          "salida": 2936,
+          "minutos": 0.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 1,
+          "tokens": 1735267,
+          "salida": 14667
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 101425,
+          "salida": 2936
+        }
+      },
+      "minutos_producir": 7.4,
+      "entrega": "express-historia/2026-12-14-estado-de-sitio-escuintla-san-marcos",
+      "minutos_pieza": 47.2,
+      "registrado": "2026-12-14"
+    },
+    {
+      "pieza": "video3d-acatenango-cabanas-conred",
+      "flujo": "video3d",
+      "run": "wf_6496311d-b20",
+      "workflow": "express",
+      "fecha": "2026-12-14",
+      "inicio": "2026-12-15T03:38:56.059000+00:00",
+      "fin": "2026-12-15T03:40:52.901000+00:00",
+      "minutos": 1.9,
+      "minutos_activos": 1.9,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 54,
+        "output": 17862,
+        "cache_read": 1187623,
+        "cache_create": 176945,
+        "total": 1382484
+      },
+      "herramientas": 33,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 874320,
+          "salida": 11024,
+          "minutos": 1.9
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 508164,
+          "salida": 6838,
+          "minutos": 0.7
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 1382484,
+          "salida": 17862
+        }
+      },
+      "minutos_producir": 6.5,
+      "entrega": "videos3d/2026-12-14-acatenango-cabanas-conred",
+      "minutos_pieza": 155.4,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "video3d-acatenango-cabanas-conred",
+      "flujo": "video3d",
+      "run": "wf_3c05826c-eef",
+      "workflow": "video3d",
+      "fecha": "2026-12-14",
+      "inicio": "2026-12-15T03:41:09.796000+00:00",
+      "fin": "2026-12-15T05:44:27+00:00",
+      "minutos": 123.3,
+      "minutos_activos": 86.9,
+      "agentes": 26,
+      "completados": 26,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1102,
+        "output": 483476,
+        "cache_read": 48174118,
+        "cache_create": 2747382,
+        "total": 51406078
+      },
+      "herramientas": 624,
+      "pico_alto": 4,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 13,
+          "tokens": 27978858,
+          "salida": 183545,
+          "minutos": 49.0
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2261786,
+          "salida": 21100,
+          "minutos": 3.5
+        },
+        "maqueta-constructor": {
+          "agentes": 7,
+          "tokens": 18014123,
+          "salida": 239705,
+          "minutos": 41.0
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 3151311,
+          "salida": 39126,
+          "minutos": 6.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 24,
+          "tokens": 49144292,
+          "salida": 462376
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 2261786,
+          "salida": 21100
+        }
+      },
+      "minutos_producir": 6.5,
+      "entrega": "videos3d/2026-12-14-acatenango-cabanas-conred",
+      "minutos_pieza": 155.4,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "video3d-acatenango-cabanas-conred",
+      "flujo": "video3d",
+      "run": "wf_0abadf15-5d6",
+      "workflow": "video3d",
+      "fecha": "2026-12-14",
+      "inicio": "2026-12-15T05:45:22.215000+00:00",
+      "fin": "2026-12-15T06:07:57.240000+00:00",
+      "minutos": 22.6,
+      "minutos_activos": 22.6,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 226,
+        "output": 60019,
+        "cache_read": 8941483,
+        "cache_create": 557855,
+        "total": 9559583
+      },
+      "herramientas": 133,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 3,
+          "tokens": 6440063,
+          "salida": 27186,
+          "minutos": 16.7
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 2347397,
+          "salida": 23557,
+          "minutos": 4.4
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 772123,
+          "salida": 9276,
+          "minutos": 1.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 9559583,
+          "salida": 60019
+        }
+      },
+      "minutos_producir": 6.5,
+      "entrega": "videos3d/2026-12-14-acatenango-cabanas-conred",
+      "minutos_pieza": 155.4,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "2026-12-15-ricardo-falla-el-jesuita-que-narro-el-conflicto-armado-y-gan",
+      "flujo": "historia",
+      "run": "wf_d29f24fa-ba6",
+      "workflow": "historia",
+      "fecha": "2026-12-15",
+      "inicio": "2026-12-15T17:38:42.203000+00:00",
+      "fin": "2026-12-15T18:13:47.713000+00:00",
+      "minutos": 35.1,
+      "minutos_activos": 34.3,
+      "agentes": 19,
+      "completados": 19,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 442,
+        "output": 296785,
+        "cache_read": 14499134,
+        "cache_create": 1461542,
+        "total": 16257903
+      },
+      "herramientas": 269,
+      "pico_alto": 1,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 2,
+          "tokens": 658417,
+          "salida": 12932,
+          "minutos": 2.1
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 5209483,
+          "salida": 70252,
+          "minutos": 11.0
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 2609428,
+          "salida": 30514,
+          "minutos": 4.3
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 692674,
+          "salida": 14711,
+          "minutos": 2.2
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2756414,
+          "salida": 83999,
+          "minutos": 12.0
+        },
+        "historia-guionista": {
+          "agentes": 4,
+          "tokens": 3993732,
+          "salida": 70856,
+          "minutos": 10.5
+        },
+        "historia-oyente": {
+          "agentes": 3,
+          "tokens": 337755,
+          "salida": 13521,
+          "minutos": 1.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 10,
+          "tokens": 8101237,
+          "salida": 182498
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 9,
+          "tokens": 8156666,
+          "salida": 114287
+        }
+      },
+      "minutos_producir": 10.6,
+      "entrega": "historias/2026-12-15-ricardo-falla-el-jesuita-que-narro-el-conflicto-armado-y-gan",
+      "minutos_pieza": 66.3,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "2026-12-15-ricardo-falla-el-jesuita-que-narro-el-conflicto-armado-y-gan",
+      "flujo": "historia",
+      "run": "wf_322d9217-066",
+      "workflow": "plano",
+      "fecha": "2026-12-15",
+      "inicio": "2026-12-15T18:17:38.277000+00:00",
+      "fin": "2026-12-15T18:26:15.175000+00:00",
+      "minutos": 8.6,
+      "minutos_activos": 8.6,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 86,
+        "output": 57554,
+        "cache_read": 4084628,
+        "cache_create": 305269,
+        "total": 4447537
+      },
+      "herramientas": 47,
+      "pico_alto": 1,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 4330247,
+          "salida": 52037,
+          "minutos": 8.1
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 117290,
+          "salida": 5517,
+          "minutos": 0.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 4330247,
+          "salida": 52037
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 117290,
+          "salida": 5517
+        }
+      },
+      "minutos_producir": 10.6,
+      "entrega": "historias/2026-12-15-ricardo-falla-el-jesuita-que-narro-el-conflicto-armado-y-gan",
+      "minutos_pieza": 66.3,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "2026-12-15-ricardo-falla-el-jesuita-que-narro-el-conflicto-armado-y-gan",
+      "flujo": "historia",
+      "run": "wf_2814c9e0-eaf",
+      "workflow": "plano",
+      "fecha": "2026-12-15",
+      "inicio": "2026-12-15T18:27:07.043000+00:00",
+      "fin": "2026-12-15T18:34:12.578000+00:00",
+      "minutos": 7.1,
+      "minutos_activos": 7.1,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 128,
+        "output": 42979,
+        "cache_read": 3917946,
+        "cache_create": 297167,
+        "total": 4258220
+      },
+      "herramientas": 68,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 3468625,
+          "salida": 23799,
+          "minutos": 4.2
+        },
+        "mesa-constructor": {
+          "agentes": 1,
+          "tokens": 675198,
+          "salida": 15312,
+          "minutos": 2.4
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 114397,
+          "salida": 3868,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 3,
+          "tokens": 4143823,
+          "salida": 39111
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 114397,
+          "salida": 3868
+        }
+      },
+      "minutos_producir": 10.6,
+      "entrega": "historias/2026-12-15-ricardo-falla-el-jesuita-que-narro-el-conflicto-armado-y-gan",
+      "minutos_pieza": 66.3,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "video3d-electricidad-por-departamento",
+      "flujo": "video3d",
+      "run": "sesion-18d29c4c-electricidad-por-departamento",
+      "workflow": "sesion",
+      "fecha": "2026-12-15",
+      "inicio": "2026-12-16T03:36:57.431000+00:00",
+      "fin": "2026-12-16T03:47:29.326000+00:00",
+      "minutos": 10.5,
+      "minutos_activos": 10.5,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 252,
+        "output": 91665,
+        "cache_read": 9655188,
+        "cache_create": 423968,
+        "total": 10171073
+      },
+      "herramientas": 144,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2811785,
+          "salida": 32951,
+          "minutos": 4.7
+        },
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 7359288,
+          "salida": 58714,
+          "minutos": 13.7
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 10171073,
+          "salida": 91665
+        }
+      },
+      "minutos_producir": 11.0,
+      "entrega": "videos3d/2026-12-15-electricidad-por-departamento",
+      "minutos_pieza": 135.7,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "video3d-cobertura-secundaria-por-departamento",
+      "flujo": "video3d",
+      "run": "sesion-53410506-cobertura-secundaria-por-departamento",
+      "workflow": "sesion",
+      "fecha": "2026-12-15",
+      "inicio": "2026-12-16T03:38:17.029000+00:00",
+      "fin": "2026-12-16T03:51:01.185000+00:00",
+      "minutos": 12.3,
+      "minutos_activos": 12.3,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 236,
+        "output": 85165,
+        "cache_read": 8032635,
+        "cache_create": 373950,
+        "total": 8491986
+      },
+      "herramientas": 136,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 4686118,
+          "salida": 43114,
+          "minutos": 14.1
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 3805868,
+          "salida": 42051,
+          "minutos": 6.1
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 8491986,
+          "salida": 85165
+        }
+      },
+      "minutos_producir": 4.3,
+      "entrega": "videos3d/2026-12-15-cobertura-secundaria-por-departamento",
+      "minutos_pieza": 89.2,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "video3d-uaxactun-grupo-e",
+      "flujo": "video3d",
+      "run": "sesion-e6e6273c-uaxactun-grupo-e",
+      "workflow": "sesion",
+      "fecha": "2026-12-15",
+      "inicio": "2026-12-16T03:40:35.673000+00:00",
+      "fin": "2026-12-16T03:54:45.059000+00:00",
+      "minutos": 14.2,
+      "minutos_activos": 14.2,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 342,
+        "output": 200121,
+        "cache_read": 14227448,
+        "cache_create": 706102,
+        "total": 15134013
+      },
+      "herramientas": 208,
+      "pico_alto": 1,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 5030837,
+          "salida": 67714,
+          "minutos": 10.6
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 10103176,
+          "salida": 132407,
+          "minutos": 19.3
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 15134013,
+          "salida": 200121
+        }
+      },
+      "minutos_producir": 5.0,
+      "entrega": "videos3d/2026-12-15-uaxactun-grupo-e",
+      "minutos_pieza": 124.3,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "video3d-electricidad-por-departamento",
+      "flujo": "video3d",
+      "run": "wf_ca0076dd-1d4",
+      "workflow": "video3d",
+      "fecha": "2026-12-15",
+      "inicio": "2026-12-16T03:47:37.710000+00:00",
+      "fin": "2026-12-16T04:54:52.527000+00:00",
+      "minutos": 67.2,
+      "minutos_activos": 59.8,
+      "agentes": 15,
+      "completados": 15,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 570,
+        "output": 282552,
+        "cache_read": 24831233,
+        "cache_create": 1543143,
+        "total": 26657498
+      },
+      "herramientas": 310,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 9,
+          "tokens": 18238441,
+          "salida": 146180,
+          "minutos": 37.0
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 808001,
+          "salida": 10972,
+          "minutos": 1.8
+        },
+        "maqueta-constructor": {
+          "agentes": 2,
+          "tokens": 5548902,
+          "salida": 91532,
+          "minutos": 15.8
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2062154,
+          "salida": 33868,
+          "minutos": 5.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 14,
+          "tokens": 25849497,
+          "salida": 271580
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 808001,
+          "salida": 10972
+        }
+      },
+      "minutos_producir": 11.0,
+      "entrega": "videos3d/2026-12-15-electricidad-por-departamento",
+      "minutos_pieza": 135.7,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "express-agresion-periodista-congreso-cog",
+      "flujo": "express_historia",
+      "run": "wf_84041ae3-f02",
+      "workflow": "express_historia",
+      "fecha": "2026-12-15",
+      "inicio": "2026-12-16T03:49:57.693000+00:00",
+      "fin": "2026-12-16T03:56:31.568000+00:00",
+      "minutos": 6.6,
+      "minutos_activos": 6.6,
+      "agentes": 8,
+      "completados": 8,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 182,
+        "output": 75679,
+        "cache_read": 4065332,
+        "cache_create": 465764,
+        "total": 4606957
+      },
+      "herramientas": 101,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 1121703,
+          "salida": 16480,
+          "minutos": 2.1
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 776358,
+          "salida": 8766,
+          "minutos": 1.0
+        },
+        "historia-guionista": {
+          "agentes": 4,
+          "tokens": 2068433,
+          "salida": 36299,
+          "minutos": 5.5
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 640463,
+          "salida": 14134,
+          "minutos": 2.0
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 1898061,
+          "salida": 25246
+        },
+        "claude-opus-5-5": {
+          "agentes": 5,
+          "tokens": 2708896,
+          "salida": 50433
+        }
+      },
+      "minutos_producir": 4.2,
+      "entrega": "express-historia/2026-12-15-agresion-periodista-congreso-cog",
+      "minutos_pieza": 41.6,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "video3d-cobertura-secundaria-por-departamento",
+      "flujo": "video3d",
+      "run": "wf_65780012-9ea",
+      "workflow": "video3d",
+      "fecha": "2026-12-15",
+      "inicio": "2026-12-16T03:51:26.148000+00:00",
+      "fin": "2026-12-16T05:01:31.701000+00:00",
+      "minutos": 70.1,
+      "minutos_activos": 61.9,
+      "agentes": 15,
+      "completados": 15,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 550,
+        "output": 297579,
+        "cache_read": 25599492,
+        "cache_create": 1575237,
+        "total": 27472858
+      },
+      "herramientas": 303,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 9,
+          "tokens": 16608142,
+          "salida": 132599,
+          "minutos": 35.2
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 855286,
+          "salida": 9877,
+          "minutos": 1.4
+        },
+        "maqueta-constructor": {
+          "agentes": 2,
+          "tokens": 7538343,
+          "salida": 121813,
+          "minutos": 20.0
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2471087,
+          "salida": 33290,
+          "minutos": 5.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 14,
+          "tokens": 26617572,
+          "salida": 287702
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 855286,
+          "salida": 9877
+        }
+      },
+      "minutos_producir": 4.3,
+      "entrega": "videos3d/2026-12-15-cobertura-secundaria-por-departamento",
+      "minutos_pieza": 89.2,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "video3d-uaxactun-grupo-e",
+      "flujo": "video3d",
+      "run": "wf_f4138112-036",
+      "workflow": "video3d",
+      "fecha": "2026-12-15",
+      "inicio": "2026-12-16T03:54:55.043000+00:00",
+      "fin": "2026-12-16T05:32:29.366000+00:00",
+      "minutos": 97.6,
+      "minutos_activos": 82.7,
+      "agentes": 23,
+      "completados": 23,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1008,
+        "output": 531551,
+        "cache_read": 50604367,
+        "cache_create": 2549398,
+        "total": 53686324
+      },
+      "herramientas": 560,
+      "pico_alto": 4,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 10,
+          "tokens": 26398433,
+          "salida": 201026,
+          "minutos": 45.2
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 4530512,
+          "salida": 57127,
+          "minutos": 8.6
+        },
+        "maqueta-constructor": {
+          "agentes": 6,
+          "tokens": 17603470,
+          "salida": 225590,
+          "minutos": 37.4
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 5153909,
+          "salida": 47808,
+          "minutos": 9.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 19,
+          "tokens": 49155812,
+          "salida": 474424
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 4530512,
+          "salida": 57127
+        }
+      },
+      "minutos_producir": 5.0,
+      "entrega": "videos3d/2026-12-15-uaxactun-grupo-e",
+      "minutos_pieza": 124.3,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "express-agresion-periodista-congreso-cog",
+      "flujo": "express_historia",
+      "run": "wf_bfb859dd-121",
+      "workflow": "plano",
+      "fecha": "2026-12-15",
+      "inicio": "2026-12-16T04:16:14.487000+00:00",
+      "fin": "2026-12-16T04:23:34.319000+00:00",
+      "minutos": 7.3,
+      "minutos_activos": 7.3,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 114,
+        "output": 44848,
+        "cache_read": 4807846,
+        "cache_create": 258550,
+        "total": 5111358
+      },
+      "herramientas": 62,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 5007967,
+          "salida": 41493,
+          "minutos": 7.0
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 103391,
+          "salida": 3355,
+          "minutos": 0.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 5007967,
+          "salida": 41493
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 103391,
+          "salida": 3355
+        }
+      },
+      "minutos_producir": 4.2,
+      "entrega": "express-historia/2026-12-15-agresion-periodista-congreso-cog",
+      "minutos_pieza": 41.6,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "express-agresion-periodista-congreso-cog",
+      "flujo": "express_historia",
+      "run": "wf_b018a666-ef2",
+      "workflow": "plano",
+      "fecha": "2026-12-15",
+      "inicio": "2026-12-16T04:23:57.873000+00:00",
+      "fin": "2026-12-16T04:27:06.348000+00:00",
+      "minutos": 3.1,
+      "minutos_activos": 3.1,
+      "agentes": 2,
+      "completados": 2,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 44,
+        "output": 19652,
+        "cache_read": 1644384,
+        "cache_create": 137193,
+        "total": 1801273
+      },
+      "herramientas": 26,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 1,
+          "tokens": 1737492,
+          "salida": 17604,
+          "minutos": 2.9
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 63781,
+          "salida": 2048,
+          "minutos": 0.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 1,
+          "tokens": 1737492,
+          "salida": 17604
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 63781,
+          "salida": 2048
+        }
+      },
+      "minutos_producir": 4.2,
+      "entrega": "express-historia/2026-12-15-agresion-periodista-congreso-cog",
+      "minutos_pieza": 41.6,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "video3d-electricidad-por-departamento",
+      "flujo": "video3d",
+      "run": "wf_26193370-fbf",
+      "workflow": "video3d",
+      "fecha": "2026-12-15",
+      "inicio": "2026-12-16T05:02:20.841000+00:00",
+      "fin": "2026-12-16T05:23:52.117000+00:00",
+      "minutos": 21.5,
+      "minutos_activos": 21.5,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 234,
+        "output": 74209,
+        "cache_read": 9652472,
+        "cache_create": 559837,
+        "total": 10286752
+      },
+      "herramientas": 128,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 3,
+          "tokens": 6557697,
+          "salida": 33784,
+          "minutos": 13.8
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1228531,
+          "salida": 16391,
+          "minutos": 3.0
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 2500524,
+          "salida": 24034,
+          "minutos": 4.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 10286752,
+          "salida": 74209
+        }
+      },
+      "minutos_producir": 11.0,
+      "entrega": "videos3d/2026-12-15-electricidad-por-departamento",
+      "minutos_pieza": 135.7,
+      "registrado": "2026-12-15"
+    },
+    {
+      "pieza": "video3d-xocomil-atitlan",
+      "flujo": "video3d",
+      "run": "sesion-3dde0f70-xocomil-atitlan",
+      "workflow": "sesion",
+      "fecha": "2026-12-18",
+      "inicio": "2026-12-18T06:10:13.605000+00:00",
+      "fin": "2026-12-18T06:15:22.093000+00:00",
+      "minutos": 5.1,
+      "minutos_activos": 5.1,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 140,
+        "output": 60605,
+        "cache_read": 4225050,
+        "cache_create": 319438,
+        "total": 4605233
+      },
+      "herramientas": 86,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 1909024,
+          "salida": 30994,
+          "minutos": 4.8
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2696209,
+          "salida": 29611,
+          "minutos": 4.8
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 4605233,
+          "salida": 60605
+        }
+      },
+      "minutos_producir": 3.2,
+      "entrega": "videos3d/2026-12-18-xocomil-atitlan",
+      "minutos_pieza": 130.5,
+      "registrado": "2026-12-18"
+    },
+    {
+      "pieza": "video3d-xocomil-atitlan",
+      "flujo": "video3d",
+      "run": "wf_9c844c22-466",
+      "workflow": "video3d",
+      "fecha": "2026-12-18",
+      "inicio": "2026-12-18T06:15:35.355000+00:00",
+      "fin": "2026-12-18T14:35:53.379000+00:00",
+      "minutos": 500.3,
+      "minutos_activos": 118.0,
+      "agentes": 26,
+      "completados": 26,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1506,
+        "output": 784582,
+        "cache_read": 82635571,
+        "cache_create": 3326343,
+        "total": 86748002
+      },
+      "herramientas": 823,
+      "pico_alto": 10,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 11,
+          "tokens": 36339977,
+          "salida": 259071,
+          "minutos": 55.3
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 2868601,
+          "salida": 27851,
+          "minutos": 4.5
+        },
+        "maqueta-constructor": {
+          "agentes": 8,
+          "tokens": 43055666,
+          "salida": 444365,
+          "minutos": 78.3
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 4483758,
+          "salida": 53295,
+          "minutos": 9.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 22,
+          "tokens": 83879401,
+          "salida": 756731
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 2868601,
+          "salida": 27851
+        }
+      },
+      "minutos_producir": 3.2,
+      "entrega": "videos3d/2026-12-18-xocomil-atitlan",
+      "minutos_pieza": 130.5,
+      "registrado": "2026-12-18"
+    },
+    {
+      "pieza": "video3d-extorsiones-por-departamento",
+      "flujo": "video3d",
+      "run": "sesion-e0813f54-extorsiones-por-departamento",
+      "workflow": "sesion",
+      "fecha": "2026-12-18",
+      "inicio": "2026-12-18T06:16:41.825000+00:00",
+      "fin": "2026-12-18T06:25:38.725000+00:00",
+      "minutos": 7.0,
+      "minutos_activos": 7.0,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 138,
+        "output": 59197,
+        "cache_read": 4155929,
+        "cache_create": 303773,
+        "total": 4519037
+      },
+      "herramientas": 82,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 1505373,
+          "salida": 27191,
+          "minutos": 4.1
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 3013664,
+          "salida": 32006,
+          "minutos": 5.2
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 4519037,
+          "salida": 59197
+        }
+      },
+      "minutos_producir": 4.5,
+      "entrega": "videos3d/2026-12-18-extorsiones-por-departamento",
+      "minutos_pieza": 165.4,
+      "registrado": "2026-12-18"
+    },
+    {
+      "pieza": "video3d-homicidios-mujeres-por-departamento",
+      "flujo": "video3d",
+      "run": "sesion-1461147e-homicidios-mujeres-por-departamento",
+      "workflow": "sesion",
+      "fecha": "2026-12-18",
+      "inicio": "2026-12-18T06:18:24.371000+00:00",
+      "fin": "2026-12-18T06:25:37.291000+00:00",
+      "minutos": 7.0,
+      "minutos_activos": 7.0,
+      "agentes": 2,
+      "completados": 2,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 100,
+        "output": 47214,
+        "cache_read": 3625229,
+        "cache_create": 206040,
+        "total": 3878583
+      },
+      "herramientas": 62,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 2429977,
+          "salida": 24869,
+          "minutos": 3.7
+        },
+        "historia-investigador": {
+          "agentes": 1,
+          "tokens": 1448606,
+          "salida": 22345,
+          "minutos": 3.3
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 3878583,
+          "salida": 47214
+        }
+      },
+      "minutos_producir": 4.2,
+      "entrega": "videos3d/2026-12-18-homicidios-mujeres-por-departamento",
+      "minutos_pieza": 99.3,
+      "registrado": "2026-12-18"
+    },
+    {
+      "pieza": "video3d-izabal-agua-dulce",
+      "flujo": "video3d",
+      "run": "sesion-4d97aeb7-izabal-agua-dulce",
+      "workflow": "sesion",
+      "fecha": "2026-12-18",
+      "inicio": "2026-12-18T06:18:49.044000+00:00",
+      "fin": "2026-12-18T15:21:49.975000+00:00",
+      "minutos": 25.0,
+      "minutos_activos": 25.0,
+      "agentes": 12,
+      "completados": 12,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 796,
+        "output": 410075,
+        "cache_read": 34194295,
+        "cache_create": 1438878,
+        "total": 36044044
+      },
+      "herramientas": 437,
+      "pico_alto": 1,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 6962110,
+          "salida": 70220,
+          "minutos": 15.6
+        },
+        "maqueta-constructor": {
+          "agentes": 6,
+          "tokens": 21125768,
+          "salida": 247465,
+          "minutos": 44.5
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 7956166,
+          "salida": 92390,
+          "minutos": 14.7
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 14918276,
+          "salida": 162610
+        },
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 21125768,
+          "salida": 247465
+        }
+      },
+      "minutos_producir": 7.3,
+      "entrega": "videos3d/2026-12-18-izabal-agua-dulce",
+      "minutos_pieza": 186.2,
+      "registrado": "2026-12-18"
+    },
+    {
+      "pieza": "video3d-manglar-defensa-costa",
+      "flujo": "video3d",
+      "run": "sesion-e2112839-manglar-defensa-costa",
+      "workflow": "sesion",
+      "fecha": "2026-12-18",
+      "inicio": "2026-12-18T06:20:30.713000+00:00",
+      "fin": "2026-12-18T06:33:23.048000+00:00",
+      "minutos": 12.9,
+      "minutos_activos": 12.9,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 368,
+        "output": 187066,
+        "cache_read": 14541397,
+        "cache_create": 700369,
+        "total": 15429200
+      },
+      "herramientas": 220,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 8367394,
+          "salida": 100733,
+          "minutos": 16.9
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 7061806,
+          "salida": 86333,
+          "minutos": 15.4
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 15429200,
+          "salida": 187066
+        }
+      },
+      "minutos_producir": 5.4,
+      "entrega": "videos3d/2026-12-18-manglar-defensa-costa",
+      "minutos_pieza": 210.5,
+      "registrado": "2026-12-18"
+    },
+    {
+      "pieza": "video3d-homicidios-mujeres-por-departamento",
+      "flujo": "video3d",
+      "run": "wf_b78136c5-1ee",
+      "workflow": "video3d",
+      "fecha": "2026-12-18",
+      "inicio": "2026-12-18T06:25:54.461000+00:00",
+      "fin": "2026-12-18T14:47:19.245000+00:00",
+      "minutos": 501.4,
+      "minutos_activos": 80.2,
+      "agentes": 13,
+      "completados": 13,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 678,
+        "output": 340991,
+        "cache_read": 34537891,
+        "cache_create": 1541413,
+        "total": 36420973
+      },
+      "herramientas": 369,
+      "pico_alto": 4,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 8,
+          "tokens": 27740159,
+          "salida": 195799,
+          "minutos": 54.6
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 988189,
+          "salida": 10085,
+          "minutos": 1.9
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 4085268,
+          "salida": 83542,
+          "minutos": 12.7
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 3607357,
+          "salida": 51565,
+          "minutos": 11.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 12,
+          "tokens": 35432784,
+          "salida": 330906
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 988189,
+          "salida": 10085
+        }
+      },
+      "minutos_producir": 4.2,
+      "entrega": "videos3d/2026-12-18-homicidios-mujeres-por-departamento",
+      "minutos_pieza": 99.3,
+      "registrado": "2026-12-18"
+    },
+    {
+      "pieza": "video3d-extorsiones-por-departamento",
+      "flujo": "video3d",
+      "run": "wf_6c5edcdf-731",
+      "workflow": "video3d",
+      "fecha": "2026-12-18",
+      "inicio": "2026-12-18T06:25:57.488000+00:00",
+      "fin": "2026-12-18T14:54:04.716000+00:00",
+      "minutos": 508.1,
+      "minutos_activos": 144.5,
+      "agentes": 22,
+      "completados": 22,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1138,
+        "output": 607264,
+        "cache_read": 60635659,
+        "cache_create": 3038165,
+        "total": 64282226
+      },
+      "herramientas": 627,
+      "pico_alto": 5,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 11,
+          "tokens": 39502837,
+          "salida": 276572,
+          "minutos": 96.0
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2448038,
+          "salida": 21791,
+          "minutos": 3.7
+        },
+        "maqueta-constructor": {
+          "agentes": 6,
+          "tokens": 17775043,
+          "salida": 253149,
+          "minutos": 41.4
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 4556308,
+          "salida": 55752,
+          "minutos": 11.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 20,
+          "tokens": 61834188,
+          "salida": 585473
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 2448038,
+          "salida": 21791
+        }
+      },
+      "minutos_producir": 4.5,
+      "entrega": "videos3d/2026-12-18-extorsiones-por-departamento",
+      "minutos_pieza": 165.4,
+      "registrado": "2026-12-18"
+    },
+    {
+      "pieza": "video3d-izabal-agua-dulce",
+      "flujo": "video3d",
+      "run": "wf_c4f4e892-f69",
+      "workflow": "video3d",
+      "fecha": "2026-12-18",
+      "inicio": "2026-12-18T06:30:10.455000+00:00",
+      "fin": "2026-12-19T00:12:26.534000+00:00",
+      "minutos": 1062.3,
+      "minutos_activos": 144.8,
+      "agentes": 28,
+      "completados": 28,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1758,
+        "output": 954254,
+        "cache_read": 107569212,
+        "cache_create": 3908237,
+        "total": 112433461
+      },
+      "herramientas": 955,
+      "pico_alto": 9,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 14,
+          "tokens": 61858073,
+          "salida": 414292,
+          "minutos": 88.1
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 4294926,
+          "salida": 39137,
+          "minutos": 6.8
+        },
+        "maqueta-constructor": {
+          "agentes": 8,
+          "tokens": 41804332,
+          "salida": 443639,
+          "minutos": 75.8
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 4476130,
+          "salida": 57186,
+          "minutos": 10.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 25,
+          "tokens": 108138535,
+          "salida": 915117
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 4294926,
+          "salida": 39137
+        }
+      },
+      "minutos_producir": 7.3,
+      "entrega": "videos3d/2026-12-18-izabal-agua-dulce",
+      "minutos_pieza": 186.2,
+      "registrado": "2026-12-18"
+    },
+    {
+      "pieza": "video3d-manglar-defensa-costa",
+      "flujo": "video3d",
+      "run": "wf_9bf8fa5c-95f",
+      "workflow": "video3d",
+      "fecha": "2026-12-18",
+      "inicio": "2026-12-18T06:33:30.293000+00:00",
+      "fin": "2026-12-18T16:59:39.921000+00:00",
+      "minutos": 626.2,
+      "minutos_activos": 167.2,
+      "agentes": 31,
+      "completados": 31,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1962,
+        "output": 1179146,
+        "cache_read": 108865073,
+        "cache_create": 4313073,
+        "total": 114359254
+      },
+      "herramientas": 1049,
+      "pico_alto": 12,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 11,
+          "tokens": 49063175,
+          "salida": 334179,
+          "minutos": 97.6
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 5354332,
+          "salida": 62578,
+          "minutos": 9.4
+        },
+        "maqueta-constructor": {
+          "agentes": 13,
+          "tokens": 54651761,
+          "salida": 721654,
+          "minutos": 119.9
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 5289986,
+          "salida": 60735,
+          "minutos": 11.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 27,
+          "tokens": 109004922,
+          "salida": 1116568
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 5354332,
+          "salida": 62578
+        }
+      },
+      "minutos_producir": 5.4,
+      "entrega": "videos3d/2026-12-18-manglar-defensa-costa",
+      "minutos_pieza": 210.5,
+      "registrado": "2026-12-18"
+    },
+    {
+      "pieza": "express-orden-captura-roberto-arzu",
+      "flujo": "express_historia",
+      "run": "wf_5a2c1ffe-871",
+      "workflow": "express_historia",
+      "fecha": "2026-12-18",
+      "inicio": "2026-12-18T16:17:38.334000+00:00",
+      "fin": "2026-12-18T16:32:28.526000+00:00",
+      "minutos": 14.8,
+      "minutos_activos": 9.7,
+      "agentes": 9,
+      "completados": 9,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 200,
+        "output": 85255,
+        "cache_read": 5058481,
+        "cache_create": 574221,
+        "total": 5718157
+      },
+      "herramientas": 114,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 2098470,
+          "salida": 21698,
+          "minutos": 5.6
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 1186015,
+          "salida": 13212,
+          "minutos": 4.9
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 1863102,
+          "salida": 32976,
+          "minutos": 31.5
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 570570,
+          "salida": 17369,
+          "minutos": 8.8
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 3284485,
+          "salida": 34910
+        },
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 2433672,
+          "salida": 50345
+        }
+      },
+      "minutos_producir": 3.8,
+      "entrega": "express-historia/2026-12-18-orden-captura-roberto-arzu",
+      "minutos_pieza": 26.3,
+      "registrado": "2026-12-18"
+    },
+    {
+      "pieza": "express-orden-captura-roberto-arzu",
+      "flujo": "express_historia",
+      "run": "wf_8dfbea05-ebe",
+      "workflow": "plano",
+      "fecha": "2026-12-18",
+      "inicio": "2026-12-18T16:35:07.712000+00:00",
+      "fin": "2026-12-18T16:39:52.069000+00:00",
+      "minutos": 4.7,
+      "minutos_activos": 4.7,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 64,
+        "output": 31076,
+        "cache_read": 2207354,
+        "cache_create": 215451,
+        "total": 2453945
+      },
+      "herramientas": 35,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 2340551,
+          "salida": 27915,
+          "minutos": 4.4
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 113394,
+          "salida": 3161,
+          "minutos": 0.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 2340551,
+          "salida": 27915
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 113394,
+          "salida": 3161
+        }
+      },
+      "minutos_producir": 3.8,
+      "entrega": "express-historia/2026-12-18-orden-captura-roberto-arzu",
+      "minutos_pieza": 26.3,
+      "registrado": "2026-12-18"
+    },
+    {
+      "pieza": "video3d-carreteras-pavimentadas-por-departamento",
+      "flujo": "video3d",
+      "run": "sesion-f56e3e86-carreteras-pavimentadas-por-departamento",
+      "workflow": "sesion",
+      "fecha": "2026-12-20",
+      "inicio": "2026-12-21T04:37:38.419000+00:00",
+      "fin": "2026-12-21T04:43:14.117000+00:00",
+      "minutos": 5.6,
+      "minutos_activos": 5.6,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 126,
+        "output": 60603,
+        "cache_read": 3690073,
+        "cache_create": 323101,
+        "total": 4073903
+      },
+      "herramientas": 75,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2254014,
+          "salida": 28233,
+          "minutos": 4.1
+        },
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 1819889,
+          "salida": 32370,
+          "minutos": 4.6
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 4073903,
+          "salida": 60603
+        }
+      },
+      "minutos_producir": 4.5,
+      "entrega": "videos3d/2026-12-21-carreteras-pavimentadas-por-departamento",
+      "minutos_pieza": 125.5,
+      "registrado": "2026-12-21"
+    },
+    {
+      "pieza": "video3d-carreteras-pavimentadas-por-departamento",
+      "flujo": "video3d",
+      "run": "wf_5c97e741-4f7",
+      "workflow": "video3d",
+      "fecha": "2026-12-20",
+      "inicio": "2026-12-21T04:43:21.262000+00:00",
+      "fin": "2026-12-21T06:34:26.748000+00:00",
+      "minutos": 111.1,
+      "minutos_activos": 103.3,
+      "agentes": 19,
+      "completados": 19,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 778,
+        "output": 406079,
+        "cache_read": 36720993,
+        "cache_create": 2176215,
+        "total": 39304065
+      },
+      "herramientas": 414,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 10,
+          "tokens": 19706034,
+          "salida": 163722,
+          "minutos": 59.2
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 591395,
+          "salida": 8203,
+          "minutos": 1.2
+        },
+        "maqueta-constructor": {
+          "agentes": 5,
+          "tokens": 15421879,
+          "salida": 185957,
+          "minutos": 32.6
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 3584757,
+          "salida": 48197,
+          "minutos": 10.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 18,
+          "tokens": 38712670,
+          "salida": 397876
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 591395,
+          "salida": 8203
+        }
+      },
+      "minutos_producir": 4.5,
+      "entrega": "videos3d/2026-12-21-carreteras-pavimentadas-por-departamento",
+      "minutos_pieza": 125.5,
+      "registrado": "2026-12-21"
+    },
+    {
+      "pieza": "video3d-bosques-costa-tajumulco",
+      "flujo": "video3d",
+      "run": "sesion-49de8585-bosques-costa-tajumulco",
+      "workflow": "sesion",
+      "fecha": "2026-12-20",
+      "inicio": "2026-12-21T04:44:53.594000+00:00",
+      "fin": "2026-12-21T06:43:50.369000+00:00",
+      "minutos": 25.7,
+      "minutos_activos": 25.7,
+      "agentes": 15,
+      "completados": 15,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 804,
+        "output": 402152,
+        "cache_read": 31666076,
+        "cache_create": 1603957,
+        "total": 33672989
+      },
+      "herramientas": 458,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 4,
+          "tokens": 9230166,
+          "salida": 97547,
+          "minutos": 18.0
+        },
+        "maqueta-constructor": {
+          "agentes": 7,
+          "tokens": 18118929,
+          "salida": 219256,
+          "minutos": 41.2
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 6323894,
+          "salida": 85349,
+          "minutos": 13.4
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 8,
+          "tokens": 15554060,
+          "salida": 182896
+        },
+        "claude-opus-5-5": {
+          "agentes": 7,
+          "tokens": 18118929,
+          "salida": 219256
+        }
+      },
+      "minutos_producir": 6.3,
+      "entrega": "videos3d/2026-12-21-bosques-costa-tajumulco",
+      "minutos_pieza": 153.1,
+      "registrado": "2026-12-21"
+    },
+    {
+      "pieza": "video3d-roya-cafe-2012",
+      "flujo": "video3d",
+      "run": "sesion-393a30a2-roya-cafe-2012",
+      "workflow": "sesion",
+      "fecha": "2026-12-20",
+      "inicio": "2026-12-21T04:44:56.586000+00:00",
+      "fin": "2026-12-21T06:08:44.175000+00:00",
+      "minutos": 17.1,
+      "minutos_activos": 17.1,
+      "agentes": 9,
+      "completados": 9,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 508,
+        "output": 252605,
+        "cache_read": 20131271,
+        "cache_create": 1047328,
+        "total": 21431712
+      },
+      "herramientas": 287,
+      "pico_alto": 2,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 5978976,
+          "salida": 71161,
+          "minutos": 12.2
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 12105913,
+          "salida": 148973,
+          "minutos": 21.7
+        },
+        "video3d-director": {
+          "agentes": 1,
+          "tokens": 2350122,
+          "salida": 19884,
+          "minutos": 37.5
+        },
+        "maqueta-constructor": {
+          "agentes": 2,
+          "tokens": 996701,
+          "salida": 12587,
+          "minutos": 2.7
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 18084889,
+          "salida": 220134
+        },
+        "claude-opus-5-5": {
+          "agentes": 3,
+          "tokens": 3346823,
+          "salida": 32471
+        }
+      },
+      "minutos_producir": 4.2,
+      "entrega": "videos3d/2026-12-21-roya-cafe-2012",
+      "minutos_pieza": 115.1,
+      "registrado": "2026-12-21"
+    },
+    {
+      "pieza": "video3d-deportados-por-departamento",
+      "flujo": "video3d",
+      "run": "sesion-6339cbb1-deportados-por-departamento",
+      "workflow": "sesion",
+      "fecha": "2026-12-20",
+      "inicio": "2026-12-21T04:45:04.718000+00:00",
+      "fin": "2026-12-21T04:53:05.531000+00:00",
+      "minutos": 7.7,
+      "minutos_activos": 7.7,
+      "agentes": 5,
+      "completados": 5,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 236,
+        "output": 74466,
+        "cache_read": 7448360,
+        "cache_create": 409484,
+        "total": 7932546
+      },
+      "herramientas": 136,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 3570837,
+          "salida": 33308,
+          "minutos": 6.7
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 4361709,
+          "salida": 41158,
+          "minutos": 7.1
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 5,
+          "tokens": 7932546,
+          "salida": 74466
+        }
+      },
+      "minutos_producir": 4.9,
+      "entrega": "videos3d/2026-12-21-deportados-por-departamento",
+      "minutos_pieza": 110.2,
+      "registrado": "2026-12-21"
+    },
+    {
+      "pieza": "video3d-deportados-por-departamento",
+      "flujo": "video3d",
+      "run": "wf_43d6d867-4b5",
+      "workflow": "video3d",
+      "fecha": "2026-12-20",
+      "inicio": "2026-12-21T04:53:15.059000+00:00",
+      "fin": "2026-12-21T06:22:24.666000+00:00",
+      "minutos": 89.2,
+      "minutos_activos": 74.8,
+      "agentes": 16,
+      "completados": 16,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 568,
+        "output": 250151,
+        "cache_read": 25794191,
+        "cache_create": 1749688,
+        "total": 27794598
+      },
+      "herramientas": 318,
+      "pico_alto": 1,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 10,
+          "tokens": 19739734,
+          "salida": 142625,
+          "minutos": 54.9
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 875583,
+          "salida": 10267,
+          "minutos": 1.4
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2815539,
+          "salida": 33127,
+          "minutos": 7.3
+        },
+        "maqueta-constructor": {
+          "agentes": 2,
+          "tokens": 4363742,
+          "salida": 64132,
+          "minutos": 11.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 15,
+          "tokens": 26919015,
+          "salida": 239884
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 875583,
+          "salida": 10267
+        }
+      },
+      "minutos_producir": 4.9,
+      "entrega": "videos3d/2026-12-21-deportados-por-departamento",
+      "minutos_pieza": 110.2,
+      "registrado": "2026-12-21"
+    },
+    {
+      "pieza": "video3d-roya-cafe-2012",
+      "flujo": "video3d",
+      "run": "wf_60053360-a56",
+      "workflow": "video3d",
+      "fecha": "2026-12-20",
+      "inicio": "2026-12-21T04:58:24.115000+00:00",
+      "fin": "2026-12-21T07:06:12.120000+00:00",
+      "minutos": 127.8,
+      "minutos_activos": 83.9,
+      "agentes": 26,
+      "completados": 26,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1068,
+        "output": 577556,
+        "cache_read": 47778552,
+        "cache_create": 2769477,
+        "total": 51126653
+      },
+      "herramientas": 579,
+      "pico_alto": 4,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 13,
+          "tokens": 22840092,
+          "salida": 200389,
+          "minutos": 42.1
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 3286715,
+          "salida": 36609,
+          "minutos": 5.4
+        },
+        "maqueta-constructor": {
+          "agentes": 7,
+          "tokens": 21754656,
+          "salida": 301458,
+          "minutos": 50.5
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 3245190,
+          "salida": 39100,
+          "minutos": 6.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 23,
+          "tokens": 47839938,
+          "salida": 540947
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 3286715,
+          "salida": 36609
+        }
+      },
+      "minutos_producir": 4.2,
+      "entrega": "videos3d/2026-12-21-roya-cafe-2012",
+      "minutos_pieza": 115.1,
+      "registrado": "2026-12-21"
+    },
+    {
+      "pieza": "video3d-bosques-costa-tajumulco",
+      "flujo": "video3d",
+      "run": "wf_d9f07964-cf1",
+      "workflow": "video3d",
+      "fecha": "2026-12-20",
+      "inicio": "2026-12-21T04:59:28.898000+00:00",
+      "fin": "2026-12-21T07:23:21.135000+00:00",
+      "minutos": 143.9,
+      "minutos_activos": 86.6,
+      "agentes": 30,
+      "completados": 30,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1196,
+        "output": 588056,
+        "cache_read": 55949079,
+        "cache_create": 3201946,
+        "total": 59740277
+      },
+      "herramientas": 670,
+      "pico_alto": 4,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 14,
+          "tokens": 30537166,
+          "salida": 254178,
+          "minutos": 56.3
+        },
+        "historia-verificador": {
+          "agentes": 7,
+          "tokens": 8674887,
+          "salida": 85531,
+          "minutos": 14.1
+        },
+        "maqueta-constructor": {
+          "agentes": 6,
+          "tokens": 15818037,
+          "salida": 198514,
+          "minutos": 32.9
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 4710187,
+          "salida": 49833,
+          "minutos": 9.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 23,
+          "tokens": 51065390,
+          "salida": 502525
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 7,
+          "tokens": 8674887,
+          "salida": 85531
+        }
+      },
+      "minutos_producir": 6.3,
+      "entrega": "videos3d/2026-12-21-bosques-costa-tajumulco",
+      "minutos_pieza": 153.1,
+      "registrado": "2026-12-21"
+    },
+    {
+      "pieza": "video3d-corredor-verde-las-charcas",
+      "flujo": "video3d",
+      "run": "sesion-de72014d-corredor-verde-las-charcas",
+      "workflow": "sesion",
+      "fecha": "2026-12-21",
+      "inicio": "2026-12-21T06:07:22.056000+00:00",
+      "fin": "2026-12-21T06:14:10.587000+00:00",
+      "minutos": 6.8,
+      "minutos_activos": 6.8,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 206,
+        "output": 106293,
+        "cache_read": 6747732,
+        "cache_create": 538813,
+        "total": 7393044
+      },
+      "herramientas": 131,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 2692004,
+          "salida": 39312,
+          "minutos": 6.2
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 4701040,
+          "salida": 66981,
+          "minutos": 8.7
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 7393044,
+          "salida": 106293
+        }
+      },
+      "minutos_producir": 3.5,
+      "entrega": "videos3d/2026-12-21-corredor-verde-las-charcas",
+      "minutos_pieza": 132.6,
+      "registrado": "2026-12-21"
+    },
+    {
+      "pieza": "video3d-corredor-verde-las-charcas",
+      "flujo": "video3d",
+      "run": "wf_ff6dc444-9b4",
+      "workflow": "video3d",
+      "fecha": "2026-12-21",
+      "inicio": "2026-12-21T06:14:19.003000+00:00",
+      "fin": "2026-12-21T14:57:42.580000+00:00",
+      "minutos": 523.4,
+      "minutos_activos": 111.2,
+      "agentes": 25,
+      "completados": 25,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1250,
+        "output": 789423,
+        "cache_read": 69377560,
+        "cache_create": 3330106,
+        "total": 73498339
+      },
+      "herramientas": 676,
+      "pico_alto": 6,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 11,
+          "tokens": 34309757,
+          "salida": 235788,
+          "minutos": 54.3
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2011325,
+          "salida": 30584,
+          "minutos": 3.7
+        },
+        "maqueta-constructor": {
+          "agentes": 8,
+          "tokens": 31795984,
+          "salida": 463933,
+          "minutos": 78.0
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 5381273,
+          "salida": 59118,
+          "minutos": 10.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 23,
+          "tokens": 71487014,
+          "salida": 758839
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 2011325,
+          "salida": 30584
+        }
+      },
+      "minutos_producir": 3.5,
+      "entrega": "videos3d/2026-12-21-corredor-verde-las-charcas",
+      "minutos_pieza": 132.6,
+      "registrado": "2026-12-21"
+    },
+    {
+      "pieza": "video3d-bosques-costa-tajumulco",
+      "flujo": "video3d",
+      "run": "wf_b1b2440e-e9a",
+      "workflow": "video3d",
+      "fecha": "2026-12-21",
+      "inicio": "2026-12-21T07:27:13.297000+00:00",
+      "fin": "2026-12-21T07:51:29.757000+00:00",
+      "minutos": 24.3,
+      "minutos_activos": 24.3,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 262,
+        "output": 79441,
+        "cache_read": 11034214,
+        "cache_create": 508531,
+        "total": 11622448
+      },
+      "herramientas": 139,
+      "pico_alto": 1,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 3,
+          "tokens": 9187008,
+          "salida": 50012,
+          "minutos": 17.7
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1475026,
+          "salida": 16387,
+          "minutos": 4.1
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 960414,
+          "salida": 13042,
+          "minutos": 2.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 11622448,
+          "salida": 79441
+        }
+      },
+      "minutos_producir": 6.3,
+      "entrega": "videos3d/2026-12-21-bosques-costa-tajumulco",
+      "minutos_pieza": 153.1,
+      "registrado": "2026-12-21"
     }
   ]
 }

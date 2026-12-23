@@ -1,0 +1,163 @@
+{
+ "tipo": "municipiosnombre",
+ "clase": "pieza",
+ "cuando": "los 340 municipios como puntos de luz por cabecera que se encienden por su nombre: de santo, por prefijo, y los nombres repetidos unidos por un arco",
+ "parametros": {
+  "lista": {
+   "tipo": "lista_objetos",
+   "requerido": false,
+   "capa": "divisiones",
+   "descripcion": "la lista oficial del INE: un objeto por municipio (340). Los grupos, las cuentas y los pares salen de ESTOS nombres; cada municipio se publica como «<id>.<codigo>». Sin ella, los nombres de geoBoundaries (solo para pruebas: sus cuentas no son las del INE)",
+   "campos": {
+    "codigo": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "código INE de 4 dígitos (los dos primeros: el departamento, 01–22 = GT01–GT22)"
+    },
+    "nombre": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "nombre oficial del municipio"
+    },
+    "geo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "id de geoBoundaries (GTxx-<slug>) si el nombre no casa solo"
+    },
+    "lon": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "longitud de la cabecera (manda sobre la capa de lugares)"
+    },
+    "lat": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "latitud de la cabecera"
+    }
+   }
+  },
+  "grupo": {
+   "tipo": "texto",
+   "requerido": false,
+   "defecto": "santo",
+   "valores": [
+    "santo",
+    "prefijo:San",
+    "prefijo:Santa",
+    "prefijo:Santo",
+    "prefijo:Santiago",
+    "repetidos",
+    "repetidos_santo"
+   ],
+   "descripcion": "qué municipios suben al acento con la fase encender: los de nombre de santo, los de un prefijo, los de nombre repetido en dos departamentos o solo los repetidos de santo"
+  },
+  "encender": {
+   "tipo": "numero",
+   "requerido": false,
+   "defecto": 0,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "fase: los del grupo pasan de tenues al acento, cada uno en su turno fijo (sin evento, este avance)"
+  },
+  "separar_prefijo": {
+   "tipo": "numero",
+   "requerido": false,
+   "defecto": 0,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "fase: de los encendidos, San queda en el acento y Santa pasa a un segundo tono; Santo y Santiago bajan"
+  },
+  "pares": {
+   "tipo": "numero",
+   "requerido": false,
+   "defecto": 0,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "fase: cada nombre repetido en dos departamentos se une con un arco que crece y late; los de santo en el acento, los demás tenues; lo demás se atenúa"
+  },
+  "pares_solo": {
+   "tipo": "lista",
+   "requerido": false,
+   "min": 1,
+   "descripcion": "solo los pares de esos nombres (los de `lista`, p. ej. [\"San Pedro Sacatepéquez\"]) se dibujan en la fase pares: su arco más alto, grueso y claro, sus dos puntos en el acento; los demás pares ni arco ni luz. Un nombre que no se repite en dos departamentos FALLA. Sin él, todos los pares"
+  },
+  "tamano_punto": {
+   "tipo": "numero",
+   "requerido": false,
+   "defecto": 1,
+   "rango": [
+    0.4,
+    3
+   ],
+   "descripcion": "multiplica el tamaño de los puntos (los del estilo)"
+  },
+  "cuentas": {
+   "tipo": "mezcla",
+   "requerido": false,
+   "valores": [
+    "municipios",
+    "santo",
+    "San",
+    "Santa",
+    "Santo",
+    "Santiago",
+    "repetidos",
+    "repetidos_santo"
+   ],
+   "descripcion": "lo que dice la voz ({santo: 133, San: 98, Santa: 29, repetidos: 7, repetidos_santo: 4}): si la lista da otra cosa, FALLA"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "capas": [
+  "divisiones",
+  "lugares"
+ ],
+ "nivel": "fondo",
+ "contiene": [
+  "un punto de luz tenue por municipio, en su cabecera (capa de lugares) o en su punto interior",
+  "los del grupo en el acento, encendidos uno a uno en un orden fijo",
+  "San en el acento y Santa en un segundo tono al separar por prefijo",
+  "arcos entre los municipios de nombre repetido en dos departamentos, que crecen y laten (los de santo en el acento)",
+  "con pares_solo, solo el arco de los nombres elegidos, alto, grueso y en el acento, con sus dos puntos",
+  "el titilar leve de cada punto y el pulso que recorre cada arco"
+ ],
+ "animado": "los puntos titilan leve y fijo; los pares laten y un pulso recorre su arco; las fases las mueve el evento fase (encender, separar_prefijo, pares)",
+ "gente": false,
+ "distancia_m": [
+  250000,
+  900000
+ ],
+ "caja_m": [
+  470000,
+  460000,
+  40000
+ ],
+ "camara_prueba": {
+  "mira": [
+   -90.3,
+   15.55
+  ],
+  "azimut": 0,
+  "elevacion": 70,
+  "dist": 820
+ },
+ "ejemplo": {
+  "id": "munis",
+  "tipo": "municipiosnombre",
+  "grupo": "santo",
+  "encender": 1,
+  "separar_prefijo": 1,
+  "pares": 0.8
+ }
+}

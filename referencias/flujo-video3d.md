@@ -118,8 +118,8 @@ aplica); `forma` escribe `<TRABAJO>/forma.json` con las escenas posibles y los n
 
 | Modo | Mundo y piezas | Escenas (la forma del dato) | Gates |
 |---|---|---|---|
-| `pueblo` | `esquema` (receta plaza) con la pieza `pueblo` (100 personas; 1,000 si el dato es < 1 %; `objeto: casa` si es de hogares) y el evento `gente` | P1 un porcentaje · P2 partes que suman 100 (resto mayor: 100 exacto) · P3 dos grupos (dos pueblos) · P4 etapas (el embudo) · P5 hogares o de cada 1,000 · P6 un dato dentro de otro · P7 flujos de un año · P8 edades (pirámide) · P9 deciles (la fila del dinero) · P10 «tú» | PB1 hay pueblo · PB2 1,000 solo si hace falta · PB3 cada número sale de una cifra · PB4 montones de los deciles |
-| `relieve` | `pais` (set guatemala, exageración 2–3) con la pieza `mapadato` (los 22 departamentos, o los municipios de UN departamento, pintados sobre el relieve) y el evento `mapear` | R1 gradiente · R2 peor que el país · R3 uno por uno · R4 el peor se levanta (gancho) · R5 mejoró o empeoró (dos años) · R6 un departamento por dentro (municipios) · R7 los extremos y sus razones | RL1 hay mapa, por municipio con departamento · RL2 valores verificados y crudos · RL3 `antes` de otra serie · RL4 cada nombre pegado a su unidad · RL5 la voz nombra los 8 de arriba y los 8 de abajo · RL6 ≥ 1 razón verificada por lado (`razon`) · RL7 las 3 puntas de cada lado con su valor dicho y en pantalla; los demás, en su etiqueta (aviso) |
+| `pueblo` | `esquema` (receta plaza) con la pieza `pueblo` (100 personas; 1,000 si el dato es < 1 %; `objeto: casa` si es de hogares) y el evento `gente` | P1 un porcentaje · P2 partes que suman 100 (resto mayor: 100 exacto) · P3 dos grupos (dos pueblos) · P4 etapas (el embudo) · P5 hogares o de cada 1,000 · P6 un dato dentro de otro · P7 flujos de un año · P8 edades (pirámide) · P9 deciles (la fila del dinero) · P10 «tú» | PB1 hay pueblo · PB2 1,000 solo si hace falta · PB3 cada número sale de una cifra · PB4 montones de los deciles · PB5 `separar: true`: los grupos se apartan en bloques cuyo ancho es su cantidad · PB6 sin `foco` (PB5–PB6 fallan desde los TRABAJOS del 2026-12-13; antes, aviso) |
+| `relieve` | `pais` (set guatemala, exageración 2–3) con la pieza `mapadato` (los 22 departamentos, o los municipios de UN departamento, pintados sobre el relieve) y el evento `mapear` | R1 gradiente · R2 peor que el país · R3 uno por uno · R4 el peor se levanta (gancho) · R5 mejoró o empeoró (dos años) · R6 un departamento por dentro (municipios) · R7 los extremos y sus razones | RL1 hay mapa, por municipio con departamento · RL2 valores verificados y crudos · RL3 `antes` de otra serie · RL4 cada nombre pegado a su unidad · RL5 la voz nombra los 8 de arriba y los 8 de abajo · RL6 ≥ 1 razón verificada por lado (`razon`) · RL7 las 3 puntas de cada lado con su valor dicho y en pantalla; los demás, en su etiqueta (aviso) · RL8 cada caption con la lista de todas las unidades («Nombre: valor») · RL9 un mundo de cerca (`esquema`/`ciudad`) que ejemplifica (aviso) |
 
 - **Relieve sin barras** (usuario, 2026-11-19): el mapa visto desde arriba, cada unidad con su forma y su borde; el que
   tiene el problema se levanta como bloque (paredes y sombra) y lleva su nombre (anotación `etiqueta` en el lugar que
@@ -136,6 +136,12 @@ aplica); `forma` escribe `<TRABAJO>/forma.json` con las escenas posibles y los n
   (eje `razones` de la investigación, hechos con `razon: "arriba"|"abajo"` y `unidades`; basta 1 por lado en `hechos`,
   para no alargar). Los 3 más altos y los 3 más bajos dicen su valor y lo ponen en `cifras`; los demás de los 8 lo
   llevan en la etiqueta del mapa (`sub`) cuando se pueda (RL7, aviso). RL5–RL7 fallan desde los TRABAJOS del 2026-12-06 (`EXTREMOS_DESDE`); antes, aviso. `/relieve` prepara 90 s.
+- **La lista, la escena de cerca y lo marcado a color** (usuario, 2026-12-16): cada caption lleva todas las unidades del
+  mapa con su valor, una por línea y antes de los hashtags (RL8, falla; `video3d_modos.py lista <TRABAJO>` y el digesto la
+  dan); mientras se pueda, un tramo `esquema` o `ciudad` ejemplifica la situación o una razón (RL9, aviso; como el
+  instituto en la cabecera y la aldea sin red del 2026-12-15); y lo que se levanta o se enciende por nombre antes de
+  `pintar` ya sale a color (**oficio 6**, `mapadato.py OFICIO_MARCA`; con oficio ≤ 5, en gris como antes). RL8–RL9 desde
+  los TRABAJOS de `LISTA_DESDE` (2026-12-16).
 - Los límites salen de la capa `divisiones` del set (geoBoundaries, CC BY 3.0 IGO; 22 departamentos y 340 municipios,
   `build_set3d.py guatemala --capa divisiones`); el pie nombra «geoBoundaries». Ids: `video3d_modos.py ids`.
 - El director lee su guía de saga (`referencias/roles/video3d-director/pueblo.md` o `relieve.md`): sale del `modo` de
@@ -293,7 +299,7 @@ Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
 - **Los entregados no cambian** (usuario, 2026-12-01; la red del 2026-12-10, m819–m823):
   - **El oficio es del TRABAJO y queda congelado.** `preparar` guarda `oficio` en `video3d.json` (`video3d.oficio_de`: el
     guardado y, si no lo trae, el de su fecha según `OFICIOS_DESDE`: 2 desde el 2026-12-02, **3 desde el 2026-12-10**, 4 desde el 2026-12-12,
-    5 desde el 2026-12-13: el mapa de `/relieve`).
+    5 desde el 2026-12-13: el mapa de `/relieve`; 6 desde el 2026-12-16: lo marcado antes de pintar, a color).
     Subir `maqueta3d.OFICIO_MAX` ya no arrastra a los entregados del nivel anterior. **Todo cambio nuevo de imagen o de
     audio va detrás de `oficio >= 3`** (o de un parámetro opcional con el defecto de antes). `video3d.py oficio <TRABAJO>
     [N]` lo dice o lo fija con su rastro (`oficio_rastro`; nunca en un entregado). Un `preparar` repetido conserva la
@@ -539,7 +545,9 @@ Familias de gancho 3D (los 5 candidatos son de familias distintas):
   `valor=evento`; `--quitar valor` la vuelve al cuadro 0), con rastro en `guion.ajustes` (m415).
 - **El velo del cierre** (opcional, m371): la frase final y «Sígueme en» entran al ≈ 35 % de la voz del cierre (≤ 1.2 s);
   `velo_dice` (una frase de su voz) o `velo_desde_s` (segundos desde que empieza la escena) los retrasan para que lo que
-  el cierre construye se vea limpio; nunca a menos de 3 s del final.
+  el cierre construye se vea limpio; nunca a menos de 3 s del final. `velo` (0.4–0.9; por defecto el del estilo, 0.66–0.84) lo
+  aclara para que lo encendido siga a la vista bajo la frase final (C3D10 lo mide con ese valor; 2026-12-15). El pie de
+  fuente se va cuando entra «Sígueme en».
 - **Hechos sin número** (`hechos_voz`, opcional, m248): los ids de los `verificacion_*.json` que la voz afirma sin una
   cifra (una opinión atribuida, lo que hace una institución, un lugar). `guion --check` exige que existan (confirmado o
   una_fuente) y `entregar` los lleva a `fuentes.md` con su fuente y su cita, como las cifras.

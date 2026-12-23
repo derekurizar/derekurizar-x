@@ -1,0 +1,90 @@
+{
+ "tipo": "pinabete",
+ "clase": "objeto",
+ "cuando": "pinabete suelto de copa piramidal por pisos (joven regular, adulto de punta aplanada), verde lustroso: un parche en primer plano del bosque de altura",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 13.0,
+  "ancho_m": 13.0,
+  "alto_m": 27.5
+ },
+ "poses": [
+  "mecer",
+  "quieto"
+ ],
+ "variantes": "variante del actor = el verde (lustroso, no oscuro): 0 el del escenario pinaraltura, 1 un poco más hondo, 2 el brote más claro. La FORMA (joven o adulto) no es la variante: va en pose_param.alto",
+ "ejemplo": {
+  "objeto": "pinabete",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "pose": "mecer",
+  "pose_param": {
+   "alto": 27
+  }
+ },
+ "camara_prueba": {
+  "mira": [
+   0,
+   12
+  ],
+  "azimut": 25,
+  "elevacion": 12,
+  "dist": 48
+ },
+ "uso": {
+  "id": "pinabete-cerca",
+  "tipo": "actor",
+  "objeto": "pinabete",
+  "lugar": "pinabete",
+  "rumbo": 0,
+  "tamano": 1,
+  "variante": 0,
+  "pose": "mecer",
+  "pose_param": {
+   "alto": 27,
+   "periodo": 3.4
+  }
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "fuste recto que adelgaza hasta la punta, con su cuello y aletas de raíz que entran al suelo",
+  "copa piramidal en pisos (verticilos): faldas en cono de borde dentado, con flecos de aguja que cuelgan y la cara de abajo en sombra",
+  "las ramas de cada verticilo saliendo del fuste bajo su falda",
+  "joven (≈ 16 m): pirámide regular con ramas casi hasta el suelo y la guía con sus yemas en la punta",
+  "adulto (≈ 27 m): fuste limpio abajo con anillos de corteza y muñones de ramas secas, pisos anchos y la punta aplanada",
+  "cada instancia girada y con su porte por semilla; el viento hacia su rumbo"
+ ],
+ "animado": "pose «mecer» (defecto): el fuste se recuesta apenas con la ráfaga y cada piso se mece con una ola que sube por el árbol (la punta más), con temblor corto de las puntas; «quieto»: casi inmóvil",
+ "gente": false,
+ "distancia_m": [
+  8,
+  250
+ ],
+ "caja_m": [
+  13,
+  13,
+  27.5
+ ],
+ "hechos": [
+  "visual-pinar-h02",
+  "visual-pinar-h03",
+  "visual-pinar-h10"
+ ],
+ "pose_param": {
+  "alto": "metros del árbol, 12–32: menos de 21 = joven (pirámide regular), 21 o más = adulto (punta aplanada); el árbol llega a esa altura. Sin él, la semilla elige (≈ 45 % adultos) con su porte de ficha (16 o 27 m, ± 8 %). Es solo el dibujo: si la voz o la pantalla dicen una altura, se respalda aparte",
+  "periodo": "segundos de la ola que sube por los pisos en «mecer», 2–8 (defecto 3.4; más corto = viento más fuerte)",
+  "fase": "0–1, desfase propio sumado al de la semilla",
+  "nota": "actor quieto: lugar + rumbo; el origen al pie del fuste; el viento sopla hacia el rumbo del actor, así que un parche con el mismo rumbo se mece parejo. tamano 1 = tamaño real. Un parche: varios actores cercanos mezclando jóvenes y adultos (lo verificado: crece en parches)"
+ },
+ "base_prueba": "esquema_liso"
+}

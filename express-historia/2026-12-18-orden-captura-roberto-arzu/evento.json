@@ -1,0 +1,20 @@
+{
+ "tipo": "justicia",
+ "que": "Un juzgado de lavado de dinero giró orden de captura contra el excandidato presidencial Roberto Arzú García-Granados, investigado por el MP por lavado de dinero y financiamiento electoral ilícito",
+ "cuando": "2026-12-18T08:00",
+ "donde": {
+  "nombre": "Ciudad de Guatemala",
+  "depto": "Guatemala"
+ },
+ "central": "nx-h01",
+ "personas": [
+  {
+   "nombre": "Roberto Arzú García-Granados",
+   "papel": "senalado",
+   "rol": "excandidato presidencial; investigado por el MP, sin sentencia"
+  }
+ ],
+ "inicio": "2026-12-18T10:18",
+ "fin": "2026-12-18T10:43",
+ "minutos": 25
+}

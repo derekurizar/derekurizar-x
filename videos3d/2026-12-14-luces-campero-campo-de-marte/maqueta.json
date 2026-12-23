@@ -1,0 +1,2421 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "jacaranda",
+  "fps": 30,
+  "duracion_s": 90.2667,
+  "protagonista": "show",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "LUCES CAMPERO · CAMPO DE MARTE",
+        "texto": "El cielo de la zona 5 revienta",
+        "hasta": 12.3333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "1989",
+        "rotulo": "un aniversario de Pollo Campero",
+        "t": 17.7333,
+        "hasta": 23.7333
+      },
+      {
+        "valor": "1990",
+        "rotulo": "el primer show de fin de año",
+        "t": 23.9667,
+        "hasta": 30.4333
+      },
+      {
+        "valor": "1.3 km",
+        "rotulo": "en línea recta hasta el Campo de Marte",
+        "fuente": "OpenStreetMap (geodato aproximado)",
+        "t": 41.5,
+        "hasta": 46.8
+      },
+      {
+        "valor": "+10,000",
+        "rotulo": "personas en el campo en 2024",
+        "fuente": "Prensa Libre",
+        "t": 49.7667,
+        "hasta": 55.2
+      },
+      {
+        "valor": "2",
+        "rotulo": "personas manejaban los drones en 2023",
+        "fuente": "Prensa Libre",
+        "t": 62.8667,
+        "hasta": 66.7
+      },
+      {
+        "valor": "30",
+        "rotulo": "personas solo para el lanzamiento (2023)",
+        "fuente": "Prensa Libre",
+        "t": 66.7,
+        "hasta": 69.8333
+      },
+      {
+        "valor": "45 s",
+        "rotulo": "tardaba cada dron en subir (2023)",
+        "fuente": "Prensa Libre",
+        "t": 71.1,
+        "hasta": 76.1667
+      },
+      {
+        "valor": "10 min",
+        "rotulo": "de drones y 20 de fuegos (2023)",
+        "fuente": "Prensa Libre",
+        "t": 77.7333,
+        "hasta": 82.4667
+      },
+      {
+        "valor": "36 años",
+        "rotulo": "desde 1990",
+        "t": 82.4667,
+        "hasta": 85.9667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.109
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.164,
+        "end": 0.762
+      },
+      {
+        "text": "el",
+        "start": 0.816,
+        "end": 0.925
+      },
+      {
+        "text": "cielo",
+        "start": 0.979,
+        "end": 1.251
+      },
+      {
+        "text": "de",
+        "start": 1.305,
+        "end": 1.415
+      },
+      {
+        "text": "la",
+        "start": 1.469,
+        "end": 1.577
+      },
+      {
+        "text": "zona",
+        "start": 1.632,
+        "end": 1.85
+      },
+      {
+        "text": "cinco",
+        "start": 1.904,
+        "end": 2.176
+      },
+      {
+        "text": "revienta",
+        "start": 2.23,
+        "end": 2.665
+      },
+      {
+        "text": "en",
+        "start": 2.72,
+        "end": 2.829
+      },
+      {
+        "text": "luces",
+        "start": 2.884,
+        "end": 3.155
+      },
+      {
+        "text": "para",
+        "start": 3.21,
+        "end": 3.427
+      },
+      {
+        "text": "abrir",
+        "start": 3.482,
+        "end": 3.754
+      },
+      {
+        "text": "diciembre.",
+        "start": 3.808,
+        "end": 4.406
+      },
+      {
+        "text": "¿Y",
+        "start": 5.113,
+        "end": 5.168
+      },
+      {
+        "text": "quién",
+        "start": 5.222,
+        "end": 5.498
+      },
+      {
+        "text": "lanza",
+        "start": 5.552,
+        "end": 5.827
+      },
+      {
+        "text": "todo",
+        "start": 5.882,
+        "end": 6.102
+      },
+      {
+        "text": "eso",
+        "start": 6.157,
+        "end": 6.321
+      },
+      {
+        "text": "sobre",
+        "start": 6.377,
+        "end": 6.651
+      },
+      {
+        "text": "un",
+        "start": 6.707,
+        "end": 6.816
+      },
+      {
+        "text": "campo",
+        "start": 6.871,
+        "end": 7.146
+      },
+      {
+        "text": "lleno",
+        "start": 7.201,
+        "end": 7.476
+      },
+      {
+        "text": "de",
+        "start": 7.53,
+        "end": 7.64
+      },
+      {
+        "text": "gente?",
+        "start": 7.696,
+        "end": 8.08
+      },
+      {
+        "text": "Son",
+        "start": 8.831,
+        "end": 9.006
+      },
+      {
+        "text": "las",
+        "start": 9.065,
+        "end": 9.239
+      },
+      {
+        "text": "Luces",
+        "start": 9.299,
+        "end": 9.59
+      },
+      {
+        "text": "Campero,",
+        "start": 9.649,
+        "end": 10.175
+      },
+      {
+        "text": "gratis",
+        "start": 10.233,
+        "end": 10.584
+      },
+      {
+        "text": "en",
+        "start": 10.642,
+        "end": 10.759
+      },
+      {
+        "text": "el",
+        "start": 10.818,
+        "end": 10.934
+      },
+      {
+        "text": "Campo",
+        "start": 10.992,
+        "end": 11.285
+      },
+      {
+        "text": "de",
+        "start": 11.343,
+        "end": 11.46
+      },
+      {
+        "text": "Marte.",
+        "start": 11.519,
+        "end": 11.928
+      },
+      {
+        "text": "Este",
+        "start": 12.738,
+        "end": 12.951
+      },
+      {
+        "text": "trece",
+        "start": 13.005,
+        "end": 13.272
+      },
+      {
+        "text": "de",
+        "start": 13.326,
+        "end": 13.433
+      },
+      {
+        "text": "diciembre,",
+        "start": 13.487,
+        "end": 14.076
+      },
+      {
+        "text": "el",
+        "start": 14.13,
+        "end": 14.236
+      },
+      {
+        "text": "show",
+        "start": 14.29,
+        "end": 14.504
+      },
+      {
+        "text": "estaba",
+        "start": 14.558,
+        "end": 14.879
+      },
+      {
+        "text": "previsto",
+        "start": 14.932,
+        "end": 15.361
+      },
+      {
+        "text": "a",
+        "start": 15.414,
+        "end": 15.468
+      },
+      {
+        "text": "las",
+        "start": 15.521,
+        "end": 15.681
+      },
+      {
+        "text": "diecinueve",
+        "start": 15.735,
+        "end": 16.271
+      },
+      {
+        "text": "horas.",
+        "start": 16.324,
+        "end": 16.699
+      },
+      {
+        "text": "Empezaron",
+        "start": 17.285,
+        "end": 17.778
+      },
+      {
+        "text": "en",
+        "start": 17.832,
+        "end": 17.941
+      },
+      {
+        "text": "mil",
+        "start": 17.997,
+        "end": 18.161
+      },
+      {
+        "text": "novecientos",
+        "start": 18.215,
+        "end": 18.818
+      },
+      {
+        "text": "ochenta",
+        "start": 18.872,
+        "end": 19.255
+      },
+      {
+        "text": "y",
+        "start": 19.31,
+        "end": 19.365
+      },
+      {
+        "text": "nueve,",
+        "start": 19.42,
+        "end": 19.802
+      },
+      {
+        "text": "como",
+        "start": 19.857,
+        "end": 20.076
+      },
+      {
+        "text": "un",
+        "start": 20.131,
+        "end": 20.241
+      },
+      {
+        "text": "aniversario",
+        "start": 20.295,
+        "end": 20.897
+      },
+      {
+        "text": "de",
+        "start": 20.951,
+        "end": 21.061
+      },
+      {
+        "text": "Pollo",
+        "start": 21.116,
+        "end": 21.39
+      },
+      {
+        "text": "Campero",
+        "start": 21.444,
+        "end": 21.828
+      },
+      {
+        "text": "y",
+        "start": 22.116,
+        "end": 22.171
+      },
+      {
+        "text": "sin",
+        "start": 22.228,
+        "end": 22.396
+      },
+      {
+        "text": "nada",
+        "start": 22.452,
+        "end": 22.677
+      },
+      {
+        "text": "de",
+        "start": 22.732,
+        "end": 22.845
+      },
+      {
+        "text": "Navidad.",
+        "start": 22.901,
+        "end": 23.406
+      },
+      {
+        "text": "En",
+        "start": 24.048,
+        "end": 24.159
+      },
+      {
+        "text": "mil",
+        "start": 24.214,
+        "end": 24.381
+      },
+      {
+        "text": "novecientos",
+        "start": 24.435,
+        "end": 25.045
+      },
+      {
+        "text": "noventa",
+        "start": 25.101,
+        "end": 25.488
+      },
+      {
+        "text": "se",
+        "start": 25.543,
+        "end": 25.654
+      },
+      {
+        "text": "repitieron",
+        "start": 25.71,
+        "end": 26.263
+      },
+      {
+        "text": "en",
+        "start": 26.319,
+        "end": 26.43
+      },
+      {
+        "text": "fin",
+        "start": 26.485,
+        "end": 26.651
+      },
+      {
+        "text": "de",
+        "start": 26.707,
+        "end": 26.818
+      },
+      {
+        "text": "año,",
+        "start": 26.873,
+        "end": 27.15
+      },
+      {
+        "text": "y",
+        "start": 27.205,
+        "end": 27.261
+      },
+      {
+        "text": "desde",
+        "start": 27.316,
+        "end": 27.593
+      },
+      {
+        "text": "entonces",
+        "start": 27.649,
+        "end": 28.091
+      },
+      {
+        "text": "abren",
+        "start": 28.147,
+        "end": 28.424
+      },
+      {
+        "text": "las",
+        "start": 28.48,
+        "end": 28.646
+      },
+      {
+        "text": "fiestas",
+        "start": 28.701,
+        "end": 29.089
+      },
+      {
+        "text": "de",
+        "start": 29.144,
+        "end": 29.255
+      },
+      {
+        "text": "diciembre.",
+        "start": 29.311,
+        "end": 29.92
+      },
+      {
+        "text": "Este",
+        "start": 30.7,
+        "end": 30.927
+      },
+      {
+        "text": "año,",
+        "start": 30.984,
+        "end": 31.267
+      },
+      {
+        "text": "antes",
+        "start": 31.325,
+        "end": 31.608
+      },
+      {
+        "text": "de",
+        "start": 31.665,
+        "end": 31.778
+      },
+      {
+        "text": "la",
+        "start": 31.835,
+        "end": 31.948
+      },
+      {
+        "text": "capital,",
+        "start": 32.005,
+        "end": 32.516
+      },
+      {
+        "text": "pasaron",
+        "start": 32.573,
+        "end": 32.97
+      },
+      {
+        "text": "por",
+        "start": 33.026,
+        "end": 33.197
+      },
+      {
+        "text": "Quetzaltenango",
+        "start": 33.254,
+        "end": 34.048
+      },
+      {
+        "text": "y",
+        "start": 34.105,
+        "end": 34.162
+      },
+      {
+        "text": "Chiquimula.",
+        "start": 34.218,
+        "end": 34.899
+      },
+      {
+        "text": "En",
+        "start": 35.7,
+        "end": 35.807
+      },
+      {
+        "text": "dos",
+        "start": 35.861,
+        "end": 36.022
+      },
+      {
+        "text": "mil",
+        "start": 36.075,
+        "end": 36.236
+      },
+      {
+        "text": "veinticinco,",
+        "start": 36.29,
+        "end": 36.988
+      },
+      {
+        "text": "su",
+        "start": 37.042,
+        "end": 37.149
+      },
+      {
+        "text": "resplandor",
+        "start": 37.203,
+        "end": 37.739
+      },
+      {
+        "text": "iluminó",
+        "start": 37.793,
+        "end": 38.168
+      },
+      {
+        "text": "varias",
+        "start": 38.222,
+        "end": 38.544
+      },
+      {
+        "text": "zonas",
+        "start": 38.597,
+        "end": 38.866
+      },
+      {
+        "text": "de",
+        "start": 38.92,
+        "end": 39.027
+      },
+      {
+        "text": "la",
+        "start": 39.081,
+        "end": 39.188
+      },
+      {
+        "text": "ciudad.",
+        "start": 39.242,
+        "end": 39.671
+      },
+      {
+        "text": "La",
+        "start": 40.198,
+        "end": 40.297
+      },
+      {
+        "text": "Torre",
+        "start": 40.346,
+        "end": 40.593
+      },
+      {
+        "text": "del",
+        "start": 40.642,
+        "end": 40.789
+      },
+      {
+        "text": "Reformador,",
+        "start": 40.839,
+        "end": 41.43
+      },
+      {
+        "text": "a",
+        "start": 41.63,
+        "end": 41.687
+      },
+      {
+        "text": "poco",
+        "start": 41.745,
+        "end": 41.975
+      },
+      {
+        "text": "más",
+        "start": 42.033,
+        "end": 42.205
+      },
+      {
+        "text": "de",
+        "start": 42.263,
+        "end": 42.377
+      },
+      {
+        "text": "un",
+        "start": 42.435,
+        "end": 42.55
+      },
+      {
+        "text": "kilómetro",
+        "start": 42.607,
+        "end": 43.125
+      },
+      {
+        "text": "en",
+        "start": 43.183,
+        "end": 43.297
+      },
+      {
+        "text": "línea",
+        "start": 43.355,
+        "end": 43.643
+      },
+      {
+        "text": "recta,",
+        "start": 43.7,
+        "end": 44.103
+      },
+      {
+        "text": "es",
+        "start": 44.315,
+        "end": 44.431
+      },
+      {
+        "text": "uno",
+        "start": 44.488,
+        "end": 44.661
+      },
+      {
+        "text": "de",
+        "start": 44.718,
+        "end": 44.834
+      },
+      {
+        "text": "los",
+        "start": 44.891,
+        "end": 45.064
+      },
+      {
+        "text": "miradores",
+        "start": 45.121,
+        "end": 45.639
+      },
+      {
+        "text": "recomendados.",
+        "start": 45.696,
+        "end": 46.502
+      },
+      {
+        "text": "En",
+        "start": 47.074,
+        "end": 47.183
+      },
+      {
+        "text": "dos",
+        "start": 47.236,
+        "end": 47.399
+      },
+      {
+        "text": "mil",
+        "start": 47.454,
+        "end": 47.616
+      },
+      {
+        "text": "veinticuatro,",
+        "start": 47.671,
+        "end": 48.431
+      },
+      {
+        "text": "según",
+        "start": 48.485,
+        "end": 48.756
+      },
+      {
+        "text": "la",
+        "start": 48.811,
+        "end": 48.919
+      },
+      {
+        "text": "empresa,",
+        "start": 48.974,
+        "end": 49.462
+      },
+      {
+        "text": "llegaron",
+        "start": 49.516,
+        "end": 49.95
+      },
+      {
+        "text": "más",
+        "start": 50.005,
+        "end": 50.167
+      },
+      {
+        "text": "de",
+        "start": 50.222,
+        "end": 50.33
+      },
+      {
+        "text": "diez",
+        "start": 50.385,
+        "end": 50.602
+      },
+      {
+        "text": "mil",
+        "start": 50.655,
+        "end": 50.818
+      },
+      {
+        "text": "personas",
+        "start": 50.873,
+        "end": 51.307
+      },
+      {
+        "text": "al",
+        "start": 51.361,
+        "end": 51.47
+      },
+      {
+        "text": "campo.",
+        "start": 51.524,
+        "end": 51.904
+      },
+      {
+        "text": "Pero",
+        "start": 52.276,
+        "end": 52.507
+      },
+      {
+        "text": "lo",
+        "start": 52.565,
+        "end": 52.68
+      },
+      {
+        "text": "que",
+        "start": 52.737,
+        "end": 52.91
+      },
+      {
+        "text": "miran",
+        "start": 52.968,
+        "end": 53.256
+      },
+      {
+        "text": "allá",
+        "start": 53.314,
+        "end": 53.545
+      },
+      {
+        "text": "arriba",
+        "start": 53.602,
+        "end": 53.947
+      },
+      {
+        "text": "se",
+        "start": 54.005,
+        "end": 54.121
+      },
+      {
+        "text": "arma",
+        "start": 54.178,
+        "end": 54.409
+      },
+      {
+        "text": "en",
+        "start": 54.466,
+        "end": 54.582
+      },
+      {
+        "text": "el",
+        "start": 54.639,
+        "end": 54.755
+      },
+      {
+        "text": "suelo.",
+        "start": 55.035,
+        "end": 55.057
+      },
+      {
+        "text": "En",
+        "start": 55.533,
+        "end": 55.65
+      },
+      {
+        "text": "dos",
+        "start": 55.708,
+        "end": 55.882
+      },
+      {
+        "text": "mil",
+        "start": 55.94,
+        "end": 56.114
+      },
+      {
+        "text": "veintitrés",
+        "start": 56.172,
+        "end": 56.753
+      },
+      {
+        "text": "llegaron",
+        "start": 56.811,
+        "end": 57.277
+      },
+      {
+        "text": "los",
+        "start": 57.335,
+        "end": 57.51
+      },
+      {
+        "text": "pirodrones:",
+        "start": 57.567,
+        "end": 58.265
+      },
+      {
+        "text": "drones",
+        "start": 58.771,
+        "end": 59.09
+      },
+      {
+        "text": "que",
+        "start": 59.143,
+        "end": 59.303
+      },
+      {
+        "text": "llevan",
+        "start": 59.356,
+        "end": 59.676
+      },
+      {
+        "text": "su",
+        "start": 59.729,
+        "end": 59.836
+      },
+      {
+        "text": "propia",
+        "start": 59.889,
+        "end": 60.209
+      },
+      {
+        "text": "pirotecnia",
+        "start": 60.261,
+        "end": 60.794
+      },
+      {
+        "text": "y",
+        "start": 60.848,
+        "end": 60.901
+      },
+      {
+        "text": "la",
+        "start": 60.954,
+        "end": 61.061
+      },
+      {
+        "text": "encienden",
+        "start": 61.114,
+        "end": 61.593
+      },
+      {
+        "text": "a",
+        "start": 61.647,
+        "end": 61.701
+      },
+      {
+        "text": "distancia.",
+        "start": 61.753,
+        "end": 62.34
+      },
+      {
+        "text": "Dos",
+        "start": 63.114,
+        "end": 63.275
+      },
+      {
+        "text": "personas",
+        "start": 63.328,
+        "end": 63.757
+      },
+      {
+        "text": "manejaban",
+        "start": 63.811,
+        "end": 64.292
+      },
+      {
+        "text": "los",
+        "start": 64.346,
+        "end": 64.506
+      },
+      {
+        "text": "trescientos",
+        "start": 64.56,
+        "end": 65.149
+      },
+      {
+        "text": "desde",
+        "start": 65.202,
+        "end": 65.471
+      },
+      {
+        "text": "una",
+        "start": 65.523,
+        "end": 65.684
+      },
+      {
+        "text": "computadora,",
+        "start": 65.738,
+        "end": 66.434
+      },
+      {
+        "text": "y",
+        "start": 66.941,
+        "end": 66.995
+      },
+      {
+        "text": "otras",
+        "start": 67.049,
+        "end": 67.317
+      },
+      {
+        "text": "treinta",
+        "start": 67.371,
+        "end": 67.746
+      },
+      {
+        "text": "se",
+        "start": 67.8,
+        "end": 67.907
+      },
+      {
+        "text": "dedicaban",
+        "start": 67.961,
+        "end": 68.443
+      },
+      {
+        "text": "solo",
+        "start": 68.497,
+        "end": 68.711
+      },
+      {
+        "text": "a",
+        "start": 68.765,
+        "end": 68.819
+      },
+      {
+        "text": "lanzarlos.",
+        "start": 68.872,
+        "end": 69.462
+      },
+      {
+        "text": "Cada",
+        "start": 70.191,
+        "end": 70.403
+      },
+      {
+        "text": "uno",
+        "start": 70.457,
+        "end": 70.616
+      },
+      {
+        "text": "tardaba",
+        "start": 70.67,
+        "end": 71.042
+      },
+      {
+        "text": "unos",
+        "start": 71.095,
+        "end": 71.308
+      },
+      {
+        "text": "cuarenta",
+        "start": 71.361,
+        "end": 71.787
+      },
+      {
+        "text": "y",
+        "start": 71.841,
+        "end": 71.893
+      },
+      {
+        "text": "cinco",
+        "start": 71.947,
+        "end": 72.212
+      },
+      {
+        "text": "segundos",
+        "start": 72.266,
+        "end": 72.691
+      },
+      {
+        "text": "en",
+        "start": 72.745,
+        "end": 72.851
+      },
+      {
+        "text": "subir,",
+        "start": 72.904,
+        "end": 73.277
+      },
+      {
+        "text": "y",
+        "start": 73.33,
+        "end": 73.383
+      },
+      {
+        "text": "las",
+        "start": 73.436,
+        "end": 73.596
+      },
+      {
+        "text": "figuras",
+        "start": 73.65,
+        "end": 74.021
+      },
+      {
+        "text": "llegaban",
+        "start": 74.075,
+        "end": 74.501
+      },
+      {
+        "text": "a",
+        "start": 74.553,
+        "end": 74.607
+      },
+      {
+        "text": "ciento",
+        "start": 74.661,
+        "end": 74.98
+      },
+      {
+        "text": "noventa",
+        "start": 75.032,
+        "end": 75.405
+      },
+      {
+        "text": "metros.",
+        "start": 75.458,
+        "end": 75.884
+      },
+      {
+        "text": "Ese",
+        "start": 76.44,
+        "end": 76.626
+      },
+      {
+        "text": "año,",
+        "start": 76.689,
+        "end": 76.998
+      },
+      {
+        "text": "el",
+        "start": 77.059,
+        "end": 77.184
+      },
+      {
+        "text": "show",
+        "start": 77.246,
+        "end": 77.494
+      },
+      {
+        "text": "fue",
+        "start": 77.556,
+        "end": 77.741
+      },
+      {
+        "text": "de",
+        "start": 77.803,
+        "end": 77.928
+      },
+      {
+        "text": "diez",
+        "start": 77.989,
+        "end": 78.238
+      },
+      {
+        "text": "minutos",
+        "start": 78.299,
+        "end": 78.733
+      },
+      {
+        "text": "de",
+        "start": 78.795,
+        "end": 78.919
+      },
+      {
+        "text": "drones",
+        "start": 78.981,
+        "end": 79.353
+      },
+      {
+        "text": "y,",
+        "start": 79.415,
+        "end": 79.6
+      },
+      {
+        "text": "después,",
+        "start": 79.662,
+        "end": 80.22
+      },
+      {
+        "text": "veinte",
+        "start": 80.479,
+        "end": 80.801
+      },
+      {
+        "text": "de",
+        "start": 80.855,
+        "end": 80.963
+      },
+      {
+        "text": "pirotecnia.",
+        "start": 81.017,
+        "end": 81.661
+      },
+      {
+        "text": "Treinta",
+        "start": 82.467,
+        "end": 82.851
+      },
+      {
+        "text": "y",
+        "start": 82.906,
+        "end": 82.961
+      },
+      {
+        "text": "seis",
+        "start": 83.016,
+        "end": 83.236
+      },
+      {
+        "text": "años",
+        "start": 83.29,
+        "end": 83.51
+      },
+      {
+        "text": "después,",
+        "start": 83.565,
+        "end": 84.059
+      },
+      {
+        "text": "diciembre",
+        "start": 84.114,
+        "end": 84.608
+      },
+      {
+        "text": "todavía",
+        "start": 84.663,
+        "end": 85.048
+      },
+      {
+        "text": "empieza",
+        "start": 85.102,
+        "end": 85.487
+      },
+      {
+        "text": "aquí,",
+        "start": 85.541,
+        "end": 85.871
+      },
+      {
+        "text": "mirando",
+        "start": 85.926,
+        "end": 86.31
+      },
+      {
+        "text": "hacia",
+        "start": 86.365,
+        "end": 86.639
+      },
+      {
+        "text": "arriba.",
+        "start": 86.695,
+        "end": 87.134
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        30.7,
+        55.5333
+      ]
+    },
+    "seguir": {
+      "t": 45.1333,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: Prensa Libre, AGN, Emisoras Unidas · Mapa: © colaboradores de OpenStreetMap, Mapzen, geoBoundaries",
+    "handle": "@DerekUrizar",
+    "aviso": "Lanzamiento: esquema · no a escala",
+    "cierre": {
+      "t": 86.3667,
+      "frase": "Diciembre empieza aquí, mirando hacia arriba.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-14",
+  "oficio": 5,
+  "mundos": {
+    "campo": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "noche",
+      "sonido": "amb-noche",
+      "lugares": {
+        "campo-marte": {
+          "lon": -90.504538,
+          "lat": 14.6134528,
+          "nombre": "Campo de Marte, zona 5",
+          "hecho": "lugar-h01",
+          "nota": "coordenada aproximada (Nominatim: Tribuna Militar dentro del Campo de Marte; lugar-lugar-campo-marte)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "suelo",
+          "tipo": "sueloosm",
+          "lugar": "campo-marte",
+          "radio_m": 700,
+          "clases": [
+            "todas"
+          ],
+          "cesped_variacion": 0.5,
+          "setos": true
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "vestido": "bloque",
+          "tono_variado": 0.4,
+          "equipos_techo": true
+        },
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.5,
+          "radio_m": 600,
+          "centro": "campo-marte"
+        },
+        {
+          "id": "show",
+          "tipo": "campomarteshow",
+          "lugar": "campo-marte",
+          "rumbo": 0,
+          "gente": 360,
+          "llenar": 1,
+          "escenario": 1,
+          "despegar": 0,
+          "drones": 0,
+          "alto_m": 40,
+          "operadores": 2,
+          "agentes": 4,
+          "personajes": true,
+          "semilla": 1
+        },
+        {
+          "id": "agente-1",
+          "tipo": "actor",
+          "objeto": "policia",
+          "lugar": "show.calzada",
+          "lado_m": 3,
+          "pose": "vigilar",
+          "tamano": 1.8
+        },
+        {
+          "id": "agente-2",
+          "tipo": "actor",
+          "objeto": "policia",
+          "lugar": "show.entrada",
+          "lado_m": -3,
+          "pose": "de_pie",
+          "tamano": 1.8
+        },
+        {
+          "id": "nina-1",
+          "tipo": "actor",
+          "objeto": "nina",
+          "lugar": "show.publico",
+          "lado_m": 4,
+          "pose": "de_pie",
+          "tamano": 2.2
+        },
+        {
+          "id": "nino-1",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "show.publico",
+          "lado_m": 5,
+          "pose": "de_pie",
+          "tamano": 2.2
+        },
+        {
+          "id": "mama-1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "show.publico",
+          "lado_m": -4,
+          "pose": "de_pie",
+          "tamano": 1.8
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "show.canchas",
+          "lado_m": -5
+        }
+      ],
+      "protagonista": "show",
+      "notas": "El escenario del show (b1) y los eventos pirodrones (b2) y pirotecnia (b3) entran cuando el constructor los registre; mientras, el campo con sueloosm. Gancho y cierre: el cierre vuelve aquí (C3D13). Sin `hora`: el estilo noche ya es la noche del show (19 h, show-c02); si el usuario elige `dia`, va con hora noche.",
+      "escena": {
+        "que_pasa": "La noche del show de fin de año en el Campo de Marte, zona 5: el público frente a un escenario con altavoces; suben los drones con sus figuras y después abre la pirotecnia desde el frente y los laterales del escenario.",
+        "quien": "el público (familias, niños y amigos) y unos agentes de tránsito alrededor del campo",
+        "con_que": "un escenario genérico con altavoces, pirodrones y fuegos artificiales",
+        "se_mueve": "los drones que despegan del suelo y forman un corazón, las salvas que abren sobre el campo, la gente que mira hacia arriba, los haces del escenario",
+        "sostiene": [
+          {
+            "que": "el Campo de Marte de noche, con canchas y una calzada principal",
+            "hecho": "visual-campo-h01"
+          },
+          {
+            "que": "árboles en el campo",
+            "hecho": "visual-campo-h02"
+          },
+          {
+            "que": "público de familias, niños y amigos",
+            "hecho": "visual-campo-h03"
+          },
+          {
+            "que": "un escenario oficial con altavoces",
+            "hecho": "visual-campo-h04"
+          },
+          {
+            "que": "drones con figuras y después la pirotecnia",
+            "hecho": "visual-campo-h05"
+          },
+          {
+            "que": "un corazón como figura de los pirodrones",
+            "hecho": "visual-campo-h06"
+          },
+          {
+            "que": "los pirodrones despegan del suelo",
+            "hecho": "visual-campo-h07"
+          },
+          {
+            "que": "fuegos desde el frente y los laterales del escenario",
+            "hecho": "visual-campo-h10"
+          },
+          {
+            "que": "de noche",
+            "hecho": "visual-campo-h11"
+          },
+          {
+            "que": "agentes de la PMT alrededor del campo",
+            "hecho": "visual-campo-h13"
+          },
+          {
+            "que": "la forma del escenario, torres de luz, vallas y el sitio de despegue",
+            "generico": true
+          },
+          {
+            "que": "la cantidad, la ropa y el orden de la gente",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "vistas": {
+      "escala": "ciudad",
+      "set": "capital",
+      "estilo": "noche",
+      "sonido": "amb-ciudad",
+      "lugares": {
+        "campo-marte": {
+          "lon": -90.504538,
+          "lat": 14.6134528,
+          "nombre": "Campo de Marte, zona 5",
+          "hecho": "lugar-h01",
+          "nota": "coordenada aproximada (Nominatim: Tribuna Militar dentro del Campo de Marte; lugar-lugar-campo-marte)"
+        },
+        "torre-reformador": {
+          "lon": -90.5166152,
+          "lat": 14.6130048,
+          "nombre": "Torre del Reformador, zona 9",
+          "hecho": "lugar-h08",
+          "nota": "aproximada (Nominatim; lugar-lugar-torre-reformador)"
+        },
+        "cuatro-grados-norte": {
+          "lon": -90.5157233,
+          "lat": 14.6198985,
+          "nombre": "4 Grados Norte, zona 4",
+          "hecho": "lugar-h05",
+          "nota": "aproximada (Nominatim; lugar-lugar-4-grados-norte)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "ciudad",
+          "tipo": "zonasespiral",
+          "vestido": "hoy",
+          "encendidas": [
+            "5"
+          ],
+          "espiral": 0,
+          "limites": "centros",
+          "carros": 0.6,
+          "vecinos": [
+            "santa-catarina-pinula"
+          ],
+          "zonas_tenue": 0.35
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "vestido": "bloque"
+        },
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria"
+          ]
+        },
+        {
+          "id": "suelo",
+          "tipo": "sueloosm",
+          "lugar": "campo-marte",
+          "radio_m": 3000,
+          "clases": [
+            "todas"
+          ],
+          "cesped_variacion": 0.5,
+          "setos": false
+        },
+        {
+          "id": "arbolado",
+          "tipo": "arboladotraficoosm",
+          "lugar": "campo-marte",
+          "radio_m": 3000,
+          "arboles_clases": [
+            "primaria",
+            "secundaria"
+          ],
+          "arboles_sep_m": 20,
+          "jardineras": false,
+          "luminarias": true,
+          "carros_clases": [
+            "primaria",
+            "secundaria"
+          ],
+          "carros_densidad": 0.6,
+          "vel_kmh": 35,
+          "tamano": 3,
+          "semilla": 1
+        },
+        {
+          "id": "bus-1",
+          "tipo": "actor",
+          "objeto": "bus",
+          "lugar": "zona-5",
+          "lado_m": 5,
+          "tamano": 3
+        }
+      ],
+      "protagonista": "ciudad",
+      "notas": "Cota del Campo de Marte a cada mirador con su distancia en línea recta (lugar-c09–c12, fuente en pantalla). El resplandor sale del evento pirotecnia (b3) a escala de ciudad. Sin `hora`: el estilo noche ya es la noche del show (19 h, show-c02); si el usuario elige `dia`, va con hora noche. Bulevar Vista Hermosa y Carretera a El Salvador caen fuera de la caja del set capital (M3D2): en el gancho no van; el guion cuenta los miradores dentro del set (Torre del Reformador, 4 Grados Norte) o pide otro set.",
+      "escena": {
+        "que_pasa": "La noche del show, la capital de lejos: sobre la zona 5 abren los fuegos y su resplandor llega a otras zonas; desde la Torre del Reformador se puede ver.",
+        "quien": "nadie",
+        "con_que": "los fuegos del Campo de Marte, las calles y edificios de la capital",
+        "se_mueve": "las salvas sobre la zona 5, el resplandor, los carros por las vías primarias",
+        "sostiene": [
+          {
+            "que": "el resplandor sobre varias zonas (2025)",
+            "hecho": "visual-vistas-h01"
+          },
+          {
+            "que": "la Torre del Reformador como mirador",
+            "hecho": "visual-vistas-h02"
+          },
+          {
+            "que": "la Torre del Reformador en la zona 9",
+            "hecho": "visual-vistas-h04"
+          },
+          {
+            "que": "tráfico ilustrativo en vías primarias",
+            "hecho": "visual-vistas-h07"
+          },
+          {
+            "que": "la distancia en línea recta al Campo de Marte",
+            "hecho": "visual-vistas-c01"
+          },
+          {
+            "que": "la intensidad y el color del resplandor",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "lanzamiento": {
+      "escala": "esquema",
+      "receta": "campo",
+      "estilo": "plano",
+      "sonido": "ninguno",
+      "piezas": [
+        {
+          "id": "lanzamiento",
+          "tipo": "plataformapirodrones",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "filas": 20,
+          "por_fila": 15,
+          "paso_m": 2,
+          "tamano_dron": 1.4,
+          "cuadrilla": 30,
+          "operadores": 2,
+          "colocar": 0,
+          "despegar": 0,
+          "ceder": 0,
+          "fuegos": 0,
+          "alto_m": 24,
+          "entorno": true,
+          "personajes": true,
+          "semilla": 1,
+          "pantalla_encendida": true,
+          "volver": true
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.4,
+          "radio_m": 120
+        },
+        {
+          "id": "tecnico-1",
+          "tipo": "actor",
+          "objeto": "mecanico",
+          "lugar": "lanzamiento.cuadrilla",
+          "lado_m": 2,
+          "pose": "cuclillas"
+        },
+        {
+          "id": "tecnico-2",
+          "tipo": "actor",
+          "objeto": "mecanico",
+          "lugar": "lanzamiento.cuadrilla",
+          "lado_m": -2,
+          "pose": "de_pie"
+        },
+        {
+          "id": "camion",
+          "tipo": "actor",
+          "objeto": "camion",
+          "lugar": "lanzamiento.filas",
+          "lado_m": 5,
+          "rumbo": 90
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "lanzamiento.filas",
+          "lado_m": -5
+        },
+        {
+          "id": "carro-1",
+          "tipo": "actor",
+          "objeto": "carro",
+          "lugar": "lanzamiento.cuadrilla",
+          "lado_m": 5,
+          "rumbo": 90
+        }
+      ],
+      "protagonista": "lanzamiento",
+      "notas": "Esquema del mecanismo (2023): el escenario b4 y el objeto/evento b2. Lleva «Esquema» en el aviso y nombres genéricos (plataforma, mesa de control). Sin `hora`: es un corte de mecanismo en plano técnico.",
+      "escena": {
+        "que_pasa": "Un lanzamiento de pirodrones (2023): dos operadores comandan los drones desde una computadora, una cuadrilla se dedica al lanzamiento, los drones suben del suelo, forman una figura y encienden sus fuegos.",
+        "quien": "dos operadores en la mesa y la cuadrilla de lanzamiento",
+        "con_que": "pirodrones ligeros con su módulo de fuegos, una computadora que los coordina",
+        "se_mueve": "la cuadrilla revisa los drones y se encienden sus luces, los drones despegan escalonados y forman un mundo, el módulo suelta chispas, abren los fuegos",
+        "sostiene": [
+          {
+            "que": "el pirodron genérico",
+            "hecho": "visual-lanzamiento-h01"
+          },
+          {
+            "que": "el módulo de fuegos con chispas",
+            "hecho": "visual-lanzamiento-h02"
+          },
+          {
+            "que": "drones ligeros coordinados por software",
+            "hecho": "visual-lanzamiento-h03"
+          },
+          {
+            "que": "dos operadores frente a una computadora",
+            "hecho": "visual-lanzamiento-h04"
+          },
+          {
+            "que": "la cuadrilla de lanzamiento",
+            "hecho": "visual-lanzamiento-h05"
+          },
+          {
+            "que": "los drones parten del suelo y suben",
+            "hecho": "visual-lanzamiento-h06"
+          },
+          {
+            "que": "una figura de mundo a 190 m",
+            "hecho": "visual-lanzamiento-h07"
+          },
+          {
+            "que": "pirotecnia desde el frente",
+            "hecho": "visual-lanzamiento-h09"
+          },
+          {
+            "que": "la plataforma, las filas, la carpa, la mesa y el camión",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema del mecanismo: las fuentes dicen cuántos manejan los drones, cuánto tardan y a qué altura llegan, no cómo se ve el sitio de lanzamiento."
+      },
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      }
+    },
+    "gira": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "noche",
+      "sonido": "ninguno",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "ubicacion",
+          "tipo": "ubicacion",
+          "departamento": "GT01",
+          "tambien": [
+            "GT09",
+            "GT20"
+          ]
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "quetzaltenango",
+            "chiquimula",
+            "guatemala"
+          ]
+        }
+      ],
+      "protagonista": "ubicacion",
+      "notas": "Momento de mapa ≤ 8 s (C3D20): país → Quetzaltenango (GT09) → Chiquimula (GT20) → Guatemala (GT01). Arcos `mudar` de una sede a la siguiente, no un camino."
+    }
+  },
+  "tramos": [
+    {
+      "id": "campo-1",
+      "mundo": "campo",
+      "desde": 0.0,
+      "hasta": 30.7,
+      "camara": [
+        {
+          "mira": "show.frente",
+          "azimut": 90,
+          "elevacion": 14,
+          "dist_m": 250,
+          "mira_lev_m": 45,
+          "t": 0.0
+        },
+        {
+          "mira": "show.publico",
+          "azimut": 100,
+          "elevacion": 12,
+          "dist_m": 160,
+          "mira_lev_m": 35,
+          "t": 4.4
+        },
+        {
+          "mira": "show.despegue",
+          "azimut": 112,
+          "elevacion": 14,
+          "dist_m": 160,
+          "t": 5.5667
+        },
+        {
+          "mira": "show.publico",
+          "azimut": 118,
+          "elevacion": 10,
+          "dist_m": 400,
+          "mira_lev_m": 60,
+          "t": 11.9333
+        },
+        {
+          "mira": "show.publico",
+          "azimut": 122,
+          "elevacion": 12,
+          "dist_m": 330,
+          "mira_lev_m": 50,
+          "t": 14.1333
+        },
+        {
+          "mira": "show.escenario",
+          "azimut": 135,
+          "elevacion": 14,
+          "dist_m": 200,
+          "t": 17.3
+        },
+        {
+          "mira": "show.escenario",
+          "azimut": 145,
+          "elevacion": 10,
+          "dist_m": 220,
+          "t": 23.4
+        },
+        {
+          "mira": "show.frente",
+          "azimut": 138,
+          "elevacion": 8,
+          "dist_m": 220,
+          "mira_lev_m": 40,
+          "t": 25.5333
+        },
+        {
+          "mira": "show.frente",
+          "azimut": 125,
+          "elevacion": 10,
+          "dist_m": 220,
+          "mira_lev_m": 40,
+          "t": 29.9333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 7,
+          "tipo": "pirotecnia",
+          "lugar": "show.frente",
+          "rumbo": 0,
+          "origen": "ambos",
+          "ancho_m": 90,
+          "alto_min_m": 50,
+          "alto_max_m": 200,
+          "salvas": 12,
+          "por_salva": 20,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "pieza": "show",
+          "semilla": 1,
+          "sfx": "impacto",
+          "fuentes": 0.6,
+          "punta": "rosa"
+        },
+        {
+          "t": 0.0,
+          "dur": 7,
+          "tipo": "pirotecnia",
+          "lugar": "show.frente",
+          "rumbo": 0,
+          "origen": "laterales",
+          "ancho_m": 80,
+          "alto_min_m": 60,
+          "alto_max_m": 170,
+          "salvas": 12,
+          "por_salva": 12,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "pieza": "show",
+          "semilla": 7,
+          "fuentes": 0.6,
+          "punta": "rosa"
+        },
+        {
+          "dur": 16,
+          "tipo": "pirodrones",
+          "desde": "show.despegue",
+          "pieza": "show",
+          "cuantos": 300,
+          "subida_s": 2.5,
+          "forma_s": 1.5,
+          "alto_m": 190,
+          "ancho_m": 110,
+          "figura": "corazon",
+          "chispas": "figura",
+          "color": "figura",
+          "semilla": 1,
+          "sfx": "whoosh",
+          "tamano_dron": 0.6,
+          "t": 5.1
+        },
+        {
+          "dur": 6,
+          "tipo": "pirotecnia",
+          "lugar": "show.frente",
+          "rumbo": 0,
+          "origen": "laterales",
+          "ancho_m": 60,
+          "alto_min_m": 50,
+          "alto_max_m": 160,
+          "salvas": 2,
+          "por_salva": 6,
+          "pieza": "show",
+          "semilla": 3,
+          "fuentes": 0.6,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "punta": "rosa",
+          "t": 17.3
+        },
+        {
+          "dur": 5.166,
+          "tipo": "pirotecnia",
+          "lugar": "show.frente",
+          "rumbo": 0,
+          "origen": "ambos",
+          "ancho_m": 60,
+          "alto_min_m": 50,
+          "alto_max_m": 250,
+          "salvas": 4,
+          "por_salva": 12,
+          "pieza": "show",
+          "semilla": 5,
+          "sfx": "impacto",
+          "fuentes": 0.6,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "punta": "rosa",
+          "t": 25.5333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "show.escenario",
+          "texto": "Campo de Marte · zona 5",
+          "alto": 40,
+          "t": 1.3667,
+          "hasta": 4.3667
+        },
+        {
+          "lugar": "campo-marte",
+          "texto": "Campo de Marte",
+          "sub": "Zona 5 · entrada gratuita",
+          "t": 10.4,
+          "hasta": 13.4
+        }
+      ]
+    },
+    {
+      "id": "gira-2",
+      "mundo": "gira",
+      "desde": 30.7,
+      "hasta": 35.7,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 30.7
+        },
+        {
+          "mira": [
+            -90.6,
+            14.9
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 70,
+          "para": true,
+          "t": 33.2667
+        },
+        {
+          "mira": [
+            -90.503,
+            14.648
+          ],
+          "dist_km": 465.0,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 34.9
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt09"
+          ],
+          "sfx": "whoosh",
+          "t": 33.2667
+        },
+        {
+          "dur": 1.0,
+          "tipo": "mapear",
+          "pieza": "ubicacion",
+          "accion": "encender",
+          "unidades": [
+            "gt20"
+          ],
+          "t": 34.2333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "alto": 60,
+          "t": 31.0667,
+          "hasta": 32.4667
+        },
+        {
+          "lugar": "quetzaltenango",
+          "texto": "Quetzaltenango",
+          "alto": 60,
+          "t": 33.0,
+          "hasta": 34.4
+        },
+        {
+          "lugar": "chiquimula",
+          "texto": "Chiquimula",
+          "alto": 60,
+          "t": 33.9667,
+          "hasta": 35.3667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.5
+    },
+    {
+      "id": "vistas-3",
+      "mundo": "vistas",
+      "desde": 35.7,
+      "hasta": 55.5333,
+      "camara": [
+        {
+          "mira": "campo-marte",
+          "azimut": 110,
+          "elevacion": 24,
+          "dist_m": 3400,
+          "t": 35.7
+        },
+        {
+          "mira": [
+            -90.5105,
+            14.6132
+          ],
+          "azimut": 100,
+          "elevacion": 24,
+          "dist_m": 2800,
+          "t": 40.2
+        },
+        {
+          "mira": [
+            -90.5105,
+            14.6132
+          ],
+          "azimut": 92,
+          "elevacion": 26,
+          "dist_m": 2600,
+          "t": 46.5
+        },
+        {
+          "mira": "campo-marte",
+          "azimut": 95,
+          "elevacion": 30,
+          "dist_m": 1800,
+          "t": 49.5
+        },
+        {
+          "mira": "campo-marte",
+          "azimut": 100,
+          "elevacion": 38,
+          "dist_m": 900,
+          "t": 55.0667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 12,
+          "tipo": "pirotecnia",
+          "lugar": "campo-marte",
+          "rumbo": 0,
+          "origen": "ambos",
+          "ancho_m": 60,
+          "alto_min_m": 50,
+          "alto_max_m": 250,
+          "salvas": 6,
+          "por_salva": 14,
+          "resplandor_radio_m": 1500,
+          "semilla": 7,
+          "fuentes": 0.6,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "punta": "rosa",
+          "t": 37.0333
+        },
+        {
+          "dur": 6.033,
+          "tipo": "pirotecnia",
+          "lugar": "campo-marte",
+          "rumbo": 0,
+          "origen": "frente",
+          "ancho_m": 60,
+          "alto_min_m": 50,
+          "alto_max_m": 220,
+          "salvas": 2,
+          "por_salva": 10,
+          "resplandor_radio_m": 800,
+          "semilla": 9,
+          "fuentes": 0.6,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "punta": "rosa",
+          "t": 49.5
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "campo-marte",
+          "texto": "Campo de Marte",
+          "sub": "Zona 5",
+          "t": 35.7,
+          "hasta": 38.7
+        },
+        {
+          "lugar": "torre-reformador",
+          "texto": "Torre del Reformador",
+          "sub": "Zona 9",
+          "t": 39.9333,
+          "hasta": 46.8
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "torre-reformador"
+          ],
+          "radio_m": 120,
+          "t": 39.9333,
+          "hasta": 46.9
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "campo-marte"
+          ],
+          "radio_m": 260,
+          "t": 49.7667,
+          "hasta": 53.6667
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "lanzamiento-4",
+      "mundo": "lanzamiento",
+      "desde": 55.5333,
+      "hasta": 82.4667,
+      "camara": [
+        {
+          "mira": "lanzamiento.dron",
+          "azimut": -60,
+          "elevacion": 35,
+          "dist_m": 12,
+          "t": 55.5333
+        },
+        {
+          "mira": "lanzamiento.modulo",
+          "azimut": -66,
+          "elevacion": 32,
+          "dist_m": 10,
+          "t": 59.7333
+        },
+        {
+          "mira": "lanzamiento.mesa",
+          "azimut": -86,
+          "elevacion": 28,
+          "dist_m": 20,
+          "t": 62.3333
+        },
+        {
+          "mira": "lanzamiento.operadores",
+          "azimut": -90,
+          "elevacion": 28,
+          "dist_m": 22,
+          "t": 63.8
+        },
+        {
+          "mira": "lanzamiento.pantalla",
+          "azimut": -88,
+          "elevacion": 22,
+          "dist_m": 14,
+          "para": true,
+          "t": 65.2
+        },
+        {
+          "mira": "lanzamiento.pantalla",
+          "azimut": -86,
+          "elevacion": 24,
+          "dist_m": 16,
+          "t": 66.9333
+        },
+        {
+          "mira": "lanzamiento.filas",
+          "azimut": -70,
+          "elevacion": 26,
+          "dist_m": 40,
+          "t": 69.4667
+        },
+        {
+          "mira": "lanzamiento.filas",
+          "mira_lev_m": 30,
+          "azimut": -90,
+          "elevacion": 20,
+          "dist_m": 60,
+          "t": 71.3667
+        },
+        {
+          "mira": "lanzamiento.filas",
+          "mira_lev_m": 135,
+          "azimut": -90,
+          "elevacion": 14,
+          "dist_m": 230,
+          "t": 73.3333
+        },
+        {
+          "mira": "lanzamiento.filas",
+          "mira_lev_m": 130,
+          "azimut": -84,
+          "elevacion": 15,
+          "dist_m": 232,
+          "t": 75.9
+        },
+        {
+          "mira": "lanzamiento.filas",
+          "azimut": -60,
+          "elevacion": 16,
+          "dist_m": 180,
+          "mira_lev_m": 30,
+          "t": 77.0667
+        },
+        {
+          "mira": "lanzamiento.filas",
+          "azimut": -26,
+          "elevacion": 18,
+          "dist_m": 130,
+          "t": 81.6667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "fase",
+          "pieza": "lanzamiento",
+          "nombre": "fuegos",
+          "de": 0,
+          "a": 1,
+          "sfx": "whoosh",
+          "t": 60.9667
+        },
+        {
+          "tipo": "fase",
+          "pieza": "lanzamiento",
+          "nombre": "colocar",
+          "de": 0.05,
+          "a": 0.95,
+          "curva": "lineal",
+          "t": 63.1,
+          "dur": 6.348
+        },
+        {
+          "dur": 12,
+          "tipo": "pirodrones",
+          "desde": "lanzamiento.filas",
+          "pieza": "lanzamiento",
+          "subida_s": 1.8,
+          "forma_s": 1.0,
+          "alto_m": 190,
+          "ancho_m": 90,
+          "figura": "mundo",
+          "chispas": "figura",
+          "color": "figura",
+          "semilla": 2,
+          "tamano_dron": 1.0,
+          "girar": 6,
+          "t": 70.2
+        },
+        {
+          "dur": 2.0,
+          "tipo": "pirotecnia",
+          "lugar": "lanzamiento.cielo",
+          "rumbo": 0,
+          "origen": "frente",
+          "ancho_m": 75,
+          "alto_min_m": 50,
+          "alto_max_m": 200,
+          "salvas": 3,
+          "por_salva": 10,
+          "semilla": 4,
+          "sfx": "impacto",
+          "fuentes": 0.6,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "punta": "rosa",
+          "t": 80.4667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "lanzamiento.dron",
+          "texto": "Un lanzamiento de pirodrones",
+          "sub": "Esquema · 2023",
+          "t": 55.8333,
+          "hasta": 58.5333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "lanzamiento.modulo",
+          "radio_m": 1.5,
+          "t": 59.4667,
+          "hasta": 62.7333
+        },
+        {
+          "tipo": "foco",
+          "sobre": "lanzamiento.mesa",
+          "radio_m": 2.5,
+          "sale_s": 0,
+          "t": 62.8667,
+          "hasta": 66.8333
+        },
+        {
+          "tipo": "foco",
+          "sobre": "lanzamiento.pantalla",
+          "radio_m": 2.5,
+          "desde": "lanzamiento.mesa",
+          "t": 64.9667,
+          "hasta": 68.1333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "campo-5",
+      "mundo": "campo",
+      "desde": 82.4667,
+      "hasta": 90.2667,
+      "camara": [
+        {
+          "mira": "show.publico",
+          "azimut": 100,
+          "elevacion": 14,
+          "dist_m": 120,
+          "mira_lev_m": 25,
+          "t": 82.4667
+        },
+        {
+          "mira": "show.frente",
+          "azimut": 90,
+          "elevacion": 10,
+          "dist_m": 170,
+          "mira_lev_m": 40,
+          "t": 87.1333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 7.799,
+          "tipo": "pirotecnia",
+          "lugar": "show.frente",
+          "rumbo": 0,
+          "origen": "ambos",
+          "ancho_m": 60,
+          "alto_min_m": 50,
+          "alto_max_m": 250,
+          "salvas": 9,
+          "por_salva": 12,
+          "pieza": "show",
+          "semilla": 11,
+          "fuentes": 0.6,
+          "colores": [
+            "luces",
+            "rosa",
+            "acento"
+          ],
+          "punta": "rosa",
+          "t": 82.4667
+        }
+      ],
+      "transicion": "corte"
+    }
+  ]
+}

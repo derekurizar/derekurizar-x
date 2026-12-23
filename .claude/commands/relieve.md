@@ -18,6 +18,11 @@ Usuario, 2026-12-07: **no solo el dato: por qué.** La voz nombra **los 8 de arr
 mitad si hay menos de 16) y explica, con hechos verificados, por qué los primeros son los primeros y los últimos los
 últimos con **una razón verificada por lado** (RL5–RL6; basta una, para no alargar). **Los 3 de cada punta llevan
 su valor dicho y en pantalla**; los demás del extremo, el dato en su etiqueta del mapa cuando se pueda (RL7). 75–100 s.
+Usuario, 2026-12-16: **cada caption lleva la lista con todos los departamentos** (o todos los municipios), una línea
+«Nombre: valor» por unidad, antes de los hashtags (RL8; `python3 scripts/video3d_modos.py lista <TRABAJO>`); **mientras se
+pueda, una escena 3D de cerca que no es el mapa** (un tramo `esquema` o `ciudad`: la aldea sin red, el instituto en la
+cabecera) ejemplifica la situación o la razón (RL9, aviso); y lo que se marca antes de pintar el mapa ya va a color
+(oficio 6).
 
 **`tendencia:<id>`** (el video sale de `/trending`; `referencias/fragmentos/tendencia.md`): tras `preparar`, `python3
 scripts/trending.py expediente <id> --trabajo <TRABAJO>`. Lo ya encontrado entra al digesto de los investigadores como

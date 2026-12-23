@@ -1,0 +1,58 @@
+{
+ "tipo": "lancha",
+ "clase": "objeto",
+ "cuando": "lancha de pasajeros de lago con toldo, motor, lanchero y pasajeros con o sin chaleco: amarrada, el abordaje, navegando o cabeceando con el oleaje",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "animar"
+ ],
+ "medidas": {
+  "largo_m": 8.6,
+  "ancho_m": 2.1,
+  "alto_m": 2.1
+ },
+ "ejemplo": {
+  "objeto": "lancha"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "casco de fibra con pantoque en V, espejo de popa, regala, defensa de goma, franja y roda",
+  "toldo de lona en arco sobre cinco pares de parales, con su fleco y su lámpara",
+  "cinco bancas de borda a borda con piso de listones",
+  "motor fuera de borda con capota, pierna, placa, hélice y caña; tanque de combustible con su manguera",
+  "lanchero de pie a popa, con gorra, la mano en la caña",
+  "hasta 12 pasajeros sin rostro sentados y repartidos al centro, con chaleco salvavidas (cuello inflado y correa) o sin él",
+  "cubierta de proa con ancla, cabo enrollado, bita y los chalecos guardados cuando nadie los lleva",
+  "amarras a babor hacia el muelle, caja de herramientas, luces de navegación (tope, costados y popa)",
+  "estela en V, espuma del motor, ola de proa y rocío cuando cabecea"
+ ],
+ "animado": "amarrada se mece apenas con el motor levantado y las amarras puestas; al abordar los pasajeros llegan de uno en uno por babor desde el muelle, pasan la borda y se sientan (se asientan con un rebote) mientras el lanchero señala; navegando va con la proa arriba, la vibración del motor, la caña que corrige y la estela que crece con la marcha; con oleaje cabecea y se balancea fuerte (periodo y `ola` graduables), la proa golpea y salta el rocío y los pasajeros se mecen contra el balance; la sobrecarga la hunde, la escora y pone gente de pie",
+ "gente": true,
+ "distancia_m": [
+  8,
+  250
+ ],
+ "caja_m": [
+  9.3,
+  2.2,
+  2.1
+ ],
+ "poses": [
+  "amarrada",
+  "abordar",
+  "navegar",
+  "cabecear",
+  "amarrada_sinchaleco",
+  "abordar_sinchaleco",
+  "navegar_sinchaleco",
+  "cabecear_sinchaleco"
+ ],
+ "notas": "Va sobre el agua (actor con `lugar` y `rumbo` amarrada, o con `puntos`/`desde`-`hacia` sobre el lago; el origen es la línea de flotación). El muelle va a BABOR (a la izquierda de su rumbo): las amarras y el abordaje salen por ese lado, a ≈ 2 m del eje y a 0.56 m sobre el agua. Desde el actor: `pose` (con `_sinchaleco` los pasajeros van sin chaleco y los chalecos quedan guardados a proa), `pose_desde` = el segundo en que empieza a abordar, `pose_param: {carga: 8, periodo: 7}` (carga = pasajeros 0–12; de 13 a 18 los de más van de pie: sobrecarga; periodo = lo que dura el abordaje, o el periodo del oleaje al cabecear). Una pieza que la dibuja con ctx.flota puede pasar la pose como objeto con `pasajeros` (0–12), `sobrecarga` (0–1), `chalecos` (false), `toldo` (false), `ola` (0–1: la fase de su oleaje) y `periodo`. Sin pose: navega si avanza (> 0.3 m/s) o si nadie da la velocidad; quieta, amarrada y VACÍA (así se ve antes del `pose_desde` de un abordaje: los pasajeros aparecen en el muelle al empezar). Genérica: sin marca, nombre, número ni color afirmado; el tamaño, el número de bancas y de pasajeros, el toldo y el motor fuera de borda son ilustrativos (ninguna cifra de capacidad). Los pasajeros y el lanchero van dibujados en el objeto, sin rostro ni traje de pueblo (una flota de personajes no se cuelga de otra flota). De noche: luz de tope, luces de costado (en los tonos bien y mal del estilo), luz de popa y la lámpara del toldo."
+}

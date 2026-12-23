@@ -1,0 +1,32 @@
+# Cronología verificada · Ricardo Falla, el jesuita que narró el conflicto armado y gana el Premio Asturias
+
+La línea de tiempo de lo que cuenta el video (2026-12-15).
+
+- **14 de diciembre de 2026** · Jurado del Premio Nacional de Literatura Miguel Ángel Asturias 2026: «entrelaza narrativa testimonial, historia y reflexión filosófica para rescatar las voces de comunidades que sobrevivieron al conflicto armado interno» · una fuente (Publinews) · Publinews
+- **1932** · Ricardo Falla nació en la Ciudad de Guatemala en 1932, el sacerdote jesuita y antropólogo que hoy gana el premio Asturias. · confirmado · Publinews, Anuario de Estudios Centroamericanos, Universidad de Costa Rica, Prensa Libre
+- **1951** · Falla ingresó a la Compañía de Jesús en 1951. Él mismo cuenta que tenía 19 años al entrar. · confirmado · Universidad Rafael Landívar, Anuario de Estudios Centroamericanos, Universidad de Costa Rica, Diario de Centro América
+- **1967** · En 1967, con 35 años, Falla fue a la Universidad de Texas en Austin a empezar la carrera de antropología, tras estudiar teología en Europa. · una fuente (Anuario de Estudios Centroamericanos, Universidad de Costa Rica) · Anuario de Estudios Centroamericanos, Universidad de Costa Rica
+- **1982-03-14** · Falla recogió el relato de la masacre de Cuarto Pueblo, aldea cooperativista de Ixcán pegada a la frontera, del 14 al 16 de marzo de 1982. · una fuente (Anuario de Estudios Centroamericanos) · Anuario de Estudios Centroamericanos (Universidad de Costa Rica)
+- **1982-09** · En septiembre de 1982 Falla recorrió, con la diócesis de San Cristóbal, los campamentos de refugiados guatemaltecos en la frontera de Chiapas para oírlos. · confirmado · Latin American Research Review (Cambridge University Press), Diario de Campo, INAH (México)
+- **1982-09** · En el ejido La Gloria, La Trinitaria, Chiapas, Falla oyó a Mateo Ramos Paiz, sobreviviente de la masacre de la finca San Francisco, Nentón (julio de 1982). · una fuente (Latin American Research Review) · Latin American Research Review (Cambridge University Press)
+- **1983** · Entre 1983 y 1992 Falla convivió con las Comunidades de Población en Resistencia en el Ixcán, al norte de Quiché, y las acompañó. · confirmado · Diario de Centro América, EFE vía Infobae
+- **1983** · Falla no llevó grabadora, por las pilas y por la transcripción; anotaba con letra chiquita en libretas y cuadernos, y llenó 5 cuadernos. · una fuente (Anuario de Estudios Centroamericanos) · Anuario de Estudios Centroamericanos (Universidad de Costa Rica)
+- **1983** · Los sobrevivientes hablaban y hablaban porque necesitaban sacar el sufrimiento; Falla hacía entrevistas. · una fuente (Anuario de Estudios Centroamericanos) · Anuario de Estudios Centroamericanos (Universidad de Costa Rica)
+- **1983** · En las CPR Falla usó el seudónimo Marcos. · una fuente (Latin American Research Review) · Latin American Research Review (Cambridge University Press)
+- **1983-09** · En septiembre de 1983 Falla logró entrar a Guatemala para acompañar a la población en resistencia del Ixcán. · confirmado · Latin American Research Review (Cambridge University Press), Anuario de Estudios Centroamericanos (Universidad de Costa Rica)
+- **1992** · En 1992 Editorial Universitaria (Universidad de San Carlos) publicó «Masacres de la selva: Ixcán, Guatemala, 1975–1982», las masacres del Ixcán contadas desde quienes las sobrevivieron. · confirmado · Latin American Research Review (Cambridge), Manolo Vela Castañeda, Diario de Centro América, EFE vía Infobae
+- **1992** · «Masacres de la selva: Ixcán, Guatemala, 1975-1982» salió en 1992 por la Editorial Universitaria de la USAC, con las masacres contadas desde los sobrevivientes. · confirmado · Latin American Research Review (Cambridge University Press), Anuario de Estudios Centroamericanos, Universidad de Costa Rica, Diario de Centro América
+- **1992** · Falla cuenta que el Ejército encontró el buzón con sus materiales y empezó a decir que era guerrillero. · una fuente (Anuario de Estudios Centroamericanos) · Anuario de Estudios Centroamericanos (Universidad de Costa Rica)
+- **2015** · Los libros que Falla escribió en 1985 y 1986 («Ixcán: El campesino indígena se levanta» e «Ixcán: Masacres y sobrevivencia») se publicaron treinta años después, en la serie «Al atardecer de la vida» (tomos 3 y 4, 2015 y 2016). · una fuente (Latin American Research Review) · Latin American Research Review (Cambridge), Manolo Vela Castañeda
+- **2026-12-14** · El Ministerio de Cultura y Deportes otorgó a Ricardo Falla Sánchez el Premio Nacional de Literatura Miguel Ángel Asturias 2026; se oficializó el 14 de diciembre con el Acuerdo Ministerial 1105-2026. · confirmado · Publinews, Diario de Centro América, EFE vía Infobae
+- **2026-12-14** · El jurado, el Consejo Asesor para las Letras del Ministerio de Cultura, decidió por consenso premiar su trayectoria: testimonio, historia y reflexión que rescatan las voces de comunidades sobrevivientes del conflicto armado. · confirmado · Publinews, Diario de Centro América
+- **2026-12-14** · El jurado, del Consejo Asesor para las Letras, destacó que su obra entrelaza narrativa testimonial, historia y reflexión filosófica para rescatar las voces de comunidades sobrevivientes. · una fuente (Publinews) · Publinews
+- **entrevista de 2010 (publicada en 2011)** · Ricardo Falla: «Nunca llevé grabadora porque las pilas pesan y se acaban» · una fuente (Anuario de Estudios Centroamericanos) · Anuario de Estudios Centroamericanos (Universidad de Costa Rica)
+- **entrevista de 2011** · Ricardo Falla: «Yo llevaba dos fines, uno de acompañamiento pastoral y otro de investigación.» · una fuente (Anuario de Estudios Centroamericanos, Universidad de Costa Rica) · Anuario de Estudios Centroamericanos, Universidad de Costa Rica
+- **entrevista de 2011** · Ricardo Falla: «la gente escupía, hablaba y hablaba, porque necesitaban platicar y sacar el sufrimiento que acababan de pasar.» · una fuente (Anuario de Estudios Centroamericanos, Universidad de Costa Rica) · Anuario de Estudios Centroamericanos, Universidad de Costa Rica
+- **sobre septiembre de 1982** · Ricardo Falla: «At the end of that day I felt as if I had been drenched with a bucket full of blood.» · una fuente (Latin American Research Review) · Latin American Research Review (Cambridge University Press)
+
+## Fechas en conflicto
+
+- ori-h23 y obra-h11: el mismo hecho con años distintos
+- selva-h10 y obra-h07: el mismo hecho con años distintos

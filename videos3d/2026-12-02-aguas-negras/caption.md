@@ -17,8 +17,8 @@ Un solo video para las cuatro apps: **video.mp4** (9:16). Para el feed de Facebo
 ```
 Aguas negras en Guatemala: según el viceministro del Agua, menos del 5 % se trataba en 2021. Así funciona una planta de tratamiento por dentro, y por qué casi no hay. Lo que se va por tu drenaje sigue saliendo como entró.
 
-#Guatemala #aguasnegras #medioambiente #ríos
 Publicidad: tasas.gt
+#Guatemala #aguasnegras #medioambiente #ríos
 ```
 
 ## Instagram Reels (y feed con video_4x5.mp4)
@@ -29,8 +29,8 @@ Rejas, desarenador, tanques con aire y microorganismos, cloro: así se limpia el
 
 Lo que se va por tu drenaje sigue saliendo como entró.
 
-#Guatemala #aguasnegras #Atitlán #medioambiente
 Publicidad: tasas.gt
+#Guatemala #aguasnegras #Atitlán #medioambiente
 ```
 
 ## Facebook Reels (y feed con video_4x5.mp4)
@@ -44,8 +44,9 @@ Título (primera línea, ≤ 100 caracteres) y descripción.
 ```
 Aguas negras en Guatemala: por qué casi no hay plantas de tratamiento
 Según el viceministro del Agua, menos del 5 % se trataba en 2021. Así funciona una planta por dentro. Lo que se va por tu drenaje sigue saliendo como entró.
-#Shorts #Guatemala #aguasnegras
+
 Publicidad: tasas.gt
+#Shorts #Guatemala #aguasnegras
 ```
 
 Sígueme: TikTok @derekurizargt · Instagram @derekurizargt · Facebook Derek Urizar · YouTube @derekurizar · X @DerekUrizar

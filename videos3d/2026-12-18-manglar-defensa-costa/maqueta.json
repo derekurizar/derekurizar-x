@@ -1,0 +1,2598 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "jade",
+  "fps": 30,
+  "duracion_s": 96.6,
+  "protagonista": "franja",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "MANGLAR · COSTA DEL PACÍFICO",
+        "texto": "¿Por qué el manglar defiende la costa?",
+        "hasta": 11.4333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "25,089 ha",
+        "rotulo": "de manglar en Guatemala",
+        "disputa": true,
+        "fuente": "INAB-CONAP, mapa forestal 2012",
+        "t": 30.4333,
+        "hasta": 33.9333
+      },
+      {
+        "valor": "0.23 %",
+        "rotulo": "del territorio",
+        "fuente": "INAB-CONAP, mapa forestal 2012",
+        "t": 33.9333,
+        "hasta": 37.2667
+      },
+      {
+        "valor": "90.73 %",
+        "rotulo": "del manglar, en el Pacífico",
+        "fuente": "WWF e INAB",
+        "t": 38.2667,
+        "hasta": 43.9
+      },
+      {
+        "valor": "50 %",
+        "rotulo": "perdido, según WWF",
+        "disputa": true,
+        "fuente": "WWF",
+        "t": 48.0333,
+        "hasta": 52.0
+      },
+      {
+        "valor": "70 %",
+        "rotulo": "perdido, según The Nature Conservancy",
+        "disputa": true,
+        "fuente": "The Nature Conservancy",
+        "t": 52.0,
+        "hasta": 56.2333
+      },
+      {
+        "valor": "2018",
+        "rotulo": "la segunda siembra",
+        "fuente": "Mongabay Latam",
+        "t": 60.1333,
+        "hasta": 67.2
+      },
+      {
+        "valor": "hasta 66 %",
+        "rotulo": "menos altura de la ola en cien metros de manglar",
+        "fuente": "McIvor et al., 2012",
+        "t": 75.4667,
+        "hasta": 80.0667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "¿Por",
+        "start": 0.0,
+        "end": 0.146
+      },
+      {
+        "text": "qué",
+        "start": 0.195,
+        "end": 0.342
+      },
+      {
+        "text": "el",
+        "start": 0.391,
+        "end": 0.489
+      },
+      {
+        "text": "manglar",
+        "start": 0.538,
+        "end": 0.88
+      },
+      {
+        "text": "es",
+        "start": 0.929,
+        "end": 1.026
+      },
+      {
+        "text": "la",
+        "start": 1.075,
+        "end": 1.174
+      },
+      {
+        "text": "defensa",
+        "start": 1.222,
+        "end": 1.565
+      },
+      {
+        "text": "de",
+        "start": 1.614,
+        "end": 1.711
+      },
+      {
+        "text": "la",
+        "start": 1.76,
+        "end": 1.858
+      },
+      {
+        "text": "costa",
+        "start": 1.906,
+        "end": 2.151
+      },
+      {
+        "text": "de",
+        "start": 2.2,
+        "end": 2.298
+      },
+      {
+        "text": "Guatemala?",
+        "start": 2.346,
+        "end": 2.885
+      },
+      {
+        "text": "¿Dónde",
+        "start": 3.449,
+        "end": 3.809
+      },
+      {
+        "text": "se",
+        "start": 3.881,
+        "end": 4.026
+      },
+      {
+        "text": "queda",
+        "start": 4.098,
+        "end": 4.458
+      },
+      {
+        "text": "la",
+        "start": 4.53,
+        "end": 4.674
+      },
+      {
+        "text": "fuerza",
+        "start": 4.746,
+        "end": 5.179
+      },
+      {
+        "text": "de",
+        "start": 5.25,
+        "end": 5.394
+      },
+      {
+        "text": "la",
+        "start": 6.084,
+        "end": 6.182
+      },
+      {
+        "text": "ola?",
+        "start": 6.231,
+        "end": 6.475
+      },
+      {
+        "text": "Entra",
+        "start": 6.524,
+        "end": 6.769
+      },
+      {
+        "text": "al",
+        "start": 6.817,
+        "end": 6.915
+      },
+      {
+        "text": "bosque",
+        "start": 6.964,
+        "end": 7.257
+      },
+      {
+        "text": "y",
+        "start": 7.306,
+        "end": 7.354
+      },
+      {
+        "text": "se",
+        "start": 7.403,
+        "end": 7.501
+      },
+      {
+        "text": "apaga",
+        "start": 7.549,
+        "end": 7.794
+      },
+      {
+        "text": "fila",
+        "start": 7.843,
+        "end": 8.039
+      },
+      {
+        "text": "por",
+        "start": 8.087,
+        "end": 8.234
+      },
+      {
+        "text": "fila,",
+        "start": 8.282,
+        "end": 8.576
+      },
+      {
+        "text": "entre",
+        "start": 8.779,
+        "end": 9.13
+      },
+      {
+        "text": "raíces",
+        "start": 9.201,
+        "end": 9.623
+      },
+      {
+        "text": "como",
+        "start": 9.693,
+        "end": 9.974
+      },
+      {
+        "text": "zancos.",
+        "start": 10.045,
+        "end": 10.607
+      },
+      {
+        "text": "Bajo",
+        "start": 11.433,
+        "end": 11.661
+      },
+      {
+        "text": "el",
+        "start": 11.717,
+        "end": 11.831
+      },
+      {
+        "text": "agua",
+        "start": 11.887,
+        "end": 12.114
+      },
+      {
+        "text": "del",
+        "start": 12.171,
+        "end": 12.341
+      },
+      {
+        "text": "estero,",
+        "start": 12.398,
+        "end": 12.851
+      },
+      {
+        "text": "esas",
+        "start": 12.909,
+        "end": 13.135
+      },
+      {
+        "text": "raíces",
+        "start": 13.192,
+        "end": 13.532
+      },
+      {
+        "text": "son",
+        "start": 13.59,
+        "end": 13.76
+      },
+      {
+        "text": "un",
+        "start": 13.816,
+        "end": 13.93
+      },
+      {
+        "text": "criadero.",
+        "start": 13.986,
+        "end": 14.554
+      },
+      {
+        "text": "El",
+        "start": 14.964,
+        "end": 15.078
+      },
+      {
+        "text": "camarón",
+        "start": 15.135,
+        "end": 15.533
+      },
+      {
+        "text": "blanco",
+        "start": 15.59,
+        "end": 15.932
+      },
+      {
+        "text": "entra",
+        "start": 15.989,
+        "end": 16.274
+      },
+      {
+        "text": "del",
+        "start": 16.33,
+        "end": 16.501
+      },
+      {
+        "text": "mar",
+        "start": 16.559,
+        "end": 16.729
+      },
+      {
+        "text": "muy",
+        "start": 16.786,
+        "end": 16.957
+      },
+      {
+        "text": "chiquito,",
+        "start": 17.014,
+        "end": 17.583
+      },
+      {
+        "text": "crece",
+        "start": 17.826,
+        "end": 18.128
+      },
+      {
+        "text": "entre",
+        "start": 18.189,
+        "end": 18.489
+      },
+      {
+        "text": "las",
+        "start": 18.55,
+        "end": 18.731
+      },
+      {
+        "text": "raíces",
+        "start": 18.791,
+        "end": 19.153
+      },
+      {
+        "text": "y",
+        "start": 19.214,
+        "end": 19.274
+      },
+      {
+        "text": "vuelve",
+        "start": 19.334,
+        "end": 19.696
+      },
+      {
+        "text": "al",
+        "start": 19.757,
+        "end": 19.877
+      },
+      {
+        "text": "mar.",
+        "start": 19.938,
+        "end": 20.239
+      },
+      {
+        "text": "De",
+        "start": 21.013,
+        "end": 21.127
+      },
+      {
+        "text": "esa",
+        "start": 21.184,
+        "end": 21.354
+      },
+      {
+        "text": "cría",
+        "start": 21.411,
+        "end": 21.638
+      },
+      {
+        "text": "vive",
+        "start": 21.694,
+        "end": 21.921
+      },
+      {
+        "text": "la",
+        "start": 21.978,
+        "end": 22.091
+      },
+      {
+        "text": "pesca",
+        "start": 22.148,
+        "end": 22.431
+      },
+      {
+        "text": "artesanal",
+        "start": 22.489,
+        "end": 22.999
+      },
+      {
+        "text": "del",
+        "start": 23.056,
+        "end": 23.226
+      },
+      {
+        "text": "estero:",
+        "start": 23.282,
+        "end": 23.736
+      },
+      {
+        "text": "cayuco,",
+        "start": 24.091,
+        "end": 24.602
+      },
+      {
+        "text": "atarraya",
+        "start": 24.927,
+        "end": 25.496
+      },
+      {
+        "text": "y",
+        "start": 25.568,
+        "end": 25.639
+      },
+      {
+        "text": "trasmallo.",
+        "start": 25.875,
+        "end": 26.547
+      },
+      {
+        "text": "Según",
+        "start": 27.367,
+        "end": 27.653
+      },
+      {
+        "text": "el",
+        "start": 27.71,
+        "end": 27.825
+      },
+      {
+        "text": "mapa",
+        "start": 27.882,
+        "end": 28.111
+      },
+      {
+        "text": "forestal",
+        "start": 28.169,
+        "end": 28.628
+      },
+      {
+        "text": "de",
+        "start": 28.685,
+        "end": 28.799
+      },
+      {
+        "text": "2012,",
+        "start": 28.857,
+        "end": 29.659
+      },
+      {
+        "text": "en",
+        "start": 29.716,
+        "end": 29.83
+      },
+      {
+        "text": "Guatemala",
+        "start": 29.888,
+        "end": 30.403
+      },
+      {
+        "text": "hay",
+        "start": 30.46,
+        "end": 30.632
+      },
+      {
+        "text": "25,089",
+        "start": 30.689,
+        "end": 32.466
+      },
+      {
+        "text": "hectáreas",
+        "start": 32.523,
+        "end": 33.039
+      },
+      {
+        "text": "de",
+        "start": 33.096,
+        "end": 33.21
+      },
+      {
+        "text": "manglar:",
+        "start": 33.268,
+        "end": 33.784
+      },
+      {
+        "text": "el",
+        "start": 34.199,
+        "end": 34.319
+      },
+      {
+        "text": "0.23 %",
+        "start": 34.379,
+        "end": 36.281
+      },
+      {
+        "text": "del",
+        "start": 36.34,
+        "end": 36.519
+      },
+      {
+        "text": "país.",
+        "start": 36.579,
+        "end": 36.935
+      },
+      {
+        "text": "Casi",
+        "start": 37.598,
+        "end": 37.841
+      },
+      {
+        "text": "todo",
+        "start": 37.902,
+        "end": 38.146
+      },
+      {
+        "text": "está",
+        "start": 38.207,
+        "end": 38.45
+      },
+      {
+        "text": "frente",
+        "start": 38.511,
+        "end": 38.876
+      },
+      {
+        "text": "al",
+        "start": 38.937,
+        "end": 39.059
+      },
+      {
+        "text": "Pacífico,",
+        "start": 39.119,
+        "end": 39.729
+      },
+      {
+        "text": "de",
+        "start": 39.789,
+        "end": 39.911
+      },
+      {
+        "text": "San",
+        "start": 39.972,
+        "end": 40.155
+      },
+      {
+        "text": "Marcos",
+        "start": 40.216,
+        "end": 40.58
+      },
+      {
+        "text": "a",
+        "start": 40.641,
+        "end": 40.702
+      },
+      {
+        "text": "Jutiapa;",
+        "start": 40.763,
+        "end": 41.311
+      },
+      {
+        "text": "en",
+        "start": 41.678,
+        "end": 41.795
+      },
+      {
+        "text": "el",
+        "start": 41.853,
+        "end": 41.969
+      },
+      {
+        "text": "Caribe,",
+        "start": 42.028,
+        "end": 42.494
+      },
+      {
+        "text": "solo",
+        "start": 42.553,
+        "end": 42.786
+      },
+      {
+        "text": "en",
+        "start": 42.844,
+        "end": 42.961
+      },
+      {
+        "text": "Izabal.",
+        "start": 43.019,
+        "end": 43.486
+      },
+      {
+        "text": "Y",
+        "start": 44.467,
+        "end": 44.526
+      },
+      {
+        "text": "se",
+        "start": 44.586,
+        "end": 44.704
+      },
+      {
+        "text": "ha",
+        "start": 44.764,
+        "end": 44.882
+      },
+      {
+        "text": "ido",
+        "start": 44.942,
+        "end": 45.12
+      },
+      {
+        "text": "perdiendo:",
+        "start": 45.179,
+        "end": 45.833
+      },
+      {
+        "text": "desde",
+        "start": 46.461,
+        "end": 46.749
+      },
+      {
+        "text": "1950",
+        "start": 46.806,
+        "end": 48.24
+      },
+      {
+        "text": "se",
+        "start": 48.298,
+        "end": 48.413
+      },
+      {
+        "text": "fue",
+        "start": 48.47,
+        "end": 48.642
+      },
+      {
+        "text": "la",
+        "start": 48.699,
+        "end": 48.814
+      },
+      {
+        "text": "mitad,",
+        "start": 48.872,
+        "end": 49.273
+      },
+      {
+        "text": "según",
+        "start": 49.331,
+        "end": 49.618
+      },
+      {
+        "text": "el",
+        "start": 49.675,
+        "end": 49.79
+      },
+      {
+        "text": "Fondo",
+        "start": 49.848,
+        "end": 50.134
+      },
+      {
+        "text": "Mundial",
+        "start": 50.192,
+        "end": 50.593
+      },
+      {
+        "text": "para",
+        "start": 50.651,
+        "end": 50.88
+      },
+      {
+        "text": "la",
+        "start": 50.938,
+        "end": 51.052
+      },
+      {
+        "text": "Naturaleza,",
+        "start": 51.11,
+        "end": 51.799
+      },
+      {
+        "text": "o",
+        "start": 52.244,
+        "end": 52.3
+      },
+      {
+        "text": "el",
+        "start": 52.358,
+        "end": 52.471
+      },
+      {
+        "text": "70 %,",
+        "start": 52.529,
+        "end": 53.665
+      },
+      {
+        "text": "según",
+        "start": 53.872,
+        "end": 54.202
+      },
+      {
+        "text": "The",
+        "start": 54.268,
+        "end": 54.466
+      },
+      {
+        "text": "Nature",
+        "start": 54.531,
+        "end": 54.927
+      },
+      {
+        "text": "Conservancy.",
+        "start": 54.992,
+        "end": 55.849
+      },
+      {
+        "text": "Unos",
+        "start": 56.601,
+        "end": 56.811
+      },
+      {
+        "text": "vecinos",
+        "start": 56.862,
+        "end": 57.229
+      },
+      {
+        "text": "sembraron",
+        "start": 57.281,
+        "end": 57.751
+      },
+      {
+        "text": "mangle",
+        "start": 57.803,
+        "end": 58.117
+      },
+      {
+        "text": "y",
+        "start": 58.169,
+        "end": 58.221
+      },
+      {
+        "text": "el",
+        "start": 58.273,
+        "end": 58.378
+      },
+      {
+        "text": "ganado",
+        "start": 58.43,
+        "end": 58.743
+      },
+      {
+        "text": "se",
+        "start": 58.796,
+        "end": 58.9
+      },
+      {
+        "text": "comió",
+        "start": 58.952,
+        "end": 59.213
+      },
+      {
+        "text": "la",
+        "start": 59.266,
+        "end": 59.371
+      },
+      {
+        "text": "siembra;",
+        "start": 59.422,
+        "end": 59.892
+      },
+      {
+        "text": "en",
+        "start": 60.37,
+        "end": 60.479
+      },
+      {
+        "text": "2018",
+        "start": 60.533,
+        "end": 61.46
+      },
+      {
+        "text": "volvieron",
+        "start": 61.514,
+        "end": 62.005
+      },
+      {
+        "text": "a",
+        "start": 62.06,
+        "end": 62.114
+      },
+      {
+        "text": "sembrar,",
+        "start": 62.169,
+        "end": 62.659
+      },
+      {
+        "text": "donde",
+        "start": 62.713,
+        "end": 62.986
+      },
+      {
+        "text": "las",
+        "start": 63.041,
+        "end": 63.204
+      },
+      {
+        "text": "vacas",
+        "start": 63.259,
+        "end": 63.531
+      },
+      {
+        "text": "no",
+        "start": 63.586,
+        "end": 63.694
+      },
+      {
+        "text": "llegan.",
+        "start": 63.749,
+        "end": 64.185
+      },
+      {
+        "text": "¿Y",
+        "start": 64.908,
+        "end": 64.964
+      },
+      {
+        "text": "por",
+        "start": 65.021,
+        "end": 65.188
+      },
+      {
+        "text": "qué",
+        "start": 65.244,
+        "end": 65.412
+      },
+      {
+        "text": "importa",
+        "start": 65.468,
+        "end": 65.86
+      },
+      {
+        "text": "cada",
+        "start": 65.916,
+        "end": 66.14
+      },
+      {
+        "text": "árbol?",
+        "start": 66.196,
+        "end": 66.588
+      },
+      {
+        "text": "Porque",
+        "start": 67.533,
+        "end": 67.912
+      },
+      {
+        "text": "cada",
+        "start": 67.976,
+        "end": 68.229
+      },
+      {
+        "text": "raíz",
+        "start": 68.292,
+        "end": 68.545
+      },
+      {
+        "text": "zancuda",
+        "start": 68.608,
+        "end": 69.051
+      },
+      {
+        "text": "es",
+        "start": 69.114,
+        "end": 69.241
+      },
+      {
+        "text": "un",
+        "start": 69.303,
+        "end": 69.43
+      },
+      {
+        "text": "obstáculo:",
+        "start": 69.493,
+        "end": 70.189
+      },
+      {
+        "text": "la",
+        "start": 70.648,
+        "end": 70.761
+      },
+      {
+        "text": "ola",
+        "start": 70.818,
+        "end": 70.988
+      },
+      {
+        "text": "choca,",
+        "start": 71.044,
+        "end": 71.441
+      },
+      {
+        "text": "se",
+        "start": 71.738,
+        "end": 71.862
+      },
+      {
+        "text": "rompe",
+        "start": 71.924,
+        "end": 72.235
+      },
+      {
+        "text": "y",
+        "start": 72.297,
+        "end": 72.359
+      },
+      {
+        "text": "pierde",
+        "start": 72.421,
+        "end": 72.793
+      },
+      {
+        "text": "fuerza;",
+        "start": 72.856,
+        "end": 73.352
+      },
+      {
+        "text": "en",
+        "start": 73.736,
+        "end": 73.837
+      },
+      {
+        "text": "cien",
+        "start": 73.888,
+        "end": 74.09
+      },
+      {
+        "text": "metros",
+        "start": 74.141,
+        "end": 74.443
+      },
+      {
+        "text": "de",
+        "start": 74.494,
+        "end": 74.595
+      },
+      {
+        "text": "manglar",
+        "start": 74.646,
+        "end": 75.0
+      },
+      {
+        "text": "puede",
+        "start": 75.05,
+        "end": 75.302
+      },
+      {
+        "text": "perder",
+        "start": 75.353,
+        "end": 75.656
+      },
+      {
+        "text": "hasta",
+        "start": 75.707,
+        "end": 75.96
+      },
+      {
+        "text": "el",
+        "start": 76.011,
+        "end": 76.111
+      },
+      {
+        "text": "66 %",
+        "start": 76.161,
+        "end": 77.425
+      },
+      {
+        "text": "de",
+        "start": 77.476,
+        "end": 77.577
+      },
+      {
+        "text": "su",
+        "start": 77.628,
+        "end": 77.729
+      },
+      {
+        "text": "altura.",
+        "start": 77.78,
+        "end": 78.183
+      },
+      {
+        "text": "Y",
+        "start": 78.725,
+        "end": 78.777
+      },
+      {
+        "text": "el",
+        "start": 78.829,
+        "end": 78.932
+      },
+      {
+        "text": "agua",
+        "start": 78.985,
+        "end": 79.192
+      },
+      {
+        "text": "frenada",
+        "start": 79.245,
+        "end": 79.609
+      },
+      {
+        "text": "suelta",
+        "start": 79.66,
+        "end": 79.973
+      },
+      {
+        "text": "el",
+        "start": 80.025,
+        "end": 80.129
+      },
+      {
+        "text": "lodo",
+        "start": 80.18,
+        "end": 80.389
+      },
+      {
+        "text": "que",
+        "start": 80.441,
+        "end": 80.597
+      },
+      {
+        "text": "traía:",
+        "start": 80.649,
+        "end": 81.013
+      },
+      {
+        "text": "se",
+        "start": 81.544,
+        "end": 81.675
+      },
+      {
+        "text": "asienta",
+        "start": 81.74,
+        "end": 82.2
+      },
+      {
+        "text": "entre",
+        "start": 82.266,
+        "end": 82.593
+      },
+      {
+        "text": "las",
+        "start": 82.659,
+        "end": 82.856
+      },
+      {
+        "text": "raíces",
+        "start": 82.921,
+        "end": 83.315
+      },
+      {
+        "text": "y",
+        "start": 83.38,
+        "end": 83.447
+      },
+      {
+        "text": "el",
+        "start": 83.512,
+        "end": 83.643
+      },
+      {
+        "text": "suelo",
+        "start": 83.709,
+        "end": 84.037
+      },
+      {
+        "text": "sube,",
+        "start": 84.102,
+        "end": 84.496
+      },
+      {
+        "text": "poco",
+        "start": 84.744,
+        "end": 84.984
+      },
+      {
+        "text": "a",
+        "start": 85.044,
+        "end": 85.104
+      },
+      {
+        "text": "poco.",
+        "start": 85.164,
+        "end": 85.523
+      },
+      {
+        "text": "Donde",
+        "start": 86.333,
+        "end": 86.631
+      },
+      {
+        "text": "el",
+        "start": 86.691,
+        "end": 86.811
+      },
+      {
+        "text": "manglar",
+        "start": 86.871,
+        "end": 87.288
+      },
+      {
+        "text": "sigue",
+        "start": 87.348,
+        "end": 87.646
+      },
+      {
+        "text": "en",
+        "start": 87.705,
+        "end": 87.825
+      },
+      {
+        "text": "pie,",
+        "start": 87.884,
+        "end": 88.182
+      },
+      {
+        "text": "la",
+        "start": 88.242,
+        "end": 88.361
+      },
+      {
+        "text": "ola",
+        "start": 88.421,
+        "end": 88.601
+      },
+      {
+        "text": "llega",
+        "start": 88.661,
+        "end": 88.959
+      },
+      {
+        "text": "cansada.",
+        "start": 89.018,
+        "end": 89.555
+      },
+      {
+        "text": "Cada",
+        "start": 90.051,
+        "end": 90.274
+      },
+      {
+        "text": "árbol",
+        "start": 90.331,
+        "end": 90.609
+      },
+      {
+        "text": "que",
+        "start": 90.665,
+        "end": 90.832
+      },
+      {
+        "text": "cae",
+        "start": 90.888,
+        "end": 91.055
+      },
+      {
+        "text": "le",
+        "start": 91.111,
+        "end": 91.222
+      },
+      {
+        "text": "deja",
+        "start": 91.278,
+        "end": 91.501
+      },
+      {
+        "text": "a",
+        "start": 91.557,
+        "end": 91.612
+      },
+      {
+        "text": "la",
+        "start": 91.669,
+        "end": 91.78
+      },
+      {
+        "text": "ola",
+        "start": 91.836,
+        "end": 92.003
+      },
+      {
+        "text": "menos",
+        "start": 92.059,
+        "end": 92.338
+      },
+      {
+        "text": "bosque",
+        "start": 92.393,
+        "end": 92.728
+      },
+      {
+        "text": "que",
+        "start": 92.784,
+        "end": 92.951
+      },
+      {
+        "text": "cruzar.",
+        "start": 93.007,
+        "end": 93.453
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        11.4333,
+        67.5333
+      ]
+    },
+    "seguir": {
+      "t": 48.3,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Lugares y lagos: © OpenStreetMap · Límites: geoBoundaries (CC BY 3.0 IGO)",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 89.8667,
+      "frase": "Cada árbol que cae le deja a la ola menos bosque que cruzar.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "fecha": "2026-12-18",
+  "oficio": 6,
+  "mundos": {
+    "orilla": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-costa",
+      "piezas": [
+        {
+          "id": "franja",
+          "tipo": "manglarcosta",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "ancho_franja_m": 100,
+          "ancho_estero_m": 45,
+          "densidad_raices": 0.75,
+          "aldea": true,
+          "redes": true,
+          "pescadores": 6,
+          "vecinos": 3,
+          "cayucos": 3,
+          "lanchas_mar": 3,
+          "marea": 0.62,
+          "oleaje": 0,
+          "abrir": 0,
+          "boca": true,
+          "personajes": true,
+          "semilla": 1,
+          "lectura": 1
+        },
+        {
+          "id": "cayuco-estero",
+          "tipo": "actor",
+          "objeto": "cayuco",
+          "lugar": "franja.estero",
+          "rumbo": 20,
+          "pose": "remar"
+        },
+        {
+          "id": "pescador-muelle",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "lugar": "franja.muelle",
+          "pose": "cargar",
+          "tamano": 1.4
+        },
+        {
+          "id": "pescador-aldea",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "lugar": "franja.aldea",
+          "pose": "hablar",
+          "tamano": 1.4
+        },
+        {
+          "id": "vecina-aldea",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "franja.aldea",
+          "lado_m": 3,
+          "pose": "caminar",
+          "tamano": 1.4
+        },
+        {
+          "id": "perro-aldea",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "franja.playa",
+          "pose": "caminar"
+        },
+        {
+          "id": "nino-aldea",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "franja.aldea",
+          "lado_m": -4,
+          "pose": "caminar",
+          "tamano": 1.4
+        },
+        {
+          "id": "gallina-aldea",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "franja.aldea",
+          "lado_m": 5,
+          "pose": "comer",
+          "tamano": 1.4
+        },
+        {
+          "id": "pescador-red",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "lugar": "franja.muelle",
+          "lado_m": 3,
+          "pose": "cuclillas",
+          "tamano": 1.4
+        }
+      ],
+      "protagonista": "franja",
+      "notas": "La franja (manglarcosta, b1) trae el mar, la barra con la aldea, el estero con cayucos y el mangle rojo; la ola (olamanglar, b2) cruza el estero y rompe fila por fila entre las raíces. Ola chica (< 70 cm, mecanismo-h01): nada de tsunami. El cierre vuelve aquí.",
+      "escena": {
+        "que_pasa": "en la costa del Pacífico el mar rompe en la playa de una barra de arena con casas dispersas; detrás corre el estero y, en su otra orilla, el manglar: la ola chica que cruza el estero entra entre las raíces zancudas y se apaga tramo a tramo; los pescadores reman en cayuco y tienden sus redes",
+        "quien": "pescadores artesanales: uno rema un cayuco por el estero, otro carga su red en el muelle; una vecina camina por la barra",
+        "con_que": "cayucos de madera en el estero, lanchas de fibra con motor varadas del lado del mar, trasmallo y redes tendidas",
+        "se_mueve": "la ola que cruza el estero y se apaga entre las raíces, los cayucos que reman y se mecen, los flotadores del trasmallo, la rompiente del mar, el pescador que carga la red, la vecina que camina",
+        "sostiene": [
+          {
+            "que": "mar, playa de arena oscura y barra con casas; el estero detrás y el manglar en la orilla del canal",
+            "hecho": "visual-orilla-h01"
+          },
+          {
+            "que": "la misma disposición en otro lugar de la costa",
+            "hecho": "visual-orilla-h02"
+          },
+          {
+            "que": "el borde del manglar en tramos densos con huecos",
+            "hecho": "visual-orilla-h03"
+          },
+          {
+            "que": "playa de arena negra volcánica con manglar cercano",
+            "hecho": "visual-orilla-h04"
+          },
+          {
+            "que": "pesca de estero con atarraya y trasmallo",
+            "hecho": "visual-orilla-h05"
+          },
+          {
+            "que": "cayuco de madera sin motor en el estero",
+            "hecho": "visual-orilla-h06"
+          },
+          {
+            "que": "lanchas de fibra con motor del lado del mar",
+            "hecho": "visual-orilla-h07"
+          },
+          {
+            "que": "casas aisladas y dispersas",
+            "hecho": "visual-orilla-h08"
+          },
+          {
+            "que": "ola chica que pierde altura en el bosque de raíces",
+            "hecho": "visual-orilla-h09"
+          },
+          {
+            "que": "mangle rojo al borde del agua con raíces zancudas",
+            "hecho": "mecanismo-h12"
+          },
+          {
+            "que": "el manglar como barrera natural de las comunidades costeras",
+            "hecho": "guatemala-h23"
+          },
+          {
+            "que": "los materiales y la forma de las casas",
+            "generico": true
+          },
+          {
+            "que": "el perro de la barra",
+            "generico": true
+          },
+          {
+            "que": "el niño y las gallinas de la barra",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "criadero": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-costa",
+      "piezas": [
+        {
+          "id": "estero",
+          "tipo": "manglarcriadero",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "peces": 0,
+          "camaron": 0,
+          "superficie": true,
+          "pescadores": 3,
+          "n_peces": 22,
+          "n_camarones": 26,
+          "lancha": true,
+          "trasmallo": true,
+          "casas": 4,
+          "flecha": true,
+          "personajes": true,
+          "semilla": 1,
+          "camaron_escala": 3,
+          "frente": "agua"
+        },
+        {
+          "id": "pescador-barra",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "pose": "caminar",
+          "tamano": 1.4,
+          "desde": "estero.barra",
+          "hacia": "estero.boca"
+        },
+        {
+          "id": "pescador-orilla",
+          "tipo": "actor",
+          "objeto": "pescador",
+          "lugar": "estero.manglar",
+          "pose": "cuclillas",
+          "tamano": 1.4
+        },
+        {
+          "id": "perro-barra",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "estero.barra",
+          "lado_m": 2,
+          "pose": "caminar"
+        },
+        {
+          "id": "vecina-barra",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "estero.barra",
+          "lado_m": 3,
+          "pose": "hablar",
+          "tamano": 1.4
+        },
+        {
+          "id": "nino-barra",
+          "tipo": "actor",
+          "objeto": "nino",
+          "lugar": "estero.barra",
+          "lado_m": 5,
+          "pose": "caminar",
+          "tamano": 1.4
+        },
+        {
+          "id": "gallina-barra",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "estero.barra",
+          "lado_m": 1.5,
+          "pose": "comer",
+          "tamano": 1.4
+        }
+      ],
+      "protagonista": "estero",
+      "notas": "La vista partida del estero (manglarcriadero, b4): abajo las raíces con peces y camarones, arriba los pescadores. Las fases peces y camaron se mueven con la voz.",
+      "escena": {
+        "que_pasa": "bajo el agua turbia del estero, entre las raíces sumergidas del mangle, peces juveniles se resguardan y las poslarvas de camarón que entran del mar por la boca crecen y luego salen; arriba, los pescadores trabajan en cayuco con el trasmallo",
+        "quien": "pescadores artesanales en cayuco (dos o más) y, bajo el agua, peces y camarones",
+        "con_que": "cayuco de madera a remo y trasmallo; una lancha de fibra con motor solo afuera, en el mar",
+        "se_mueve": "los peces que pasan del canal al raicero, los camarones que entran por la boca, crecen y salen (flecha de esquema), el cayuco que se mece, las boyas del trasmallo, los haces de luz",
+        "sostiene": [
+          {
+            "que": "estero poco hondo, de agua turbia, con su boca al mar",
+            "hecho": "visual-criadero-h07"
+          },
+          {
+            "que": "las larvas entran del mar y se alojan entre las raíces; crecen y salen",
+            "hecho": "visual-criadero-h04"
+          },
+          {
+            "que": "peces que salen al raicero a comer",
+            "hecho": "visual-criadero-h05"
+          },
+          {
+            "que": "poslarvas diminutas",
+            "hecho": "visual-criadero-h06"
+          },
+          {
+            "que": "pescador en embarcación de madera a remo",
+            "hecho": "visual-criadero-h01"
+          },
+          {
+            "que": "atarraya y trasmallo en el estero",
+            "hecho": "visual-criadero-h02"
+          },
+          {
+            "que": "lancha de fibra con motor solo en el mar",
+            "hecho": "visual-criadero-h08"
+          },
+          {
+            "que": "el manglar como criadero donde los peces hacen su alevinaje",
+            "hecho": "vida-h01"
+          },
+          {
+            "que": "el camarón blanco entra de poslarva, crece en el estero y sale al mar",
+            "hecho": "vida-h14"
+          },
+          {
+            "que": "las especies y cuántos peces y camarones se ven",
+            "generico": true
+          },
+          {
+            "que": "las casas de la barra",
+            "generico": true
+          },
+          {
+            "que": "la vecina, el niño, el perro y la gallina de la barra",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "estilo": "color",
+      "exageracion": 5.0,
+      "sonido": "ninguno",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "manglar-deptos",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "neutro",
+          "valores": {
+            "gt01": 0.0,
+            "gt02": 0.0,
+            "gt03": 0.0,
+            "gt04": 0.0,
+            "gt05": 1.0,
+            "gt06": 1.0,
+            "gt07": 0.0,
+            "gt08": 0.0,
+            "gt09": 0.0,
+            "gt10": 1.0,
+            "gt11": 1.0,
+            "gt12": 1.0,
+            "gt13": 0.0,
+            "gt14": 0.0,
+            "gt15": 0.0,
+            "gt16": 0.0,
+            "gt17": 0.0,
+            "gt18": 1.0,
+            "gt19": 0.0,
+            "gt20": 0.0,
+            "gt21": 0.0,
+            "gt22": 1.0
+          }
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        }
+      ],
+      "protagonista": "manglar-deptos",
+      "mapa_razon": "El manglar de Guatemala es una franja que corre por toda la costa del Pacífico, de San Marcos a Jutiapa, y un pedazo de Izabal en el Caribe: el reparto entre las dos costas se entiende viendo el país desde arriba, no de cerca.",
+      "notas": "Sin geodato verificado de los polígonos de manglar en el TRABAJO, la pieza manglarmapa no se usa: el mapa de departamentos (mapadato) enciende los siete con manglar según guatemala-h04 (San Marcos, Retalhuleu, Suchitepéquez, Escuintla, Santa Rosa, Jutiapa e Izabal); los valores 1/0 solo dicen «tiene manglar», no se leen en pantalla."
+    },
+    "tala": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "dia",
+      "hora": "dia",
+      "sonido": "amb-costa",
+      "piezas": [
+        {
+          "id": "borde-talado",
+          "tipo": "manglartala",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "ancho_claro": 20,
+          "manchones": 6,
+          "propagulos": 12,
+          "gente": 4,
+          "ganado": 4,
+          "talar": 0,
+          "sembrar": 0,
+          "comer": 0,
+          "personajes": true,
+          "casas": true,
+          "semilla": 1,
+          "resembrar": 0,
+          "resiembra_lado": 1
+        },
+        {
+          "id": "vaca-1",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": "borde-talado.potrero",
+          "pose": "comer"
+        },
+        {
+          "id": "vaca-2",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": "borde-talado.potrero",
+          "lado_m": 4,
+          "pose": "caminar"
+        },
+        {
+          "id": "vecino",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "borde-talado.tranquera",
+          "pose": "gesticular",
+          "tamano": 1.4
+        },
+        {
+          "id": "cayuco-tala",
+          "tipo": "actor",
+          "objeto": "cayuco",
+          "lugar": "borde-talado.estero",
+          "rumbo": 0,
+          "pose": "remar"
+        },
+        {
+          "id": "perro-tala",
+          "tipo": "actor",
+          "objeto": "perro",
+          "lugar": "borde-talado.tranquera",
+          "lado_m": 3,
+          "pose": "echado"
+        },
+        {
+          "id": "gallina-tala",
+          "tipo": "actor",
+          "objeto": "gallina",
+          "lugar": "borde-talado.tranquera",
+          "lado_m": -3,
+          "pose": "comer",
+          "tamano": 1.4
+        }
+      ],
+      "protagonista": "borde-talado",
+      "notas": "El borde del manglar (manglartala, b5/b7): talar, sembrar, comer y resembrar se mueven con la voz (evento fase). El ganado aparece solo porque se comió la primera siembra (guatemala-h28), nunca como causa de la pérdida. La resiembra de 2018 va en la otra zona de la pieza (borde-talado.resiembra), donde el ganado no llega; la primera siembra, ya comida, no cambia.",
+      "escena": {
+        "que_pasa": "en el borde de un manglar de la costa sur quedó un claro talado con tocones; vecinos agricultores de una mesa local siembran propágulos de mangle parados en el lodo, en manchones; el ganado entra por la tranquera y se come la siembra; luego se vuelve a sembrar en otra parte, donde el ganado no llega",
+        "quien": "vecinos agricultores que siembran (dos o más) y el ganado",
+        "con_que": "propágulos de mangle rojo clavados a mano en el lodo",
+        "se_mueve": "los árboles del claro que caen y dejan tocones, los vecinos que se acuclillan y clavan propágulos en manchones, las vacas que entran y se comen la siembra, y la segunda siembra que brota en otra zona, lejos del potrero",
+        "sostiene": [
+          {
+            "que": "un claro talado en el borde del manglar, con el bosque a los lados",
+            "hecho": "visual-tala-h01"
+          },
+          {
+            "que": "troncos cortados como resultado de la tala, sin cuadrilla",
+            "hecho": "visual-tala-h02"
+          },
+          {
+            "que": "restos de tala que flotan",
+            "hecho": "visual-tala-h03"
+          },
+          {
+            "que": "propágulos insertados en el lodo por manos que bajan",
+            "hecho": "visual-tala-h04"
+          },
+          {
+            "que": "la siembra en manchones de 10 a 15 propágulos separados 5 m",
+            "hecho": "visual-tala-h05"
+          },
+          {
+            "que": "propágulos clavados parados",
+            "hecho": "visual-tala-h06"
+          },
+          {
+            "que": "las reses que se comen y pisotean la primera siembra",
+            "hecho": "visual-tala-h07"
+          },
+          {
+            "que": "la resiembra de 2018 en otra zona donde el ganado no llega",
+            "hecho": "visual-tala-h08"
+          },
+          {
+            "que": "vecinos agricultores de la mesa local como quienes siembran",
+            "hecho": "visual-tala-h09"
+          },
+          {
+            "que": "las casas y el potrero alrededor",
+            "generico": true
+          },
+          {
+            "que": "el perro y la gallina de la tranquera",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "raices": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "mar",
+      "estilo": "plano",
+      "suelo": "liso",
+      "capas": {
+        "curvas": true,
+        "batimetria": true,
+        "reticula": true
+      },
+      "sonido": "ninguno",
+      "piezas": [
+        {
+          "id": "corte",
+          "tipo": "manglarcorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 60,
+          "alto_m": 9,
+          "marea": 0.75,
+          "ola": 0,
+          "lodo": 0,
+          "peces": 14,
+          "semilla": 3,
+          "contraste": 1,
+          "ola_alto": 3,
+          "hondo_m": 14,
+          "fondo": true
+        },
+        {
+          "id": "arbol-tierra",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": "corte.tierra",
+          "lado_m": 5
+        },
+        {
+          "id": "casa-tierra",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": "corte.tierra",
+          "lado_m": -5,
+          "rumbo": 270
+        },
+        {
+          "id": "vaca-tierra",
+          "tipo": "actor",
+          "objeto": "vaca",
+          "lugar": "corte.tierra",
+          "lado_m": -2.5,
+          "pose": "comer"
+        },
+        {
+          "id": "vecino-tierra",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "corte.tierra",
+          "lado_m": 1.5,
+          "pose": "hablar",
+          "tamano": 1.4
+        },
+        {
+          "id": "vecino-tierra-2",
+          "tipo": "actor",
+          "objeto": "campesino",
+          "lugar": "corte.tierra",
+          "lado_m": 3,
+          "pose": "gesticular",
+          "tamano": 1.4
+        }
+      ],
+      "protagonista": "corte",
+      "notas": "Corte de perfil genérico (esquema, no a escala): la ola entra desde el mar, pierde altura pareja tramo a tramo contra las raíces y el lodo se asienta. Capas de plano: todas (curvas, batimetría y retícula), pedido de la sesión.",
+      "escena": {
+        "que_pasa": "corte de perfil del borde de un manglar, del mar a tierra firme: la ola entra en agua somera, choca con las raíces zancudas del mangle rojo y pierde altura pareja, tramo a tramo; el agua frenada suelta el lodo, que se asienta entre las raíces y sube el suelo",
+        "quien": "nadie en el manglar; en la tierra firme del fondo, dos vecinos que conversan junto a su casa y su vaca (genéricos)",
+        "con_que": "nada: raíces, agua y lodo",
+        "se_mueve": "la ola que baja de altura tramo a tramo y salpica en las raíces, las partículas de lodo que caen y se asientan, la capa nueva del suelo, los peces chicos entre las raíces",
+        "ilustrativa": "es un mecanismo genérico en corte (esquema): no es un manglar concreto y la escala está exagerada",
+        "sostiene": [
+          {
+            "que": "raíces zancudas del mangle rojo en arco hasta el lodo",
+            "hecho": "visual-raices-h01"
+          },
+          {
+            "que": "neumatóforos del mangle negro como lápices cortos",
+            "hecho": "visual-raices-h02"
+          },
+          {
+            "que": "mangle blanco de tronco limpio",
+            "hecho": "visual-raices-h03"
+          },
+          {
+            "que": "propágulo del mangle rojo colgando",
+            "hecho": "visual-raices-h04"
+          },
+          {
+            "que": "lodo fino que se asienta entre las raíces y el suelo que sube, exagerado",
+            "hecho": "visual-raices-h05"
+          },
+          {
+            "que": "costra genérica en las raíces y peces pequeños escondidos",
+            "hecho": "visual-raices-h06"
+          },
+          {
+            "que": "la ola pierde hasta 66 % de su altura en 100 m",
+            "hecho": "mecanismo-h01"
+          },
+          {
+            "que": "las raíces aéreas frenan el oleaje en aguas someras",
+            "hecho": "mecanismo-h02"
+          },
+          {
+            "que": "rojo con raíces zancudas en el borde",
+            "hecho": "mecanismo-h18"
+          },
+          {
+            "que": "las raíces aéreas atrapan sedimentos y sube el suelo",
+            "hecho": "mecanismo-h07"
+          },
+          {
+            "que": "el orden de las franjas de mangle tierra adentro",
+            "generico": true
+          },
+          {
+            "que": "la casa, el árbol, la vaca y los dos vecinos de la tierra firme",
+            "generico": true
+          }
+        ]
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "orilla-1",
+      "mundo": "orilla",
+      "desde": 0.0,
+      "hasta": 11.4333,
+      "camara": [
+        {
+          "mira": [
+            30.0,
+            -36.5
+          ],
+          "azimut": 90,
+          "elevacion": 14,
+          "dist_m": 48,
+          "fov": 60,
+          "mira_lev_m": 1.0,
+          "t": 0.0
+        },
+        {
+          "mira": "franja.borde",
+          "azimut": 80,
+          "elevacion": 12,
+          "dist_m": 45,
+          "fov": 60,
+          "t": 1.9
+        },
+        {
+          "mira": "franja.corte",
+          "azimut": 60,
+          "elevacion": 30,
+          "dist_m": 90,
+          "t": 3.1667
+        },
+        {
+          "mira": [
+            0.0,
+            13.0
+          ],
+          "dist_m": 100,
+          "azimut": 65,
+          "elevacion": 32,
+          "mira_lev_m": 0.6,
+          "t": 7.4
+        },
+        {
+          "mira": "franja.raices",
+          "azimut": 25,
+          "elevacion": 15,
+          "dist_m": 44,
+          "t": 8.7667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 6,
+          "tipo": "olamanglar",
+          "pieza": "franja",
+          "alto_inicial_m": 0.5,
+          "crestas": 2,
+          "sfx": "crecida"
+        },
+        {
+          "dur": 3.0,
+          "tipo": "olamanglar",
+          "pieza": "franja",
+          "alto_inicial_m": 0.5,
+          "abrir": 1,
+          "crestas": 1,
+          "sfx": "whoosh",
+          "t": 6.5333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "franja.borde",
+          "texto": "El manglar",
+          "sub": "el borde del bosque",
+          "t": 6.2667,
+          "hasta": 11.0
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "franja.raices",
+          "radio_m": 14,
+          "t": 8.5333,
+          "hasta": 11.1
+        },
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "franja.raices",
+              "texto": "Raíces zancudas"
+            }
+          ],
+          "t": 8.5333,
+          "hasta": 11.1
+        }
+      ]
+    },
+    {
+      "id": "criadero-2",
+      "mundo": "criadero",
+      "desde": 11.4333,
+      "hasta": 27.3667,
+      "camara": [
+        {
+          "mira": "estero.vista",
+          "azimut": 0,
+          "elevacion": 8,
+          "dist_m": 19,
+          "mira_lev_m": 1.5,
+          "t": 11.4333
+        },
+        {
+          "mira": "estero.raices",
+          "azimut": 5,
+          "elevacion": 9,
+          "dist_m": 15,
+          "mira_lev_m": 1.5,
+          "t": 12.9
+        },
+        {
+          "mira": "estero.vista",
+          "azimut": -25,
+          "elevacion": 10,
+          "dist_m": 24,
+          "mira_lev_m": 1.5,
+          "t": 16.0
+        },
+        {
+          "mira": "estero.vista",
+          "azimut": -25,
+          "elevacion": 11,
+          "dist_m": 23,
+          "mira_lev_m": 1.5,
+          "t": 19.3333
+        },
+        {
+          "mira": "estero.cayuco",
+          "azimut": 10,
+          "elevacion": 11,
+          "dist_m": 15,
+          "t": 26.5333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "estero",
+          "nombre": "peces",
+          "de": 0,
+          "a": 1,
+          "sfx": "riser",
+          "t": 12.9
+        },
+        {
+          "dur": 2.4,
+          "tipo": "fase",
+          "pieza": "estero",
+          "nombre": "camaron",
+          "de": 0,
+          "a": 0.45,
+          "t": 16.0
+        },
+        {
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "estero",
+          "nombre": "camaron",
+          "de": 0.45,
+          "a": 0.7,
+          "t": 17.8333
+        },
+        {
+          "dur": 2.0,
+          "tipo": "fase",
+          "pieza": "estero",
+          "nombre": "camaron",
+          "de": 0.7,
+          "a": 1,
+          "t": 19.3333
+        },
+        {
+          "dur": 3.5,
+          "tipo": "mover",
+          "actor": "pescador-barra",
+          "a": "estero.boca",
+          "sfx": "roce",
+          "t": 21.9667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "estero.vista",
+          "texto": "El estero",
+          "sub": "bajo el agua",
+          "t": 11.7333,
+          "hasta": 14.9667
+        },
+        {
+          "lugar": "estero.boca",
+          "texto": "El mar",
+          "sub": "por la boca del estero",
+          "t": 15.7333,
+          "hasta": 19.5667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "cada_s": 1.4,
+          "de": [
+            {
+              "en": "estero.raices",
+              "texto": "Raíces sumergidas",
+              "hacia": "arriba-izq"
+            },
+            {
+              "en": "estero.peces",
+              "texto": "Peces chicos",
+              "hacia": "der"
+            }
+          ],
+          "t": 12.6667,
+          "hasta": 14.7667
+        },
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "estero.raices",
+              "texto": "Camarón blanco"
+            }
+          ],
+          "t": 17.5667,
+          "hasta": 20.6333
+        },
+        {
+          "tipo": "foco",
+          "sobre": "estero.raices",
+          "radio_m": 5,
+          "t": 17.5667,
+          "hasta": 20.6333
+        },
+        {
+          "tipo": "foco",
+          "sobre": "estero.cayuco",
+          "radio_m": 4,
+          "t": 23.8333,
+          "hasta": 26.9333
+        },
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "estero.cayuco",
+              "texto": "Cayuco"
+            }
+          ],
+          "t": 23.8333,
+          "hasta": 26.9333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "mapa-3",
+      "mundo": "mapa",
+      "desde": 27.3667,
+      "hasta": 44.4667,
+      "camara": [
+        {
+          "mira": [
+            -90.25,
+            15.25
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 78,
+          "t": 27.3667
+        },
+        {
+          "mira": [
+            -90.4,
+            13.7
+          ],
+          "dist_km": 640,
+          "azimut": 0,
+          "elevacion": 66,
+          "t": 33.8
+        },
+        {
+          "mira": [
+            -90.4,
+            13.7
+          ],
+          "dist_km": 640,
+          "azimut": 0,
+          "elevacion": 66,
+          "t": 37.2667
+        },
+        {
+          "mira": [
+            -90.1,
+            14.1
+          ],
+          "dist_km": 875,
+          "azimut": 0,
+          "elevacion": 56,
+          "t": 43.5
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "manglar-deptos",
+          "accion": "encender",
+          "unidades": [
+            "gt12",
+            "gt11",
+            "gt10",
+            "gt05",
+            "gt06",
+            "gt22"
+          ],
+          "sfx": "pulso",
+          "t": 37.6
+        },
+        {
+          "dur": 0.8,
+          "tipo": "mapear",
+          "pieza": "manglar-deptos",
+          "accion": "encender",
+          "unidades": [
+            "gt12",
+            "gt11",
+            "gt10",
+            "gt05",
+            "gt06",
+            "gt22",
+            "gt18"
+          ],
+          "t": 42.5667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "manglar-deptos.gt12",
+          "texto": "San Marcos",
+          "t": 39.7333,
+          "hasta": 43.9
+        },
+        {
+          "lugar": "manglar-deptos.gt22",
+          "texto": "Jutiapa",
+          "t": 40.5,
+          "hasta": 43.9
+        },
+        {
+          "lugar": "manglar-deptos.gt18",
+          "texto": "Izabal",
+          "sub": "Caribe",
+          "t": 41.4333,
+          "hasta": 43.1333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "tala-4",
+      "mundo": "tala",
+      "desde": 44.4667,
+      "hasta": 67.5333,
+      "camara": [
+        {
+          "mira": "borde-talado.tocones",
+          "azimut": 0,
+          "elevacion": 16,
+          "dist_m": 45,
+          "t": 44.4667
+        },
+        {
+          "mira": "borde-talado.tocones",
+          "azimut": 15,
+          "elevacion": 20,
+          "dist_m": 38,
+          "t": 52.2333
+        },
+        {
+          "mira": "borde-talado.siembra",
+          "azimut": -20,
+          "elevacion": 20,
+          "dist_m": 18,
+          "t": 56.2333
+        },
+        {
+          "mira": "borde-talado.siembra",
+          "azimut": 10,
+          "elevacion": 36,
+          "dist_m": 34,
+          "para": true,
+          "t": 58.2667
+        },
+        {
+          "mira": [
+            15.5,
+            -0.8
+          ],
+          "dist_m": 62,
+          "azimut": 0,
+          "elevacion": 28,
+          "mira_lev_m": 0.3,
+          "t": 62.6667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "borde-talado",
+          "nombre": "talar",
+          "de": 0,
+          "a": 1,
+          "sfx": "crujido",
+          "t": 44.4667
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "borde-talado",
+          "nombre": "sembrar",
+          "de": 0,
+          "a": 1,
+          "sfx": "disco",
+          "t": 56.6
+        },
+        {
+          "dur": 3,
+          "tipo": "fase",
+          "pieza": "borde-talado",
+          "nombre": "comer",
+          "de": 0,
+          "a": 1,
+          "sfx": "grave",
+          "t": 58.2667
+        },
+        {
+          "dur": 4,
+          "tipo": "fase",
+          "pieza": "borde-talado",
+          "nombre": "resembrar",
+          "de": 0,
+          "a": 1,
+          "sfx": "hojas",
+          "t": 61.5
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "borde-talado.tocones",
+          "texto": "Un borde talado",
+          "sub": "esquema",
+          "t": 44.8,
+          "hasta": 49.6667
+        },
+        {
+          "lugar": "borde-talado.siembra",
+          "texto": "La siembra",
+          "sub": "propágulos de mangle",
+          "t": 56.3667,
+          "hasta": 60.3
+        },
+        {
+          "lugar": [
+            15.5,
+            -0.8
+          ],
+          "texto": "La resiembra",
+          "sub": "lejos del potrero",
+          "t": 62.4667,
+          "hasta": 67.2
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "partes",
+          "hacia": "der",
+          "de": [
+            {
+              "en": "borde-talado.potrero",
+              "texto": "El ganado"
+            }
+          ],
+          "t": 58.0333,
+          "hasta": 61.8667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "raices-5",
+      "mundo": "raices",
+      "desde": 67.5333,
+      "hasta": 86.3333,
+      "camara": [
+        {
+          "mira": "corte.rojo",
+          "azimut": -30,
+          "elevacion": 14,
+          "dist_m": 18,
+          "t": 67.5333
+        },
+        {
+          "mira": "corte.ola-entrada",
+          "azimut": -45,
+          "elevacion": 8,
+          "dist_m": 18,
+          "t": 70.6333
+        },
+        {
+          "mira": "corte.ola-100m",
+          "azimut": -30,
+          "elevacion": 15,
+          "dist_m": 30,
+          "t": 75.0
+        },
+        {
+          "mira": [
+            -4.2,
+            -4.8
+          ],
+          "azimut": -20,
+          "elevacion": 18,
+          "dist_m": 19,
+          "mira_lev_m": 0.1,
+          "t": 78.4667
+        },
+        {
+          "mira": [
+            -4.2,
+            -4.8
+          ],
+          "azimut": -25,
+          "elevacion": 16,
+          "dist_m": 16,
+          "mira_lev_m": 0.1,
+          "t": 84.5
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 8,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "ola",
+          "de": 0,
+          "a": 1,
+          "curva": "lineal",
+          "sfx": "crecida",
+          "t": 69.1
+        },
+        {
+          "dur": 5,
+          "tipo": "fase",
+          "pieza": "corte",
+          "nombre": "lodo",
+          "de": 0,
+          "a": 1,
+          "sfx": "filtracion",
+          "t": 79.6667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "corte.rojo",
+          "texto": "Mangle rojo",
+          "sub": "raíces zancudas",
+          "t": 67.8333,
+          "hasta": 73.7667
+        },
+        {
+          "lugar": "corte.suelo",
+          "texto": "El lodo",
+          "sub": "se asienta",
+          "t": 81.3,
+          "hasta": 86.0
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "foco",
+          "sobre": "corte.rojo",
+          "radio_m": 6,
+          "sfx": "foco",
+          "t": 67.8333,
+          "hasta": 71.8333
+        },
+        {
+          "tipo": "partes",
+          "de": [
+            {
+              "en": "corte.ola-entrada",
+              "texto": "La ola entra"
+            },
+            {
+              "en": "corte.ola-100m",
+              "texto": "La ola adentro",
+              "hacia": "arriba-der"
+            }
+          ],
+          "t": 73.5,
+          "hasta": 78.4667
+        },
+        {
+          "tipo": "flecha",
+          "de": "corte.ola-entrada",
+          "a": "corte.ola-100m",
+          "texto": "La ola",
+          "t": 70.4,
+          "hasta": 75.4
+        },
+        {
+          "tipo": "foco",
+          "sobre": "corte.suelo",
+          "radio_m": 6,
+          "t": 83.2667,
+          "hasta": 86.0
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "orilla-6",
+      "mundo": "orilla",
+      "desde": 86.3333,
+      "hasta": 96.6,
+      "camara": [
+        {
+          "mira": "franja.borde",
+          "azimut": 25,
+          "elevacion": 13,
+          "dist_m": 34,
+          "fov": 60,
+          "t": 86.3333
+        },
+        {
+          "mira": "franja.borde",
+          "azimut": 25,
+          "elevacion": 13,
+          "dist_m": 40,
+          "fov": 60,
+          "t": 90.0667
+        },
+        {
+          "mira": "franja.borde",
+          "azimut": 25,
+          "elevacion": 20,
+          "dist_m": 46,
+          "fov": 60,
+          "t": 93.4667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 6,
+          "tipo": "olamanglar",
+          "pieza": "franja",
+          "alto_inicial_m": 0.5,
+          "crestas": 2,
+          "desde": 0,
+          "t": 86.3333
+        },
+        {
+          "dur": 5,
+          "tipo": "olamanglar",
+          "pieza": "franja",
+          "alto_inicial_m": 0.4,
+          "crestas": 1,
+          "sfx": "ninguno",
+          "desde": 0,
+          "t": 90.0667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    }
+  ]
+}
