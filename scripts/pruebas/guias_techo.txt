@@ -142,7 +142,7 @@ referencias/roles/historia-guionista/motor-propio.md	639
 referencias/roles/historia-guionista/serie.md	992
 referencias/roles/historia-investigador.md	1603
 referencias/roles/historia-oyente.md	1261
-referencias/roles/historia-oyente/plano.md	504
+referencias/roles/historia-oyente/plano.md	539
 referencias/roles/historia-verificador.md	2027
 referencias/roles/investigador-dato.md	723
 referencias/roles/investigador.md	646

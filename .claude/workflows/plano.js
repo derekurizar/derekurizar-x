@@ -6,7 +6,7 @@ export const meta = {
     { title: 'Plano', detail: 'video-realizador: plano.json desde el digesto (video.py plano --digesto): el cuadro 0 con sujeto, una pieza por oración con su `dice`, mesas con `titulo`, los tableros solos, la jerarquía de personas con sus alegatos atribuidos; baja los recursos que falten; gate video.py plano --check --hoja (MV1–MV26; el cuadro 0 a sangre con la foto del gancho, MV22) y su RETORNO; ≤ 2 reparaciones' },
     { title: 'Pasos', detail: 'm387: si lo único que falla está dentro de un tablero (requiere retoque_guion), el realizador propone el arreglo de pasos (orden de la voz, un paso por oración larga, sin tocar ninguna voz), lo prueba con <flujo>.py probar y, si pasa, aplicar + tiempos + plano --check en 0, y sigue al juez; si no, plano_pendiente con requiere: retoque_guion. args.sin_pasos lo salta' },
     { title: 'Constructor', detail: 'OPCIONAL y acotado: si el realizador dejó briefs (≤ 2) —la mesa necesita una pieza que su catálogo no tiene (motor «mesa»: un objeto, una animación, una cifra, una gráfica) o la maqueta 3D algo de su vocabulario—, un mesa-constructor (mesa_modulo.py check → registrar) o un maqueta-constructor (maqueta_modulo.py) lo escribe UNA vez, y el realizador lo usa (una vuelta). args.sin_constructor lo salta' },
-    { title: 'Juez', detail: 'historia-oyente en modo plano (sonnet): lee SOLO plano.md, la hoja de golpes, como quien ve el video por primera vez, y anota dónde la pantalla adelanta, contradice o no acompaña a la voz; lo que bloquea vuelve al realizador UNA vez (m183). args.sin_juez lo salta' },
+    { title: 'Juez', detail: 'historia-oyente en modo plano (sonnet): lee plano.md, la hoja de golpes, y mira las mesas ya dibujadas (plano --mirar) como quien ve el video por primera vez, y anota dónde la pantalla adelanta, contradice o no acompaña a la voz, o dónde una pieza se corta, se tapa o no se lee; lo que bloquea vuelve al realizador UNA vez (m183). args.sin_juez lo salta' },
   ],
 }
 
@@ -130,7 +130,7 @@ const S = {
     properties: { archivo: { type: 'string', pattern: 'juez_plano\\.json$' }, entendi: { type: 'string' },
       desajustes: { type: 'array', items: { type: 'object', required: ['tiempo', 'dice', 'clase', 'gravedad', 'problema'],
         properties: { tiempo: { type: 'string' }, dice: { type: 'string' }, pieza: { type: 'string' },
-          clase: { type: 'string', enum: ['adelanta', 'contradice', 'ajena', 'vacio', 'repite', 'cortada', 'golpe'] },
+          clase: { type: 'string', enum: ['adelanta', 'contradice', 'ajena', 'pantalla', 'vacio', 'repite', 'cortada', 'golpe'] },
           gravedad: { type: 'string', enum: ['bloquea', 'mejora'] }, problema: { type: 'string' } } } } },
   },
 }
@@ -242,8 +242,8 @@ if (r && r.gate === 'ok' && !A.sin_juez) {
   phase('Juez')
   juez = await agentRol(
     `Eres el OYENTE INGENUO en MODO PLANO, el juez del plano (${guia('historia-oyente', 'plano')}). TRABAJO = ${trabajo}. ` +
-      `Lee SOLO ${trabajo}/plano.md (la hoja de golpes: por oración de la voz, el golpe de arriba y lo que entra en pantalla). ` +
-      `Anota los desajustes (adelanta, contradice, ajena: bloquean; vacio, repite, cortada, golpe: mejora) con la fila, la frase literal y la pieza; si no hay, lista vacía. ` +
+      `Lee ${trabajo}/plano.md (la hoja de golpes: por oración de la voz, el golpe de arriba y lo que entra en pantalla) y mira las mesas ya dibujadas: python3 scripts/video.py plano ${trabajo} --mirar. ` +
+      `Anota los desajustes (adelanta, contradice, ajena, pantalla: bloquean; vacio, repite, cortada, golpe: mejora) con la fila, la frase literal y la pieza; si no hay, lista vacía. ` +
       `Escribe ${trabajo}/juez_plano.json. Retorno: {archivo, entendi, desajustes[]{tiempo, dice, pieza, clase, gravedad, problema}}.`,
     { agentType: 'historia-oyente', schema: S.juez, phase: 'Juez', label: 'juez-plano' })
     .catch((e) => { avisar(`AVISO: el juez del plano no terminó (${String(e.message).split('\n')[0]}); el plano queda como lo dejó el gate.`); return null })

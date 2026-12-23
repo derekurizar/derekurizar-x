@@ -193,7 +193,7 @@
    "roles": [
     "realizador"
    ],
-   "exige": "cada pieza cabe en la zona segura por geometría, en 9:16 y en 4:5."
+   "exige": "cada pieza cabe en la zona segura por geometría, en 9:16 y en 4:5. El `valor` de una cifra va en un renglón: se achica para caber y, si ni así cabe, falla (el número con su unidad en `valor`; lo demás, al `rotulo`)."
   },
   {
    "id": "MV11",

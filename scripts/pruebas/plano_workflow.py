@@ -48,6 +48,18 @@ ok("MODO corregir · RETOQUE" in pr and "corregir.md" in pr and "«" not in pr[:
    "retoque: modo corregir con la nota del usuario, sin mandar a leer cómo se escribe un plano: %s" % pr[:300])
 ok("MODO corregir" in pj and "JUEZ DEL PLANO" in pj and "corregir.md" in pj and "adelanta" in pj and "MODO plano" not in pj,
    "lo que bloquea el juez vuelve en modo corregir con sus filas: %s" % pj[:300])
+# el juez mira también las mesas ya dibujadas: su directiva nombra el comando, y la clase `pantalla` existe en el esquema,
+# en su guía y en la del realizador que la corrige
+pz = prompt("juez", "juez-plano")
+ok("plano.md" in pz and "--mirar" in pz and "pantalla" in pz, "el juez lee la hoja y mira las mesas con `plano --mirar`: %s" % pz[:300])
+guia_juez = open(os.path.join(RAIZ, "referencias", "roles", "historia-oyente", "plano.md"), encoding="utf-8").read()
+guia_corr = open(os.path.join(RAIZ, "referencias", "roles", "video-realizador", "corregir.md"), encoding="utf-8").read()
+js_ = open(os.path.join(RAIZ, ".claude", "workflows", "plano.js"), encoding="utf-8").read()
+clases = set(re.findall(r"'([a-z]+)'", re.search(r"clase: \{ type: 'string', enum: \[([^\]]+)\]", js_).group(1)))
+ok("pantalla" in clases and all("`%s`" % c in guia_juez for c in clases), "cada clase del juez en plano.js está en su guía: %s" % sorted(clases))
+ok("`pantalla`" in guia_corr and "--mirar" in guia_juez, "la guía del juez nombra `--mirar` y la de corregir sabe qué es `pantalla`")
+ayuda = __import__("subprocess").run([sys.executable, os.path.join(RAIZ, "scripts", "video.py"), "plano", "--help"], capture_output=True, text=True).stdout
+ok("--mirar" in ayuda, "`video.py plano --mirar` existe")
 for nombre, p in (("plano", pp), ("retoque", pr), ("juez", pj)):
     ok("flujo-mesa.md" not in p, "%s: la directiva ya no manda a leer referencias/flujo-mesa.md entero" % nombre)
 js = open(os.path.join(RAIZ, ".claude", "workflows", "plano.js"), encoding="utf-8").read()

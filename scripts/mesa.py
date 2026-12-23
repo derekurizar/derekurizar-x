@@ -1249,6 +1249,12 @@ def hoja_de(ctx, mesas):
     return "\n".join(L) + "\n"
 
 
+def _hasta(txt, n=70):
+    """Un texto para la hoja: si se corta, lo dice con «…» (quien la lee no debe tomar el corte de la hoja por uno de la pantalla)."""
+    txt = str(txt or "")
+    return txt if len(txt) <= n else txt[:n].rsplit(" ", 1)[0] + "…"
+
+
 def resumen_golpe(g):
     t = g["tipo"]
     if g.get("_acto"):   # el chip de acto que pone el motor (vertical)
@@ -1260,7 +1266,7 @@ def resumen_golpe(g):
     if t == "foto":
         return "%s («%s»)" % (g.get("foto"), g.get("pie"))
     if t == "recorte":
-        return "%s, %s: %s" % (g.get("medio"), g.get("fecha"), (g.get("titular") or g.get("extracto") or "")[:70])
+        return "%s, %s: %s" % (g.get("medio"), g.get("fecha"), _hasta(g.get("titular") or g.get("extracto")))
     if t == "documento":
         return g.get("titulo") or g.get("pagina") or ""
     if t == "persona":
@@ -1270,7 +1276,9 @@ def resumen_golpe(g):
     if t == "lugar":
         return g.get("rotulo") or g.get("depto") or " → ".join(p.get("nombre", "") for p in g.get("puntos") or [])
     if t == "fecha":
-        return " ".join(str(x) for x in (g.get("chico"), g.get("grande")) if x)
+        # como se lee en pantalla, de arriba abajo: el calendario lleva el mes arriba, el día y el año; la otra, lo chico sobre lo grande
+        cal = g.get("estilo") == "calendario"
+        return ("(calendario) " if cal else "") + " / ".join(str(x) for x in ((g.get("arriba"), g.get("grande"), g.get("chico")) if cal else (g.get("chico"), g.get("grande"))) if x)
     if t == "cifra":
         return "%s %s" % (g.get("valor"), g.get("rotulo"))
     if t == "lista":
@@ -1290,7 +1298,7 @@ def resumen_golpe(g):
         return "%s → %s%s" % (g.get("de"), g.get("a"), " («%s»)" % g["texto"] if g.get("texto") else "")
     if t == "luz":
         return "sobre %s" % g.get("a")
-    return (g.get("texto") or "")[:70]
+    return _hasta(g.get("texto"))
 
 
 DOC_ANCHOS = {"pagina": 1040, "portada": 640, "portada_h": 600, "tab": (44, 700)}

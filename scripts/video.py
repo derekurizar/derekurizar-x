@@ -644,6 +644,13 @@ def cmd_plano(a):
         return 2
     if a.digesto:
         return mesa("digesto", trabajo)
+    if a.mirar:   # cómo se ve el plano antes de grabar: el proyecto y una hoja con cada mesa justo antes de replegarse o barrerse
+        for h in glob.glob(os.path.join(trabajo, "revision", "mesa_9x16_*.jpg")):   # las de un plano anterior no se listan
+            os.remove(h)
+        cod = mesa("proyecto", trabajo) or mesa("revisar", trabajo)
+        for h in sorted(glob.glob(os.path.join(trabajo, "revision", "mesa_9x16_*.jpg"))):
+            print("hoja: %s" % os.path.relpath(h, RAIZ))
+        return cod
     return mesa("plano", trabajo, "--auto", *(["--check"] if a.check else []), *(["--hoja"] if a.hoja else []), *(["--borrador"] if a.borrador else []))
 # palabras que no anclan solas la línea de pantalla a la voz (un «de» suelto no basta para fijar su tiempo)
 VACIAS = set("de del la el los las en y a o que un una al lo se".split())
@@ -8199,6 +8206,7 @@ def main():
     p.add_argument("--hoja", action="store_true")
     p.add_argument("--borrador", action="store_true", help="usa el borrador tal cual (maquetas)")
     p.add_argument("--digesto", action="store_true", help="lo que hace falta para escribir plano.json")
+    p.add_argument("--mirar", action="store_true", help="las mesas en pantalla antes de grabar (≈ 30 s): arma el proyecto y deja revision/mesa_9x16_N.jpg, cada mesa con sus piezas")
     p = sub.add_parser("grabar")
     p.add_argument("trabajo")
     p.add_argument("--fps", type=int, default=30)

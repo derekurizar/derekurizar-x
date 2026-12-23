@@ -341,7 +341,7 @@ Los comandos son los de siempre; con `realizacion: mesa` despachan a la mesa (`V
 ```
 <flujo>.py tiempos T                  la voz real → escenas.json (igual que antes)
 Workflow «plano» {trabajo: T}         video-realizador escribe T/plano.json desde `<flujo>.py plano T --digesto` (tras la voz);
-                                      luego el juez del plano (historia-oyente, modo plano) lee plano.md con ojos frescos y lo que
+                                      luego el juez del plano (historia-oyente, modo plano) lee plano.md y mira las mesas (`plano T --mirar`); lo que
                                       bloquea vuelve al realizador una vez (T/juez_plano.json; `sin_juez: true` lo salta)
 <flujo>.py plano T --check --hoja     gates MV1–MV26 y la hoja de golpes (plano.md)
 <flujo>.py grabar T [--formato 4:5]   plano --check → tableros limpios y maquetas 3D → proyecto → hyperframes check → render (un proceso)

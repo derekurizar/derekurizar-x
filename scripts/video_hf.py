@@ -95,6 +95,7 @@ MAQUETA_GOLPE_ALTO = 0.35  # una pieza sobre la maqueta no tapa más de esta fra
 LECT_BASE, LECT_PALABRA, LECT_MIN = 0.5, 0.3, 1.0   # MV8: segundos al frente = 0.5 + 0.3 × palabras que la voz no dice (nunca menos de 1 s)
 PILA_LEGIBLES, PILA_COMPACTAS = 3, 2   # MV9 (no es un gate): 3 piezas en fila al frente, más una chica al lado de la tercera (4), y 2 compactas arriba
 ESCALA_MIN = 0.72                      # MV11: una pieza no se dibuja a menos de esto de su tamaño
+CIFRA_PX_MIN = 84                      # MV10: el valor de una cifra no se achica a menos de esto para caber en su renglón
 COMPACTA_ANCHO = 388                   # dos compactas caben lado a lado en la columna
 ANCHO_PIEZA = 791                      # el ancho de la columna segura completa (x 85–876)
 SEGUIR_S = 3.4
@@ -719,11 +720,18 @@ def medida_v(ctx, g, F, ancho_max, elenco):
     if t == "cifra":
         v = str(g.get("valor") or "")
         px = 300 if len(v) <= 3 else 240 if len(v) <= 5 else 180 if len(v) <= 8 else 140 if len(v) <= 11 else 110
+        # el valor va en un solo renglón (`.cifra .v` no parte): si a su tamaño pide más ancho del que hay, se achica hasta
+        # caber y, si ni en CIFRA_PX_MIN cabe, MV10 falla. Antes el ancho se topaba en W y el texto se salía del cuadro.
+        cabe = None
+        if int(len(v) * px * 0.44) + 72 > W:
+            px = max(CIFRA_PX_MIN, int((W - 72) / (len(v) * 0.44)))
+            if int(len(v) * px * 0.44) + 72 > W:
+                cabe = max(1, int((W - 72) / (CIFRA_PX_MIN * 0.44)))
         w = min(W, max(440, int(len(v) * px * 0.44) + 72))
         cu = int(g.get("cuadros") or 0)
         w = MS.ancho_cifra_oficio(g, w, W)
         h = 22 + int(px * 0.94) + 4 + 53 * renglones(g.get("rotulo"), 56, w - 70) + (14 + 49 * -(-cu // 6) if cu else 0) + (42 if g.get("fuente") else 0) + 26
-        return w, h + MS.alto_cifra_oficio(g, w), {"px": px}
+        return w, h + MS.alto_cifra_oficio(g, w), dict({"px": px}, **({"valor_cabe": cabe} if cabe else {}))
     of = MS.medida_oficio(g, W, elenco, ANCHO_PIEZA)   # sigla, tacha, etapas, cambio, trayectoria, regla, módulo (comunes con el 16:9)
     if of:
         return of
@@ -930,6 +938,10 @@ def componer(ctx, M, fmt, F, elenco):
                           % (nom, k + 1, g["tipo"], fmt, round(100 * f)))
         if p["y"] + hv > Y1 + 4 or x < x0 - 2 or x + wv > lim(p["y"] + hv) + 2:
             fallas.append("MV10 %s golpe %d (%s, %s): sale de la zona segura" % (nom, k + 1, g["tipo"], fmt))
+        if ex.get("valor_cabe"):
+            fallas.append("MV10 %s golpe %d (cifra, %s): el `valor` «%s» (%d caracteres) no cabe en un renglón y se saldría del cuadro: "
+                          "deja en `valor` solo el número con su unidad (≤ %d caracteres) y pasa lo demás al `rotulo`"
+                          % (nom, k + 1, fmt, g.get("valor"), len(str(g.get("valor") or "")), ex["valor_cabe"]))
     # MV8: cada texto, su tiempo al frente
     for p in out:
         if p["g"].get("_ya") or not palabras_de(p["g"]):

@@ -461,6 +461,8 @@ MUTACIONES = [
      re.compile(r"queda [1-9]\.\d s al frente y pide [2-9]\.\d s")),
     ("MV10-ni-al-40-por-ciento", "V", "MV10", "una pieza que ni al 40 % cabe en la zona segura (cita de 400 palabras)",
      'M["golpes"].insert(0, dict(tipo="cita", dice=M["golpes"][0]["dice"], autor="Zzz", texto=palabras(400)))'),
+    ("MV10-valor-de-cifra-sin-renglon", "V", "MV10", "una cifra cuyo `valor` no cabe en un renglón ni achicado: se saldría del cuadro",
+     '[g for m in P["mesas"] for g in m["golpes"] if g["tipo"] == "cifra"][0]["valor"] = "Más de 4,500 panes cada día en toda la capital"', "fallas", "no cabe en un renglón"),
     ("MV12-hilo-a-quien-no-esta", "V", "MV12", "un hilo hacia alguien que no es un nodo de la jerarquía", _RED % ("zzz", ', etiqueta="Según la acusación"'), "fallas", "un hilo une dos nodos"),
     ("MV12-voz-no-atribuye", "V", "MV12", "un alegato con su etiqueta pero la voz de la mesa no lo atribuye", _RED % ("b", ', etiqueta="Según la acusación"'), "fallas", "no atribuye"),
     ("MV13-dos-acentos-al-frente", "V", "MV13", "una nota en acento y la cifra, las dos al frente (la foto de e6 pasa a nota)",
@@ -661,6 +663,21 @@ def prueba_mv9():
     ok("no es un gate" in fila, "MV9: referencias/flujo-mesa.md no dice que MV9 no es un gate")
 
 
+def prueba_cifra():
+    """El valor de una cifra va en un renglón: uno algo largo se achica hasta caber y no falla; uno corto no cambia."""
+    VD, MS, VH, YT, YH = modulos()
+    B = banco("V")
+    cifra = lambda P: [g for m in P["mesas"] for g in m["golpes"] if g["tipo"] == "cifra"][0]
+    P = copy.deepcopy(B.P)
+    cifra(P)["valor"] = "Más de 4,500 panes"
+    R = B.correr(P, B.E)
+    ok(not [x for x in nuevas(B.base["fallas"], R["fallas"]) if "no cabe en un renglón" in x], "cifra: un valor de 18 caracteres se achica para caber, no falla: %s" % R["fallas"][:2])
+    for v, W in (("Más de Q12 millones", 791), ("Más de 4,500 panes", 938), ("US$256 M", 600), ("165", 500)):
+        w, h, ex = VH.medida_v(B.base["ctx"], {"tipo": "cifra", "valor": v, "rotulo": "de algo"}, None, W, {})
+        ok(int(len(v) * ex["px"] * 0.44) + 72 <= W and w <= W and not ex.get("valor_cabe"), "cifra «%s» en %d px: el valor no cabe en su caja (px %d, ancho %d)" % (v, W, ex["px"], w))
+    ok(VH.medida_v(B.base["ctx"], {"tipo": "cifra", "valor": "165", "rotulo": "de algo"}, None, 938, {})[2]["px"] == 300, "cifra: un valor corto conserva su tamaño")
+
+
 def prueba_acto():
     """El chip de acto (m244/m311/m321): el plano lo apaga (`rotulo: false`), lo pospone (`acto_dice`) o lo fuerza; el motor no
     lo duplica si la mesa ya lo dice, le quita la fecha que ya muestra una `fecha`, y no es una ficha de institución."""
@@ -797,6 +814,12 @@ def prueba_hoja_y_tablero():
     R = B.correr(P, E)
     hoja = VH.hoja_v(R["ctx"], R["mesas"])
     ok("**barra**: Panes: 1952 1; 1968 4,500" in hoja, "hoja (m323): la barra se escribe con su rótulo y sus valores")
+    # la hoja dice la fecha como se lee en pantalla (el calendario lleva su mes) y marca con «…» lo que ella misma corta:
+    # el juez del plano tomaba «2026 19» y un titular cortado por faltas de la pantalla
+    ok(MS.resumen_golpe(dict(tipo="fecha", estilo="calendario", arriba="mayo", grande="19", chico="2026")) == "(calendario) mayo / 19 / 2026"
+       and MS.resumen_golpe(dict(tipo="fecha", grande="2025", chico="enero")) == "enero / 2025", "hoja: la fecha se escribe con su mes, en el orden en que se lee")
+    largo = MS.resumen_golpe(dict(tipo="recorte", medio="La Hora", fecha="21 de mayo de 2026", titular="CC frena el cobro por estacionarse en la vía pública en Antigua Guatemala"))
+    ok(largo.endswith("…") and "Guatem…" not in largo and MS.resumen_golpe(dict(tipo="termino", texto="MarbEx")) == "MarbEx", "hoja: un texto que la hoja corta termina en «…», en una palabra entera: %s" % largo)
     # un tablero con pasos rotulados (e6 pasa a ser una animación `explica`)
     P, E = copy.deepcopy(B.P), copy.deepcopy(B.E)
     exec('escena("e6").update(tipo="explica", eventos=[dict(t=0.5, tipo="paso"), dict(t=1.5, tipo="paso")], T=dict(pasos=[dict(texto="Un horno", start=0.5), '
@@ -849,6 +872,7 @@ PRUEBAS = [("fixture", "el fixture congelado está completo, pesa ≤ 160 KB y n
            ("MV24-luz-dos-piezas", "m389: dos luces sobre piezas distintas no avisan (el negativo)", prueba_luz_dos),
            ("MV25-recorte-del-anio", "m388: un recorte ≤ 2 años después del año de la voz no avisa (el negativo)", prueba_recorte_del_anio),
            ("hoja-tablero", "la hoja escribe barras y pasos del tablero (m323, m334); tablero false en la tarjeta (m320); hueco de tablero al guion (m319)", prueba_hoja_y_tablero),
+           ("MV10-cifra-se-achica", "el valor de una cifra algo largo se achica hasta caber en su renglón (el negativo de MV10-valor-de-cifra-sin-renglon)", prueba_cifra),
            ("MV9-pila", "MV9 no es un gate: el código deja 4 piezas al frente (3 + 1 al lado) y 2 compactas, y la guía dice lo mismo", prueba_mv9)]
 PRUEBAS += [(m[0], "%s → %s" % (m[3], m[2]), (lambda m=m: correr_mutacion(*m))) for m in MUTACIONES]
 
