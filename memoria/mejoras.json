@@ -9234,7 +9234,14 @@
       "problema": "el juez marcó como «bloquea» pasos de animación explica que entran 0.1–0.3 s antes de su palabra (medido con la voz al 110 %); lee por filas de la hoja de golpes y ve 3–4 s de adelanto. El realizador gastó vueltas probando tablero:false.",
       "propuesta": "que la hoja de golpes dé al juez el tiempo de cada paso del tablero, y que el juez no marque un paso que entra ≤ 0.5 s antes de su palabra.",
       "estado": "pendiente",
-      "clase": "hoja-del-juez-engana"
+      "clase": "hoja-del-juez-engana",
+      "veces": 2,
+      "visto": [
+        {
+          "fecha": "2026-12-23",
+          "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo"
+        }
+      ]
     },
     {
       "id": "m801",
@@ -10462,7 +10469,7 @@
       "problema": "Con --urls los créditos se estiman por caracteres (1,306) aunque la respuesta del MCP traía price.credits (652 reales: 208+221+184+39). costos.json y las medianas de /agenda quedan infladas al doble.",
       "propuesta": "Aceptar `descargar --urls URL=CREDITOS` o un `--creditos 208,221,184` que reemplace la estimación y quite la marca `estimado`.",
       "estado": "pendiente",
-      "veces": 7,
+      "veces": 8,
       "visto": [
         {
           "fecha": "2026-12-12",
@@ -10487,6 +10494,10 @@
         {
           "fecha": "2026-12-21",
           "pieza": "videos3d/2026-12-21-corredor-verde-las-charcas"
+        },
+        {
+          "fecha": "2026-12-23",
+          "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo"
         }
       ],
       "fundidas": [
@@ -11141,7 +11152,14 @@
       "problema": "`voz --plan` dijo «≈ 768 créditos (≈ 1,408 con margen)» y la voz real costó 385 (161 + 104 + 57 + 63): el plan cuenta 1 crédito por carácter y el modelo cobró ≈ 0.5.",
       "propuesta": "Que el plan estime con la razón créditos/carácter medida en los últimos `audio/creditos.json` no estimados (y diga de cuántos videos sale), en vez de 1 fijo.",
       "estado": "pendiente",
-      "clase": "voz-estado-descarga-chat"
+      "clase": "voz-estado-descarga-chat",
+      "veces": 2,
+      "visto": [
+        {
+          "fecha": "2026-12-23",
+          "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo"
+        }
+      ]
     },
     {
       "id": "m946",
@@ -12379,6 +12397,58 @@
       "propuesta": "Agregar `giro` a la lista de claves de pose_param, aceptar fase 0 sola y pasar la posición mundial a pose() para que objetos usen el kit de partículas.",
       "estado": "pendiente",
       "clase": "pose-param-lista-cerrada"
+    },
+    {
+      "id": "m1045",
+      "fecha": "2026-12-23",
+      "flujo": "historia",
+      "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "area": "producir",
+      "archivo": "scripts/producir.py",
+      "problema": "`producir` lanzado en segundo plano por la herramienta murió a los 10 minutos (su tope), con el render del 4:5 al 40 % (render_cancelled_by_sigterm): el 9:16 más el 4:5 pasan de 10 minutos. Hubo que relanzarlo suelto con nohup y esperar con un bucle.",
+      "propuesta": "`producir --suelto` (o por defecto en los pasos de render): se desprende del proceso que lo lanza, escribe su avance en producir.log y `producir --esperar` devuelve cuando termina; la skill lo lanza así.",
+      "estado": "pendiente",
+      "tipo_arreglo": "raiz",
+      "clase": "render-muere-por-tope"
+    },
+    {
+      "id": "m1046",
+      "fecha": "2026-12-23",
+      "flujo": "historia",
+      "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "area": "skill",
+      "archivo": "scripts/historia.py",
+      "problema": "`historia.py estado` dijo «el crítico no aprobó (corregir)» durante toda la producción: lee el veredicto de critica.json, y el Workflow aprobó el guion después con los arreglos probados (aprobado_por: arreglos_probados) sin reescribir ese archivo. La skill habría mandado a volver al paso 2.",
+      "propuesta": "Que el Workflow deje el veredicto final en un archivo del TRABAJO (o que `estado` dé por aprobado un guion con cierre elegido o con voz), y una prueba de `estado` sobre un TRABAJO en cada paso.",
+      "estado": "pendiente",
+      "tipo_arreglo": "raiz",
+      "clase": "estado-lee-critica-vieja"
+    },
+    {
+      "id": "m1047",
+      "fecha": "2026-12-23",
+      "flujo": "historia",
+      "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "area": "reglas",
+      "archivo": "",
+      "problema": "`.claude/rules/mantenimiento.md` (reglas para cuando se cambia el framework) se cargó al producir, porque leer un paso de la skill es leer un archivo bajo `.claude/`: sus `paths` deberían dejar fuera `.claude/skills/`.",
+      "propuesta": "",
+      "estado": "observada",
+      "tipo_arreglo": "nada",
+      "clase": "regla-por-ruta-carga-al-producir"
+    },
+    {
+      "id": "m1048",
+      "fecha": "2026-12-23",
+      "flujo": "historia",
+      "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "area": "plano",
+      "archivo": "",
+      "problema": "El video-realizador gastó 5.40 M de tokens en un solo agente, con 33 turnos, 11 vueltas de `plano --check` y un pico de 247 K de contexto (más 0.68 M de su corrección): 2.5 veces lo que el guionista en sus cinco llamadas. Es el candidato al siguiente piloto de guía por modos.",
+      "propuesta": "",
+      "estado": "observada",
+      "tipo_arreglo": "nada",
+      "clase": "realizador-contexto-alto"
     }
   ]
 }

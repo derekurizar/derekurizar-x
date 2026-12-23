@@ -1,0 +1,438 @@
+{
+ "id": "2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+ "tipo": "historia",
+ "slug": "marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+ "tema": "Marbex y el parqueo de Antigua: el cobro de parqueo que llevó al MP a la municipalidad de Antigua Guatemala",
+ "fecha": "2026-12-23",
+ "pregunta": "¿Cómo terminó el cobro de parqueo de Antigua Guatemala en un allanamiento del MP a la municipalidad?",
+ "arco": "caso: un cobro cotidiano que crece hasta volverse un pulso con la Corte y una investigación penal todavía abierta",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "2026",
+   "titulo": "Otro reglamento",
+   "escena": 8
+  },
+  {
+   "numero": 3,
+   "anio": "Dic. 2026",
+   "titulo": "Llega el MP",
+   "escena": 13
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "En Guatemala, el MP allanó la municipalidad de Antigua. Investiga el cobro del parqueo. Antes que la fiscalía, la Corte de Constitucionalidad le había hecho una advertencia al Concejo. El caso venía de atrás: en septiembre de 2024, el Concejo aprobó un reglamento para cobrar el parqueo en la calle. Pero en el debate, el concejal cuarto advirtió: alguien puede plantear una inconstitucionalidad, y eso se cae. Aun así, el Concejo siguió adelante. La municipalidad ya usaba un marbete de papel, y en enero de 2025 lo cambió por MarbEx, uno digital: Q10 por carro de lunes a jueves y Q20 el fin de semana. Ese año, el parqueo le dejó a la municipalidad más de Q12 millones, su segunda fuente de ingresos propios. Pero un ciudadano llevó el cobro a la Corte, que en mayo de 2026 suspendió de forma provisional los artículos que lo permitían. La municipalidad informó que acataba. El pleito pudo terminar ahí."
+  },
+  {
+   "acto": 2,
+   "texto": "Cuatro días después de la suspensión, el Concejo aprobó otro reglamento para mantener MarbEx. Este sumaba asistencia vial y vigilancia, y decía que el pago era voluntario. Pero estacionarse sin pagar costaba una multa de Q500. Entonces un diputado impugnó el reglamento, y en julio la Corte suspendió las multas. Ese mismo mes, el Concejo publicó una reforma con otra forma de calcularlas. En diciembre, la Corte subió el tono: suspendió también las tarifas del nuevo reglamento y le reprochó al Concejo en su resolución: se deroga la normativa suspendida provisionalmente por esta Corte y simplemente se emite una nueva. Y ahí llegó la advertencia: el Concejo no podía sustituir esas normas por otras con el mismo contenido, y hacerlo podía traer consecuencias penales."
+  },
+  {
+   "acto": 3,
+   "texto": "El 22 de diciembre, mientras el Concejo sesionaba en vivo por YouTube, el MP y la Policía allanaron la municipalidad. En su comunicado, el Ministerio Público dijo por qué: Las actuaciones buscan establecer si se efectuaron cobros desatendiendo la suspensión provisional ordenada por la Corte de Constitucionalidad. Ese mismo día, el MP pidió retirarle la inmunidad al alcalde, Juan Manuel Asturias. Eso lo decide un tribunal. Mientras tanto, conserva el cargo y se le presume inocente. Un parqueo de Q10 llevó a los fiscales hasta la municipalidad. Hoy, los vecinos de Antigua tienen a su alcalde pendiente de un tribunal."
+  }
+ ],
+ "hilos": [
+  {
+   "id": "h1",
+   "escena": 6
+  },
+  {
+   "id": "h2",
+   "escena": 4
+  },
+  {
+   "id": "h3",
+   "escena": 8
+  },
+  {
+   "id": "h4",
+   "escena": 12
+  },
+  {
+   "id": "h5",
+   "escena": 15
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   5,
+   6,
+   7
+  ],
+  [
+   8,
+   9,
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13,
+   14,
+   15
+  ]
+ ],
+ "paleta": "terracota",
+ "musica": "obsidiana-2",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2423,
+ "duracion_s": 161.5,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 3,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 4,
+   "cierre": 3,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "resultado",
+  "visual": "foto",
+  "pantalla": "Allanó la municipalidad",
+  "linea": "El MP investiga el cobro del parqueo",
+  "id": "g1",
+  "elegido_por": "usuario",
+  "recomendado": "g1"
+ },
+ "promesa": {
+  "pregunta": "¿Qué le advirtió la Corte a Antigua?",
+  "texto": "la Corte de Constitucionalidad le había hecho una advertencia al Concejo",
+  "en": 2,
+  "pago": 12,
+  "revela": 4,
+  "forma": "presagio"
+ },
+ "bisagra": {
+  "texto": "El pleito pudo terminar ahí.",
+  "forma": "contradiccion",
+  "en": 7,
+  "pago": 8
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "En Guatemala, el MP allanó la municipalidad de Antigua. Investiga el cobro del parqueo.",
+   "voz": "En Guatemala, el eme pe allanó la municipalidad de Antigua. Investiga el cobro del parqueo.",
+   "dur": 6.878,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "foto",
+   "pantalla": "Antes que la fiscalía, la Corte de Constitucionalidad le había hecho una advertencia al Concejo.",
+   "voz": "Antes que la fiscalía, la Corte de Constitucionalidad le había hecho una advertencia al Concejo.",
+   "dur": 5.718,
+   "hechos": [
+    "mp-h12"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Bruno Rijsman · CC BY-SA 2.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 2.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "El caso venía de atrás: en septiembre de 2024, el Concejo aprobó un reglamento para cobrar el parqueo en la calle.",
+   "voz": "El caso venía de atrás: en septiembre de dos mil veinticuatro, el Concejo aprobó un reglamento para cobrar el parqueo en la calle.",
+   "dur": 8.421,
+   "hechos": [
+    "ori-h01"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "golpe",
+   "pantalla": "Pero en el debate, el concejal cuarto advirtió: alguien puede plantear una inconstitucionalidad, y eso se cae.",
+   "voz": "Pero en el debate, el concejal cuarto advirtió: alguien puede plantear una inconstitucionalidad, y eso se cae.",
+   "dur": 8.393,
+   "hechos": [
+    "ori-h03"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "foto",
+   "pantalla": "Aun así, el Concejo siguió adelante. La municipalidad ya usaba un marbete de papel, y en enero de 2025 lo cambió por MarbEx, uno digital: Q10 por carro de lunes a jueves y Q20 el fin de semana.",
+   "voz": "Aun así, el Concejo siguió adelante. La municipalidad ya usaba un marbete de papel, y en enero de dos mil veinticinco lo cambió por MarbEx, uno digital: diez quetzales por carro de lunes a jueves y veinte quetzales el fin de semana.",
+   "dur": 14.784,
+   "hechos": [
+    "ori-h04",
+    "ori-h06"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "golpe",
+   "pantalla": "Ese año, el parqueo le dejó a la municipalidad más de Q12 millones, su segunda fuente de ingresos propios.",
+   "voz": "Ese año, el parqueo le dejó a la municipalidad más de doce millones de quetzales, su segunda fuente de ingresos propios.",
+   "dur": 8.77,
+   "hechos": [
+    "ori-h10",
+    "ori-h11"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "foto",
+   "pantalla": "Pero un ciudadano llevó el cobro a la Corte, que en mayo de 2026 suspendió de forma provisional los artículos que lo permitían. La municipalidad informó que acataba. El pleito pudo terminar ahí.",
+   "voz": "Pero un ciudadano llevó el cobro a la Corte, que en mayo de dos mil veintiséis suspendió de forma provisional los artículos que lo permitían. La municipalidad informó que acataba. El pleito pudo terminar ahí.",
+   "dur": 13.761,
+   "hechos": [
+    "ori-h12",
+    "ori-h13",
+    "cor-h04",
+    "ori-h11"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Thinker78 · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "foto",
+   "pantalla": "Cuatro días después de la suspensión, el Concejo aprobó otro reglamento para mantener MarbEx. Este sumaba asistencia vial y vigilancia, y decía que el pago era voluntario.",
+   "voz": "Cuatro días después de la suspensión, el Concejo aprobó otro reglamento para mantener MarbEx. Este sumaba asistencia vial y vigilancia, y decía que el pago era voluntario.",
+   "dur": 10.498,
+   "hechos": [
+    "cor-h05",
+    "cor-h07",
+    "cor-h08"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "golpe",
+   "pantalla": "Pero estacionarse sin pagar costaba una multa de Q500.",
+   "voz": "Pero estacionarse sin pagar costaba una multa de quinientos quetzales.",
+   "dur": 4.716,
+   "hechos": [
+    "cor-h09"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "foto",
+   "pantalla": "Entonces un diputado impugnó el reglamento, y en julio la Corte suspendió las multas. Ese mismo mes, el Concejo publicó una reforma con otra forma de calcularlas.",
+   "voz": "Entonces un diputado impugnó el reglamento, y en julio la Corte suspendió las multas. Ese mismo mes, el Concejo publicó una reforma con otra forma de calcularlas.",
+   "dur": 11.953,
+   "hechos": [
+    "cor-h10",
+    "cor-h11",
+    "cor-h20"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "cita",
+   "pantalla": "En diciembre, la Corte subió el tono: suspendió también las tarifas del nuevo reglamento y le reprochó al Concejo en su resolución: se deroga la normativa suspendida provisionalmente por esta Corte y simplemente se emite una nueva.",
+   "voz": "En diciembre, la Corte subió el tono: suspendió también las tarifas del nuevo reglamento y le reprochó al Concejo en su resolución: se deroga la normativa suspendida provisionalmente por esta Corte y simplemente se emite una nueva.",
+   "dur": 15.526,
+   "hechos": [
+    "cor-h12",
+    "cor-h14"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "foto",
+   "pantalla": "Y ahí llegó la advertencia: el Concejo no podía sustituir esas normas por otras con el mismo contenido, y hacerlo podía traer consecuencias penales.",
+   "voz": "Y ahí llegó la advertencia: el Concejo no podía sustituir esas normas por otras con el mismo contenido, y hacerlo podía traer consecuencias penales.",
+   "dur": 10.557,
+   "hechos": [
+    "mp-h12",
+    "cor-h13"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Thinker78 · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 13,
+   "tipo": "foto",
+   "pantalla": "El 22 de diciembre, mientras el Concejo sesionaba en vivo por YouTube, el MP y la Policía allanaron la municipalidad.",
+   "voz": "El veintidós de diciembre, mientras el Concejo sesionaba en vivo por YouTube, el eme pe y la Policía allanaron la municipalidad.",
+   "dur": 7.764,
+   "hechos": [
+    "mp-h01",
+    "mp-h02"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Soy502",
+     "origen": "medio",
+     "licencia": "© Soy502 (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 14,
+   "tipo": "cita",
+   "pantalla": "En su comunicado, el Ministerio Público dijo por qué: Las actuaciones buscan establecer si se efectuaron cobros desatendiendo la suspensión provisional ordenada por la Corte de Constitucionalidad.",
+   "voz": "En su comunicado, el Ministerio Público dijo por qué: Las actuaciones buscan establecer si se efectuaron cobros desatendiendo la suspensión provisional ordenada por la Corte de Constitucionalidad.",
+   "dur": 12.986,
+   "hechos": [
+    "mp-h03"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 15,
+   "tipo": "foto",
+   "pantalla": "Ese mismo día, el MP pidió retirarle la inmunidad al alcalde, Juan Manuel Asturias. Eso lo decide un tribunal. Mientras tanto, conserva el cargo y se le presume inocente.",
+   "voz": "Ese mismo día, el eme pe pidió retirarle la inmunidad al alcalde, Juan Manuel Asturias. Eso lo decide un tribunal. Mientras tanto, conserva el cargo y se le presume inocente.",
+   "dur": 13.495,
+   "hechos": [
+    "mp-h05",
+    "mp-h06"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 16,
+   "tipo": "cierre",
+   "pantalla": "Un parqueo de Q10 llevó a los fiscales hasta la municipalidad. Hoy, los vecinos de Antigua tienen a su alcalde pendiente de un tribunal.",
+   "voz": "Un parqueo de diez quetzales llevó a los fiscales hasta la municipalidad. Hoy, los vecinos de Antigua tienen a su alcalde pendiente de un tribunal.",
+   "dur": 11.208,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que sigue",
+  "resumen": [
+   "Un parqueo de Q10",
+   "llevó a los fiscales",
+   "hasta la municipalidad"
+  ],
+  "texto": "Un parqueo de Q10 llevó a los fiscales hasta la municipalidad. Hoy, los vecinos de Antigua tienen a su alcalde pendiente de un tribunal.",
+  "tipo": "remate",
+  "forma": "consecuencia",
+  "final": "Hoy, los vecinos de Antigua tienen a su alcalde pendiente de un tribunal.",
+  "consecuencia": {
+   "mecanismo": "espera",
+   "quien": "vecinos",
+   "verbo": "tienen"
+  },
+  "id": "c1",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "MarbEx, el parqueo de Antigua Guatemala que llegó al MP.\n\nLa Corte de Constitucionalidad suspendió el cobro, el Concejo aprobó otro reglamento y en diciembre de 2026 el MP allanó la municipalidad. El alcalde se presume inocente.\n\n#Guatemala #MarbEx #AntiguaGuatemala #historia",
+  "instagram": "MarbEx: cómo el cobro del parqueo en Antigua Guatemala llegó a la Corte y al MP.\n\nEn 2025 dejó más de Q12 millones. En 2026 la Corte lo suspendió de forma provisional, y el MP investiga si se cobró durante la suspensión. No hay sentencia: se presume la inocencia de los señalados.\n\n#Guatemala #MarbEx #AntiguaGuatemala #historia",
+  "facebook": "MarbEx, el marbete digital para parquearse en Antigua Guatemala, está bajo investigación del MP.\n\nLa Corte de Constitucionalidad suspendió artículos del reglamento en mayo, julio y diciembre de 2026. El MP pidió retirarle la inmunidad al alcalde, que se presume inocente.\n\nFuentes en el primer comentario.\n\n#Guatemala #historia",
+  "shorts": "MarbEx: el parqueo de Antigua Guatemala que llegó al MP #Shorts\nLa historia del cobro, la Corte y el allanamiento de diciembre de 2026. #Guatemala #historia"
+ }
+}

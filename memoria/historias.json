@@ -1154,6 +1154,58 @@
         "cierre_recomendado": "c1",
         "cierre_id": "c1"
       }
+    },
+    {
+      "id": "2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "slug": "marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "tema": "Marbex y el parqueo de Antigua: el cobro de parqueo que llevó al MP a la municipalidad de Antigua Guatemala",
+      "fecha": "2026-12-23",
+      "ruta": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "arco": "caso: un cobro cotidiano que crece hasta volverse un pulso con la Corte y una investigación penal todavía abierta",
+      "paleta": "terracota",
+      "musica": "obsidiana-2",
+      "duracion_s": 161.5,
+      "creditos_voz": 2423,
+      "estado": "listo",
+      "frases": {
+        "promesa": "la Corte de Constitucionalidad le había hecho una advertencia al Concejo",
+        "promesa_forma": "presagio",
+        "bisagra": "El pleito pudo terminar ahí.",
+        "bisagra_forma": "contradiccion",
+        "gancho": "En Guatemala, el eme pe allanó la municipalidad de Antigua.",
+        "aperturas": [
+          "El caso venía de",
+          "Pero en el debate,",
+          "Aun así, el Concejo",
+          "Ese año, el parqueo",
+          "Pero un ciudadano llevó",
+          "Cuatro días después de",
+          "Pero estacionarse sin pagar",
+          "Entonces un diputado impugnó",
+          "En diciembre, la Corte",
+          "Y ahí llegó la",
+          "El veintidós de diciembre,",
+          "En su comunicado, el",
+          "Ese mismo día, el",
+          "Un parqueo de diez"
+        ],
+        "segun": 0,
+        "aperturas_atribuidas": 0,
+        "pregunta": "Hoy, los vecinos de Antigua tienen a su alcalde pendiente de un tribunal.",
+        "cierre": "Hoy, los vecinos de Antigua tienen a su alcalde pendiente de un tribunal.",
+        "cierre_tipo": "remate",
+        "cierre_forma": "consecuencia",
+        "cierre_mecanismo": "espera",
+        "familia": "resultado",
+        "visual": "foto",
+        "animaciones": [],
+        "gancho_elegido_por": "usuario",
+        "gancho_recomendado": "g1",
+        "gancho_id": "g1",
+        "cierre_elegido_por": "usuario",
+        "cierre_recomendado": "c1",
+        "cierre_id": "c1"
+      }
     }
   ]
 }

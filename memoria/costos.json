@@ -16048,6 +16048,161 @@
       "entrega": "videos3d/2026-12-21-bosques-costa-tajumulco",
       "minutos_pieza": 153.1,
       "registrado": "2026-12-21"
+    },
+    {
+      "pieza": "2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "flujo": "historia",
+      "run": "wf_88ae8271-b2f",
+      "workflow": "historia",
+      "fecha": "2026-12-23",
+      "inicio": "2026-12-23T17:00:31.141000+00:00",
+      "fin": "2026-12-23T17:24:53.322000+00:00",
+      "minutos": 24.4,
+      "minutos_activos": 24.0,
+      "agentes": 21,
+      "completados": 21,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 388,
+        "output": 237053,
+        "cache_read": 13988788,
+        "cache_create": 1658243,
+        "total": 15884472
+      },
+      "herramientas": 310,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 2,
+          "tokens": 371749,
+          "salida": 11039,
+          "minutos": 14.0,
+          "vueltas_gate": 2
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 5244912,
+          "salida": 64115,
+          "minutos": 18.5,
+          "vueltas_gate": 2
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 5891918,
+          "salida": 69756,
+          "minutos": 28.1,
+          "vueltas_gate": 6
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 389818,
+          "salida": 8939,
+          "minutos": 13.0,
+          "vueltas_gate": 3
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1186416,
+          "salida": 36032,
+          "minutos": 17.7,
+          "vueltas_gate": 3
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 2402068,
+          "salida": 39593,
+          "minutos": 5.5,
+          "vueltas_gate": 14
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 397591,
+          "salida": 7579,
+          "minutos": 0.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-6": {
+          "agentes": 11,
+          "tokens": 4350051,
+          "salida": 95603
+        },
+        "claude-sonnet-5-6": {
+          "agentes": 10,
+          "tokens": 11534421,
+          "salida": 141450
+        }
+      },
+      "gates": {
+        "historia.py hechos": 8,
+        "historia.py guion": 7,
+        "historia.py ganchos": 6,
+        "historia.py narracion": 4,
+        "historia.py cierres": 3,
+        "historia.py encuadre": 1,
+        "historia.py premisas": 1
+      },
+      "minutos_producir": 12.6,
+      "entrega": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "minutos_pieza": 50.4,
+      "registrado": "2026-12-23"
+    },
+    {
+      "pieza": "2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "flujo": "historia",
+      "run": "wf_688a6118-8c6",
+      "workflow": "plano",
+      "fecha": "2026-12-23",
+      "inicio": "2026-12-23T17:27:14.149000+00:00",
+      "fin": "2026-12-23T17:38:01.284000+00:00",
+      "minutos": 10.8,
+      "minutos_activos": 10.8,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 96,
+        "output": 49759,
+        "cache_read": 5749277,
+        "cache_create": 389038,
+        "total": 6188170
+      },
+      "herramientas": 76,
+      "pico_alto": 1,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 6077895,
+          "salida": 44964,
+          "minutos": 10.2,
+          "vueltas_gate": 13
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 110275,
+          "salida": 4795,
+          "minutos": 0.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-6": {
+          "agentes": 2,
+          "tokens": 6077895,
+          "salida": 44964
+        },
+        "claude-sonnet-5-6": {
+          "agentes": 1,
+          "tokens": 110275,
+          "salida": 4795
+        }
+      },
+      "gates": {
+        "video.py plano": 13
+      },
+      "minutos_producir": 12.6,
+      "entrega": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "minutos_pieza": 50.4,
+      "registrado": "2026-12-23"
     }
   ]
 }
