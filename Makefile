@@ -179,6 +179,7 @@ comprados-fixture:
 	python3 scripts/pruebas/comprados.py
 	python3 scripts/pruebas/encargo.py
 	python3 scripts/pruebas/encargo3d.py
+	python3 scripts/pruebas/encargo3d_workflow.py
 
 informe-fixture:
 	python3 scripts/informe.py sesiones/_fixture --check --salida sesiones/_fixture/informe --png sesiones/_fixture/informe/png

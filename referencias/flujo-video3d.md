@@ -827,6 +827,9 @@ siempre; cambia lo que es de redes:
   cliente: logo o nombre, frase y contacto, ≥ 3 s. Su color es el acento, aclarado lo justo para leerse.
 - **Los formatos** son los contratados: 9:16, 4:5, 16:9 y 1:1. En un encargo, «ambos» quiere decir esos.
 - `entregar` y `memoria.py` lo rechazan: no va a `videos3d/` ni a la memoria de las redes.
+- **El orden** es otro: primero el cliente aprueba el texto y después se construye el 3D, con el Workflow `encargo3d`
+  (dirección → constructor → guion 3D → crítica → enriquecer; sin ganchos, cierres ni web). Una ronda del storyboard cambia solo lo
+  que se ve (`desde: "ronda"`). Guía del director: `referencias/roles/video3d-director/encargo.md`; del crítico, «Modo encargo».
 
 ## Costos (medidos el 2026-11-14 en un M4 Max)
 

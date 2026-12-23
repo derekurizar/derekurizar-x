@@ -129,6 +129,43 @@ def gates(g, st):
     return f, av
 
 
+def digesto(st, trabajo, para):
+    """Lo que el director y el crítico necesitan del encargo: lo aprobado, lo que se puede dibujar y los otros capítulos."""
+    import json
+    E, M = de(st), de(st).get("marca") or {}
+    print("\n## EL ENCARGO: el guion que aprobó el cliente (CERRADO: ni una palabra cambia)\n")
+    if E.get("de", 1) > 1:
+        print("Capítulo %s de %s del mismo video%s.\n" % (E["capitulo"], E["de"], "" if E.get("ultimo") else " (no es el último: sin tarjeta final ni despedida; sigue el capítulo siguiente)"))
+    for x in E.get("escenas") or []:
+        print("- **escena %s** (`cliente: %s`) · voz: «%s»" % (x["n"], x["n"], llano(x["texto"])))
+        print("    se ve: %s%s%s" % (x.get("se_ve") or "—", " · SE LEE: «%s»" % x["en_pantalla"] if x.get("en_pantalla") else " · no se lee nada",
+                                    " · datos: %s" % ", ".join("`%s`" % d for d in x["datos"]) if x.get("datos") else ""))
+    c = E.get("cierre") or {}
+    if E.get("ultimo") and c:
+        print("- tarjeta final (la pone el script): `final` = «%s» · contacto «%s»" % (c.get("frase", ""), c.get("contacto", "")))
+    print("\nFormatos contratados: %s · color del cliente: %s · subtítulos: %s" % (
+        ", ".join(formatos(st)), M.get("acento") or "no dio (rige la paleta)", "quemados" if E.get("subtitulos") else "aparte, en el .srt"))
+    if E.get("pronunciacion"):
+        print("Pronunciación (ya aplicada; el texto no cambia): %s" % " · ".join("%s → %s" % kv for kv in E["pronunciacion"].items()))
+    r = os.path.join(trabajo, "verificacion_cliente.json")
+    if os.path.isfile(r):
+        with open(r, encoding="utf-8") as fh:
+            hs = json.load(fh).get("hechos") or []
+        print("\n## Lo que se puede dibujar (sus ids van en `escena.sostiene` y en `hechos`; lo demás, genérico o no se dibuja)\n")
+        for h in hs:
+            print("- `%s` · %s (%s)" % (h["id"], llano(h.get("hecho") or h.get("texto")), h.get("fuente") if isinstance(h.get("fuente"), str) else "documentos del cliente"))
+    m = re.search(r"-c(\d+)$", os.path.basename(trabajo))
+    if m and para == "director":   # el mismo video: mismo estilo y, si vuelve a un lugar, el mismo mundo
+        for k in range(1, int(E.get("de") or 1) + 1):
+            rg = os.path.join(os.path.dirname(trabajo), os.path.basename(trabajo)[:m.start()] + "-c%d" % k, "guion.json")
+            if k != int(m.group(1)) and os.path.isfile(rg):
+                with open(rg, encoding="utf-8") as fh:
+                    g = json.load(fh)
+                es_ = g.get("estilo")
+                print("\nEl capítulo %d ya está hecho: estilo `%s`, mundos %s. Es el MISMO video: mismo estilo y, si vuelves a un lugar, copia su mundo de `%s`."
+                      % (k, es_.get("id") if isinstance(es_, dict) else es_, ", ".join("`%s`" % x for x in (g.get("mundos") or {"mundo": 1})), rg))
+
+
 def capa(maqueta, st, cierre_x, total, velo=None):
     """Convierte la capa de redes en la del cliente (al final de video3d.construir). `velo`: el segundo que pidió el guion."""
     E, C = de(st), maqueta["capa"]

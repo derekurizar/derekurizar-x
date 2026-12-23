@@ -3,7 +3,7 @@
 
 El sandbox de Workflow no importa módulos: agentRol, conReparacion, avisar, la verificación mecánica
 (FORMA_ITEM, cierreVer, conMecanico) y el rechequeo viven una sola vez en workflow_comun.js y este script los
-replica en hilo.js, dato.js, investigacion.js, video.js, historia.js, explica.js, youtube.js, plano.js, video3d.js y express.js. check_workflows.py (W9) falla si una copia difiere de la fuente.
+replica en hilo.js, dato.js, investigacion.js, video.js, historia.js, explica.js, youtube.js, plano.js, video3d.js, express.js y encargo3d.js. check_workflows.py (W9) falla si una copia difiere de la fuente.
 
 Solo núcleo (m594): los workflows de SOLO_NUCLEO (video3d.js, express.js) no verifican cifras con verificacion.py ni
 rechequean, así que reciben el bloque SIN lo que workflow_comun.js marca entre «// <verificacion>» y «// </verificacion>»
@@ -21,9 +21,9 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTE = os.path.join(RAIZ, "scripts", "workflow_comun.js")
-WORKFLOWS = ["hilo.js", "dato.js", "investigacion.js", "video.js", "historia.js", "explica.js", "youtube.js", "plano.js", "video3d.js", "express.js", "express_historia.js"]
+WORKFLOWS = ["hilo.js", "dato.js", "investigacion.js", "video.js", "historia.js", "explica.js", "youtube.js", "plano.js", "video3d.js", "express.js", "express_historia.js", "encargo3d.js"]
 INI, FIN = "// <comun>", "// </comun>"
-SOLO_NUCLEO = ("video3d.js", "express.js", "express_historia.js")   # m594: sin la verificación mecánica ni el rechequeo, que no usan
+SOLO_NUCLEO = ("video3d.js", "express.js", "express_historia.js", "encargo3d.js")   # m594: sin la verificación mecánica ni el rechequeo, que no usan
 VER_INI, VER_FIN = "// <verificacion>", "// </verificacion>"
 NOTA_NUCLEO = "// Solo núcleo (armar_workflows.SOLO_NUCLEO): sin la verificación mecánica ni el rechequeo. Requiere antes del bloque: `A` (args) y `meta`.\n"
 

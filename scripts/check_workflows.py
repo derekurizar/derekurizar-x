@@ -43,6 +43,8 @@ El sandbox del Workflow no importa módulos, así que hilo.js, dato.js e ideas.j
   W16 express.js (/noticia-express): DURACION_MIN_S/MAX_S y TECHO_REAL_S son espejos de scripts/express.py, y tampoco lista a
       mano tipos del vocabulario de la maqueta (el director rellena la plantilla); en video3d.js, MUNDOS_EXPRESS (el express
       a medida) es espejo de express.MUNDOS_A_MEDIDA
+  W19 encargo3d.js (/videos-comprados): sus topes de briefs son los de video3d.js y las carpetas de cada formato, las de
+      video3d.SUFIJO_FORMATO y maqueta3d.CARPETA; admite justo los formatos de encargo3d.FORMATOS
 
 Uso: python3 scripts/check_workflows.py [--quiet]   · salida 0 ok · 1 diferencias
 """
@@ -314,6 +316,7 @@ def main():
     youtube_workflow()
     video3d_workflow()
     express_workflow()
+    encargo_workflow()
     express_historia_workflow()
     revisar_sintaxis()   # W18
     return fin(quiet)
@@ -470,6 +473,29 @@ def rangos_video3d(V3, M3, src):
             err("W15 video3d.js: el patrón de `regla` no admite %s (la guía del crítico 3D las define)" % ", ".join("3C%d" % n for n in fuera))
         if re.match(pat, "3C%d" % (n3c + 1)):
             err("W15 video3d.js: el patrón de `regla` admite 3C%d, que la guía del crítico 3D no define" % (n3c + 1))
+
+
+def encargo_workflow():
+    """W19: encargo3d.js frente a video3d.js, video3d.py, maqueta3d.py y encargo3d.py."""
+    src, base = fuente("encargo3d.js", opcional=True), fuente("video3d.js", opcional=True) or ""
+    if not src:
+        return
+    try:
+        import encargo3d as EN3
+        import maqueta3d as M3
+        import video3d as V3
+    except Exception as ex:  # noqa: BLE001
+        err("W19 no se pudo importar el motor de /video-3d: %s" % ex)
+        return
+    for k in ("BRIEFS_MAX", "BRIEFS_POR_MUNDO", "CONSTRUCTORES_MAX"):
+        a, b = (re.search(r"\b%s = (\d+)" % k, x) for x in (src, base))
+        if not a or not b or a.group(1) != b.group(1):
+            err("W19 encargo3d.js: %s no es el de video3d.js" % k)
+    m = re.search(r"^const CARPETA = \{(.*?)\}", src, re.M)
+    hay = {f: (s, c) for f, s, c in re.findall(r"'([\d:]+)': \['(\w*)', '(\w+)'\]", m.group(1) if m else "")}
+    va = {f: (V3.SUFIJO_FORMATO[f], M3.CARPETA[f]) for f in EN3.FORMATOS}
+    if hay != va:
+        err("W19 encargo3d.js: CARPETA = %s ≠ %s (video3d.SUFIJO_FORMATO, maqueta3d.CARPETA)" % (hay, va))
 
 
 def express_workflow():

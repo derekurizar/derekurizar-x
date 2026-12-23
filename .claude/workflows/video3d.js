@@ -313,6 +313,8 @@ const digestoTmp = (modo) => `${trabajo}/_tmp/digesto-${DIGESTO_DIRECTOR[modo]}.
 const director = (modo) => `Eres el DIRECTOR de /video-3d: ${GUIA_DIRECTOR[modo]}${GUIA_SAGA}. No leas referencias/flujo-video3d.md ni los archivos de los otros modos. TRABAJO = ${trabajo} · tema: «${tema}».${ANGULO}${SERIE}${NOTICIA} ` +
   `Insumo, UNA vez y guardado: mkdir -p ${trabajo}/_tmp && python3 scripts/video3d.py digesto ${trabajo} --para director --modo ${DIGESTO_DIRECTOR[modo]} > ${digestoTmp(modo)} y léelo con Read (trae lo de este paso: las cifras y, del catálogo, la ficha completa de lo que el trabajo ya usa). La ficha entera de otro tipo: python3 scripts/video3d.py digesto ${trabajo} --ficha <tipo> [<tipo>…] (todos en una llamada); un lugar: … --lugares <set> [filtro]. Nunca inventes un tipo: lo que falte va en briefs. `
 
+const DESTINO = trabajo, NOTA_CONSTRUCTOR = ''
+// <constructor> este bloque es idéntico en video3d.js y encargo3d.js (lo coteja scripts/pruebas/video3d_workflow.py); DESTINO y NOTA_CONSTRUCTOR son de cada uno
 // ── Constructor: un maqueta-constructor por brief, ≤ CONSTRUCTORES_MAX a la vez ─────────────────────────────────────
 // FILA CONTINUA (2026-12-12): a lo más n a la vez y, al terminar uno, entra el siguiente (antes eran tandas fijas de 3 y
 // cada tanda esperaba a su constructor más lento). El resultado conserva el orden de `items`.
@@ -353,13 +355,13 @@ async function construir(briefs, etapa, referencia) {
   const hechos = []
   const encargo = (g, yaHechos) => rol(
     `Eres el CONSTRUCTOR de la maqueta 3D (lee referencias/roles/maqueta-constructor.md, con su VARA DE CALIDAD: un lugar completo antes que un objeto suelto, con vida, de día y de noche). ` +
-      (g.briefs.length > 1 ? `BRIEFS (${etapa}, para ${trabajo}) QUE PIDEN EL MISMO OBJETO: UN solo módulo que sirva a todos sus usos (parámetros para lo que cambie de uno a otro): ${JSON.stringify(g.briefs)}. ` : `BRIEF (${etapa}, para ${trabajo}): ${JSON.stringify(g.briefs[0])}. `) +
+      (g.briefs.length > 1 ? `BRIEFS (${etapa}, para ${DESTINO}) QUE PIDEN EL MISMO OBJETO: UN solo módulo que sirva a todos sus usos (parámetros para lo que cambie de uno a otro): ${JSON.stringify(g.briefs)}. ` : `BRIEF (${etapa}, para ${DESTINO}): ${JSON.stringify(g.briefs[0])}. `) +
       (referencia ? `Lo que la referencia visual verificó de ese lugar (dibuja solo eso; lo demás es genérico): ${referencia} ` : '') +
       (yaHechos ? `En esta misma tanda YA se construyó (si tu encargo corre sobre una de estas piezas, pruébalo con ELLA y lee su estado publicado, no copies sus cuentas): ${yaHechos}. ` : '') +
       (g.briefs.some((b) => b.modificar) ? 'El brief trae `modificar: true`: es CAMBIAR un módulo que ya existe (lo que se ve, no sus parámetros): edítalo como dice tu guía («Modificar un módulo que ya existe»), sin romper su ficha ni lo que ya lo usa, y vuelve a pasar check y registrar. ' :
         'Mira primero si el catálogo ya lo tiene: los «similares» del brief y python3 scripts/maqueta_modulo.py similares "<que_se_ve>" --clase <clase> --escala <escala>; si uno sirve con sus parámetros, devuélvelo reutilizado. Si no, lee el contrato de tu clase (python3 scripts/maqueta_modulo.py contrato --clase <clase>, no la guía entera) y escribe el módulo y su ficha. ') +
       'Deja python3 scripts/maqueta_modulo.py check <clase>/<tipo> en 0, mira su hoja (de día y a otra hora) y regístralo con maqueta_modulo.py registrar. ' +
-      'Retorno: {tipo, clase, modulo, check, registrado, reutilizado, fallas[], vueltas, lecturas, s_por_cuadro, ejemplo, nucleo[]}.',
+      NOTA_CONSTRUCTOR + 'Retorno: {tipo, clase, modulo, check, registrado, reutilizado, fallas[], vueltas, lecturas, s_por_cuadro, ejemplo, nucleo[]}.',
     { agentType: 'maqueta-constructor', schema: S.modulo, phase: 'Constructor', label: `constructor-${g.briefs.map((b) => b.id).join('-') || g.clave}` })
     .then((r) => ({ brief: g.briefs.map((b) => b.id).join('+'), ...r }))
     .catch((e) => { avisar(`AVISO: el constructor del brief ${g.briefs.map((b) => b.id).join('+')} no terminó (${String(e.message).split('\n')[0]}).`); return { brief: g.briefs.map((b) => b.id).join('+'), check: 'falla', registrado: false, reutilizado: false, fallas: ['no terminó'] } })
@@ -374,6 +376,7 @@ async function construir(briefs, etapa, referencia) {
   construidos.push(...hechos)
   return hechos
 }
+// </constructor>
 
 // ── La referencia visual: cómo es cada lugar de cerca en la realidad (lo que se dibuja también se afirma) ─────────────
 // Un historia-verificador por mundo de cerca (≤ VERIFICADORES_MAX a la vez), con la misma plantilla → {refs, txt}.

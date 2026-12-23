@@ -524,6 +524,9 @@ def cmd_maqueta(a, E):
         CO.escribir_json(os.path.join(T, "verificacion_cliente.json"), {"eje": "cliente", "hechos": aprobado + hechos})
         print(f"OK {'capítulo %s · ' % n if len(caps) > 1 else ''}{rel(T)} · {len(esc)} escenas · ≈ {st['duracion_s']} s · {', '.join(E.V['formatos'])}")
     print(f"paleta {pal}" + (f" con el color del cliente {M.get('primario')}{' (aclarado a %s para leerse)' % acento if acento and acento.upper() != M['primario'].upper() else ''}" if acento else ""))
+    print("Workflow encargo3d, uno por capítulo y en orden:")
+    for _k, T, _r in trabajos(E):
+        print("  " + json.dumps({"trabajo": rel(T), "formatos": E.V["formatos"]}, ensure_ascii=False))
     return 0
 
 

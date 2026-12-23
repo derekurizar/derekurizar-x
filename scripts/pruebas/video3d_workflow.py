@@ -531,7 +531,7 @@ def main():
 
     # ── el bloque común de solo núcleo y el bloque <reanudar> (estáticos) ──
     bloques = {}
-    for nombre in ("video3d.js", "express.js"):
+    for nombre in ("video3d.js", "express.js", "encargo3d.js"):
         src = leer(nombre)
         p = AW.partes(src)
         ok(p and p[1] == AW.bloque_fuente(True), "%s: el bloque común es el de solo núcleo (armar_workflows.SOLO_NUCLEO)" % nombre)
@@ -543,7 +543,9 @@ def main():
         cuerpo = src[src.index(AW.FIN):].replace(bloques[nombre] or "", "")
         ok("agentRol(" not in cuerpo and "conReparacion(" not in cuerpo, "%s: fuera de los bloques, cada agente va por rol() y cada bucle por conRep() (si no, su reintento no existe)" % nombre)
         ok(len(re.findall(r"\breturn \{", cuerpo)) <= 2, "%s: todo retorno del Workflow pasa por cerrar()" % nombre)
-    ok(bloques["video3d.js"] and bloques["video3d.js"] == bloques["express.js"], "el bloque <reanudar> es idéntico en video3d.js y express.js")
+    ok(bloques["video3d.js"] and bloques["video3d.js"] == bloques["express.js"] == bloques["encargo3d.js"], "el bloque <reanudar> es idéntico en video3d.js, express.js y encargo3d.js")
+    cons = [re.search(r"^// <constructor>.*?^// </constructor>$", leer(n), re.M | re.S) for n in ("video3d.js", "encargo3d.js")]
+    ok(all(cons) and cons[0].group(0) == cons[1].group(0), "el bloque <constructor> es idéntico en video3d.js y encargo3d.js")
     p = AW.partes(leer("hilo.js"))
     ok(p and p[1] == AW.bloque_fuente(False) and "rechequear" in p[1], "hilo.js conserva el bloque común entero (con la verificación y el rechequeo)")
     ok(AW.bloque_de("video3d.js") != AW.bloque_de("hilo.js") and AW.bloque_de("historia.js") == AW.bloque_fuente(False), "bloque_de: núcleo solo para los de SOLO_NUCLEO")

@@ -3114,6 +3114,8 @@ def cmd_digesto(a):
     P = DIGESTO_PLAN[modo or para] if para else None   # None = el digesto entero, como siempre
     st = estado(trabajo)
     _, por_id = cifras_ok(trabajo)
+    if P and EN3.es(st):   # un video de cliente: sin ganchos que rotar, sin métricas de redes y sin caption
+        P = dict(P, hechos=False, rendimiento=None, reglas=[r for r in P["reglas"] if r != "caption"])
     print("# /video-3d · %s\n\nTema: %s · objetivo %d s (≈ %d caracteres de voz) · paleta %s · música %s\n"
           % (st["slug"], st["tema"], st["duracion_s"], st["duracion_s"] * VD.CPS, st["paleta"], st["musica"]))
     usados, escalas_uso, sets_uso = citados_en_sesion(trabajo) if P else (set(), set(), set())
@@ -3124,6 +3126,9 @@ def cmd_digesto(a):
         if saga and para == "director":
             print("**MODO DE SAGA `%s`** (de video3d.json y de la verificación, no del usuario): tu guía de saga es `%s/%s.md`; léela además "
                   "de tu núcleo y del archivo de tu modo.\n" % (saga, GUIA_DIRECTOR, saga))
+    if P and EN3.es(st):
+        EN3.digesto(st, trabajo, para)
+        print()
     print("## Cifras verificadas (solo estas respaldan un número)\n")
     for c in por_id.values():
         print("- `%s` · %s %s · %s%s" % (c["id"], c.get("valor_final", c.get("valor")), c.get("unidad", ""), c.get("concepto", ""),

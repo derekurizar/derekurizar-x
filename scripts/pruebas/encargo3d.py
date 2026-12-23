@@ -15,6 +15,7 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -135,6 +136,14 @@ def main():
         ok(rc == 0 and [t[2]["encargo"]["ultimo"] for t in TS] == [False, True], "4 min son dos TRABAJOS y solo el último cierra: " + out)
         maq = {"capa": {"cierre": {"t": 5}, "titulares": []}, "duracion_s": 10}
         ok("cierre" not in EN3.capa(maq, TS[0][2], {"off": 4, "fin_voz": 3}, 10)["capa"], "el primer capítulo no lleva tarjeta final")
+        ok(out.count('"trabajo"') == 2 and '"formatos": ["9:16"]' in out, "maqueta imprime los args del Workflow, uno por capítulo: " + out)
+        # el digesto: lo aprobado, sin lo de redes; el capítulo 2 sabe qué estilo y mundos usó el 1
+        CO.escribir_json(os.path.join(TS[0][1], "guion.json"), {"estilo": {"id": "plano"}, "mundos": {"finca": {}}, "escenas": []})
+        for para in (["director", "--modo", "guion"], ["critico"]):
+            d = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "video3d.py"), "digesto", TS[1][1], "--para", *para], capture_output=True, text=True)
+            ok(d.returncode == 0 and all(x["texto"] in d.stdout for x in TS[1][2]["encargo"]["escenas"]), "el digesto trae la voz aprobada (%s): %s" % (para[0], d.stderr[-300:]))
+            ok(not any(x in d.stdout for x in ("Rotación del gancho", "Rendimiento real", "caption.tiktok")), "y nada de redes (%s)" % para[0])
+            ok(("El capítulo 1 ya está hecho: estilo `plano`, mundos `finca`" in d.stdout) == (para[0] == "director"), "el director del capítulo 2 sigue al 1 (%s)" % para[0])
         ok(sum(len(t[2]["encargo"]["escenas"]) for t in TS) == len(EN.Encargo(tmp, "biodigestor", 2).guion()["escenas"]), "los capítulos reparten todas las escenas")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
