@@ -80,8 +80,8 @@ del flujo, sin web ni créditos: `make <flujo>-fixture`) y `smoke` (corrida cort
    y se lee como se oye (`referencias/cierres.md`, F1–F11). El **crítico de retención aprueba el guion antes de gastar créditos**. Todo lo
    visible queda en la zona segura (V13); la voz nunca se corta, estira ni pausa dentro de un nombre, una sigla o una
    cifra (V16); cada video sale en 9:16 y 4:5 con un caption por plataforma.
-10. **Al final de cada video** el reporte termina con «Mejoras al framework» (o «ninguna»): lo que se trabó o se hizo a
-    mano, con el archivo y el cambio propuesto. Se registran con `memoria.py --mejoras` y **no se aplican sin que el
+10. **Al final de cada video** el reporte termina con «Mejoras al framework» (o «ninguna»): lo que se trabó y el tipo
+    de arreglo que pide (`referencias/fragmentos/mejoras.md`). Se registran con `memoria.py --mejoras` y **no se aplican sin que el
     usuario lo pida**. El crítico prueba cada arreglo de texto con `probar` antes de escribirlo.
 11. **El usuario elige el gancho y el cierre de cada video** entre 5 opciones distintas, o dicta el suyo. Los workflows
     se detienen tras la selección (`veredicto: "elegir_gancho"`) y devuelven 5 `cierres` antes de la voz; el crítico

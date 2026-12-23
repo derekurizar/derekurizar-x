@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""check_docs.py — la documentación que guía a los agentes no se rompe ni engorda (D0–D9).
+"""check_docs.py — la documentación que guía a los agentes no se rompe ni engorda (D0–D10).
 
 CLAUDE.md lo carga cada agente de cada corrida: se mantiene corto (reglas, decisiones, una línea por flujo) y el
 detalle vive en referencias/ y en .claude/. Este script comprueba que al moverlo no se perdió nada y que lo que se
 cita existe.
 
   D0  ningún identificador del CLAUDE.md largo (congelado en scripts/pruebas/claude_md_identificadores.txt) se perdió:
-      cada uno está en CLAUDE.md, referencias/ o .claude/ (o en scripts/pruebas/claude_md_retirados.txt, con su motivo)
+      cada uno está en CLAUDE.md, referencias/, .claude/ o en el código (scripts/, Makefile), o en
+      scripts/pruebas/claude_md_retirados.txt con su motivo. Lo que el código ya hace cumplir no necesita su prosa.
   D1  CLAUDE.md ≤ 3,300 palabras
   D2  toda ruta citada en CLAUDE.md existe
   D3  toda sección citada («Sección» en `archivo.md`) existe, en CLAUDE.md, los comandos y los agentes
-  D4  anclas: las reglas y decisiones que deben poder encontrarse con grep donde les toca (ANCLAS)
+  D4  anclas: las reglas y decisiones que deben poder encontrarse con grep donde les toca (ANCLAS); el ancla de una
+      regla con código (`\bH26\b`) también vale si la regla vive en scripts/ (su tabla sale de `<flujo>.py reglas`)
   D5  todo comando, agente, workflow y script aparece en referencias/mapa.md
   D6  ninguna guía describe un flujo retirado (/noticias, /semana) salvo para decir que se retiró
   D7  guías por modo: cada referencias/roles/<rol>/<modo>.md está citado en el núcleo del rol y cada archivo que citan
@@ -20,9 +22,16 @@ cita existe.
       no en texto (usuario, 2026-12-07); una skill cuenta entera (su SKILL.md y sus archivos)
   D9  toda skill (.claude/skills/<nombre>/SKILL.md) lleva `name` igual a su carpeta y `description` de ≤ 1,024 caracteres,
       su SKILL.md no pasa de 500 líneas, los archivos de su carpeta que cita existen y no hay ninguno sin citar
+  D10 techo de palabras: ninguna guía, comando, agente ni skill pasa de su techo (scripts/pruebas/guias_techo.txt, el
+      tamaño que tenía al congelarse; un archivo nuevo, hasta 1,500). Las guías crecían sin tope (de 50 mil a 237 mil
+      palabras en dos meses) porque añadir una línea nunca fallaba: ahora entra una línea y sale otra. Subir un techo
+      es un acto aparte que queda en el diff (--techo); --techos baja los de las guías que encogieron.
 
 Uso:
-  python3 scripts/check_docs.py                      corre D0–D9 (exit 1 con fallas)
+  python3 scripts/check_docs.py                      corre D0–D10 (exit 1 con fallas)
+  python3 scripts/check_docs.py --techos             baja el techo de cada guía que encogió y anota las nuevas (nunca sube)
+  python3 scripts/check_docs.py --techo RUTA N       fija el techo de una guía en N palabras (subirlo es una decisión)
+  python3 scripts/check_docs.py --pesos [N]          las N guías más largas con su techo (por defecto 25)
   python3 scripts/check_docs.py --congelar ARCHIVO   escribe la lista de identificadores de ARCHIVO (el CLAUDE.md largo)
   python3 scripts/check_docs.py --faltan             lista los identificadores de D0 que no están en ninguna parte
   python3 scripts/check_docs.py --raiz DIR           otra raíz (pruebas)
@@ -37,6 +46,10 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PALABRAS_MAX = 3300
 CONGELADOS = "scripts/pruebas/claude_md_identificadores.txt"
 RETIRADOS = "scripts/pruebas/claude_md_retirados.txt"
+TECHOS = "scripts/pruebas/guias_techo.txt"
+TECHO_NUEVO = 1500   # palabras que puede traer una guía que todavía no tiene techo
+# el índice (lo exige D5 con cada script nuevo) y el historial (no lo lee ningún agente) no llevan techo
+SIN_TECHO = ("referencias/mapa.md", "referencias/historial.md")
 FLUJOS_RETIRADOS = ("noticias", "semana")
 PREGUNTAS = "referencias/fragmentos/preguntas.md"
 # lo que delata una parada del usuario en un comando (D8)
@@ -128,6 +141,14 @@ def docs(raiz):
     return {os.path.relpath(r, raiz): leer(r) for r in sorted(rutas)}
 
 
+def codigo(raiz):
+    """El texto del código donde una regla puede vivir sin su prosa: scripts/ (sin las pruebas) y el Makefile."""
+    rutas = [os.path.join(raiz, "Makefile")]
+    for ext in ("*.py", "*.js", "*.sh", os.path.join("reglas", "*.json")):   # scripts/reglas/: el registro de las reglas
+        rutas += glob.glob(os.path.join(raiz, "scripts", ext))
+    return "\n".join(leer(r) for r in sorted(rutas))
+
+
 def retirados(raiz):
     """identificador → motivo (una línea `identificador<TAB>motivo`; # comenta)."""
     r = {}
@@ -142,13 +163,13 @@ def d0(raiz, D):
     lista = [l.strip() for l in leer(os.path.join(raiz, CONGELADOS)).split("\n") if l.strip() and not l.startswith("#")]
     if not lista:
         return ["D0 falta %s (python3 scripts/check_docs.py --congelar <CLAUDE.md largo>)" % CONGELADOS], []
-    todo = "\n".join(D.values())
+    todo = "\n".join(D.values()) + "\n" + codigo(raiz)
     fuera = retirados(raiz)
     faltan = [i for i in lista if i not in todo and i not in fuera]
     sin_motivo = [i for i, m in fuera.items() if not m]
     f = []
     if faltan:
-        f.append("D0 %d identificador(es) del CLAUDE.md anterior no están en CLAUDE.md, referencias/ ni .claude/: %s%s"
+        f.append("D0 %d identificador(es) del CLAUDE.md anterior no están en CLAUDE.md, referencias/, .claude/ ni scripts/: %s%s"
                  % (len(faltan), ", ".join(faltan[:12]), " …" if len(faltan) > 12 else ""))
     if sin_motivo:
         f.append("D0 %s: identificador(es) sin motivo: %s" % (RETIRADOS, ", ".join(sin_motivo[:8])))
@@ -202,9 +223,58 @@ def d3(raiz, D):
 
 def d4(raiz):
     f = []
+    cod = None
     for patron, arch in ANCLAS:
-        if not re.search(patron, leer(os.path.join(raiz, arch))):
-            f.append("D4 falta el ancla /%s/ en %s" % (patron, arch))
+        if re.search(patron, leer(os.path.join(raiz, arch))):
+            continue
+        if re.fullmatch(r"\\b[A-Za-z0-9]+\\b", patron):   # una regla con código: basta con que viva en el código
+            cod = codigo(raiz) if cod is None else cod
+            if re.search(patron, cod):
+                continue
+        f.append("D4 falta el ancla /%s/ en %s" % (patron, arch))
+    return f
+
+
+def con_techo(raiz):
+    """ruta relativa → palabras de cada archivo que lleva techo: referencias/, comandos, agentes y skills (.md)."""
+    out = {}
+    for base in ("referencias", os.path.join(".claude", "commands"), os.path.join(".claude", "agents"), os.path.join(".claude", "skills")):
+        for d, _, fs in os.walk(os.path.join(raiz, base)):
+            for x in fs:
+                rel = os.path.relpath(os.path.join(d, x), raiz).replace(os.sep, "/")
+                if x.endswith(".md") and rel not in SIN_TECHO:
+                    out[rel] = len(leer(os.path.join(d, x)).split())
+    return out
+
+
+def techos(raiz):
+    t = {}
+    for l in leer(os.path.join(raiz, TECHOS)).split("\n"):
+        if l.strip() and not l.startswith("#"):
+            k, _, v = l.partition("\t")
+            if v.strip().isdigit():
+                t[k.strip()] = int(v)
+    return t
+
+
+def escribir_techos(raiz, t):
+    with open(os.path.join(raiz, TECHOS), "w", encoding="utf-8") as f:
+        f.write("# Techo de palabras de cada guía, comando, agente y skill (D10 de scripts/check_docs.py): ruta<TAB>palabras.\n"
+                "# Lo escribe check_docs.py: --techos solo baja (y anota las nuevas); --techo RUTA N lo fija a propósito.\n")
+        f.write("".join("%s\t%d\n" % kv for kv in sorted(t.items())))
+
+
+def d10(raiz):
+    t = techos(raiz)
+    if not t:
+        return ["D10 falta %s (python3 scripts/check_docs.py --techos)" % TECHOS]
+    f = []
+    for rel, n in sorted(con_techo(raiz).items()):
+        tope = t.get(rel, TECHO_NUEVO)
+        if n > tope:
+            f.append("D10 %s tiene %d palabras (techo %d%s): quita o funde %d palabras; lo que el código ya comprueba no necesita "
+                     "su prosa, y el historial va a referencias/historial.md. Si de verdad debe crecer: check_docs.py --techo %s %d"
+                     % (rel, n, tope, "" if rel in t else ", el de una guía nueva", n - tope, rel, n))
     return f
 
 
@@ -311,9 +381,38 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--congelar", metavar="ARCHIVO", help="escribe la lista de identificadores de ese CLAUDE.md")
     ap.add_argument("--faltan", action="store_true", help="lista los identificadores de D0 que faltan, uno por línea")
+    ap.add_argument("--techos", action="store_true", help="baja el techo de las guías que encogieron y anota las nuevas (nunca sube)")
+    ap.add_argument("--techo", nargs=2, metavar=("RUTA", "N"), help="fija el techo de una guía en N palabras")
+    ap.add_argument("--pesos", nargs="?", const=25, type=int, metavar="N", help="las N guías más largas con su techo")
     ap.add_argument("--raiz", default=RAIZ)
     a = ap.parse_args()
     raiz = os.path.abspath(a.raiz)
+    if a.techos or a.techo:
+        t, ahora = techos(raiz), con_techo(raiz)
+        if a.techo:
+            rel, n = a.techo[0].replace(os.sep, "/"), a.techo[1]
+            if rel not in ahora or not n.isdigit():
+                print("FALLA  --techo RUTA N: %s no es una guía con techo, o %r no es un número" % (rel, n))
+                return 2
+            print("techo de %s: %s → %s palabras (tiene %d)" % (rel, t.get(rel, "nuevo"), n, ahora[rel]))
+            t[rel] = int(n)
+        else:
+            bajan = {k: v for k, v in ahora.items() if k in t and v < t[k]}
+            nuevas = {k: v for k, v in ahora.items() if k not in t}
+            quitadas = [k for k in t if k not in ahora]
+            # la primera vez se congela lo que hay; después, una guía nueva entra con su tamaño solo hasta TECHO_NUEVO
+            primera = not t
+            t = {k: min(t.get(k, v if primera else max(TECHO_NUEVO, 0)), v) for k, v in ahora.items()}
+            print("techos: %d guías · %d bajaron (−%d palabras) · %d nuevas · %d ya no existen" % (
+                len(t), len(bajan), sum(techos(raiz)[k] - v for k, v in bajan.items()), len(nuevas), len(quitadas)))
+        escribir_techos(raiz, t)
+        return 0
+    if a.pesos:
+        t, ahora = techos(raiz), con_techo(raiz)
+        for rel, n in sorted(ahora.items(), key=lambda kv: -kv[1])[:a.pesos]:
+            print("%6d  techo %6s  %s" % (n, t.get(rel, "nuevo"), rel))
+        print("[pesos] %d guías · %d palabras en total (techo total %d)" % (len(ahora), sum(ahora.values()), sum(t.get(k, v) for k, v in ahora.items())))
+        return 0
     if a.congelar:
         ids = sorted(identificadores(leer(a.congelar)))
         if not ids:
@@ -330,7 +429,7 @@ def main():
     if a.faltan:
         print("\n".join(faltan))
         return 1 if faltan else 0
-    fallas = f0 + d1(D) + d2(raiz, D) + d3(raiz, D) + d4(raiz) + d5(raiz) + d6(D) + d7(raiz, D) + d8(D) + d9(raiz)
+    fallas = f0 + d1(D) + d2(raiz, D) + d3(raiz, D) + d4(raiz) + d5(raiz) + d6(D) + d7(raiz, D) + d8(D) + d9(raiz) + d10(raiz)
     for x in fallas:
         print("FALLA  " + x)
     print("[check_docs] %d falla(s) · CLAUDE.md %d palabras" % (len(fallas), len(D.get("CLAUDE.md", "").split())))

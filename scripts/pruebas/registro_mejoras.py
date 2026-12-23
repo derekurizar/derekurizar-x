@@ -5,6 +5,9 @@
   m836   la misma falla no se anota dos veces: igual archivo y problema, o la misma `clase`, suman `veces`; una clase ya
          marcada hecha que vuelve se anota con `reincide` y se dice; `--marcar-mejora` acepta varias, `--commit` y `--clase`
   m837   el área se guarda en una sola forma (gate → gates, Núcleo → nucleo)
+  tipo   (2026-12-23) cada mejora dice qué arreglo pide (`tipo_arreglo`) y su `clase`: sin ellos no se escribe; un arreglo
+         de código no nombra un .md, un gate nombra su `gate`, una «guia» lleva `criterio` y solo entra cuando su clase
+         ya se vio en otra pieza (o con `excepcion`); «nada» queda observada y cuenta; --clases lista las clases
   m555   en verificacion.py «163 m» son metros; «Q163 m», «163 m de quetzales» y «163 M» siguen siendo millones
   m784   validate M21 admite el modo hipotesis
   m787   `elegir` anota quién eligió el gancho y el cierre sin tocar el texto; los flujos de mesa lo reenvían
@@ -52,8 +55,9 @@ def archivo(nombre, d):
 real = ME.MEJORAS
 ME.MEJORAS = os.path.join(TMP, "mejoras.json")
 try:
-    una = {"area": "Núcleo", "archivo": "video/maqueta/motor.js", "problema": "El pase de sombras ignora lo hundido y proyecta sombra completa.", "propuesta": "Un material de profundidad propio."}
-    rc, sal = correr(ME.registrar_mejoras, archivo("a.json", {"flujo": "video3d", "pieza": "p1", "mejoras": [una, dict(una, area="gate", problema="Otro problema distinto del todo sobre las cifras.")]}))
+    una = {"area": "Núcleo", "archivo": "video/maqueta/motor.js", "problema": "El pase de sombras ignora lo hundido y proyecta sombra completa.", "propuesta": "Un material de profundidad propio.",
+           "tipo_arreglo": "raiz", "clase": "sombras-ignoran-hundido"}
+    rc, sal = correr(ME.registrar_mejoras, archivo("a.json", {"flujo": "video3d", "pieza": "p1", "mejoras": [una, dict(una, area="gate", clase="cifras-otro-problema", problema="Otro problema distinto del todo sobre las cifras.")]}))
     mm = json.load(open(ME.MEJORAS, encoding="utf-8"))["mejoras"]
     ok(rc == 0 and [m["area"] for m in mm] == ["nucleo", "gates"], "m837: el área se guarda en su forma canónica: %s" % [m["area"] for m in mm])
     rc, sal = correr(ME.registrar_mejoras, archivo("b.json", {"flujo": "inventado", "pieza": "p", "mejoras": [una]}))
@@ -61,7 +65,7 @@ try:
     rc, sal = correr(ME.registrar_mejoras, archivo("c.json", {"flujo": "video3d", "pieza": "p2", "mejoras": [una]}))
     mm = json.load(open(ME.MEJORAS, encoding="utf-8"))["mejoras"]
     ok(len(mm) == 2 and mm[0].get("veces") == 2 and mm[0]["visto"][-1]["pieza"] == "p2" and "van 2 veces" in sal, "m836: la misma (archivo y problema) suma una vez, no un id: %s" % sal)
-    casi = dict(una, problema="El pase de sombras ignora lo hundido y sigue proyectando la sombra completa.")
+    casi = dict(una, clase="sombras-otra-redaccion", problema="El pase de sombras ignora lo hundido y sigue proyectando la sombra completa.")
     rc, sal = correr(ME.registrar_mejoras, archivo("d.json", {"flujo": "video3d", "pieza": "p3", "mejoras": [casi]}))
     ok("PARECIDA" in sal and "m001" in sal, "m836: una redacción casi igual se dice como PARECIDA: %s" % sal)
     con_clase = dict(una, problema="El estado de la voz llegó al chat.", clase="voz-estado-chat")
@@ -82,6 +86,75 @@ try:
     rc, sal = correr(ME.marcar_mejora, mm[1]["id"], "pendiente")
     mm = json.load(open(ME.MEJORAS, encoding="utf-8"))["mejoras"]
     ok("commit" not in mm[1] and "fecha_hecha" not in mm[1], "marcar pendiente de nuevo quita el commit y la fecha de cierre")
+
+    # 2026-12-23: el tipo de arreglo y la clase
+    reg = lambda nombre, pieza, x: correr(ME.registrar_mejoras, archivo(nombre, {"flujo": "historia", "pieza": pieza, "mejoras": [x]}))  # noqa: E731
+    n0 = len(json.load(open(ME.MEJORAS, encoding="utf-8"))["mejoras"])
+    base = {"area": "guion", "archivo": "scripts/historia.py", "problema": "La escena 2 repite la cifra del gancho con otras palabras.", "propuesta": "Medirlo en guion --check."}
+    rc, sal = reg("t1.json", "h1", base)
+    ok(rc == 2 and "tipo_arreglo" in sal and "raiz|gate|autoarreglo|ejemplo|guia|nada" in sal, "tipo (negativo): sin tipo_arreglo no se escribe y el error lista los tipos: %s" % sal)
+    rc, sal = reg("t2.json", "h1", dict(base, tipo_arreglo="gate"))
+    ok(rc == 2 and "`clase`" in sal and "--clases" in sal, "tipo (negativo): sin clase no se escribe: %s" % sal)
+    rc, sal = reg("t3.json", "h1", dict(base, tipo_arreglo="gate", clase="Cifra Repetida"))
+    ok(rc == 2 and "`clase`" in sal, "tipo (negativo): una clase con mayúsculas o espacios")
+    rc, sal = reg("t4.json", "h1", dict(base, tipo_arreglo="gate", clase="cifra-repetida-escena2"))
+    ok(rc == 2 and "sin `gate`" in sal, "tipo (negativo): un gate que no dice qué comando la atraparía: %s" % sal)
+    rc, sal = reg("t5.json", "h1", dict(base, tipo_arreglo="raiz", clase="cifra-repetida-escena2", archivo="referencias/roles/historia-guionista.md"))
+    ok(rc == 2 and "«ejemplo» o «guia»" in sal, "tipo (negativo): un arreglo de código que nombra un .md: %s" % sal)
+    guia = dict(base, tipo_arreglo="guia", clase="tono-cierre-plano", archivo="referencias/cierres.md", problema="El cierre suena a moraleja.", propuesta="Un ejemplo de cierre que deja la consecuencia.")
+    rc, sal = reg("t6.json", "h1", guia)
+    ok(rc == 2 and "sin `criterio`" in sal, "tipo (negativo): una guia sin decir por qué el código no puede medirla: %s" % sal)
+    guia["criterio"] = "El tono de un cierre es juicio del crítico, no una medida."
+    rc, sal = reg("t7.json", "h1", guia)
+    ok(rc == 2 and "ya se vio en otra pieza" in sal and "«nada»" in sal, "tipo (negativo): una instrucción nueva por una sola pieza no entra: %s" % sal)
+    ok(len(json.load(open(ME.MEJORAS, encoding="utf-8"))["mejoras"]) == n0, "ninguno de los negativos escribió nada")
+    nada = {"area": "cierres", "tipo_arreglo": "nada", "clase": "tono-cierre-plano", "problema": "El cierre suena a moraleja."}
+    rc, sal = reg("t8.json", "h1", nada)
+    mm = json.load(open(ME.MEJORAS, encoding="utf-8"))["mejoras"]
+    ok(rc == 0 and mm[-1]["estado"] == "observada" and mm[-1]["archivo"] == "" and mm[-1]["clase"] == "tono-cierre-plano", "tipo nada: queda observada, sin archivo ni propuesta: %s" % sal)
+    rc, sal = reg("t9.json", "h1", guia)
+    ok(rc == 2, "tipo (negativo): la misma pieza no cuenta dos veces para admitir una guia")
+    rc, sal = reg("t10.json", "h2", guia)
+    mm = json.load(open(ME.MEJORAS, encoding="utf-8"))["mejoras"]
+    ok(rc == 0 and mm[-1]["estado"] == "pendiente" and mm[-1]["tipo_arreglo"] == "guia" and mm[-1]["criterio"] and mm[-2]["estado"] == "observada",
+       "tipo guia: a la segunda pieza con la misma clase entra como pendiente y la observada queda: %s" % sal)
+    rc, sal = reg("t11.json", "h3", dict(nada, problema="Otra vez la moraleja."))
+    mm = json.load(open(ME.MEJORAS, encoding="utf-8"))["mejoras"]
+    ok(rc == 0 and mm[-1]["veces"] == 2 and "van 2 veces" in sal, "la misma clase que sigue pendiente suma veces, también si llega como «nada»: %s" % sal)
+    rc, sal = reg("t12.json", "h1", dict(guia, clase="usuario-pide-otra-voz", excepcion="decision_usuario", problema="El usuario pidió otra cosa."))
+    ok(rc == 0, "tipo guia con excepcion decision_usuario entra a la primera: %s" % sal)
+    rc, sal = reg("t13.json", "h1", dict(guia, clase="usuario-pide-algo", excepcion="porque-si"))
+    ok(rc == 2 and "excepcion" in sal, "tipo (negativo): una excepción que no existe")
+    rc, sal = reg("t14.json", "h4", dict(base, tipo_arreglo="gate", clase="cifra-repetida-escena2", gate="historia.py guion --check"))
+    mm = json.load(open(ME.MEJORAS, encoding="utf-8"))["mejoras"]
+    ok(rc == 0 and mm[-1]["gate"] == "historia.py guion --check" and "· gate ·" in sal, "tipo gate: se guarda con su gate: %s" % sal)
+    rc, sal = correr(ME.marcar_mejora, mm[-1]["id"], "hecha")
+    ok(rc == 0 and "sin --commit" in sal, "marcar hecha un arreglo de código sin commit avisa: %s" % sal)
+    guia_id = next(m["id"] for m in mm if m.get("tipo_arreglo") == "guia" and m["clase"] == "tono-cierre-plano")
+    correr(ME.marcar_mejora, guia_id, "hecha")
+    rc, sal = reg("t15.json", "h5", dict(nada, problema="La moraleja volvió."))
+    ok(rc == 0 and "VOLVIÓ la clase" in sal and "causa raíz o un gate" in sal, "una clase cerrada con texto que vuelve lo dice y pide código: %s" % sal)
+    rc, sal = correr(ME.ver_clases, "moraleja")
+    ok(rc == 0 and "tono-cierre-plano" in sal and "cifra-repetida-escena2" not in sal and "5 pieza(s)" not in sal and "pieza(s)" in sal, "--clases filtra por texto y cuenta piezas: %s" % sal)
+    ok(MC.falla_tipo(dict(base, tipo_arreglo="autoarreglo", clase="cifra-repetida-escena2")) is None and MC.falla_tipo(nada) is None, "falla_tipo: lo válido pasa")
+    # fundir y el ámbito de una sola pieza
+    for k, prob in enumerate(("El estado de la voz llena el chat.", "La descarga de la voz vuelca su JSON en el chat.", "Otra vez el JSON de la voz en la conversación.")):
+        reg("f%d.json" % k, "v%d" % k, dict(base, tipo_arreglo="raiz", clase="voz-chat-%d-x" % k, archivo="scripts/video.py", problema=prob))
+    mm = json.load(open(ME.MEJORAS, encoding="utf-8"))["mejoras"]
+    a, b, c = [m["id"] for m in mm[-3:]]
+    rc, sal = correr(ME.fundir_mejoras, "%s,%s" % (b, c), a, "voz-estado-chat-json")
+    mm = {m["id"]: m for m in json.load(open(ME.MEJORAS, encoding="utf-8"))["mejoras"]}
+    ok(rc == 0 and mm[a]["veces"] == 3 and len(mm[a]["visto"]) == 2 and mm[a]["clase"] == "voz-estado-chat-json" and mm[b]["estado"] == "descartada"
+       and mm[b]["fundida_en"] == a and mm[c]["clase"] == "voz-estado-chat-json", "fundir: una queda con las veces y las piezas, las demás descartadas con fundida_en: %s" % sal)
+    ok(correr(ME.fundir_mejoras, b, a)[0] == 2, "fundir (negativo): una que ya no está pendiente")
+    ok(correr(ME.fundir_mejoras, "m999", a)[0] == 1, "fundir (negativo): una id que no existe")
+    rc, sal = correr(ME.marcar_mejora, a, None, False, None, None, "pieza")
+    mm = {m["id"]: m for m in json.load(open(ME.MEJORAS, encoding="utf-8"))["mejoras"]}
+    ok(rc == 0 and mm[a]["ambito"] == "pieza" and mm[a]["estado"] == "pendiente", "marcar --ambito pieza no cambia el estado: %s" % sal)
+    rc, sal = correr(ME.ver_mejoras, "pendiente", "framework")
+    ok(rc == 0 and a + " ·" not in sal and "de una sola pieza" in sal, "ver --ambito framework no lista la de pieza")
+    rc, sal = correr(ME.ver_mejoras, "pendiente", "pieza")
+    ok(a + " ·" in sal, "ver --ambito pieza la lista")
 finally:
     ME.MEJORAS = real
 ok(MC.area_canonica("  Núcleo ") == "nucleo" and MC.area_canonica("gate") == "gates" and MC.area_canonica("Verificación") == "verificacion" and MC.area_canonica("voz") == "voz",

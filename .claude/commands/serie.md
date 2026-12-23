@@ -90,8 +90,8 @@ eso cada parte lleva su paso **Plano** después de su voz (paso 4), con los dos 
      aprobado). Qué fijar en el perfil (la Parte 1) y el nombre de la lista de TikTok. Con la última parte entregada,
      propón `/youtube-long <serie>`: es lo único de la serie que va a YouTube.
    - Por parte, lo del reporte del motor (gancho, cierre, duración, créditos).
-   - **Mejoras al framework** (siempre el último punto; «ninguna» si no hubo), registradas con
-     `python3 scripts/memoria.py --mejoras <archivo>` (`flujo: serie`) y sin aplicarlas sin que el usuario lo pida.
+   - **Mejoras al framework** (siempre el último punto; «ninguna» si no hubo): sigue
+     `referencias/fragmentos/mejoras.md` con `"flujo": "serie"`.
 
 Reglas:
 - Una sola investigación para toda la serie; cada parte se cuenta sola (SE4: nada de «como vimos»).

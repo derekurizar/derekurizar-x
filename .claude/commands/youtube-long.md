@@ -91,7 +91,7 @@ el mapa, una fecha, una cifra con su rótulo. La cámara no se mueve nunca para 
   créditos gastados y las rutas.
 - Cómo subirlo (de `caption.md`): video normal, miniatura, subtítulos en español, fuentes en el primer comentario y la
   pantalla final con un video de la serie a la derecha.
-- Termina con «Mejoras al framework» (o «ninguna»), registradas con `memoria.py --mejoras` con `flujo: youtube`.
+- Termina con «Mejoras al framework» (o «ninguna»), según `referencias/fragmentos/mejoras.md` (`flujo: youtube`).
 
 ## Reglas
 - Ninguna palabra nueva sin respaldo: los puentes llevan hechos `confirmado | una_fuente` y sus números pasan V2.

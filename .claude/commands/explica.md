@@ -115,9 +115,8 @@ entrega.
    - Las animaciones reutilizadas o creadas (quedan en la biblioteca).
    - Los créditos de voz y V11; los avisos (E9, V10, V12).
    - La carpeta de entrega y el registro en `memoria/explicaciones.json`.
-   - **Mejoras al framework** (siempre el último punto; «ninguna» si no hubo), como en `/historia`. Regístralas con
-     `python3 scripts/memoria.py --mejoras <TRABAJO>/mejoras.json` (`{"flujo": "explica", …}`) y no las apliques sin que
-     el usuario lo pida. Con `sin-voz` o `fixture` se listan, no se registran.
+   - **Mejoras al framework** (siempre el último punto; «ninguna» si no hubo): sigue
+     `referencias/fragmentos/mejoras.md` con `"flujo": "explica"`.
 9. **RETOQUES** (cuando el usuario pida un cambio tras aprobar o grabar)
    - NO edites `guion.json` a mano. Lanza el Workflow `explica` con `args: {"trabajo": "<TRABAJO>", "tema": "<tema>",
      "desde": "retoque", "notas": "<lo que pidió el usuario, literal>"}`. Lee `veredicto` y `voces_cambiadas`; si no

@@ -1,0 +1,592 @@
+{
+ "_comentario": "Las reglas con código de /historia: qué exige cada una y qué gate la comprueba. Es la única tabla: `historia.py reglas [--para ROL]` la imprime y las guías no la repiten. Sin fechas ni ids de mejora (el historial va a referencias/historial.md). scripts/pruebas/reglas_registro.py comprueba que cada regla viva en el código y que cada regla del código esté aquí.",
+ "flujo": "historia",
+ "grupos": [
+  [
+   "verdad",
+   "Verdad y atribución"
+  ],
+  [
+   "narracion",
+   "La narración de corrido"
+  ],
+  [
+   "estructura",
+   "Estructura"
+  ],
+  [
+   "gancho",
+   "Lo que el gancho deja fijo"
+  ],
+  [
+   "imagen",
+   "Pantalla e imágenes"
+  ],
+  [
+   "escenas",
+   "Escenas con archivos reales"
+  ],
+  [
+   "encuadre",
+   "Encuadre"
+  ]
+ ],
+ "ademas": {
+  "guionista": "Además corren, con su catálogo y sus ejemplos en su guía: la promesa y la bisagra (P1–P6, `referencias/promesas.md`) y el cierre (F1–F11, `referencias/cierres.md`); y de /video: V2 (cada número con respaldo), V3 (dígitos en el guion, el script los dice en palabras), V5 (sin «en suma», enlaces ni @ en voz o pantalla), V19 (`palabra_clave` en la escena 1 y en los primeros 100 caracteres de `caption.tiktok`) y V24 (una clave desconocida en una escena falla con su nombre)."
+ },
+ "reglas": [
+  {
+   "id": "H1",
+   "nombre": "forma de los hechos",
+   "grupo": "verdad",
+   "donde": [
+    "hechos --check"
+   ],
+   "roles": [
+    "verificador",
+    "investigador"
+   ],
+   "exige": "ids `<eje>-hNN/cNN/qNN`; fecha `YYYY[-MM[-DD]]` con su precisión; texto ≤ 240; estado. Al consolidar, ≥ 6 hechos publicables. Un id de hallazgos que la verificación usa para otra cosa falla (el digesto imprime los ids libres). Una cifra de PIB, población o vehículos lleva `alcance` (nacional, departamental, municipal, metropolitano o sin_dato)."
+  },
+  {
+   "id": "H2",
+   "nombre": "evidencia",
+   "grupo": "verdad",
+   "donde": [
+    "hechos --check"
+   ],
+   "roles": [
+    "verificador",
+    "investigador"
+   ],
+   "exige": "cita ≥ 20 caracteres que está en el texto guardado de su fuente, con el año y los números del hecho. Estados: `confirmado` = 2 grupos de medios que coinciden; `una_fuente` = 1 fuente válida sin contradicción (con 2 grupos falla); `en_disputa` = ≥ 1 válida y una nota con la diferencia. `tipo_hecho` válido."
+  },
+  {
+   "id": "H3",
+   "nombre": "justicia",
+   "grupo": "verdad",
+   "donde": [
+    "hechos --check",
+    "guion --check"
+   ],
+   "roles": [
+    "verificador",
+    "guionista"
+   ],
+   "exige": "si el encuadre es de justicia, `casos[]` con estado actual, fecha de consulta y fuente. Sin sentencia firme nadie es culpable, asesino, corrupto ni delincuente: señalado, acusado, sindicado. Con sentencia firme la escena lleva `caso`."
+  },
+  {
+   "id": "H4",
+   "nombre": "respaldo y atribución",
+   "grupo": "verdad",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "cada año y cada número de la voz, la pantalla, los pasos, el resumen y los captions está en la cronología, y los `hechos` citados existen. La voz atribuye solo lo `en_disputa`, un alegato, una estimación, una opinión y toda cita (el autor antes de la frase). Un hecho `una_fuente` va llano, con `fuente` en pantalla salvo que ya se mostró o se nombró en el mismo acto; nunca «según la prensa» sobre él."
+  },
+  {
+   "id": "H4n",
+   "nombre": "lo descartado no se dice",
+   "grupo": "verdad",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "un nombre propio que la verificación descartó y que ningún hecho, cifra o cita publicable nombra no va en voz, pantalla, titular, rótulo, chip ni cierre. Insinuar («suena a», «recuerda a», «quizá por») cuenta como decirlo."
+  },
+  {
+   "id": "H37",
+   "nombre": "lo no verificado no se dice",
+   "grupo": "verdad",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "ninguna escena (salvo `cita`), ni el cierre, la promesa, la bisagra o los captions declaran lo que la investigación no encontró («nunca se ha publicado», «tampoco se sabe si», «ninguna fuente», «no se pudo verificar»). El hilo sin pagar va `{id, fuera}` y no se menciona."
+  },
+  {
+   "id": "H38",
+   "nombre": "el desenlace de un plan",
+   "grupo": "verdad",
+   "donde": [
+    "hechos --check",
+    "guion --check"
+   ],
+   "roles": [
+    "verificador",
+    "guionista"
+   ],
+   "exige": "un hecho que cuenta un proyecto, plano, diseño o propuesta lleva `desenlace` {texto, cambio, nombra, fuente}. Si una escena ancla un plan que cambió, la voz dice su `nombra` (lo que lo reemplazó) antes de unirlo con el presente."
+  },
+  {
+   "id": "H24",
+   "nombre": "pantalla = voz",
+   "grupo": "verdad",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "una cifra en pantalla (`cifra.texto`; en titular o golpe, la que lleva moneda, % o «mil/millones») la dice también la voz de esa escena. Un alegato, una estimación o una opinión con número en pantalla lleva su atribución ahí mismo, en el titular o la etiqueta."
+  },
+  {
+   "id": "H34",
+   "nombre": "premisas caídas",
+   "grupo": "verdad",
+   "donde": [
+    "consolidar",
+    "premisas --check"
+   ],
+   "roles": [
+    "editor"
+   ],
+   "exige": "el encuadre (revelaciones, espina, hilos, actos, personajes, pregunta, fotos clave) no nombra lo que la verificación descartó."
+  },
+  {
+   "id": "H15",
+   "nombre": "narración",
+   "grupo": "narracion",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "`narracion` con 3 entradas `{acto, texto}`. Por acto, el texto (sin tildes ni signos) es igual a la suma de las voces de sus escenas; el acto 3 incluye el cierre. El gate imprime el primer punto donde divergen: si cambias una voz, cambia el mismo tramo de la narración. Más de 400 palabras falla."
+  },
+  {
+   "id": "H16",
+   "nombre": "flujo",
+   "grupo": "narracion",
+   "donde": [
+    "narracion --check",
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "≥ 2 conectores causales o temporales por acto; a lo sumo una escena (desde la 2) abre con atribución; dos escenas seguidas no abren con las mismas dos palabras; ≤ 6.5 cortes por minuto."
+  },
+  {
+   "id": "H17",
+   "nombre": "hilos",
+   "grupo": "narracion",
+   "donde": [
+    "narracion --check",
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "cada hilo del encuadre está en `guion.hilos` como `{id, escena}` (escena ≥ 3, cuyo `paga` lo incluye) o como `{id, fuera: motivo}`. Un hilo cuyos hechos descartó la verificación no se exige (aviso)."
+  },
+  {
+   "id": "H18",
+   "nombre": "primera mención",
+   "grupo": "narracion",
+   "donde": [
+    "narracion --check",
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "cada personaje del encuadre que no es el protagonista lleva ≥ 1 raíz de su `presentacion` en la voz de su primera mención o en la escena anterior."
+  },
+  {
+   "id": "H19",
+   "nombre": "atribución hablada",
+   "grupo": "narracion",
+   "donde": [
+    "narracion --check",
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "≤ 4 «según» por video, ≤ 2 por acto, nunca en dos escenas seguidas, nunca la misma fuente dos veces en voz. Toda atribución hablada («según», «cuenta», «afirmaba», «dijo», «la prensa») cuenta: ≤ 1 por cada 3 escenas seguidas, sin contar las `cita`."
+  },
+  {
+   "id": "H11",
+   "nombre": "hilo conductor",
+   "grupo": "narracion",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "cada demostrativo con cifra o sustantivo («esos 40 niños», «ese alimento») tiene su antecedente en una escena anterior. Tras cambiar el gancho o una escena se relee el hilo entero."
+  },
+  {
+   "id": "H5",
+   "nombre": "duración",
+   "grupo": "narracion",
+   "donde": [
+    "guion --check",
+    "tiempos"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "apunta a 150 s (135–165), 320–400 palabras. Aviso entre 165 y 170 s estimados; falla por encima de 170 s (también en `aplicar` y en los retoques) y fuera de 280–410 palabras."
+  },
+  {
+   "id": "H8",
+   "nombre": "estructura",
+   "grupo": "estructura",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "`acto` 1–3 en cada escena, no decreciente, los tres presentes. `rotulo` solo en la primera escena de los actos 2 y 3 (nunca en gancho, adivina ni cierre); `capitulo` 0–2. Una escena con `giro: true` en el acto 2, entre el 40 y el 75 % del video. ≤ 3 escenas seguidas del mismo tipo, al menos una foto o cita, ≤ 19 escenas más el cierre."
+  },
+  {
+   "id": "H14",
+   "nombre": "pago de la promesa",
+   "grupo": "estructura",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "`promesa.revela` es el número de una revelación del encuadre y la escena `promesa.pago` la dice (una raíz de 5 letras, en voz o pantalla)."
+  },
+  {
+   "id": "H25",
+   "nombre": "escalera",
+   "grupo": "estructura",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "cada tercio del video abre o paga algo: promesa, bisagra, giro o un hilo en `paga`. Los hilos no se pagan todos en la misma escena. Aviso con más de 35 s sin ningún peldaño."
+  },
+  {
+   "id": "H20",
+   "nombre": "secuencias de voz",
+   "grupo": "estructura",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "`secuencias` de 2–5 escenas consecutivas del mismo acto, disjuntas, sin la escena 1 ni el cierre; un giro o un rótulo solo como primera de su secuencia; el texto de cada secuencia ≤ 1,200 caracteres."
+  },
+  {
+   "id": "H36",
+   "nombre": "tablero sin huecos",
+   "grupo": "estructura",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "en una escena tablero (`explica`, `vias`, `deptos`, `lupa`, `cortina`, `archivo`, `bandos`), con la voz estimada, entre dos pasos y hasta el fin de la voz no pasan más de 6 s (aviso desde 4 s). Cada oración enciende un paso, y cada paso empieza con una palabra que la voz dice. Se arregla antes de la voz: desde el plano no tiene arreglo."
+  },
+  {
+   "id": "H9",
+   "nombre": "cierre",
+   "grupo": "estructura",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "el `final` del cierre no lleva «según»: lo último que se oye se apoya en un hecho confirmado."
+  },
+  {
+   "id": "H35",
+   "nombre": "hashtags",
+   "grupo": "estructura",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "`tiktok` e `instagram` cierran con 3–5: #Guatemala, el sujeto y #historia. `shorts`: #Shorts en el título y #Guatemala. `facebook`: 0–2. Después del primer hashtag no va nada más."
+  },
+  {
+   "id": "H10",
+   "nombre": "protagonista",
+   "grupo": "gancho",
+   "donde": [
+    "ganchos --check",
+    "guion --check"
+   ],
+   "roles": [
+    "gancho",
+    "guionista"
+   ],
+   "exige": "el encuadre trae `protagonista` y el gancho lo nombra en la pantalla, la línea o la voz."
+  },
+  {
+   "id": "H12",
+   "nombre": "foto del protagonista",
+   "grupo": "gancho",
+   "donde": [
+    "foto",
+    "hechos --check",
+    "consolidar",
+    "ganchos --check",
+    "guion --check"
+   ],
+   "roles": [
+    "gancho",
+    "guionista",
+    "verificador"
+   ],
+   "exige": "hay una foto verificada con `muestra: protagonista` (o `retrato_de` del protagonista) y es la del gancho. Si el protagonista es una persona y la foto del gancho no es su retrato, su `etiqueta` dice lo que es («Anuncio de la marca · 2017»)."
+  },
+  {
+   "id": "H13",
+   "nombre": "reserva",
+   "grupo": "gancho",
+   "donde": [
+    "ganchos --check",
+    "guion --check"
+   ],
+   "roles": [
+    "gancho",
+    "guionista"
+   ],
+   "exige": "ningún número escrito en una revelación del encuadre aparece en la pantalla, la línea ni la voz del gancho. Un presagio adelanta que algo pasa, nunca qué revela."
+  },
+  {
+   "id": "H6",
+   "nombre": "pantalla",
+   "grupo": "imagen",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "titular ≤ 9 palabras (en la mesa, ≤ 6); chip de fecha ≤ 14 caracteres; lugar ≤ 24; fuente ≤ 44; cifra ≤ 18 con etiqueta ≤ 30; `grafico` con plantilla y `datos`. Una cita en otro idioma lleva `traduccion` ≤ 140 que la voz dice."
+  },
+  {
+   "id": "H7",
+   "nombre": "fotos",
+   "grupo": "imagen",
+   "donde": [
+    "foto",
+    "hechos --check",
+    "guion --check",
+    "ganchos --check"
+   ],
+   "roles": [
+    "guionista",
+    "gancho",
+    "verificador"
+   ],
+   "exige": "cada escena `foto` lleva una foto verificada (nunca `null`, icono ni mapa) con su crédito «Foto: …» o «Foto de referencia: …». Una imagen va en ≤ 2 escenas. El chip no lleva un año anterior al de la foto. `retrato` solo con una foto cuyo `retrato_de` es el autor de la cita. Por eje, ≥ 2 fotos con licencia y lado ≥ 480 px."
+  },
+  {
+   "id": "H7b",
+   "nombre": "imagen repetida",
+   "grupo": "imagen",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "la misma imagen nunca va en dos escenas seguidas, contando el gancho y la escena 2."
+  },
+  {
+   "id": "H7c",
+   "nombre": "foto de un proceso",
+   "grupo": "imagen",
+   "donde": [
+    "foto --proceso",
+    "guion --check"
+   ],
+   "roles": [
+    "guionista",
+    "verificador"
+   ],
+   "exige": "una foto con alguien detenido, esposado o en audiencia va solo en la escena cuya voz nombra a esa persona y cuenta ese proceso."
+  },
+  {
+   "id": "H26",
+   "nombre": "foto fija",
+   "grupo": "imagen",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "una escena `foto` de más de 12 s estimados falla: se reparte en dos, cada una con la imagen de lo que cuenta. Aviso con menos de una composición distinta por cada 4 fotos, o con ≥ 5 personas en el encuadre y ninguna escena `red`."
+  },
+  {
+   "id": "H21",
+   "nombre": "retratos con evidencia",
+   "grupo": "imagen",
+   "donde": [
+    "hechos --check"
+   ],
+   "roles": [
+    "verificador"
+   ],
+   "exige": "el retrato de cada persona tiene evidencia (pie, categoría o descripción) que dice su apellido."
+  },
+  {
+   "id": "H22",
+   "nombre": "retrato de quien se nombra",
+   "grupo": "imagen",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "toda persona del encuadre que la voz nombra tiene retrato."
+  },
+  {
+   "id": "H23",
+   "nombre": "escena red",
+   "grupo": "escenas",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "3–8 nodos en ≤ 3 niveles, 1–2 en el nivel 0 y nunca una fila de uno por nivel. Cada arista con un hecho publicable que registra esa relación; un alegato va con `atribuida: true` y la voz lo atribuye. Cada nodo suena en la voz y en orden. Una por video.",
+   "a_demanda": true
+  },
+  {
+   "id": "H27",
+   "nombre": "escena vias",
+   "grupo": "escenas",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "la red existe en `design/vias/`; título ≤ 30; 2–6 capas, cada una con su `dice` (sin cifras) que suena en la voz y en orden; cada número en pantalla con respaldo y, con un dato, `fuente`; ≥ 1.6 s de voz por capa y la primera en el primer 35 % de la voz. ≤ 2 por video.",
+   "a_demanda": true
+  },
+  {
+   "id": "H28",
+   "nombre": "escena lupa",
+   "grupo": "escenas",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "foto verificada; título ≤ 30; 2–5 puntos con `x`, `y` entre 0 y 1, etiqueta ≤ 28 y su `dice` en la voz y en orden; ≥ 1.8 s de voz por punto.",
+   "a_demanda": true
+  },
+  {
+   "id": "H29",
+   "nombre": "escena deptos",
+   "grupo": "escenas",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "2–6 capas con 1–6 departamentos que existen; `arco` pide una capa anterior con departamentos; `zoom` es un departamento o «todo»; con un dato, `fuente`; ≥ 1.6 s por capa. ≤ 2 por video.",
+   "a_demanda": true
+  },
+  {
+   "id": "H30",
+   "nombre": "escena pagina",
+   "grupo": "escenas",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "la página existe en `paginas.json` con 1–5 renglones; `fuente` dice de quién es el documento; la voz lee la frase tal como está. ≤ 2 por video.",
+   "a_demanda": true
+  },
+  {
+   "id": "H31",
+   "nombre": "escena cortina",
+   "grupo": "escenas",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "dos fotos verificadas y distintas; dos etiquetas ≤ 14 con sus años en un hecho; el `dice` suena pasado el 20 % de la voz. Una por video.",
+   "a_demanda": true
+  },
+  {
+   "id": "H32",
+   "nombre": "escena archivo",
+   "grupo": "escenas",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "estilo válido; piezas con fotos verificadas y distintas (tira y capas 2–5, mesa 3–4; ≥ 2.2 s por pieza); `conteo` con `cuenta` 2–24 con respaldo y `unidad`; `barras` 2–6 con valores con respaldo y `fuente`. ≤ 2 por video.",
+   "a_demanda": true
+  },
+  {
+   "id": "H33",
+   "nombre": "escena bandos",
+   "grupo": "escenas",
+   "donde": [
+    "guion --check"
+   ],
+   "roles": [
+    "guionista"
+   ],
+   "exige": "dos lados con nombre ≤ 16; 2–6 personas del encuadre con retrato, ≤ 3 por lado y al menos una en cada uno; `umbral` con sus números con respaldo. Una por video.",
+   "a_demanda": true
+  },
+  {
+   "id": "H8p",
+   "nombre": "paleta",
+   "grupo": "encuadre",
+   "donde": [
+    "encuadre --check"
+   ],
+   "roles": [
+    "editor"
+   ],
+   "exige": "la paleta sale del tinte del tema (marca, partido, institución, material o lugar), lo dice `paleta_por_que` y no repite la de las últimas 2 piezas de video de ningún flujo."
+  },
+  {
+   "id": "H8m",
+   "nombre": "música",
+   "grupo": "encuadre",
+   "donde": [
+    "encuadre --check"
+   ],
+   "roles": [
+    "editor"
+   ],
+   "exige": "`musica_tema` es un tema de `video.MUSICA_TEMAS`; `consolidar` elige la pista de ese tema usada hace más tiempo en cualquier flujo."
+  }
+ ]
+}

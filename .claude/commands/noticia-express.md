@@ -84,6 +84,6 @@ entrega.
    de 2 videos al día.
 8. **Reporte.** Qué se entregó y dónde, la hora de corte de los datos, **los minutos del reloj** (`python3
    scripts/express.py reloj <TRABAJO>`; la meta es ≤ 45 con plantilla y ≈ 90 a medida), los créditos y «Mejoras al framework» (o «ninguna»),
-   registradas con `memoria.py --mejoras` (flujo `video3d`). El agente nunca publica.
+   según `referencias/fragmentos/mejoras.md` (flujo `video3d`). El agente nunca publica.
 
 `make express-fixture` corre la maqueta de prueba sin red ni créditos.

@@ -137,7 +137,7 @@ entrega.
     siguen existiendo sueltos. En una maqueta, en smoke o con voz falsa `--entregar` no corre nada (regla 7). Sin
     el 4:5, sin portada o sin caption no entrega (`--sin-4x5` solo si el usuario pide entregar el 9:16 solo). Nunca
     con voz falsa.
-11. **Reporte.** Qué se entregó y dónde, tiempos y créditos, y «Mejoras al framework» (o «ninguna»), registradas con
-    `memoria.py --mejoras` (flujo `video3d`).
+11. **Reporte.** Qué se entregó y dónde, tiempos y créditos, y «Mejoras al framework» (o «ninguna»), según
+    `referencias/fragmentos/mejoras.md` (flujo `video3d`).
 
 `make video3d-fixture` corre la maqueta de prueba de punta a punta sin créditos.

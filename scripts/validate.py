@@ -1028,15 +1028,23 @@ def validar_mejoras():
         return
     ids = set()
     for i, m in enumerate((cargar(rel_mem) or {}).get("mejoras", [])):
+        sin_arreglo = m.get("tipo_arreglo") == "nada"   # una observada va sin archivo ni propuesta
         for campo in ("id", "fecha", "flujo", "area", "archivo", "problema", "propuesta", "estado"):
-            if not m.get(campo):
+            if not m.get(campo) and not (sin_arreglo and campo in ("archivo", "propuesta")):
                 err("M11 mejoras[%d] sin %s" % (i, campo))
+        # desde TIPO_DESDE cada mejora dice qué arreglo pide y de qué clase es (mejoras_comun.falla_tipo)
+        if m.get("tipo_arreglo") is not None or str(m.get("fecha")) >= _mc.TIPO_DESDE:
+            mal = _mc.falla_tipo(m)
+            if mal:
+                err("M11 mejoras[%d] %s: %s" % (i, m.get("id"), mal[:160]))
+            if (m.get("estado") == "observada") != sin_arreglo and m.get("estado") != "descartada":
+                err("M11 mejoras[%d] %s: «observada» es el estado de una mejora de tipo «nada», y solo de esas" % (i, m.get("id")))
         if not re.match(r"^m\d{3,}$", str(m.get("id"))) or m.get("id") in ids:
             err("M11 mejoras[%d] id %r inválido o repetido" % (i, m.get("id")))
         ids.add(m.get("id"))
         if m.get("flujo") not in FLUJOS_MEJORA:
             err("M11 mejoras[%d] flujo %r (%s)" % (i, m.get("flujo"), "|".join(FLUJOS_MEJORA)))
-        if m.get("estado") not in ("pendiente", "hecha", "descartada"):
+        if m.get("estado") not in _mc.ESTADOS:
             err("M11 mejoras[%d] estado %r" % (i, m.get("estado")))
         if os.path.isabs(str(m.get("archivo", ""))):
             err("M11 mejoras[%d] el archivo debe ser relativo a la raíz" % i)
@@ -1045,6 +1053,10 @@ def validar_mejoras():
             err("M11 mejoras[%d] `commit` es el hash (7–40 hexadecimales) de una mejora hecha" % i)
         if m.get("veces") is not None and not (isinstance(m["veces"], int) and not isinstance(m["veces"], bool) and m["veces"] >= 2):
             err("M11 mejoras[%d] `veces` es un entero ≥ 2 (cuántas corridas la encontraron)" % i)
+        if m.get("ambito") is not None and m["ambito"] != "pieza":
+            err("M11 mejoras[%d] `ambito` solo se guarda cuando es «pieza»" % i)
+        if m.get("fundida_en") is not None and not (m.get("estado") == "descartada" and re.match(r"^m\d{3,}$", str(m["fundida_en"])) and m["fundida_en"] != m.get("id")):
+            err("M11 mejoras[%d] `fundida_en` es el id de la mejora que la absorbió, y la fundida queda descartada" % i)
         if m.get("reincide") is not None and m["reincide"] not in ids:
             err("M11 mejoras[%d] `reincide` %r no es el id de una mejora anterior" % (i, m.get("reincide")))
 

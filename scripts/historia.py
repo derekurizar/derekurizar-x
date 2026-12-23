@@ -12,6 +12,8 @@ sus escenas propias (foto, cita, capitulo) enchufadas por sus extensiones (CONST
 Guía: referencias/flujo-historia.md.
 
 Subcomandos (TRABAJO = sesiones/historia-<slug>/):
+  reglas [--para guionista|gancho|verificador|editor] [--gate "guion --check"] [ID…]   la tabla de las reglas con código
+        (H1–H38: qué exige cada una y qué gate la comprueba), sacada de scripts/reglas/historia.json; es la única tabla
   preparar <tema> [--slug S] [--trabajo DIR] [--paleta P] [--musica ID] [--fixture]   crea TRABAJO y video.json
         (--fixture copia la maqueta de sesiones/_fixture_historia y dibuja sus fotos)
   leer URL [--buscar CITA] [--otra-vez] [--trabajo TRABAJO]   guarda el texto de una fuente (HTML, PDF o su copia en Wayback) en
@@ -6528,7 +6530,11 @@ def main():
     q.add_argument("--fuente", help="de quién es el documento (por defecto, el medio de la url)")
     for nombre in REENVIO:
         sub.add_parser(nombre, help="→ scripts/video.py %s" % nombre)
+    import reglas as RG   # la tabla de las reglas con código (scripts/reglas/historia.json): las guías no la repiten
+    RG.argumentos(sub.add_parser("reglas", help="las reglas con código de /historia: --para guionista|gancho|verificador|editor, --gate, o sus ids"))
     a = p.parse_args()
+    if a.cmd == "reglas":
+        return RG.cmd("historia", a)
     if getattr(a, "trabajo", None) and a.cmd != "preparar":
         aplicar_formato(os.path.abspath(a.trabajo))
     return {"preparar": cmd_preparar, "leer": cmd_leer, "commons": cmd_commons, "foto": cmd_foto, "hechos": cmd_hechos,

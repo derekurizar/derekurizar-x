@@ -94,10 +94,15 @@
 
 --mejoras ARCHIVO.json [--dry-run]
   Las mejoras al framework que encontró una corrida de video (/video, /historia, /explica…; las lista el reporte final) →
-  memoria/mejoras.json → mejoras[] {id (mNNN), fecha, flujo, pieza, area, archivo, problema, propuesta, estado}.
-  ARCHIVO: {"flujo": "historia", "pieza": "historias/<fecha>-<slug>", "mejoras": [{"area", "archivo", "problema",
-  "propuesta", "estado"?}]}; estado pendiente (por defecto) | hecha | descartada. Una pendiente con el mismo archivo y
-  problema no se repite.
+  memoria/mejoras.json → mejoras[] {id (mNNN), fecha, flujo, pieza, area, archivo, problema, propuesta, estado,
+  tipo_arreglo, clase, gate?, criterio?, excepcion?}. ARCHIVO: {"flujo": "historia", "pieza": "historias/<fecha>-<slug>",
+  "mejoras": [{"area", "tipo_arreglo", "clase", "problema", "archivo", "propuesta", …}]} (referencias/fragmentos/mejoras.md).
+  tipo_arreglo dice QUÉ arreglo pide: raiz | gate | autoarreglo (código: su archivo no es un .md; el gate nombra su
+  `gate`) | ejemplo | guia (texto: la guia lleva `criterio`, por qué el código no puede medirlo) | nada (queda
+  «observada»: cuenta su clase y no se aplica; va sin archivo ni propuesta). clase es la falla en 2–6 palabras con
+  guiones; las que ya hay salen con --clases [texto]. Una «guia» solo entra cuando su clase ya se vio en otra pieza, o
+  con "excepcion": "verdad" | "decision_usuario". La misma clase (o el mismo archivo y problema) que sigue pendiente no
+  se repite: suma `veces`.
 --costo ARCHIVO.json [--dry-run]
   Lo que midió scripts/costo.py de una corrida de Workflow (m214; lo llama `costo.py --registrar`, no se escribe a mano) →
   memoria/costos.json → costos[] {pieza, flujo, run, workflow, fecha, inicio, fin, minutos, agentes, completados, fallbacks,
@@ -122,7 +127,11 @@ La agenda al registrar (m063): al registrar un video (--video, --historia, --exp
   «fixture» en su guion).
 
 --ver-mejoras [ESTADO]   lista las mejoras (con ESTADO, solo esas; por defecto todas, las pendientes primero)
---marcar-mejora ID --como hecha|descartada|pendiente   cambia el estado de una mejora
+--clases [TEXTO]         las clases de falla del registro, de la más vista a la menos (con TEXTO, las que lo llevan)
+--marcar-mejora ID[,ID…] [--como hecha|descartada|pendiente] [--commit H] [--clase C] [--ambito pieza|framework]
+                         cambia el estado, la clase o el ámbito de una o varias mejoras («pieza» = el arreglo de UNA
+                         pieza, que no es del framework: --ver-mejoras pendiente --ambito framework no la lista)
+--fundir-mejoras ID[,ID…] --en ID [--clase C]   varias pendientes que dicen la misma falla quedan en la de --en
 
 --series "tema"   mismo filtro que scripts/fuentes.py --series
 --informes ["tema"] lista los informes registrados (del más reciente al más antiguo; con tema, filtrados) y
@@ -217,10 +226,10 @@ VACIO_YOUTUBE = {
 }
 VACIO_MEJORAS = {
     "version": 1,
-    "_comentario": "Mejoras al framework que encontró cada corrida de video (el reporte final las lista). Lo escribe SOLO scripts/memoria.py --mejoras <archivo.json>; se consultan con --ver-mejoras y se cierran con --marcar-mejora ID --como hecha|descartada. estado: pendiente | hecha | descartada.",
+    "_comentario": "Mejoras al framework que encontró cada corrida de video (el reporte final las lista). Lo escribe SOLO scripts/memoria.py --mejoras <archivo.json>; se consultan con --ver-mejoras y --clases y se cierran con --marcar-mejora ID --como hecha|descartada. estado: pendiente | hecha | descartada | observada (tipo_arreglo «nada»).",
     "mejoras": [],
 }
-ESTADOS_MEJORA = ("pendiente", "hecha", "descartada")
+ESTADOS_MEJORA = MC.ESTADOS   # pendiente | hecha | descartada | observada (una de tipo «nada»)
 COSTOS = os.path.join(RAIZ, "memoria", "costos.json")
 VACIO_COSTOS = {
     "version": 1,
@@ -1240,10 +1249,12 @@ def registrar_costo(archivo, dry_run=False, reasignar=False):
 
 
 def registrar_mejoras(archivo, dry_run=False):
-    """--mejoras ARCHIVO: añade las mejoras al framework de una corrida a memoria/mejoras.json (sin repetir una pendiente)."""
+    """--mejoras ARCHIVO: añade las mejoras al framework de una corrida a memoria/mejoras.json (sin repetir una pendiente).
+    Cada una dice qué arreglo pide (`tipo_arreglo`) y a qué clase de falla pertenece (`clase`): mejoras_comun.falla_tipo."""
     d = leer(archivo, obligatorio=False)
     if not isinstance(d, dict) or not isinstance(d.get("mejoras"), list) or not d.get("flujo"):
-        print("ERROR: %s debe ser {flujo, pieza, mejoras: [{area, archivo, problema, propuesta, estado?}]}" % archivo, file=sys.stderr)
+        print("ERROR: %s debe ser {flujo, pieza, mejoras: [{area, tipo_arreglo, clase, problema, archivo, propuesta, gate?, criterio?, "
+              "excepcion?}]} (referencias/fragmentos/mejoras.md)" % archivo, file=sys.stderr)
         return 2
     if d["flujo"] not in MC.FLUJOS:   # m767: lo que validate (M11) rechazaría no se escribe
         print("ERROR: flujo %r no es de los que lleva una mejora (%s): usa el de la corrida que la encontró" % (d["flujo"], "|".join(MC.FLUJOS)), file=sys.stderr)
@@ -1252,42 +1263,70 @@ def registrar_mejoras(archivo, dry_run=False):
     n_max = max([int(m["id"][1:]) for m in mm["mejoras"] if re.match(r"^m\d+$", str(m.get("id")))] or [0])
     nuevas = 0
     hoy = time.strftime("%Y-%m-%d")
+    pieza = d.get("pieza") or ""
     for x in d["mejoras"]:
-        falta = [k for k in ("area", "archivo", "problema", "propuesta") if not str(x.get(k) or "").strip()]
-        estado = x.get("estado") or "pendiente"
-        if falta or estado not in ESTADOS_MEJORA or os.path.isabs(str(x.get("archivo"))):
-            print("ERROR: mejora %s: %s" % (json.dumps(x, ensure_ascii=False)[:80], "sin " + ", ".join(falta) if falta else
-                  "estado %r o archivo absoluto" % estado), file=sys.stderr)
+        x = dict(x)
+        x["clase"] = str(x.get("clase") or d.get("clase") or "").strip()
+        corto = json.dumps({k: x.get(k) for k in ("clase", "archivo", "problema")}, ensure_ascii=False)[:110]
+        falta = [k for k in ("area", "problema") if not str(x.get(k) or "").strip()]
+        mal = "sin " + ", ".join(falta) if falta else MC.falla_tipo(x)
+        tipo = x.get("tipo_arreglo")
+        # una mejora de tipo «nada» no se aplica: queda observada (cuenta su clase)
+        estado = "observada" if tipo == "nada" else x.get("estado") or "pendiente"
+        if not mal and (estado not in ESTADOS_MEJORA or (estado == "observada") != (tipo == "nada")):
+            mal = "estado %r (una mejora de tipo «nada» queda observada; las demás, %s)" % (estado, "|".join(e for e in ESTADOS_MEJORA if e != "observada"))
+        if not mal and os.path.isabs(str(x.get("archivo") or "")):
+            mal = "el archivo va relativo a la raíz"
+        clase = x["clase"]
+        if not mal and tipo == "guia" and not x.get("excepcion"):
+            # Una instrucción nueva no entra a una guía por una sola pieza: 3 de cada 4 de las que entraron así debieron
+            # ser un gate, y ninguna detuvo una falla que volvía (auditoría del 2026-12-23).
+            otras = MC.piezas_de_clase(mm["mejoras"], clase) - {pieza}
+            if len(otras) < MC.PIEZAS_PARA_GUIA - 1:
+                mal = ("una instrucción nueva entra a una guía cuando la misma clase ya se vio en otra pieza, y «%s» es de esta "
+                       "sola. Regístrala con tipo_arreglo «nada» (queda contada y la próxima vez se admite); si el código puede "
+                       "medirla, como «gate»; si es una decisión del usuario o una regla de verdad, con \"excepcion\": "
+                       "\"decision_usuario\" o \"verdad\"" % clase)
+        if mal:
+            print("ERROR: mejora %s: %s" % (corto, mal), file=sys.stderr)
             return 2
         # m836: la MISMA falla no se anota otra vez. La misma (archivo y problema iguales, o la misma `clase`) que sigue
-        # pendiente suma una vez (`veces`, `visto`) en vez de crear un id; si su clase ya se había marcado hecha, VOLVIÓ:
-        # se anota nueva con `reincide` y se dice (el arreglo no bastó)
-        clase = str(x.get("clase") or d.get("clase") or "").strip() or None
-        misma = next((m for m in mm["mejoras"] if m["estado"] == "pendiente" and
-                      ((m["archivo"] == x["archivo"] and m["problema"] == x["problema"]) or (clase and m.get("clase") == clase))), None)
+        # pendiente u observada suma una vez (`veces`, `visto`) en vez de crear un id; si su clase ya se había marcado hecha,
+        # VOLVIÓ: se anota nueva con `reincide` y se dice (el arreglo no bastó). Una observada no absorbe a la que ya trae
+        # un arreglo: esa entra como pendiente.
+        # … ni a la que vuelve después de un arreglo ya hecho: esa se anota con `reincide`.
+        antes = [m for m in mm["mejoras"] if m.get("clase") == clase and m["estado"] == "hecha"]
+        mismas = [m for m in mm["mejoras"] if m["estado"] in ("pendiente", "observada") and
+                  not (m["estado"] == "observada" and (tipo != "nada" or antes)) and
+                  ((x.get("archivo") and m.get("archivo") == x["archivo"] and m["problema"] == x["problema"]) or m.get("clase") == clase)]
+        misma = next((m for m in mismas if m["estado"] == "pendiente"), mismas[0] if mismas else None)   # la pendiente antes que la observada
         if misma is not None:
             misma["veces"] = int(misma.get("veces") or 1) + 1
-            misma.setdefault("visto", []).append({"fecha": hoy, "pieza": d.get("pieza") or ""})
-            print("ya pendiente: %s (van %d veces) · %s · %s" % (misma["id"], misma["veces"], x["archivo"], x["problema"][:60]))
+            misma.setdefault("visto", []).append({"fecha": hoy, "pieza": pieza})
+            print("ya %s: %s (van %d veces) · %s · %s" % (misma["estado"], misma["id"], misma["veces"], x.get("archivo") or clase, x["problema"][:60]))
+            n_piezas = len(MC.piezas_de_clase(mm["mejoras"], misma.get("clase") or clase))
+            if misma["estado"] == "observada" and n_piezas >= MC.PIEZAS_PARA_GUIA:
+                print("  la clase «%s» ya se vio en %d piezas: la próxima mejora de esta clase puede proponer su arreglo" % (misma.get("clase") or clase, n_piezas))
             continue
         n_max += 1
         nueva = {"id": "m%03d" % n_max, "fecha": hoy, "flujo": d["flujo"],
-                 "pieza": d.get("pieza") or "", "area": MC.area_canonica(x["area"]), "archivo": x["archivo"],
-                 "problema": x["problema"], "propuesta": x["propuesta"], "estado": estado}
-        if clase:
-            nueva["clase"] = clase
-            antes = [m for m in mm["mejoras"] if m.get("clase") == clase and m["estado"] == "hecha"]
-            if antes:
-                nueva["reincide"] = antes[-1]["id"]
-                print("VOLVIÓ la clase «%s»: ya se había marcado hecha en %s%s; el arreglo no bastó" % (
-                    clase, ", ".join(m["id"] for m in antes[-3:]), " (commit %s)" % antes[-1]["commit"] if antes[-1].get("commit") else ""))
-        else:
-            for r, m in MC.parecidas(x["problema"], [m for m in mm["mejoras"] if m["estado"] != "descartada"][-400:]):
-                print("  PARECIDA (%d %%) a %s [%s]: %s · si es la misma falla, regístrala con `clase` (la de %s o una nueva) y no se repetirá"
-                      % (round(100 * r), m["id"], m["estado"], m["problema"][:70], m["id"]))
+                 "pieza": pieza, "area": MC.area_canonica(x["area"]), "archivo": x.get("archivo") or "",
+                 "problema": x["problema"], "propuesta": x.get("propuesta") or "", "estado": estado,
+                 "tipo_arreglo": tipo, "clase": clase}
+        for k in ("gate", "criterio", "excepcion"):
+            if str(x.get(k) or "").strip():
+                nueva[k] = x[k]
+        if antes:
+            nueva["reincide"] = antes[-1]["id"]
+            print("VOLVIÓ la clase «%s»: ya se había marcado hecha en %s%s; el arreglo no bastó%s" % (
+                clase, ", ".join(m["id"] for m in antes[-3:]), " (commit %s)" % antes[-1]["commit"] if antes[-1].get("commit") else "",
+                " (era de tipo %s: esta vez va la causa raíz o un gate)" % antes[-1]["tipo_arreglo"] if antes[-1].get("tipo_arreglo") in ("guia", "ejemplo") else ""))
+        for r, m in MC.parecidas(x["problema"], [m for m in mm["mejoras"] if m["estado"] != "descartada" and m.get("clase") != clase][-400:]):
+            print("  PARECIDA (%d %%) a %s [%s%s]: %s · si es la misma falla, regístrala con su clase y no se repetirá"
+                  % (round(100 * r), m["id"], m["estado"], " · clase %s" % m["clase"] if m.get("clase") else "", m["problema"][:70]))
         mm["mejoras"].append(nueva)
         nuevas += 1
-        print("m%03d · %s · %s · %s" % (n_max, estado, x["archivo"], x["problema"][:70]))
+        print("m%03d · %s · %s · %s · %s" % (n_max, estado, tipo, x.get("archivo") or clase, x["problema"][:70]))
     if dry_run:
         print("[dry-run] no se escribió nada")
         return 0
@@ -1296,20 +1335,46 @@ def registrar_mejoras(archivo, dry_run=False):
     return 0
 
 
-def ver_mejoras(estado):
+def ver_mejoras(estado, ambito=None):
     mm = leer(MEJORAS, obligatorio=False) or VACIO_MEJORAS
-    ms = [m for m in mm["mejoras"] if not estado or m["estado"] == estado]
+    ms = [m for m in mm["mejoras"] if (not estado or m["estado"] == estado) and (not ambito or (m.get("ambito") or "framework") == ambito)]
     ms.sort(key=lambda m: (ESTADOS_MEJORA.index(m["estado"]), m["fecha"], m["id"]))
     for m in ms:
-        print("%s · %s · %s · %s · %s\n    %s\n    → %s" % (m["id"], m["estado"], m["fecha"], m["flujo"], m["archivo"], m["problema"], m["propuesta"]))
-    print("[mejoras] %d%s" % (len(ms), " %s" % estado if estado else " (%d pendientes)" % sum(m["estado"] == "pendiente" for m in ms)))
+        print("%s · %s · %s · %s · %s%s\n    %s\n    → %s" % (m["id"], m["estado"], m["fecha"], m["flujo"], m.get("archivo") or "—",
+              " · %s · %s" % (m["tipo_arreglo"], m.get("clase")) if m.get("tipo_arreglo") else "", m["problema"], m.get("propuesta") or "—"))
+    pend = [m for m in ms if m["estado"] == "pendiente"]
+    print("[mejoras] %d%s · pendientes: %d del framework y %d de una sola pieza (--ambito pieza|framework las separa)" % (
+        len(ms), " %s" % estado if estado else "", sum(m.get("ambito") != "pieza" for m in pend), sum(m.get("ambito") == "pieza" for m in pend)))
     return 0
 
 
-def marcar_mejora(mids, como, dry_run=False, commit=None, clase=None):
-    """--marcar-mejora ID[,ID…] --como ESTADO [--commit HASH] [--clase C]: cambia el estado de una o varias mejoras. Al
-    marcar `hecha` queda `fecha_hecha`; `--commit` anota el commit que la cierra (se puede añadir después repitiendo el
-    comando: m836) y `--clase` le pone su clase (para que una reincidencia se reconozca)."""
+def ver_clases(texto):
+    """--clases [TEXTO]: las clases de falla que ya hay en el registro (con TEXTO, las que lo llevan en su nombre o en un
+    problema), de la más vista a la menos: antes de registrar una mejora se busca aquí su clase, para no inventar otra."""
+    mm = leer(MEJORAS, obligatorio=False) or VACIO_MEJORAS
+    t = MC.sin_tildes(texto or "").lower()
+    clases = {}
+    for m in mm["mejoras"]:
+        if m.get("clase"):
+            clases.setdefault(m["clase"], []).append(m)
+    filas = []
+    for c, ms in clases.items():
+        if t and t not in c and not any(t in MC.sin_tildes(m["problema"]).lower() for m in ms):
+            continue
+        filas.append((len(MC.piezas_de_clase(mm["mejoras"], c)), c, ms))
+    for n, c, ms in sorted(filas, key=lambda f: (-f[0], f[1])):
+        print("%-34s %d pieza(s) · %s · %s\n    %s" % (c, n, ", ".join("%s %s" % (m["id"], m["estado"]) for m in ms[-4:]),
+              "/".join(sorted({m.get("tipo_arreglo") or "sin tipo" for m in ms})), ms[-1]["problema"][:110]))
+    print("[clases] %d%s" % (len(filas), " con «%s»" % texto if texto else ""))
+    return 0
+
+
+def marcar_mejora(mids, como, dry_run=False, commit=None, clase=None, ambito=None):
+    """--marcar-mejora ID[,ID…] [--como ESTADO] [--commit HASH] [--clase C] [--ambito pieza|framework]: cambia el estado de
+    una o varias mejoras. Al marcar `hecha` queda `fecha_hecha`; `--commit` anota el commit que la cierra (se puede añadir
+    después repitiendo el comando: m836) y `--clase` le pone su clase (para que una reincidencia se reconozca).
+    `--ambito pieza` la pasa a la lista aparte de arreglos de UNA pieza (un módulo, un objeto, un video entregado): no son
+    mejoras del framework y `--ver-mejoras` las cuenta por separado. Sin --como solo cambian la clase o el ámbito."""
     mm = leer(MEJORAS, obligatorio=False) or json.loads(json.dumps(VACIO_MEJORAS))
     if commit and not MC.RE_COMMIT.match(commit):
         print("ERROR: --commit %r no es un hash de git (7 a 40 hexadecimales)" % commit, file=sys.stderr)
@@ -1321,17 +1386,62 @@ def marcar_mejora(mids, como, dry_run=False, commit=None, clase=None):
         return 1
     for mid in ids:
         m = next(x for x in mm["mejoras"] if x["id"] == mid)
-        m["estado"] = como
-        if como == "hecha":
-            m.setdefault("fecha_hecha", time.strftime("%Y-%m-%d"))
-            if commit:
-                m["commit"] = commit
-        else:
-            m.pop("fecha_hecha", None)
-            m.pop("commit", None)
+        if como:
+            m["estado"] = como
+            if como == "hecha":
+                m.setdefault("fecha_hecha", time.strftime("%Y-%m-%d"))
+                if commit:
+                    m["commit"] = commit
+            else:
+                m.pop("fecha_hecha", None)
+                m.pop("commit", None)
         if clase:
             m["clase"] = clase
-        print("%s → %s%s · %s" % (mid, como, " (%s)" % commit[:9] if commit and como == "hecha" else "", m["problema"][:70]))
+        if ambito == "pieza":
+            m["ambito"] = "pieza"
+        elif ambito == "framework":
+            m.pop("ambito", None)
+        if como == "hecha" and m.get("tipo_arreglo") in MC.TIPOS_CODIGO and not m.get("commit"):
+            print("AVISO: %s es de tipo %s y se cierra sin --commit: sin el commit no se sabe qué arreglo dejó de bastar si la clase vuelve" % (mid, m["tipo_arreglo"]))
+        print("%s → %s%s%s · %s" % (mid, como or m["estado"], " (%s)" % commit[:9] if commit and como == "hecha" else "",
+              " · ámbito %s" % ambito if ambito else "", m["problema"][:70]))
+    if not dry_run:
+        escribir(MEJORAS, mm)
+    return 0
+
+
+def fundir_mejoras(mids, en, clase=None, dry_run=False):
+    """--fundir-mejoras ID[,ID…] --en ID [--clase C]: varias pendientes que dicen la MISMA falla quedan en una. La de --en
+    suma sus `veces` y sus piezas (`visto`); las demás quedan descartadas con `fundida_en`. Con --clase, todas la llevan:
+    la próxima vez que esa falla aparezca se suma sola en vez de anotarse otra vez."""
+    mm = leer(MEJORAS, obligatorio=False) or json.loads(json.dumps(VACIO_MEJORAS))
+    por_id = {m["id"]: m for m in mm["mejoras"]}
+    ids = [x for x in re.split(r"[,\s]+", mids) if x and x != en]
+    faltan = [i for i in ids + [en] if i not in por_id]
+    if faltan or not ids:
+        print("ERROR: no hay mejora %s en memoria/mejoras.json" % ", ".join(faltan or [mids]), file=sys.stderr)
+        return 1
+    no_pend = [i for i in ids + [en] if por_id[i]["estado"] != "pendiente"]
+    if no_pend:
+        print("ERROR: solo se funden pendientes, y %s no lo está(n)" % ", ".join("%s (%s)" % (i, por_id[i]["estado"]) for i in no_pend), file=sys.stderr)
+        return 2
+    if clase and not MC.RE_CLASE.match(clase):
+        print("ERROR: --clase %r: 2 a 6 palabras en minúsculas sin tildes unidas con guiones" % clase, file=sys.stderr)
+        return 2
+    destino = por_id[en]
+    for i in ids:
+        m = por_id[i]
+        destino["veces"] = int(destino.get("veces") or 1) + int(m.get("veces") or 1)
+        destino.setdefault("visto", []).extend([{"fecha": m["fecha"], "pieza": m.get("pieza") or ""}] + list(m.get("visto") or []))
+        m["estado"] = "descartada"
+        m["fundida_en"] = en
+        m.pop("veces", None)
+        if clase:
+            m["clase"] = clase
+        print("%s → fundida en %s · %s" % (i, en, m["problema"][:70]))
+    if clase:
+        destino["clase"] = clase
+    print("%s queda con %d veces%s" % (en, destino["veces"], " · clase %s" % clase if clase else ""))
     if not dry_run:
         escribir(MEJORAS, mm)
     return 0
@@ -1409,6 +1519,8 @@ def main():
     g.add_argument("--costo", metavar="ARCHIVO", help="guarda lo que midió costo.py de una corrida (JSON de costo.py --registrar) en memoria/costos.json")
     g.add_argument("--quitar-costo", metavar="RUN", help="quita de memoria/costos.json una corrida mal asignada (m351; con --pieza, solo si es de esa pieza)")
     g.add_argument("--ver-mejoras", nargs="?", const="", metavar="ESTADO", help="lista las mejoras de memoria/mejoras.json (con ESTADO: pendiente|hecha|descartada)")
+    g.add_argument("--fundir-mejoras", metavar="ID[,ID…]", help="funde varias pendientes que dicen la misma falla en la de --en (suma veces y piezas; con --clase, todas la llevan)")
+    g.add_argument("--clases", nargs="?", const="", metavar="TEXTO", help="lista las clases de falla del registro de mejoras (con TEXTO, las que lo llevan), de la más vista a la menos")
     g.add_argument("--marcar-mejora", metavar="ID[,ID…]", help="cambia el estado de una o varias mejoras (con --como; --commit y --clase opcionales)")
     p.add_argument("--ruta", help="carpeta de entrega, relativa a la raíz (hilos/<fecha>-<slug>, datos/<fecha>-<slug> o investigacion/<fecha>-<slug>/hilo)")
     p.add_argument("--informe", metavar="DIR", help="con --registrar: carpeta del informe (investigacion/<fecha>-<slug>, con informe.json) → memoria/informes.json")
@@ -1418,6 +1530,8 @@ def main():
     p.add_argument("--como", choices=ESTADOS_MEJORA, help="con --marcar-mejora: el nuevo estado")
     p.add_argument("--commit", help="con --marcar-mejora --como hecha: el commit que la cierra (m836)")
     p.add_argument("--clase", help="con --marcar-mejora: la clase de la mejora (las de la misma falla comparten clase: una que vuelve se reconoce)")
+    p.add_argument("--en", metavar="ID", help="con --fundir-mejoras: la mejora que queda")
+    p.add_argument("--ambito", choices=("pieza", "framework"), help="con --marcar-mejora: «pieza» = el arreglo de UNA pieza, no del framework; con --ver-mejoras: solo las de ese ámbito")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--max", type=int, default=12)
     p.add_argument("--pieza", help="con --quitar-costo: solo si la corrida está ligada a esta pieza (id o slug)")
@@ -1434,11 +1548,17 @@ def main():
     if a.ver_mejoras is not None:
         if a.ver_mejoras and a.ver_mejoras not in ESTADOS_MEJORA:
             p.error("--ver-mejoras: %s" % "|".join(ESTADOS_MEJORA))
-        return ver_mejoras(a.ver_mejoras)
+        return ver_mejoras(a.ver_mejoras, a.ambito)
+    if a.fundir_mejoras:
+        if not a.en:
+            p.error("--fundir-mejoras exige --en ID (la que queda)")
+        return fundir_mejoras(a.fundir_mejoras, a.en, a.clase, a.dry_run)
+    if a.clases is not None:
+        return ver_clases(a.clases)
     if a.marcar_mejora:
-        if not a.como:
-            p.error("--marcar-mejora exige --como hecha|descartada|pendiente")
-        return marcar_mejora(a.marcar_mejora, a.como, a.dry_run, a.commit, a.clase)
+        if not (a.como or a.clase or a.ambito):
+            p.error("--marcar-mejora exige --como hecha|descartada|pendiente (o --clase / --ambito para cambiar solo eso)")
+        return marcar_mejora(a.marcar_mejora, a.como, a.dry_run, a.commit, a.clase, a.ambito)
     if a.conciliar_modos:
         return conciliar_modos(a.dry_run)
     if a.video:

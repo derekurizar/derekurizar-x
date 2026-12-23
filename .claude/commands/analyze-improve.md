@@ -59,7 +59,9 @@ las plataformas, no aceptes avisos, no descargues archivos y no escribas contras
      `area`, el `archivo` exacto del framework (regla, rol, script o plantilla), el `problema` con la evidencia (piezas
      y números), la `propuesta` concreta (qué regla o gate cambia y cómo) y cómo se medirá en el próximo análisis.
      Junta las que tocan el mismo archivo y borra las que ya están pendientes en `memoria/mejoras.json`.
-   - `python3 scripts/memoria.py --mejoras sesiones/_analisis/<hoy>/mejoras.json` y `make validate` (exit 0).
+   - El borrador llega con cada mejora como `nada` (observada): decide su `tipo_arreglo` y su `clase` con
+     `referencias/fragmentos/mejoras.md`, luego `python3 scripts/memoria.py --mejoras sesiones/_analisis/<hoy>/mejoras.json`
+     y `make validate` (exit 0).
 7. **REPORTE**
    - Una tabla por pieza: plataforma, vistas, retención a 3 s, tiempo medio, completado o «visto», seguidores.
    - Lo que más retiene y lo que menos (familia, visual, flujo), con la curva alineada de la mejor y la peor pieza (las

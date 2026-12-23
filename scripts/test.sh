@@ -2690,8 +2690,9 @@ paso "gates sin negativo (SE17–SE19, CG8, CG9, C3D5, C3D7, M3D7; sin render)" 
 paso "serie · mejoras 2026-11-20 (SE20, H8 del plan por parte, espina por actos, H36 en completa, completa --cambios, trabajo antes de los gates, eje)" python3 scripts/pruebas/serie_mejoras.py
 paso "series largas (2026-12-05): 2–3 partes de hasta 6 min sin YouTube (SE1, SE7, SE8, M16, V5, H35, C3D9, S3D4, AD2, AG8) y lo viejo con sus reglas" python3 scripts/pruebas/series_largas.py
 paso "series: el temario de la parte 1 y el sello «PARTE N DE M» (2026-12-06: SE21, SE22, la mesa propia del temario, su corte en /youtube-long, los topes de la parte 1) y lo viejo sin cambios" python3 scripts/pruebas/serie_temario.py
-paso "check_docs.py D0–D9 (CLAUDE.md corto, nada perdido, rutas y secciones citadas, anclas, mapa al día, sin flujos retirados, guías por modo)" python3 scripts/check_docs.py
-paso "check_docs.py: cada regla D0–D9 muerde (negativos sobre una raíz fabricada)" python3 scripts/pruebas/check_docs_neg.py
+paso "check_docs.py D0–D10 (CLAUDE.md corto, nada perdido, rutas y secciones citadas, anclas, mapa al día, sin flujos retirados, guías por modo, techo de palabras por guía)" python3 scripts/check_docs.py
+paso "check_docs.py: cada regla D0–D10 muerde (negativos sobre una raíz fabricada)" python3 scripts/pruebas/check_docs_neg.py
+paso "registro de reglas (scripts/reglas/): cada regla vive en el código, cada regla del código tiene su fila, sin historial y la tabla de cada rol en su presupuesto" python3 scripts/pruebas/reglas_registro.py
 paso "resto · video (MV13 un solo acento con crema, escucha V11 con caché por huella, glosario y Scribe, cierres con el gate completo y forma obligatoria, título para teclear en caption.md)" python3 scripts/pruebas/resto_video.py
 paso "voz 2026-11-20 (m409 pausas en segundos_voz, m424 grafías, m426 ordinales y --oido, m436/m440 letras pegadas a dígitos, m438 «Q250 mil», m427 tramos de archivo)" python3 scripts/pruebas/voz_mejoras.py
 paso "historia · mejoras del 2026-11-20 (m383 caption en probar/aplicar, m385 gancho primero y V9 real, m414 dominios, m421 cita con audio de archivo, m434 campos y «cuenta», m439 pasos adelantados)" python3 scripts/pruebas/historia_mejoras_2026_11_20.py

@@ -58,7 +58,7 @@ pieza los traen; si no, con lo de antes (`minutos_pieza` o la suma de `minutos`)
 
 Cada corrida es una entrada de memoria/costos.json → costos[] (registrar la misma corrida reemplaza):
   {pieza, flujo, run, workflow, fecha, inicio, fin, minutos (reloj de la corrida), agentes, completados, fallbacks,
-   tokens {input, output, cache_read, cache_create, total}, herramientas, pico_alto,
+   tokens {input, output, cache_read, cache_create, total}, herramientas, pico_alto, gates {gate: vueltas},
    por_rol {<rol>: {agentes, tokens, salida, minutos}}, por_modelo {<modelo>: {agentes, tokens, salida}},
    minutos_activos, minutos_producir?, entrega?, minutos_pieza?, registrado}
 (rol = el tipo de agente; en un agente genérico, su etiqueta sin el número: plano-3 → plano). Los créditos de voz NO
@@ -273,9 +273,24 @@ def reloj_sin_huecos(tramos, fin, hueco=HUECO_MAX_S):
     return round(total / 60, 1)
 
 
+# Una vuelta contra un gate: `python3 scripts/historia.py guion <TRABAJO> --check`, `node scripts/render.js … --check`.
+# La clave es el script y su subcomando («historia.py guion»), sin el TRABAJO ni las opciones.
+RE_GATE = re.compile(r"scripts/([\w.-]+\.(?:py|js))((?:[ \t]+[^\s|;&]+)*?)[ \t]+--check\b")
+
+
+def gates_de(comando):
+    """Los gates que corre un comando de Bash → ['historia.py guion', …] (uno por cada `--check` que lance)."""
+    out = []
+    for script, resto in RE_GATE.findall(str(comando or "")):
+        sub = next((t for t in resto.split() if re.match(r"^[a-z_]+$", t)), None)
+        out.append("%s %s" % (script, sub) if sub else script)
+    return out
+
+
 def analizar_agente(ruta):
     por_msg = {}  # message.id -> usage máximo por campo
     tools = {}
+    gates = {}   # gate -> vueltas: cuántas veces lo corrió este agente (el costo de un guion son sus vueltas, no su guía)
     modelos = {}  # message.model -> mensajes
     primero = ultimo = None
     pico = 0
@@ -301,13 +316,16 @@ def analizar_agente(ruta):
         for b in m.get("content") or []:
             if isinstance(b, dict) and b.get("type") == "tool_use":
                 tools[b.get("name", "?")] = tools.get(b.get("name", "?"), 0) + 1
+                if b.get("name") == "Bash":
+                    for g in gates_de((b.get("input") or {}).get("command")):
+                        gates[g] = gates.get(g, 0) + 1
     tot = {"input": 0, "output": 0, "cache_read": 0, "cache_create": 0}
     for u in por_msg.values():
         tot["input"] += u.get("input_tokens", 0)
         tot["output"] += u.get("output_tokens", 0)
         tot["cache_read"] += u.get("cache_read_input_tokens", 0)
         tot["cache_create"] += u.get("cache_creation_input_tokens", 0)
-    return {"turnos": len(por_msg), "tools": tools, "tokens": tot, "pico": pico,
+    return {"turnos": len(por_msg), "tools": tools, "gates": gates, "tokens": tot, "pico": pico,
             "modelo": max(modelos, key=modelos.get) if modelos else None,
             "inicio": primero.isoformat() if primero else None, "fin": ultimo.isoformat() if ultimo else None,
             "segundos": (ultimo - primero).total_seconds() if primero and ultimo else 0,
@@ -363,6 +381,7 @@ def sumar_agentes(lista):
     """Los totales de una lista de agentes analizados (los de una corrida, o los que la sesión lanzó sueltos)."""
     tot = {"input": 0, "output": 0, "cache_read": 0, "cache_create": 0}
     tools_tot = {}
+    gates_tot = {}
     inicio = fin = None
     tramos = []
     for a in lista:
@@ -370,6 +389,8 @@ def sumar_agentes(lista):
             tot[k] += a["tokens"][k]
         for n, c in a["tools"].items():
             tools_tot[n] = tools_tot.get(n, 0) + c
+        for n, c in (a.get("gates") or {}).items():
+            gates_tot[n] = gates_tot.get(n, 0) + c
         ti, tf = ts(a["inicio"]), ts(a["fin"])
         if ti and (inicio is None or ti < inicio):
             inicio = ti
@@ -379,7 +400,7 @@ def sumar_agentes(lista):
     return {
         "agentes": lista, "n_agentes": len(lista),
         "n_completados": sum(1 for a in lista if a.get("estado") == "completado"),
-        "tokens": tot, "tools": tools_tot,
+        "tokens": tot, "tools": tools_tot, "gates": gates_tot,
         "inicio": inicio.isoformat() if inicio else None, "fin": fin.isoformat() if fin else None,
         "minutos": round((fin - inicio).total_seconds() / 60, 1) if inicio and fin else 0,
         "tramos": unir_tramos(tramos), "minutos_activos": minutos_de(tramos),
@@ -468,6 +489,9 @@ def resumen_costo(r, pieza, flujo):
     for a in r["agentes"]:
         tot = sum(a["tokens"].values())
         x = por_rol.setdefault(rol_de(a), {"agentes": 0, "tokens": 0, "salida": 0, "minutos": 0.0})
+        v = sum((a.get("gates") or {}).values())
+        if v:
+            x["vueltas_gate"] = x.get("vueltas_gate", 0) + v
         x["agentes"] += 1
         x["tokens"] += tot
         x["salida"] += a["tokens"]["output"]
@@ -481,7 +505,9 @@ def resumen_costo(r, pieza, flujo):
             "fecha": ini.astimezone().date().isoformat() if ini else None, "inicio": r["inicio"], "fin": r["fin"],
             "minutos": r["minutos"], "minutos_activos": r.get("minutos_activos", 0), "agentes": r["n_agentes"], "completados": r["n_completados"], "fallbacks": r["fallbacks"],
             "tokens": t, "herramientas": sum(r["tools"].values()), "pico_alto": len(r["pico_alto"]),
-            "por_rol": por_rol, "por_modelo": por_modelo}
+            "por_rol": por_rol, "por_modelo": por_modelo,
+            # cuántas veces se corrió cada gate en la corrida (2026-12-23): lo que mide si una guía mejor ahorra vueltas
+            "gates": dict(sorted((r.get("gates") or {}).items(), key=lambda kv: -kv[1]))}
 
 
 def minutos_hasta_entrega(regs, entrega, tramos=None):
@@ -610,6 +636,8 @@ def imprimir(r):
     print("%-18s %-13s %3d  %-34s %7s %9s %9s %8s" % ("TOTAL", "", sum(a["turnos"] for a in r["agentes"]), "%d tool_use" % sum(r["tools"].values()),
                                                       k(t["input"]), k(t["cache_read"]), k(t["cache_create"]), k(t["output"])))
     print("tool_use: " + ", ".join("%s %d" % (abreviar(n), c) for n, c in sorted(r["tools"].items(), key=lambda x: -x[1])))
+    if r.get("gates"):
+        print("vueltas contra los gates: " + ", ".join("%s %d" % kv for kv in sorted(r["gates"].items(), key=lambda x: -x[1])))
     if r["fallbacks"]:
         print("AVISO: %d intento(s) 'failed' en el journal (fallbacks de tipo de agente: reinicia Claude Code para registrar .claude/agents/)." % r["fallbacks"])
     if r["pico_alto"]:

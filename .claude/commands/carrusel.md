@@ -38,10 +38,8 @@ La guía es `referencias/flujo-carrusel.md`. Nunca publiques. Sin agentes: el `c
    - La ruta de la entrega, el número de láminas y sus tipos, la palabra clave y la forma de la portada.
    - El caption de Instagram, listo para pegar (y la nota: el sonido se elige en la app).
    - Los avisos (CA8) y lo que corregiste tras ver el contacto.
-   - **Mejoras al framework** (siempre el último punto; «ninguna» si no hubo): lo que se trabó o se hizo a mano, con el
-     archivo y el cambio propuesto. Regístralas con `python3 scripts/memoria.py --mejoras <TRABAJO>/mejoras.json`
-     (`{"flujo": "carrusel", "pieza": "<carpeta de entrega>", "mejoras": [...]}`) y no las apliques sin que el usuario
-     lo pida. Con `fixture` se listan, no se registran.
+   - **Mejoras al framework** (siempre el último punto; «ninguna» si no hubo): sigue
+     `referencias/fragmentos/mejoras.md` con `"flujo": "carrusel"`.
 
 Reglas:
 - Solo cifras verificadas o ajustadas del original (CA4); la portada dice el dato, no lo esconde.

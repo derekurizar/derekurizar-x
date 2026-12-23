@@ -81,10 +81,8 @@ La guía es `referencias/flujo-sabias.md`. Nunca publiques. Nunca generes músic
    - El dato y la cifra; por escena `E<n> · tipo · lo que dice la voz`; el visual del gancho y el apoyo.
    - Los puntajes del crítico y las vueltas; los créditos gastados (`audio/creditos.json`) y V11; los avisos.
    - El caption de TikTok, listo para pegar.
-   - **Mejoras al framework** (siempre el último punto; «ninguna» si no hubo): lo que se trabó o se hizo a mano, con el
-     archivo y el cambio propuesto. Regístralas con `python3 scripts/memoria.py --mejoras <TRABAJO>/mejoras.json`
-     (`{"flujo": "sabias", "pieza": "<carpeta de entrega>", "mejoras": [{"area", "archivo", "problema", "propuesta"}]}`)
-     y no las apliques sin que el usuario lo pida. Con `sin-voz` o `fixture` se listan, no se registran.
+   - **Mejoras al framework** (siempre el último punto; «ninguna» si no hubo): sigue
+     `referencias/fragmentos/mejoras.md` con `"flujo": "sabias"`.
 
 Reglas:
 - Solo cifras verificadas del dato (V2); el gancho dice el dato, no lo esconde.

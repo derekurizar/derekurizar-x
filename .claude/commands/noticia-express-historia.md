@@ -75,7 +75,7 @@ entrega.
    `/agenda` entra como **extra**, fuera del tope de 2 videos al día.
 8. **Reporte.** Qué se entregó y dónde, la hora de corte de los datos, lo que quedó atribuido a una sola fuente, **los
    minutos del reloj** (`python3 scripts/express.py reloj <TRABAJO>`; la meta es ≤ 45), los créditos y «Mejoras al
-   framework» (o «ninguna»), registradas con `memoria.py --mejoras` (flujo `express_historia`). El agente nunca publica.
+   framework» (o «ninguna»), según `referencias/fragmentos/mejoras.md` (flujo `express_historia`). El agente nunca publica.
 
 Reglas: solo lo `confirmado` o `una_fuente` (esto, atribuido en la voz si no es oficial); lo que nadie sostiene no se
 dice ni se insinúa (H37). Nadie es culpable sin sentencia firme; nunca un menor; sin detalle morboso. Las redes no son

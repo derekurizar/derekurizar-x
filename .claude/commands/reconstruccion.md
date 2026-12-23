@@ -33,4 +33,4 @@ El motor es **fichas sobre la mesa** (2026-12-17); el de Blender se retiró.
 8. **Producir:** `reconstruccion.py producir <TRABAJO>` (≈ 5 min por 85 s; un render a la vez). Si el encuadre falla
    con la voz real, se corrige el plano de esa toma y se repite `producir` (sin regrabar: la voz no cambia).
 9. **Entrega:** `reconstruccion.py entregar <TRABAJO>` → `videos3d/<fecha>-<slug>/`. Cierra con `make validate`, el
-   costo y «Mejoras al framework».
+   costo y «Mejoras al framework» (`referencias/fragmentos/mejoras.md`).

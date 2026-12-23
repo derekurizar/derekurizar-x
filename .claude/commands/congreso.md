@@ -79,7 +79,7 @@ La guía es `referencias/flujo-congreso.md`. Nunca publiques. Nunca generes mús
    `python3 scripts/costo.py --registrar --pieza <id> --flujo congreso --entrega congreso/<fecha>-<slug>`.
 8. **REPORTE**: rutas, duración, la ley y la votación (a favor, en contra, umbral, margen), a quién nombró y por qué,
    por escena `E<n> · tipo · voz`, puntajes del crítico, créditos, el caption de TikTok listo para pegar y, al final,
-   **Mejoras al framework** (`memoria.py --mejoras` con `flujo: "congreso"`; no se aplican sin el usuario).
+   **Mejoras al framework** (`referencias/fragmentos/mejoras.md`, `flujo: "congreso"`).
 
 Reglas:
 - Las cifras de la votación salen del listado nominal oficial; el umbral, de la Ley Orgánica (81; 107 en urgencia nacional).

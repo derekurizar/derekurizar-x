@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Negativos de scripts/check_docs.py: cada regla D0–D9 muerde sobre una raíz mínima fabricada en un temporal.
+"""Negativos de scripts/check_docs.py: cada regla D0–D10 muerde sobre una raíz mínima fabricada en un temporal.
 
 Uso: python3 scripts/pruebas/check_docs_neg.py   (exit 0 ok · 1 falla)
 """
@@ -20,7 +20,7 @@ def escribir(raiz, ruta, texto):
 
 
 def raiz_sana(base):
-    """Una raíz mínima que pasa D0–D3 y D5–D9 (D4, las anclas, se prueba aparte sobre la raíz real)."""
+    """Una raíz mínima que pasa D0–D3 y D5–D10 (D4, las anclas, se prueba aparte sobre la raíz real)."""
     r = tempfile.mkdtemp(dir=base)
     escribir(r, "CLAUDE.md", "# Prueba\n\nLee `referencias/flujo-x.md` y «Reglas» en `referencias/flujo-x.md`. Corre `scripts/uno.py`.\n")
     escribir(r, "referencias/flujo-x.md", "# X\n\n## Reglas\n\n`V99` y `cosa.json` viven aquí.\n")
@@ -35,12 +35,13 @@ def raiz_sana(base):
     escribir(r, "scripts/uno.py", "")
     escribir(r, C.CONGELADOS, "# congelados\nV99\ncosa.json\n")
     escribir(r, C.RETIRADOS, "# retirados\n")
+    C.escribir_techos(r, C.con_techo(r))
     return r
 
 
 def fallas(r, sin_d4=True):
     D = C.docs(r)
-    f = C.d0(r, D)[0] + C.d1(D) + C.d2(r, D) + C.d3(r, D) + C.d5(r) + C.d6(D) + C.d7(r, D) + C.d8(D) + C.d9(r)
+    f = C.d0(r, D)[0] + C.d1(D) + C.d2(r, D) + C.d3(r, D) + C.d5(r) + C.d6(D) + C.d7(r, D) + C.d8(D) + C.d9(r) + C.d10(r)
     return f + ([] if sin_d4 else C.d4(r))
 
 
@@ -65,6 +66,9 @@ def main():
             ("D9", lambda r: escribir(r, ".claude/skills/tienda/fases/dos.md", "# dos\n")),                             # archivo de fase sin citar
             ("D9", lambda r: escribir(r, ".claude/skills/tienda/SKILL.md", "---\nname: tienda\ndescription: vende\n---\n\nLee `fases/uno.md` y `fases/tres.md`.\n")),
             ("D9", lambda r: escribir(r, ".claude/skills/tienda/SKILL.md", "---\nname: otra\ndescription: vende\n---\n\nLee `fases/uno.md`.\n")),
+            ("D10", lambda r: escribir(r, "referencias/roles/rol-a.md", "# rol\n\nModos en `referencias/roles/rol-a/`: `modo.md`. Y una regla más, por si acaso.\n")),   # una línea de más
+            ("D10", lambda r: escribir(r, ".claude/agents/rol-a.md", "rol y otra instrucción\n")),
+            ("D10", lambda r: escribir(r, "referencias/roles/rol-a/modo.md", "# modo\n" + "palabra " * (C.TECHO_NUEVO + 1))),
         ]
         for codigo, romper in casos:
             r = raiz_sana(base)
@@ -74,6 +78,7 @@ def main():
         # un flujo retirado se puede nombrar si la línea dice que se retiró
         r = raiz_sana(base)
         escribir(r, "referencias/flujo-x.md", "# X\n\n## Reglas\n\n`V99` `cosa.json`. /noticias se retiró el 2026-11-14.\n")
+        C.escribir_techos(r, C.con_techo(r))   # (el techo no es lo que se prueba aquí)
         assert fallas(r) == [], fallas(r)
         # un identificador retirado con su motivo no cuenta; sin motivo, sí
         r = raiz_sana(base)
@@ -82,13 +87,45 @@ def main():
         assert fallas(r) == [], fallas(r)
         escribir(r, C.RETIRADOS, "V99\n")
         assert any("sin motivo" in x for x in fallas(r)), fallas(r)
+        # D0 al revés: un identificador que salió de la prosa pero vive en el código no se perdió
+        r = raiz_sana(base)
+        escribir(r, "referencias/flujo-x.md", "# X\n\n## Reglas\n\nsolo `cosa.json`.\n")
+        escribir(r, "scripts/uno.py", "REGLAS = {'V99': 'lo que mide el gate'}\n")
+        assert fallas(r) == [], fallas(r)
+        # D10: una guía nueva sin techo cabe hasta TECHO_NUEVO; una que cambia una línea por otra no falla; el mapa no lleva techo
+        r = raiz_sana(base)
+        escribir(r, "referencias/roles/rol-a/modo.md", "# otra\n")
+        escribir(r, "referencias/nueva.md", "palabra " * C.TECHO_NUEVO)
+        escribir(r, "referencias/mapa.md", "`/hola` · `rol-a` · `flujo.js` · `uno.py` · `.claude/skills/tienda/` " + "fila " * 3000 + "\n")
+        assert fallas(r) == [], fallas(r)
+        # --techos solo baja: una guía que encogió baja su techo y una que creció no lo sube
+        r = raiz_sana(base)
+        antes = C.techos(r)
+        escribir(r, "referencias/flujo-x.md", "# X\n\n`V99` `cosa.json`\n")
+        escribir(r, ".claude/agents/rol-a.md", "rol y otra instrucción\n")
+        sys.argv = ["check_docs.py", "--techos", "--raiz", r]
+        assert C.main() == 0
+        t = C.techos(r)
+        assert t["referencias/flujo-x.md"] < antes["referencias/flujo-x.md"] and t[".claude/agents/rol-a.md"] == antes[".claude/agents/rol-a.md"], (antes, t)
+        assert any(x.startswith("D10 .claude/agents/rol-a.md") for x in fallas(r)), fallas(r)
+        # D4: el ancla de una regla con código vale si la regla vive en scripts/
+        r = raiz_sana(base)
+        viejas, C.ANCLAS = C.ANCLAS, [(r"\bV99\b", "referencias/flujo-x.md"), (r"una frase", "referencias/flujo-x.md")]
+        try:
+            escribir(r, "referencias/flujo-x.md", "# X\n\n`cosa.json`\n")
+            assert len(C.d4(r)) == 2, C.d4(r)
+            escribir(r, "scripts/uno.py", "REGLAS = {'V99': 'lo que mide el gate'}\n")
+            assert [x for x in C.d4(r)] == ["D4 falta el ancla /una frase/ en referencias/flujo-x.md"], C.d4(r)
+        finally:
+            C.ANCLAS = viejas
         # una parada que cita la guía de preguntas pasa D8
         r = raiz_sana(base)
         escribir(r, ".claude/commands/hola.md", "hola\n\nEl usuario elige el gancho (`referencias/fragmentos/preguntas.md`).\n")
+        C.escribir_techos(r, C.con_techo(r))
         assert fallas(r) == [], fallas(r)
         # D4 sobre la raíz real: todas las anclas están donde les toca
         assert C.d4(C.RAIZ) == [], C.d4(C.RAIZ)
-        print("[check_docs · negativos] ok (%d casos)" % (len(casos) + 5))
+        print("[check_docs · negativos] ok (%d casos)" % (len(casos) + 9))
         return 0
     finally:
         shutil.rmtree(base, ignore_errors=True)

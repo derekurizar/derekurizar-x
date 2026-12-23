@@ -1087,7 +1087,10 @@ def cmd_diagnostico(a):
             agrupar.setdefault(clave, []).append(h)
         mejoras = [{"area": hs[0]["area"], "archivo": hs[0]["archivo"],
                     "problema": "%s (%d): %s" % (hs[0]["codigo"], len(hs), " | ".join("%s: %s" % (x["pieza"], x["evidencia"]) for x in hs[:4]))[:900],
-                    "propuesta": hs[0]["propuesta"]} for hs in agrupar.values()]
+                    "propuesta": hs[0]["propuesta"],
+                    # el borrador llega como «nada» (queda observado y cuenta su clase): quien lo edita decide si el
+                    # arreglo es la causa raíz, un gate, un ejemplo o una instrucción (referencias/fragmentos/mejoras.md)
+                    "tipo_arreglo": "nada", "clase": "metricas-%s" % hs[0]["codigo"].lower()} for hs in agrupar.values()]
         escribir(os.path.abspath(a.mejoras), {"flujo": "analisis", "pieza": "analisis-%s" % datetime.date.today().isoformat(), "mejoras": mejoras})
         print("borrador de %d mejoras → %s (edítalo y regístralo con memoria.py --mejoras)" % (len(mejoras), rel(os.path.abspath(a.mejoras))),
               file=sys.stderr if a.json else sys.stdout)
