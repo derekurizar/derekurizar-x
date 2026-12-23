@@ -61,6 +61,10 @@ def probar_ficha(E, F):
     caso("un documento sin leer", "falta leer", lambda F: F["leidos"].pop())
     caso("una contradicción sin resolver se avisa", "sin resolver", lambda F: None, avisa=True)
     caso("resolver sin decir quién", "`segun`", lambda F: F["contradicciones"][0].update(vale="d4"))
+    caso("una provisional que no es de esa contradicción", "`provisional` es uno de sus datos", lambda F: F["contradicciones"][0].update(provisional="d1"))
+    caso("la provisional se avisa con la contradicción", "mientras tanto, d5", lambda F: F["contradicciones"][0].update(provisional="d5"), avisa=True)
+    caso("una pregunta con una sola opción", "dos o más textos", lambda F: F["preguntas"][0].update(opciones=["Una"]))
+    caso("una pregunta de un tipo que no existe", "`tipo` es dato o concepto", lambda F: F["preguntas"][0].update(tipo="otra"))
     if any(x.get("calculo") for x in F["datos"]):
         caso("un cálculo que no da", "da 73, no 80", lambda F: d(F, "d11").update(valor=80))
         caso("un cálculo con algo que no es una cuenta", "solo lleva", lambda F: d(F, "d11").update(calculo="__import__('os')"))
@@ -87,6 +91,17 @@ def probar_guion(E, G, F):
     caso("un número en la pantalla", "la pantalla dice 7", en(1, en_pantalla="7 cubetas"))
     caso("un dato en contradicción", "contradicción sin resolver", lambda G: G["escenas"][1]["datos"].append("d4"))
     caso("el que el cliente descartó", "el cliente confirmó d5", lambda G: G["escenas"][1]["datos"].append("d4"), lambda F: F["contradicciones"][0].update(vale="d5", segun="Persona de Ejemplo, 2026-12-17"))
+    prov = lambda F: F["contradicciones"][0].update(provisional="d5")   # noqa: E731
+    con_d5 = lambda G: G["escenas"][1]["datos"].append("d5")   # noqa: E731
+    ok(EN.revisar_guion(E, cambiado(G, con_d5), cambiado(F, prov))[0] == [], "EN2 la cifra provisional de una contradicción se puede decir")
+    caso("la otra cifra de una contradicción con provisional", "mientras el cliente contesta va d5", lambda G: G["escenas"][1]["datos"].append("d4"), prov)
+    ok(len(EN.provisionales_abiertas(cambiado(G, con_d5), cambiado(F, prov))) == 1 and not EN.provisionales_abiertas(G, cambiado(F, prov))
+       and not EN.provisionales_abiertas(cambiado(G, con_d5), cambiado(F, lambda F: F["contradicciones"][0].update(provisional="d5", vale="d5", segun="Persona de Ejemplo, 2026-12-17"))),
+       "una provisional que el guion dice queda abierta hasta que el cliente contesta")
+    dudas = EN.por_confirmar(E, cambiado(G, con_d5), cambiado(F, prov))
+    ok(dudas[0]["clase"] == "Cifra" and dudas[0]["escenas"] == [2] and len(dudas[0]["opciones"]) == 2 and "El guion usa: El tanque es de 8" in dudas[0]["supone"]
+       and [x["n"] for x in dudas] == list(range(1, len(dudas) + 1)), "por confirmar: la cifra en duda con sus dos opciones, la escena que toca y lo que el guion usa: %s" % dudas[:1])
+    caso("un supuesto que nombra una escena que no existe", "una que no existe", lambda G: G.update(supuestos=(G.get("supuestos") or []) + [{"texto": "Algo", "escenas": [99]}]))
     caso("un dato que no está en la ficha", "no está en la ficha", lambda G: G["escenas"][1]["datos"].append("d99"))
     caso("una fórmula de redes", "es de redes", pega(2, "Adentro", "Sígueme. Adentro"))
     caso("lo que el cliente no quiere", "pidió que no salga", pega(2, "Adentro", "Sin precios, adentro"))
@@ -140,6 +155,15 @@ def main():
         ok(rc == 0 and os.path.isfile(E.ruta("guion", "guion-v1.html")), "arma el guion v1: " + out)
         html = open(E.ruta("guion", "guion-v1.html"), encoding="utf-8").read()
         ok("manual.docx, párrafo 2" in html and "Cómo revisar este guion" in html and "D01" not in html and "https://" not in html and "contradicción" not in html, "el PDF cita los documentos por su nombre y no trae ids ni notas internas")
+        ok(0 < html.index("Por confirmar con usted</h2>") < html.index(">Guion</h2>") and "¿Mostramos la cocina de una familia o una genérica?" in html
+           and html.count('class="respuesta"') == 1 and "1 pregunta para usted" in html and 'class="por-confirmar"' not in html and "¿El tanque es de 6 o de 8" not in html,
+           "el PDF abre con las preguntas para el cliente y dónde responder; una cifra en duda que es solo contexto no se le pregunta")
+        Fp, Gp = E.ficha(), E.guion()
+        Fp["contradicciones"][0]["provisional"] = "d5"
+        Gp["escenas"][2]["datos"].append("d5")
+        hp = EN.paginas_guion(E, Gp, Fp, 1, "2026-12-17", [])
+        ok("¿El tanque es de 6 o de 8 metros cúbicos?" in hp and "manual.docx, párrafo 4" in hp and hp.count('class="caja"') == 2 and "Por confirmar · pregunta 1" in hp
+           and "El guion usa: El tanque es de 8 metros cúbicos." in hp and "Prioritaria" in hp and "contradicción" not in hp, "la cifra provisional sale con sus dos opciones, su documento y la nota en su escena")
         ok(correr(tmp, "guion", "biodigestor", "--video", "2", "--sin-pdf")[0] == 1, "el video 2 todavía no va en guion")
         env = lambda *x: correr(tmp, "enviado", "biodigestor", "--video", "1", *x)   # noqa: E731
         if not con_pdf:

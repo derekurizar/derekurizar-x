@@ -296,6 +296,22 @@ def bajar_enlaces(carpeta):
     return msgs
 
 
+RE_WEB = re.compile(r"web-([0-9a-f]{10})\.(?:html|pdf)$")
+
+
+def de_enlace(carpeta, d):
+    """Si el documento es una página bajada de un enlaces.md: lo que ese archivo dice de ella (o su dominio). Si no, None."""
+    m = RE_WEB.search(d["archivo"])
+    r = os.path.join(carpeta, DOCS, os.path.dirname(d["archivo"]), "enlaces.md")
+    if not m or not os.path.isfile(r):
+        return None
+    for linea in decodificar(open(r, "rb").read()).split("\n"):
+        for url in re.findall(r"https?://[^\s)>\]\"']+", linea):
+            if hashlib.sha256(url.encode()).hexdigest()[:10] == m.group(1):
+                return linea.split(url, 1)[1].lstrip(" \t—–-·:)").rstrip() or re.sub(r"^https?://(?:www\.)?([^/]+).*$", r"\1", url)
+    return None
+
+
 def armar_indice(carpeta, P):
     """→ (índice nuevo, cambios). No escribe."""
     previo = {d["id"]: d for d in leer_indice(carpeta)["documentos"]}
@@ -406,13 +422,37 @@ def faltan_insumos(carpeta, P):
     for V in P["videos"]:
         if not any(d["de"] in ("general", V["n"]) and d["estado"] in ("leido", "por nota") for d in vivos):
             f.append(f"el video {V['n']} ({V['slug']}) no tiene ningún documento legible (ni en general/ ni en el suyo)")
-    sol = os.path.join(carpeta, DOCS, "solicitud.md")
-    if os.path.isfile(sol):
-        m = re.search(r"^## Obligatorio\n(.*?)(?=^## |\Z)", open(sol, encoding="utf-8").read(), re.S | re.M)
-        f += [f"solicitud.md, obligatorio sin marcar: {x.strip()}" for x in re.findall(r"^- \[ \] (.+)$", m.group(1) if m else "", re.M)]
-    if not P["cliente"].get("aprueba"):
+    sol = solicitud(carpeta)
+    f += [f"solicitud.md, obligatorio sin marcar: {x['que']} (o [~] si se le pregunta en el guion)" for x in sol if x["obligatorio"] and x["marca"] == " "]
+    if not P["cliente"].get("aprueba") and not any(x["marca"] == "~" and "aprueba" in normal(x["que"]) for x in sol):
         f.append("falta quién aprueba: `definir <proyecto> cliente.aprueba=\"Nombre\"`")
     return f
+
+
+RE_SOLICITUD = re.compile(r"^- \[([ xX~])\] (.+?)(?: → (.+?))?(?: · Mientras tanto: (.+?))?\s*$", re.M)
+
+
+def solicitud(carpeta):
+    """Las líneas de solicitud.md: [ ] no ha llegado · [x] llegó · [~] se le pregunta al cliente en el guion.
+    Una línea [~] trae su pregunta: `- [~] Qué falta → La pregunta para el cliente · Mientras tanto: lo que se supone`."""
+    ruta = os.path.join(carpeta, DOCS, "solicitud.md")
+    if not os.path.isfile(ruta):
+        return []
+    out = []
+    for titulo, cuerpo in re.findall(r"^## (.+?)\n(.*?)(?=^## |\Z)", open(ruta, encoding="utf-8").read(), re.S | re.M):
+        for marca, que, pregunta, supone in RE_SOLICITUD.findall(cuerpo):
+            out.append({"marca": marca.lower(), "que": que.strip(), "pregunta": (pregunta or "").strip(), "supone": (supone or "").strip(),
+                        "obligatorio": normal(titulo) == "obligatorio"})
+    return out
+
+
+def pendientes_con_guion(carpeta, P, obligatorios=False):
+    """Lo que no llegó con la documentación y se le pregunta al cliente dentro del PDF del guion (las líneas [~]).
+    Con `obligatorios`, lo que impide APROBAR el guion: las [~] de «Obligatorio» y quién aprueba."""
+    pend = [x for x in solicitud(carpeta) if x["marca"] == "~" and (x["obligatorio"] or not obligatorios)]
+    if obligatorios and not P["cliente"].get("aprueba") and not any("aprueba" in normal(x["que"]) for x in pend):
+        pend.append({"marca": "~", "que": "quién aprueba (`definir <proyecto> cliente.aprueba=\"Nombre\"`)", "pregunta": "", "supone": "", "obligatorio": True})
+    return pend
 
 
 # ---------------------------------------------------------------- citas

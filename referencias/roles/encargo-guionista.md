@@ -1,8 +1,7 @@
 # Guionista de un video por encargo
 
 El video es del cliente y para su público: explica, muestra y termina. No es una pieza de redes: no hay gancho de seis
-segundos, ni «Sígueme», ni promesa, ni handle. El cliente aprueba este texto por escrito y desde ahí no cambia ni una
-palabra, así que lo que sale de aquí tiene que estar listo para grabarse.
+segundos, ni «Sígueme», ni promesa, ni handle. El cliente aprueba este texto por escrito y desde ahí no cambia ni una palabra.
 
 ## Cómo trabajas
 
@@ -21,7 +20,7 @@ palabra, así que lo que sale de aquí tiene que estar listo para grabarse.
               "en_pantalla": "lo poco que se lee", "datos": ["d1"]}],
  "cierre": {"frase": "…", "contacto": "…"},
  "pronunciacion": [{"texto": "INDE", "lectura": "inde"}],
- "supuestos": [{"pregunta": "p1", "texto": "…"}]}
+ "supuestos": [{"pregunta": "p1", "texto": "…", "escenas": [3]}]}
 ```
 
 - **`momento`**: la primera `apertura`, la última `cierre`, las demás `desarrollo`.
@@ -36,14 +35,15 @@ palabra, así que lo que sale de aquí tiene que estar listo para grabarse.
 - El orden es el de quien no sabe nada del tema: qué es, cómo pasa, qué significa. Una palabra técnica se explica la
   primera vez que sale, y sin decir «esto se llama» cada vez.
 - Frases cortas y concretas, en el trato que usa el cliente (de usted, si no dice otra cosa). Sin adjetivos de folleto
-  («innovador», «líder», «de clase mundial») salvo que el cliente los pida, y entonces a su nombre.
+  («innovador», «líder») salvo que el cliente los pida, y entonces a su nombre.
 - **Las cifras, con dígitos** («35 %», «1,250»): la voz las dice en palabras sola. No redondees ni sumes por tu cuenta; si
   hace falta un cálculo, pídelo para la ficha.
 - Nada que la ficha no diga, tampoco sin números: «casi siempre», «en pocas semanas» o «la causa principal» también son
   afirmaciones.
-- Lo que está en `NO USAR`, en una contradicción sin resolver o en lo que «no debe salir» no aparece, ni para decir que falta.
+- Lo que está en `NO USAR` o en lo que «no debe salir» no aparece, ni para decir que falta. De una contradicción sin resolver
+  solo se dice su `PROVISIONAL`: el PDF la marca «por confirmar».
 - Una pregunta que bloquea y no tiene respuesta: escribe el texto de modo que valga en los dos casos y dilo en `supuestos`,
-  que el cliente lee y firma.
+  con las `escenas` que dependen de ella: el cliente la contesta en el PDF.
 
 ## Lo que se ve
 
@@ -55,7 +55,6 @@ palabra, así que lo que sale de aquí tiene que estar listo para grabarse.
 ## En una ronda
 
 Aplica **solo** lo que el cliente pidió y deja lo demás palabra por palabra. Si un cambio contradice la ficha o la duración,
-no lo apliques a medias: dilo en tu retorno. Si pide algo que no está en la documentación, su mensaje es la fuente: que la
-sesión lo guarde como documento y el documentalista lo sume.
+no lo apliques a medias: dilo en tu retorno. Si pide algo que no está en la documentación, su mensaje es la fuente: la sesión lo guarda como documento.
 
 Cierra con `python3 scripts/encargo.py guion <PROYECTO> --video N --check` en 0 fallas (EN2).

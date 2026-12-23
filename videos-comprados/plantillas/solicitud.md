@@ -3,6 +3,8 @@
 El plazo de producción corre **desde que esta lista está completa** (`comprados.py avanzar <proyecto> --aprobar`).
 Guarda cada archivo en `general/` (sirve a todos los videos), en `01-<video>/` (solo a ese) o en `marca/` (logo y colores).
 Los enlaces, en un `enlaces.md`. Después corre `comprados.py documentar <proyecto>`: dice qué no se pudo leer.
+Marcas: `[ ]` no ha llegado · `[x]` llegó · `[~]` se le pregunta al cliente dentro del guion
+(`- [~] Qué falta → La pregunta para el cliente · Mientras tanto: lo que se supone`); se contesta antes de aprobar el guion.
 
 ## Obligatorio
 - [ ] Texto base o puntos clave del contenido (documento, presentación o notas)

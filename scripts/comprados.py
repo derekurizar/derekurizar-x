@@ -372,9 +372,9 @@ def elegir_video(P, n):
 def cmd_video(a, base):
     T = cargar_tarifas(base)
     carpeta, P = abrir(base, a.proyecto)
-    if P["fase"] not in ("descubrimiento", "propuesta"):
-        raise SystemExit(f"ERROR: la propuesta ya se aceptó (fase «{P['fase']}»): un video más es otra cotización")
     previo = next((v for v in P["videos"] if v["slug"] == a.slug), None)
+    if P["fase"] not in ("descubrimiento", "propuesta"):
+        return cambiar_formato(T, carpeta, P, previo, a)
     if a.quitar:
         if not previo or len(P["videos"]) == 1:
             raise SystemExit("ERROR: no hay un video «%s» que quitar (o es el único)" % a.slug)
@@ -397,6 +397,25 @@ def cmd_video(a, base):
     print("OK " + msg)
     if P.get("cotizacion"):
         print("AVISO: la cotización ya no coincide: vuelve a correr `cotizar`")
+    return 0
+
+
+def cambiar_formato(T, carpeta, P, V, a):
+    """Con la propuesta aceptada solo cambia CUÁL formato (no cuántos: el precio es el mismo), y antes del storyboard."""
+    formatos = list(dict.fromkeys(f.strip() for f in (a.formato or "").split(",") if f.strip()))
+    if not V or a.quitar or a.duracion or a.titulo or a.tema or a.voz or not formatos:
+        raise SystemExit(f"ERROR: la propuesta ya se aceptó (fase «{P['fase']}»): un video más u otra duración es otra cotización; "
+                         "lo único que cambia aquí es cuál formato (`video <proyecto> <slug> --formato F`)")
+    malos = [f for f in formatos if f not in T["formatos_validos"]]
+    if malos or len(formatos) != len(V["formatos"]):
+        raise SystemExit(f"ERROR: se cotizaron {len(V['formatos'])} formato(s) ({', '.join(V['formatos'])}): cambia cuál, no cuántos "
+                         f"(válidos: {', '.join(T['formatos_validos'])}); uno más es un extra y otra cotización")
+    if V["fase"] not in ("pendiente", "guion"):
+        raise SystemExit(f"ERROR: el video {V['n']} ya va en «{V['fase']}»: el formato se define antes del storyboard")
+    antes, V["formatos"] = V["formatos"], formatos
+    anotar(P, hoy(a.fecha).isoformat(), "video", f"video {V['n']}: formato {', '.join(antes)} → {', '.join(formatos)} (mismo precio)")
+    guardar(carpeta, P)
+    print(f"OK corregido: {texto_video(V)}")
     return 0
 
 
@@ -1477,6 +1496,10 @@ def cmd_avanzar(a, base):
             faltan = ED.faltan_insumos(carpeta, P)
             if faltan:
                 raise Negado("la documentación no está completa:\n  - " + "\n  - ".join(faltan))
+        if acciones[0] == "aprobar" and P["fase"] == "produccion" and elegir_video(P, a.video)["fase"] == "guion":
+            faltan = sin_respuesta_del_guion(carpeta, P, elegir_video(P, a.video))
+            if faltan:
+                raise Negado("el guion se aprueba con sus preguntas contestadas:\n  - " + "\n  - ".join(faltan))
         msg = avanzar(T, P, acciones[0], hoy(a.fecha).isoformat(), a.nota, a.pago or a.volver, a.extra_cobrada, a.video)
     except Negado as e:
         print(f"NEGADO: {e}", file=sys.stderr)
@@ -1484,6 +1507,17 @@ def cmd_avanzar(a, base):
     guardar(carpeta, P)
     print(f"OK {P['id']}: {msg}")
     return 0
+
+
+def sin_respuesta_del_guion(carpeta, P, V):
+    """Lo que se le preguntó al cliente dentro del guion y sigue sin anotarse: no se aprueba un texto con una duda abierta."""
+    import encargo as EN
+    import encargo_docs as ED
+    f = [f"solicitud.md: «{x['que']}» sigue en [~]: márcalo [x] cuando el cliente conteste" for x in ED.pendientes_con_guion(carpeta, P, obligatorios=True)]
+    fj, gj = (os.path.join(carpeta, carpeta_video(P, V), x) for x in ("ficha.json", "guion.json"))
+    if os.path.isfile(fj) and os.path.isfile(gj):
+        f += EN.provisionales_abiertas(leer_json(gj), leer_json(fj))
+    return f
 
 
 # ---------------------------------------------------------------- estado

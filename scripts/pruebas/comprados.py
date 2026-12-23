@@ -191,6 +191,9 @@ def main():
         ok(av("--pago", "anticipo") == 1, "niega anotar dos veces el mismo pago")
         ok(av("--ronda") == 1, "niega rondas en insumos")
         ok(correr(tmp, "video", "demo", "otro", "--duracion", "60", "--formato", "9:16")[0] != 0, "un video más, tras aceptar, es otra cotización")
+        ok(correr(tmp, "video", "demo", "corto", "--formato", "4:5")[0] == 0 and proy()["videos"][1]["formatos"] == ["4:5"] and proy()["videos"][1]["fase"] == "pendiente"
+           and correr(tmp, "video", "demo", "corto", "--formato", "4:5,1:1")[0] != 0 and correr(tmp, "video", "demo", "corto", "--formato", "9:16", "--duracion", "120")[0] != 0
+           and correr(tmp, "video", "demo", "corto", "--formato", "9:16")[0] == 0, "tras aceptar cambia cuál formato (mismo precio), no cuántos ni la duración")
 
         # --- la documentación
         ok(av("--aprobar") == 1, "niega cerrar los insumos sin documentar")
@@ -218,7 +221,14 @@ def main():
         ok(rc == 1 and "sin marcar" in out, "niega cerrar los insumos con la solicitud sin marcar")
         sol = os.path.join(docs, "solicitud.md")
         t = open(sol, encoding="utf-8").read()
-        open(sol, "w", encoding="utf-8").write(t.replace("- [ ]", "- [x]"))
+        pregunta = "- [~] Uso final confirmado y formato(s) (16:9 / 9:16 / 4:5 / 1:1) → ¿Dónde se va a usar? · Mientras tanto: en 16:9"
+        open(sol, "w", encoding="utf-8").write(t.replace("- [ ] Uso final confirmado y formato(s) (16:9 / 9:16 / 4:5 / 1:1)", pregunta).replace("- [ ]", "- [x]"))
+        pend = ED.pendientes_con_guion(car, proy())
+        ok(not [x for x in ED.faltan_insumos(car, proy()) if "sin marcar" in x] and len(pend) == 1 and pend[0]["pregunta"] == "¿Dónde se va a usar?" and pend[0]["supone"] == "en 16:9",
+           "lo que queda en [~] no impide cerrar los insumos y trae su pregunta para el guion: %s" % pend)
+        sin_quien = dict(proy(), cliente=dict(proy()["cliente"], aprueba=""))
+        ok(any("falta quién aprueba" in x for x in ED.faltan_insumos(car, sin_quien)) and any("quién aprueba" in x["que"] for x in ED.pendientes_con_guion(car, sin_quien, obligatorios=True)),
+           "quién aprueba se exige al cerrar los insumos, salvo que su línea vaya en [~], y siempre antes de aprobar el guion")
         os.makedirs(os.path.join(car, "videos", "01-principal"), exist_ok=True)
         json.dump({"datos": [{"id": "d1", "doc": ids["resumen.docx"]}]}, open(os.path.join(car, "videos", "01-principal", "ficha.json"), "w"))
         json.dump({"escenas": [{"n": 1, "datos": []}, {"n": 2, "datos": ["d1"]}]}, open(os.path.join(car, "videos", "01-principal", "guion.json"), "w"))
@@ -241,6 +251,15 @@ def main():
         ok(correr(tmp, "avanzar", "demo", *v1, "--ronda", "--extra-cobrada", "--fecha", "2026-12-17")[0] == 0 and av(*v1, "--aprobar") == 1 and enviar(1, "guion", "2026-12-17"),
            "con cambios pedidos y sin versión nueva no se aprueba")
         ok(av("--pausa") == 0 and av(*v1, "--aprobar") == 1 and av("--reanudar") == 0, "en pausa no se aprueba")
+        rc, out = correr(tmp, "avanzar", "demo", *v1, "--aprobar", "--fecha", "2026-12-17")
+        ok(rc == 1 and "sigue en [~]" in out, "el guion no se aprueba con una pregunta del proyecto sin contestar: " + out)
+        open(sol, "w", encoding="utf-8").write(open(sol, encoding="utf-8").read().replace("- [~]", "- [x]"))
+        fj = os.path.join(car, "videos", "01-principal", "ficha.json")
+        F0 = json.load(open(fj))
+        json.dump(dict(F0, contradicciones=[{"sobre": "megavatios", "datos": ["d1", "d2"], "pregunta": "¿120 o 125?", "provisional": "d1"}]), open(fj, "w"))
+        rc, out = correr(tmp, "avanzar", "demo", *v1, "--aprobar", "--fecha", "2026-12-17")
+        ok(rc == 1 and "cifra provisional" in out, "ni con una cifra provisional sin confirmar: " + out)
+        json.dump(F0, open(fj, "w"))
         ok(av(*v1, "--aprobar") == 0, "guion aprobado")
         P = proy()
         ok(P["videos"][0]["aprobado"]["guion"]["v"] == 2 and P["videos"][1]["fase"] == "guion", "lo aprobado guarda su versión y empieza el guion del video 2")

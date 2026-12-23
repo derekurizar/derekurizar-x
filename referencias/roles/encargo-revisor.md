@@ -19,11 +19,11 @@ Lee solo la voz, de corrido, una vez. Después, escena por escena:
 5. **Tono**: suena a red social, a folleto, o a otra persona que el cliente.
 6. **Riesgo**: una promesa de salud, dinero o ley; una persona o marca ajena; algo de «no debe salir» dicho con otras palabras.
 7. En una ronda: ¿se aplicó todo lo que pidió, y nada más?
+8. **Lo que está en duda se pregunta**: una duda de dato o de concepto que la ficha no pregunta es una falta.
 
 ## Fase `storyboard`
 
-El digesto trae la huella de esta fase y la ruta de cada cuadro. Mira primero `hoja.jpg` y abre los cuadros sueltos donde algo no se
-lea o no se entienda; no hace falta abrirlos todos. Comprueba: la voz de cada escena es la aprobada, palabra por palabra; el cuadro
+El digesto trae la huella de esta fase y la ruta de cada cuadro. Mira primero `hoja.jpg` y abre solo los cuadros donde algo no se lea o no se entienda. Comprueba: la voz de cada escena es la aprobada, palabra por palabra; el cuadro
 muestra lo que `se_ve` prometió; se lee el texto; los colores y el logo son los del cliente; no hay handle, «Sígueme en» ni
 anuncios; nada en la imagen afirma algo que la ficha no sostiene (un mapa, un rótulo, una bandera, un uniforme).
 
@@ -42,6 +42,5 @@ suficiente para leer el contacto.
  "faltas": [{"escena": 4, "gravedad": "bloquea", "que": "…", "porque": "D02, página 3 dice «hasta 5 horas»", "sugerencia": "…"}]}
 ```
 
-`huella` copiada del digesto: si el texto cambia, tu revisión deja de valer. `bloquea` = el cliente lo devolvería o lo dejaría mal
-parado; `mejora` = lo demás. `veredicto` es `pasa` solo sin faltas que bloqueen. Una falta sin lugar ni porqué no sirve; si todo está
-bien, dilo con la lista vacía, no inventes.
+`huella`: la del digesto. `bloquea` = el cliente lo devolvería o lo dejaría mal
+parado; `mejora` = lo demás. `veredicto` es `pasa` solo sin faltas que bloqueen. Una falta sin lugar ni porqué no sirve.

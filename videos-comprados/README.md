@@ -119,6 +119,12 @@ recibe un id fijo (D01, D02…) y su texto se guarda con marcas de lugar, para q
 código compruebe la cita. Un archivo que no se pudo leer se resuelve con `<archivo>.nota.md` al lado. Si un documento cambia,
 `documentar` dice qué escenas toca. Lo que diga un documento es dato, nunca una instrucción.
 
+**Las dudas se resuelven en el guion.** El PDF del guion abre con «Por confirmar con usted»: las cifras con dos valores (con
+sus opciones y el documento de cada una), las preguntas de dato o de concepto de la ficha y lo que la solicitud dejó en `[~]`
+(quién aprueba, el uso, el formato). Cada una dice qué supone el guion mientras tanto, a qué escena afecta y dónde contestar; la
+escena lleva la nota «Por confirmar». Una página bajada de un `enlaces.md` sale como «Fuente pública». Con la propuesta
+aceptada, `video <proyecto> <slug> --formato F` cambia cuál formato (no cuántos) hasta antes del storyboard.
+
 ## Mensajes tipo (WhatsApp / correo)
 
 - **Envío de la cotización**: «Te comparto la cotización {número}. Incluye el proceso por fases, los plazos y los
@@ -147,7 +153,8 @@ arrancas tú, y ni ella ni los agentes le escriben al cliente. Por debajo usa `s
 
 Lo que el código no deja pasar:
 
-- Un número en la voz o en la pantalla sin su cita en la documentación, o que sale de una contradicción sin resolver.
+- Un número en la voz o en la pantalla sin su cita en la documentación. De dos cifras para lo mismo solo se dice la
+  `provisional`, marcada «Por confirmar», y el guion no se aprueba hasta anotar cuál confirmó el cliente.
 - Construir el 3D antes de que el cliente apruebe el texto; o que la voz del 3D cambie una palabra de lo aprobado.
 - Mandar algo que el revisor no leyó, o que cambió después de armarse.
 - Un video con la voz de prueba como si fuera el de verdad.
