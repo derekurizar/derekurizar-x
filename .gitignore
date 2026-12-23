@@ -89,8 +89,10 @@ sesiones/_fixture_reconstruccion/hoja.png
 sesiones/_fixture_reconstruccion/hf/
 congreso/*/*.mp4
 express-historia/*/*.mp4
-# videos-comprados/: tus datos de emisor (NIT, teléfono) y los MP4 de los clientes quedan fuera de git
+# videos-comprados/: tus datos de emisor (NIT, teléfono) y TODO lo de los clientes (documentos, contactos, precios, guiones,
+# videos) quedan fuera de git: el repo es público y los términos prometen confidencialidad (2026-12-23). Sin git no hay
+# respaldo en GitHub: esa carpeta necesita el suyo
 videos-comprados/emisor.json
 videos-comprados/propuesta-de-servicios/
-videos-comprados/proyectos/*/05-video/*.mp4
-videos-comprados/proyectos/*/06-entrega/*.mp4
+videos-comprados/proyectos/*
+!videos-comprados/proyectos/.gitkeep
