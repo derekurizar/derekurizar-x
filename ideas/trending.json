@@ -17167,6 +17167,1593 @@
      "repesca": false
     }
    ]
+  },
+  {
+   "id": "2026-12-23-0131",
+   "tipo": "completa",
+   "dir": "sesiones/_trending/2026-12-23-013144",
+   "fecha": "2026-12-23",
+   "hora": "01:31",
+   "fuentes_leidas": {
+    "google_trends": 10,
+    "titulares": 185,
+    "feeds_caidos": [
+     "google-noticias"
+    ],
+    "x": 50,
+    "tiktok": 50,
+    "seguidores": 12
+   },
+   "tendencias": [
+    {
+     "id": "marbex-parqueo-antigua",
+     "titulo": "Antigua: el parqueo con Marbex que llevó al MP a la municipalidad",
+     "frente": "poder",
+     "que_pasa": "El MP allanó la Municipalidad de Antigua Guatemala y pidió antejuicio contra el alcalde para establecer si se cobró parqueo pese a fallos de la CC.",
+     "cuando": "2026-12-22",
+     "angulo": "¿Se podía seguir cobrando el parqueo en Antigua si la CC había suspendido el reglamento, y qué le puede pasar ahora al alcalde?",
+     "gancho": "En Antigua Guatemala, parquear terminó en un allanamiento a la municipalidad.",
+     "formato": {
+      "flujo": "express_historia",
+      "tema": "el caso Marbex: el cobro de parqueo en Antigua Guatemala y el allanamiento del MP",
+      "razon": "hecho de menos de 48 h que se cuenta con fallos, documentos y decisiones",
+      "tipo": "justicia"
+     },
+     "comando": "/noticia-express-historia el caso Marbex: el cobro de parqueo en Antigua Guatemala y el allanamiento del MP",
+     "viral": 91,
+     "partes": {
+      "tendencia": 5,
+      "verificable": 5,
+      "ventana": 5,
+      "compartible": 4,
+      "sujeto": 5,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "Toca a quien parquea en Antigua, destino muy visitado en fin de año",
+      "sujeto": "Antigua Guatemala es un lugar que todos conocen y ya es tendencia",
+      "encaje": "Hay secuencia de fallos, allanamiento y antejuicio"
+     },
+     "donde": [
+      "Google Trends «municipalidad de antigua guatemala» (200+)",
+      "X «MARBEX» (tendencia en Guatemala)",
+      "6 grupos de medios en 48 h"
+     ],
+     "clase": "tendencia",
+     "avisos": [
+      "⚠ sensible: Caso sin sentencia: presunciones. El cobro es lo que el MP investiga, no un hecho probado. Hay otro antejuicio de septiembre contra el mismo",
+      "señal quitada: x11 «El Ministerio Público» no casa con el candidato",
+      "señal quitada: x15 «Juan Manuel Asturias Sueiras» no casa con el candidato"
+     ],
+     "senales": [
+      "h1",
+      "g8",
+      "x4",
+      "x18",
+      "t13"
+     ],
+     "vida_h": 72,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-24T01:30",
+      "limite": "2026-12-26T01:30",
+      "minutos": 34,
+      "p75": 47,
+      "n": 4,
+      "origen": "los últimos 4 medidos"
+     },
+     "cobertura": {
+      "n": 20,
+      "grupos": [
+       "canal-antigua",
+       "emisoras-unidas",
+       "infobae",
+       "la-hora",
+       "prensa-libre",
+       "soy502"
+      ],
+      "dominios": [
+       "canalantigua.tv",
+       "crnnoticias.com",
+       "emisorasunidas.com",
+       "infobae.com",
+       "lahora.gt",
+       "prensalibre.com",
+       "republica.com",
+       "soy502.com",
+       "t.co",
+       "tvaztecaguate.com"
+      ]
+     },
+     "respaldos": [
+      {
+       "medio": "Emisoras Unidas",
+       "grupo": "emisoras-unidas",
+       "clase": "medio",
+       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPclNYel9VSkpUSlBrcUtCUFhWRGFCNVNNdlZZYlQ1Q3NSZjhJOXZPMGRCVUt2dkl3dl9uS0l2N3RxS1BRbFU2SG14ZWpVUng2a1BTbDljdXlPSVIxWjNOT1hBX05ZbnNCS29lb1J2QXhwelhPWDhrang3cHkxQkxuc3YydUhjREk1eFhOVWR4U1VhZVpZWlItYw?oc=5",
+       "fecha": "2026-12-22T09:37",
+       "titular": "Realizan allanamientos en la municipalidad de Antigua Guatemala"
+      },
+      {
+       "medio": "Soy502",
+       "grupo": "soy502",
+       "clase": "medio",
+       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQbF9LRmloV1VsTDR0YUlTLW42N0tzMzRkU01SOFhaME5GZWZzeXdWR0dJZ0Vqb252R1VDZWFqX0JodTRidjRYSGVJV1k0cW9vSWVRek4zbEFveTBpV0R0UjQwWE9UdDdfRVJJTEFNaTZGOGJINWtNUmlhTnQ3LTNyMVhwVGdYWUZfazhyRjRpNEFrc2U3SHVn?oc=5",
+       "fecha": "2026-12-22T10:04",
+       "titular": "MP allana la Municipalidad de Antigua Guatemala por caso Marbex"
+      }
+     ],
+     "fuerza": 91,
+     "fuerza_txt": "n.º 4 en X · n.º 18 en X",
+     "tiktok": {
+      "n": 9,
+      "likes_max": 1027,
+      "horas_min": 5,
+      "buscado": "marbex guatemala"
+     },
+     "fuentes": [
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/guatemala/justicia/mp-investiga-si-la-municipalidad-de-antigua-guatemala-ha-incumplido-fallos-de-la-cc-por-cobro-de-parqueo-mediante-marbex/",
+       "fecha": "2026-12-22",
+       "cita": "MP investiga si la Municipalidad de Antigua Guatemala ha incumplido fallos de la CC por cobro de parqueo mediante MarbEx",
+       "comprobada": true
+      },
+      {
+       "medio": "La Hora",
+       "url": "https://lahora.gt/nacionales/ypena/2026/12/22/caso-marbex-mp-solicita-retiro-de-antejuicio-contra-alcalde-de-antigua-guatemala-now/",
+       "fecha": "2026-12-22",
+       "cita": "Caso Marbex: MP solicita antejuicio contra alcalde de Antigua Guatemala",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [
+      {
+       "slug": "el-caso-la-linea",
+       "flujo": "youtube",
+       "vistas": 49050,
+       "por_dia": 1533
+      },
+      {
+       "slug": "el-caso-rosenberg",
+       "flujo": "youtube",
+       "vistas": 87,
+       "por_dia": 4
+      }
+     ],
+     "sigue": null,
+     "estado": "producida",
+     "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+     "nota": null,
+     "fecha": "2026-12-23",
+     "puesto": 1,
+     "entregada": "2026-12-23T11:51"
+    },
+    {
+     "id": "choc-toz-primer-policia-condenado",
+     "titulo": "Caso Choc Toz: el primer policía condenado por el arma sembrada",
+     "frente": "poder",
+     "que_pasa": "Un agente de la PNC aceptó cargos y fue condenado por la detención irregular de los hermanos Choc Toz, y el juzgado levantó la reserva del caso.",
+     "cuando": "2026-12-22",
+     "angulo": "¿Cómo terminaron dos repartidores acusados de un asesinato, qué admitió el policía y qué falta por juzgar?",
+     "gancho": "En Guatemala, dos repartidores fueron detenidos por un crimen, y un policía ya admitió su parte en lo que pasó.",
+     "formato": {
+      "flujo": "express_historia",
+      "tema": "caso hermanos Choc Toz: condena al primer agente por la detención irregular",
+      "razon": "hecho de menos de 48 h con personas, expediente y decisión judicial",
+      "tipo": "justicia"
+     },
+     "comando": "/noticia-express-historia caso hermanos Choc Toz: condena al primer agente por la detención irregular",
+     "viral": 88,
+     "partes": {
+      "tendencia": 5,
+      "verificable": 5,
+      "ventana": 5,
+      "compartible": 4,
+      "sujeto": 4,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "El miedo a que te siembren una prueba lo reenvía la gente",
+      "sujeto": "Caso conocido y en tendencia",
+      "encaje": "Arco claro: detención, libertad, condena"
+     },
+     "donde": [
+      "X «Choc Toz» (tendencia en Guatemala)",
+      "4 grupos de medios en 48 h"
+     ],
+     "clase": "tendencia",
+     "avisos": [
+      "⚠ sensible: Hay víctimas de homicidio y otros procesados sin sentencia. La pena reportada difiere en el detalle entre medios: verificar."
+     ],
+     "senales": [
+      "h7",
+      "h17",
+      "x13"
+     ],
+     "vida_h": 72,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-24T01:30",
+      "limite": "2026-12-26T01:30",
+      "minutos": 34,
+      "p75": 47,
+      "n": 4,
+      "origen": "los últimos 4 medidos"
+     },
+     "cobertura": {
+      "n": 7,
+      "grupos": [
+       "emisoras-unidas",
+       "la-hora",
+       "prensa-libre",
+       "publinews"
+      ],
+      "dominios": [
+       "crnnoticias.com",
+       "emisorasunidas.com",
+       "lahora.gt",
+       "prensalibre.com",
+       "publinews.gt"
+      ]
+     },
+     "respaldos": [
+      {
+       "medio": "prensalibre.com",
+       "grupo": "prensa-libre",
+       "clase": "medio",
+       "url": "https://www.prensalibre.com/guatemala/justicia/expolicia-se-declara-culpable-en-el-caso-de-los-hermanos-choc-toz-a-quienes-les-colocaron-un-arma-tras-el-asesinato-de-foppa/",
+       "fecha": "2026-12-22T16:50",
+       "titular": "Policía se declara culpable en el caso de los hermanos Choc Toz, a quienes les colocaron un arma tras el asesinato de Foppa"
+      },
+      {
+       "medio": "Emisoras Unidas",
+       "grupo": "emisoras-unidas",
+       "clase": "medio",
+       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUjlsdnQ3Q3RnY0xtUHQwRTQxdWs0YVlYMG5xOXc1Z3NzUC1uX05BVnhsQVRzbUs2SC1vc0VDT2hDOWpHVzVRNkFNcVlhbWNJcU9JTlBGNXduR0RpOEUzSTRuaENCNnJpQkJJVlJMY0JDLU5nVmJKc21xSzlXbEkyWVRNRGFKdW5CNXRMc0VrV1JJbTRFV1NveTlaYXhsSTVzaHBYSVpCUVVleGRhZlQ1SWZZQ3hIV3NmV1E1VA?oc=5",
+       "fecha": "2026-12-22T21:37",
+       "titular": "Agente de PNC acepta cargos por detención irregular de hermanos Choc Toz"
+      }
+     ],
+     "fuerza": 64,
+     "fuerza_txt": "n.º 13 en X",
+     "tiktok": {
+      "n": 0,
+      "likes_max": 0,
+      "horas_min": 0,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "La Hora",
+       "url": "https://lahora.gt/nacionales/sosegueda/2026/12/22/caso-hermanos-choc-toz-condenan-a-agente-de-la-pnc-y-levantan-reserva-del-proceso-now/",
+       "fecha": "2026-12-22",
+       "cita": "Caso hermanos Choc Toz: condenan a agente de la PNC y levantan reserva del proceso",
+       "comprobada": true
+      },
+      {
+       "medio": "Publinews",
+       "url": "https://www.publinews.gt/noticias/2026/12/22/condenan-a-primer-agente-policial-por-sembrar-pruebas-contra-los-hermanos-choc-toz/",
+       "fecha": "2026-12-22",
+       "cita": "Condenan a primer agente policial por sembrar pruebas contra los hermanos Choc Toz",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [
+      {
+       "slug": "el-caso-la-linea",
+       "flujo": "youtube",
+       "vistas": 49050,
+       "por_dia": 1533
+      },
+      {
+       "slug": "el-caso-rosenberg",
+       "flujo": "youtube",
+       "vistas": 87,
+       "por_dia": 4
+      }
+     ],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-23",
+     "puesto": 2
+    },
+    {
+     "id": "quemaduras-fin-de-ano-liquidos-calientes",
+     "titulo": "Nochebuena: la quemadura infantil que no viene de la pólvora",
+     "frente": "calle",
+     "que_pasa": "Los hospitales San Juan de Dios y Roosevelt, en alerta amarilla por las fiestas, piden prevenir quemaduras de menores por pólvora y por líquidos calientes.",
+     "cuando": "2026-12-22",
+     "angulo": "Además del cohete, ¿qué es lo que más quema a un niño en casa en estas fiestas y cómo se evita en la cocina?",
+     "gancho": "En Guatemala, el peligro de Nochebuena para un niño no está solo en la calle: está en la cocina.",
+     "formato": {
+      "flujo": "video3d",
+      "tema": "quemaduras de niños en Nochebuena: la olla de ponche y la pólvora, cómo pasa y cómo evitarlo",
+      "razon": "el mecanismo (una olla que se vuelca, la piel de un niño, la distancia segura) se entiende viéndolo",
+      "idea_visual": "cocina en 3D la noche del 24: olla de ponche al borde de la estufa, niño de la biblioteca de personajes a la altura del mango, zona de riesgo marcada; después el patio con pirotecnia y la distancia segura",
+      "criterio": "mecanismo"
+     },
+     "comando": "/video-3d quemaduras de niños en Nochebuena: la olla de ponche y la pólvora, cómo pasa y cómo evitarlo",
+     "viral": 82,
+     "partes": {
+      "tendencia": 4,
+      "verificable": 5,
+      "ventana": 5,
+      "compartible": 5,
+      "sujeto": 3,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "riesgo en casi cualquier casa con niños la noche del 24; se reenvía a la familia",
+      "sujeto": "niños en casa y dos hospitales que todos conocen, sin un protagonista con nombre",
+      "encaje": "cocina y patio se ven moverse; hay que construir la escena"
+     },
+     "donde": [
+      "X «hospital roosevelt» (tendencia en Guatemala)",
+      "2 grupos de medios (2 dominios)"
+     ],
+     "clase": "tendencia",
+     "avisos": [
+      "⚠ sensible: Hay menores: sin imágenes de lesiones. Las cifras de Infobae (líquidos calientes) hay que verificarlas. Hay propuestas previas sobre pólvora"
+     ],
+     "senales": [
+      "h28",
+      "x38",
+      "x48"
+     ],
+     "vida_h": 60,
+     "pico": "2026-12-24T23:00",
+     "reloj": {
+      "mejor_antes": "2026-12-23T21:30",
+      "limite": "2026-12-25T13:30",
+      "minutos": 141,
+      "p75": 186,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     },
+     "cobertura": {
+      "n": 4,
+      "grupos": [
+       "la-hora",
+       "publinews"
+      ],
+      "dominios": [
+       "lahora.gt",
+       "publinews.gt"
+      ]
+     },
+     "respaldos": [],
+     "fuerza": 10,
+     "fuerza_txt": "n.º 38 en X · n.º 48 en X, 9,620 publicaciones",
+     "tiktok": {
+      "n": 0,
+      "likes_max": 0,
+      "horas_min": 0,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "La Hora",
+       "url": "https://lahora.gt/nacionales/ralvarado/2026/12/22/hospitales-san-juan-de-dios-y-roosevelt-activan-alerta-amarilla-institucional-por-fiestas-de-fin-de-ano-now/",
+       "fecha": "2026-12-22",
+       "cita": "Hospitales San Juan de Dios y Roosevelt activan alerta amarilla institucional por fiestas de fin de año",
+       "comprobada": true
+      },
+      {
+       "medio": "Infobae",
+       "url": "https://www.infobae.com/guatemala/2026/12/23/hospitales-nacionales-de-guatemala-piden-prevenir-quemaduras-y-accidentes-viales-durante-navidad-y-ano-nuevo/",
+       "fecha": "2026-12-22",
+       "cita": "Hospitales nacionales de Guatemala piden prevenir quemaduras y accidentes viales durante Navidad y Año Nuevo",
+       "comprobada": true
+      },
+      {
+       "medio": "La Hora",
+       "url": "https://lahora.gt/nacionales/ralvarado/2026/12/22/hospital-san-juan-de-dios-llama-a-prevenir-quemaduras-en-menores-durante-fiestas-de-fin-de-ano-now/",
+       "fecha": "2026-12-22",
+       "cita": "Hospital San Juan de Dios llama a prevenir quemaduras en menores durante fiestas de fin de año",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-23",
+     "puesto": 3
+    },
+    {
+     "id": "gloria-porras-acuerdo-cidh",
+     "titulo": "Gloria Porras: por qué el Estado le pagará sueldos de un cargo que no asumió",
+     "frente": "poder",
+     "que_pasa": "El Estado de Guatemala aceptó en un acuerdo de solución amistosa ante la CIDH pagarle a Gloria Porras los ingresos que dejó de percibir y ofrecer disculpas públicas.",
+     "cuando": "2026-12-22",
+     "angulo": "¿Qué pasó en 2021 para que hoy el Estado tenga que pagarle y pedirle perdón, y qué incluye el acuerdo?",
+     "gancho": "En Guatemala, el Estado le pagará a una magistrada por un cargo que no la dejaron asumir.",
+     "formato": {
+      "flujo": "express_historia",
+      "tema": "el acuerdo ante la CIDH por el que el Estado pagará y pedirá disculpas a Gloria Porras",
+      "razon": "persona, documento y decisión; hecho de menos de 48 h",
+      "tipo": "justicia"
+     },
+     "comando": "/noticia-express-historia el acuerdo ante la CIDH por el que el Estado pagará y pedirá disculpas a Gloria Porras",
+     "viral": 80,
+     "partes": {
+      "tendencia": 4,
+      "verificable": 5,
+      "ventana": 5,
+      "compartible": 3,
+      "sujeto": 5,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "Divide opiniones y se comenta; no afecta el día a día",
+      "sujeto": "Persona muy conocida, 2000+ búsquedas en Google",
+      "encaje": "Arco claro: elección, exilio, acuerdo"
+     },
+     "donde": [
+      "Google Trends «gloria porras» (2000+)",
+      "2 grupos de medios (2 dominios)"
+     ],
+     "clase": "tendencia",
+     "avisos": [],
+     "senales": [
+      "g6"
+     ],
+     "vida_h": 72,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-24T01:30",
+      "limite": "2026-12-26T01:30",
+      "minutos": 34,
+      "p75": 47,
+      "n": 4,
+      "origen": "los últimos 4 medidos"
+     },
+     "cobertura": {
+      "n": 2,
+      "grupos": [
+       "la-hora",
+       "prensa-libre"
+      ],
+      "dominios": [
+       "lahora.gt",
+       "prensalibre.com"
+      ]
+     },
+     "respaldos": [],
+     "fuerza": 66,
+     "fuerza_txt": "2000+ búsquedas en Google",
+     "tiktok": {
+      "n": 0,
+      "likes_max": 0,
+      "horas_min": 0,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/guatemala/justicia/guatemala-pagara-a-gloria-porras-los-sueldos-que-dejo-de-recibir-tras-no-asumir-como-magistrada-de-la-cc-breaking/",
+       "fecha": "2026-12-22",
+       "cita": "Guatemala pagará a Gloria Porras los sueldos que dejó de recibir tras no asumir como magistrada de la CC",
+       "comprobada": true
+      },
+      {
+       "medio": "La Hora",
+       "url": "https://lahora.gt/nacionales/dleon/2026/12/22/estado-de-guatemala-debera-ofrecer-disculpas-publicas-y-pagar-salarios-caidos-de-exmagistrada-gloria-porras/",
+       "fecha": "2026-12-22",
+       "cita": "Estado de Guatemala deberá ofrecer disculpas públicas y pagar salarios caídos de exmagistrada Gloria Porras",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-23",
+     "puesto": 4
+    },
+    {
+     "id": "cantel-seis-reos-muertos",
+     "titulo": "Cantel: seis reos muertos y la pregunta de quién manda en las cárceles",
+     "frente": "poder",
+     "que_pasa": "Seis privados de libertad murieron el domingo 20 en la Granja Modelo de Rehabilitación Cantel, en Quetzaltenango.",
+     "cuando": "2026-12-20",
+     "angulo": "¿Cómo hay disparos dentro de una cárcel y quién controla el penal por dentro?",
+     "gancho": "En Guatemala, seis reos murieron a tiros donde se supone que no entra un arma.",
+     "formato": {
+      "flujo": "explica",
+      "tema": "la cárcel de Cantel: cómo entran armas y quién controla un penal por dentro",
+      "razon": "el mecanismo del control de los penales es lo que la noticia da por sabido"
+     },
+     "comando": "/explica la cárcel de Cantel: cómo entran armas y quién controla un penal por dentro",
+     "viral": 79,
+     "partes": {
+      "tendencia": 5,
+      "verificable": 5,
+      "ventana": 5,
+      "compartible": 3,
+      "sujeto": 4,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "Interesa por seguridad, sin riesgo directo para la mayoría",
+      "sujeto": "Penal concreto y un exintegrante de Los Zetas según la prensa",
+      "encaje": "Hay que construir la imagen del penal"
+     },
+     "donde": [
+      "X «cantel» (tendencia en Guatemala)",
+      "6 grupos de medios en 48 h"
+     ],
+     "clase": "tendencia",
+     "avisos": [
+      "⚠ sensible: La propuesta del 2026-12-20 vuelve por lo nuevo: se sabe quiénes eran los seis. Las fuentes discrepan entre motín y ataque armado.",
+      "señal quitada: t6 no casa con el candidato"
+     ],
+     "senales": [
+      "h5",
+      "h11",
+      "x29"
+     ],
+     "vida_h": 36,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-23T13:30",
+      "limite": "2026-12-24T13:30",
+      "minutos": 35,
+      "p75": null,
+      "n": 0,
+      "origen": "estimado"
+     },
+     "cobertura": {
+      "n": 9,
+      "grupos": [
+       "agn.gt",
+       "dw",
+       "emisoras-unidas",
+       "la-hora",
+       "prensa-libre",
+       "publinews"
+      ],
+      "dominios": [
+       "agn.gt",
+       "dw.com",
+       "emisorasunidas.com",
+       "lahora.gt",
+       "prensalibre.com",
+       "publinews.gt",
+       "republica.com"
+      ]
+     },
+     "respaldos": [
+      {
+       "medio": "Agencia Guatemalteca de Noticias | AGN",
+       "grupo": "agn.gt",
+       "clase": "oficial",
+       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1kdVdTOUNUbkVHLWtoYWRLcFRzZkV1d09XNjlkS1JtdWNMX2FxdWFEbjRtc3BWSmQydEhaa0Y2bVpCdXZueVk3Slg2aUFPeFM0UmtWSS1uUERFUENVSmZ0LTdOSXVPUVlnMmh2OUhWb1ZycHAzZjhuMA?oc=5",
+       "fecha": "2026-12-22T12:00",
+       "titular": "DGSP descarta motín tras altercado en cárcel de Cantel - AGN"
+      },
+      {
+       "medio": "DW.com",
+       "grupo": "dw",
+       "clase": "medio",
+       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdlJvX3BUbmN0a1ZpVE1JSGNrb2ZSSVAtZjMyYkZfdHhrX0xtWVlNMXBLVXUyYkdYSnEtR29GRDExMzBIWEt2ZlF3a0F5NzhUNDltTHhEMTB1WW1lR09QbHg0aGVhdDFyWXN2b3ZGNjgtUXNDYzNwcUlVUnlNZy1yWjZpd2VIMExUS3JUVTZaQXhuRWcxQkswTGlMcGgyR21ONGFmcUx3cXDSAagBQVVfeXFMUGdNRFJiRWJ4Z1ViNDdVMEVHZWM4VW9fY1pXWm9fYkpEQW5nX2xNcndDQlRIM3VMY1lVRUcyemdIamt2ZEdqbDNUU1FHaDB2ZkFjaC1EUDdzTzhEVzN6dndLd19VMVRIeHh6RzJqX0IxWU9nMHlGNjFOQ0x2QnI1S2ZMSlh3a0JhRzRidTZpVFM2V2sxX1d1VE1PMjlSOWZDZ2k3NGFuN0Zz?oc=5",
+       "fecha": "2026-12-22T10:41",
+       "titular": "Mueren seis presos durante un motín en la cárcel de Cantel, en Guatemala"
+      }
+     ],
+     "fuerza": 16,
+     "fuerza_txt": "n.º 29 en X",
+     "tiktok": {
+      "n": 0,
+      "likes_max": 0,
+      "horas_min": 0,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/guatemala/justicia/quienes-eran-los-seis-reos-que-murieron-durante-el-ataque-armado-en-la-carcel-de-cantel/",
+       "fecha": "2026-12-21",
+       "cita": "Quiénes eran los seis reos que murieron durante el ataque armado en la cárcel de Cantel",
+       "comprobada": true
+      },
+      {
+       "medio": "Publinews",
+       "url": "https://www.publinews.gt/noticias/2026/12/21/quienes-eran-los-seis-reos-que-murieron-durante-el-motin-en-la-carcel-de-cantel/",
+       "fecha": "2026-12-21",
+       "cita": "¿Quiénes eran los seis reos que murieron durante el motín en la cárcel de Cantel?",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-23",
+     "puesto": 5
+    },
+    {
+     "id": "alerta-amarilla-hospitales-fin-de-ano",
+     "titulo": "Alerta amarilla en el Roosevelt y el San Juan de Dios: qué cambia estas fiestas",
+     "frente": "territorio",
+     "que_pasa": "Los hospitales Roosevelt y San Juan de Dios activaron alerta amarilla institucional por las fiestas de fin de año.",
+     "cuando": "2026-12-22",
+     "angulo": "¿Qué cambia en los dos grandes hospitales del país durante las fiestas y a dónde ir si alguien se quema?",
+     "gancho": "Los dos grandes hospitales de la capital ya se preparan para la Nochebuena.",
+     "formato": {
+      "flujo": "express",
+      "tema": "alerta amarilla en los hospitales Roosevelt y San Juan de Dios por las fiestas",
+      "razon": "servicio de vigencia corta que se ve por dentro: emergencia abierta, consulta externa cerrada",
+      "idea_visual": "maqueta de un hospital: la puerta de consulta externa se cierra y la de emergencia queda encendida de noche; reloj en la medianoche del 24",
+      "criterio": "mecanismo",
+      "tipo": "servicio",
+      "a_medida": true
+     },
+     "comando": "/noticia-express alerta amarilla en los hospitales Roosevelt y San Juan de Dios por las fiestas",
+     "viral": 78,
+     "partes": {
+      "tendencia": 4,
+      "verificable": 5,
+      "ventana": 5,
+      "compartible": 4,
+      "sujeto": 4,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "riesgo de quemaduras en casa durante Nochebuena",
+      "sujeto": "Roosevelt y San Juan de Dios son conocidos por todos",
+      "encaje": "la maqueta hay que construirla"
+     },
+     "donde": [
+      "X «hospital roosevelt» (tendencia en Guatemala)",
+      "2 grupos de medios (2 dominios)"
+     ],
+     "clase": "tendencia",
+     "avisos": [
+      "señal quitada: h31 no casa con el candidato",
+      "express a medida: sin plantilla de «servicio», el mundo se construye en la corrida (≤ 3 mundos)"
+     ],
+     "senales": [
+      "h28",
+      "x38",
+      "x48"
+     ],
+     "vida_h": 48,
+     "pico": "2026-12-24T23:59",
+     "reloj": {
+      "mejor_antes": "2026-12-23T17:30",
+      "limite": "2026-12-25T01:30",
+      "minutos": 113,
+      "p75": 155,
+      "n": 6,
+      "origen": "los últimos 6 videos 3D de ≤ 60 s"
+     },
+     "cobertura": {
+      "n": 4,
+      "grupos": [
+       "la-hora",
+       "publinews"
+      ],
+      "dominios": [
+       "lahora.gt",
+       "publinews.gt"
+      ]
+     },
+     "respaldos": [],
+     "fuerza": 10,
+     "fuerza_txt": "n.º 38 en X · n.º 48 en X, 9,620 publicaciones",
+     "tiktok": {
+      "n": 0,
+      "likes_max": 0,
+      "horas_min": 0,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "La Hora",
+       "url": "https://lahora.gt/nacionales/ralvarado/2026/12/22/hospitales-san-juan-de-dios-y-roosevelt-activan-alerta-amarilla-institucional-por-fiestas-de-fin-de-ano-now/",
+       "fecha": "2026-12-22",
+       "cita": "Hospitales San Juan de Dios y Roosevelt activan alerta amarilla institucional por fiestas de fin de año",
+       "comprobada": true
+      },
+      {
+       "medio": "Conred",
+       "url": "https://conred.gob.gt/pirotecnia-responsable-para-unas-celebraciones-seguras/",
+       "fecha": "2026-12-22",
+       "cita": "Pirotecnia responsable para unas celebraciones seguras",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-23",
+     "puesto": 6
+    },
+    {
+     "id": "carcel-masagua-tres-mil-reos",
+     "titulo": "Cárcel de Masagua: cómo sería el penal para tres mil reos",
+     "frente": "territorio",
+     "que_pasa": "Gobernación recibió solicitudes de precalificación para construir en Masagua un penal para unos tres mil reos y espera ofertas en febrero de 2027.",
+     "cuando": "2026-12-23",
+     "angulo": "¿Qué tiene que tener un penal de máxima seguridad que no tenga Cantel, y cuándo podría existir el de Masagua?",
+     "gancho": "Después de Cantel, esta es la cárcel que todavía no existe.",
+     "formato": {
+      "flujo": "video3d",
+      "tema": "la cárcel de máxima seguridad de Masagua: cómo sería y en qué va",
+      "razon": "un edificio que se entiende viéndolo",
+      "idea_visual": "maqueta del terreno en la finca Cuyuta donde se levantan módulos, muros y torres; al final el punto en el mapa de Escuintla",
+      "criterio": "lugar"
+     },
+     "comando": "/video-3d la cárcel de máxima seguridad de Masagua: cómo sería y en qué va",
+     "viral": 71,
+     "partes": {
+      "tendencia": 5,
+      "verificable": 2,
+      "ventana": 5,
+      "compartible": 3,
+      "sujeto": 4,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "interesa a quien sufre extorsiones desde penales",
+      "sujeto": "las cárceles y el motín de Cantel están en la conversación",
+      "encaje": "obra que se puede levantar en 3D"
+     },
+     "donde": [
+      "X «cantel» (tendencia en Guatemala)",
+      "3 grupos de medios en 48 h"
+     ],
+     "clase": "tendencia",
+     "avisos": [
+      "ÚLTIMA HORA",
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho"
+     ],
+     "senales": [
+      "h21",
+      "x29",
+      "h5"
+     ],
+     "vida_h": 72,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-24T01:30",
+      "limite": "2026-12-26T01:30",
+      "minutos": 141,
+      "p75": 186,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     },
+     "cobertura": {
+      "n": 1,
+      "grupos": [
+       "prensa-libre"
+      ],
+      "dominios": [
+       "prensalibre.com"
+      ]
+     },
+     "respaldos": [],
+     "fuerza": 16,
+     "fuerza_txt": "n.º 29 en X",
+     "tiktok": {
+      "n": 0,
+      "likes_max": 0,
+      "horas_min": 0,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/guatemala/justicia/carcel-de-masagua-dos-empresas-mexicanas-y-una-uruguaya-se-interesan-en-construir-el-penal-de-maxima-seguridad/",
+       "fecha": "2026-12-23",
+       "cita": "Cárcel de Masagua: dos empresas mexicanas y una uruguaya se interesan en construir el penal de máxima seguridad",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-23",
+     "puesto": 7
+    },
+    {
+     "id": "salario-minimo-2027-cuanto-te-toca",
+     "titulo": "Salario mínimo 2027: cuánto te toca según dónde y en qué trabajas",
+     "frente": "territorio",
+     "que_pasa": "El 22 de diciembre se publicó el acuerdo con los salarios mínimos 2027, que suben entre 6% y 8% según la actividad.",
+     "cuando": "2026-12-22",
+     "angulo": "¿Cuál es tu salario mínimo de 2027 y por qué no es el mismo en la capital que en el resto del país, ni en el campo que en la maquila?",
+     "gancho": "El salario mínimo de 2027 no es uno: depende de dónde trabajas y en qué.",
+     "formato": {
+      "flujo": "explica",
+      "tema": "cómo se fija el salario mínimo en Guatemala y por qué hay varios",
+      "razon": "es una regla (circunscripciones y actividades) que la noticia da por sabida"
+     },
+     "comando": "/explica cómo se fija el salario mínimo en Guatemala y por qué hay varios",
+     "viral": 70,
+     "partes": {
+      "tendencia": 2,
+      "verificable": 5,
+      "ventana": 5,
+      "compartible": 5,
+      "sujeto": 4,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "toca el ingreso de quien trabaja y se reenvía",
+      "sujeto": "el salario mínimo se busca cada diciembre",
+      "encaje": "tabla de dos regiones y varias actividades; hay que construir la imagen"
+     },
+     "donde": [
+      "2 grupos de medios (2 dominios)"
+     ],
+     "clase": "noticia",
+     "avisos": [
+      "señal quitada: t2 no casa con el candidato",
+      "señal quitada: t8 no casa con el candidato"
+     ],
+     "senales": [
+      "h18",
+      "h19"
+     ],
+     "vida_h": 96,
+     "pico": "2027-01-01T00:00",
+     "reloj": {
+      "mejor_antes": "2026-12-24T09:30",
+      "limite": "2027-01-01T00:00",
+      "minutos": 35,
+      "p75": null,
+      "n": 0,
+      "origen": "estimado"
+     },
+     "cobertura": {
+      "n": 0,
+      "grupos": [],
+      "dominios": []
+     },
+     "respaldos": [],
+     "fuerza": 0,
+     "fuerza_txt": "",
+     "tiktok": {
+      "n": 2,
+      "likes_max": 536,
+      "horas_min": 7,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "Publinews",
+       "url": "https://www.publinews.gt/noticias/2026/12/22/publican-en-el-diario-oficial-los-salarios-minimos-para-2027/",
+       "fecha": "2026-12-22",
+       "cita": "Publican en el Diario Oficial los salarios mínimos para 2027",
+       "comprobada": true
+      },
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/guatemala/politica/arevalo-aumenta-el-salario-minimo-entre-6-y-8-para-el-2027-y-desata-preocupacion-en-el-sector-empresarial-breaking/",
+       "fecha": "2026-12-21",
+       "cita": "Arévalo aumenta el salario mínimo entre 6% y 8% para el 2027 y desata preocupación en el sector empresarial",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-23",
+     "puesto": 8
+    },
+    {
+     "id": "salario-minimo-2027-publicado",
+     "titulo": "Salario mínimo 2027: cuánto sube según en qué trabajas",
+     "frente": "poder",
+     "que_pasa": "El Gobierno fijó el aumento del salario mínimo 2027 (8 % no agrícola, 6 % agrícola y maquila) y se publicó en el Diario Oficial.",
+     "cuando": "2026-12-22",
+     "angulo": "¿Cuánto te toca desde enero según tu actividad y tu departamento, y quién lo decide cuando no hay acuerdo?",
+     "gancho": "En Guatemala, el salario mínimo de 2027 ya está publicado, y no sube igual para todos.",
+     "formato": {
+      "flujo": "explica",
+      "tema": "salario mínimo 2027: cuánto sube, a quién y quién lo decide",
+      "razon": "es una regla que la noticia da por sabida"
+     },
+     "comando": "/explica salario mínimo 2027: cuánto sube, a quién y quién lo decide",
+     "viral": 66,
+     "partes": {
+      "tendencia": 2,
+      "verificable": 5,
+      "ventana": 5,
+      "compartible": 5,
+      "sujeto": 3,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "Toca el bolsillo de mucha gente y se reenvía",
+      "sujeto": "Trabajadores formales por actividad; el presidente como decisor",
+      "encaje": "Hay que construir la imagen con cifras"
+     },
+     "donde": [
+      "2 grupos de medios (2 dominios)"
+     ],
+     "clase": "noticia",
+     "avisos": [
+      "señal quitada: t2 no casa con el candidato"
+     ],
+     "senales": [
+      "h18",
+      "h19",
+      "t8"
+     ],
+     "vida_h": 96,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-24T09:30",
+      "limite": "2026-12-27T01:30",
+      "minutos": 35,
+      "p75": null,
+      "n": 0,
+      "origen": "estimado"
+     },
+     "cobertura": {
+      "n": 1,
+      "grupos": [
+       "publinews"
+      ],
+      "dominios": [
+       "publinews.gt"
+      ]
+     },
+     "respaldos": [],
+     "fuerza": 0,
+     "fuerza_txt": "",
+     "tiktok": {
+      "n": 1,
+      "likes_max": 536,
+      "horas_min": 16,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "Publinews",
+       "url": "https://www.publinews.gt/noticias/2026/12/22/publican-en-el-diario-oficial-los-salarios-minimos-para-2027/",
+       "fecha": "2026-12-22",
+       "cita": "Publican en el Diario Oficial los salarios mínimos para 2027",
+       "comprobada": true
+      },
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/guatemala/politica/arevalo-aumenta-el-salario-minimo-entre-6-y-8-para-el-2027-y-desata-preocupacion-en-el-sector-empresarial-breaking/",
+       "fecha": "2026-12-21",
+       "cita": "Arévalo aumenta el salario mínimo entre 6% y 8% para el 2027 y desata preocupación en el sector empresarial",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-23",
+     "puesto": 9
+    },
+    {
+     "id": "caminos-2027-recorte-obras-viales",
+     "titulo": "Carreteras 2027: qué obras quedan sin dinero tras el recorte a Caminos",
+     "frente": "territorio",
+     "que_pasa": "El presupuesto 2027 aprobado por el Congreso, ya vetado, recortaba la inversión de Caminos y dejaba sin fondos obras viales prioritarias.",
+     "cuando": "2026-12-23",
+     "angulo": "¿Qué carreteras se quedan esperando en 2027 y qué cambia ahora que el presupuesto fue vetado?",
+     "gancho": "La carretera que usas puede pasar otro año esperando.",
+     "formato": {
+      "flujo": "video3d",
+      "tema": "las obras viales prioritarias y el dinero para carreteras en 2027",
+      "razon": "las obras tienen lugar y se ven",
+      "idea_visual": "mapa en relieve con los tramos prioritarios; los que no tienen fondos se quedan en gris y a medio hacer",
+      "criterio": "lugar"
+     },
+     "comando": "/video-3d las obras viales prioritarias y el dinero para carreteras en 2027",
+     "viral": 48,
+     "partes": {
+      "tendencia": 1,
+      "verificable": 2,
+      "ventana": 5,
+      "compartible": 4,
+      "sujeto": 3,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "toca rutas y tráfico diario",
+      "sujeto": "carreteras concretas, sin un nombre único",
+      "encaje": "tramos en mapa 3D"
+     },
+     "donde": [],
+     "clase": "noticia",
+     "avisos": [
+      "ÚLTIMA HORA",
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho"
+     ],
+     "senales": [
+      "h22"
+     ],
+     "vida_h": 96,
+     "pico": null,
+     "reloj": {
+      "mejor_antes": "2026-12-24T09:30",
+      "limite": "2026-12-27T01:30",
+      "minutos": 141,
+      "p75": 186,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     },
+     "cobertura": {
+      "n": 0,
+      "grupos": [],
+      "dominios": []
+     },
+     "respaldos": [],
+     "fuerza": 0,
+     "fuerza_txt": "",
+     "tiktok": {
+      "n": 0,
+      "likes_max": 0,
+      "horas_min": 0,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/guatemala/politica/analisis-falta-de-fondos-amenaza-la-infraestructura-vial-del-pais-para-el-2027/",
+       "fecha": "2026-12-23",
+       "cita": "Análisis: Falta de fondos amenaza la infraestructura vial del país para el 2027",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-23",
+     "puesto": 10
+    },
+    {
+     "id": "superluna-nochebuena-2026",
+     "titulo": "La superluna de Nochebuena: por qué se ve más grande",
+     "frente": "viene",
+     "que_pasa": "Desde la noche del 23 de diciembre y por tres noches se ve en Guatemala la superluna fría, la última de 2026.",
+     "cuando": "2026-12-22",
+     "angulo": "¿Por qué la luna de esta Nochebuena se ve más grande y cómo mirarla desde Guatemala?",
+     "gancho": "En Guatemala, ¿por qué la luna de esta Nochebuena se verá más grande?",
+     "formato": {
+      "flujo": "video3d",
+      "tema": "la superluna de Nochebuena: por qué se ve más grande",
+      "razon": "la órbita se entiende viéndola moverse",
+      "idea_visual": "La Tierra y la órbita ovalada de la Luna: la Luna llena cae cerca del punto más próximo y su disco crece frente al de una luna llena común; al final, por dónde sale sobre los volcanes",
+      "criterio": "mecanismo"
+     },
+     "comando": "/video-3d la superluna de Nochebuena: por qué se ve más grande",
+     "viral": 71,
+     "partes": {
+      "tendencia": 2,
+      "verificable": 5,
+      "ventana": 3,
+      "compartible": 4,
+      "sujeto": 5,
+      "encaje": 5
+     },
+     "razones": {
+      "compartible": "La gente reenvía qué mirar en Nochebuena",
+      "sujeto": "La Luna y la Nochebuena",
+      "encaje": "La órbita es un mecanismo que se ve moverse"
+     },
+     "donde": [
+      "2 grupos de medios (2 dominios)"
+     ],
+     "clase": "noticia",
+     "avisos": [],
+     "senales": [],
+     "vida_h": 18,
+     "pico": "2026-12-23T19:28",
+     "reloj": {
+      "mejor_antes": "2026-12-23T07:30",
+      "limite": "2026-12-23T19:00",
+      "minutos": 141,
+      "p75": 186,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     },
+     "cobertura": {
+      "n": 0,
+      "grupos": [],
+      "dominios": []
+     },
+     "respaldos": [],
+     "fuerza": 0,
+     "fuerza_txt": "",
+     "tiktok": {
+      "n": 0,
+      "likes_max": 0,
+      "horas_min": 0,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "La Hora",
+       "url": "https://lahora.gt/lh-bienestar/ccano/2026/12/22/superluna-fria-de-diciembre-2026-fechas-y-horarios-para-verla-en-guatemala-esta-navidad/",
+       "fecha": "2026-12-22",
+       "cita": "La superluna fría de diciembre será visible durante tres noches consecutivas, a partir del miércoles 23 de este mes",
+       "comprobada": true
+      },
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/tendencias/2026/12/16/guia-para-ver-la-superluna-fria/",
+       "fecha": "2026-12-16",
+       "cita": "Guía para ver la superluna fría de diciembre 2026",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": null,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-23",
+     "puesto": "V1"
+    },
+    {
+     "id": "salario-minimo-2027-decide-arevalo",
+     "titulo": "Salario mínimo 2027: sin acuerdo, decide el presidente antes del 31",
+     "frente": "viene",
+     "que_pasa": "La Comisión Nacional del Salario cerró sin acuerdo y el presidente Arévalo debe fijar el salario mínimo 2027 por acuerdo gubernativo antes del 31 de diciembre; el año pasado se publicó el 22.",
+     "cuando": "2026-12-20T22:45",
+     "angulo": "¿Cómo se decide el salario mínimo cuando patronos y trabajadores no se ponen de acuerdo y qué cambia en tu planilla el 1 de enero?",
+     "gancho": "El salario mínimo de 2027 lo decide una sola persona",
+     "formato": {
+      "flujo": "explica",
+      "tema": "cómo se fija el salario mínimo cuando no hay acuerdo y quién decide",
+      "razon": "es una regla y un proceso que la noticia da por sabidos"
+     },
+     "comando": "/explica cómo se fija el salario mínimo cuando no hay acuerdo y quién decide",
+     "viral": 60,
+     "partes": {
+      "tendencia": 2,
+      "verificable": 4,
+      "ventana": 4,
+      "compartible": 5,
+      "sujeto": 3,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "Toca a todo trabajador asalariado y a sus patronos el 1 de enero.",
+      "sujeto": "El salario mínimo y el presidente Arévalo son un tema que la gente busca cada diciembre.",
+      "encaje": "Hay que construir la imagen con tablero de proceso y comparación de montos."
+     },
+     "donde": [
+      "2 grupos de medios (3 dominios)"
+     ],
+     "clase": "noticia",
+     "avisos": [
+      "respaldo en titulares de 1 grupo(s) (sin abrir): publinews.gt"
+     ],
+     "senales": [],
+     "vida_h": 72,
+     "pico": "2026-12-23T12:00",
+     "reloj": {
+      "mejor_antes": "2026-12-22T12:00",
+      "limite": "2026-12-23T12:00",
+      "minutos": 35,
+      "p75": null,
+      "n": 0,
+      "origen": "estimado"
+     },
+     "cobertura": {
+      "n": 3,
+      "grupos": [
+       "prensa-libre",
+       "publinews"
+      ],
+      "dominios": [
+       "prensalibre.com",
+       "publinews.gt",
+       "tvaztecaguate.com"
+      ]
+     },
+     "respaldos": [
+      {
+       "medio": "publinews.gt",
+       "grupo": "publinews",
+       "clase": "medio",
+       "url": "https://www.publinews.gt/noticias/2026/12/22/arevalo-anuncia-aumento-al-salario-minimo-de-8-para-actividades-no-agricolas-y-6-para-agricolas-en-2027/",
+       "fecha": "2026-12-21T20:20",
+       "titular": "Arévalo anuncia aumento al salario mínimo de 8% para actividades no agrícolas y 6% para agrícolas en 2027"
+      }
+     ],
+     "fuerza": 0,
+     "fuerza_txt": "",
+     "tiktok": {
+      "n": 0,
+      "likes_max": 0,
+      "horas_min": 0,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/nacional/2026/10/27/sin-acuerdos-para-fijacion-de-los-salarios-minimos-2027/",
+       "fecha": "2026-10-27",
+       "cita": "Sin acuerdos para fijación de los salarios mínimos 2027",
+       "comprobada": true
+      },
+      {
+       "medio": "Prensa Libre",
+       "url": "https://www.prensalibre.com/?p=26518395",
+       "fecha": "2026-12-17",
+       "cita": "Canasta básica y salario mínimo en Guatemala: cuánto cuesta vivir y qué aumento salarial proponen para el 2027",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": 10,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-20",
+     "puesto": "V2",
+     "viral_antes": 49,
+     "vivo": null
+    },
+    {
+     "id": "polvora-nochebuena-quemaduras-2026",
+     "titulo": "Nochebuena: qué hay dentro de un cohete y por qué una chispa lo enciende",
+     "frente": "viene",
+     "que_pasa": "Un incendio consumió puestos que vendían pirotecnia en el mercado de Chiquimulilla y dejó tres quemados el 20 de diciembre, cuatro días antes de la Nochebuena.",
+     "cuando": "2026-12-20T06:23",
+     "angulo": "¿Qué pasa dentro de un cohete o un volcán de pólvora y por qué una sola chispa basta, antes de la medianoche del 24?",
+     "gancho": "Una chispa quemó un mercado entero en Santa Rosa",
+     "formato": {
+      "flujo": "video3d",
+      "tema": "qué hay dentro de un cohete de pólvora y cómo una chispa lo enciende",
+      "razon": "el mecanismo se entiende viéndolo por dentro y en cámara lenta",
+      "idea_visual": "Corte transversal de un cohete: mecha, carga, pólvora negra; la chispa avanza y la combustión empuja; luego un puesto con cajas apiladas.",
+      "criterio": "mecanismo"
+     },
+     "comando": "/video-3d qué hay dentro de un cohete de pólvora y cómo una chispa lo enciende",
+     "viral": 54,
+     "partes": {
+      "tendencia": 1,
+      "verificable": 2,
+      "ventana": 4,
+      "compartible": 5,
+      "sujeto": 3,
+      "encaje": 5
+     },
+     "razones": {
+      "compartible": "Es un riesgo que le puede pasar a cualquier familia en Nochebuena.",
+      "sujeto": "Un mercado y el cohete son concretos; el lugar es Chiquimulilla.",
+      "encaje": "El interior del cohete se ve moverse en 3D."
+     },
+     "donde": [],
+     "clase": "propio",
+     "avisos": [
+      "⚠ sensible: Con víctimas (quemados): sin mostrar personas heridas. Un solo medio (Publinews) sobre el incendio: por confirmar con segundo medio. Retoma ",
+      "señal quitada: x39 «Santa Rosa» no casa con el candidato",
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho"
+     ],
+     "senales": [
+      "h13"
+     ],
+     "vida_h": 96,
+     "pico": "2026-12-24T23:59",
+     "reloj": {
+      "mejor_antes": "2026-12-23T23:30",
+      "limite": "2026-12-24T23:30",
+      "minutos": 141,
+      "p75": 186,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     },
+     "cobertura": {
+      "n": 0,
+      "grupos": [],
+      "dominios": []
+     },
+     "respaldos": [],
+     "fuerza": 0,
+     "fuerza_txt": "",
+     "tiktok": {
+      "n": 0,
+      "likes_max": 0,
+      "horas_min": 0,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "Publinews",
+       "url": "https://www.publinews.gt/noticias/2026/12/20/voraz-incendio-consume-locales-de-pirotecnia-en-el-mercado-de-chiquimulilla-santa-rosa/",
+       "fecha": "2026-12-20",
+       "cita": "Voraz incendio consume locales de pirotecnia en el mercado de Chiquimulilla, Santa Rosa",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": 4,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-20",
+     "puesto": "V3",
+     "viral_antes": 70,
+     "vivo": null
+    },
+    {
+     "id": "polvora-nochebuena-quemaduras",
+     "titulo": "Nochebuena: qué le hace la pólvora a una mano y por qué sigue pasando",
+     "frente": "viene",
+     "que_pasa": "La Nochebuena del 24 de diciembre trae cada año emergencias por juegos pirotécnicos; Bomberos Municipales reportaron 582 emergencias en Navidad 2025.",
+     "cuando": "2026-12-18",
+     "angulo": "¿Qué pasa dentro de un cohete cuando se enciende y por qué las lesiones llegan con manos y niños?",
+     "gancho": "Una chispa de segundos que el 24 llena las salas de emergencia",
+     "formato": {
+      "flujo": "video3d",
+      "tema": "cómo arde un cohete de pólvora y por qué quema tanto",
+      "razon": "el mecanismo se entiende viéndolo arder por dentro",
+      "idea_visual": "un volador cortado a lo largo: la mecha, la pólvora, el gas que empuja y el punto de la mano",
+      "criterio": "mecanismo"
+     },
+     "comando": "/video-3d cómo arde un cohete de pólvora y por qué quema tanto",
+     "viral": 46,
+     "partes": {
+      "tendencia": 1,
+      "verificable": 1,
+      "ventana": 4,
+      "compartible": 5,
+      "sujeto": 3,
+      "encaje": 4
+     },
+     "razones": {
+      "compartible": "Es un riesgo que le puede pasar a cualquier familia esa noche.",
+      "sujeto": "Un grupo concreto: quienes tiran pólvora, sus hijos y los bomberos.",
+      "encaje": "El mecanismo se ve moverse en 3D."
+     },
+     "donde": [],
+     "clase": "propio",
+     "avisos": [
+      "⚠ sensible: POR CONFIRMAR: solo antecedente de 2025; no hay nota de 2026 sobre restricciones. Pico = Nochebuena, hora estimada. Hay menores quemados: tr",
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho (1 fuente(s) son antecedentes de hace más de 7 días o no traen fecha)"
+     ],
+     "senales": [],
+     "vida_h": 150,
+     "pico": "2026-12-24T22:00",
+     "reloj": {
+      "mejor_antes": "2026-12-23T22:00",
+      "limite": "2026-12-24T22:00",
+      "minutos": 141,
+      "p75": 186,
+      "n": 10,
+      "origen": "los últimos 10 medidos"
+     },
+     "cobertura": {
+      "n": 0,
+      "grupos": [],
+      "dominios": []
+     },
+     "respaldos": [],
+     "fuerza": 0,
+     "fuerza_txt": "",
+     "tiktok": {
+      "n": 0,
+      "likes_max": 0,
+      "horas_min": 0,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/nacional/2025/12/26/bomberos-municipales-reportan-582-emergencias-por-navidad/",
+       "fecha": "2025-12-26",
+       "cita": "Bomberos Municipales reportan 582 emergencias por Navidad",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [
+      {
+       "slug": "por-que-tiembla",
+       "flujo": "video3d",
+       "vistas": 11241,
+       "por_dia": 803
+      }
+     ],
+     "sigue": 6,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-18",
+     "puesto": "V4",
+     "viral_antes": 49,
+     "vivo": null
+    },
+    {
+     "id": "asueto-navidad-2026-que-te-toca",
+     "titulo": "Navidad 2026: el descanso del 24, 25 y 31 y qué te toca si trabajas",
+     "frente": "viene",
+     "que_pasa": "El 24 de diciembre (jueves) el asueto empieza al mediodía, el 25 (viernes) es feriado y el 31 también se descansa desde el mediodía.",
+     "cuando": "2026-12-18",
+     "angulo": "¿Qué dice el Código de Trabajo sobre el 24, 25 y 31 y qué pasa con quien trabaja esos días o en el sector público?",
+     "gancho": "El jueves a mediodía, media Guatemala deja de trabajar",
+     "formato": {
+      "flujo": "explica",
+      "tema": "el asueto del 24, 25 y 31 de diciembre: qué dice la ley y qué te toca",
+      "razon": "una regla laboral (art. 127 del Código de Trabajo) que se da por sabida; falta cotejar con el texto de la ley"
+     },
+     "comando": "/explica el asueto del 24, 25 y 31 de diciembre: qué dice la ley y qué te toca",
+     "viral": 41,
+     "partes": {
+      "tendencia": 1,
+      "verificable": 1,
+      "ventana": 5,
+      "compartible": 5,
+      "sujeto": 2,
+      "encaje": 3
+     },
+     "razones": {
+      "compartible": "Toca a casi todo trabajador y se reenvía antes de las fiestas.",
+      "sujeto": "Una regla sin cara, aunque Navidad es muy buscada.",
+      "encaje": "Calendario y casos de pago que hay que construir."
+     },
+     "donde": [],
+     "clase": "propio",
+     "avisos": [
+      "por confirmar: falta 1 fuente oficial o un segundo grupo de medios sobre el hecho (1 fuente(s) son antecedentes de hace más de 7 días o no traen fecha)"
+     ],
+     "senales": [],
+     "vida_h": 150,
+     "pico": "2026-12-24T12:00",
+     "reloj": {
+      "mejor_antes": "2026-12-23T12:00",
+      "limite": "2026-12-24T12:00",
+      "minutos": 35,
+      "p75": null,
+      "n": 0,
+      "origen": "estimado"
+     },
+     "cobertura": {
+      "n": 0,
+      "grupos": [],
+      "dominios": []
+     },
+     "respaldos": [],
+     "fuerza": 0,
+     "fuerza_txt": "",
+     "tiktok": {
+      "n": 0,
+      "likes_max": 0,
+      "horas_min": 0,
+      "buscado": null
+     },
+     "fuentes": [
+      {
+       "medio": "Emisoras Unidas",
+       "url": "https://emisorasunidas.com/nacional/2025/12/30/calendario-de-feriados-y-asuetos-en-guatemala-2026/",
+       "fecha": "2025-12-30",
+       "cita": "iniciando desde el mediodía del jueves 24 de diciembre y extendiéndose al viernes 25",
+       "comprobada": true
+      }
+     ],
+     "en_canal": [],
+     "sigue": 6,
+     "estado": "propuesta",
+     "pieza": null,
+     "nota": null,
+     "fecha": "2026-12-18",
+     "puesto": "V5",
+     "viral_antes": 41,
+     "vivo": null
+    }
+   ],
+   "ya_lo_tienes": [],
+   "descartadas": [
+    {
+     "id": "acuerdos-de-paz-30-anos",
+     "titulo": "30 años de la paz: qué se firmó y qué quedó pendiente",
+     "motivo": "TR6 historia sin protagonista o sin foto candidata (foto_url)"
+    },
+    {
+     "id": "impuesto-circulacion-vence-31-diciembre",
+     "titulo": "Impuesto de circulación: la prórroga termina el 31 de diciembre",
+     "motivo": "TR2 lo que viene necesita un pico futuro en los próximos 7 días (pico: 2026-12-31T12:00)"
+    },
+    {
+     "id": "quemaduras-nochebuena-liquidos-calientes",
+     "titulo": "Nochebuena: el ponche y los tamales queman más que los cohetes",
+     "motivo": "repetida entre exploradores: queda «Nochebuena: la quemadura infantil que no viene de la pólvora» (calle)"
+    },
+    {
+     "id": "salario-minimo-2027-publicado",
+     "titulo": "Salario mínimo 2027: ya se publicó, cuánto te toca y desde cuándo",
+     "motivo": "repetida entre exploradores: queda «Salario mínimo 2027: cuánto te toca según dónde y en qué tra» (territorio)"
+    }
+   ],
+   "sin_opcion": [
+    {
+     "senales": [
+      "g4",
+      "h6"
+     ],
+     "titulo": "Muere Clint Eastwood a los 96 años, leyenda de Hollywood y ganador de cuatro premios Oscar",
+     "fuerza": "Google Trends «clint eastwood» (5000+ búsquedas en Google) · 2 grupo(s) de medios",
+     "motivo": "muerte de Clint Eastwood: no encontré ángulo guatemalteco verificable",
+     "repesca": false
+    },
+    {
+     "senales": [
+      "x5",
+      "x8"
+     ],
+     "titulo": "«mario acevedo»",
+     "fuerza": "X «mario acevedo» (n.º 5 en X) · X «dwight pezzarossi» (n.º 8 en X)",
+     "motivo": "salida de técnico de Municipal: deporte",
+     "repesca": false
+    },
+    {
+     "senales": [
+      "x17",
+      "h4",
+      "x20",
+      "h76"
+     ],
+     "titulo": "Piloto de bus fallece tras ataque armado en ruta a Ciudad Quetzal",
+     "fuerza": "X «Ciudad Quetzal» (n.º 17 en X) · 3 grupo(s) de medios · X «San Juan Sacatepéquez» (n.º 20 en X) · 1 grupo(s) de medios",
+     "motivo": "mismo hecho que h4",
+     "repesca": false
+    },
+    {
+     "senales": [
+      "g10"
+     ],
+     "titulo": "«inter milan contra lazio»",
+     "fuerza": "Google Trends «inter milan contra lazio» (2000+ búsquedas en Google)",
+     "motivo": "Fútbol italiano (Inter contra Lazio), sin ángulo guatemalteco ni de corrupción o política (TR7).",
+     "repesca": false
+    },
+    {
+     "senales": [
+      "x21"
+     ],
+     "titulo": "«Atitlán»",
+     "fuerza": "X «Atitlán» (n.º 21 en X)",
+     "motivo": "No encontré un hecho del 22 o 23 de diciembre en Atitlán; la señal solo casa con un ranking de viajes (h23). Lo reciente verificable (turista hallado sin vida el 17 de diciembre) es un accidente ya cerrado, y el ángulo del riesgo de navegar ya se produjo (xocomil, 2026-12-18).",
+     "repesca": false
+    },
+    {
+     "senales": [
+      "h3"
+     ],
+     "titulo": "Sorteo Concachampions 2027: Cartaginés de Amarini Villatoro se medirá con el Inter Miami de Messi",
+     "fuerza": "3 grupos de medios",
+     "motivo": "Deporte (sorteo de Concachampions 2027, Cartaginés contra Inter Miami), sin corrupción ni política detrás (TR7).",
+     "repesca": false
+    },
+    {
+     "senales": [
+      "x30"
+     ],
+     "titulo": "«Costa Rica»",
+     "fuerza": "X «Costa Rica» (n.º 30 en X, 4,353 publicaciones)",
+     "motivo": null,
+     "repesca": false
+    }
+   ]
   }
  ]
 }

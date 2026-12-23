@@ -164,6 +164,52 @@
         "cierre_recomendado": "c1",
         "cierre_id": "c4"
       }
+    },
+    {
+      "id": "express-visas-politicos-guatemala",
+      "slug": "visas-politicos-guatemala",
+      "tema": "Estados Unidos retira visas a 20 guatemaltecos, entre ellos Sandra Torres y Luis Aguirre",
+      "fecha": "2026-12-23",
+      "ruta": "express-historia/2026-12-23-visas-politicos-guatemala",
+      "modo": "express",
+      "evento": {
+        "tipo": "politica",
+        "que": "El Departamento de Estado de Estados Unidos anunció medidas para revocar o negar visas a 20 personas en Guatemala, entre ellas Sandra Torres y Luis Aguirre",
+        "cuando": "2026-12-23T12:21",
+        "donde": {
+          "nombre": "Ciudad de Guatemala",
+          "depto": "Guatemala"
+        },
+        "corte": "2026-12-23T12:50",
+        "minutos": 17
+      },
+      "paleta": "cielo",
+      "musica": "corrupcion-investigacion",
+      "duracion_s": 53.0,
+      "creditos_voz": 379.97,
+      "estado": "listo",
+      "frases": {
+        "gancho": "Sandra Torres y Luis Aguirre, de Guatemala, están en una lista para revocar o negar visas.",
+        "cierre": "Las visas las decide Estados Unidos; la Presidencia, los votantes de Guatemala.",
+        "cierre_tipo": "remate",
+        "cierre_forma": "quien_decide",
+        "cierre_mecanismo": null,
+        "visual": "foto",
+        "familia": "contraste",
+        "aperturas": [
+          "Pero la lista es",
+          "Estados Unidos dice tener",
+          "Contra la influencia del",
+          "Hasta las doce y",
+          "Las visas las decide"
+        ],
+        "gancho_elegido_por": "usuario",
+        "gancho_recomendado": "g1",
+        "gancho_id": "g1",
+        "cierre_elegido_por": "usuario",
+        "cierre_recomendado": "c1",
+        "cierre_id": "c5"
+      }
     }
   ]
 }

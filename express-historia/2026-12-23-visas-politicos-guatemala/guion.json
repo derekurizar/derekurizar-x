@@ -1,0 +1,226 @@
+{
+  "id": "express-visas-politicos-guatemala",
+  "slug": "visas-politicos-guatemala",
+  "hilo": "sesiones/express-visas-politicos-guatemala/base",
+  "paleta": "cielo",
+  "duracion": "express_historia",
+  "duracion_s": 53.0,
+  "n_escenas": 6,
+  "musica": "corrupcion-investigacion",
+  "voz": {
+    "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+    "nombre": "El Faraon 4",
+    "modelo": "eleven_multilingual_v2",
+    "idioma": "es"
+  },
+  "velocidad": 1.1,
+  "creditos_voz": 379.97,
+  "contexto_superior": "Visas y política · 23 dic 2026",
+  "gancho": {
+    "familia": "contraste",
+    "visual": "foto",
+    "pantalla": "Sandra Torres y Aguirre",
+    "linea": "Están en lista para revocar o negar visas",
+    "id": "g1",
+    "elegido_por": "usuario",
+    "recomendado": "g1"
+  },
+  "ganchos": {
+    "elegido": "g1",
+    "segundo": null,
+    "candidatos": [
+      {
+        "id": "g1",
+        "familia": "contraste",
+        "visual": "foto",
+        "pantalla": "Sandra Torres y Aguirre"
+      },
+      {
+        "id": "g2",
+        "familia": "lugar",
+        "visual": "foto",
+        "pantalla": "Torres y Aguirre"
+      },
+      {
+        "id": "g3",
+        "familia": "pregunta",
+        "visual": "foto",
+        "pantalla": "¿Torres y Aguirre?"
+      },
+      {
+        "id": "g4",
+        "familia": "paradoja",
+        "visual": "foto",
+        "pantalla": "Torres, con Aguirre"
+      },
+      {
+        "id": "g5",
+        "familia": "ranking",
+        "visual": "foto",
+        "pantalla": "Torres y Aguirre"
+      }
+    ],
+    "puntajes": null,
+    "version_b": false
+  },
+  "promesa": null,
+  "bisagra": null,
+  "critica": {
+    "veredicto": "corregir",
+    "vuelta": 1,
+    "puntajes": {
+      "gancho": 3,
+      "bucle": null,
+      "ritmo": null,
+      "flujo": 3,
+      "escala_humana": null,
+      "pago": null,
+      "cierre": 2
+    }
+  },
+  "escenas": [
+    {
+      "n": 1,
+      "tipo": "gancho",
+      "tuit": null,
+      "plantilla": "gancho",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "Sandra Torres y Aguirre",
+        "linea": "Están en lista para revocar o negar visas"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Sandra Torres y Luis Aguirre, de Guatemala, están en una lista para revocar o negar visas.",
+      "voz": "Sandra Torres y Luis Aguirre, de Guatemala, están en una lista para revocar o negar visas.",
+      "dur": 6.314
+    },
+    {
+      "n": 2,
+      "tipo": "foto",
+      "tuit": null,
+      "plantilla": "foto",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": null,
+      "adivina": null,
+      "icono": null,
+      "pantalla": "La anunció Estados Unidos este miércoles. Torres aspira a la Presidencia en 2027, y Aguirre es diputado.",
+      "voz": "La anunció Estados Unidos este miércoles. Torres aspira a la Presidencia en dos mil veintisiete, y Aguirre es diputado.",
+      "dur": 8.603
+    },
+    {
+      "n": 3,
+      "tipo": "golpe",
+      "tuit": null,
+      "plantilla": "golpe",
+      "enlace": "pero",
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "20 personas",
+        "linea": "aparecen en la lista"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Pero la lista es más larga: aparecen 20 personas, con un solo motivo general.",
+      "voz": "Pero la lista es más larga: aparecen veinte personas, con un solo motivo general.",
+      "dur": 6.196
+    },
+    {
+      "n": 4,
+      "tipo": "golpe",
+      "tuit": null,
+      "plantilla": "golpe",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "El motivo general",
+        "linea": "Estados Unidos dice: amenaza u otras situaciones"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Estados Unidos dice tener información de que son una amenaza para la seguridad, o de otras situaciones que justifican la medida.",
+      "voz": "Estados Unidos dice tener información de que son una amenaza para la seguridad, o de otras situaciones que justifican la medida.",
+      "dur": 8.094
+    },
+    {
+      "n": 5,
+      "tipo": "cita",
+      "tuit": null,
+      "plantilla": "cita",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": null,
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Contra la influencia del narcotráfico en las elecciones, el subsecretario Christopher Landau dijo: «Utilizaremos todas las herramientas disponibles, incluyendo restricciones de visa».",
+      "voz": "Contra la influencia del narcotráfico en las elecciones, el subsecretario Christopher Landau dijo: «Utilizaremos todas las herramientas disponibles, incluyendo restricciones de visa».",
+      "dur": 11.677
+    },
+    {
+      "n": 6,
+      "tipo": "golpe",
+      "tuit": null,
+      "plantilla": "golpe",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": {
+        "pantalla": "No está completa",
+        "linea": "así advierte Estados Unidos sobre la lista"
+      },
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Hasta las doce y cincuenta, Estados Unidos advierte que la lista no está completa.",
+      "voz": "Hasta las doce y cincuenta, Estados Unidos advierte que la lista no está completa.",
+      "dur": 5.058
+    },
+    {
+      "n": 7,
+      "tipo": "cierre",
+      "tuit": null,
+      "plantilla": "cierre",
+      "enlace": null,
+      "golpe": null,
+      "cinetico": null,
+      "adivina": null,
+      "icono": null,
+      "pantalla": "Las visas las decide Estados Unidos; la Presidencia, los votantes de Guatemala.",
+      "voz": "Las visas las decide Estados Unidos; la Presidencia, los votantes de Guatemala.",
+      "dur": 8.302
+    }
+  ],
+  "cierre": {
+    "texto": "Las visas las decide Estados Unidos; la Presidencia, los votantes de Guatemala.",
+    "final": "Las visas las decide Estados Unidos; la Presidencia, los votantes de Guatemala.",
+    "resumen": [],
+    "tipo": "remate",
+    "forma": "quien_decide",
+    "id": "c5",
+    "elegido_por": "usuario",
+    "recomendado": "c1"
+  },
+  "caption": {
+    "tiktok": "Sandra Torres y Luis Aguirre están en la lista de 20 personas de Guatemala a las que Estados Unidos anunció medidas para revocar o negar visas. El comunicado da un motivo general y no detalla el caso de cada persona. Datos a las 12:50.\n\n#Guatemala #visas #SandraTorres #LuisAguirre",
+    "instagram": "Sandra Torres, aspirante a la Presidencia, y el diputado Luis Aguirre están en una lista de Estados Unidos para revocar o negar visas.\n\nSon 20 personas en Guatemala. El comunicado da un motivo general y no detalla el caso de cada una.\n\nFuente: Departamento de Estado. Datos a las 12:50.\n\n#Guatemala #visas #SandraTorres #LuisAguirre",
+    "facebook": "Sandra Torres y Luis Aguirre están en la lista de 20 personas de Guatemala a las que Estados Unidos anunció medidas para revocar o negar visas.\n\nEl Departamento de Estado da un motivo general para toda la lista, no detalla el caso de cada persona y advierte que la lista no es exhaustiva.\n\nFuente: Departamento de Estado. Datos a las 12:50.\n\n#Guatemala #visas",
+    "shorts": "Visas: Sandra Torres y Luis Aguirre, en la lista de EE. UU. #Shorts\nEstados Unidos anunció medidas para revocar o negar visas a 20 personas en Guatemala. Datos a las 12:50.\n\n#Guatemala #visas"
+  },
+  "tipo": "express_historia",
+  "modo": "express",
+  "fecha": "2026-12-23",
+  "tema": "Estados Unidos retira visas a 20 guatemaltecos, entre ellos Sandra Torres y Luis Aguirre",
+  "aviso": "Preliminar · datos a las 12:50",
+  "fixture": false,
+  "evento": {
+    "tipo": "politica",
+    "que": "El Departamento de Estado de Estados Unidos anunció medidas para revocar o negar visas a 20 personas en Guatemala, entre ellas Sandra Torres y Luis Aguirre",
+    "cuando": "2026-12-23T12:21",
+    "donde": {
+      "nombre": "Ciudad de Guatemala",
+      "depto": "Guatemala"
+    },
+    "corte": "2026-12-23T12:50",
+    "minutos": 17
+  }
+}

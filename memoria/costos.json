@@ -16203,6 +16203,137 @@
       "entrega": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
       "minutos_pieza": 50.4,
       "registrado": "2026-12-23"
+    },
+    {
+      "pieza": "express-visas-politicos-guatemala",
+      "flujo": "express_historia",
+      "run": "wf_89c1eb64-247",
+      "workflow": "express_historia",
+      "fecha": "2026-12-23",
+      "inicio": "2026-12-23T18:49:20.119000+00:00",
+      "fin": "2026-12-23T18:57:09.931000+00:00",
+      "minutos": 7.8,
+      "minutos_activos": 7.8,
+      "agentes": 9,
+      "completados": 9,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 146,
+        "output": 66213,
+        "cache_read": 3477030,
+        "cache_create": 558935,
+        "total": 4102324
+      },
+      "herramientas": 104,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-investigador": {
+          "agentes": 2,
+          "tokens": 1335240,
+          "salida": 19738,
+          "minutos": 5.4
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 1351000,
+          "salida": 14461,
+          "minutos": 4.7,
+          "vueltas_gate": 9
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 1002752,
+          "salida": 20334,
+          "minutos": 32.8,
+          "vueltas_gate": 11
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 413332,
+          "salida": 11680,
+          "minutos": 7.6
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-6": {
+          "agentes": 3,
+          "tokens": 2686240,
+          "salida": 34199
+        },
+        "claude-opus-5-6": {
+          "agentes": 6,
+          "tokens": 1416084,
+          "salida": 32014
+        }
+      },
+      "gates": {
+        "express_historia.py guion": 8,
+        "historia.py hechos": 3,
+        "express.py evento": 3,
+        "express_historia.py fotos": 3,
+        "express_historia.py ganchos": 3
+      },
+      "minutos_producir": 3.7,
+      "entrega": "express-historia/2026-12-23-visas-politicos-guatemala",
+      "minutos_pieza": 18.2,
+      "registrado": "2026-12-23"
+    },
+    {
+      "pieza": "express-visas-politicos-guatemala",
+      "flujo": "express_historia",
+      "run": "wf_9683e291-cc9",
+      "workflow": "plano",
+      "fecha": "2026-12-23",
+      "inicio": "2026-12-23T18:59:11.371000+00:00",
+      "fin": "2026-12-23T19:03:29.463000+00:00",
+      "minutos": 4.3,
+      "minutos_activos": 4.3,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 52,
+        "output": 23608,
+        "cache_read": 1959081,
+        "cache_create": 251022,
+        "total": 2233763
+      },
+      "herramientas": 43,
+      "pico_alto": 1,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 2131459,
+          "salida": 20025,
+          "minutos": 3.9,
+          "vueltas_gate": 7
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 102304,
+          "salida": 3583,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-6": {
+          "agentes": 2,
+          "tokens": 2131459,
+          "salida": 20025
+        },
+        "claude-sonnet-5-6": {
+          "agentes": 1,
+          "tokens": 102304,
+          "salida": 3583
+        }
+      },
+      "gates": {
+        "video.py plano": 7
+      },
+      "minutos_producir": 3.7,
+      "entrega": "express-historia/2026-12-23-visas-politicos-guatemala",
+      "minutos_pieza": 18.2,
+      "registrado": "2026-12-23"
     }
   ]
 }

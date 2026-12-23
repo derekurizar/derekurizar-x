@@ -1,0 +1,23 @@
+{
+ "tipo": "politica",
+ "que": "El Departamento de Estado de Estados Unidos anunció medidas para revocar o negar visas a 20 personas en Guatemala, entre ellas Sandra Torres y Luis Aguirre",
+ "cuando": "2026-12-23T12:21",
+ "donde": {
+  "nombre": "Ciudad de Guatemala",
+  "depto": "Guatemala"
+ },
+ "central": "nx-h01",
+ "personas": [
+  {
+   "nombre": "Sandra Torres",
+   "papel": "senalado"
+  },
+  {
+   "nombre": "Luis Aguirre",
+   "papel": "senalado"
+  }
+ ],
+ "inicio": "2026-12-23T12:50",
+ "fin": "2026-12-23T13:07",
+ "minutos": 17
+}

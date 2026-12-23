@@ -7623,7 +7623,14 @@
       "problema": "Lo que el usuario pidió exacto del ANTES (si era bosque, cafetal o potrero; 1913; alturas de los edificios) no se pudo afirmar: las fuentes que lo dicen (Wikipedia, CNU, BBC copiado) no cuentan en la lista y OSM casi no trae alturas.",
       "propuesta": "Decidir con el usuario si se suman medios o fuentes académicas de urbanismo a la lista, y una capa de alturas (p. ej. Google Open Buildings 2.5D o medición propia) para sets de ciudad.",
       "estado": "pendiente",
-      "clase": "dominio-de-fuente-no-reconocido"
+      "clase": "dominio-de-fuente-no-reconocido",
+      "veces": 2,
+      "visto": [
+        {
+          "fecha": "2026-12-23",
+          "pieza": "express-historia/2026-12-23-visas-politicos-guatemala"
+        }
+      ]
     },
     {
       "id": "m673",
@@ -12469,6 +12476,45 @@
       "estado": "observada",
       "tipo_arreglo": "nada",
       "clase": "realizador-contexto-alto"
+    },
+    {
+      "id": "m1049",
+      "fecha": "2026-12-23",
+      "flujo": "express_historia",
+      "pieza": "express-historia/2026-12-23-visas-politicos-guatemala",
+      "area": "memoria",
+      "archivo": "scripts/video.py",
+      "problema": "Si el usuario elige g1 (el gancho que ya trae el guion) no se corre `ganchos --usar` y memoria.py dice «gancho sin registro»; al correrlo después, repone la etiqueta anterior de la foto y pisa la mejora ya aplicada del crítico.",
+      "propuesta": "Que `ganchos --usar <id>` con la misma voz que la escena 1 solo anote la elección (id, elegido_por, recomendado) sin tocar la escena.",
+      "estado": "pendiente",
+      "tipo_arreglo": "raiz",
+      "clase": "gancho-del-guion-sin-registro"
+    },
+    {
+      "id": "m1050",
+      "fecha": "2026-12-23",
+      "flujo": "express_historia",
+      "pieza": "express-historia/2026-12-23-visas-politicos-guatemala",
+      "area": "cierres",
+      "archivo": ".claude/workflows/express_historia.js",
+      "problema": "La parada devolvió un c1 («Los guatemaltecos tienen una aspirante presidencial y un diputado…») distinto del que ya estaba en cierres.json y en guion.json tras la corrección del guionista («Los guatemaltecos votan en 2027…»): quien elige c1 recibe otro texto.",
+      "propuesta": "Tras el retoque del crítico, releer cierres.json (o pedir al guionista los cierres en su retorno) antes de armar el retorno de la parada.",
+      "estado": "pendiente",
+      "tipo_arreglo": "raiz",
+      "clase": "cierre-c1-viejo-en-la-parada"
+    },
+    {
+      "id": "m1051",
+      "fecha": "2026-12-23",
+      "flujo": "express_historia",
+      "pieza": "express-historia/2026-12-23-visas-politicos-guatemala",
+      "area": "caption",
+      "archivo": "scripts/video.py",
+      "problema": "El título para teclear de caption.md quedó «…la lista de EE. UU»: al quitar el punto final también se quita el de la abreviatura. Se corrigió a mano en la entrega.",
+      "propuesta": "No recortar el punto final cuando el título termina en una abreviatura (EE. UU., S. A.).",
+      "estado": "pendiente",
+      "tipo_arreglo": "raiz",
+      "clase": "titulo-pierde-punto-de-abreviatura"
     },
     {
       "id": "m1052",
