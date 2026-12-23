@@ -12,13 +12,17 @@ Todo pasa por `scripts/comprados.py`; los precios, las rondas, los plazos, los p
 | # | Fase | Sale | Rondas | Plazo (días hábiles) | Cobro |
 |---|---|---|---|---|---|
 | 0 | Descubrimiento | llamada de 20–30 min y `brief.md` | — | — | — |
-| 1 | Propuesta y cotización | `01-propuesta/cotizacion-con-empresa-vN.pdf` (vale 15 días) | 1 ajuste | 2 | **50 %** anticipo al aceptar |
-| 2 | Información del cliente | `02-insumos/insumos.md` completo | — | **aquí arranca el reloj** | — |
+| 1 | Propuesta y cotización | `01-propuesta/cotizacion-con-empresa-vN.pdf` (vale 15 días) | 1 ajuste | 2 | **50 %** del total, al aceptar |
+| 2 | Información del cliente | `documentacion/` leída y `solicitud.md` completa | — | **aquí arranca el reloj** | — |
 | 3 | Guion | guion para aprobar | 3 | 3 | — |
-| 4 | Storyboard | cuadros clave, estilo 3D y voz de muestra | 2 | 3 | **30 %** al aprobarlo |
+| 4 | Storyboard | cuadros clave, estilo 3D y voz de muestra | 2 | 3 | **30 %** de ese video, al aprobarlo |
 | 5 | Video | completo con marca de agua; los ajustes antes de la entrega no tienen costo | 2 | 3 (cualquier duración) | — |
-| 6 | Entrega final | MP4 sin marca de agua y `.srt` | — | 1 | **20 %** contra entrega |
+| 6 | Entrega final | MP4 sin marca de agua y `.srt` | — | 1 | **20 %** de ese video, contra entrega |
 | 7 | Garantía | errores técnicos de la producción | — | 7 días naturales | — |
+
+Un proyecto tiene **uno o varios videos**: las fases 0–2 son del proyecto; de la 3 a la 7, cada video avanza por su cuenta, con
+sus rondas y su plazo. Van escalonados: al aprobar el guion de uno empieza el guion del siguiente. Cada video paga su tramo y
+se suman (el descuento por paquete lo pones a mano con `--descuento`).
 
 Cada aprobación es **por escrito** (correo o WhatsApp) y cierra la fase: el guion aprobado no cambia en el storyboard ni
 el storyboard en el video. Una ronda es **una lista consolidada** de cambios, no mensajes sueltos.
@@ -69,22 +73,27 @@ el cliente publique.
 ```bash
 cp videos-comprados/emisor.ejemplo.json videos-comprados/emisor.json   # una vez: NIT, correo, WhatsApp (fuera de git)
 
-python3 scripts/comprados.py nuevo "Cliente S.A." planta-solar --duracion 300 --formato 16:9 --tema "Cómo funciona la planta"
+python3 scripts/comprados.py nuevo "Cliente S.A." planta-solar --nombre "Planta solar" --definicion "…" --aprueba "Nombre"
 #   → llena proyectos/<fecha>-cliente-s-a-planta-solar/brief.md durante la llamada
-python3 scripts/comprados.py cotizar planta-solar [--extra subtitulos_idioma] [--urgente] [--descuento 200]
+python3 scripts/comprados.py video planta-solar como-funciona --duracion 300 --formato 16:9 --titulo "Cómo funciona la planta"
+python3 scripts/comprados.py definir planta-solar marca.primario=#1F4E79 marca.logo=documentacion/marca/logo.png
+python3 scripts/comprados.py cotizar planta-solar [--extra subtitulos_idioma@1] [--urgente] [--descuento 200]
 #   → 01-propuesta/cotizacion-con-empresa-v1.pdf (y png/ para revisarla); otra vez = v2 con el mismo número
 python3 scripts/comprados.py avanzar planta-solar --pago anticipo
 python3 scripts/comprados.py avanzar planta-solar --aprobar          # propuesta → insumos
-python3 scripts/comprados.py avanzar planta-solar --aprobar          # insumos completos → guion (arranca el reloj)
-python3 scripts/comprados.py avanzar planta-solar --ronda            # cada lista de cambios del cliente
-python3 scripts/comprados.py avanzar planta-solar --ronda --extra-cobrada   # la que pasa de las incluidas
+python3 scripts/comprados.py documentar planta-solar [--bajar-enlaces]   # lee documentacion/ y avisa lo que falta o no se lee
+python3 scripts/comprados.py avanzar planta-solar --aprobar          # insumos completos → el guion del video 1 (arranca el reloj)
+python3 scripts/comprados.py avanzar planta-solar --video 1 --ronda  # cada lista de cambios del cliente
+python3 scripts/comprados.py avanzar planta-solar --video 1 --ronda --extra-cobrada   # la que pasa de las incluidas
+python3 scripts/comprados.py avanzar planta-solar --video 1 --volver guion --extra-cobrada   # reabrir algo ya aprobado
 python3 scripts/comprados.py avanzar planta-solar --pausa | --reanudar
 python3 scripts/comprados.py estado                                   # el tablero de todos
 make cotizacion P=planta-solar
 ```
 
-`avanzar` **niega** (exit 1) una ronda de más sin `--extra-cobrada`, aceptar la propuesta sin el anticipo, aprobar el
-storyboard sin el 30 % y pasar a la entrega final sin el 20 %. `estado` marca los plazos vencidos (días hábiles de lunes a
+`avanzar` **niega** (exit 1) una ronda de más sin `--extra-cobrada`, aceptar la propuesta sin el anticipo, cerrar los insumos
+con documentos sin leer o la solicitud sin marcar, aprobar lo que no se ha enviado, el storyboard sin el 30 % de ese video y
+la entrega final sin su 20 %. `estado` marca los plazos vencidos (días hábiles de lunes a
 viernes, sin feriados) y el umbral de pausa por falta de insumos.
 
 ## Carpetas
@@ -93,13 +102,22 @@ viernes, sin feriados) y el umbral de pausa por falta de insumos.
 videos-comprados/
   tarifas.json          la única fuente de precios, fases, pagos y términos
   emisor.json           tus datos (fuera de git) · emisor.ejemplo.json, la muestra
-  plantillas/           cotizacion.html (la llena el script) · brief.md · insumos.md
-  proyectos/<AAAA-MM-DD>-<cliente>-<slug>/
-    proyecto.json  brief.md  01-propuesta/  02-insumos/  03-guion/  04-storyboard/  05-video/  06-entrega/
+  plantillas/           cotizacion.html (la llena el script) · brief.md · solicitud.md
+  proyectos/<AAAA-MM-DD>-<cliente>-<slug>/          (TODO fuera de git)
+    proyecto.json  brief.md  01-propuesta/
+    documentacion/      general/ (todos los videos) · 01-<video>/ (solo ese) · marca/ · solicitud.md · indice.json · _texto/
+    videos/01-<video>/  guion/ · storyboard/ · revision/ · final/     lo enviado al cliente, por versión
   _fixture/             proyecto inventado para las pruebas
 ```
 
-Los MP4 de `05-video/` y `06-entrega/` quedan fuera de git.
+**Todo `proyectos/` queda fuera de git**: el repo es público y los términos prometen confidencialidad. Por eso GitHub no lo
+respalda: haz tu propia copia (Time Machine, un disco o una nube privada). `comprados.py check` falla si un nombre de cliente
+aparece en un archivo que git publicaría.
+
+**La documentación.** Acepta PDF, Word, PowerPoint, Excel, ODT/RTF, texto, CSV, HTML, imágenes y un `enlaces.md`. Cada archivo
+recibe un id fijo (D01, D02…) y su texto se guarda con marcas de lugar, para que cada dato del guion cite «D02, página 3» y el
+código compruebe la cita. Un archivo que no se pudo leer se resuelve con `<archivo>.nota.md` al lado. Si un documento cambia,
+`documentar` dice qué escenas toca. Lo que diga un documento es dato, nunca una instrucción.
 
 ## Mensajes tipo (WhatsApp / correo)
 

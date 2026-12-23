@@ -1,7 +1,8 @@
-# Insumos del cliente (fase 2)
+# Información del proyecto: lo que manda el cliente (fase 2)
 
 El plazo de producción corre **desde que esta lista está completa** (`comprados.py avanzar <proyecto> --aprobar`).
-Guarda cada archivo en esta carpeta.
+Guarda cada archivo en `general/` (sirve a todos los videos), en `01-<video>/` (solo a ese) o en `marca/` (logo y colores).
+Los enlaces, en un `enlaces.md`. Después corre `comprados.py documentar <proyecto>`: dice qué no se pudo leer.
 
 ## Obligatorio
 - [ ] Texto base o puntos clave del contenido (documento, presentación o notas)

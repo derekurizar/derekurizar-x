@@ -1,24 +1,28 @@
 {
   "_comentario": "Proyecto inventado para las pruebas de scripts/comprados.py (scripts/pruebas/comprados.py); no es un cliente real.",
+  "version": 2,
   "id": "2026-12-01-cooperativa-el-ejemplo-biodigestor",
+  "nombre": "Biodigestores para socios",
+  "definicion": "Dos videos para que los socios entiendan cómo trabaja el biodigestor y cómo cuidarlo.",
   "cliente": {
     "nombre": "Cooperativa El Ejemplo",
     "contacto": "WhatsApp +502 0000 0000",
-    "empresa": ""
+    "empresa": "",
+    "aprueba": "Persona de Ejemplo"
   },
-  "video": {
-    "tema": "Cómo funciona un biodigestor",
-    "objetivo": "Que los socios entiendan el proceso antes de la asamblea",
-    "uso": "Asamblea de socios y página web",
-    "duracion_s": 150,
-    "formatos": [
-      "16:9",
-      "9:16"
-    ],
-    "voz": "sintetica",
-    "idioma": "español"
+  "objetivo": "Que los socios entiendan el proceso antes de la asamblea",
+  "publico": "Socios de la cooperativa",
+  "uso": "Asamblea de socios y página web",
+  "idioma": "español",
+  "no_debe_salir": [],
+  "marca": {
+    "logo": "",
+    "primario": "#2F6B4F",
+    "secundario": "#E0A030",
+    "cierre": "Cuidemos lo que ya funciona",
+    "contacto": ""
   },
-  "fase": "guion",
+  "fase": "produccion",
   "fases": {
     "descubrimiento": {
       "inicio": "2026-12-01",
@@ -37,57 +41,19 @@
       "aprobada": "2026-12-03",
       "rondas": 0,
       "rondas_extra": 0
-    },
-    "guion": {
-      "inicio": "2026-12-03",
-      "aprobada": null,
-      "rondas": 1,
-      "rondas_extra": 0,
-      "ultima_ronda": "2026-12-03"
-    },
-    "storyboard": {
-      "inicio": null,
-      "aprobada": null,
-      "rondas": 0,
-      "rondas_extra": 0
-    },
-    "video": {
-      "inicio": null,
-      "aprobada": null,
-      "rondas": 0,
-      "rondas_extra": 0
-    },
-    "entrega": {
-      "inicio": null,
-      "aprobada": null,
-      "rondas": 0,
-      "rondas_extra": 0
-    },
-    "garantia": {
-      "inicio": null,
-      "aprobada": null,
-      "rondas": 0,
-      "rondas_extra": 0
     }
   },
   "insumos_completos": "2026-12-03",
   "pagos": {
-    "anticipo": "2026-12-03",
-    "storyboard": null,
-    "final": null
+    "anticipo": "2026-12-03"
   },
   "pausa": null,
   "cotizacion": {
-    "numero": "COT-2026-001",
+    "numero": "COT-2026-000",
     "version": 1,
     "fecha": "2026-12-01",
     "valida_hasta": "2026-12-16",
-    "extras": [
-      [
-        "subtitulos_idioma",
-        1
-      ]
-    ],
+    "extras": [],
     "urgente": false,
     "descuento": 0,
     "desglose": {
@@ -96,78 +62,206 @@
           "concepto": "Video 3D de hasta 3 minutos",
           "detalle": "2 min 30 s",
           "cantidad": 1,
-          "monto": 2500.0
+          "monto": 2500.0,
+          "video": 1
         },
         {
           "concepto": "Formato adicional del mismo video (por ejemplo 9:16 además del 16:9)",
           "detalle": "9:16",
           "cantidad": 1,
-          "monto": 300.0
+          "monto": 300.0,
+          "video": 1
         },
         {
-          "concepto": "Subtítulos en otro idioma",
-          "detalle": "por idioma",
+          "concepto": "Video 3D de hasta 1 minuto",
+          "detalle": "1 min",
           "cantidad": 1,
-          "monto": 300.0
+          "monto": 1200.0,
+          "video": 2
         }
       ],
-      "subtotal": 3100.0,
-      "impuesto": 155.0,
-      "total": 3255.0,
+      "videos": [
+        {
+          "n": 1,
+          "subtotal": 2800.0
+        },
+        {
+          "n": 2,
+          "subtotal": 1200.0
+        }
+      ],
+      "subtotal": 4000.0,
+      "impuesto": 200.0,
+      "total": 4200.0,
       "pagos": [
         {
           "id": "anticipo",
+          "video": null,
           "porcentaje": 50,
           "cuando": "Al aceptar la cotización; arranca el proyecto",
-          "monto": 1550.0,
-          "con_impuesto": 1627.5
+          "monto": 2000.0,
+          "con_impuesto": 2100.0
         },
         {
           "id": "storyboard",
+          "video": 1,
           "porcentaje": 30,
-          "cuando": "Al aprobar el storyboard",
-          "monto": 930.0,
-          "con_impuesto": 976.5
+          "cuando": "Al aprobar el storyboard de cada video",
+          "monto": 840.0,
+          "con_impuesto": 882.0
         },
         {
           "id": "final",
+          "video": 1,
           "porcentaje": 20,
-          "cuando": "Contra la entrega final, sin marca de agua",
-          "monto": 620.0,
-          "con_impuesto": 651.0
+          "cuando": "Contra la entrega final de cada video, sin marca de agua",
+          "monto": 560.0,
+          "con_impuesto": 588.0
+        },
+        {
+          "id": "storyboard",
+          "video": 2,
+          "porcentaje": 30,
+          "cuando": "Al aprobar el storyboard de cada video",
+          "monto": 360.0,
+          "con_impuesto": 378.0
+        },
+        {
+          "id": "final",
+          "video": 2,
+          "porcentaje": 20,
+          "cuando": "Contra la entrega final de cada video, sin marca de agua",
+          "monto": 240.0,
+          "con_impuesto": 252.0
         }
       ]
-    }
+    },
+    "html": null,
+    "pdf": null,
+    "png": null
   },
-  "historial": [
+  "videos": [
     {
-      "fecha": "2026-12-01",
-      "evento": "nuevo"
+      "n": 1,
+      "slug": "biodigestor",
+      "titulo": "Cómo funciona un biodigestor",
+      "tema": "Del desecho al gas y al abono",
+      "duracion_s": 150,
+      "formatos": [
+        "16:9",
+        "9:16"
+      ],
+      "voz": "El Faraon 4",
+      "fase": "storyboard",
+      "fases": {
+        "guion": {
+          "inicio": "2026-12-03",
+          "aprobada": "2026-12-08",
+          "rondas": 1,
+          "rondas_extra": 0,
+          "ultima_ronda": "2026-12-07"
+        },
+        "storyboard": {
+          "inicio": "2026-12-08",
+          "aprobada": null,
+          "rondas": 0,
+          "rondas_extra": 0
+        },
+        "video": {
+          "inicio": null,
+          "aprobada": null,
+          "rondas": 0,
+          "rondas_extra": 0
+        },
+        "entrega": {
+          "inicio": null,
+          "aprobada": null,
+          "rondas": 0,
+          "rondas_extra": 0
+        },
+        "garantia": {
+          "inicio": null,
+          "aprobada": null,
+          "rondas": 0,
+          "rondas_extra": 0
+        }
+      },
+      "pagos": {
+        "storyboard": null,
+        "final": null
+      },
+      "envios": {
+        "guion": [
+          {
+            "v": 1,
+            "fecha": "2026-12-04",
+            "huella": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "v": 2,
+            "fecha": "2026-12-07",
+            "huella": "1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        ]
+      },
+      "aprobado": {
+        "guion": {
+          "v": 2,
+          "fecha": "2026-12-08",
+          "huella": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      }
     },
     {
-      "fecha": "2026-12-01",
-      "evento": "cotizacion v1",
-      "nota": "COT-2026-001 · subtotal Q3,100.00"
-    },
-    {
-      "fecha": "2026-12-03",
-      "evento": "ronda propuesta 1"
-    },
-    {
-      "fecha": "2026-12-03",
-      "evento": "pago anticipo"
-    },
-    {
-      "fecha": "2026-12-03",
-      "evento": "aprobada propuesta → insumos"
-    },
-    {
-      "fecha": "2026-12-03",
-      "evento": "aprobada insumos → guion"
-    },
-    {
-      "fecha": "2026-12-03",
-      "evento": "ronda guion 1"
+      "n": 2,
+      "slug": "mantenimiento",
+      "titulo": "Cinco minutos al día",
+      "tema": "El mantenimiento diario del biodigestor",
+      "duracion_s": 60,
+      "formatos": [
+        "16:9"
+      ],
+      "voz": "El Faraon 4",
+      "fase": "guion",
+      "fases": {
+        "guion": {
+          "inicio": "2026-12-08",
+          "aprobada": null,
+          "rondas": 0,
+          "rondas_extra": 0
+        },
+        "storyboard": {
+          "inicio": null,
+          "aprobada": null,
+          "rondas": 0,
+          "rondas_extra": 0
+        },
+        "video": {
+          "inicio": null,
+          "aprobada": null,
+          "rondas": 0,
+          "rondas_extra": 0
+        },
+        "entrega": {
+          "inicio": null,
+          "aprobada": null,
+          "rondas": 0,
+          "rondas_extra": 0
+        },
+        "garantia": {
+          "inicio": null,
+          "aprobada": null,
+          "rondas": 0,
+          "rondas_extra": 0
+        }
+      },
+      "pagos": {
+        "storyboard": null,
+        "final": null
+      },
+      "envios": {},
+      "aprobado": {}
     }
-  ]
+  ],
+  "historial": []
 }

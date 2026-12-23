@@ -254,12 +254,12 @@
     {
       "id": "storyboard",
       "porcentaje": 30,
-      "cuando": "Al aprobar el storyboard"
+      "cuando": "Al aprobar el storyboard de cada video"
     },
     {
       "id": "final",
       "porcentaje": 20,
-      "cuando": "Contra la entrega final, sin marca de agua"
+      "cuando": "Contra la entrega final de cada video, sin marca de agua"
     }
   ],
   "plazos": {
@@ -303,6 +303,11 @@
       "grupo": "Plazos y revisiones",
       "titulo": "Voz y guion",
       "texto": "La voz se graba con el guion aprobado. Si el texto cambia después de aprobar el storyboard, la voz se graba de nuevo como ronda adicional."
+    },
+    {
+      "grupo": "Plazos y revisiones",
+      "titulo": "Proyectos con varios videos",
+      "texto": "Cada video tiene su propio guion, storyboard, rondas, plazos y aprobaciones, y se entrega cuando está listo. Se producen escalonados, en el orden de la propuesta: al aprobar el guion de uno empieza el siguiente. Un atraso en la respuesta de un video mueve las fechas de ese video y de los que siguen."
     },
     {
       "grupo": "Plazos y revisiones",
@@ -382,7 +387,7 @@
     {
       "grupo": "Cancelación y cierre",
       "titulo": "Cancelación",
-      "texto": "El anticipo reserva el espacio en la agenda y cubre el arranque; no se reembolsa una vez aceptada la propuesta. Si el proyecto se cancela después de aprobar el storyboard se paga el 80 %, y después de entregar el video con marca de agua, el 100 %. Usted recibe lo producido hasta ese momento, con la licencia al completar el pago."
+      "texto": "El anticipo reserva el espacio en la agenda y cubre el arranque; no se reembolsa una vez aceptada la propuesta. Si un video se cancela después de aprobar su storyboard se paga el 80 % de su precio, y después de entregarlo con marca de agua, el 100 %. Usted recibe lo producido hasta ese momento, con la licencia al completar el pago."
     },
     {
       "grupo": "Cancelación y cierre",

@@ -1,29 +1,42 @@
 #!/usr/bin/env python3
-"""Videos 3D por encargo (videos-comprados/): proyectos por fases, cotización en PDF y control de rondas y pagos.
+"""Videos 3D por encargo (videos-comprados/): proyectos con N videos, cotización en PDF, documentación del cliente, y control
+de rondas, aprobaciones y pagos.
 
-Un cliente compra un video 3D; no va a las redes de @DerekUrizar. Cada proyecto vive en
-videos-comprados/proyectos/<AAAA-MM-DD>-<cliente>-<slug>/ con su proyecto.json y una carpeta por fase. Los precios, las
-rondas, los plazos, los pagos (50/30/20) y los términos salen SOLO de videos-comprados/tarifas.json; los datos del emisor,
-de videos-comprados/emisor.json (fuera de git; sin él, la cotización sale como BORRADOR). Guía: videos-comprados/README.md.
+Un cliente compra uno o varios videos 3D; no van a las redes de @DerekUrizar. Cada proyecto vive en
+videos-comprados/proyectos/<AAAA-MM-DD>-<cliente>-<slug>/ (FUERA de git: el repo es público) con su proyecto.json, su
+documentacion/ y una carpeta por video. Los precios, las rondas, los plazos, los pagos (50/30/20) y los términos salen SOLO
+de videos-comprados/tarifas.json; los datos del emisor, de videos-comprados/emisor.json (fuera de git; sin él, los documentos
+salen como BORRADOR). Guía: videos-comprados/README.md. Se maneja con la skill /videos-comprados.
 
-Subcomandos:
-  nuevo CLIENTE SLUG --duracion S --formato 16:9[,9:16] [--tema …] [--objetivo …] [--uso …] [--contacto …]
-        crea la carpeta, proyecto.json (fase «descubrimiento») y las carpetas de las fases
-  cotizar PROYECTO [--extra ID[:N] …] [--urgente] [--descuento Q] [--sin-pdf]
-        calcula el precio, numera (COT-AAAA-NNN), llena plantillas/cotizacion.html y exporta
-        01-propuesta/cotizacion-con-empresa-vN.pdf (+ png/) con scripts/render_informe.js --check; pasa el proyecto a «propuesta»
+El proyecto: descubrimiento → propuesta (50 % del total) → insumos (la documentación) → producción → cerrado.
+Cada video: pendiente → guion → storyboard (30 % de su precio) → video con marca de agua → entrega (20 %) → garantía → cerrado.
+Los videos van escalonados: al aprobar el guion de uno empieza el guion del siguiente.
+
+Subcomandos (PROYECTO = carpeta, id o un sufijo único; --video N solo hace falta si el proyecto tiene varios):
+  nuevo CLIENTE SLUG [--nombre …] [--definicion …] [--objetivo …] [--publico …] [--uso …] [--contacto …] [--aprueba …]
+        [--duracion S --formato 16:9[,9:16] [--titulo …] [--tema …]]      crea la carpeta y, si se da, su primer video
+  video PROYECTO SLUG --duracion S --formato F [--titulo …] [--tema …] [--voz …] | --quitar
+        agrega (o corrige) un video del proyecto; solo antes de aceptar la propuesta
+  definir PROYECTO CLAVE=VALOR …     corrige la definición: nombre, definicion, objetivo, publico, uso, no_debe_salir,
+        cliente.contacto, cliente.aprueba, marca.primario, marca.secundario, marca.logo, marca.cierre, marca.contacto
+  cotizar PROYECTO [--extra ID[:N][@VIDEO] …] [--urgente] [--descuento Q] [--sin-pdf]
+        calcula el precio (cada video paga su tramo), numera (COT-AAAA-NNN) y exporta
+        01-propuesta/cotizacion-con-empresa-vN.pdf (+ png/) con scripts/render_informe.js --check
   general [--fecha AAAA-MM-DD] [--sin-pdf]
-        la propuesta de servicios, sin cliente: tarifas, forma de pago, con qué cuenta el cliente, proceso, extras, términos y
-        cómo empezar → videos-comprados/propuesta-de-servicios/propuesta-de-servicios.pdf (+ png/). Con el nombre del
-        cliente y su video ya es una cotización: eso es `cotizar`
+        la propuesta de servicios, sin cliente → videos-comprados/propuesta-de-servicios/propuesta-de-servicios.pdf
+  documentar PROYECTO [--bajar-enlaces]
+        saca el texto de documentacion/, arma indice.json y dice qué no se pudo leer, qué cambió y qué escenas toca
+        (scripts/encargo_docs.py)
   estado [PROYECTO]
-        la fase, rondas usadas/incluidas, días hábiles corridos/plazo, pagos y lo que falta; sin PROYECTO, el tablero
-  avanzar PROYECTO (--aprobar | --ronda [--extra-cobrada] | --pago anticipo|storyboard|final | --pausa | --reanudar)
-        [--fecha AAAA-MM-DD] [--nota …]
-        anota el paso con su fecha. Niega (exit 1): una ronda de más sin --extra-cobrada, salir de la propuesta sin el
-        anticipo, salir del storyboard sin el 30 %, pasar a la entrega final sin el 20 %
+        la fase de cada video, rondas usadas/incluidas, días hábiles corridos/plazo, pagos y lo que sigue; sin PROYECTO, el tablero
+  avanzar PROYECTO [--video N] (--aprobar | --ronda [--extra-cobrada] | --pago anticipo|storyboard|final | --empezar |
+        --volver guion|storyboard|video --extra-cobrada | --pausa | --reanudar) [--fecha AAAA-MM-DD] [--nota …]
+        anota el paso con su fecha. Niega (exit 1): una ronda de más sin --extra-cobrada, aceptar la propuesta sin el
+        anticipo, cerrar los insumos sin documentación completa, aprobar lo que no se ha enviado, el storyboard sin su 30 %
+        y la entrega final sin su 20 %. Aprobar el guion CONGELA su texto; --volver reabre una fase ya aprobada
   check [PROYECTO]
-        valida tarifas.json (pagos = 100 %, tramos en orden, fases y extras) y los proyecto.json
+        valida tarifas.json (pagos = 100 %, tramos en orden, fases y extras), los proyecto.json y la privacidad (nada de un
+        cliente en archivos que git publicaría)
 
 Opciones comunes: --dir DIR (otra carpeta videos-comprados, para pruebas).
 Salida: 0 ok · 1 fallo o paso negado · 2 uso incorrecto.
@@ -43,8 +56,11 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR_DEF = os.path.join(RAIZ, "videos-comprados")
-CARPETAS = {"propuesta": "01-propuesta", "insumos": "02-insumos", "guion": "03-guion",
-            "storyboard": "04-storyboard", "video": "05-video", "entrega": "06-entrega"}
+CARPETAS = {"propuesta": "01-propuesta", "insumos": "documentacion"}
+SUBCARPETAS_VIDEO = ("guion", "storyboard", "revision", "final")   # en videos/<NN>-<slug>/: lo que se le manda al cliente, por versión
+FASES_PROYECTO = ("descubrimiento", "propuesta", "insumos")        # las demás de tarifas.json corren por video
+CLAVES_DEFINIR = ("nombre", "definicion", "objetivo", "publico", "uso", "no_debe_salir", "cliente.nombre", "cliente.empresa", "cliente.contacto",
+                  "cliente.aprueba", "marca.primario", "marca.secundario", "marca.logo", "marca.cierre", "marca.contacto")
 PALETA = "cielo"   # el acento de la cotización (design/tokens.json → paletas)
 RE_SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
@@ -95,7 +111,7 @@ def sumar_habiles(desde, n):
 
 def q(monto):
     """Q3,500.00"""
-    return "Q" + format(round(monto + 1e-9, 2), ",.2f")
+    return ("−" if monto < 0 else "") + "Q" + format(round(abs(monto) + 1e-9, 2), ",.2f")
 
 
 def esc(s):
@@ -128,7 +144,13 @@ def fase_def(T, fid):
 
 
 def orden_fases(T):
-    return [f["id"] for f in T["fases"]] + ["cerrado"]
+    """Las fases del PROYECTO: las comunes, «produccion» (los videos avanzan cada uno por su cuenta) y «cerrado»."""
+    return list(FASES_PROYECTO) + ["produccion", "cerrado"]
+
+
+def orden_video(T):
+    """Las fases de UN video."""
+    return ["pendiente"] + [f["id"] for f in T["fases"] if f["id"] not in FASES_PROYECTO] + ["cerrado"]
 
 
 def plazo_fase(T, fid, duracion_s, urgente=False):
@@ -139,14 +161,10 @@ def plazo_fase(T, fid, duracion_s, urgente=False):
     return dias
 
 
-def precio(T, duracion_s, formatos, extras=None, urgente=False, descuento=0.0):
-    """Devuelve el desglose: líneas, subtotal, impuesto, total y los pagos 50/30/20 (con y sin impuesto)."""
+def lineas_video(T, duracion_s, formatos):
+    """Lo que cuesta un video: su tramo, los minutos después del último tramo y los formatos de más."""
     lineas = []
-    tramo = None
-    for t in T["tramos"]:
-        if duracion_s <= t["hasta_s"]:
-            tramo = t
-            break
+    tramo = next((t for t in T["tramos"] if duracion_s <= t["hasta_s"]), None)
     if tramo:
         lineas.append({"concepto": tramo["etiqueta"], "detalle": duracion_texto(duracion_s), "cantidad": 1, "monto": float(tramo["precio"])})
     else:
@@ -160,37 +178,73 @@ def precio(T, duracion_s, formatos, extras=None, urgente=False, descuento=0.0):
         e = T["extras"]["formato_extra"]
         lineas.append({"concepto": e["descripcion"], "detalle": ", ".join(formatos[T["formatos_incluidos"]:]), "cantidad": n_form,
                        "monto": float(n_form * e["precio"])})
-    for ident, cant in (extras or []):
+    return lineas
+
+
+def precio_proyecto(T, videos, extras=None, urgente=False, descuento=0.0):
+    """El desglose de N videos: cada uno paga su tramo y se suman (decisión del usuario, 2026-12-23; el descuento por paquete
+    lo pone él a mano). `extras`: [(id, cantidad, video|None)]. Pagos: el anticipo sobre el total; el del storyboard y el
+    final, por video, sobre su parte. Los pagos suman el subtotal (y el total con impuesto) al centavo."""
+    if not videos:
+        raise ValueError("el proyecto no tiene videos: agrégalos con `comprados.py video`")
+    ns = [v["n"] for v in videos]
+    lineas = [dict(l, video=v["n"]) for v in videos for l in lineas_video(T, v["duracion_s"], v["formatos"])]
+    for ident, cant, nv in (extras or []):
         if ident == "formato_extra":
             raise ValueError("formato_extra se cobra solo con --formato; no se pide con --extra")
         if ident not in T["extras"]:
             raise ValueError(f"extra desconocido: {ident} (válidos: {', '.join(sorted(T['extras']))})")
+        if nv is None and len(ns) == 1:
+            nv = ns[0]
+        if nv is None and ident != "hora_adicional":
+            raise ValueError(f"--extra {ident}: el proyecto tiene {len(ns)} videos, di de cuál es ({ident}:{cant}@N)")
+        if nv is not None and nv not in ns:
+            raise ValueError(f"--extra {ident}@{nv}: el proyecto no tiene video {nv}")
         e = T["extras"][ident]
         if e["precio"] is None:
             raise ValueError(f"{ident} no tiene precio fijo ({e['unidad']}): cotízalo aparte")
-        lineas.append({"concepto": e["descripcion"], "detalle": e["unidad"], "cantidad": cant, "monto": float(cant * e["precio"])})
+        lineas.append({"concepto": e["descripcion"], "detalle": e["unidad"], "cantidad": cant, "monto": float(cant * e["precio"]), "video": nv})
+    bases = {n: sum(l["monto"] for l in lineas if l["video"] == n) for n in ns}
     base = sum(l["monto"] for l in lineas)
     if urgente:
         r = T["urgencia"]["recargo"]
-        lineas.append({"concepto": T["urgencia"]["descripcion"], "detalle": f"+{round(r * 100)} %", "cantidad": 1, "monto": round(base * r, 2)})
+        lineas.append({"concepto": T["urgencia"]["descripcion"], "detalle": f"+{round(r * 100)} %", "cantidad": 1, "monto": round(base * r, 2), "video": None})
     if descuento:
-        lineas.append({"concepto": "Descuento", "detalle": "", "cantidad": 1, "monto": -float(descuento)})
+        lineas.append({"concepto": "Descuento", "detalle": "", "cantidad": 1, "monto": -float(descuento), "video": None})
     subtotal = round(sum(l["monto"] for l in lineas), 2)
     if subtotal <= 0:
         raise ValueError("el subtotal quedó en cero o negativo")
-    tasa = T["impuesto"]["tasa"]
-    impuesto = round(subtotal * tasa, 2)
+    impuesto = round(subtotal * T["impuesto"]["tasa"], 2)
+    total = round(subtotal + impuesto, 2)
+    # la parte de cada video: lo común (urgencia, descuento, horas) se reparte según su precio; el último cuadra los centavos
+    partes, acum = [], 0.0
+    for k, n in enumerate(ns):
+        m = round(subtotal * bases[n] / sum(bases.values()), 2) if k < len(ns) - 1 else round(subtotal - acum, 2)
+        acum += m
+        partes.append({"n": n, "subtotal": m})
+    plan = []
+    for p in T["pagos"]:
+        if p["id"] == "anticipo":
+            plan.append((p, None, subtotal, total))
+        else:
+            plan += [(p, x["n"], x["subtotal"], x["subtotal"] * (1 + T["impuesto"]["tasa"])) for x in partes]
+    plan.sort(key=lambda x: (x[1] or 0))
     pagos, acum, acum_t = [], 0.0, 0.0
-    for k, p in enumerate(T["pagos"]):
-        if k < len(T["pagos"]) - 1:
-            m = round(subtotal * p["porcentaje"] / 100, 2)
-            mt = round((subtotal + impuesto) * p["porcentaje"] / 100, 2)
+    for k, (p, n, b, bt) in enumerate(plan):
+        if k < len(plan) - 1:
+            m, mt = round(b * p["porcentaje"] / 100, 2), round(bt * p["porcentaje"] / 100, 2)
         else:   # el último cuadra los centavos
-            m, mt = round(subtotal - acum, 2), round(subtotal + impuesto - acum_t, 2)
+            m, mt = round(subtotal - acum, 2), round(total - acum_t, 2)
         acum += m
         acum_t += mt
-        pagos.append({"id": p["id"], "porcentaje": p["porcentaje"], "cuando": p["cuando"], "monto": m, "con_impuesto": mt})
-    return {"lineas": lineas, "subtotal": subtotal, "impuesto": impuesto, "total": round(subtotal + impuesto, 2), "pagos": pagos}
+        pagos.append({"id": p["id"], "video": n, "porcentaje": p["porcentaje"], "cuando": p["cuando"], "monto": m, "con_impuesto": mt})
+    return {"lineas": lineas, "videos": partes, "subtotal": subtotal, "impuesto": impuesto, "total": total, "pagos": pagos}
+
+
+def precio(T, duracion_s, formatos, extras=None, urgente=False, descuento=0.0):
+    """El desglose de UN video (lo de siempre): `precio_proyecto` con un solo video."""
+    return precio_proyecto(T, [{"n": 1, "duracion_s": duracion_s, "formatos": formatos}],
+                           [tuple(e) + (None,) if len(e) == 2 else tuple(e) for e in extras or []], urgente, descuento)
 
 
 # ---------------------------------------------------------------- proyectos
@@ -225,44 +279,166 @@ def anotar(P, fecha, evento, nota=None):
     P.setdefault("historial", []).append(h)
 
 
+def carpeta_video(P, V):
+    return os.path.join("videos", f"{V['n']:02d}-{V['slug']}")
+
+
+def nuevo_video(T, n, slug, duracion, formato, titulo=None, tema=None, voz=None):
+    if not RE_SLUG.match(slug or ""):
+        raise SystemExit("ERROR: el slug del video va en minúsculas, sin tildes, con guiones y sin fecha")
+    formatos = list(dict.fromkeys(f.strip() for f in (formato or "").split(",") if f.strip()))
+    malos = [f for f in formatos if f not in T["formatos_validos"]]
+    if not formatos or malos:
+        raise SystemExit(f"ERROR: formato inválido {malos or ''} (válidos: {', '.join(T['formatos_validos'])})")
+    if not duracion or duracion < 15:
+        raise SystemExit("ERROR: --duracion va en segundos (≥ 15)")
+    return {"n": n, "slug": slug, "titulo": titulo or tema or slug.replace("-", " ").capitalize(), "tema": tema or "", "duracion_s": duracion,
+            "formatos": formatos, "voz": voz or "El Faraon 4", "fase": "pendiente",
+            "fases": {f: {"inicio": None, "aprobada": None, "rondas": 0, "rondas_extra": 0} for f in orden_video(T)[1:-1]},
+            "pagos": {p["id"]: None for p in T["pagos"] if p["id"] != "anticipo"}, "envios": {}, "aprobado": {}}
+
+
+def crear_carpetas_video(carpeta, P, V):
+    for sub in SUBCARPETAS_VIDEO:
+        os.makedirs(os.path.join(carpeta, carpeta_video(P, V), sub), exist_ok=True)
+    os.makedirs(os.path.join(carpeta, CARPETAS["insumos"], f"{V['n']:02d}-{V['slug']}"), exist_ok=True)
+
+
 def cmd_nuevo(a, base):
     T = cargar_tarifas(base)
     cliente, slug = slugify(a.cliente), a.slug
     if not RE_SLUG.match(slug):
         raise SystemExit("ERROR: el slug va en minúsculas, sin tildes, con guiones y sin fecha")
-    formatos = [f.strip() for f in a.formato.split(",") if f.strip()]
-    malos = [f for f in formatos if f not in T["formatos_validos"]]
-    if not formatos or malos:
-        raise SystemExit(f"ERROR: formato inválido {malos or ''} (válidos: {', '.join(T['formatos_validos'])})")
-    if a.duracion < 15:
-        raise SystemExit("ERROR: --duracion va en segundos (≥ 15)")
+    if bool(a.duracion) != bool(a.formato):
+        raise SystemExit("ERROR: el primer video lleva --duracion y --formato (o ninguno: se agrega después con `video`)")
+    videos = [nuevo_video(T, 1, slug, a.duracion, a.formato, a.titulo, a.tema, a.voz)] if a.duracion else []
     fecha = hoy(a.fecha).isoformat()
     pid = f"{fecha}-{cliente}-{slug}"
     carpeta = os.path.join(dir_proyectos(base), pid)
     if os.path.exists(carpeta):
         raise SystemExit(f"ERROR: ya existe {os.path.relpath(carpeta, RAIZ)}")
-    for sub in CARPETAS.values():
-        os.makedirs(os.path.join(carpeta, sub), exist_ok=True)
     P = {
-        "id": pid,
-        "cliente": {"nombre": a.cliente, "contacto": a.contacto or "", "empresa": a.empresa or ""},
-        "video": {"tema": a.tema or "", "objetivo": a.objetivo or "", "uso": a.uso or "", "duracion_s": a.duracion,
-                  "formatos": formatos, "voz": "sintetica", "idioma": "español"},
+        "version": 2, "id": pid, "nombre": a.nombre or a.tema or slug.replace("-", " ").capitalize(), "definicion": a.definicion or "",
+        "cliente": {"nombre": a.cliente, "contacto": a.contacto or "", "empresa": a.empresa or "", "aprueba": a.aprueba or ""},
+        "objetivo": a.objetivo or "", "publico": a.publico or "", "uso": a.uso or "", "idioma": "español", "no_debe_salir": [],
+        "marca": {"logo": "", "primario": "", "secundario": "", "cierre": "", "contacto": ""},
         "fase": "descubrimiento",
-        "fases": {f["id"]: {"inicio": None, "aprobada": None, "rondas": 0, "rondas_extra": 0} for f in T["fases"]},
-        "insumos_completos": None,
-        "pagos": {p["id"]: None for p in T["pagos"]},
-        "pausa": None,
-        "cotizacion": None,
-        "historial": [],
+        "fases": {f: {"inicio": None, "aprobada": None, "rondas": 0, "rondas_extra": 0} for f in FASES_PROYECTO},
+        "insumos_completos": None, "pagos": {"anticipo": None}, "pausa": None, "cotizacion": None, "videos": videos, "historial": [],
     }
     P["fases"]["descubrimiento"]["inicio"] = fecha
     anotar(P, fecha, "nuevo")
+    docs = os.path.join(carpeta, CARPETAS["insumos"])
+    for d in (os.path.join(carpeta, CARPETAS["propuesta"]), os.path.join(docs, "general"), os.path.join(docs, "marca")):
+        os.makedirs(d)
+    for V in videos:
+        crear_carpetas_video(carpeta, P, V)
     escribir_json(os.path.join(carpeta, "proyecto.json"), P)
     shutil.copy(os.path.join(base, "plantillas", "brief.md"), os.path.join(carpeta, "brief.md"))
-    shutil.copy(os.path.join(base, "plantillas", "insumos.md"), os.path.join(carpeta, CARPETAS["insumos"], "insumos.md"))
-    print(f"OK -> {os.path.relpath(carpeta, RAIZ)} · {duracion_texto(a.duracion)} · {', '.join(formatos)}")
-    print("Siguiente: llena brief.md con la llamada y corre `comprados.py cotizar " + pid + "`")
+    shutil.copy(os.path.join(base, "plantillas", "solicitud.md"), os.path.join(docs, "solicitud.md"))
+    print(f"OK -> {os.path.relpath(carpeta, RAIZ)} · " + (texto_video(videos[0]) if videos else "sin videos todavía"))
+    print("Siguiente: " + siguiente_paso(P))
+    return 0
+
+
+def texto_video(V):
+    return f"{V['n']}. {V['titulo']} · {duracion_texto(V['duracion_s'])} · {', '.join(V['formatos'])}"
+
+
+def abrir(base, ref):
+    carpeta = resolver_proyecto(base, ref)
+    P = leer_json(os.path.join(carpeta, "proyecto.json"))
+    if P.get("version") != 2:
+        raise SystemExit(f"ERROR: {P.get('id')} es de la versión de un solo video: créalo de nuevo con `nuevo` y `video`")
+    return carpeta, P
+
+
+def guardar(carpeta, P):
+    escribir_json(os.path.join(carpeta, "proyecto.json"), P)
+
+
+def elegir_video(P, n):
+    """El video N (o el único del proyecto)."""
+    if n is None:
+        if len(P["videos"]) == 1:
+            return P["videos"][0]
+        raise Negado("el proyecto tiene %d videos: di cuál con --video N (%s)" % (len(P["videos"]), " · ".join(f"{v['n']} {v['slug']}" for v in P["videos"]) or "ninguno"))
+    V = next((v for v in P["videos"] if v["n"] == n), None)
+    if not V:
+        raise Negado(f"no hay video {n} (hay: {', '.join(str(v['n']) for v in P['videos']) or 'ninguno'})")
+    return V
+
+
+def cmd_video(a, base):
+    T = cargar_tarifas(base)
+    carpeta, P = abrir(base, a.proyecto)
+    if P["fase"] not in ("descubrimiento", "propuesta"):
+        raise SystemExit(f"ERROR: la propuesta ya se aceptó (fase «{P['fase']}»): un video más es otra cotización")
+    previo = next((v for v in P["videos"] if v["slug"] == a.slug), None)
+    if a.quitar:
+        if not previo or len(P["videos"]) == 1:
+            raise SystemExit("ERROR: no hay un video «%s» que quitar (o es el único)" % a.slug)
+        previas = {v["slug"]: carpeta_video(P, v) for v in P["videos"]}
+        P["videos"].remove(previo)
+        mover_numeros(carpeta, P, previas, previo)
+        msg = f"video «{a.slug}» fuera (sus carpetas quedan en _retirados/)"
+    else:
+        dur, fmt = a.duracion or (previo or {}).get("duracion_s"), a.formato or ",".join((previo or {}).get("formatos") or [])
+        V = nuevo_video(T, previo["n"] if previo else len(P["videos"]) + 1, a.slug, dur, fmt, a.titulo or (previo or {}).get("titulo"),
+                        a.tema or (previo or {}).get("tema"), a.voz or (previo or {}).get("voz"))
+        if previo:
+            P["videos"][P["videos"].index(previo)] = V
+        else:
+            P["videos"].append(V)
+        crear_carpetas_video(carpeta, P, V)
+        msg = ("corregido: " if previo else "agregado: ") + texto_video(V)
+    anotar(P, hoy(a.fecha).isoformat(), "video", msg)
+    guardar(carpeta, P)
+    print("OK " + msg)
+    if P.get("cotizacion"):
+        print("AVISO: la cotización ya no coincide: vuelve a correr `cotizar`")
+    return 0
+
+
+def mover_numeros(carpeta, P, previas, quitado):
+    """Tras quitar un video: los de después bajan de número; lo del que salió se guarda en _retirados/ (no se borra)."""
+    def mover(a_, b_):
+        if os.path.isdir(a_):
+            os.makedirs(os.path.dirname(b_), exist_ok=True)
+            os.rename(a_, b_)
+    nombre = os.path.basename(previas[quitado["slug"]])
+    mover(os.path.join(carpeta, previas[quitado["slug"]]), os.path.join(carpeta, "_retirados", "videos-" + nombre))
+    mover(os.path.join(carpeta, CARPETAS["insumos"], nombre), os.path.join(carpeta, "_retirados", "documentacion-" + nombre))
+    for k, v in enumerate(P["videos"], 1):
+        v["n"] = k
+        viejo, nuevo = previas[v["slug"]], carpeta_video(P, v)
+        if viejo != nuevo:
+            mover(os.path.join(carpeta, viejo), os.path.join(carpeta, nuevo))
+            mover(os.path.join(carpeta, CARPETAS["insumos"], os.path.basename(viejo)), os.path.join(carpeta, CARPETAS["insumos"], os.path.basename(nuevo)))
+
+
+def cmd_definir(a, base):
+    carpeta, P = abrir(base, a.proyecto)
+    for par in a.pares:
+        k, sep, v = par.partition("=")
+        if not sep or k not in CLAVES_DEFINIR:
+            print(f"ERROR: «{par}»: va CLAVE=VALOR con una de: {', '.join(CLAVES_DEFINIR)}", file=sys.stderr)
+            return 2
+        if k in ("marca.primario", "marca.secundario") and v and not re.fullmatch(r"#[0-9A-Fa-f]{6}", v):
+            print(f"ERROR: {k} es un color #RRGGBB", file=sys.stderr)
+            return 2
+        if k == "marca.logo" and v and not os.path.isfile(os.path.join(carpeta, v)):
+            print(f"ERROR: {k}: no existe «{v}» en la carpeta del proyecto (ponlo en documentacion/marca/)", file=sys.stderr)
+            return 2
+        if k == "no_debe_salir":
+            v = [x.strip() for x in v.split(";") if x.strip()]
+        d, *resto = k.split(".")
+        if resto:
+            P[d][resto[0]] = v
+        else:
+            P[d] = v
+    guardar(carpeta, P)
+    print("OK " + " · ".join(x.partition("=")[0] for x in a.pares))
     return 0
 
 
@@ -397,6 +573,55 @@ def svg_gantt(T, duracion_s, urgente=False):
                + ('<span><i class="l-rev"></i>Revisión del cliente</span>' if T["plazos"].get("ejemplo_revision_dias", 0) else '')
                + '<span><i class="l-aj"></i>Ajustes</span><span><i class="l-gar"></i>Garantía</span><span><i class="l-hito"></i>Hito</span></div>')
     return "".join(s) + leyenda, hitos, total
+
+
+def escalon(T, urgente=False):
+    """Cada cuántos días hábiles arranca el video siguiente: lo que dura la fase más larga (así hay un video por fase a la vez)."""
+    resp = T["plazos"].get("ejemplo_revision_dias", 0)
+    return max(p + resp + max(1, (p + 1) // 2) for p in (plazo_fase(T, f, 60, urgente) for f in ("guion", "storyboard", "video")))
+
+
+def cronograma_videos(T, videos, urgente=False):
+    """El ejemplo de `cronograma` para N videos escalonados: [(video, desde, filas, hitos, entrega)] y el total."""
+    out, paso = [], escalon(T, urgente)
+    for k, V in enumerate(videos):
+        filas, hitos, total = cronograma(T, V["duracion_s"], urgente)
+        out.append((V, k * paso, filas, [(d + k * paso, t, p) for d, t, p in hitos[1:]], total + k * paso))
+    return out, out[-1][4]
+
+
+def svg_gantt_videos(T, videos, urgente=False):
+    """Una fila por video; dentro, sus fases (G guion · S storyboard · V video · E entrega) y la garantía."""
+    plan, total = cronograma_videos(T, videos, urgente)
+    semanas = -(-(total + 5) // 5)
+    span, W, L, top, alto = semanas * 5, 672, 168, 30, 34
+    x = lambda dia: L + dia * (W - L - 4) / span
+    H = top + alto * len(plan) + 8
+    s = [f'<svg class="gantt" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Cronograma por video">']
+    cada = max(1, math.ceil(semanas / 9))
+    for k in range(semanas):
+        x0, x1 = x(k * 5), x(k * 5 + 5)
+        if k % 2 == 0:
+            s.append(f'<rect class="g-banda" x="{x0:.1f}" y="{top - 4}" width="{x1 - x0:.1f}" height="{H - top}"/>')
+        if k % cada == 0:
+            s.append(f'<text class="g-eje" x="{(x0 + x1) / 2:.1f}" y="16" text-anchor="middle">{"Semana " if semanas <= 7 else "S"}{k + 1}</text>')
+    s.append(f'<line class="g-base" x1="{L}" y1="{top - 4}" x2="{W - 4}" y2="{top - 4}"/>')
+    for i, (V, d0, filas, _h, entrega) in enumerate(plan):
+        y = top + i * alto
+        titulo = V["titulo"] if len(V["titulo"]) <= 21 else V["titulo"][:20].rstrip() + "…"
+        s.append(f'<text class="g-fila" x="0" y="{y + 21}">{V["n"]}. {esc(titulo)}</text>')
+        s.append(f'<line class="g-guia" x1="{L}" y1="{y + alto}" x2="{W - 4}" y2="{y + alto}"/>')
+        for fid, tramos in filas:
+            for a, b, tipo in tramos:
+                clase = {"elab": "g-elab", "aj": "g-aj", "gar": "g-gar"}.get(tipo, "g-rev-borde")
+                ancho = x(d0 + b) - x(d0 + a)
+                s.append(f'<rect class="{clase}" x="{x(d0 + a):.1f}" y="{y + 7}" width="{ancho:.1f}" height="20"/>')
+                if tipo == "elab" and ancho >= 13:
+                    s.append(f'<text class="g-letra" x="{x(d0 + a) + ancho / 2:.1f}" y="{y + 21}" text-anchor="middle">{fid[0].upper()}</text>')
+        s.append(f'<path class="g-hito" d="M{x(entrega):.1f},{y + 11} l6,6 l-6,6 l-6,-6 z"/>')
+    s.append("</svg>")
+    return "".join(s) + ('<div class="leyenda"><span><i class="l-elab"></i>G guion · S storyboard · V video · E entrega</span><span><i class="l-aj"></i>Ajustes</span>'
+                         '<span><i class="l-gar"></i>Garantía</span><span><i class="l-hito"></i>Entrega final</span></div>'), plan, total
 
 
 def svg_flujo(T):
@@ -607,6 +832,35 @@ def sec_cronograma(D, duracion_s, urgente, general):
     D.hoja(cuerpo)
 
 
+def sec_cronograma_videos(D, videos, urgente):
+    """El cronograma de un proyecto con varios videos: escalonados, un video por fase a la vez."""
+    T = D.T
+    gantt, plan, total = svg_gantt_videos(T, videos, urgente)
+    resp, paso = T["plazos"]["respuesta_cliente_dias"], escalon(T, urgente)
+    filas = "".join(f'<tr><td>{V["n"]}. {esc(V["titulo"])}</td>' + "".join(f'<td class="n">{d}</td>' for d, _t, _p in hitos) + "</tr>" for V, _d, _f, hitos, _e in plan)
+    diagrama = (D.h1("Cronograma")
+           + f'<p>El cronograma cuenta días hábiles desde que la información del proyecto está completa (día 0). Los {len(videos)} videos '
+             f'van escalonados, en el orden de la tabla: cuando se aprueba el guion de uno empieza el guion del siguiente, cada {paso} días '
+             f'hábiles. Es un ejemplo con sus correcciones enviadas el mismo día; usted tiene hasta {resp} días hábiles para responder, y '
+             f'cada día que use, o cada ronda adicional, corre el calendario de ese video y de los que siguen.</p>'
+           + D.h2("Cronograma del proyecto") + gantt
+           + D.figura(f"Diagrama de Gantt, ejemplo con correcciones el mismo día: {total} días hábiles hasta la última entrega" + (", con entrega urgente." if urgente else ".")))
+    cab = '<table class="tabla"><thead><tr><th>Video</th><th class="n">Guion aprobado</th><th class="n">Storyboard aprobado</th><th class="n">Video aprobado</th><th class="n">Entrega final</th></tr></thead>'
+    cuerpo = (D.h2("Hitos por video") + '<p>Día hábil de cada hito. Al aprobar cada storyboard se paga el segundo desembolso de ese video y, contra su entrega, el final.</p>')
+    if len(videos) <= 8:
+        D.hoja(diagrama + cuerpo + cab + f"<tbody>{filas}</tbody></table>" + D.tabla("Hitos de cada video, en días hábiles desde el día 0."))
+        return
+    D.hoja(diagrama)
+    for k, trozo in enumerate(trozos(filas, 20)):
+        D.hoja((cuerpo if not k else "") + cab + f"<tbody>{trozo}</tbody></table>" + (D.tabla("Hitos de cada video, en días hábiles desde el día 0.") if not k else ""))
+
+
+def trozos(filas, n):
+    """Parte un texto de <tr>…</tr> en grupos de n filas (una tabla larga pasa a la hoja siguiente)."""
+    trs = re.findall(r"<tr.*?</tr>", filas, re.S)
+    return ["".join(trs[i:i + n]) for i in range(0, len(trs), n)] or [""]
+
+
 def fase_def_pago(T, pid):
     return next(p["porcentaje"] for p in T["pagos"] if p["id"] == pid)
 
@@ -617,9 +871,16 @@ def sec_pagos(D, montos=None):
     filas = ""
     for p in (montos or T["pagos"]):
         m = (f'<td class="n">{q(p["monto"])}</td><td class="n">{q(p["con_impuesto"])}</td>' if montos else "")
-        filas += f'<tr><td>{esc(nombre_pago(T, p["id"]))}</td><td>{esc(p["cuando"])}</td><td class="n">{p["porcentaje"]} %</td>{m}</tr>'
+        de = f' · video {p["video"]}' if montos and p.get("video") and sum(1 for x in montos if x["id"] == p["id"]) > 1 else ""
+        filas += f'<tr><td>{esc(nombre_pago(T, p["id"]) + de)}</td><td>{esc(p["cuando"])}</td><td class="n">{p["porcentaje"]} %</td>{m}</tr>'
+    if montos and len(montos) > 16:   # muchos videos: la tabla sigue en otra hoja
+        cab_l = f'<table class="tabla"><thead><tr><th>Desembolso</th><th>Momento</th><th class="n">%</th><th class="n">Monto</th><th class="n">Con {tasa} %</th></tr></thead><tbody>'
+        partes = trozos(filas, 24)
+        for k, x in enumerate(partes[:-1]):
+            D.hoja((D.h2("Forma de pago") if not k else "") + cab_l + x + "</tbody></table>")
+        return cab_l + partes[-1] + "</tbody></table>" + D.tabla("Desembolsos y el hito que los activa.")
     cab = f'<th class="n">Monto</th><th class="n">Con {tasa} %</th>' if montos else ""
-    return (D.h2("Forma de pago") + ("" if montos else '<p>El pago se divide en tres desembolsos ligados a hitos del proyecto.</p>')
+    return (D.h2("Forma de pago") + ("" if montos else '<p>El pago se divide en tres desembolsos ligados a hitos del proyecto. Con varios videos, el anticipo se calcula sobre el total y los otros dos se pagan por video.</p>')
             + f'<table class="tabla"><thead><tr><th>Desembolso</th><th>Momento</th><th class="n">%</th>{cab}</tr></thead><tbody>{filas}</tbody></table>'
             + D.tabla("Desembolsos y el hito que los activa."))
 
@@ -806,58 +1067,109 @@ def paginas_general(T, E, fecha, borrador):
 
 
 def paginas_html(T, P, C, E, borrador):
-    """La propuesta con empresa: la misma base, dirigida a un cliente, con su video, su monto y su calendario."""
-    V, cli = P["video"], P["cliente"]
+    """La propuesta con empresa: la misma base, dirigida a un cliente, con sus videos, su monto y su calendario."""
+    cli, videos = P["cliente"], P["videos"]
+    varios = len(videos) > 1
     Dg = C["desglose"]
     urg = C.get("urgente")
+    titulo = P.get("nombre") or videos[0]["titulo"]
     D = Doc(T, E, f'{C["numero"]} · v{C["version"]}', f'Propuesta técnica y económica · {cli.get("empresa") or cli["nombre"]}', borrador)
-    portada(D, "Propuesta técnica y económica", V.get("tema") or "Video 3D narrado",
-            "Producción de video 3D narrado: alcance, metodología, cronograma, inversión y condiciones.",
+    portada(D, "Propuesta técnica y económica", titulo,
+            ("Producción de %d videos 3D narrados" % len(videos) if varios else "Producción de video 3D narrado") + ": alcance, metodología, cronograma, inversión y condiciones.",
             [("Cotización", C["numero"]), ("Versión", f'{C["version"]}.0'), ("Fecha", C["fecha"]), ("Válida hasta", C["valida_hasta"])],
             para=(cli.get("empresa") or cli["nombre"], cli["nombre"] if cli.get("empresa") else cli.get("contacto")))
     hoja_indice(D)
-    ficha = [("Cliente", cli["nombre"] + (f' · {cli["empresa"]}' if cli.get("empresa") else "")), ("Contacto", cli.get("contacto")),
-             ("Tema", V.get("tema")), ("Objetivo", V.get("objetivo")), ("Uso previsto", V.get("uso")),
-             ("Duración", f'hasta {duracion_texto(V["duracion_s"])}'), ("Formato", ", ".join(V["formatos"])),
-             ("Narración", "Voz sintética (IA) en " + V.get("idioma", "español")), ("Entrega", "Urgente" if urg else None)]
-    largos = [(k, v) for k, v in ficha if v and k in ("Tema", "Objetivo", "Uso previsto")]
-    cortos = [(k, v) for k, v in ficha if v and k not in ("Tema", "Objetivo", "Uso previsto")]
+    V = videos[0]
+    total_s = sum(v["duracion_s"] for v in videos)
+    ficha = [("Cliente", cli["nombre"] + (f' · {cli["empresa"]}' if cli.get("empresa") else "")), ("Contacto", cli.get("contacto")), ("Aprueba", cli.get("aprueba")),
+             ("Definición", P.get("definicion")), ("Tema", None if varios else V.get("tema")), ("Objetivo", P.get("objetivo")), ("Público", P.get("publico")), ("Uso previsto", P.get("uso")),
+             ("Videos", f"{len(videos)}, {duracion_texto(total_s)} en total" if varios else None),
+             ("Duración", None if varios else f'hasta {duracion_texto(V["duracion_s"])}'), ("Formato", None if varios else ", ".join(V["formatos"])),
+             ("Narración", "Voz sintética (IA) en " + P.get("idioma", "español")), ("Entrega", "Urgente" if urg else None)]
+    en_renglon = ("Definición", "Tema", "Objetivo", "Público", "Uso previsto")
+    largos = [(k, v) for k, v in ficha if v and k in en_renglon]
+    cortos = [(k, v) for k, v in ficha if v and k not in en_renglon]
     ficha_h = "".join(f'<tr><th>{esc(k)}</th><td colspan="3">{esc(v)}</td></tr>' for k, v in largos)
     for j in range(0, len(cortos), 2):
         par = cortos[j:j + 2]
         ficha_h += "<tr>" + "".join(f'<th>{esc(k)}</th><td>{esc(v)}</td>' for k, v in par) + ("<th></th><td></td>" if len(par) == 1 else "") + "</tr>"
-    D.hoja(sec_alcance(D, D.h1("Resumen del proyecto")
-                       + D.h2("Datos del proyecto") + f'<table class="det ficha">{ficha_h}</table>'))
+    resumen_h = D.h1("Resumen del proyecto") + D.h2("Datos del proyecto") + f'<table class="det ficha">{ficha_h}</table>'
+    if varios:
+        filas = "".join(f'<tr><td class="c">{v["n"]}</td><td><b>{esc(v["titulo"])}</b>' + (f'<br><span class="gris">{esc(v["tema"])}</span>' if v.get("tema") and v["tema"] != v["titulo"] else "")
+                        + f'</td><td class="nw">hasta {duracion_texto(v["duracion_s"])}</td><td>{", ".join(v["formatos"])}</td></tr>' for v in videos)
+        cab = '<table class="tabla"><thead><tr><th class="c">#</th><th>Video</th><th>Duración</th><th>Formato</th></tr></thead><tbody>'
+        for k, x in enumerate(trozos(filas, 9)):
+            D.hoja((resumen_h + D.h2("Los videos") if not k else "") + cab + x + "</tbody></table>" + (D.tabla("Videos del proyecto, en orden de producción.") if not k else ""))
+        D.hoja(sec_alcance(D, ""))
+    else:
+        partes = sec_alcance(D, resumen_h) if len(largos) <= 3 and sum(len(str(v)) for _k, v in largos) <= 330 else None
+        if partes:
+            D.hoja(partes)
+        else:   # una definición larga: el alcance pasa a su hoja
+            D.hoja(resumen_h)
+            D.hoja(sec_alcance(D, ""))
     D.hoja(sec_metodologia(D))
     hojas_fases(D, V["duracion_s"], urg)
     hoja_formatos(D)
-    sec_cronograma(D, V["duracion_s"], urg, False)
+    if varios:
+        sec_cronograma_videos(D, videos, urg)
+    else:
+        sec_cronograma(D, V["duracion_s"], urg, False)
     tasa = round(T["impuesto"]["tasa"] * 100)
 
-    def det(l):
-        return f' <span class="gris">({esc(l["detalle"])})</span>' if l["detalle"] else ""
-    filas = "".join(f'<tr><td>{esc(l["concepto"])}{det(l)}</td><td class="n">{q(l["monto"])}</td></tr>' for l in Dg["lineas"])
+    def fila(l):
+        det = f' <span class="gris">({esc(l["detalle"])})</span>' if l["detalle"] else ""
+        return f'<tr><td>{esc(l["concepto"])}{det}</td><td class="n">{q(l["monto"])}</td></tr>'
+    filas = ""
+    if varios:
+        for v in videos:
+            suyas = [l for l in Dg["lineas"] if l["video"] == v["n"]]
+            filas += f'<tr class="grupo"><td>{v["n"]}. {esc(v["titulo"])}</td><td class="n">{q(sum(l["monto"] for l in suyas))}</td></tr>' + "".join(fila(l) for l in suyas)
+        filas += "".join(fila(l) for l in Dg["lineas"] if l["video"] is None)
+    else:
+        filas = "".join(fila(l) for l in Dg["lineas"])
     filas += (f'<tr class="sub"><td>Subtotal</td><td class="n">{q(Dg["subtotal"])}</td></tr>'
               f'<tr><td>{tasa} % {esc(T["impuesto"]["nombre"])}</td><td class="n">{q(Dg["impuesto"])}</td></tr>'
               f'<tr class="tot"><td>Total</td><td class="n">{q(Dg["total"])}</td></tr>')
-    D.hoja(D.h1("Inversión") + D.h2("Detalle")
-           + f'<table class="tabla"><thead><tr><th>Concepto</th><th class="n">Monto</th></tr></thead><tbody>{filas}</tbody></table>'
-           + D.tabla("Inversión del proyecto, en quetzales; el impuesto se suma al facturar.")
-           + sec_pagos(D, Dg["pagos"]) + sec_extras(D))
+    cab = '<table class="tabla"><thead><tr><th>Concepto</th><th class="n">Monto</th></tr></thead><tbody>'
+    trs = trozos(filas, 22)
+    cuerpo = D.h1("Inversión") + D.h2("Detalle")
+    for x in trs[:-1]:
+        D.hoja(cuerpo + cab + x + "</tbody></table>")
+        cuerpo = ""
+    cuerpo += cab + trs[-1] + "</tbody></table>" + D.tabla("Inversión del proyecto, en quetzales; el impuesto se suma al facturar.")
+    if varios:
+        D.hoja(cuerpo)
+        if len(Dg["pagos"]) <= 7:
+            D.hoja(sec_pagos(D, Dg["pagos"]) + sec_extras(D))
+        else:
+            D.hoja(sec_pagos(D, Dg["pagos"]))
+            D.hoja(sec_extras(D))
+    else:
+        D.hoja(cuerpo + sec_pagos(D, Dg["pagos"]) + sec_extras(D))
     D.hoja(sec_cambios(D))
     hoja_terminos(D)
     hojas_preguntas(D)
     D.hoja(D.h1("Aceptación")
            + '<p>Con su firma, o con su aprobación por escrito y el pago del anticipo, el cliente acepta esta propuesta, su alcance '
              'y sus términos. El cronograma inicia cuando la información del proyecto está completa.</p>'
-           + f'<div class="firmas"><div class="firma"><span class="quien">{esc(cli["nombre"])}</span><span>Cliente</span><span>Firma y fecha</span></div>'
-             f'<div class="firma"><span class="quien">{esc(E["nombre"])}</span><span>Productor · NIT {esc(E.get("nit", ""))}</span><span>Firma y fecha</span></div></div>'
+           + firmas(cli, E)
            + D.h1("Información del productor").replace('class="h1"', 'class="h1 aparte"', 1) + sec_productor(D))
     return D.html()
 
 
-def armar_documento(base, titulo, paginas):
-    plantilla = open(os.path.join(base, "plantillas", "cotizacion.html"), encoding="utf-8").read()
+def firmas(cli, E):
+    return (f'<div class="firmas"><div class="firma"><span class="quien">{esc(cli.get("aprueba") or cli["nombre"])}</span><span>Cliente</span><span>Firma y fecha</span></div>'
+            f'<div class="firma"><span class="quien">{esc(E["nombre"])}</span><span>Productor · NIT {esc(E.get("nit", ""))}</span><span>Firma y fecha</span></div></div>')
+
+
+def armar_documento(base, titulo, paginas, plantilla="cotizacion.html"):
+    """Llena una plantilla. guion.html y storyboard.html traen {{ESTILO_BASE}}: la hoja de estilos de cotizacion.html (la única
+    fuente del estilo de los tres documentos) y solo suman lo suyo."""
+    base_css = open(os.path.join(base, "plantillas", "cotizacion.html"), encoding="utf-8").read()
+    plantilla = open(os.path.join(base, "plantillas", plantilla), encoding="utf-8").read()
+    if "{{ESTILO_BASE}}" in plantilla:
+        plantilla = plantilla.replace("{{ESTILO_BASE}}", base_css.split("<style>", 1)[1].split("</style>", 1)[0])
     doc = (plantilla.replace("{{TITULO}}", esc(titulo)).replace("{{RAIZ_CSS}}", css_raiz()).replace("{{PAGINAS}}", paginas))
     if re.search(r"#[0-9A-Fa-f]{3,8}\b", re.sub(r":root \{[^}]*\}", "", doc).split("<body", 1)[0].split("<style>", 1)[-1]):
         raise SystemExit("ERROR: hay un color hex fuera de :root en la plantilla (regla 4: colores solo por variables)")
@@ -898,27 +1210,26 @@ def cmd_general(a, base):
 def parse_extras(lista):
     out = []
     for x in lista or []:
-        ident, _, n = x.partition(":")
+        x0, _, de = x.partition("@")
+        ident, _, n = x0.partition(":")
         try:
-            cant = int(n) if n else 1
+            cant, nv = int(n) if n else 1, int(de) if de else None
         except ValueError:
-            raise SystemExit(f"ERROR: --extra {x}: la cantidad va como ID:N")
+            raise SystemExit(f"ERROR: --extra {x}: va como ID[:cantidad][@video]")
         if cant < 1:
             raise SystemExit(f"ERROR: --extra {x}: cantidad ≥ 1")
-        out.append((ident, cant))
+        out.append((ident, cant, nv))
     return out
 
 
 def cmd_cotizar(a, base):
     T = cargar_tarifas(base)
-    carpeta = resolver_proyecto(base, a.proyecto)
-    ruta = os.path.join(carpeta, "proyecto.json")
-    P = leer_json(ruta)
+    carpeta, P = abrir(base, a.proyecto)
     if P["fase"] not in ("descubrimiento", "propuesta"):
         raise SystemExit(f"ERROR: el proyecto ya está en «{P['fase']}»: la cotización quedó aceptada")
     extras = parse_extras(a.extra)
     try:
-        D = precio(T, P["video"]["duracion_s"], P["video"]["formatos"], extras, a.urgente, a.descuento or 0)
+        D = precio_proyecto(T, P["videos"], extras, a.urgente, a.descuento or 0)
     except ValueError as e:
         raise SystemExit(f"ERROR: {e}")
     f = hoy(a.fecha)
@@ -956,31 +1267,49 @@ def cmd_cotizar(a, base):
         P["fase"] = "propuesta"
         P["fases"]["propuesta"]["inicio"] = f.isoformat()
     anotar(P, f.isoformat(), f"cotizacion v{version}", f"{numero} · subtotal {q(D['subtotal'])}")
-    escribir_json(ruta, P)
+    guardar(carpeta, P)
     print(f"OK {numero} v{version} · subtotal {q(D['subtotal'])} + {round(T['impuesto']['tasa'] * 100)} % {q(D['impuesto'])} = {q(D['total'])}")
-    print("   pagos: " + " · ".join(f"{p['porcentaje']} % {q(p['monto'])}" for p in D["pagos"]))
+    print("   pagos: " + " · ".join((f"video {p['video']} " if p["video"] and len(P["videos"]) > 1 else "") + f"{p['porcentaje']} % {q(p['monto'])}" for p in D["pagos"]))
     return 0
 
 
 # ---------------------------------------------------------------- avanzar
-def pagado(P, pid):
-    return bool(P["pagos"].get(pid))
+ANTES_DE_APROBAR = {"guion": "guion", "storyboard": "storyboard", "video": "revision"}   # fase → el envío que se aprueba
 
 
-def avanzar(T, P, accion, fecha, nota=None, valor=None, extra_cobrada=False):
-    """Aplica un paso sobre P (en memoria). Levanta Negado si no se permite."""
-    orden = orden_fases(T)
-    fase = P["fase"]
+def envios(V, fid):
+    """Lo que ya se le mandó al cliente en esa fase: [{v, fecha, archivos, huella}] (lo anota scripts/encargo.py)."""
+    return (V.get("envios") or {}).get(ANTES_DE_APROBAR.get(fid, fid)) or []
+
+
+def anotar_envio(P, V, clase, fecha, archivos, huella=None):
+    """Anota una versión enviada al cliente. `clase`: guion | storyboard | revision | final. → el número de versión."""
+    fase = {"revision": "video", "final": "entrega"}.get(clase, clase)
+    if P.get("pausa"):
+        raise Negado("el proyecto está en pausa: usa --reanudar")
+    if V["fase"] != fase:
+        raise Negado(f"video {V['n']}: está en «{V['fase']}», no en «{fase}»")
+    if clase == "final" and not V["pagos"].get("final"):
+        raise Negado(f"video {V['n']}: no hay final sin el último pago anotado (--pago final)")
+    E = V["envios"].setdefault(clase, [])
+    E.append({"v": len(E) + 1, "fecha": fecha, "archivos": archivos, "huella": huella})
+    anotar(P, fecha, f"video {V['n']}: {clase} v{len(E)}")
+    return len(E)
+
+
+def empezar(T, P, V, fecha):
+    V["fase"] = "guion"
+    V["fases"]["guion"]["inicio"] = fecha
+
+
+def siguiente_pendiente(P):
+    return next((v for v in P["videos"] if v["fase"] == "pendiente"), None)
+
+
+def avanzar(T, P, accion, fecha, nota=None, valor=None, extra_cobrada=False, video=None):
+    """Aplica un paso sobre P (en memoria). Levanta Negado si no se permite. En «produccion» el paso es de UN video."""
     if P.get("pausa") and accion not in ("reanudar", "pago"):
         raise Negado(f"el proyecto está en pausa desde {P['pausa']}: usa --reanudar")
-    if accion == "pago":
-        if valor not in P["pagos"]:
-            raise Negado(f"pago desconocido: {valor} (válidos: {', '.join(P['pagos'])})")
-        if P["pagos"][valor]:
-            raise Negado(f"el pago «{valor}» ya está anotado ({P['pagos'][valor]})")
-        P["pagos"][valor] = fecha
-        anotar(P, fecha, f"pago {valor}", nota)
-        return f"pago «{valor}» anotado"
     if accion == "pausa":
         if P.get("pausa"):
             raise Negado("ya está en pausa")
@@ -993,94 +1322,223 @@ def avanzar(T, P, accion, fecha, nota=None, valor=None, extra_cobrada=False):
         anotar(P, fecha, "reanudar", f"pausa desde {P['pausa']}")
         P["pausa"] = None
         return "proyecto reanudado"
-    if fase == "cerrado":
+    if accion == "pago":
+        validos = [p["id"] for p in T["pagos"]]
+        if valor not in validos:
+            raise Negado(f"pago desconocido: {valor} (válidos: {', '.join(validos)})")
+        V = None if valor == "anticipo" else elegir_video(P, video)
+        d, de = (P["pagos"], "") if V is None else (V["pagos"], f" del video {V['n']}")
+        if not P.get("cotizacion"):
+            raise Negado("no hay cotización: corre `cotizar` primero")
+        if d.get(valor):
+            raise Negado(f"el pago «{valor}»{de} ya está anotado ({d[valor]})")
+        d[valor] = fecha
+        anotar(P, fecha, f"pago {valor}{de}", nota)
+        return f"pago «{valor}»{de} anotado"
+    if P["fase"] == "cerrado":
         raise Negado("el proyecto ya está cerrado")
-    F = P["fases"][fase]
+    if P["fase"] == "produccion":
+        return avanzar_video(T, P, elegir_video(P, video), accion, fecha, nota, valor, extra_cobrada)
+    if accion in ("empezar", "volver"):
+        raise Negado(f"el proyecto está en «{P['fase']}»: --{accion} es de un video en producción")
+    fase, F = P["fase"], P["fases"][P["fase"]]
     if accion == "ronda":
         incl = fase_def(T, fase)["rondas"]
-        if fase in ("descubrimiento", "insumos", "entrega", "garantia") or (incl == 0 and fase != "propuesta"):
+        if fase != "propuesta":
             raise Negado(f"la fase «{fase}» no lleva rondas de cambios")
         if F["rondas"] + 1 > incl and not extra_cobrada:
-            raise Negado(f"«{fase}» ya usó sus {incl} ronda(s) incluidas: una más se cobra (ronda_{fase} en tarifas.json); "
-                         "repite con --extra-cobrada cuando el cliente la acepte")
+            raise Negado(f"«{fase}» ya usó sus {incl} ajuste(s); repite con --extra-cobrada si lo aceptas")
         F["rondas"] += 1
-        F["ultima_ronda"] = fecha   # el plazo vuelve a correr desde cada lista de cambios consolidada
-        if F["rondas"] > incl:
-            F["rondas_extra"] += 1
-        anotar(P, fecha, f"ronda {fase} {F['rondas']}" + (" (extra cobrada)" if F["rondas"] > incl else ""), nota)
+        F["ultima_ronda"] = fecha
+        anotar(P, fecha, f"ronda {fase} {F['rondas']}", nota)
         return f"ronda {F['rondas']} de «{fase}» (incluidas: {incl})"
     if accion == "aprobar":
+        if fase == "descubrimiento":
+            raise Negado("el descubrimiento se cierra con `cotizar`")
         if fase == "propuesta":
             if not P.get("cotizacion"):
                 raise Negado("no hay cotización: corre `cotizar` primero")
-            if not pagado(P, "anticipo"):
+            if P["cotizacion"]["desglose"] != precio_actual(T, P):
+                raise Negado("los videos cambiaron después de la última cotización: corre `cotizar` otra vez")
+            if not P["pagos"].get("anticipo"):
                 raise Negado("la propuesta se acepta con el anticipo: anota --pago anticipo")
+        orden = orden_fases(T)
+        F["aprobada"] = fecha
+        P["fase"] = siguiente = orden[orden.index(fase) + 1]
         if fase == "insumos":
             P["insumos_completos"] = fecha
-        if fase == "storyboard" and not pagado(P, "storyboard"):
-            raise Negado("el storyboard aprobado lleva el segundo pago: anota --pago storyboard")
-        if fase == "video" and not pagado(P, "final"):
-            raise Negado("la entrega final va contra el último pago: anota --pago final")
-        F["aprobada"] = fecha
-        siguiente = orden[orden.index(fase) + 1]
-        P["fase"] = siguiente
-        if siguiente in P["fases"]:
+            empezar(T, P, P["videos"][0], fecha)
+        else:
             P["fases"][siguiente]["inicio"] = fecha
         anotar(P, fecha, f"aprobada {fase} → {siguiente}", nota)
-        return f"«{fase}» aprobada → «{siguiente}»"
+        return f"«{fase}» aprobada → «{siguiente}»" + (f" · empieza el guion del video 1 ({P['videos'][0]['slug']})" if fase == "insumos" else "")
     raise Negado(f"acción desconocida: {accion}")
+
+
+def precio_actual(T, P):
+    C = P["cotizacion"]
+    return precio_proyecto(T, P["videos"], [tuple(e) for e in C["extras"]], C["urgente"], C["descuento"])
+
+
+def avanzar_video(T, P, V, accion, fecha, nota, valor, extra_cobrada):
+    orden, fase, de = orden_video(T), V["fase"], f"video {V['n']}: "
+    if accion == "empezar":
+        if fase != "pendiente":
+            raise Negado(f"{de}ya empezó (fase «{fase}»)")
+        empezar(T, P, V, fecha)
+        anotar(P, fecha, f"{de}empieza el guion", nota)
+        return f"{de}empieza el guion"
+    if accion == "volver":
+        if valor not in ANTES_DE_APROBAR or orden.index(valor) >= orden.index(fase):
+            raise Negado(f"{de}--volver va a una fase ya aprobada ({', '.join(f for f in ANTES_DE_APROBAR if orden.index(f) < orden.index(fase)) or 'ninguna todavía'})")
+        if not extra_cobrada:
+            raise Negado(f"{de}volver a «{valor}» es una ronda adicional (ronda_{valor}, {q(T['extras']['ronda_' + valor]['precio'])}); repite con --extra-cobrada "
+                         "cuando el cliente la acepte")
+        for f in orden[orden.index(valor):-1]:
+            V["fases"][f]["aprobada"] = None
+            if f != valor:
+                V["fases"][f]["inicio"] = None
+            if f in V["aprobado"]:
+                V.setdefault("aprobado_antes", []).append(dict(V["aprobado"].pop(f), fase=f, reabierta=fecha))
+        F = V["fases"][valor]
+        F["rondas"] += 1
+        F["rondas_extra"] += 1
+        F["ultima_ronda"] = fecha
+        V["fase"] = valor
+        anotar(P, fecha, f"{de}vuelve a {valor} (ronda extra cobrada)", nota)
+        return f"{de}de «{fase}» vuelve a «{valor}»: lo que se apruebe otra vez reemplaza a lo anterior"
+    if fase == "pendiente":
+        raise Negado(f"{de}todavía no empieza: usa --empezar (o aprueba el guion del video anterior)")
+    if fase == "cerrado":
+        raise Negado(f"{de}ya está cerrado (un cambio ahora: --volver video --extra-cobrada, o una cotización nueva)")
+    F = V["fases"][fase]
+    if accion == "ronda":
+        incl = fase_def(T, fase)["rondas"]
+        if not incl:
+            raise Negado(f"{de}la fase «{fase}» no lleva rondas de cambios (un cambio tras la entrega: --volver video --extra-cobrada)")
+        if not envios(V, fase):
+            raise Negado(f"{de}no se ha enviado nada en «{fase}»: no hay sobre qué pedir cambios")
+        if F["rondas"] + 1 > incl + F["rondas_extra"] and not extra_cobrada:
+            raise Negado(f"{de}«{fase}» ya usó sus {incl} ronda(s) incluidas: una más se cobra (ronda_{fase} en tarifas.json); "
+                         "repite con --extra-cobrada cuando el cliente la acepte")
+        if F["rondas"] + 1 > incl + F["rondas_extra"]:
+            F["rondas_extra"] += 1
+        F["rondas"] += 1
+        F["ultima_ronda"] = fecha   # el plazo vuelve a correr desde cada lista de cambios consolidada
+        anotar(P, fecha, f"{de}ronda {fase} {F['rondas']}" + (" (extra cobrada)" if F["rondas"] > incl else ""), nota)
+        return f"{de}ronda {F['rondas']} de «{fase}» (incluidas: {incl})"
+    if accion != "aprobar":
+        raise Negado(f"acción desconocida: {accion}")
+    if fase in ANTES_DE_APROBAR:
+        E = envios(V, fase)
+        if not E:
+            raise Negado(f"{de}no se le ha enviado al cliente nada de «{fase}»: no hay qué aprobar")
+        if F.get("ultima_ronda") and F["ultima_ronda"] > E[-1]["fecha"]:
+            raise Negado(f"{de}hay una lista de cambios del {F['ultima_ronda']} y lo último enviado es la v{E[-1]['v']} del {E[-1]['fecha']}: envía la versión corregida primero")
+    if fase == "storyboard" and not V["pagos"].get("storyboard"):
+        raise Negado(f"{de}el storyboard aprobado lleva el segundo pago: anota --pago storyboard")
+    if fase == "video" and not V["pagos"].get("final"):
+        raise Negado(f"{de}la entrega final va contra el último pago: anota --pago final")
+    if fase == "entrega" and not (V.get("envios") or {}).get("final"):
+        raise Negado(f"{de}todavía no hay archivos finales: corre `final` primero")
+    if fase in ANTES_DE_APROBAR:
+        V["aprobado"][fase] = {"v": E[-1]["v"], "fecha": fecha, "huella": E[-1].get("huella")}   # lo aprobado queda congelado
+    F["aprobada"] = fecha
+    V["fase"] = siguiente = orden[orden.index(fase) + 1]
+    if siguiente in V["fases"]:
+        V["fases"][siguiente]["inicio"] = fecha
+    anotar(P, fecha, f"{de}aprobada {fase} → {siguiente}", nota)
+    msg = f"{de}«{fase}» aprobada → «{siguiente}»"
+    otro = siguiente_pendiente(P)
+    if fase == "guion" and otro and not any(v["fase"] == "guion" for v in P["videos"]):   # escalonados: un video por fase a la vez
+        empezar(T, P, otro, fecha)
+        anotar(P, fecha, f"video {otro['n']}: empieza el guion")
+        msg += f" · empieza el guion del video {otro['n']} ({otro['slug']})"
+    if all(v["fase"] == "cerrado" for v in P["videos"]):
+        P["fase"] = "cerrado"
+        anotar(P, fecha, "proyecto cerrado")
+        msg += " · proyecto cerrado"
+    return msg
 
 
 def cmd_avanzar(a, base):
     T = cargar_tarifas(base)
-    carpeta = resolver_proyecto(base, a.proyecto)
-    ruta = os.path.join(carpeta, "proyecto.json")
-    P = leer_json(ruta)
-    acciones = [x for x in ("aprobar", "ronda", "pausa", "reanudar") if getattr(a, x)] + (["pago"] if a.pago else [])
+    carpeta, P = abrir(base, a.proyecto)
+    acciones = [x for x in ("aprobar", "ronda", "pausa", "reanudar", "empezar") if getattr(a, x)] + [x for x in ("pago", "volver") if getattr(a, x)]
     if len(acciones) != 1:
-        print("ERROR: una sola acción: --aprobar | --ronda | --pago X | --pausa | --reanudar", file=sys.stderr)
+        print("ERROR: una sola acción: --aprobar | --ronda | --pago X | --empezar | --volver FASE | --pausa | --reanudar", file=sys.stderr)
         return 2
     try:
-        msg = avanzar(T, P, acciones[0], hoy(a.fecha).isoformat(), a.nota, a.pago, a.extra_cobrada)
+        if acciones[0] == "aprobar" and P["fase"] == "insumos":
+            import encargo_docs as ED
+            faltan = ED.faltan_insumos(carpeta, P)
+            if faltan:
+                raise Negado("la documentación no está completa:\n  - " + "\n  - ".join(faltan))
+        msg = avanzar(T, P, acciones[0], hoy(a.fecha).isoformat(), a.nota, a.pago or a.volver, a.extra_cobrada, a.video)
     except Negado as e:
         print(f"NEGADO: {e}", file=sys.stderr)
         return 1
-    escribir_json(ruta, P)
+    guardar(carpeta, P)
     print(f"OK {P['id']}: {msg}")
     return 0
 
 
 # ---------------------------------------------------------------- estado
+def linea_plazo(T, fid, F, duracion_s, urgente, fecha, sangria="  "):
+    plazo = plazo_fase(T, fid, duracion_s, urgente)
+    if not F.get("inicio") or not plazo:
+        return None
+    desde = max(x for x in (F.get("inicio"), F.get("ultima_ronda")) if x)
+    corridos = dias_habiles(desde, fecha)
+    return f"{sangria}plazo: {corridos} de {plazo} días hábiles desde {desde} (vence {sumar_habiles(desde, plazo)})" + ("  ← VENCIDO" if corridos > plazo else "")
+
+
+def resumen_video(T, P, V, fecha):
+    C, fase = P.get("cotizacion") or {}, V["fase"]
+    out = [f"  video {texto_video(V)}", f"    fase: {fase}"]
+    if fase in V["fases"]:
+        F, incl = V["fases"][fase], fase_def(T, fase)["rondas"]
+        if incl:
+            out[-1] += f" · rondas: {F['rondas']} de {incl} incluidas" + (f" ({F['rondas_extra']} extra cobradas)" if F["rondas_extra"] else "")
+        E = envios(V, fase)
+        # el plazo es del productor: corre hasta que envía; después el que tiene la pelota es el cliente
+        if E and E[-1]["fecha"] >= max(F.get("inicio") or "", F.get("ultima_ronda") or ""):
+            out.append(f"    enviado: v{E[-1]['v']} el {E[-1]['fecha']}; espera al cliente hace {dias_habiles(E[-1]['fecha'], fecha)} días hábiles")
+        else:
+            l = linea_plazo(T, fase, F, V["duracion_s"], C.get("urgente"), fecha, "    ")
+            if l:
+                out.append(l)
+    if V["aprobado"]:
+        out.append("    aprobado: " + " · ".join(f"{f} v{x['v']} ({x['fecha']})" for f, x in V["aprobado"].items()))
+    out.append("    pagos: " + " · ".join(f"{p['id']} {p['porcentaje']} %: {'✓ ' + V['pagos'][p['id']] if V['pagos'].get(p['id']) else 'pendiente'}" for p in T["pagos"] if p["id"] in V["pagos"]))
+    s = siguiente_video(P, V)
+    if s:
+        out.append("    siguiente: " + s)
+    return out
+
+
 def resumen(T, P, fecha):
     fase = P["fase"]
-    lineas = [f"{P['id']} · {P['cliente']['nombre']} · {duracion_texto(P['video']['duracion_s'])} · {', '.join(P['video']['formatos'])}"]
-    est = f"  fase: {fase}"
-    if P.get("pausa"):
-        est += f" (EN PAUSA desde {P['pausa']})"
-    lineas.append(est)
+    lineas = [f"{P['id']} · {P['cliente']['nombre']} · {P['nombre']} · {len(P['videos'])} video(s)"]
+    lineas.append(f"  fase: {fase}" + (f" (EN PAUSA desde {P['pausa']})" if P.get("pausa") else ""))
     C = P.get("cotizacion")
     if C:
         lineas.append(f"  cotización: {C['numero']} v{C['version']} · subtotal {q(C['desglose']['subtotal'])} · total {q(C['desglose']['total'])}")
-    if fase in P["fases"]:
-        F = P["fases"][fase]
-        incl = fase_def(T, fase)["rondas"]
-        if incl or F["rondas"]:
-            lineas.append(f"  rondas: {F['rondas']} de {incl} incluidas" + (f" ({F['rondas_extra']} extra cobradas)" if F["rondas_extra"] else ""))
-        C2 = P.get("cotizacion") or {}
-        plazo = plazo_fase(T, fase, P["video"]["duracion_s"], C2.get("urgente"))
-        desde = max(x for x in (F.get("inicio"), F.get("ultima_ronda")) if x) if F.get("inicio") else None
-        if desde and plazo:
-            corridos = dias_habiles(desde, fecha)
-            vence = sumar_habiles(desde, plazo)
-            marca = "  ← VENCIDO" if corridos > plazo else ""
-            lineas.append(f"  plazo: {corridos} de {plazo} días hábiles desde {desde} (vence {vence}){marca}")
-        if fase == "insumos" and F.get("inicio"):
-            espera = dias_habiles(F["inicio"], fecha)
-            lineas.append(f"  esperando insumos hace {espera} días hábiles (el reloj de producción no corre)")
-            if espera >= T["plazos"]["pausa_dias"]:
-                lineas.append("  ← pasa el umbral de pausa: considera --pausa")
-    pagos = " · ".join(f"{p['id']} {p['porcentaje']} %: {'✓ ' + P['pagos'][p['id']] if P['pagos'].get(p['id']) else 'pendiente'}" for p in T["pagos"])
-    lineas.append(f"  pagos: {pagos}")
+    if fase == "propuesta":
+        l = linea_plazo(T, fase, P["fases"][fase], 60, (C or {}).get("urgente"), fecha)
+        if l and not C:
+            lineas.append(l)
+    if fase == "insumos" and P["fases"]["insumos"].get("inicio"):
+        espera = dias_habiles(P["fases"]["insumos"]["inicio"], fecha)
+        lineas.append(f"  esperando la documentación hace {espera} días hábiles (el reloj de producción no corre)")
+        if espera >= T["plazos"]["pausa_dias"]:
+            lineas.append("  ← pasa el umbral de pausa: considera --pausa")
+    lineas.append(f"  anticipo: {'✓ ' + P['pagos']['anticipo'] if P['pagos'].get('anticipo') else 'pendiente'}")
+    if fase in ("produccion", "cerrado"):
+        for V in P["videos"]:
+            lineas += resumen_video(T, P, V, fecha)
+    else:
+        lineas += [f"  video {texto_video(V)}" for V in P["videos"]]
     falta = siguiente_paso(P)
     if falta:
         lineas.append(f"  siguiente: {falta}")
@@ -1088,20 +1546,30 @@ def resumen(T, P, fecha):
 
 
 def siguiente_paso(P):
-    f = P["fase"]
+    """Lo que toca en el proyecto (en producción, cada video dice lo suyo)."""
     if P.get("pausa"):
         return "--reanudar cuando el cliente responda"
-    return {
-        "descubrimiento": "llenar brief.md y `cotizar`",
-        "propuesta": "que el cliente acepte: --pago anticipo y --aprobar",
-        "insumos": "completar 02-insumos/insumos.md y --aprobar (arranca el reloj)",
-        "guion": "entregar el guion; --ronda por cada lista de cambios; --aprobar",
-        "storyboard": "entregar el storyboard; --ronda; --pago storyboard y --aprobar",
-        "video": "entregar la preliminar con marca de agua; --ronda; --pago final y --aprobar",
-        "entrega": "entregar el MP4 final y el .srt en 06-entrega/; --aprobar abre la garantía",
-        "garantia": "--aprobar al vencer la garantía para cerrar",
-        "cerrado": "",
-    }.get(f, "")
+    if P["fase"] == "descubrimiento":
+        return "llenar brief.md con la llamada" + ("" if P["videos"] else ", agregar los videos con `video`") + " y `cotizar`"
+    return {"propuesta": "que el cliente acepte: --pago anticipo y --aprobar",
+            "insumos": "poner lo del cliente en documentacion/, correr `documentar`, completar solicitud.md y --aprobar (arranca el reloj)"}.get(P["fase"], "")
+
+
+def siguiente_video(P, V):
+    f = V["fase"]
+    if P.get("pausa"):
+        return ""
+    if f in ANTES_DE_APROBAR:
+        F, E = V["fases"][f], envios(V, f)
+        if E and E[-1]["fecha"] >= (F.get("ultima_ronda") or ""):
+            return "--ronda por cada lista de cambios; al aprobarlo, " + {"guion": "--aprobar (el texto queda congelado)", "storyboard": "--pago storyboard y --aprobar",
+                                                                       "video": "--pago final y --aprobar"}[f]
+        return {"guion": "ficha.json (encargo-documentalista) → guion.json (encargo-guionista) → `guion`",
+                "storyboard": "`maqueta`, el Workflow video3d en modo encargo y `storyboard`",
+                "video": "la voz, `producir` y `revision` (con marca de agua)"}[f]
+    return {"pendiente": "espera el guion del video anterior (o --empezar)",
+            "entrega": "--aprobar cuando confirme que los recibió (abre la garantía)" if (V.get("envios") or {}).get("final") else "`final` (sin marca de agua) y mandar el enlace",
+            "garantia": "--aprobar al vencer la garantía para cerrar"}.get(f, "")
 
 
 def cmd_estado(a, base):
@@ -1112,7 +1580,7 @@ def cmd_estado(a, base):
         print("Sin proyectos en videos-comprados/proyectos/ (empieza con `comprados.py nuevo`).")
         return 0
     for d in carpetas:
-        print(resumen(T, leer_json(os.path.join(d, "proyecto.json")), fecha))
+        print(resumen(T, abrir(base, d)[1], fecha))
     return 0
 
 
@@ -1164,27 +1632,51 @@ def revisar_tarifas(T):
 
 def revisar_proyecto(T, P):
     f = []
-    if P.get("fase") not in orden_fases(T):
-        f.append(f"fase desconocida: {P.get('fase')}")
-    for fmt in P["video"].get("formatos", []):
-        if fmt not in T["formatos_validos"]:
-            f.append(f"formato inválido: {fmt}")
-    orden = orden_fases(T)
-    k = orden.index(P["fase"]) if P.get("fase") in orden else 0
+    if P.get("version") != 2:
+        return ["es de la versión de un solo video"]
+    orden, ov = orden_fases(T), orden_video(T)
+    if P.get("fase") not in orden:
+        return [f"fase desconocida: {P.get('fase')}"]
+    k = orden.index(P["fase"])
     if k > orden.index("propuesta") and not P["pagos"].get("anticipo"):
         f.append("pasó la propuesta sin anticipo")
-    if k > orden.index("storyboard") and not P["pagos"].get("storyboard"):
-        f.append("pasó el storyboard sin el segundo pago")
-    if k > orden.index("video") and not P["pagos"].get("final"):
-        f.append("llegó a la entrega final sin el último pago")
-    for fid, F in P["fases"].items():
-        try:
-            incl = fase_def(T, fid)["rondas"]
-        except KeyError:
-            f.append(f"fase desconocida en fases: {fid}")
+    if k > orden.index("propuesta") and not P["videos"]:
+        f.append("pasó la propuesta sin videos")
+    if [v.get("n") for v in P["videos"]] != list(range(1, len(P["videos"]) + 1)):
+        f.append("los videos no van numerados 1…N")
+    if len({v["slug"] for v in P["videos"]}) != len(P["videos"]):
+        f.append("dos videos con el mismo slug")
+    for V in P["videos"]:
+        de = f"video {V['n']}: "
+        f += [f"{de}formato inválido: {x}" for x in V["formatos"] if x not in T["formatos_validos"]]
+        if V["fase"] not in ov:
+            f.append(f"{de}fase desconocida: {V['fase']}")
             continue
-        if F["rondas"] - F["rondas_extra"] > incl and fid != "propuesta":
-            f.append(f"«{fid}» tiene más rondas sin cobrar ({F['rondas'] - F['rondas_extra']}) que las incluidas ({incl})")
+        i = ov.index(V["fase"])
+        if i and k < orden.index("produccion"):
+            f.append(f"{de}en «{V['fase']}» y el proyecto todavía está en «{P['fase']}»")
+        for fid, pago, msg in (("storyboard", "storyboard", "pasó el storyboard sin su segundo pago"), ("video", "final", "llegó a la entrega final sin su último pago")):
+            if i > ov.index(fid) and not V["pagos"].get(pago):
+                f.append(de + msg)
+        for fid in ANTES_DE_APROBAR:
+            if i > ov.index(fid) and fid not in V["aprobado"]:
+                f.append(f"{de}pasó «{fid}» sin una versión aprobada")
+        for fid, F in V["fases"].items():
+            incl = fase_def(T, fid)["rondas"]
+            if F["rondas"] - F["rondas_extra"] > incl:
+                f.append(f"{de}«{fid}» tiene más rondas sin cobrar ({F['rondas'] - F['rondas_extra']}) que las incluidas ({incl})")
+    return f
+
+
+def revisar_privacidad(P):
+    """Nada de un cliente en archivos que git publicaría (el repo es público): su nombre, su empresa o el id del proyecto."""
+    nombres = {x.strip() for x in (P["cliente"].get("nombre"), P["cliente"].get("empresa"), P["id"], P["id"][11:]) if x and len(x.strip()) >= 5}
+    f = []
+    for x in sorted(nombres):
+        r = subprocess.run(["git", "grep", "-l", "-i", "-F", "--untracked", "-e", x], cwd=RAIZ, capture_output=True, text=True)
+        for a_ in r.stdout.split("\n")[:5]:
+            if a_:
+                f.append(f"privacidad: «{x}» aparece en {a_}, que git publica (el repo es público)")
     return f
 
 
@@ -1195,7 +1687,13 @@ def cmd_check(a, base):
     fx = os.path.join(base, "_fixture", "proyecto.json")
     rutas = [os.path.join(d, "proyecto.json") for d in carpetas] + ([fx] if not a.proyecto and os.path.isfile(fx) else [])
     for r in rutas:
-        fallas += [f"{os.path.relpath(r, RAIZ)}: {x}" for x in revisar_proyecto(T, leer_json(r))]
+        P = leer_json(r)
+        fallas += [f"{os.path.relpath(r, RAIZ)}: {x}" for x in revisar_proyecto(T, P)]
+        if r != fx and P.get("version") == 2 and os.path.abspath(base) == DIR_DEF:
+            fallas += [f"{P['id']}: {x}" for x in revisar_privacidad(P)]
+    if os.path.abspath(base) == DIR_DEF:
+        r = subprocess.run(["git", "ls-files", "videos-comprados/proyectos"], cwd=RAIZ, capture_output=True, text=True)
+        fallas += [f"privacidad: git sigue {x}" for x in r.stdout.split() if not x.endswith("/.gitkeep")]
     for x in fallas:
         print("FALLA  " + x, file=sys.stderr)
     if fallas:
@@ -1204,7 +1702,13 @@ def cmd_check(a, base):
     return 0
 
 
-# ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- documentar
+def cmd_documentar(a, base):
+    import encargo_docs as ED
+    carpeta, P = abrir(base, a.proyecto)
+    return ED.documentar(carpeta, P, a.bajar_enlaces)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     ap.add_argument("--dir", default=DIR_DEF, help="carpeta videos-comprados (por defecto la del repo)")
@@ -1213,29 +1717,53 @@ def main(argv=None):
     n = sub.add_parser("nuevo", help="crea un proyecto")
     n.add_argument("cliente")
     n.add_argument("slug")
-    n.add_argument("--duracion", type=int, required=True, help="segundos")
-    n.add_argument("--formato", required=True, help="16:9, 9:16, 4:5 o 1:1; varios separados por coma (el primero va incluido)")
-    for x in ("tema", "objetivo", "uso", "contacto", "empresa", "fecha"):
+    for x in ("nombre", "definicion", "objetivo", "publico", "uso", "contacto", "empresa", "aprueba", "fecha"):
         n.add_argument("--" + x)
-
+    n.set_defaults(fn=cmd_nuevo)
+    w = sub.add_parser("video", help="agrega, corrige o quita un video del proyecto (antes de aceptar la propuesta)")
+    w.add_argument("proyecto")
+    w.add_argument("slug")
+    w.add_argument("--quitar", action="store_true")
+    w.add_argument("--fecha")
+    w.set_defaults(fn=cmd_video)
+    for x in (n, w):
+        x.add_argument("--duracion", type=int, help="segundos")
+        x.add_argument("--formato", help="16:9, 9:16, 4:5 o 1:1; varios separados por coma (el primero va incluido)")
+        x.add_argument("--titulo")
+        x.add_argument("--tema")
+        x.add_argument("--voz", help="por defecto, El Faraon 4")
+    y = sub.add_parser("definir", help="corrige la definición del proyecto: CLAVE=VALOR …")
+    y.add_argument("proyecto")
+    y.add_argument("pares", nargs="+", metavar="CLAVE=VALOR")
+    y.set_defaults(fn=cmd_definir)
+    o = sub.add_parser("documentar", help="lee documentacion/ y arma su índice")
+    o.add_argument("proyecto")
+    o.add_argument("--bajar-enlaces", dest="bajar_enlaces", action="store_true", help="descarga las páginas de los enlaces.md")
+    o.set_defaults(fn=cmd_documentar)
     c = sub.add_parser("cotizar", help="cotización en PDF")
     c.add_argument("proyecto")
-    c.add_argument("--extra", action="append", help="ID[:N] de tarifas.json → extras (repetible)")
+    c.add_argument("--extra", action="append", help="ID[:N][@VIDEO] de tarifas.json → extras (repetible)")
     c.add_argument("--urgente", action="store_true")
     c.add_argument("--descuento", type=float, default=0)
     c.add_argument("--sin-pdf", action="store_true", help="solo el HTML (pruebas)")
     c.add_argument("--fecha")
+    c.set_defaults(fn=cmd_cotizar)
 
     g = sub.add_parser("general", help="la propuesta de servicios (sin cliente): tarifas, proceso y reglas")
     g.add_argument("--sin-pdf", action="store_true")
     g.add_argument("--fecha")
+    g.set_defaults(fn=cmd_general)
 
     e = sub.add_parser("estado", help="tablero o estado de un proyecto")
     e.add_argument("proyecto", nargs="?")
     e.add_argument("--fecha")
+    e.set_defaults(fn=cmd_estado)
 
-    v = sub.add_parser("avanzar", help="anota un paso del proyecto")
+    v = sub.add_parser("avanzar", help="anota un paso del proyecto o de un video")
     v.add_argument("proyecto")
+    v.add_argument("--video", type=int, help="el número del video (si el proyecto tiene varios)")
+    v.add_argument("--empezar", action="store_true", help="arranca el guion de un video pendiente sin esperar al anterior")
+    v.add_argument("--volver", choices=["guion", "storyboard", "video"], help="reabre una fase ya aprobada (ronda adicional: pide --extra-cobrada)")
     v.add_argument("--aprobar", action="store_true")
     v.add_argument("--ronda", action="store_true")
     v.add_argument("--extra-cobrada", action="store_true")
@@ -1244,16 +1772,17 @@ def main(argv=None):
     v.add_argument("--reanudar", action="store_true")
     v.add_argument("--nota")
     v.add_argument("--fecha")
+    v.set_defaults(fn=cmd_avanzar)
 
     k = sub.add_parser("check", help="valida tarifas y proyectos")
     k.add_argument("proyecto", nargs="?")
+    k.set_defaults(fn=cmd_check)
 
     a = ap.parse_args(argv)
     if not a.cmd:
         ap.print_help()
         return 2
-    base = os.path.abspath(a.dir)
-    return {"nuevo": cmd_nuevo, "cotizar": cmd_cotizar, "general": cmd_general, "estado": cmd_estado, "avanzar": cmd_avanzar, "check": cmd_check}[a.cmd](a, base)
+    return a.fn(a, os.path.abspath(a.dir))
 
 
 if __name__ == "__main__":
