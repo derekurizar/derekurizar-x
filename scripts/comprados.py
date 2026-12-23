@@ -1195,13 +1195,15 @@ def armar_documento(base, titulo, paginas, plantilla="cotizacion.html"):
     return doc
 
 
-def exportar_pdf(html_ruta, pdf, png):
-    """render_informe.js --check (P1–P5); devuelve True si pasa."""
+def exportar_pdf(html_ruta, pdf, png, callado=False):
+    """render_informe.js --check (P1–P5); devuelve True si pasa. `callado`: un intento que se va a repetir no imprime sus fallas."""
     for x in os.listdir(png) if os.path.isdir(png) else []:   # las páginas de la versión anterior no se mezclan con estas
         if re.fullmatch(r"pagina_\d+\.png", x):
             os.remove(os.path.join(png, x))
     r = subprocess.run(["node", os.path.join(RAIZ, "scripts", "render_informe.js"), html_ruta, "--pdf", pdf, "--png", png, "--check"],
                        cwd=RAIZ, capture_output=True, text=True)
+    if callado and r.returncode != 0:
+        return False
     sys.stdout.write(r.stdout)
     sys.stderr.write(r.stderr)
     if r.returncode != 0:
@@ -1706,11 +1708,12 @@ def revisar_proyecto(T, P):
 
 
 def revisar_privacidad(P):
-    """Nada de un cliente en archivos que git publicaría (el repo es público): su nombre, su empresa o el id del proyecto."""
+    """Nada de un cliente en archivos que git publicaría (el repo es público): su nombre, su empresa o el id del proyecto.
+    Por palabra completa: el nombre de un cliente puede ser parte de una palabra de una pieza ya publicada."""
     nombres = {x.strip() for x in (P["cliente"].get("nombre"), P["cliente"].get("empresa"), P["id"], P["id"][11:]) if x and len(x.strip()) >= 5}
     f = []
     for x in sorted(nombres):
-        r = subprocess.run(["git", "grep", "-l", "-i", "-F", "--untracked", "-e", x], cwd=RAIZ, capture_output=True, text=True)
+        r = subprocess.run(["git", "grep", "-l", "-i", "-w", "-F", "--untracked", "-e", x], cwd=RAIZ, capture_output=True, text=True)
         for a_ in r.stdout.split("\n")[:5]:
             if a_:
                 f.append(f"privacidad: «{x}» aparece en {a_}, que git publica (el repo es público)")

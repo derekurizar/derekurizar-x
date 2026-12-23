@@ -126,6 +126,9 @@ def main():
     malo["videos"][0]["aprobado"] = {}
     ok(CO.revisar_proyecto(T, malo) != [], "negativo: storyboard sin un guion aprobado")
 
+    falso = lambda nombre: CO.revisar_privacidad({"id": "2099-01-01-" + "-".join(["zzqxw"] * 2), "cliente": {"nombre": nombre, "empresa": ""}})   # noqa: E731
+    ok(not falso("ompra" + "dos") and falso("compra" + "dos"), "privacidad: el nombre del cliente se busca por palabra completa, no dentro de otra")
+
     # --- ciclo completo en una carpeta temporal
     tmp = tempfile.mkdtemp(prefix="comprados-")
     try:

@@ -89,6 +89,10 @@ def probar_guion(E, G, F):
     caso("un año sin dato", "2019", pega(0, "Este tanque", "Desde 2019 este tanque") if len(G["escenas"]) == 6 else pega(1, "Todo empieza", "En 2019 todo empieza"))
     caso("un número en letras", "escríbelo con dígitos", pega(1, "40", "cuarenta"))
     caso("un número en la pantalla", "la pantalla dice 7", en(1, en_pantalla="7 cubetas"))
+    caso("un número chico en letras junto a su unidad", "«siete kilogramos»", pega(1, "40 kilogramos", "siete kilogramos"))
+    centavos = [{"valor": 0.03, "unidad": "quetzales por metro cúbico"}, {"valor": 0.015, "unidad": "quetzales"}]
+    ok(not EN.sin_sosten("tres centavos, o centavo y medio; son 3 centavos por un metro cúbico", centavos) and EN.sin_sosten("cuatro centavos", centavos) == ["«cuatro centavos»"],
+       "EN2 los centavos se comprueban contra el dato en quetzales, con dígitos o con letras")
     caso("un dato en contradicción", "contradicción sin resolver", lambda G: G["escenas"][1]["datos"].append("d4"))
     caso("el que el cliente descartó", "el cliente confirmó d5", lambda G: G["escenas"][1]["datos"].append("d4"), lambda F: F["contradicciones"][0].update(vale="d5", segun="Persona de Ejemplo, 2026-12-17"))
     prov = lambda F: F["contradicciones"][0].update(provisional="d5")   # noqa: E731
@@ -147,6 +151,17 @@ def main():
         ok(correr(tmp, *r)[0] == 1, "una falta que bloquea manda sobre el veredicto")
         rev(huella="otra")
         ok(correr(tmp, *r)[0] == 1, "una revisión de otra versión no vale")
+        # lo que el revisor bloquea llega solo al guionista; una mejora, cuando el usuario la marca
+        dg = lambda: correr(tmp, "digesto", "biodigestor", "--video", "1", "--para", "guionista")[1]   # noqa: E731
+        rev(veredicto="no pasa", faltas=[{"escena": 2, "gravedad": "bloquea", "que": "Dice más que su fuente"}, {"escena": 3, "gravedad": "mejora", "que": "Falta un respiro"}])
+        ok("LO QUE PIDE EL REVISOR" in dg() and "Dice más que su fuente" in dg() and "Falta un respiro" not in dg(), "el digesto del guionista trae lo que bloqueó el revisor")
+        ok(correr(tmp, *r, "--aplicar", "9")[0] == 1 and "Falta un respiro" not in dg(), "--aplicar niega un número de falta que no existe")
+        rc, out = correr(tmp, *r, "--aplicar", "2")
+        ok("2. E3 [mejora · APLICAR]" in out and "Falta un respiro" in dg(), "una mejora marcada con --aplicar también llega al guionista: " + out)
+        rev(huella="otra", veredicto="no pasa", faltas=[{"escena": 2, "gravedad": "bloquea", "que": "Dice más que su fuente"}])
+        ok("LO QUE PIDE EL REVISOR" not in dg(), "la revisión de otro texto no se le pasa al guionista")
+        ok(EN.paginas_guion(E, E.guion(), E.ficha(), 1, "2026-12-17", [], alto=420).count('<section class="pagina') > EN.paginas_guion(E, E.guion(), E.ficha(), 1, "2026-12-17", []).count('<section class="pagina')
+           and list(EN.ALTOS_HOJA) == sorted(EN.ALTOS_HOJA, reverse=True), "si una hoja se desborda, el guion se reparte otra vez con hojas más holgadas")
         # las versiones del guion: revisado → armado → enviado → ronda → v2 con lo que cambió → aprobado y bloqueado
         g1 = ("guion", "biodigestor", "--video", "1", "--fecha", "2026-12-17") + (() if con_pdf else ("--sin-pdf",))
         ok(correr(tmp, *g1)[0] == 1, "sin el visto bueno del revisor no se arma el guion para el cliente")
