@@ -2701,6 +2701,7 @@ paso "resto · video (MV13 un solo acento con crema, escucha V11 con caché por 
 paso "voz 2026-11-20 (m409 pausas en segundos_voz, m424 grafías, m426 ordinales y --oido, m436/m440 letras pegadas a dígitos, m438 «Q250 mil», m427 tramos de archivo)" python3 scripts/pruebas/voz_mejoras.py
 paso "historia · mejoras del 2026-11-20 (m383 caption en probar/aplicar, m385 gancho primero y V9 real, m414 dominios, m421 cita con audio de archivo, m434 campos y «cuenta», m439 pasos adelantados)" python3 scripts/pruebas/historia_mejoras_2026_11_20.py
 paso "ola 2 · fuentes y verificación (m523 USDA, m486 agencias de la ONU, m530 Springer, .ac.uk y el crédito de agencia al pie, dominios_propios de video3d.json y leer --trabajo, m473 geodato, m493 aviso de OSM, m474 rangos y mensajes de la cita)" python3 scripts/pruebas/fuentes_ola2.py
+paso "tablero local (make tablero): estados derivados, cada cambio en memoria/publicacion.json, deshacer, la agenda que lo respeta, M25 y el servidor solo local" python3 scripts/pruebas/tablero.py
 paso "resto · costos y agenda (costo.py --registrar → memoria/costos.json, M22, medianas medidas en las órdenes, memoria.py marca la agenda al registrar)" python3 scripts/pruebas/resto_costos.py
 paso "maqueta3d.py catalogo --check: design/sets3d/vocabulario.json al día con las fichas" python3 scripts/maqueta3d.py catalogo --check
 paso "vocabulario de la maqueta: catálogo, fichas, validador genérico, Blender solo-three y módulos del proyecto" python3 scripts/pruebas/maqueta_registro.py

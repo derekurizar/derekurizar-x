@@ -6,8 +6,7 @@ qué hora, y qué hay que producir para llenar cada espacio. Comando: `.claude/c
 
 ## Espacios por día
 
-Sin noticieros: el usuario no los publica (2026-11-03) y `/noticias` y `/semana` se retiraron del framework el
-2026-11-14.
+Sin noticieros: el usuario no los publica.
 
 - **A · pieza fuerte**, 09:00: historia, explica, parte de serie, `/video`, `/video-3d` o el video completo de una serie
   (`youtube`, de `/youtube-long`).
@@ -84,6 +83,7 @@ ninguno, no hace nada. Nunca con `--dry-run` ni con una maqueta.
 - `medidas`: las medianas medidas por formato y los estimados fijos.
 - `hoy`: los archivos 9:16 y 4:5 del día y los bloques de `caption.md`.
 - `facebook`: la descripción de Facebook con el estilo que toca.
+- `make tablero` (`memoria/publicacion.json`) manda sobre `plan`: sus fechas, lo publicado y lo omitido.
 - `--check`: gates **AG1–AG9** (M18 en `validate.py`, solo semanas sin terminar).
 
 Maqueta: `sesiones/_fixture_agenda/memoria` (registros congelados, con el `costos.json` de las corridas reales de sus

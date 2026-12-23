@@ -58,6 +58,8 @@ Comprueba:
       catálogo de design/sets3d/estilos.json, el set existe y la entrega (guion.json, maqueta.json, fuentes.md)
   M18 agenda/<AAAA-Wnn>/agenda.json (si existe; /agenda): AG1–AG9 de scripts/agenda.py sobre cada semana que aún no
      terminó (las pasadas son historia: no se revisan)
+  M25 memoria/publicacion.json (si existe; lo que el usuario decide en `make tablero`): cada entrada es una pieza entregada, una
+     sola vez, con estado, fecha, hora y redes válidas; lo revisa scripts/tablero.py (revisar)
   M17 memoria/metricas.json (si existe; métricas de /analyze-improve): esquema de cada publicación (id = <plataforma>-<post_id>,
      plataforma, vinculo auto|manual|pendiente|ajena, pieza registrada si está vinculada, curva 0–1.5, snapshots fechados);
      lo revisa scripts/metricas.py (revisar)
@@ -954,6 +956,16 @@ def validar_agendas():
             err("M18 %s: %s" % (os.path.relpath(p, RAIZ), x))
 
 
+def validar_publicacion():
+    """M25 memoria/publicacion.json (el tablero local; lo escribe solo scripts/tablero.py)."""
+    if not os.path.exists(os.path.join(RAIZ, "memoria", "publicacion.json")):   # ausente = ok: lo crea el primer cambio
+        return
+    sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+    import tablero as _tb
+    for x in _tb.revisar(RAIZ):
+        err("M25 %s" % x)
+
+
 def validar_series():
     """M16 memoria/series.json (registro de /serie)."""
     if not os.path.exists(os.path.join(RAIZ, "memoria", "series.json")):  # ausente = ok: memoria.py --serie lo crea
@@ -1166,6 +1178,7 @@ def main():
     validar_series()
     validar_youtube()
     validar_agendas()
+    validar_publicacion()
     validar_hashtags()
     for a in AVISOS:
         print("AVISO  " + a)

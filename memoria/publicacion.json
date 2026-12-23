@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "_comentario": "Lo que el usuario decidió sobre cada pieza en el tablero (make tablero): fecha, redes publicadas a mano, redes que no van y piezas que no se publican. Lo escribe SOLO scripts/tablero.py; lo medido en metricas.json manda.",
+  "piezas": []
+}

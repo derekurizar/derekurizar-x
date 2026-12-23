@@ -66,10 +66,10 @@ Sufijos comunes: `sin-voz` (voz falsa, 0 créditos, sin entrega), `fixture` (la 
    `validate.py`, `<flujo>.py guion --check`, `plano --check`). Su mensaje de FALLA dice el arreglo, y donde existe
    `<flujo>.py reglas` esa es la tabla de lo que exigen. Una pieza que no pasa su gate de coherencia se entrega
    `incompleto`, no `listo`.
-7. **El agente no publica**, y cada registro tiene un solo escritor: `memoria/` lo escribe `scripts/memoria.py` (nunca
-   en smoke ni fixture), `memoria/metricas.json` lo escribe `scripts/metricas.py`, `ideas/banco.json` lo escribe
-   `scripts/ideas.py`, `ideas/calendario.json` lo escribe `scripts/calendario.py` y `agenda/` lo escribe
-   `scripts/agenda.py`.
+7. **El agente no publica**, y cada registro tiene un solo escritor: `memoria/` ←
+   `scripts/memoria.py` (nunca en smoke ni fixture), `memoria/metricas.json` ← `scripts/metricas.py`,
+   `memoria/publicacion.json` ← `scripts/tablero.py` (`make tablero`), `ideas/banco.json` ← `scripts/ideas.py`,
+   `ideas/calendario.json` ← `scripts/calendario.py`, `agenda/` ← `scripts/agenda.py`.
 8. **Al terminar cualquier corrida**: `make validate` sale 0; `make costo` mide la corrida y, en un video, `costo.py
    --registrar` la guarda en `memoria/costos.json` (de ahí salen las medianas que usa `/agenda`).
 9. **En los videos**, la música y los efectos salen solo de `design/musica/catalogo.json` y `design/sfx/catalogo.json`

@@ -3,6 +3,7 @@
 el agente recuerde la regla.
 
 CLAUDE.md, reglas 3 y 7: `memoria/` lo escribe scripts/memoria.py, `memoria/metricas.json` scripts/metricas.py,
+`memoria/publicacion.json` scripts/tablero.py,
 `ideas/banco.json` scripts/ideas.py, `ideas/calendario.json` scripts/calendario.py, `agenda/` scripts/agenda.py, y
 ninguna tarjeta `tuit_N.html` se edita a mano (se regenera con scripts/materializar.py). Antes era prosa que cada agente
 leía; ahora la herramienta se niega y dice por dónde va el cambio.
@@ -21,6 +22,7 @@ import sys
 # (ruta relativa a la raíz, quién la escribe, cómo se hace el cambio)
 ESCRITORES = [
     (r"^memoria/metricas\.json$", "scripts/metricas.py", "python3 scripts/metricas.py importar|vincular …"),
+    (r"^memoria/publicacion\.json$", "scripts/tablero.py", "make tablero, o python3 scripts/tablero.py mover|red|nota …"),
     (r"^memoria/[^/]+\.json$", "scripts/memoria.py", "python3 scripts/memoria.py --help (un registro por flujo; --mejoras, --marcar-mejora, --costo…)"),
     (r"^ideas/banco\.json$", "scripts/ideas.py", "python3 scripts/ideas.py --help"),
     (r"^ideas/calendario\.json$", "scripts/calendario.py", "python3 scripts/calendario.py --help"),

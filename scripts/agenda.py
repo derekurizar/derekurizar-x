@@ -41,6 +41,10 @@ el origen = sin voz ni render (sin `minutos_producir` o sin reloj). `medidas` im
 Al registrar un video, scripts/memoria.py llama a `ligar_pieza` (m063): si UN espacio sin producir de una agenda que no ha
 terminado tiene ese tema (el criterio de AG4) y es de ese formato, queda `producido` con su ruta; con varios no marca.
 
+Lo que el usuario decide en el tablero (`make tablero`, scripts/tablero.py → memoria/publicacion.json) manda sobre el
+reparto: lo publicado ahí no se vuelve a programar, lo omitido no entra y una pieza con fecha va a ese día (su espacio
+lleva `programado`, y AG3 no la discute); si su espacio ya está ocupado queda en `programadas_fuera`.
+
 Subcomandos (DIR = agenda/<AAAA-Wnn>/ de la semana; --dir otro):
   plan [--desde AAAA-MM-DD] [--memoria DIR] [--dir DIR]   arma (o rehace: lo producido, publicado o con tema elegido se
                                                           conserva) los espacios de hoy al domingo → agenda.json + agenda.md +
@@ -193,9 +197,22 @@ def dir_semana(d, otro=None):
 
 
 # ---------- inventario ----------
+def decisiones(memdir):
+    """Lo que el usuario decidió en el tablero (memoria/publicacion.json; lo escribe scripts/tablero.py) → {(flujo, id):
+    {publicadas {red: fecha|None}, no_va [redes], fecha, hora, omitida}}. Sin el archivo, {}."""
+    out = {}
+    for e in (leer(os.path.join(memdir, "publicacion.json"), {}) or {}).get("piezas", []):
+        redes = e.get("redes") or {}
+        out[(e.get("flujo"), e.get("id"))] = {
+            "publicadas": {r: v.get("fecha") for r, v in redes.items() if v.get("estado") == "publicado"},
+            "no_va": sorted(r for r, v in redes.items() if v.get("estado") == "no_va"),
+            "fecha": e.get("fecha"), "hora": e.get("hora"), "omitida": e.get("estado") == "omitida"}
+    return out
+
+
 def inventario(memdir):
-    """Las piezas de los registros con sus plataformas publicadas (memoria/metricas.json) → [{flujo, id, slug, tema, fecha,
-    ruta, publicadas[], claves}]."""
+    """Las piezas de los registros con sus plataformas publicadas (memoria/metricas.json y lo marcado en el tablero) →
+    [{flujo, id, slug, tema, fecha, ruta, publicadas[], claves}] (y, si el usuario decidió algo, no_va, programada, omitida)."""
     pubs = (leer(os.path.join(memdir, "metricas.json"), {}) or {}).get("publicaciones", [])
     plats, fechas_pub = {}, {}
     for p in pubs:
@@ -206,6 +223,12 @@ def inventario(memdir):
             f = str(p.get("fecha_pub") or "")[:10]
             if f and (k not in fechas_pub or f < fechas_pub[k]):
                 fechas_pub[k] = f
+    dec = decisiones(memdir)
+    for k, e in dec.items():
+        plats.setdefault(k, set()).update(e["publicadas"])
+        marcadas = sorted(str(f)[:10] for f in e["publicadas"].values() if f)
+        if marcadas and k not in fechas_pub:   # lo medido manda sobre lo marcado a mano
+            fechas_pub[k] = marcadas[0]
     out = []
     for archivo, clave, flujo, campo in REGISTROS:
         for v in (leer(os.path.join(memdir, archivo), {}) or {}).get(clave, []):
@@ -215,6 +238,9 @@ def inventario(memdir):
                         "serie": v.get("serie") if isinstance(v.get("serie"), dict) else None,
                         "publicadas": sorted(plats.get(k, [])), "fecha_pub": fechas_pub.get(k) or (v.get("fecha") if v.get("estado") == "publicado" else None),
                         "claves": sorted(claves(v.get("tema"), v.get("slug") or v.get("id")))})
+            if k in dec:
+                out[-1].update(no_va=dec[k]["no_va"], omitida=dec[k]["omitida"],
+                               programada=(dec[k]["fecha"], dec[k]["hora"]) if dec[k]["fecha"] else None)
     return out
 
 
@@ -249,7 +275,7 @@ def plataformas_pieza(x):
 
 def largos_publicables(inv):
     """Los videos completos de /youtube-long entregados y sin publicar: solo YouTube, en el espacio A tras las partes."""
-    return [x for x in inv if x["flujo"] == "youtube" and not x["publicadas"] and x.get("estado") in ("publicable", "listo")]
+    return [x for x in inv if x["flujo"] == "youtube" and not x["publicadas"] and not x.get("omitida") and x.get("estado") in ("publicable", "listo")]
 
 
 def listas(inv):
@@ -257,7 +283,7 @@ def listas(inv):
     publicadas = [x for x in inv if x["publicadas"]]
     out = []
     for x in inv:
-        if x["publicadas"] or x.get("estado") not in ("listo", "publicado") or x["flujo"] in RETIRADOS or x.get("modo") in EXTRAS:
+        if x["publicadas"] or x.get("omitida") or x.get("estado") not in ("listo", "publicado") or x["flujo"] in RETIRADOS or x.get("modo") in EXTRAS:
             continue
         aviso = None
         for y in publicadas:
@@ -273,12 +299,13 @@ def listas(inv):
 def extras(inv):
     """Las noticias express (/noticia-express) listas y sin publicar: van FUERA de los espacios y del tope de 2 videos al día
     (usuario, 2026-11-30); se publican en cuanto están, con su hora de corte."""
-    return [x for x in inv if x.get("modo") in EXTRAS and not x["publicadas"] and x.get("estado") == "listo"]
+    return [x for x in inv if x.get("modo") in EXTRAS and not x["publicadas"] and not x.get("omitida") and x.get("estado") == "listo"]
 
 
 def incompletas(inv):
     """Piezas publicadas en algunas plataformas y no en todas (se listan aparte para completarlas, no ocupan espacio)."""
-    return [x for x in inv if x["publicadas"] and x["flujo"] != "carrusel" and not set(plataformas_pieza(x)) <= set(x["publicadas"])]
+    return [x for x in inv if x["publicadas"] and x["flujo"] != "carrusel" and not x.get("omitida")
+            and not set(plataformas_pieza(x)) <= set(x["publicadas"]) | set(x.get("no_va") or [])]
 
 
 # ---------- fuentes de espacios ----------
@@ -319,6 +346,14 @@ def series_publicables(memdir=None):
         except Exception:  # noqa: BLE001
             continue
     return out
+
+
+def series_decididas(memdir):
+    """Las partes de /serie que ya no hay que repartir: publicadas en alguna plataforma (medidas o marcadas en el tablero)
+    u omitidas → {id de la parte}."""
+    pubs = (leer(os.path.join(memdir, "metricas.json"), {}) or {}).get("publicaciones", [])
+    return ({p["pieza"]["id"] for p in pubs if (p.get("pieza") or {}).get("flujo") == "serie"}
+            | {i for (f, i), e in decisiones(memdir).items() if f == "serie" and (e["publicadas"] or e["omitida"])})
 
 
 def departamento_siguiente():
@@ -480,11 +515,11 @@ def con_pieza(s, x):
     return s
 
 
-def ya_paso(d, slot, ahora):
+def ya_paso(d, slot, ahora, hora=None):
     """¿El espacio de hoy ya pasó su hora? (no se planifica lo que ya no se puede publicar)."""
     if not ahora or d != ahora.date():
         return False
-    return ahora.strftime("%H:%M") > HORA[slot]
+    return ahora.strftime("%H:%M") > (hora or HORA[slot])
 
 
 def armar(desde, memdir, previo=None, ahora=None):
@@ -492,15 +527,24 @@ def armar(desde, memdir, previo=None, ahora=None):
     dias = [desde + datetime.timedelta(days=k) for k in range((hasta - desde).days + 1)]
     inv = inventario(memdir)
     omitidas = list((previo or {}).get("omitidas") or [])
+    # lo que el usuario decidió en el tablero: la pieza omitida no entra y la que tiene fecha (de hoy en adelante) va a ese día
+    dec = decisiones(memdir)
+    fuera_tablero = {k for k, e in dec.items() if e["omitida"]}
+    con_fecha = {k: (e["fecha"], e["hora"]) for k, e in dec.items()
+                 if e["fecha"] and e["fecha"] >= desde.isoformat() and not e["omitida"] and not e["publicadas"]}
+
+    def movida(s):   # el espacio guardado de una pieza que el usuario omitió o pasó a otro día
+        k = (s["pieza"]["flujo"], s["pieza"]["id"]) if s.get("pieza") else None
+        return s.get("estado") != "publicado" and (k in fuera_tablero or (k in con_fecha and con_fecha[k][0] != s["fecha"]))
     previos = {s["id"]: s for s in (previo or {}).get("espacios", [])
                if not (s.get("pieza") and s["pieza"].get("id") in {o["id"] for o in omitidas} and s.get("estado") != "publicado")
-               and s.get("formato") in FORMATOS}   # un espacio con un formato retirado no se conserva
+               and s.get("formato") in FORMATOS and not movida(s)}   # un espacio con un formato retirado no se conserva
     # lo de antes de `desde` y lo que ya avanzó (tema elegido, producido, publicado) se conserva tal cual
     conservar = {k: s for k, s in previos.items() if s["fecha"] < desde.isoformat() or s.get("estado") in ("tema", "producido", "publicado")}
     # lo de hoy que ya pasó su hora sin publicarse vuelve al inventario; un espacio del calendario repetido se queda una vez
     vistos = set()
     for k, s in sorted(conservar.items()):
-        pasado = s["fecha"] >= desde.isoformat() and s.get("estado") != "publicado" and ya_paso(fecha(s["fecha"]), s["slot"], ahora)
+        pasado = s["fecha"] >= desde.isoformat() and s.get("estado") != "publicado" and ya_paso(fecha(s["fecha"]), s["slot"], ahora, s.get("programado") and s["hora"])
         repetido = s.get("calendario") and s["calendario"] in vistos
         # un espacio de otra versión de la agenda que no cabe en su tipo (una pieza corta en el A) y no está producido se
         # vuelve a colocar (el calendario y el departamento lo ponen en su espacio)
@@ -513,6 +557,11 @@ def armar(desde, memdir, previo=None, ahora=None):
     for s in conservar.values():
         if s.get("estado") != "publicado" and s["fecha"] >= desde.isoformat():
             s["hora"] = HORA[s["slot"]]
+            k = (s["pieza"]["flujo"], s["pieza"]["id"]) if s.get("pieza") else None
+            if k in con_fecha:
+                s.update(hora=con_fecha[k][1] or s["hora"], programado=True)
+            else:
+                s.pop("programado", None)
     usados = {(s["pieza"]["flujo"], s["pieza"]["id"]) for s in conservar.values() if s.get("pieza")}
     listos = [x for x in listas(inv) if (x["flujo"], x["id"]) not in usados and x["id"] not in {o["id"] for o in omitidas}]
     espacios = [s for s in conservar.values() if s["fecha"] < desde.isoformat()]
@@ -537,6 +586,37 @@ def armar(desde, memdir, previo=None, ahora=None):
     def poner(slot, d, s):
         libres[slot].remove(d)
         asignados[slot][d] = s
+    decididas = series_decididas(memdir)
+    partes_listas = [sp for sp in series_publicables(memdir) if "%s-parte-%d" % (sp["serie"], sp["n"]) not in decididas]
+
+    def espacio_parte(d, sp):
+        return espacio(d, "A", "serie", tema="%s · Parte %d de %d: %s" % (sp["serie"], sp["n"], sp["de"], sp["titulo"]),
+                       estado="producido" if sp.get("ruta") else "tema", sin_youtube=sp.get("larga") or None,
+                       pieza={"flujo": "serie", "id": "%s-parte-%d" % (sp["serie"], sp["n"]), "ruta": sp.get("ruta")})
+    # 0) lo que el usuario puso en un día (tablero): ese día y a esa hora; si su espacio ya tiene otra cosa, se dice
+    programadas_fuera = []
+    candidatas = {(x["flujo"], x["id"]): x for x in listos + largos_publicables(inv)}
+    candidatas.update({("serie", "%s-parte-%d" % (sp["serie"], sp["n"])): sp for sp in partes_listas})
+    for k in sorted((k for k in con_fecha if k in candidatas and k not in usados), key=lambda k: (con_fecha[k][0], con_fecha[k][1] or "", k)):
+        f, hora = con_fecha[k]
+        if f > hasta.isoformat():
+            continue
+        d, x, fmt = fecha(f), candidatas[k], k[0]
+        slot = "C" if fmt == "carrusel" else "B" if fmt in CORTAS else "A"
+        otro = any(s["slot"] == slot and s["fecha"] == f for s in espacios) if slot == "C" else fijo(slot, d)
+        if otro or ya_paso(d, slot, ahora, hora):
+            programadas_fuera.append({"flujo": k[0], "id": k[1], "ruta": x.get("ruta"), "fecha": f, "hora": hora})
+            continue
+        s = espacio_parte(d, x) if fmt == "serie" else con_pieza(espacio(d, slot, fmt, sin_youtube=sin_youtube_pieza(x)), x)
+        s.update(hora=hora or s["hora"], programado=True)
+        if slot == "C":
+            espacios.append(s)
+        else:
+            if d in libres[slot]:
+                libres[slot].remove(d)
+            asignados[slot][d] = s
+    usados |= set(con_fecha)
+    listos = [x for x in listos if (x["flujo"], x["id"]) not in usados]
     # 1) lo listo sin publicar: lo corto al espacio B, lo demás al A
     videos_listos = [x for x in listos if x["flujo"] not in ("carrusel", "youtube")]
     carr_listos = [x for x in listos if x["flujo"] == "carrusel"]
@@ -551,15 +631,15 @@ def armar(desde, memdir, previo=None, ahora=None):
             extra = {"tema": "%s · Parte %s de %s: %s" % (ser.get("slug"), ser.get("parte"), ser.get("de"), ser.get("titulo") or x.get("tema"))} if ser else {}
             poner(slot, d, dict(con_pieza(espacio(d, slot, fmt, sin_youtube=sin_youtube_pieza(x)), x), **extra))
     # 2) partes de /serie (espacio A)
-    for sp in series_publicables(memdir):
+    for sp in partes_listas:
         if not libres["A"]:
             break
+        if ("serie", "%s-parte-%d" % (sp["serie"], sp["n"])) in usados:   # ya está en la agenda o el usuario le puso su día
+            continue
         d = next((x for x in libres["A"] if not vecino("A", x, "serie")), None)   # AG3: dos «serie» no van en días seguidos
         if d is None:
             continue
-        poner("A", d, espacio(d, "A", "serie", tema="%s · Parte %d de %d: %s" % (sp["serie"], sp["n"], sp["de"], sp["titulo"]),
-                              estado="producido" if sp.get("ruta") else "tema", sin_youtube=sp.get("larga") or None,
-                              pieza={"flujo": "serie", "id": "%s-parte-%d" % (sp["serie"], sp["n"]), "ruta": sp.get("ruta")}))
+        poner("A", d, espacio_parte(d, sp))
     # 2b) el video completo de una serie (/youtube-long, solo YouTube): el primer espacio A libre después de la última parte
     # de su serie que esta semana programa (2026-12-05: a YouTube va solo el video completo)
     for x in [y for y in largos_publicables(inv) if (y["flujo"], y["id"]) not in usados and y["id"] not in {o["id"] for o in omitidas}]:
@@ -629,11 +709,14 @@ def armar(desde, memdir, previo=None, ahora=None):
     for s in espacios:
         if s["fecha"] >= hoy and es_orden(s):
             presupuestar(s, med)
-    return {"version": 2, "semana": semana_iso(desde), "desde": desde.isoformat(), "hasta": hasta.isoformat(),
+    A = {"version": 2, "semana": semana_iso(desde), "desde": desde.isoformat(), "hasta": hasta.isoformat(),
             "generado": datetime.date.today().isoformat(), "espacios": espacios, "omitidas": omitidas,
             "pospuestas": [{"id": c["id"], "fecha": c["fecha"], "titulo": c["titulo"]} for c in pospuestas],
             "incompletas": [{"flujo": x["flujo"], "id": x["id"], "ruta": x["ruta"], "faltan": [p for p in plataformas_pieza(x) if p not in x["publicadas"]]}
                             for x in incompletas(inv)]}
+    if programadas_fuera:
+        A["programadas_fuera"] = programadas_fuera
+    return A
 
 
 def asignar_estilos_facebook(espacios):
@@ -700,6 +783,8 @@ def revisar(A, memdir, listo=False):
     for slot in ("A", "B"):
         serie_slot = sorted([s for s in esp if s["slot"] == slot], key=lambda s: s["fecha"])
         for a, b in zip(serie_slot, serie_slot[1:]):
+            if a.get("programado") or b.get("programado"):   # ese día lo eligió el usuario en el tablero
+                continue
             if a["formato"] == b["formato"] and a["formato"] not in REPITEN and (fecha(b["fecha"]) - fecha(a["fecha"])).days == 1:
                 f.append("AG3 %s y %s: dos «%s» seguidos (solo historia y «¿Sabías que…?» pueden repetir)" % (a["id"], b["id"], a["formato"]))
     for s in esp:
@@ -781,6 +866,9 @@ def escribir_md(ruta, A):
     if A.get("pospuestas"):
         L += ["", "## Fechas del calendario que pasan a la semana siguiente", ""]
         L += ["- %s · %s (`%s`)" % (c["fecha"], c["titulo"], c["id"]) for c in A["pospuestas"]]
+    if A.get("programadas_fuera"):
+        L += ["", "## Con fecha en el tablero, pero su espacio ya está ocupado", ""]
+        L += ["- %s %s · `%s`" % (x["fecha"], x.get("hora") or "", x["ruta"] or x["id"]) for x in A["programadas_fuera"]]
     if A.get("incompletas"):
         L += ["", "## Publicadas en algunas plataformas (completar si conviene)", ""]
         L += ["- `%s` · falta %s" % (x["ruta"] or x["id"], ", ".join(x["faltan"])) for x in A["incompletas"]]
@@ -958,6 +1046,8 @@ def cmd_plan(a):
             print("%s %-9s %s %s · %-12s · %-10s · %s%s" % (s["fecha"], s["dia"], s["hora"], s["slot"], s["formato"], s["estado"],
                   (s["pieza"] or {}).get("ruta") or s.get("tema") or "tema por elegir: " + (s.get("comando") or ""),
                   "  ⚠ " + "; ".join(s["avisos"]) if s.get("avisos") else ""))
+    for x in A.get("programadas_fuera") or []:
+        print("AVISO %s %s · %s tiene fecha en el tablero, pero su espacio ya está ocupado o pasó: publícala aparte o muévela" % (x["fecha"], x.get("hora") or "", x["id"]))
     for x in f:
         print("FALLA", x)
     print("[agenda] %s · %d espacios · %d sin tema · %s" % (A["semana"], sum(1 for s in A["espacios"] if s["fecha"] >= A["desde"]),
@@ -1145,6 +1235,40 @@ def ligar_pieza(flujo, pieza_id, ruta, tema="", slug="", parte=None, hoy=None):
     marcar_producido(s, flujo, pieza_id, ruta)
     guardar(d, A)
     return res("marcado", cands)
+
+
+def espacios_de_pieza(flujo, pieza_id, hoy=None):
+    """Los espacios de las agendas sin terminar que llevan esa pieza → [(carpeta, agenda, espacio)]."""
+    return [(d, A, s) for d, A in agendas_vigentes(hoy) for s in A.get("espacios") or []
+            if (s.get("pieza") or {}).get("flujo") == flujo and s["pieza"].get("id") == pieza_id]
+
+
+def sincronizar_pieza(flujo, pieza_id, publicadas, no_va=(), fecha_=None, soltar=False, hoy=None):
+    """El tablero (scripts/tablero.py) cambió una pieza: sus espacios de las agendas sin terminar lo reflejan. `publicadas`
+    es {red: fecha}; con `soltar` (omitida o devuelta a «Listo»), o con una `fecha_` que no es la del espacio, el espacio
+    sin publicar se quita (el próximo `plan` llena el hueco). → los espacios quitados [{semana, espacio}]."""
+    quitados, tocadas = [], {}
+    for d, A, s in espacios_de_pieza(flujo, pieza_id, hoy):
+        A = tocadas.setdefault(d, A)
+        s = next(x for x in A["espacios"] if x["id"] == s["id"])
+        if not publicadas and (soltar or (fecha_ and fecha_ != s["fecha"])):
+            A["espacios"].remove(s)
+            quitados.append({"semana": A["semana"], "espacio": s})
+            continue
+        s["publicado"] = {p: publicadas[p] for p in s.get("plataformas") or [] if p in publicadas}
+        s["estado"] = "publicado" if set(s["publicado"]) | set(no_va) >= set(s.get("plataformas") or []) and s["publicado"] else "producido"
+    for d, A in tocadas.items():
+        guardar(d, A)
+    return quitados
+
+
+def reponer_espacios(quitados, hoy=None):
+    """Deshace lo que quitó `sincronizar_pieza`: devuelve cada espacio a su agenda si su lugar sigue libre."""
+    for d, A in agendas_vigentes(hoy):
+        faltan = [q["espacio"] for q in quitados if q["semana"] == A.get("semana") and all(s["id"] != q["espacio"]["id"] for s in A["espacios"])]
+        if faltan:
+            A["espacios"] = sorted(A["espacios"] + faltan, key=lambda s: (s["fecha"], {"A": 0, "C": 1, "B": 2}.get(s["slot"], 3)))
+            guardar(d, A)
 
 
 def cmd_publicado(a):

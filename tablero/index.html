@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tablero · Hilos</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/tablero.css">
+<script src="/tablero.js" defer></script>
+</head>
+<body>
+<header class="barra">
+  <h1>Tablero</h1>
+  <nav class="vistas" aria-label="Vistas">
+    <button type="button" data-vista="hoy">Hoy</button>
+    <button type="button" data-vista="board">Board</button>
+    <button type="button" data-vista="calendario">Calendario</button>
+  </nav>
+  <div class="filtros">
+    <input type="search" id="buscar" placeholder="Buscar tema o caption" aria-label="Buscar tema o caption">
+    <select id="f-flujo" aria-label="Tipo de pieza"></select>
+    <select id="f-serie" aria-label="Serie"></select>
+    <select id="f-red" aria-label="Red pendiente">
+      <option value="">Todas las redes</option>
+      <option value="tiktok">Falta en TikTok</option>
+      <option value="instagram">Falta en Instagram</option>
+      <option value="facebook">Falta en Facebook</option>
+      <option value="youtube">Falta en YouTube</option>
+    </select>
+    <button type="button" id="limpiar" class="liso" hidden>Quitar filtros</button>
+  </div>
+  <p id="medido" class="medido"></p>
+</header>
+<main id="vista" tabindex="-1"><p class="vacio">Leyendo los registros…</p></main>
+<div id="seleccion" class="seleccion" role="region" aria-label="Piezas seleccionadas" hidden></div>
+<div id="avisos" class="avisos" role="status" aria-live="polite"></div>
+<dialog id="ficha" class="ficha" aria-labelledby="ficha-titulo"></dialog>
+<dialog id="fecha" class="chico" aria-labelledby="fecha-titulo"></dialog>
+</body>
+</html>

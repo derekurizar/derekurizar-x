@@ -33,6 +33,7 @@ Deja en `hilos/2026-09-28-<slug>/`:
 ```bash
 git clone … && cd derekurizar-x
 npm install          # Playwright 1.59.1 (reutiliza el Chromium instalado)
+make tablero         # el tablero local: board de videos, calendario y captions (http://127.0.0.1:4680)
 make doctor          # node, Playwright, python, fuentes, agentes
 make test RAPIDO=1   # pruebas rápidas (sin catálogo)
 ```
