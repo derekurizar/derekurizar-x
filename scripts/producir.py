@@ -37,7 +37,14 @@ entrega ni registra nada y sale 1.
 `<TRABAJO>/producir.log` (m590): una línea JSON por paso corrido de verdad ({paso, inicio, fin, segundos, codigo}), sin
 borrar las de corridas anteriores; `costo.py --registrar` las suma a los minutos activos de la pieza.
 
-Códigos: 0 hecho · 1 un paso falló (dice cuál) · 2 uso incorrecto · 3 pausa: falta el plano.
+Suelto (m1045): el render de los dos formatos pasa de 10 minutos, y una herramienta que lanza `producir` con tope lo
+mata a medias (el 4:5 de una historia se cortó al 40 %). `--suelto` lanza la misma cadena desprendida del proceso que la
+pide: escribe su salida en `<TRABAJO>/producir.salida.txt`, su pid en `producir.pid` y, al terminar, su código en
+`producir.fin`. `--esperar [SEG]` (por defecto 540 s, bajo el tope de la herramienta) espera a que termine e imprime
+el final de la salida con el código de la cadena; si sigue corriendo al acabar la espera, dice en qué va y sale 4:
+se repite `--esperar`. Con una cadena suelta ya corriendo, otro `--suelto` no lanza una segunda (un render a la vez).
+
+Códigos: 0 hecho · 1 un paso falló (dice cuál) · 2 uso incorrecto · 3 pausa: falta el plano · 4 sigue corriendo (--esperar).
 """
 import argparse
 import datetime
@@ -362,6 +369,10 @@ def argumentos(argv=None):
     ap.add_argument("--solo", help="pasa --solo N a `grabar`")
     ap.add_argument("--render", action="store_true", help="/youtube-long: la segunda mitad (audio → render → montar)")
     ap.add_argument("--pasos", action="store_true", help="lista la cadena de este TRABAJO y sale")
+    ap.add_argument("--suelto", action="store_true", help="lanza la cadena desprendida de quien la pide (el render pasa de 10 min): salida en "
+                    "producir.salida.txt; se espera con --esperar")
+    ap.add_argument("--esperar", nargs="?", type=int, const=540, metavar="SEG", help="espera a la cadena suelta (por defecto 540 s): imprime el final "
+                    "de su salida y sale con su código; 4 si sigue corriendo")
     ap.add_argument("--aceptar", action="store_true", help="/video-3d (m821): produce un TRABAJO ya entregado aunque el motor, un módulo, "
                     "un estilo o un set haya cambiado desde su entrega")
     ap.add_argument("--entregar", action="store_true", help="/video-3d: con la cadena completa, entregar → memoria.py --video3d → costo.py --registrar → "
@@ -369,12 +380,93 @@ def argumentos(argv=None):
     return ap.parse_args(argv)
 
 
+SALIDA, PID, FIN = "producir.salida.txt", "producir.pid", "producir.fin"
+
+
+def _vivo(pid):
+    try:
+        os.kill(pid, 0)
+    except (OSError, ValueError, TypeError):
+        return False
+    return True
+
+
+def suelta(trabajo):
+    """El pid de la cadena suelta que sigue corriendo en este TRABAJO, o None."""
+    try:
+        pid = int(open(os.path.join(trabajo, PID)).read().split()[0])
+    except (OSError, ValueError, IndexError):
+        return None
+    return pid if _vivo(pid) else None
+
+
+def soltar(trabajo, argv):
+    """--suelto: la misma cadena, desprendida (sesión propia), con su salida en producir.salida.txt."""
+    pid = suelta(trabajo)
+    if pid:
+        print("ya hay una cadena suelta corriendo en %s (pid %d): espera con `producir %s --esperar`" % (rel(trabajo), pid, rel(trabajo)))
+        return 0
+    for f in (FIN,):
+        if os.path.exists(os.path.join(trabajo, f)):
+            os.remove(os.path.join(trabajo, f))
+    resto = [x for x in argv if x != "--suelto"]
+    salida = open(os.path.join(trabajo, SALIDA), "w", encoding="utf-8")
+    p = subprocess.Popen([sys.executable, os.path.abspath(__file__)] + resto, stdout=salida, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                         cwd=RAIZ, start_new_session=True, env=dict(os.environ, PRODUCIR_SUELTO=os.path.abspath(trabajo)))
+    with open(os.path.join(trabajo, PID), "w") as f:
+        f.write("%d\n" % p.pid)
+    print("suelto: pid %d · salida en %s/%s · espera con `producir %s --esperar` (se repite mientras salga 4)" % (p.pid, rel(trabajo), SALIDA, rel(trabajo)))
+    return 0
+
+
+def esperar(trabajo, segundos, dormir=time.sleep):
+    """--esperar: hasta que la cadena suelta termine (su código) o pasen `segundos` (4: sigue corriendo)."""
+    fin, salida = os.path.join(trabajo, FIN), os.path.join(trabajo, SALIDA)
+    if not os.path.exists(os.path.join(trabajo, PID)) and not os.path.exists(fin):
+        print("ERROR: no hay una cadena suelta en %s (lánzala con `producir %s --suelto`)" % (rel(trabajo), rel(trabajo)), file=sys.stderr)
+        return 2
+    limite = time.time() + max(0, segundos)
+    while not os.path.exists(fin) and suelta(trabajo) and time.time() < limite:
+        dormir(5)
+    cola = []
+    if os.path.exists(salida):
+        with open(salida, encoding="utf-8", errors="replace") as f:
+            cola = f.read().split("\n")
+    if os.path.exists(fin):
+        print("\n".join(cola[-18:]))
+        try:
+            return int(open(fin).read().strip() or 1)
+        except ValueError:
+            return 1
+    if suelta(trabajo):
+        ultimo = next((l for l in reversed(cola) if l.startswith("── ")), cola[-1] if cola else "")
+        print("sigue corriendo (pid %d) · va en: %s · repite `producir %s --esperar`" % (suelta(trabajo), ultimo.strip()[:120], rel(trabajo)))
+        return 4
+    print("\n".join(cola[-18:]))
+    print("ERROR: la cadena suelta terminó sin dejar su código (¿la mataron?): repite `producir %s --suelto`, reanuda donde quedó" % rel(trabajo), file=sys.stderr)
+    return 1
+
+
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
     a = argumentos(argv)
     if not os.path.isdir(a.trabajo):
         print("ERROR: no existe %s" % a.trabajo, file=sys.stderr)
         return 2
-    return correr(a.trabajo, a)
+    trabajo = os.path.abspath(a.trabajo)
+    if a.esperar is not None:
+        return esperar(trabajo, a.esperar)
+    if a.suelto:
+        return soltar(trabajo, argv)
+    rc = correr(a.trabajo, a)
+    if os.environ.get("PRODUCIR_SUELTO") == trabajo:   # la cadena suelta deja su código y suelta el pid
+        with open(os.path.join(trabajo, FIN), "w") as f:
+            f.write("%d\n" % rc)
+        try:
+            os.remove(os.path.join(trabajo, PID))
+        except OSError:
+            pass
+    return rc
 
 
 if __name__ == "__main__":

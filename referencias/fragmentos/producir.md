@@ -37,22 +37,22 @@ y, al repetirlo, **reanuda ahí**: no rehace lo que ya terminó con esta voz, es
 - `--sin-escucha`: salta `escuchar` (V11).
 - `--borrador`: maquetas y `sin-voz`: usa el borrador del plano y no se detiene a esperar al realizador.
 - `--solo N`: pasa `--solo N` a `grabar` (motor propio).
-- `--entregar` (m592; **solo `/video-3d`**): con la cadena completa sigue con la entrega, que antes eran cuatro comandos
-  a mano: `video3d.py entregar` → `memoria.py --video3d <entrega>` → `costo.py --registrar --pieza video3d-<slug> --flujo
-  video3d --trabajo <TRABAJO> --entrega <entrega>` → `validate.py`. Se detiene en el primero que falle (código 1) y, al
-  repetirlo, vuelve a correr los cuatro (cada uno reemplaza lo suyo). **Nunca** en una maqueta, en smoke ni con voz
-  falsa: ahí no corre nada y sale 1 (regla de oro 7). En los demás flujos es uso incorrecto (código 2).
+- `--entregar` (solo `/video-3d`): con la cadena completa sigue con `video3d.py entregar` → `memoria.py --video3d` →
+  `costo.py --registrar` → `validate.py`, y se detiene en el primero que falle. No corre en una maqueta, en smoke ni
+  con voz falsa (sale 1); en los demás flujos es uso incorrecto (código 2).
+- `--suelto`: lanza la cadena desprendida de quien la pide, porque el render de los dos formatos pasa de 10 minutos y
+  una herramienta con tope lo mataría a medias. Su salida queda en `<TRABAJO>/producir.salida.txt`.
+- `--esperar [SEG]`: espera a la cadena suelta e imprime su final con su código; **4** si sigue (se repite).
 
 El estado queda en `<TRABAJO>/producir.json` (por paso: si terminó bien y la huella de la voz, el guion y el plano que
 usó). Si cambia la voz o el guion, rehace desde `tiempos`; si cambia el plano, desde `plano`.
 
-En `/video-3d` el paso `render` depende de lo que de verdad entra al render, **`maqueta.json`** (m576): si `tiempos` se
-repite y deja la misma maqueta (un caption retocado solo cambia `guion.json`), el render ya hecho vale y no se repite
-(«ya hecho con esta maqueta»); `montar` sí. `--desde render` y `--todo` lo fuerzan, y aun así lo ya grabado con lo
+En `/video-3d` el paso `render` depende de lo que de verdad entra al render, **`maqueta.json`**: si `tiempos` se
+repite y deja la misma maqueta, el render ya hecho vale y no se repite; `montar` sí. `--desde render` y `--todo` lo fuerzan, y aun así lo ya grabado con lo
 mismo sale de la caché (`render3d/<formato>/tramos/`): cada tramo por su huella y cada formato por las suyas, de modo
 que si falló el 4:5, repetir no rehace el 9:16.
 
-`<TRABAJO>/producir.log` (m590) guarda una línea JSON por paso corrido de verdad (`paso`, `inicio`, `fin`, `segundos`,
+`<TRABAJO>/producir.log` guarda una línea JSON por paso corrido de verdad (`paso`, `inicio`, `fin`, `segundos`,
 `codigo`), también los de la entrega y los que después se rehicieron: `costo.py --registrar` los suma a los minutos
 activos de la pieza (`minutos_producir`), que es con lo que `/agenda` planifica.
 

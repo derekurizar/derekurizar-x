@@ -4970,14 +4970,14 @@ def cmd_voz(a):
                 nodos.append({"n": "s%d" % s["k"], "escenas": s["escenas"], "prompt": s["prompt"], "caracteres": s["caracteres"]})
                 if pend is not None:
                     cambiadas = [n for n in s["escenas"] if n in pend]
-                    print("secuencia s%d (E%d–E%d): ≈ %d créditos; cambió E%s" % (s["k"], s["escenas"][0], s["escenas"][-1], s["caracteres"],
+                    print("secuencia s%d (E%d–E%d): ≈ %d créditos; cambió E%s" % (s["k"], s["escenas"][0], s["escenas"][-1], creditos_estimados(s["caracteres"]),
                                                                                  ", E".join(map(str, cambiadas))), file=sys.stderr)
     else:
         nodos = [{"n": e["n"], "prompt": e.get("prompt") or e["voz"]} for e in escenas]
     creditos = sum(x.get("caracteres") or len(x["prompt"]) for x in nodos) if parcial else loc["caracteres"]
     if pend is not None:
         print("%d escena(s) sin cambio; %d por generar en %d nodo(s) (≈ %d créditos)" % (len(loc["escenas"]) - len(pend), len(escenas),
-              len(nodos), creditos), file=sys.stderr)   # a stderr: el JSON de stdout sigue limpio
+              len(nodos), creditos_estimados(creditos)), file=sys.stderr)   # a stderr: el JSON de stdout sigue limpio
     lotes = [[x["n"] for x in nodos[i:i + LOTE_VOZ]] for i in range(0, len(nodos), LOTE_VOZ)]
     if getattr(a, "plan", False):
         return plan_voz(trabajo, loc, nodos, lotes, creditos, "".join(" --" + k if v is True else " --%s %s" % (k, v) for k, v in (
@@ -4988,6 +4988,38 @@ def cmd_voz(a):
     print(json.dumps({"voz": loc["voz"], "model_parameters": {"language_code": loc["voz"]["idioma"]},
                       "caracteres": creditos, "nodos": nodos, "lotes": lotes}, ensure_ascii=False, indent=1))
     return 0
+
+
+# Lo que ElevenLabs cobra por carácter de prompt con eleven_multilingual_v2 por el conector. Medido en lo cobrado
+# (price.credits): 1,194 créditos por la voz de una historia de 160 s y 1,211 por otra de 161 s, cada una de unos 2,400
+# caracteres. Antes se contaba 1 por carácter: el plan le anunciaba al usuario el doble y el registro guardaba el doble
+# cuando el estado llegaba sin precio (m896, ocho veces). `descargar` anota la tasa de cada voz con precio real en
+# TASA_MEDIDA y los planes siguientes la usan: si el precio cambia, la estimación lo sigue sola.
+CREDITOS_POR_CARACTER = 0.5
+ESTADO_VOZ = "sesiones/_descargas/voz_estado/<flow_id>"   # donde scripts/hooks/estado_voz.py guarda cada estado terminado
+TASA_MEDIDA = os.path.join(RAIZ, "sesiones", "_descargas", "voz", "tasa.json")
+
+
+def tasa_creditos():
+    try:
+        t = float(leer(TASA_MEDIDA)["creditos_por_caracter"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return CREDITOS_POR_CARACTER
+    return t if 0.05 <= t <= 5 else CREDITOS_POR_CARACTER
+
+
+def creditos_estimados(caracteres):
+    """Los créditos que costará (o costó, si el estado no trajo el precio) una voz de tantos caracteres."""
+    return int(round((caracteres or 0) * tasa_creditos()))
+
+
+def anotar_tasa(creditos, caracteres):
+    """Guarda la tasa de una descarga con precio real (≥ 300 caracteres, para que una frase suelta no la mueva)."""
+    if caracteres < 300 or creditos <= 0:
+        return
+    os.makedirs(os.path.dirname(TASA_MEDIDA), exist_ok=True)
+    escribir(TASA_MEDIDA, {"creditos_por_caracter": round(creditos / caracteres, 4), "creditos": round(creditos, 2), "caracteres": caracteres,
+                           "fecha": datetime.date.today().isoformat()})
 
 
 def script_de_trabajo(trabajo):
@@ -5011,28 +5043,28 @@ def plan_voz(trabajo, loc, nodos, lotes, creditos, banderas=""):
     if not nodos:
         print("plan de voz · %s: nada por generar (la voz está completa con este guion)" % T)
         return 0
-    print("plan de voz · %s · %d nodo(s) en %d lote(s) de ≤ %d · ≈ %d créditos · voz %s (%s) · %s"
-          % (T, len(nodos), len(lotes), LOTE_VOZ, creditos, v.get("nombre", "?"), v["voice_id"], v["modelo"]))
+    caracteres, creditos = creditos, creditos_estimados(creditos)   # llega en caracteres; lo que se anuncia son créditos
+    print("plan de voz · %s · %d nodo(s) en %d lote(s) de ≤ %d · ≈ %d créditos (%d caracteres a %.2f por carácter) · voz %s (%s) · %s"
+          % (T, len(nodos), len(lotes), LOTE_VOZ, creditos, caracteres, tasa_creditos(), v.get("nombre", "?"), v["voice_id"], v["modelo"]))
     # m804: la cifra que se le dice al usuario lleva el margen de las retomas (el gancho suele pedir una o dos: V9 ≤ 6 s)
-    primero = nodos[0].get("caracteres") or len(nodos[0]["prompt"])
+    primero = creditos_estimados(nodos[0].get("caracteres") or len(nodos[0]["prompt"]))
     margen = min(creditos, 2 * primero) if any(str(x["n"]) in ("1", "s1") for x in nodos) else round(0.1 * creditos)
     print("  dile al usuario: ≈ %d créditos (%d de este plan + ≈ %d de margen para retomas); en una serie, suma el plan de cada parte"
           % (creditos + margen, creditos, margen))
     print("  los prompts exactos: python3 scripts/%s voz %s%s   (el JSON; `nodos[].prompt`)" % (s, T, banderas))
     print("  0. creative_create_flow (el nombre que dice el comando) · UNA vez; si el flow ya existe, usa su flow_id")
     for k, lote in enumerate(lotes, 1):
-        car = sum(por_n[n].get("caracteres") or len(por_n[n]["prompt"]) for n in lote)
+        car = creditos_estimados(sum(por_n[n].get("caracteres") or len(por_n[n]["prompt"]) for n in lote))
         ids = ", ".join(str(n) for n in lote)
-        est = "%s/audio/estado/lote_%d.json" % (T, k)
         print("lote %d de %d · nodos %s · ≈ %d créditos" % (k, len(lotes), ids, car))
         print("  1. creative_add_flow_node × %d (uno por nodo: node_type \"tts\", model_id \"%s\", voice_id \"%s\", model_parameters {\"language_code\": \"%s\"}, prompt EXACTO)"
               % (len(lote), v["modelo"], v["voice_id"], v["idioma"]))
         print("  2. creative_run_flow_nodes con esos %d nodo(s) y generations_count: 1 → anota sus session_ids (nunca se relanza un nodo: cobra otra vez)" % len(lote))
         print("  3. creative_get_flow_run_status SOLO con esos session_ids, hasta all_completed (para esperar, un sleep en segundo plano)")
-        print("  4. la respuesta con all_completed ya trae cada audio (`media[].url`) y sus tiempos por palabra (`media[].words`): SIN Scribe.")
-        print("     · si llegó como ARCHIVO (lo usual): cópiala tal cual a %s y" % est)
-        print("       python3 scripts/%s descargar %s --estado %s" % (s, T, est))
-        print("     · si llegó AL CHAT: no la copies entera. Solo la URL de cada audio, en cualquier orden:")
+        print("  4. con all_completed el estado se guarda solo (hook estado_voz) y la herramienta responde con su carpeta; trae cada audio y sus "
+              "tiempos por palabra (`media[].words`): SIN Scribe.")
+        print("       python3 scripts/%s descargar %s --estado %s" % (s, T, ESTADO_VOZ))
+        print("     · si la respuesta llegó entera (una sesión sin el hook): no la copies. Solo la URL de cada audio, en cualquier orden:")
         print("       python3 scripts/%s descargar %s --urls \"<url 1>\" \"<url 2>\" …   (whisper local reconoce cada nodo; las palabras, por los silencios: ± 0.1 s)" % (s, T))
         print("     ← el lote queda a salvo antes de empezar el siguiente")
     print("al final: python3 scripts/%s voz %s --pendientes --plan   (tiene que decir «nada por generar»)" % (s, T))
@@ -5257,16 +5289,19 @@ def descargar_estado(trabajo, archivos, locales=False):
         print("descargar: %d voz(es) y %d transcripción(es) del estado no son de este TRABAJO (otra parte u otro video): ignoradas"
               % (len(ajenas), n_ajenas))
     orden = lambda n: (0, n) if isinstance(n, int) else (1, int(n[4:]))  # noqa: E731
+    cobrado = caracteres_cobrados = 0
     for n in sorted(voces, key=orden):
         bajar_voz(trabajo, n, voces[n]["content_url"])
         c = (voces[n].get("price") or {}).get("credits")
         gid = voces[n].get("id")
         if c is not None:
             cred["generaciones"][gid] = {"n": n, "creditos": round(c, 2)}
+            cobrado, caracteres_cobrados = cobrado + c, caracteres_cobrados + int(largo.get(n) or 0)
         elif gid not in cred["generaciones"]:
-            # m710: el estado no trae lo cobrado (vino sin generations[]): se estima con los caracteres del nodo (1 crédito
-            # por carácter con eleven_multilingual_v2) y se marca; un estado posterior con el precio real lo corrige
-            cred["generaciones"][gid] = {"n": n, "creditos": int(largo.get(n) or 0), "estimado": True}
+            # m710: el estado no trae lo cobrado (vino sin generations[]): se estima con los caracteres del nodo y la
+            # tasa medida (creditos_estimados) y se marca; un estado posterior con el precio real lo corrige
+            cred["generaciones"][gid] = {"n": n, "creditos": creditos_estimados(int(largo.get(n) or 0)), "estimado": True}
+    anotar_tasa(cobrado, caracteres_cobrados)
     for n in sorted(palabras, key=orden):
         bajar_palabras(trabajo, n, palabras[n], respaldo.get(n))
     if locales:   # la voz llegó sin palabras: se ponen por los silencios del audio (alinear_por_silencios), y se dice
@@ -5425,7 +5460,7 @@ def descargar_urls(trabajo, urls):
         g = RE_GENERACION.search(url)
         gid = g.group(1) if g else "url-%s" % hashlib.sha1(url.split("?")[0].encode("utf-8")).hexdigest()[:12]
         if gid not in cred["generaciones"]:
-            cred["generaciones"][gid] = {"n": n, "creditos": len(textos[n]), "estimado": True}
+            cred["generaciones"][gid] = {"n": n, "creditos": creditos_estimados(len(textos[n])), "estimado": True}
     for n in sorted(hechos, key=lambda n: (0, n) if isinstance(n, int) else (1, int(n[4:]))):
         if isinstance(n, str) and n.startswith("sec_"):
             rc = partir_secuencia(trabajo, int(n[4:]), loc)
@@ -5461,7 +5496,7 @@ def estado_de_nodos(trabajo, archivo):
         g = re.search(r"/content_generation/[^/]+/([^/]+)/", x["voz"])
         gid = g.group(1) if g else "nodo-%s" % clave
         gens.append({"id": gid, "status": "completed", "modality": "audio", "prompt": prompt, "content_url": x["voz"],
-                     "price": {"credits": x.get("creditos") or len(prompt)}})
+                     "price": {"credits": x.get("creditos") or creditos_estimados(len(prompt))}})
         media.append({"generation_id": gid, "prompt": prompt})
         if isinstance(x.get("palabras"), list):
             trans.append({"generation_id": "scribe-%s" % gid, "text": prompt, "words": x["palabras"], "source": {"url": x["voz"]}})

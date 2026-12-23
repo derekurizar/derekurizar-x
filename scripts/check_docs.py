@@ -48,6 +48,8 @@ CONGELADOS = "scripts/pruebas/claude_md_identificadores.txt"
 RETIRADOS = "scripts/pruebas/claude_md_retirados.txt"
 TECHOS = "scripts/pruebas/guias_techo.txt"
 TECHO_NUEVO = 1500   # palabras que puede traer una guía que todavía no tiene techo
+HOLGURA = 5          # palabras sobre el techo que no fallan: cambiar una ruta o una bandera no obliga a contar sílabas
+                     # (el techo es fijo, así que la holgura no se acumula)
 # el índice (lo exige D5 con cada script nuevo) y el historial (no lo lee ningún agente) no llevan techo
 SIN_TECHO = ("referencias/mapa.md", "referencias/historial.md")
 FLUJOS_RETIRADOS = ("noticias", "semana")
@@ -272,7 +274,7 @@ def d10(raiz):
     f = []
     for rel, n in sorted(con_techo(raiz).items()):
         tope = t.get(rel, TECHO_NUEVO)
-        if n > tope:
+        if n > tope + (HOLGURA if rel in t else 0):
             f.append("D10 %s tiene %d palabras (techo %d%s): quita o funde %d palabras; lo que el código ya comprueba no necesita "
                      "su prosa, y el historial va a referencias/historial.md. Si de verdad debe crecer: check_docs.py --techo %s %d"
                      % (rel, n, tope, "" if rel in t else ", el de una guía nueva", n - tope, rel, n))

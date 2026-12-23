@@ -1,10 +1,10 @@
 ---
 paths:
   - "scripts/**"
-  - ".claude/**"
-  - "referencias/**"
+  - ".claude/agents/**"
+  - ".claude/workflows/**"
+  - ".claude/settings.json"
   - "Makefile"
-  - "CLAUDE.md"
 ---
 
 # Mantenimiento del framework

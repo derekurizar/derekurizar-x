@@ -2,13 +2,14 @@
 
 ## En un comando
 
-`python3 scripts/historia.py producir <TRABAJO>` corre la cadena (tiempos → escuchar → `plano --check --hoja` →
-grabar → montar → revisar, en 9:16 y luego en 4:5) y reanuda donde quedó (`referencias/fragmentos/producir.md`). Con
-`sin-voz`, añade `--borrador`. Córrelo en segundo plano (`run_in_background`): el render pasa de 10 minutos.
+`python3 scripts/historia.py producir <TRABAJO> --suelto` corre la cadena (tiempos → escuchar → `plano --check --hoja`
+→ grabar → montar → revisar, en 9:16 y luego en 4:5) desprendida de la herramienta, porque el render pasa de 10
+minutos, y reanuda donde quedó (`referencias/fragmentos/producir.md`). Espérala con `producir <TRABAJO> --esperar`,
+que devuelve el código de la cadena; con 4 sigue corriendo y se repite. Con `sin-voz`, añade `--borrador`.
 
-- **Código 3**: falta el plano. Lanza el Workflow `plano` (abajo) y repite `producir`.
-- **Código 1**: un paso falló; su FALLA dice qué arreglar. Arréglalo y repite.
-- **Código 0**: los dos formatos están en `<TRABAJO>/salida`. Ábrelo con `open <TRABAJO>/salida/video.mp4`.
+- **Código 3**: falta el plano. Lanza el Workflow `plano` (abajo) y repite.
+- **Código 1**: un paso falló; su FALLA dice qué arreglar.
+- **Código 0**: los dos formatos están en `<TRABAJO>/salida`. Abre `salida/video.mp4`.
 
 ## El Plano
 
@@ -35,8 +36,7 @@ Claude Code: el plano no se relanza con `permitir_fallback`, porque un realizado
   regrábala entera o esas escenas con `voz --sueltas`.
 - **`escuchar`** (con voz real): una FALLA V11 es una retoma de esa escena, una vez; si vuelve a fallar, pide al
   usuario oírla.
-- **`grabar`** en la mesa corre los gates del plano, graba los tableros, arma el proyecto de HyperFrames y renderiza
-  con un solo proceso. Si cambia una voz o el plano, se graba entero.
+- **`grabar`** en la mesa renderiza con un solo proceso. Si cambia una voz o el plano, se graba entero.
 - **`revisar`**: lee una vez `revision/contacto.png` (y `contacto_4x5.png`): una pieza cortada, un texto que no se
   lee, una foto mal elegida, una mesa vacía. Se arregla con un retoque de pantalla y otro `grabar`, no acortando el
   guion.

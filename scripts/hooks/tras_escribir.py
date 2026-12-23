@@ -50,7 +50,7 @@ def revisar(ruta, raiz):
         return None
     techos = C.techos(raiz)
     tope = techos.get(rel, C.TECHO_NUEVO)
-    if n <= tope:
+    if n <= tope + (C.HOLGURA if rel in techos else 0):
         return None
     return ("%s quedó en %d palabras y su techo es %d%s: quita o funde %d. Entra una línea, sale otra. Lo que un gate ya "
             "comprueba no necesita su prosa (se pide con `<flujo>.py reglas`), y las fechas y los ids de mejora van a "

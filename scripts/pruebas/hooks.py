@@ -6,6 +6,8 @@ Claude Code: a cada uno se le pasa por stdin el JSON que recibiría y se mira qu
                       tuit_N.html, dice qué script lo escribe y deja pasar todo lo demás (también las maquetas)
   tras_escribir.py    (PostToolUse) avisa de una guía sobre su techo, de CLAUDE.md sobre su máximo y de un JSON roto
   gate_al_terminar.py (Stop de un agente) vuelve a correr el último gate del agente y lo retiene si no está en 0
+  estado_voz.py       (PostToolUse sobre creative_get_flow_run_status) guarda el estado terminado de la voz en un
+                      archivo y deja en su lugar dos líneas; uno sin terminar pasa sin tocar
   y la conexión: cada comando de .claude/settings.json y del frontmatter apunta a un script que existe
 
 Uso: python3 scripts/pruebas/hooks.py · exit 0 ok · 1 falla
@@ -72,7 +74,7 @@ try:
     post = lambda ruta: {"hook_event_name": "PostToolUse", "tool_name": "Edit", "tool_input": {"file_path": ruta}, "cwd": r}  # noqa: E731
     rc, out, err = correr("tras_escribir.py", post(guia), r)
     ok(rc == 0 and not out.strip(), "tras_escribir: una guía dentro de su techo no dice nada: %s" % out[:100])
-    open(guia, "a", encoding="utf-8").write("y una regla más, por si acaso\n")
+    open(guia, "a", encoding="utf-8").write("y una regla más, por si acaso, que nadie pidió nunca\n")
     rc, out, err = correr("tras_escribir.py", post(guia), r)
     ctx = (json.loads(out).get("hookSpecificOutput") or {}) if out.strip() else {}
     ok(rc == 0 and ctx.get("hookEventName") == "PostToolUse" and "techo" in ctx.get("additionalContext", "") and "referencias/roles/rol.md" in ctx["additionalContext"]
@@ -113,14 +115,42 @@ try:
     rc, out, err = correr("gate_al_terminar.py", {"stop_hook_active": False, "agent_transcript_path": transcripcion("t3.jsonl", ["ls", "cat x"]), "cwd": RAIZ})
     ok(rc == 0 and not out.strip(), "gate_al_terminar: sin gate en la transcripción deja terminar")
 
+    # --- estado_voz.py
+    estado = {"all_completed": True, "generations": [{"id": "g1", "price": {"credits": 45.5}, "duration_secs": 6.9}, {"id": "g2", "price": {"credits": 169.0}, "duration_secs": 23.3}],
+              "media": [{"generation_id": "g1", "url": "https://x/a.mp3", "words": [{"text": "En", "start": 0, "end": 0.1}]}]}
+    voz = lambda resp, flow="FlowDePrueba": {"hook_event_name": "PostToolUse", "tool_name": "mcp__claude_ai_ElevenLabs__creative_get_flow_run_status",  # noqa: E731
+                                              "tool_input": {"flow_id": flow, "session_ids": ["s1"]}, "tool_response": resp, "cwd": r}
+    for nombre, resp in (("bloques de contenido", [{"type": "text", "text": json.dumps(estado)}]), ("texto", json.dumps(estado)), ("objeto", estado),
+                         ("objeto con content", {"content": [{"type": "text", "text": json.dumps(estado)}]})):
+        rc, out, err = correr("estado_voz.py", voz(resp), r)
+        h = (json.loads(out).get("hookSpecificOutput") or {}) if out.strip() else {}
+        carpeta = os.path.join(r, "sesiones", "_descargas", "voz_estado", "FlowDePrueba")
+        guardados = os.listdir(carpeta) if os.path.isdir(carpeta) else []
+        ok(rc == 0 and h.get("hookEventName") == "PostToolUse" and "214.5 créditos" in h.get("additionalContext", "") and "2 audio(s)" in h["additionalContext"]
+           and "--estado sesiones/_descargas/voz_estado/FlowDePrueba" in h["additionalContext"] and h.get("updatedToolOutput") == h.get("updatedMCPToolOutput")
+           and h["updatedToolOutput"][0]["text"] == h["additionalContext"] and len(guardados) == 1
+           and json.load(open(os.path.join(carpeta, guardados[0]), encoding="utf-8"))["media"][0]["words"],
+           "estado_voz (%s): guarda el estado entero una sola vez y deja el resumen con el comando: %s · %s" % (nombre, out[:160], guardados))
+    rc, out, err = correr("estado_voz.py", voz([{"type": "text", "text": json.dumps(dict(estado, all_completed=False))}], "OtroFlow"), r)
+    ok(rc == 0 and not out.strip() and not os.path.isdir(os.path.join(r, "sesiones", "_descargas", "voz_estado", "OtroFlow")), "estado_voz: un estado sin terminar pasa sin tocar")
+    rc, out, err = correr("estado_voz.py", voz([{"type": "text", "text": '{"all_completed": true, "generations": []}'}], "SinMedia"), r)
+    ok(rc == 0 and not out.strip(), "estado_voz: una respuesta sin audios no se toca")
+    ok(correr("estado_voz.py", "no es json", r)[0] == 0 and correr("estado_voz.py", {"tool_response": None}, r)[0] == 0, "estado_voz: una entrada rara no rompe nada")
+    rc, out, err = correr("estado_voz.py", voz(json.dumps(estado), "../../fuera"), r)
+    ok(rc == 0 and os.path.isdir(os.path.join(r, "sesiones", "_descargas", "voz_estado", "fuera")) and not os.path.exists(os.path.join(os.path.dirname(r), "fuera")),
+       "estado_voz: un flow_id raro no escribe fuera de su carpeta")
+
     # --- la conexión
     S = json.load(open(os.path.join(RAIZ, ".claude", "settings.json"), encoding="utf-8"))
     cmds = [h["command"] for ev in ("PreToolUse", "PostToolUse") for m in S.get("hooks", {}).get(ev, []) for h in m["hooks"]]
+    ok(any("estado_voz.py" in h["command"] for m in S["hooks"]["PostToolUse"] if re.search(m["matcher"], "mcp__claude_ai_ElevenLabs__creative_get_flow_run_status")
+           and re.search(m["matcher"], "mcp__elevenlabs__creative_get_flow_run_status") and not re.search(m["matcher"], "Write") for h in m["hooks"]),
+       "estado_voz está conectado al estado de la voz de los dos conectores de ElevenLabs, y solo a eso")
     agente = open(os.path.join(RAIZ, ".claude", "agents", "historia-guionista.md"), encoding="utf-8").read().split("---")[1]
     cmds += re.findall(r'command: "(.+)"', agente)
     scripts = [re.search(r"scripts/hooks/([\w]+\.py)", c.replace('\\"', '"')) for c in cmds]
-    ok(len(cmds) == 3 and all(scripts) and all(os.path.isfile(os.path.join(H, m.group(1))) for m in scripts if m), "los 3 hooks conectados apuntan a scripts que existen: %s" % cmds)
-    ok([m["matcher"] for m in S["hooks"]["PreToolUse"]] == ["Edit|Write|NotebookEdit"] and [m["matcher"] for m in S["hooks"]["PostToolUse"]] == ["Edit|Write"], "los matchers de settings.json")
+    ok(len(cmds) == 4 and all(scripts) and all(os.path.isfile(os.path.join(H, m.group(1))) for m in scripts if m), "los 4 hooks conectados apuntan a scripts que existen: %s" % cmds)
+    ok([m["matcher"] for m in S["hooks"]["PreToolUse"]] == ["Edit|Write|NotebookEdit"] and [m["matcher"] for m in S["hooks"]["PostToolUse"]][0] == "Edit|Write", "los matchers de settings.json")
     ok(re.search(r"hooks:\n  Stop:\n", agente), "el piloto de Stop está en el frontmatter de historia-guionista")
 finally:
     shutil.rmtree(TMP, ignore_errors=True)

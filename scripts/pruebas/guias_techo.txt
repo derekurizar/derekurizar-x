@@ -114,7 +114,7 @@ referencias/fragmentos/mejoras.md	458
 referencias/fragmentos/preguntas.md	655
 referencias/fragmentos/producir.md	669
 referencias/fragmentos/tendencia.md	388
-referencias/fragmentos/voz-mcp.md	1547
+referencias/fragmentos/voz-mcp.md	821
 referencias/ganchos.md	4476
 referencias/narrativa.md	1806
 referencias/promesas.md	2333

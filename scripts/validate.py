@@ -1037,8 +1037,8 @@ def validar_mejoras():
             mal = _mc.falla_tipo(m)
             if mal:
                 err("M11 mejoras[%d] %s: %s" % (i, m.get("id"), mal[:160]))
-            if (m.get("estado") == "observada") != sin_arreglo and m.get("estado") != "descartada":
-                err("M11 mejoras[%d] %s: «observada» es el estado de una mejora de tipo «nada», y solo de esas" % (i, m.get("id")))
+            if (m.get("estado") == "observada" and not sin_arreglo) or (m.get("estado") == "pendiente" and sin_arreglo):
+                err("M11 mejoras[%d] %s: «observada» es el estado de una mejora de tipo «nada» (que no queda pendiente: se observa, se cierra o se descarta)" % (i, m.get("id")))
         if not re.match(r"^m\d{3,}$", str(m.get("id"))) or m.get("id") in ids:
             err("M11 mejoras[%d] id %r inválido o repetido" % (i, m.get("id")))
         ids.add(m.get("id"))

@@ -209,19 +209,18 @@ def main():
     ok(rc == 0 and set(j) == {"voz", "model_parameters", "caracteres", "nodos", "lotes"}, "sin --plan, `voz` imprime su JSON de siempre: %s" % sorted(j))
     n_nodos = len(j["nodos"])
     rc, out, err = v3("voz", t, "--plan")
-    ok(rc == 0 and out.startswith("plan de voz · %s · %d nodo(s)" % (rel, n_nodos)) and "≈ %d créditos" % j["caracteres"] in out,
+    ok(rc == 0 and out.startswith("plan de voz · %s · %d nodo(s)" % (rel, n_nodos)) and "≈ %d créditos (%d caracteres" % (VD.creditos_estimados(j["caracteres"]), j["caracteres"]) in out,
        "voz --plan abre con el trabajo, los nodos y los créditos:\n%s" % out[:300])
     ok(j["voz"]["voice_id"] in out and "generations_count: 1" in out and "nunca se relanza un nodo" in out, "el plan trae la voz, generations_count: 1 y la regla de no relanzar")
-    ok("python3 scripts/video3d.py descargar %s --estado %s/audio/estado/lote_1.json" % (rel, rel) in out, "cada lote termina con su `descargar` (y el script del flujo es video3d.py):\n%s" % out)
+    ok("python3 scripts/video3d.py descargar %s --estado %s" % (rel, VD.ESTADO_VOZ) in out, "cada lote termina con su `descargar` de la carpeta donde el hook guarda el estado (y el script del flujo es video3d.py):\n%s" % out)
     # 2026-12-10: sin Scribe (la voz ya trae sus palabras), con el camino corto si el estado llega al chat y con el margen
     ok("creative_transcribe_audio" not in out and "media[].words" in out and "SIN Scribe" in out, "el plan ya no pide Scribe: las palabras son las de la propia voz")
-    ok("descargar %s --urls" % rel in out and "AL CHAT" in out, "el plan dice qué hacer si el estado llega al chat: descargar --urls")
+    ok("descargar %s --urls" % rel in out, "el plan dice qué hacer si el estado llega entero (sin el hook): descargar --urls")
     ok("dile al usuario: ≈" in out and "de margen para retomas" in out, "m804: la cifra para el usuario lleva el margen de las retomas")
     ok("voz-falsa %s --previa" % rel in out and "voz %s --pendientes --plan" % rel in out, "el plan dice qué hacer si el MCP se cae")
     rc, out = plan(t, lote=1)
     lotes = [l for l in out.splitlines() if l.startswith("lote ")]
     ok(rc == 0 and len(lotes) == n_nodos and all("lote %d de %d" % (k, n_nodos) in l for k, l in enumerate(lotes, 1)), "con lotes de 1 nodo, un bloque por nodo: %s" % lotes)
-    ok(all("%s/audio/estado/lote_%d.json" % (rel, k) in out for k in range(1, n_nodos + 1)), "cada lote guarda su estado en su archivo (lote_<k>.json)")
     ok(out.count("descargar %s --estado" % rel) == n_nodos, "y cada lote se descarga antes de empezar el siguiente: %d de %d" % (out.count("descargar %s --estado" % rel), n_nodos))
 
     # ── pendientes: con la voz (falsa) completa no queda nada; si falta una escena, solo su nodo
@@ -272,13 +271,38 @@ def main():
 
     # ── guía
     g = open(os.path.join(RAIZ, "referencias", "fragmentos", "voz-mcp.md"), encoding="utf-8").read()
-    ok("## Si el MCP se cae a mitad" in g, "voz-mcp.md tiene la sección «Si el MCP se cae a mitad»")
-    seccion = g[g.index("## Si el MCP se cae a mitad"):g.index("## Grafías para la voz")]
-    for trozo in ("listo_para_voz", "Nunca relances un nodo", "--pendientes --plan", "voz-falsa <TRABAJO> --previa", "voz-falsa <TRABAJO> --restaurar", "audio.real/"):
-        ok(trozo in seccion.replace("\n  ", " "), "la sección dice «%s»" % trozo)
-    ok("**`voz <TRABAJO> --plan`**" in g and "lote_<k>.json" in g, "voz-mcp.md presenta `voz --plan` y el estado por lote")
+    # la guía no se prueba por sus frases: se comprueba que cada sección exista y que cada bandera que nombra sea una
+    # bandera real del script (lo que de verdad se rompe cuando la guía y el código se separan)
+    for titulo in ("## El camino", "## Si el MCP se cae a mitad", "## Retomas", "## Grafías para la voz"):
+        ok(titulo in g, "voz-mcp.md tiene la sección «%s»" % titulo[3:])
+    fuente = open(os.path.join(RAIZ, "scripts", "video.py"), encoding="utf-8").read() + open(os.path.join(RAIZ, "scripts", "video3d.py"), encoding="utf-8").read() \
+        + open(os.path.join(RAIZ, "scripts", "producir.py"), encoding="utf-8").read()
+    import re as _re
+    banderas = sorted(set(_re.findall(r"(?<![\w-])(--[a-z][a-z-]+)", g)))
+    falsas = [b for b in banderas if '"%s"' % b not in fuente]
+    ok(not falsas and len(banderas) >= 8, "cada bandera que voz-mcp.md nombra existe en los scripts: sobran %s (de %s)" % (falsas, banderas))
+    ok("scripts/hooks/estado_voz.py" in g and os.path.isfile(os.path.join(RAIZ, "scripts", "hooks", "estado_voz.py")) and VD.ESTADO_VOZ in g,
+       "voz-mcp.md dice dónde guarda el hook el estado, y el hook existe")
 
     shutil.rmtree(TMP, ignore_errors=True)
+    # m896: los créditos se estiman con la tasa medida, no a 1 por carácter (el plan anunciaba el doble de lo cobrado)
+    real, tmp_tasa = VD.TASA_MEDIDA, tempfile.mkdtemp(prefix="tasa_")
+    try:
+        VD.TASA_MEDIDA = os.path.join(tmp_tasa, "voz", "tasa.json")
+        if VD.creditos_estimados(2423) != 1212 or VD.tasa_creditos() != VD.CREDITOS_POR_CARACTER:
+            F.append("m896: sin tasa medida, 2,423 caracteres son ≈ 1,212 créditos (0.5 por carácter): %s" % VD.creditos_estimados(2423))
+        VD.anotar_tasa(40, 91)   # una frase suelta no mueve la tasa
+        if os.path.exists(VD.TASA_MEDIDA):
+            F.append("m896: una voz de menos de 300 caracteres no anota tasa")
+        VD.anotar_tasa(2000, 2000)   # el precio cambió: la estimación lo sigue
+        if VD.creditos_estimados(500) != 500:
+            F.append("m896: con una tasa medida de 1.0, 500 caracteres son 500 créditos: %s" % VD.creditos_estimados(500))
+        json.dump({"creditos_por_caracter": 99}, open(VD.TASA_MEDIDA, "w"))
+        if VD.tasa_creditos() != VD.CREDITOS_POR_CARACTER:
+            F.append("m896: una tasa absurda en el archivo no se usa")
+    finally:
+        VD.TASA_MEDIDA = real
+        shutil.rmtree(tmp_tasa, ignore_errors=True)
     for x in F:
         print("FALLA", x)
     print("voz_plan: %s" % ("ok" if not F else "%d falla(s)" % len(F)))

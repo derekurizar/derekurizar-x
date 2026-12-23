@@ -142,6 +142,28 @@ def main():
         os.makedirs(os.path.join(base, "nada"))
         rc, e, _ = correr(os.path.join(base, "nada"))
         assert rc == 2
+        # ── suelto y esperar (m1045): la cadena desprendida deja su salida y su código; otro --suelto no lanza una segunda ──
+        import io, contextlib, subprocess, time
+        raiz = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        ts = trabajo(base, "suelto", video={"tipo": "historia", "realizacion": "mesa"})
+        cli = lambda *b: subprocess.run([sys.executable, os.path.join(raiz, "scripts", "producir.py"), ts] + list(b), cwd=raiz, capture_output=True, text=True)  # noqa: E731
+        assert cli("--esperar", "1").returncode == 2, "esperar sin una cadena suelta es un error de uso"
+        r = cli("--suelto", "--pasos")
+        assert r.returncode == 0 and "suelto: pid" in r.stdout, r.stdout + r.stderr
+        r = cli("--esperar", "30")
+        assert r.returncode == 0 and "tiempos → escuchar → plano" in r.stdout, (r.returncode, r.stdout, r.stderr)
+        assert os.path.exists(os.path.join(ts, "producir.fin")) and not os.path.exists(os.path.join(ts, "producir.pid"))
+        # sigue corriendo: un pid vivo y sin código → 4, y otro --suelto no lanza nada
+        os.remove(os.path.join(ts, "producir.fin"))
+        open(os.path.join(ts, "producir.pid"), "w").write("%d\n" % os.getpid())
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            assert P.esperar(ts, 0) == 4 and "sigue corriendo" in o.getvalue()
+        with contextlib.redirect_stdout(io.StringIO()) as o:
+            assert P.soltar(ts, [ts, "--suelto"]) == 0 and "ya hay una cadena suelta" in o.getvalue()
+        # murió sin dejar código (la mató el tope de quien la lanzó): se dice y sale 1
+        open(os.path.join(ts, "producir.pid"), "w").write("999999\n")
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as e2:
+            assert P.esperar(ts, 0) == 1 and "sin dejar su código" in e2.getvalue()
         print("[producir] ok")
         return 0
     finally:

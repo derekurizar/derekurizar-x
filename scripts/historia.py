@@ -5594,12 +5594,17 @@ def estado_de(trabajo):
         if hay("ganchos.json") and not _V.eleccion_gancho(trabajo):
             return "guion", "el usuario elige el gancho (`ganchos --opciones`) y el Workflow se reanuda"
         return "guion", "reanudar el Workflow `historia` (falta el guion)"
+    con_voz = bool(glob.glob(os.path.join(trabajo, "audio", "voz_*.mp3")))
+    cierre = _V.eleccion_cierre(trabajo)
+    # critica.json guarda la ÚLTIMA crítica, y el Workflow puede aprobar después sin reescribirla (arreglos ya probados,
+    # m1046): un guion con sus opciones de cierre (cierres.json solo se escribe con el guion aprobado), con el cierre
+    # elegido o con voz ya pasó por ahí, diga lo que diga ese archivo.
     critica = leer(os.path.join(trabajo, "critica.json")) if hay("critica.json") else {}
-    if critica and critica.get("veredicto") not in (None, "pasa"):
+    if critica.get("veredicto") not in (None, "pasa") and not (hay("cierres.json") or cierre or con_voz):
         return "guion", "el crítico no aprobó (%s): muestra las faltas y pregunta si sigue o se retoca" % critica.get("veredicto")
-    if not _V.eleccion_cierre(trabajo):
+    if not cierre and not con_voz:
         return "guion", "el usuario elige el cierre (`cierres --opciones`)"
-    if not glob.glob(os.path.join(trabajo, "audio", "voz_*.mp3")):
+    if not con_voz:
         return "voz", "QA de fotos y voz (o `voz-falsa` con sin-voz)"
     v = leer(os.path.join(trabajo, "video.json"))
     entrega = os.path.join(RAIZ, "historias", "%s-%s" % (v.get("fecha"), v.get("slug")))

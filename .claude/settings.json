@@ -35,6 +35,16 @@
             "timeout": 30
           }
         ]
+      },
+      {
+        "matcher": "^mcp__.*__creative_get_flow_run_status$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/estado_voz.py",
+            "timeout": 30
+          }
+        ]
       }
     ]
   }

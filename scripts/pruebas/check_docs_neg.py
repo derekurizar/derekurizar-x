@@ -66,8 +66,8 @@ def main():
             ("D9", lambda r: escribir(r, ".claude/skills/tienda/fases/dos.md", "# dos\n")),                             # archivo de fase sin citar
             ("D9", lambda r: escribir(r, ".claude/skills/tienda/SKILL.md", "---\nname: tienda\ndescription: vende\n---\n\nLee `fases/uno.md` y `fases/tres.md`.\n")),
             ("D9", lambda r: escribir(r, ".claude/skills/tienda/SKILL.md", "---\nname: otra\ndescription: vende\n---\n\nLee `fases/uno.md`.\n")),
-            ("D10", lambda r: escribir(r, "referencias/roles/rol-a.md", "# rol\n\nModos en `referencias/roles/rol-a/`: `modo.md`. Y una regla más, por si acaso.\n")),   # una línea de más
-            ("D10", lambda r: escribir(r, ".claude/agents/rol-a.md", "rol y otra instrucción\n")),
+            ("D10", lambda r: escribir(r, "referencias/roles/rol-a.md", "# rol\n\nModos en `referencias/roles/rol-a/`: `modo.md`. Y una regla más, por si acaso, que nadie pidió.\n")),   # una línea de más
+            ("D10", lambda r: escribir(r, ".claude/agents/rol-a.md", "rol y otra instrucción que se añade por si acaso\n")),
             ("D10", lambda r: escribir(r, "referencias/roles/rol-a/modo.md", "# modo\n" + "palabra " * (C.TECHO_NUEVO + 1))),
         ]
         for codigo, romper in casos:
@@ -102,7 +102,7 @@ def main():
         r = raiz_sana(base)
         antes = C.techos(r)
         escribir(r, "referencias/flujo-x.md", "# X\n\n`V99` `cosa.json`\n")
-        escribir(r, ".claude/agents/rol-a.md", "rol y otra instrucción\n")
+        escribir(r, ".claude/agents/rol-a.md", "rol y otra instrucción que se añade por si acaso\n")
         sys.argv = ["check_docs.py", "--techos", "--raiz", r]
         assert C.main() == 0
         t = C.techos(r)
