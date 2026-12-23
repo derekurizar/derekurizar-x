@@ -102,7 +102,7 @@ viernes, sin feriados) y el umbral de pausa por falta de insumos.
 videos-comprados/
   tarifas.json          la única fuente de precios, fases, pagos y términos
   emisor.json           tus datos (fuera de git) · emisor.ejemplo.json, la muestra
-  plantillas/           cotizacion.html (la llena el script) · brief.md · solicitud.md
+  plantillas/           cotizacion.html · guion.html · storyboard.html (las llena el script) · brief.md · solicitud.md
   proyectos/<AAAA-MM-DD>-<cliente>-<slug>/          (TODO fuera de git)
     proyecto.json  brief.md  01-propuesta/
     documentacion/      general/ (todos los videos) · 01-<video>/ (solo ese) · marca/ · solicitud.md · indice.json · _texto/
@@ -131,8 +131,30 @@ código compruebe la cita. Un archivo que no se pudo leer se resuelve con `<arch
 - **Sin respuesta**: «Quedo pendiente de tus comentarios. Te recuerdo que la fecha de entrega se corre lo que tarde la
   respuesta.»
 
-## Lo que falta (segundo paso)
+## La producción: `/videos-comprados`
 
-El **modo encargo** de `/video-3d`: más de 3 min, 16:9, sin las reglas de las redes (gancho R1–R15, «Sígueme en», handle,
-anuncios), con lo que manda el cliente como fuente, y el guion y el storyboard exportados en PDF para su aprobación, con
-marca de agua en la preliminar. Mientras tanto, el guion y el storyboard se arman con el framework y se exportan a mano.
+`/videos-comprados` (la skill de `.claude/skills/videos-comprados/`) lee el estado, hace el paso que toca, lo enseña y se detiene. Solo la
+arrancas tú, y ni ella ni los agentes le escriben al cliente. Por debajo usa `scripts/encargo.py`:
+
+| Fase | Quién lo hace | Comando | Sale |
+|---|---|---|---|
+| Documentación | tú pones los archivos | `comprados.py documentar` | `documentacion/indice.json` y el texto de cada uno, con su página |
+| Ficha | `encargo-documentalista` | `encargo.py ficha` (EN1) | cada dato con su documento, su página y su cita |
+| Guion | `encargo-guionista` → `encargo-revisor` | `encargo.py guion` (EN2) | `guion/guion-vN.pdf` |
+| Storyboard | Workflow `encargo3d` → `encargo-revisor` | `encargo.py maqueta`, `cuadros`, `storyboard` (EN3) | `storyboard/storyboard-vN.pdf`, las muestras de voz y de música |
+| Video | la voz y `video3d.py producir` → `encargo-revisor` | `encargo.py revision` | `revision/…-revision-vN_<formato>.mp4`, con marca de agua en todo el video |
+| Final | — | `encargo.py final` | `final/<video>_<formato>.mp4` y `.srt` |
+
+Lo que el código no deja pasar:
+
+- Un número en la voz o en la pantalla sin su cita en la documentación, o que sale de una contradicción sin resolver.
+- Construir el 3D antes de que el cliente apruebe el texto; o que la voz del 3D cambie una palabra de lo aprobado.
+- Mandar algo que el revisor no leyó, o que cambió después de armarse.
+- Un video con la voz de prueba como si fuera el de verdad.
+- El final sin el último pago, o de un render distinto al que aprobó el cliente (la imagen se copia, no se vuelve a codificar).
+- El nombre del cliente en el catálogo 3D, que es público.
+
+Un video de más de 3 min se construye en capítulos de hasta 3 min que se unen en uno. Los formatos son 16:9, 9:16, 4:5 y 1:1: cada uno se
+encuadra y se renderiza aparte, no se recorta. La voz es la de la casa salvo que el cliente pida otra (`maqueta --voz-id`).
+
+Las pruebas usan un proyecto inventado (`scripts/pruebas/encargo_demo.py`): `make comprados-fixture`.

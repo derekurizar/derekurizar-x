@@ -6,7 +6,10 @@ motor 3D (uno por capítulo) y queda en la carpeta del video, versionado (storyb
 
   cuadros      tres momentos reales de cada escena (cómo empieza, cómo termina y el principal) y los otros formatos → storyboard/cuadros/
   storyboard   con el visto bueno del encargo-revisor: storyboard/storyboard-vN.pdf y las muestras de música y de voz
+  revision     el video completo (los capítulos unidos) con la marca de agua en todos sus cuadros: revision/…-revision-vN_<formato>.mp4
+  final        con el último pago anotado: el MISMO render que aprobó el cliente, sin marca, y su .srt: final/
 """
+import argparse
 import hashlib
 import json
 import os
@@ -172,6 +175,8 @@ def cuadros(E):
 
 def lineas_revisor(E):
     """Para el digesto del encargo-revisor: qué mira en la fase storyboard y la huella que copia."""
+    if E.V["fase"] == "video":
+        return lineas_revisor_video(E)
     r = E.ruta("storyboard", "cuadros", "cuadros.json")
     if E.V["fase"] != "storyboard" or not os.path.isfile(r):
         return []
@@ -325,4 +330,261 @@ def cmd_storyboard(a, E):
         return 1
     CO.escribir_json(base + ".json", {"v": n, "fecha": fecha, "huella": J["huella"], "por_escena": por_escena(E), "archivos": [f"storyboard-v{n}.pdf", musica["muestra"]] + (["muestra-voz.mp3"] if con_voz else [])})
     print(f"OK {EN.rel(base)}.pdf\nMíralo página por página ({EN.rel(os.path.join(d, 'png'))}/). Cuando se lo mandes al cliente: encargo.py enviado {E.orden()} --que storyboard")
+    return 0
+
+
+# ---------------------------------------------------------------- el video: con marca de agua y final
+def sha(ruta):
+    h = hashlib.sha256()
+    with open(ruta, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def piezas(T, f):
+    """(imagen muda, mezcla de audio) de un TRABAJO en un formato: lo que dejaron `render` y `montar`."""
+    return os.path.join(T, "render3d", f.replace(":", "x"), "video.mp4"), os.path.join(T, "segs", "mezcla_final.wav")
+
+
+def producidos(E, sin_voz=False):
+    """(guion, TRABAJOs) con el render y la mezcla al día en todos los formatos contratados, y con la voz de verdad."""
+    import producir as PD
+    G, TS = trabajos_listos(E)
+    a = argparse.Namespace(desde=None, todo=False, sin_escucha=True, borrador=False, solo=None, render=False)
+    for _k, T, _st in TS:
+        orden = f"python3 scripts/video3d.py producir {EN.rel(T)}"
+        if not PD.voz_real(T) and not sin_voz:
+            raise CO.Negado(f"{EN.rel(T)} no tiene la voz grabada (fases/video.md); para verlo tú con una voz de prueba, --sin-voz")
+        clase, s3 = PD.clase_de(T)
+        ruta = os.path.join(T, PD.ESTADO)
+        pasos = PD.cadena(clase, s3, T, a)
+        k = PD.desde_donde(pasos, EN.leer(ruta) if os.path.isfile(ruta) else {}, PD.huellas(clase, T), a)
+        if k < len(pasos):
+            raise CO.Negado(f"{EN.rel(T)}: falta «{pasos[k]['id']}» o cambió algo desde entonces: {orden}")
+        faltan = [EN.rel(x) for f in E.V["formatos"] for x in piezas(T, f) if not os.path.isfile(x)]
+        if faltan:
+            raise CO.Negado(f"falta {', '.join(faltan)}: {orden} --desde render")
+    return G, TS
+
+
+def huella_video(E):
+    """El video exacto: la imagen y el sonido de cada capítulo en cada formato. Otro render → otra huella."""
+    h = hashlib.sha256(huella_3d(E).encode())
+    for _k, T, _st in EN.trabajos(E):
+        for f in E.V["formatos"]:
+            for r in piezas(T, f):
+                h.update(sha(r).encode() if os.path.isfile(r) else b"falta")
+    return h.hexdigest()[:16]
+
+
+def ffprobe(ruta):
+    j = json.loads(correr(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,avg_frame_rate:format=duration", "-of", "json", ruta], "ffprobe"))
+    v = next(s for s in j["streams"] if s["codec_type"] == "video")
+    n, d = v["avg_frame_rate"].split("/")
+    return {"w": v["width"], "h": v["height"], "fps": float(n) / float(d), "dur": float(j["format"]["duration"]), "audio": any(s["codec_type"] == "audio" for s in j["streams"])}
+
+
+def exportar(TS, f, salida, tmp, marca=None):
+    """Une los capítulos en un MP4. Sin `marca`, la imagen se copia tal cual del render (ni un cuadro cambia); con ella se vuelve a
+    codificar con el PNG encima de TODO el video. → (duración, dónde empieza cada capítulo)."""
+    import video as VD
+    import video3d as V3
+    os.makedirs(tmp, exist_ok=True)
+    mudos, mezclas = zip(*(piezas(T, f) for _k, T, _st in TS))
+    durs = [ffprobe(m)["dur"] for m in mudos]
+    lista = os.path.join(tmp, f"lista_{f.replace(':', 'x')}.txt")
+    with open(lista, "w", encoding="utf-8") as fh:
+        fh.write("".join("file '%s'\n" % os.path.abspath(m).replace("'", "'\\''") for m in mudos))
+    ins = ["-f", "concat", "-safe", "0", "-i", lista] + [x for m in mezclas for x in ("-i", m)]
+    n = len(mezclas)
+    fil = [f"[{i + 1}:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={d:.4f},atrim=0:{d:.4f},asetpts=N/SR/TB[a{i}]" for i, d in enumerate(durs)]
+    fil.append("".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1[a]")
+    if marca:
+        ins += ["-i", marca]
+        fil.append(f"[0:v][{n + 1}:v]overlay=0:0:eof_action=repeat,format=yuv420p[v]")
+        video = ["-map", "[v]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21"]
+    else:
+        video = ["-map", "0:v", "-c:v", "copy"]
+    correr(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fil), *video, "-map", "[a]", "-c:a", "aac", "-b:a", "192k", "-map_metadata", "-1", "-map_chapters", "-1",
+            "-movflags", "+faststart", salida], f"no se pudo armar {EN.rel(salida)}")
+    p, total = ffprobe(salida), sum(durs)
+    lados = V3.FORMATOS[f][2]
+    if (p["w"], p["h"]) != lados or abs(p["fps"] - 30) > 0.05 or not p["audio"] or abs(p["dur"] - total) > 0.15:
+        raise CO.Negado(f"{EN.rel(salida)} salió mal: {p['w']}×{p['h']}, {p['fps']:.2f} cuadros/s, {p['dur']:.2f} s (se esperaba {lados[0]}×{lados[1]}, 30 y {total:.2f})")
+    m = VD.medir(salida)
+    if abs(m["input_i"] - VD.LUFS) > VD.LUFS_TOL or m["input_tp"] > VD.TP_MAX:
+        raise CO.Negado(f"{EN.rel(salida)}: el sonido quedó en {m['input_i']:.1f} LUFS y {m['input_tp']:.1f} dBTP")
+    return total, [sum(durs[:i]) for i in range(n)]
+
+
+def texto_subtitulos(TS, inicios):
+    import video as VD
+    import video3d as V3
+    escenas, offs = [], []
+    for (_k, T, _st), ini in zip(TS, inicios):
+        e, o = V3.escenas_srt(EN.leer(os.path.join(T, "maqueta.json")), EN.leer(os.path.join(T, "tiempos.json")))
+        escenas += e
+        offs += [ini + x for x in o]
+    return VD.texto_srt([dict(e, n=i) for i, e in enumerate(escenas, 1)], offs)
+
+
+MARCA_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(file://%(fuente)s);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{width:%(w)dpx;height:%(h)dpx;overflow:hidden;font-family:A;color:white;background:transparent}
+.g{position:absolute;left:50%%;top:50%%;width:%(lado)dpx;height:%(lado)dpx;transform:translate(-50%%,-50%%) rotate(-24deg);display:flex;flex-direction:column;justify-content:space-around}
+.f{display:flex;justify-content:space-around;white-space:nowrap;font-size:%(px)dpx;font-weight:700;opacity:.26;text-shadow:0 0 3px black,0 1px 6px black}
+.f:nth-child(even){transform:translateX(%(px)dpx)}
+.p{position:absolute;right:%(margen)dpx;%(donde)s;padding:.45em .8em;border-radius:.3em;font-size:%(chico)dpx;font-weight:600;background:rgb(0 0 0 / .62)}
+</style></head><body><div class="g">%(filas)s</div><div class="p">%(pie)s</div></body></html>"""
+
+
+def marca_de_agua(E, f, n, png, prueba=False):
+    """El PNG transparente que va encima de todo el video: «Solo para revisión» repetido en diagonal y, en una esquina, qué es."""
+    import video3d as V3
+    w, h = V3.FORMATOS[f][2]
+    px, lado = round(min(w, h) * 0.040), round((w * w + h * h) ** 0.5)
+    fila = '<div class="f">' + "<span>SOLO PARA REVISIÓN</span>" * max(3, round(lado / (px * 17))) + "</div>"
+    pie = f"{E.P['nombre']} · video {E.V['n']} · v{n}" + (" · voz de prueba" if prueba else "")
+    # en vertical la esquina de arriba es del titular: la placa va al pie
+    d = dict(w=w, h=h, lado=lado, px=px, chico=round(min(w, h) * 0.022), margen=round(w * 0.025), donde=f"bottom:{round(h * 0.02)}px",
+             filas=fila * max(5, round(lado / (px * 7))), pie=CO.esc(pie), fuente=os.path.join(RAIZ, "design", "fonts", "archivo-var.woff2"))
+    html = png[:-4] + ".html"
+    with open(html, "w", encoding="utf-8") as fh:
+        fh.write(MARCA_HTML % d)
+    js = ("const {chromium}=require('playwright');const [,html,png,w,h]=process.argv;(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:+w,height:+h}});"
+          "await p.goto('file://'+html);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:png,omitBackground:true});await b.close();})()")
+    correr(["node", "-e", js, html, png, w, h], "la marca de agua")
+    os.remove(html)
+    return png
+
+
+def nombre_archivo(E):
+    return E.V["slug"]
+
+
+def segundos_principales(E, TS, inicios):
+    """{escena del cliente: el segundo del video completo en que se lee todo lo suyo}."""
+    out = {}
+    for (_k, T, st), ini in zip(TS, inicios):
+        maq, tie = EN.leer(os.path.join(T, "maqueta.json")), EN.leer(os.path.join(T, "tiempos.json"))
+        off = {x["n"]: (x["off"], x["off"] + x["dur"]) for x in tie["escenas"]}
+        fin_ = (maq["capa"].get("cierre") or {}).get("t")
+        tomas = EN.leer(os.path.join(T, "guion.json"))["escenas"]
+        for x in st["encargo"]["escenas"]:
+            ns = [e["n"] for e in tomas if e.get("cliente") == x["n"]]
+            lo, hi = off[ns[0]][0], off[ns[-1]][1]
+            out[x["n"]] = round(ini + momentos(maq, lo, min(hi, fin_) if fin_ and fin_ > lo + 1 else hi)[2], 2)
+    return out
+
+
+def cuadros_revision(E, video, f, seg, total, d):
+    """Lo que mira el revisor: por escena, el cuadro que aprobó el cliente junto al del video; y el primero y el último."""
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    pide = {f"escena-{n:02d}.jpg": t for n, t in seg.items()}
+    pide.update({"primero.jpg": 0.0, "ultimo.jpg": max(0.0, total - 0.15)})
+    en_paralelo([lambda x=x, t=t: correr(["ffmpeg", "-y", "-v", "error", "-ss", "%.2f" % t, "-i", video, "-frames:v", "1", "-vf", "scale='min(1100,iw)':-2:out_range=pc,format=yuvj420p", "-q:v", "3", os.path.join(d, x)], "ffmpeg")
+                 for x, t in pide.items()], 4)
+    pares = []
+    for n in seg:
+        previo = E.ruta("storyboard", "cuadros", f"escena-{n:02d}-3.jpg")
+        pares += [previo if os.path.isfile(previo) else "null:", os.path.join(d, f"escena-{n:02d}.jpg")]
+    w, h = LADOS[f]
+    lado = (380, round(380 * h / w)) if w >= h else (round(420 * w / h), 420)
+    subprocess.run(["montage", *pares, "-tile", "4x" if w > h else "8x", "-geometry", f"{lado[0]}x{lado[1]}+6+6", os.path.join(d, "hoja.jpg")], capture_output=True, cwd=RAIZ)
+
+
+def cmd_revision(a, E):
+    EN.exigir_fase(E, "revision")
+    exigir_reserva(E)
+    G, TS = producidos(E, a.sin_voz)
+    n, fecha, d = EN.version(E, "revision"), CO.hoy(a.fecha).isoformat(), E.ruta("revision")
+    H, previo = huella_video(E), EN.anterior(E, "revision")
+    if previo and previo.get("huella") == H:
+        raise CO.Negado(f"es el mismo video que la v{n - 1}, que ya se le mandó al cliente")
+    os.makedirs(d, exist_ok=True)
+    tmp, archivos, fmts = os.path.join(TS[0][1], "_tmp", "revision"), [], E.V["formatos"]
+    shutil.rmtree(tmp, ignore_errors=True)
+    os.makedirs(tmp)
+
+    def uno(f):
+        fx = f.replace(":", "x")
+        out = f"{nombre_archivo(E)}-revision-v{n}_{fx}.mp4"
+        return out, exportar(TS, f, os.path.join(d, out), tmp, marca_de_agua(E, f, n, os.path.join(tmp, f"marca_{fx}.png"), a.sin_voz))
+    hechos = en_paralelo([lambda f=f: uno(f) for f in fmts], 2)
+    archivos = [x for x, _y in hechos]
+    total, inicios = hechos[0][1]
+    seg = segundos_principales(E, TS, inicios)
+    cuadros_revision(E, os.path.join(d, archivos[0]), fmts[0], seg, total, os.path.join(d, "cuadros"))
+    shutil.rmtree(tmp, ignore_errors=True)
+    ahora = por_escena(E)
+    r = E.ruta("storyboard", f"storyboard-v{E.V['aprobado']['storyboard']['v']}.json")
+    base = EN.leer(r).get("por_escena", {}) if os.path.isfile(r) else ahora
+    otras = [k for k, h in ahora.items() if base.get(k) != h]
+    tras = [k for k, h in ahora.items() if previo and previo.get("por_escena", {}).get(k) != h]
+    CO.escribir_json(os.path.join(d, f"revision-v{n}.json"), {"v": n, "fecha": fecha, "huella": H, "duracion_s": round(total, 2), "por_escena": ahora, "distintas_del_storyboard": otras,
+                                                            "cambio": tras, "segundos": seg, "archivos": archivos, **({"prueba": True} if a.sin_voz else {})})
+    print("OK " + "\n   ".join(EN.rel(os.path.join(d, x)) for x in archivos) + f"\n{total:.1f} s · {len(TS)} capítulo(s) · marca de agua en todo el video · huella {H}")
+    if otras:
+        print(f"AVISO se ven distintas que en el storyboard aprobado: escena(s) {', '.join(otras)}. Si no las pidió el cliente, díselo al mandarlo")
+    if abs(total - E.V["duracion_s"]) > 0.10 * E.V["duracion_s"]:
+        print(f"AVISO se contrataron {CO.duracion_texto(E.V['duracion_s'])} y dura {total:.0f} s: pasa del 10 % que permiten los términos")
+    if a.sin_voz:
+        print("AVISO lleva la voz de prueba: es para verlo tú; no se puede anotar como enviado")
+    print(f"Míralo entero, y que lo lea el encargo-revisor (fase video): {EN.rel(os.path.join(d, 'cuadros', 'hoja.jpg'))}")
+    return 0
+
+
+def lineas_revisor_video(E):
+    r = E.ruta("revision", f"revision-v{EN.version(E, 'revision')}.json")
+    if not os.path.isfile(r):
+        return []
+    J, d = EN.leer(r), E.ruta("revision")
+    if J["huella"] != huella_video(E):
+        return ["", f"FASE video: el video cambió después de armar la revisión; que corran `encargo.py revision {E.orden()}` antes de revisar"]
+    out = ["", f"FASE video · huella {J['huella']} · {J['duracion_s']} s", "  VIDEO " + ", ".join(EN.rel(os.path.join(d, x)) for x in J["archivos"]),
+           f"  LADO A LADO {EN.rel(os.path.join(d, 'cuadros', 'hoja.jpg'))} (por escena: a la izquierda el cuadro que aprobó el cliente, a la derecha el del video)",
+           f"  PRIMERO Y ÚLTIMO CUADRO {EN.rel(os.path.join(d, 'cuadros'))}/primero.jpg y ultimo.jpg"]
+    for k, T, _st in EN.trabajos(E):
+        dirs = sorted(x for x in os.listdir(T) if x.startswith("revision") and os.path.isfile(os.path.join(T, x, "tiras.json")))
+        for x in dirs:
+            tt = [t for t in EN.leer(os.path.join(T, x, "tiras.json")) if t.get("archivo")]
+            out.append(f"  TIRAS DE MOVIMIENTO del capítulo {k or 1}: {EN.rel(os.path.join(T, x))}/tira_01.jpg a tira_{len(tt):02d}.jpg ({len(tt)}; cada una, unos segundos en orden)")
+    if J["distintas_del_storyboard"]:
+        out.append(f"  SE VEN DISTINTAS QUE EN EL STORYBOARD APROBADO: escenas {', '.join(J['distintas_del_storyboard'])} (¿lo pidió el cliente?)")
+    return out
+
+
+def cmd_final(a, E):
+    correccion = E.V["fase"] == "garantia" and a.correccion
+    if not correccion:
+        if a.correccion:
+            raise CO.Negado(f"video {E.V['n']}: --correccion es para un error técnico durante la garantía; está en «{E.V['fase']}»")
+        EN.exigir_fase(E, "final")
+    if not E.V["pagos"].get("final"):
+        raise CO.Negado(f"video {E.V['n']}: no hay final sin el último pago anotado (comprados.py avanzar … --pago final)")
+    exigir_reserva(E)
+    _G, TS = producidos(E)
+    H, apr = huella_video(E), E.V["aprobado"].get("video") or {}
+    if H != apr.get("huella") and not correccion:
+        raise CO.Negado(f"el video ya no es el que aprobó el cliente (v{apr.get('v')} del {apr.get('fecha')}): el final sale del mismo render. Recupera ese render, "
+                        "o manda una revisión nueva (comprados.py avanzar … --volver video --extra-cobrada)")
+    n, fecha, d = EN.version(E, "final"), CO.hoy(a.fecha).isoformat(), E.ruta("final")
+    os.makedirs(d, exist_ok=True)
+    tmp = os.path.join(TS[0][1], "_tmp", "final")
+    v = f"-v{n}" if n > 1 else ""
+    archivos, total, inicios = [], 0, []
+    for f in E.V["formatos"]:
+        out = f"{nombre_archivo(E)}{v}_{f.replace(':', 'x')}.mp4"
+        total, inicios = exportar(TS, f, os.path.join(d, out), tmp)
+        archivos.append(out)
+    shutil.rmtree(tmp, ignore_errors=True)
+    srt = f"{nombre_archivo(E)}{v}.srt"
+    with open(os.path.join(d, srt), "w", encoding="utf-8") as fh:
+        fh.write(texto_subtitulos(TS, inicios))
+    CO.escribir_json(os.path.join(d, f"final-v{n}.json"), {"v": n, "fecha": fecha, "huella": H, "duracion_s": round(total, 2), "archivos": archivos + [srt], **({"correccion": a.correccion} if correccion else {})})
+    print("OK sin marca de agua:\n   " + "\n   ".join(EN.rel(os.path.join(d, x)) for x in archivos + [srt]) + f"\n{total:.1f} s · "
+          + ("con la corrección: " + a.correccion if correccion else f"el mismo render que aprobó el cliente (v{apr['v']})"))
+    print(f"Cuando le mandes el enlace: encargo.py enviado {E.orden()} --que final")
     return 0

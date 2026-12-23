@@ -29,7 +29,7 @@ anuncios; nada en la imagen afirma algo que la ficha no sostiene (un mapa, un r�
 
 ## Fase `video`
 
-Mira las tiras de movimiento y los cuadros de `revision/`: es el storyboard aprobado, en movimiento; nada parpadea, se corta, queda a
+El digesto trae la huella, la hoja «lado a lado» (lo aprobado y lo que salió) y las tiras de movimiento. Comprueba: es el storyboard aprobado, en movimiento; nada parpadea, se corta, queda a
 medio aparecer ni tapa un texto; la marca de agua se ve en todo el video y no tapa lo que hay que revisar; el cierre dura lo
 suficiente para leer el contacto.
 

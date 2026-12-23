@@ -32,6 +32,7 @@ decisiones del usuario y una línea por flujo.
 | `/carrusel <slug\|ultimo\|carpeta> [9:16]` | 5–10 láminas 4:5 y su 9:16 desde un hilo o un dato; sin voz, créditos ni agentes | `flujo-carrusel.md` | `<original>/carrusel/` · `carruseles.json` |
 | `/agenda [hoy\|semana\|AAAA-MM-DD] [replan]` | El content manager: qué se publica cada día, dónde, cuándo y qué producir | `flujo-agenda.md` | `agenda/<AAAA-Wnn>/` |
 | `/analyze-improve [plataformas] [desde:…]` | Mide lo publicado (Chrome, solo lectura), lo alinea con las escenas y propone mejoras | `flujo-analisis.md` | `memoria/metricas.json` |
+| `/videos-comprados [nuevo\|<proyecto> [video]]` | Videos 3D que compra un cliente, de la cotización a la entrega; nada suyo va a git, redes ni `memoria/` | `videos-comprados/README.md` | `videos-comprados/proyectos/` |
 
 Sufijos comunes: `sin-voz` (voz falsa, 0 créditos, sin entrega), `fixture` (la maqueta
 del flujo, sin web ni créditos: `make <flujo>-fixture`) y `smoke` (corrida corta con web). Los mp4 quedan fuera de git.
@@ -111,7 +112,7 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
 - **2026-11-07 · cámara quieta**: la imagen cambia cuando cambia el tema, nunca por reloj. **Sin tomas de video**: una
   declaración va como cita leída por la voz. Las animaciones no hacen nada antes de la voz (A2) y quedan quietas entre
   pasos (A1). La última parte de una serie lleva su resumen final (SE14).
-- **2026-11-08 · /youtube-long es un montaje**, no un guion nuevo: escenas ya verificadas y grabadas, con solo las
+- **2026-11-08 · /youtube-long es un montaje**, no un guion nuevo: escenas ya grabadas, con solo las
   uniones y la promesa grabadas de nuevo; el usuario aprueba el montaje y la miniatura (`flujo-youtube.md`).
 - **2026-11-09 · en una serie cada parte trae lo nuevo** (SE15–SE16) y ninguna parte se graba hasta revisar la serie
   completa (SE17). **Color y música por tema**, no por costumbre (H8p, H8m); dos escenas seguidas nunca repiten imagen
@@ -119,8 +120,8 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
 - **2026-11-10 · recompensa y tensión**: «Sígueme» a mitad del video (V25); la pregunta de la promesa sale en pantalla
   **solo en el pago** (P6); cada tercio abre o paga algo (H25); una foto fija ≤ 12 s (H26). «Revisa y mejora» incluye
   mejoras generales.
-- **2026-11-12 · «interactivo» = escenas con archivos reales** (mapa vial de OpenStreetMap, fotos que se interrogan,
-  páginas de documentos, departamentos), no controles para el espectador (`flujo-historia.md`).
+- **2026-11-12 · «interactivo» = escenas con archivos reales** (mapa vial, fotos,
+  documentos, departamentos), no controles para el espectador (`flujo-historia.md`).
 - **2026-11-13 · dinamismo = entra en pantalla lo que la voz nombra**; nunca mover la cámara ni escalar una escena para
   aparentar ritmo. Un piloto antes de rehacer algo grande.
 - **2026-11-14 · todo video vertical va en mesa de archivo** (abajo). **/video-3d**: three.js o Blender sobre
@@ -130,7 +131,7 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
   (`flujo-video3d.md`).
 - **2026-11-18 · Portada A y la mesa con oficio**: el cuadro 0 es la foto a sangre en duotono con el número de la
   parte y se encoge hasta su sitio en la mesa (la única escala animada); un sonido por tipo de pieza (30 efectos) y nada
-  entra igual dos veces seguidas; los agentes pueden crear objetos, animaciones, cifras o gráficas nuevas para la mesa.
+  entra igual dos veces seguidas.
 - **2026-11-21 · lo que no se pudo verificar no se dice**: ni en la voz, la pantalla, el cierre ni los captions; el hilo
   sin pagar queda fuera sin mencionarlo (H17 `fuera`, H37 en `historia.py guion --check`).
 - **2026-11-27 · el estilo 3D se decide por mundo y nunca al azar**: el dominante de los últimos videos se compara
@@ -187,10 +188,9 @@ El lenguaje de todos los videos menos `/video-3d` (`referencias/flujo-mesa.md`; 
 - **Tiempo de lectura** (MV8): un texto queda al frente ≥ 0.5 s + 0.3 s por palabra que la voz no dice.
 - **Una maqueta 3D puede vivir dentro de una mesa** (bloque `maqueta` del plano; ≤ 2 por video vertical).
 - **Miniaturas 3D** (2026-11-18): piezas low poly de three.js entre los papeles (módulo de clase `miniatura`, `MESA_3D`);
-  hay biblioteca y el `mesa-constructor` tiene libertad de hacer una nueva; ≤ 2 por video, giro único ≤ 15° y quietas.
+  hay biblioteca y el `mesa-constructor` puede hacer otras; ≤ 2 por video, giro único ≤ 15° y quietas.
 - **La mesa con oficio** (2026-11-18, arriba): lo que la mesa no sabe dibujar lo escribe el `mesa-constructor`
-  (`video/mesa/modulos/`, `flujo-mesa.md` § 3c). Desde el 2026-11-20 también en el 16:9 de `/youtube-long` (Portada A
-  con el título del video, YT26).
+  (`video/mesa/modulos/`, `flujo-mesa.md` § 3c). También en el 16:9 de `/youtube-long` (Portada A, YT26).
 - **Render con un solo proceso** (`--workers 1`: con varios el video tiembla) y un render a la vez. Un trabajo empezado
   con un motor (`video.json → realizacion`) termina con él.
 - **De la voz al video en un comando**: `<flujo>.py producir <TRABAJO>` corre la cadena, se detiene con código 3 a

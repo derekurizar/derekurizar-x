@@ -3866,6 +3866,9 @@ def cmd_revisar(a):
     import video3d_tiras as TI
     trabajo = os.path.abspath(a.trabajo)
     maqueta = os.path.join(trabajo, "maqueta.json")
+    propios = EN3.formatos(leer(os.path.join(trabajo, "video3d.json"))) if os.path.exists(os.path.join(trabajo, "video3d.json")) else []
+    if propios and a.formato not in propios:   # un encargo sin 9:16: las tiras salen del primer formato que contrató
+        a.formato = propios[0]
     nombre = FORMATOS[a.formato][1]
     video = next((v for v in (os.path.join(trabajo, "salida", nombre), os.path.join(trabajo, "render3d", FORMATOS[a.formato][0], "video.mp4")) if os.path.exists(v)), None)
     if not video or not os.path.exists(maqueta):

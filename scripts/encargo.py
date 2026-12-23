@@ -20,8 +20,10 @@ Uso:
   python3 scripts/encargo.py maqueta PROYECTO [--video N]          del guion aprobado al TRABAJO del motor 3D, uno por capítulo (EN3)
   python3 scripts/encargo.py cuadros PROYECTO [--video N]          tres momentos reales de cada escena, del guion 3D ya terminado
   python3 scripts/encargo.py storyboard PROYECTO [--video N]       storyboard/storyboard-vN.pdf y sus muestras (exige el visto bueno del revisor)
-  python3 scripts/encargo.py enviado PROYECTO [--video N] --que guion      ya se le mandó: queda anotada la versión
-  python3 scripts/encargo.py revisado PROYECTO [--video N] --fase guion    ¿el revisor aprobó ESTE texto?
+  python3 scripts/encargo.py revision PROYECTO [--video N]         revision/…-vN_<formato>.mp4: los capítulos unidos, con marca de agua en todo el video
+  python3 scripts/encargo.py final PROYECTO [--video N]            final/…mp4 y .srt: el mismo render aprobado, sin marca (exige el último pago)
+  python3 scripts/encargo.py enviado PROYECTO [--video N] --que guion|storyboard|revision|final   ya se le mandó: queda anotada la versión
+  python3 scripts/encargo.py revisado PROYECTO [--video N] --fase guion|storyboard|video   ¿el revisor aprobó ESTO?
 
 Con un solo video en el proyecto, --video sobra. `--dir` apunta a otra carpeta videos-comprados (pruebas).
 """
@@ -545,6 +547,8 @@ def huella_fase(E, fase):
         return huella_guion(E.guion())
     if fase == "storyboard":
         return entregas().huella_3d(E)
+    if fase == "video":
+        return entregas().huella_video(E)
     raise SystemExit(f"ERROR: la fase «{fase}» todavía no tiene revisión")
 
 
@@ -604,8 +608,15 @@ def cmd_enviado(a, E):
     if faltan:
         print(f"NO: falta {', '.join(faltan)} en {rel(E.ruta(a.que))}")
         return 1
-    if a.que in ("guion", "storyboard") and J.get("huella") != huella_fase(E, a.que):
-        print(f"NO: {'guion.json' if a.que == 'guion' else 'el guion 3D'} cambió después de armar la v{n}: ármala otra vez")
+    if J.get("prueba"):
+        print(f"NO: la v{n} lleva la voz de prueba; al cliente va con la voz grabada")
+        return 1
+    if J.get("huella") != huella_fase(E, {"revision": "video", "final": "video"}.get(a.que, a.que)):
+        print(f"NO: {dict(guion='guion.json', storyboard='el guion 3D').get(a.que, 'el video')} cambió después de armar la v{n}: ármala otra vez")
+        return 1
+    p = falta_revisor(E, "video") if a.que == "revision" else None   # el guion y el storyboard no se arman sin él; el video se revisa ya armado
+    if p:
+        print("NO: " + p)
         return 1
     CO.anotar_envio(E.P, E.V, a.que, CO.hoy(a.fecha).isoformat(), J.get("archivos") or [], J.get("huella"))
     CO.guardar(E.carpeta, E.P)
@@ -886,6 +897,12 @@ def main(argv=None):
     s.add_argument("--sin-muestra", action="store_true", help="la muestra de voz va aparte (no exige muestra-voz.mp3)")
     s.add_argument("--sin-pdf", action="store_true", help="solo el HTML (pruebas)")
     s.add_argument("--fecha")
+    r = orden("revision", lambda a, E: entregas().cmd_revision(a, E), "el video completo con marca de agua")
+    r.add_argument("--sin-voz", action="store_true", help="con la voz de prueba, para verlo tú (no se puede enviar)")
+    r.add_argument("--fecha")
+    f = orden("final", lambda a, E: entregas().cmd_final(a, E), "el mismo video sin marca de agua y su .srt (exige el último pago)")
+    f.add_argument("--correccion", metavar="QUÉ", help="un error técnico corregido durante la garantía")
+    f.add_argument("--fecha")
     v = orden("enviado", cmd_enviado, "anota que esa versión ya se le mandó al cliente")
     v.add_argument("--que", required=True, choices=("guion", "storyboard", "revision", "final"))
     v.add_argument("--fecha")

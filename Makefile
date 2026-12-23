@@ -29,7 +29,7 @@ help:
 	@echo "make informe DIR=<carpeta con informe.json> [PAL=x]    informe de investigación: gates I1-I6, PDF Letter y checks P1-P5 (salida en DIR/salida)"
 	@echo "make informe-ejemplo                                     construye investigacion/ejemplos/dengue-2026 (21 páginas)"
 	@echo "make cotizacion P=<proyecto> [EXTRA=id] [URGENTE=1]       videos-comprados/: cotización en PDF de un video 3D por encargo (comprados.py cotizar)"
-	@echo "make comprados-fixture                                   pruebas de videos-comprados/ (precio, fases, ficha y guion, modo encargo 3D, PDF P1-P5)"
+	@echo "make comprados-fixture                                   pruebas de videos-comprados/ (precio, fases, ficha, guion, storyboard, marca de agua y final, modo encargo 3D, PDF P1-P5)"
 	@echo "make informe-catalogo [PAL=x]                            genera y renderiza investigacion/ejemplos/catalogo (todos los G.* en papel, panel y media página; PNG por página)"
 	@echo "make informe-fixture                                     informe de prueba (8 páginas) sobre sesiones/_fixture/salida, sin agentes (requiere el fixture ensamblado)"
 	@echo "make video-fixture [FPS=10]                              /video de prueba sin créditos (voz falsa) sobre sesiones/_fixture/salida → sesiones/_fixture_video/salida"

@@ -1290,7 +1290,7 @@ def anotar_envio(P, V, clase, fecha, archivos, huella=None):
     fase = {"revision": "video", "final": "entrega"}.get(clase, clase)
     if P.get("pausa"):
         raise Negado("el proyecto está en pausa: usa --reanudar")
-    if V["fase"] != fase:
+    if V["fase"] != fase and not (clase == "final" and V["fase"] == "garantia"):   # en la garantía se repone un final corregido
         raise Negado(f"video {V['n']}: está en «{V['fase']}», no en «{fase}»")
     if clase == "final" and not V["pagos"].get("final"):
         raise Negado(f"video {V['n']}: no hay final sin el último pago anotado (--pago final)")
@@ -1569,9 +1569,9 @@ def siguiente_video(P, V):
                                                                        "video": "--pago final y --aprobar"}[f]
         return {"guion": "ficha → guion.json → revisor → `encargo.py guion` (el PDF) → mandarlo y `encargo.py enviado --que guion`",
                 "storyboard": "`encargo.py maqueta`, el Workflow encargo3d, `cuadros` → revisor → `storyboard` (el PDF) → mandarlo y `encargo.py enviado --que storyboard`",
-                "video": "la voz, `producir` y `revision` (con marca de agua)"}[f]
+                "video": "la voz, `producir`, `encargo.py revision` (con marca de agua) → revisor → mandarlo y `encargo.py enviado --que revision`"}[f]
     return {"pendiente": "espera el guion del video anterior (o --empezar)",
-            "entrega": "--aprobar cuando confirme que los recibió (abre la garantía)" if (V.get("envios") or {}).get("final") else "`final` (sin marca de agua) y mandar el enlace",
+            "entrega": "--aprobar cuando confirme que los recibió (abre la garantía)" if (V.get("envios") or {}).get("final") else "`encargo.py final` (sin marca de agua), mandar el enlace y `encargo.py enviado --que final`",
             "garantia": "--aprobar al vencer la garantía para cerrar"}.get(f, "")
 
 
