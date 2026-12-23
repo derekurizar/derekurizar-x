@@ -13,7 +13,7 @@ Lee solo la voz, de corrido, una vez. Después, escena por escena:
 1. **Dice más que su fuente.** Compara cada frase con la cita del dato: alcance («todas», «siempre»), causa («porque»), tiempo
    («hoy»), comparación («más que»). También las frases sin número. Ante la duda, abre el documento en
    `documentacion/_texto/<id>.txt`.
-2. **Falta lo que el cliente pidió**: el objetivo, el mensaje clave, un dato de uso `voz` importante.
+2. **Falta lo que el cliente pidió**: el objetivo, el mensaje clave, la DIRECCIÓN DEL GUION, un dato de uso `voz` importante.
 3. **No se entiende sin saber del tema**: un término sin explicar, un salto, un «esto» sin dueño, dos ideas en una escena.
 4. **Lo que se ve no cuenta lo que se oye**, no se puede dibujar o no sale de la ficha.
 5. **Tono**: suena a red social, a folleto, o a otra persona que el cliente.

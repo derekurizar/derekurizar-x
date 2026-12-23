@@ -18,7 +18,7 @@ Subcomandos (PROYECTO = carpeta, id o un sufijo único; --video N solo hace falt
   video PROYECTO SLUG --duracion S --formato F [--titulo …] [--tema …] [--voz …] | --quitar
         agrega (o corrige) un video del proyecto; solo antes de aceptar la propuesta
   definir PROYECTO CLAVE=VALOR …     corrige la definición: nombre, definicion, objetivo, publico, uso, no_debe_salir,
-        cliente.contacto, cliente.aprueba, marca.primario, marca.secundario, marca.logo, marca.cierre, marca.contacto
+        cliente.contacto, cliente.aprueba, direccion (cómo debe sonar y qué debe pasar en el guion), marca.primario, marca.secundario, marca.logo, marca.cierre, marca.contacto
   cotizar PROYECTO [--extra ID[:N][@VIDEO] …] [--urgente] [--descuento Q] [--sin-pdf]
         calcula el precio (cada video paga su tramo), numera (COT-AAAA-NNN) y exporta
         01-propuesta/cotizacion-con-empresa-vN.pdf (+ png/) con scripts/render_informe.js --check
@@ -59,7 +59,7 @@ DIR_DEF = os.path.join(RAIZ, "videos-comprados")
 CARPETAS = {"propuesta": "01-propuesta", "insumos": "documentacion"}
 SUBCARPETAS_VIDEO = ("guion", "storyboard", "revision", "final")   # en videos/<NN>-<slug>/: lo que se le manda al cliente, por versión
 FASES_PROYECTO = ("descubrimiento", "propuesta", "insumos")        # las demás de tarifas.json corren por video
-CLAVES_DEFINIR = ("nombre", "definicion", "objetivo", "publico", "uso", "no_debe_salir", "cliente.nombre", "cliente.empresa", "cliente.contacto",
+CLAVES_DEFINIR = ("nombre", "definicion", "objetivo", "publico", "uso", "direccion", "no_debe_salir", "cliente.nombre", "cliente.empresa", "cliente.contacto",
                   "cliente.aprueba", "marca.primario", "marca.secundario", "marca.logo", "marca.cierre", "marca.contacto")
 PALETA = "cielo"   # el acento de la cotización (design/tokens.json → paletas)
 RE_SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")

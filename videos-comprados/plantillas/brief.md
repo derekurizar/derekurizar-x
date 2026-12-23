@@ -12,6 +12,7 @@ Llénalo durante la llamada; con esto se arma la cotización (`comprados.py coti
 - Definición, en dos o tres frases (qué es y para qué se hace):
 - Objetivo: ¿qué debe saber, sentir o hacer quien vea los videos?
 - Público:
+- Dirección del guion (cómo debe sonar, qué debe pasar en el primer minuto, qué orden pide): va a `definir <proyecto> direccion="…"`
 - Dónde se van a usar (presentación, web, redes del cliente, evento, capacitación…):
 - Marca: colores, logo y cómo cierra el video (web, teléfono, frase):
 - Lo que **no** debe salir (marcas, personas, datos sensibles):

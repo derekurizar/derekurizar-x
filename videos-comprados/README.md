@@ -125,6 +125,11 @@ sus opciones y el documento de cada una), las preguntas de dato o de concepto de
 escena lleva la nota «Por confirmar». Una página bajada de un `enlaces.md` sale como «Fuente pública». Con la propuesta
 aceptada, `video <proyecto> <slug> --formato F` cambia cuál formato (no cuántos) hasta antes del storyboard.
 
+**Lo que pide quien encarga.** `definir <proyecto> direccion="…"` guarda cómo debe sonar y abrir el guion; llega al guionista y
+al revisor y manda sobre sus guías. La primera escena no anuncia el video, y la primera versión se pasa a lo más un 5 % de lo
+contratado (el ±10 % es para las rondas). En el PDF van completas las preguntas que cambian el texto y hasta ocho en total;
+las demás, en una lista corta. Tras el revisor, `encargo.py revisado … --aplicar N,N` marca las mejoras que el usuario eligió.
+
 ## Mensajes tipo (WhatsApp / correo)
 
 - **Envío de la cotización**: «Te comparto la cotización {número}. Incluye el proceso por fases, los plazos y los

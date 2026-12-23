@@ -51,6 +51,9 @@ import video as VD  # noqa: E402
 
 RITMO, COLA_CORTE, COLA_CIERRE = 0.965, 0.45, 2.8   # espejos de video3d.py (RITMO_3D, COLA_CORTE, COLA_CIERRE): los cuida la prueba
 TOLERANCIA = 0.10           # lo que el estimado puede alejarse de lo contratado
+HOLGURA_V1 = 0.05           # la primera versión no se pasa más que esto: el margen de arriba es para lo que pida el cliente
+TOPE_DUDAS = 8              # preguntas que van completas en el PDF; las demás (nunca las prioritarias), en una lista corta
+RE_ANUNCIA = re.compile(r"\b(?:este|el presente|nuestro)\s+video\b|\ben\s+los\s+pr[oó]ximos\s+minutos\b", re.I)
 ALTOS_HOJA = (880, 800, 720)   # px útiles de una hoja al repartir el guion; baja si render_informe.js encuentra un desborde
 CAPITULO_DESDE_S = 180      # el tope del motor 3D: un video más largo va en capítulos que se unen en uno solo
 CAPITULO_MIN_S, CAPITULO_MAX_S = 25, 165   # estimado: deja aire para que la voz real no pase de 180
@@ -360,6 +363,9 @@ def revisar_guion(E, G, F):
     if es and ([e.get("momento") for e in es].count("cierre") != 1 or es[-1].get("momento") != "cierre" or es[0].get("momento") != "apertura"
                or any(e.get("momento") not in MOMENTOS for e in es)):
         f.append("`momento`: la primera es «apertura», la última (y solo ella) «cierre» y las demás «desarrollo»")
+    m = RE_ANUNCIA.search((es[0].get("texto") or "") if es else "")
+    if m:
+        f.append(f"escena 1: «{m.group(0)}» anuncia el video: abre con el hecho o el problema, y que se vea")
     usados = set()
     for e in es:
         de = f"escena {e.get('n')}: "
@@ -426,8 +432,11 @@ def revisar_guion(E, G, F):
     # duración y capítulos
     por_escena, total = estimar(G)
     meta = E.V["duracion_s"]
-    if es and abs(total - meta) > TOLERANCIA * meta:
-        f.append(f"dura ≈ {total:.0f} s y se contrataron {meta} s (± {TOLERANCIA:.0%}): {'recorta' if total > meta else 'agrega'} ≈ {abs(total - meta) * 15.5 / RITMO / 6:.0f} palabras")
+    arriba = TOLERANCIA if (E.V.get("envios") or {}).get("guion") else HOLGURA_V1   # antes del primer envío, cerca de lo contratado
+    if es and not -TOLERANCIA * meta <= total - meta <= arriba * meta:
+        f.append(f"dura ≈ {total:.0f} s y se contrataron {meta} s (de −{TOLERANCIA:.0%} a +{arriba:.0%}"
+                 + ("" if arriba == TOLERANCIA else "; el resto del margen es para los cambios del cliente")
+                 + f"): {'recorta' if total > meta else 'agrega'} ≈ {abs(total - meta) * 15.5 / RITMO / 6:.0f} palabras")
     caps = capitulos_de(G)
     if len({c[0] for c in caps}) != len(caps) or [c[0] for c in caps] != list(range(1, len(caps) + 1)):
         f.append("los capítulos se numeran 1, 2, 3… y cada uno es una sola racha de escenas")
@@ -802,7 +811,10 @@ def bloques_dudas(D, dudas):
               'escribiendo en la línea, o en un mensaje con el número de cada pregunta. El guion ya está escrito con lo que dice «Mientras tanto», y la escena que '
               'depende de una respuesta lleva la nota «Por confirmar»'
               + (". Las marcadas «Prioritaria» cambian el texto que se va a grabar: conviene contestarlas primero" if any(x["urge"] for x in dudas) else "") + '.</p>', 150)]
-    for x in dudas:
+    completas = [x for x in dudas if x["urge"]]
+    completas += [x for x in dudas if not x["urge"]][:max(0, TOPE_DUDAS - len(completas))]
+    cortas = [x for x in dudas if x not in completas]
+    for x in completas:
         q = x["pregunta"] or "El guion da esto por hecho. ¿Es correcto?"
         ops = "".join(f'<li><span class="caja"></span><span>{e_(o)}' + (f'<span class="de">{e_(de)}</span>' if de else "") + "</span></li>" for o, de in x["opciones"])
         filas = (f'<dt>Mientras tanto</dt><dd>{e_(x["supone"])}</dd>' if x["supone"] else "")
@@ -814,6 +826,13 @@ def bloques_dudas(D, dudas):
         alto = (44 + 24 * CO._lineas(q, 70) + sum(8 + 19 * CO._lineas(o, 74) + (17 * CO._lineas(de, 84) if de else 0) for o, de in x["opciones"])
                 + (19 * CO._lineas(x["supone"], 76) + 6 if x["supone"] else 0) + (22 if x["escenas"] else 0) + 40)
         out.append((lambda h=h: h, alto))
+    if cortas:   # lo que no cambia el texto: una lista para contestar en una línea
+        filas = "".join(f'<tr><td class="c">{x["n"]}</td><td class="dato">{e_(x["pregunta"] or x["supone"])}'
+                        + (f'<span class="de">{e_(" · ".join(o for o, _de in x["opciones"]))}</span>' if x["opciones"] else "") + '</td><td></td></tr>' for x in cortas)
+        alto = 120 + sum(30 + 19 * CO._lineas(x["pregunta"] or x["supone"], 52) + (17 * CO._lineas(" · ".join(o for o, _de in x["opciones"]), 60) if x["opciones"] else 0) for x in cortas)
+        out.append((lambda: '<p class="otras">Estas no cambian el texto del guion; puede contestarlas cuando le sea cómodo.</p>'
+                    '<table class="tabla cortas"><thead><tr><th class="c" style="width:7%">N.º</th><th style="width:55%">Pregunta</th><th>Su respuesta</th></tr></thead>'
+                    f'<tbody>{filas}</tbody></table>', alto))
     return out
 
 
@@ -953,6 +972,7 @@ def lineas_proyecto(E):
     out = [f"PROYECTO {P['id']} · {P['nombre']}", f"  definición: {P.get('definicion') or '—'}", f"  objetivo: {P.get('objetivo') or '—'}",
            f"  público: {P.get('publico') or '—'} · uso: {P.get('uso') or '—'}",
            f"  no debe salir: {'; '.join(P.get('no_debe_salir') or []) or 'nada anotado'}",
+           f"  DIRECCIÓN DEL GUION (lo pidió quien encarga; manda sobre la guía): {P.get('direccion') or 'ninguna: sigue la guía'}",
            f"  cierre de la marca: {M.get('cierre') or '—'} · contacto: {M.get('contacto') or '—'}",
            f"VIDEO {CO.texto_video(V)}", f"  tema: {V.get('tema') or '—'}"]
     otros = [v for v in P["videos"] if v["n"] != V["n"]]
@@ -1019,7 +1039,7 @@ def cmd_digesto(a, E):
         if pend:
             out += ["LO QUE EL PROYECTO AÚN NO SABE (va como pregunta en el PDF; el guion no lo da por hecho)"] + [f"  {x['que']}" + (f" · mientras tanto: {x['supone']}" if x["supone"] else "") for x in pend]
         palabras = meta / RITMO * VD.CPS / 6
-        out += ["", f"DURACIÓN {meta} s ≈ {palabras * 0.93:.0f}–{palabras:.0f} palabras" + (f" · en capítulos de {CAPITULO_MIN_S} a {CAPITULO_MAX_S} s" if meta > CAPITULO_DESDE_S else "")]
+        out += ["", f"DURACIÓN {meta} s ≈ {palabras * 0.93:.0f}–{palabras:.0f} palabras (apunta a lo contratado, no al tope)" + (f" · en capítulos de {CAPITULO_MIN_S} a {CAPITULO_MAX_S} s" if meta > CAPITULO_DESDE_S else "")]
         if E.tiene("guion.json"):
             out += [""] + lineas_guion(E, E.guion())
             pend = faltas_por_aplicar(E) if a.para == "guionista" else []

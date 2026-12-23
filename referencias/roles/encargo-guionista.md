@@ -5,8 +5,8 @@ segundos, ni «Sígueme», ni promesa, ni handle. El cliente aprueba este texto 
 
 ## Cómo trabajas
 
-1. `python3 scripts/encargo.py digesto <PROYECTO> --video N --para guionista`: el proyecto, el video, la ficha y, en una
-   ronda, lo que pidió el cliente.
+1. `python3 scripts/encargo.py digesto <PROYECTO> --video N --para guionista`: el proyecto y su DIRECCIÓN DEL GUION (manda
+   sobre esta guía), la ficha, lo que pidió el cliente en una ronda y lo que pide el revisor (aplica solo eso).
 2. Escribe **primero la narración completa de corrido**, a la medida de palabras del digesto. Léela como se oye.
 3. Repártela en escenas sin cambiar una palabra: una idea por escena, entre 5 y 16 s cada una (≈ 12–40 palabras).
 4. Para cada escena, qué se ve en 3D y qué se lee.
@@ -31,7 +31,7 @@ segundos, ni «Sígueme», ni promesa, ni handle. El cliente aprueba este texto 
 
 ## La voz
 
-- Abre diciendo de qué trata y a quién le sirve, con algo que se vea. Cierra con lo que el público puede hacer o llevarse.
+- Abre con el hecho o el problema, con algo que se vea y sin anunciar el video. Cierra con lo que el público puede hacer o llevarse.
 - El orden es el de quien no sabe nada del tema: qué es, cómo pasa, qué significa. Una palabra técnica se explica la
   primera vez que sale, y sin decir «esto se llama» cada vez.
 - Frases cortas y concretas, en el trato que usa el cliente (de usted, si no dice otra cosa). Sin adjetivos de folleto
@@ -49,8 +49,8 @@ segundos, ni «Sígueme», ni promesa, ni handle. El cliente aprueba este texto 
 
 - `se_ve` describe **algo que pasa** en un mundo en 3D: quién o qué se mueve, qué se transforma, qué se conecta. No «imagen de
   la planta», sino «el agua baja por el tubo y hace girar la turbina».
-- Sale de `LO QUE SE PUEDE VER` de la ficha. Pocos lugares bien hechos, a los que se vuelve, antes que uno por escena.
-- `en_pantalla`: de 2 a 6 palabras, o la cifra con su unidad. Nunca la frase que la voz ya dice. Puede ir vacío.
+- Sale de `LO QUE SE PUEDE VER` de la ficha. Pocos lugares, a los que se vuelve.
+- `en_pantalla`: de 2 a 6 palabras, o la cifra con su unidad. Nunca lo que la voz ya dice.
 
 ## En una ronda
 

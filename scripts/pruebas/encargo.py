@@ -107,6 +107,13 @@ def probar_guion(E, G, F):
        and [x["n"] for x in dudas] == list(range(1, len(dudas) + 1)), "por confirmar: la cifra en duda con sus dos opciones, la escena que toca y lo que el guion usa: %s" % dudas[:1])
     caso("un supuesto que nombra una escena que no existe", "una que no existe", lambda G: G.update(supuestos=(G.get("supuestos") or []) + [{"texto": "Algo", "escenas": [99]}]))
     caso("un dato que no está en la ficha", "no está en la ficha", lambda G: G["escenas"][1]["datos"].append("d99"))
+    caso("la primera escena anuncia el video", "anuncia el video", lambda G: G["escenas"][0].update(texto="En este video: " + G["escenas"][0]["texto"]), solo=False)
+    if len(G["escenas"]) == 6:   # la primera versión apunta a lo contratado; el margen de arriba es para las rondas del cliente
+        largo = lambda G: G["escenas"][4].update(texto=G["escenas"][4]["texto"] + " Y eso, para una familia del campo, es comida y es dinero que se queda en la casa.")   # noqa: E731
+        caso("una primera versión por encima de lo contratado", "el resto del margen es para los cambios del cliente", largo)
+        E.V["envios"]["guion"] = [{"v": 1}]
+        ok(EN.revisar_guion(E, cambiado(G, largo), F)[0] == [], "en una ronda vale el margen completo: %s" % EN.revisar_guion(E, cambiado(G, largo), F)[0])
+        E.V["envios"].pop("guion")
     caso("una fórmula de redes", "es de redes", pega(2, "Adentro", "Sígueme. Adentro"))
     caso("lo que el cliente no quiere", "pidió que no salga", pega(2, "Adentro", "Sin precios, adentro"))
     caso("«en suma»", "está vetado", pega(2, "Adentro", "En suma, adentro"))
@@ -162,6 +169,12 @@ def main():
         ok("LO QUE PIDE EL REVISOR" not in dg(), "la revisión de otro texto no se le pasa al guionista")
         ok(EN.paginas_guion(E, E.guion(), E.ficha(), 1, "2026-12-17", [], alto=420).count('<section class="pagina') > EN.paginas_guion(E, E.guion(), E.ficha(), 1, "2026-12-17", []).count('<section class="pagina')
            and list(EN.ALTOS_HOJA) == sorted(EN.ALTOS_HOJA, reverse=True), "si una hoja se desborda, el guion se reparte otra vez con hojas más holgadas")
+        DEMO.cli(tmp, "definir", "biodigestor", "direccion=Que abra con el problema de la leña")
+        ok("DIRECCIÓN DEL GUION" in dg() and "Que abra con el problema de la leña" in dg(), "la dirección del guion que pidió quien encarga llega al guionista")
+        muchas = dict(E.ficha(), preguntas=[{"id": f"p{k}", "tipo": "concepto", "pregunta": f"¿Pregunta de prueba número {k}?", "opciones": ["Sí", "No"], "bloquea": k == 11, "respuesta": None} for k in range(1, 12)])
+        hm = EN.paginas_guion(E, dict(E.guion(), supuestos=[{"pregunta": "p11", "texto": "Vale en los dos casos."}]), muchas, 1, "2026-12-17", [])
+        ok(hm.count('class="respuesta"') == EN.TOPE_DUDAS and 'class="tabla cortas"' in hm and hm.index("número 11?") < hm.index("número 1?") and "11 preguntas para usted" in hm,
+           "con muchas preguntas van completas las prioritarias y hasta el tope; las demás, en una lista corta")
         # las versiones del guion: revisado → armado → enviado → ronda → v2 con lo que cambió → aprobado y bloqueado
         g1 = ("guion", "biodigestor", "--video", "1", "--fecha", "2026-12-17") + (() if con_pdf else ("--sin-pdf",))
         ok(correr(tmp, *g1)[0] == 1, "sin el visto bueno del revisor no se arma el guion para el cliente")
