@@ -276,7 +276,7 @@ def revisar_ficha(E, F):
             av.append(f"{x['id']} sin respuesta{' (BLOQUEA)' if x['bloquea'] else ''}: {x['pregunta']}")
     leidos = set(F.get("leidos") or [])
     for d in E.documentos():
-        if d["estado"] != "ilegible" and d["id"] not in leidos:
+        if d["estado"] != "ilegible" and d["id"] not in leidos and not d.get("consulta"):
             f.append(f"falta leer {d['id']} ({d['archivo']}): léelo y ponlo en `leidos`")
         h = (F.get("huellas") or {}).get(d["id"])
         if h and h != d["sha256"][:16]:
@@ -501,8 +501,12 @@ def por_confirmar(E, G, F):
     for s in G.get("supuestos") or []:
         if s.get("pregunta") not in ids:
             out.append({"clase": "Concepto", "urge": False, "pregunta": "", "opciones": [], "supone": s["texto"], "escenas": sorted(s.get("escenas") or [])})
-    for x in ED.pendientes_con_guion(E.carpeta, E.P):
+    pend = ED.pendientes_con_guion(E.carpeta, E.P)
+    for x in pend:
         out.append({"clase": "Proyecto", "urge": False, "pregunta": x["pregunta"] or x["que"], "opciones": [], "supone": x["supone"], "escenas": []})
+    if E.V["formatos"] == [CO.FORMATO_PENDIENTE] and not any("formato" in ED.normal(x["que"] + x["pregunta"]) for x in pend):
+        out.append({"clase": "Proyecto", "urge": False, "pregunta": "¿En qué formato necesita este video?", "supone": "El guion no cambia; el formato se define antes del storyboard.", "escenas": [],
+                    "opciones": [(f"{x['id']} · {x['nombre']}", "") for x in E.T.get("formatos") or []]})
     orden = {"Cifra": 0, "Dato": 1, "Concepto": 2, "Proyecto": 3}
     out.sort(key=lambda x: (not x["urge"], orden[x["clase"]]))   # primero lo que cambia el texto que se va a grabar
     for k, x in enumerate(out, 1):
@@ -581,6 +585,8 @@ def cmd_maqueta(a, E):
     """Prepara un TRABAJO de /video-3d por capítulo, en modo encargo. Repetirla actualiza la marca y los datos, no el 3D."""
     if E.V["fase"] not in ("storyboard", "video", "entrega"):
         raise CO.Negado(f"video {E.V['n']}: está en «{E.V['fase']}»; la maqueta empieza cuando el cliente aprueba el guion")
+    if E.V["formatos"] == [CO.FORMATO_PENDIENTE]:
+        raise CO.Negado(f"el formato del video {E.V['n']} sigue por definir: `comprados.py video {E.P['id']} {E.V['slug']} --formato F`")
     G, F, M = guion_aprobado(E), E.ficha(), dict(E.P.get("marca") or {})
     pal, acento = paleta_encargo(E, a.paleta)
     logo = os.path.join(E.carpeta, M["logo"]) if M.get("logo") else None
@@ -747,7 +753,8 @@ def nombre_doc(d, carpeta=None):
     """El documento como lo conoce el cliente: el nombre de su archivo. Una página bajada de un enlaces.md no la mandó él:
     va como «Fuente pública» con lo que el enlaces.md dice de ella."""
     web = ED.de_enlace(carpeta, d) if carpeta else None
-    return f"Fuente pública: {web}" if web else os.path.basename(d["archivo"])
+    nombre = d.get("titulo") or web or os.path.basename(d["archivo"])
+    return f"Fuente pública: {nombre}" if web or d.get("propio") else nombre
 
 
 def cambios_desde(G, previo):
@@ -760,13 +767,17 @@ def cambios_desde(G, previo):
 
 def svg_recorrido(G, por_escena, total):
     W, x, out, caps = 672, 0.0, [], capitulos_de(G)
-    alto0 = 18 if len(caps) > 1 else 0
+    alto0 = 32 if len(caps) > 1 else 0
     ini = [0.0]
     for s in por_escena:
         ini.append(ini[-1] + s)
-    for n, titulo, ks in caps:
-        if len(caps) > 1:
-            out.append(f'<text class="rec-cap" x="{ini[ks[0]] / total * W:.1f}" y="10">{n}. {CO.esc(titulo)}</text>')
+    x0 = [ini[ks[0]] / total * W for _n, _t, ks in caps] + [W, W]
+    for k, (n, titulo, ks) in enumerate(caps):
+        if len(caps) > 1:   # en dos renglones alternos y cortado a su sitio: dos títulos largos no se pisan
+            rot = f"{n}. {titulo}"
+            cabe = max(3, int((x0[k + 2] - x0[k]) / 6.6) - 1)
+            rot = rot if len(rot) <= cabe else rot[:cabe - 1].rstrip() + "…"
+            out.append(f'<text class="rec-cap" x="{x0[k]:.1f}" y="{10 if k % 2 == 0 else 24}">{CO.esc(rot)}</text>')
         for k in ks:
             x, w = ini[k] / total * W, por_escena[k] / total * W
             out.append(f'<rect class="{"rec-b" if k % 2 else "rec-a"}" x="{x:.1f}" y="{alto0}" width="{max(2, w - 2):.1f}" height="30"/>'
@@ -801,7 +812,7 @@ def lista_es(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " y " + xs[-1]
 
 
-def bloques_dudas(D, dudas):
+def bloques_dudas(D, dudas, alto=880):
     """[(fn, alto)]: «Por confirmar con usted», una pregunta por bloque con sus opciones, lo que el guion supone, la escena que
     toca y dónde contestar. Va ANTES del guion: el cliente lo lee sabiendo qué está en duda."""
     e_ = CO.esc
@@ -823,16 +834,26 @@ def bloques_dudas(D, dudas):
         h = (f'<div class="escena duda"><div><div class="no">{x["n"]}</div><div class="tiempo">{x["clase"]}</div>{'<div class="nueva">Prioritaria</div>' if x["urge"] else ""}</div>'
              f'<div><p class="voz">{e_(q)}</p>' + (f'<ul class="opciones">{ops}</ul>' if ops else "") + (f"<dl>{filas}</dl>" if filas else "")
              + '<div class="respuesta"><span>Su respuesta</span></div></div></div>')
-        alto = (44 + 24 * CO._lineas(q, 70) + sum(8 + 19 * CO._lineas(o, 74) + (17 * CO._lineas(de, 84) if de else 0) for o, de in x["opciones"])
+        mide = (44 + 24 * CO._lineas(q, 70) + sum(8 + 19 * CO._lineas(o, 74) + (17 * CO._lineas(de, 84) if de else 0) for o, de in x["opciones"])
                 + (19 * CO._lineas(x["supone"], 76) + 6 if x["supone"] else 0) + (22 if x["escenas"] else 0) + 40)
-        out.append((lambda h=h: h, alto))
-    if cortas:   # lo que no cambia el texto: una lista para contestar en una línea
-        filas = "".join(f'<tr><td class="c">{x["n"]}</td><td class="dato">{e_(x["pregunta"] or x["supone"])}'
-                        + (f'<span class="de">{e_(" · ".join(o for o, _de in x["opciones"]))}</span>' if x["opciones"] else "") + '</td><td></td></tr>' for x in cortas)
-        alto = 120 + sum(30 + 19 * CO._lineas(x["pregunta"] or x["supone"], 52) + (17 * CO._lineas(" · ".join(o for o, _de in x["opciones"]), 60) if x["opciones"] else 0) for x in cortas)
-        out.append((lambda: '<p class="otras">Estas no cambian el texto del guion; puede contestarlas cuando le sea cómodo.</p>'
-                    '<table class="tabla cortas"><thead><tr><th class="c" style="width:7%">N.º</th><th style="width:55%">Pregunta</th><th>Su respuesta</th></tr></thead>'
-                    f'<tbody>{filas}</tbody></table>', alto))
+        out.append((lambda h=h: h, mide))
+    if cortas:   # lo que no cambia el texto: una lista para contestar en una línea, repartida por alto como las demás tablas
+        def fila(x):
+            ops = " · ".join(o for o, _de in x["opciones"])
+            q = x["pregunta"] or x["supone"]
+            return (f'<tr><td class="c">{x["n"]}</td><td class="dato">{e_(q)}' + (f'<span class="de">{e_(ops)}</span>' if ops else "") + '</td><td></td></tr>',
+                    34 + 20 * CO._lineas(q, 44) + (18 * CO._lineas(ops, 50) if ops else 0))
+        tandas, usado = [[]], 110
+        for f_ in map(fila, cortas):
+            if tandas[-1] and usado + f_[1] > alto - 60:
+                tandas.append([])
+                usado = 60
+            tandas[-1].append(f_)
+            usado += f_[1]
+        for k, tanda in enumerate(tandas):
+            out.append((lambda k=k, tanda=tanda: ('<p class="otras">Estas no cambian el texto del guion; puede contestarlas cuando le sea cómodo.</p>' if k == 0 else "")
+                        + '<table class="tabla cortas"><thead><tr><th class="c" style="width:7%">N.º</th><th style="width:55%">Pregunta</th><th>Su respuesta</th></tr></thead>'
+                        + f'<tbody>{"".join(h for h, _a in tanda)}</tbody></table>', (110 if k == 0 else 60) + sum(a for _h, a in tanda)))
     return out
 
 
@@ -870,7 +891,7 @@ def paginas_guion(E, G, F, n, fecha, cambiadas, alto=880):
                  '<li>Cuando esté conforme, apruébelo por escrito o con la firma de la última página.</li></ol>')
     D.hoja(cuerpo)
     if dudas:
-        CO.paginar(D, bloques_dudas(D, dudas), alto)
+        CO.paginar(D, bloques_dudas(D, dudas, alto), alto)
     # las escenas
     primera = [True]
 
@@ -1026,7 +1047,8 @@ def cmd_digesto(a, E):
         for d in E.documentos():
             texto = os.path.join(E.carpeta, ED.DOCS, "_texto", d["id"] + ".txt")
             donde = os.path.join(E.carpeta, ED.DOCS, d["archivo"]) if d["estado"] == "imagen" else texto
-            out.append(f"  {d['id']} · {d['archivo']} · {d['estado']} · {d['caracteres']} caracteres" + ("" if d["estado"] == "ilegible" else f" → {rel(donde)}"))
+            out.append(f"  {d['id']} · {d['archivo']} · {d['estado']} · {d['caracteres']} caracteres" + ("" if d["estado"] == "ilegible" else f" → {rel(donde)}")
+                       + (" · SOLO CONSULTA: no lo leas entero; búscalo (grep) cuando un dato lo necesite" if d.get("consulta") else ""))
             out += [f"      AVISO {x}" for x in d.get("avisos") or []]
         if E.tiene("ficha.json"):
             out += ["", "YA HAY FICHA: actualízala, no la rehagas (conserva los ids)"] + lineas_ficha(E.ficha())

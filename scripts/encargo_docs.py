@@ -338,6 +338,7 @@ def armar_indice(carpeta, P):
         vistos.add(ident)
         ext = os.path.splitext(rel)[1].lower()
         d = {"id": ident, "archivo": rel, "de": de_quien(rel, P), "tipo": ext.lstrip("."), "sha256": h, "nota_sha256": hn, "paginas": None, "estado": "leido", "avisos": []}
+        d.update({k: d0[k] for k in MARCAS if d0 and d0.get(k)})   # lo que el usuario dijo de él se conserva
         bloques = []
         if ext in IMAGENES:
             d["estado"] = "imagen"
@@ -366,11 +367,35 @@ def armar_indice(carpeta, P):
     return {"documentos": docs}, cambios
 
 
-def documentar(carpeta, P, enlaces=False):
+MARCAS = ("titulo", "propio", "consulta")
+LIMITE_LECTURA = 600000   # caracteres que un agente lee bien de una sentada; lo que pase conviene marcarlo --consulta
+
+
+def marcar(carpeta, titulos, propio, consulta):
+    """Lo que `documentar --titulo/--propio/--consulta` pide: {id: {marca: valor}}. Levanta ValueError si algo está mal escrito."""
+    out = {}
+    for par in titulos:
+        i, sep, v = par.partition("=")
+        if not sep or not v.strip():
+            raise ValueError(f"--titulo va como ID=TÍTULO («{par}»)")
+        out.setdefault(i.strip(), {})["titulo"] = v.strip()
+    for k, ids in (("propio", propio), ("consulta", consulta)):
+        for i in re.findall(r"D\d+", ids or ""):
+            out.setdefault(i, {})[k] = True
+    conocidos = {d["id"] for d in leer_indice(carpeta)["documentos"]} if os.path.isfile(ruta_indice(carpeta)) else set()
+    malos = sorted(set(out) - conocidos)
+    if malos:
+        raise ValueError(f"no hay documento {', '.join(malos)} en el índice (corre `documentar` primero)")
+    return out
+
+
+def documentar(carpeta, P, enlaces=False, marcas=None):
     for m in (bajar_enlaces(carpeta) if enlaces else []):
         print(m)
     primera = not os.path.isfile(ruta_indice(carpeta))
     I, cambios = armar_indice(carpeta, P)
+    for d in I["documentos"]:
+        d.update((marcas or {}).get(d["id"]) or {})
     dt = os.path.join(carpeta, DOCS, "_texto")
     os.makedirs(dt, exist_ok=True)
     for d in I["documentos"]:
@@ -387,7 +412,12 @@ def documentar(carpeta, P, enlaces=False):
     for d in vivos:
         de = f"video {d['de']}" if isinstance(d["de"], int) else d["de"]
         pag = f" · {d['paginas']} pág." if d["paginas"] else ""
-        print(f"  {d['id']}  {d['archivo']}  ({de}{pag} · {d['estado']})")
+        print(f"  {d['id']}  {d['archivo']}  ({de}{pag} · {d['estado']}" + "".join(f" · {k}" for k in ("propio", "consulta") if d.get(k)) + ")"
+              + (f"  «{d['titulo']}»" if d.get("titulo") else ""))
+    for V in P["videos"]:
+        total = sum(d.get("caracteres") or 0 for d in vivos if d["de"] in ("general", V["n"]) and not d.get("consulta"))
+        if total > LIMITE_LECTURA:
+            print(f"AVISO video {V['n']}: hay {total:,} caracteres para leer enteros (más de {LIMITE_LECTURA:,}): marca los documentos largos de respaldo con --consulta ID,ID")
     for d in vivos:
         if d["estado"] == "ilegible":
             print(f"AVISO {d['id']} {d['archivo']}: no se pudo leer ({d['motivo']}). Pon al lado {os.path.basename(d['archivo'])}{NOTA} con lo que dice, o quítalo.")

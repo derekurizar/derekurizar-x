@@ -24,7 +24,7 @@ Subcomandos (PROYECTO = carpeta, id o un sufijo único; --video N solo hace falt
         01-propuesta/cotizacion-con-empresa-vN.pdf (+ png/) con scripts/render_informe.js --check
   general [--fecha AAAA-MM-DD] [--sin-pdf]
         la propuesta de servicios, sin cliente → videos-comprados/propuesta-de-servicios/propuesta-de-servicios.pdf
-  documentar PROYECTO [--bajar-enlaces]
+  documentar PROYECTO [--bajar-enlaces] [--titulo ID=TÍTULO …] [--propio ID,ID] [--consulta ID,ID]
         saca el texto de documentacion/, arma indice.json y dice qué no se pudo leer, qué cambió y qué escenas toca
         (scripts/encargo_docs.py)
   estado [PROYECTO]
@@ -34,6 +34,8 @@ Subcomandos (PROYECTO = carpeta, id o un sufijo único; --video N solo hace falt
         anota el paso con su fecha. Niega (exit 1): una ronda de más sin --extra-cobrada, aceptar la propuesta sin el
         anticipo, cerrar los insumos sin documentación completa, aprobar lo que no se ha enviado, el storyboard sin su 30 %
         y la entrega final sin su 20 %. Aprobar el guion CONGELA su texto; --volver reabre una fase ya aprobada
+  costo PROYECTO [--video N] --fase F --tokens N --minutos M [--nota …]
+        apunta lo que costó producir un paso (tokens y minutos de agentes); `estado` lo suma. Queda en proyecto.json
   check [PROYECTO]
         valida tarifas.json (pagos = 100 %, tramos en orden, fases y extras), los proyecto.json y la privacidad (nada de un
         cliente en archivos que git publicaría)
@@ -62,6 +64,7 @@ FASES_PROYECTO = ("descubrimiento", "propuesta", "insumos")        # las demás 
 CLAVES_DEFINIR = ("nombre", "definicion", "objetivo", "publico", "uso", "direccion", "no_debe_salir", "cliente.nombre", "cliente.empresa", "cliente.contacto",
                   "cliente.aprueba", "marca.primario", "marca.secundario", "marca.logo", "marca.cierre", "marca.contacto")
 PALETA = "cielo"   # el acento de la cotización (design/tokens.json → paletas)
+FORMATO_PENDIENTE = "por definir"   # se cotiza sin saber el formato (uno va incluido); se define antes de aprobar el guion
 RE_SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
@@ -286,10 +289,10 @@ def carpeta_video(P, V):
 def nuevo_video(T, n, slug, duracion, formato, titulo=None, tema=None, voz=None):
     if not RE_SLUG.match(slug or ""):
         raise SystemExit("ERROR: el slug del video va en minúsculas, sin tildes, con guiones y sin fecha")
-    formatos = list(dict.fromkeys(f.strip() for f in (formato or "").split(",") if f.strip()))
+    formatos = list(dict.fromkeys(f.strip().replace("por-definir", FORMATO_PENDIENTE) for f in (formato or "").split(",") if f.strip()))
     malos = [f for f in formatos if f not in T["formatos_validos"]]
-    if not formatos or malos:
-        raise SystemExit(f"ERROR: formato inválido {malos or ''} (válidos: {', '.join(T['formatos_validos'])})")
+    if formatos != [FORMATO_PENDIENTE] and (not formatos or malos):
+        raise SystemExit(f"ERROR: formato inválido {malos or ''} (válidos: {', '.join(T['formatos_validos'])}, o «por-definir» si aún no se sabe)")
     if not duracion or duracion < 15:
         raise SystemExit("ERROR: --duracion va en segundos (≥ 15)")
     return {"n": n, "slug": slug, "titulo": titulo or tema or slug.replace("-", " ").capitalize(), "tema": tema or "", "duracion_s": duracion,
@@ -970,9 +973,9 @@ def hoja_terminos(D):
     D.n2 = len(T["terminos"])
 
 
-def hojas_preguntas(D):
+def hojas_preguntas(D, total=None):
     T = D.T
-    v = variables(T)
+    v = dict(variables(T), **({"total_ejemplo": total} if total else {}))   # con varios videos, hasta la última entrega
     bloques = [(lambda: D.h1("Preguntas frecuentes")
                 + '<p>Las dudas más comunes antes de empezar un proyecto. El detalle de cada respuesta está en los términos y condiciones.</p>', 90)]
     for x in T["preguntas"]:
@@ -1168,7 +1171,7 @@ def paginas_html(T, P, C, E, borrador):
         D.hoja(cuerpo + sec_pagos(D, Dg["pagos"]) + sec_extras(D))
     D.hoja(sec_cambios(D))
     hoja_terminos(D)
-    hojas_preguntas(D)
+    hojas_preguntas(D, cronograma_videos(T, videos, urg)[1])
     D.hoja(D.h1("Aceptación")
            + '<p>Con su firma, o con su aprobación por escrito y el pago del anticipo, el cliente acepta esta propuesta, su alcance '
              'y sus términos. El cronograma inicia cuando la información del proyecto está completa.</p>'
@@ -1516,6 +1519,8 @@ def sin_respuesta_del_guion(carpeta, P, V):
     import encargo as EN
     import encargo_docs as ED
     f = [f"solicitud.md: «{x['que']}» sigue en [~]: márcalo [x] cuando el cliente conteste" for x in ED.pendientes_con_guion(carpeta, P, obligatorios=True)]
+    if V["formatos"] == [FORMATO_PENDIENTE]:
+        f.append(f"el formato del video {V['n']} sigue por definir: `comprados.py video {P['id']} {V['slug']} --formato F`")
     fj, gj = (os.path.join(carpeta, carpeta_video(P, V), x) for x in ("ficha.json", "guion.json"))
     if os.path.isfile(fj) and os.path.isfile(gj):
         f += EN.provisionales_abiertas(leer_json(gj), leer_json(fj))
@@ -1619,7 +1624,41 @@ def cmd_estado(a, base):
         print("Sin proyectos en videos-comprados/proyectos/ (empieza con `comprados.py nuevo`).")
         return 0
     for d in carpetas:
-        print(resumen(T, abrir(base, d)[1], fecha))
+        carpeta, P = abrir(base, d)
+        print(resumen(T, P, fecha))
+        for l in lineas_abiertas(carpeta, P):
+            print(l)
+    return 0
+
+
+def lineas_abiertas(carpeta, P):
+    """Lo que el cliente todavía no contesta (preguntas de cada ficha y lo que la solicitud dejó en [~]) y lo que ha costado producir."""
+    import encargo_docs as ED
+    out, partes = [], []
+    for V in P["videos"]:
+        fj = os.path.join(carpeta, carpeta_video(P, V), "ficha.json")
+        if os.path.isfile(fj):
+            n = sum(1 for x in leer_json(fj).get("preguntas") or [] if not x.get("respuesta"))
+            partes += [f"video {V['n']}: {n} pregunta(s)"] * bool(n)
+    n = len(ED.pendientes_con_guion(carpeta, P))
+    partes += [f"proyecto: {n} en [~]"] * bool(n)
+    if partes:
+        out.append("  por contestar el cliente: " + " · ".join(partes))
+    C = P.get("costos") or []
+    if C:
+        out.append(f"  producción hasta hoy: {sum(c.get('tokens') or 0 for c in C):,} tokens · {sum(c.get('minutos') or 0 for c in C):g} min de agentes ({len(C)} apunte(s))")
+    return out
+
+
+def cmd_costo(a, base):
+    """Apunta lo que costó un paso (tokens y minutos de agentes). Vive en proyecto.json, fuera de git: no va a memoria/."""
+    carpeta, P = abrir(base, a.proyecto)
+    if a.tokens < 0 or a.minutos < 0:
+        print("ERROR: --tokens y --minutos no son negativos", file=sys.stderr)
+        return 2
+    P.setdefault("costos", []).append({"fecha": hoy(a.fecha).isoformat(), "video": a.video, "fase": a.fase, "tokens": a.tokens, "minutos": a.minutos, **({"nota": a.nota} if a.nota else {})})
+    guardar(carpeta, P)
+    print(f"OK {P['id']}: {a.fase}" + (f" del video {a.video}" if a.video else "") + f" · {a.tokens:,} tokens · {a.minutos:g} min")
     return 0
 
 
@@ -1687,7 +1726,7 @@ def revisar_proyecto(T, P):
         f.append("dos videos con el mismo slug")
     for V in P["videos"]:
         de = f"video {V['n']}: "
-        f += [f"{de}formato inválido: {x}" for x in V["formatos"] if x not in T["formatos_validos"]]
+        f += [f"{de}formato inválido: {x}" for x in V["formatos"] if x not in T["formatos_validos"] and V["formatos"] != [FORMATO_PENDIENTE]]
         if V["fase"] not in ov:
             f.append(f"{de}fase desconocida: {V['fase']}")
             continue
@@ -1746,7 +1785,12 @@ def cmd_check(a, base):
 def cmd_documentar(a, base):
     import encargo_docs as ED
     carpeta, P = abrir(base, a.proyecto)
-    return ED.documentar(carpeta, P, a.bajar_enlaces)
+    try:
+        marcas = ED.marcar(carpeta, a.titulo or [], a.propio, a.consulta)
+    except ValueError as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 2
+    return ED.documentar(carpeta, P, a.bajar_enlaces, marcas)
 
 
 def main(argv=None):
@@ -1779,6 +1823,9 @@ def main(argv=None):
     o = sub.add_parser("documentar", help="lee documentacion/ y arma su índice")
     o.add_argument("proyecto")
     o.add_argument("--bajar-enlaces", dest="bajar_enlaces", action="store_true", help="descarga las páginas de los enlaces.md")
+    o.add_argument("--titulo", action="append", metavar="ID=TÍTULO", help="cómo se nombra ese documento ante el cliente (en vez del nombre del archivo)")
+    o.add_argument("--propio", metavar="ID,ID", help="documentos que agregamos nosotros (salen como «Fuente pública»)")
+    o.add_argument("--consulta", metavar="ID,ID", help="documentos largos que no hay que leer enteros: se consultan cuando un dato los necesita")
     o.set_defaults(fn=cmd_documentar)
     c = sub.add_parser("cotizar", help="cotización en PDF")
     c.add_argument("proyecto")
@@ -1813,6 +1860,16 @@ def main(argv=None):
     v.add_argument("--nota")
     v.add_argument("--fecha")
     v.set_defaults(fn=cmd_avanzar)
+
+    co = sub.add_parser("costo", help="apunta los tokens y minutos de agentes de un paso (queda en proyecto.json)")
+    co.add_argument("proyecto")
+    co.add_argument("--video", type=int)
+    co.add_argument("--fase", required=True, help="documentacion, guion, storyboard, video…")
+    co.add_argument("--tokens", type=int, required=True)
+    co.add_argument("--minutos", type=float, required=True)
+    co.add_argument("--nota")
+    co.add_argument("--fecha")
+    co.set_defaults(fn=cmd_costo)
 
     k = sub.add_parser("check", help="valida tarifas y proyectos")
     k.add_argument("proyecto", nargs="?")

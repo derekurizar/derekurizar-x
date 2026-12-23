@@ -173,7 +173,7 @@ def main():
         ok("DIRECCIÓN DEL GUION" in dg() and "Que abra con el problema de la leña" in dg(), "la dirección del guion que pidió quien encarga llega al guionista")
         muchas = dict(E.ficha(), preguntas=[{"id": f"p{k}", "tipo": "concepto", "pregunta": f"¿Pregunta de prueba número {k}?", "opciones": ["Sí", "No"], "bloquea": k == 11, "respuesta": None} for k in range(1, 12)])
         hm = EN.paginas_guion(E, dict(E.guion(), supuestos=[{"pregunta": "p11", "texto": "Vale en los dos casos."}]), muchas, 1, "2026-12-17", [])
-        ok(hm.count('class="respuesta"') == EN.TOPE_DUDAS and 'class="tabla cortas"' in hm and hm.index("número 11?") < hm.index("número 1?") and "11 preguntas para usted" in hm,
+        ok(hm.count('class="respuesta"') == EN.TOPE_DUDAS and hm.count('class="tabla cortas"') == 1 and hm.index("número 11?") < hm.index("número 1?") and "11 preguntas para usted" in hm,
            "con muchas preguntas van completas las prioritarias y hasta el tope; las demás, en una lista corta")
         # las versiones del guion: revisado → armado → enviado → ronda → v2 con lo que cambió → aprobado y bloqueado
         g1 = ("guion", "biodigestor", "--video", "1", "--fecha", "2026-12-17") + (() if con_pdf else ("--sin-pdf",))
@@ -229,6 +229,20 @@ def main():
             rc, out = correr(tmp, "digesto", "biodigestor", "--video", "2", "--para", para)
             ok(rc == 0 and EN.AVISO_MATERIAL in out, f"digesto para {para}")
         ok("NO SE USA (contradicción sin resolver)" in out and "BLOQUEA" in out, "el digesto marca lo que no se puede usar y lo que falta contestar")
+        # cómo se nombra un documento ante el cliente, el formato por definir y un documento que es solo de consulta
+        ok(EN.nombre_doc({"archivo": "general/x_v3-final.pdf", "titulo": "Informe anual"}) == "Informe anual"
+           and EN.nombre_doc({"archivo": "general/x.pdf", "titulo": "Informe anual", "propio": True}) == "Fuente pública: Informe anual" and EN.nombre_doc({"archivo": "general/x.pdf"}) == "x.pdf",
+           "un documento se nombra por su título, y lo que agregamos nosotros va como fuente pública")
+        E2 = EN.Encargo(tmp, "biodigestor", 2)
+        E2.V["formatos"] = [CO.FORMATO_PENDIENTE]
+        ok(any(x["pregunta"] == "¿En qué formato necesita este video?" and len(x["opciones"]) == 4 for x in EN.por_confirmar(E2, E2.guion(), E2.ficha())), "con el formato por definir, el PDF lo pregunta")
+        F2 = E2.ficha()
+        fuera = F2["leidos"][0]
+        ok(any("falta leer " + fuera in x for x in EN.revisar_ficha(E2, dict(F2, leidos=F2["leidos"][1:]))[0]), "un documento sin leer falla EN1")
+        DEMO.cli(tmp, "documentar", "biodigestor", "--consulta", fuera)
+        E2 = EN.Encargo(tmp, "biodigestor", 2)
+        ok(not any("falta leer" in x for x in EN.revisar_ficha(E2, dict(F2, leidos=F2["leidos"][1:]))[0])
+           and "SOLO CONSULTA" in correr(tmp, "digesto", "biodigestor", "--video", "2", "--para", "documentalista")[1], "uno marcado de consulta no hay que leerlo entero")
         # un documento que cambia después de la ficha
         g = os.path.join(E.carpeta, "documentacion", "general", "notas-reunion.txt")
         open(g, "a", encoding="utf-8").write("Una línea más.\n")

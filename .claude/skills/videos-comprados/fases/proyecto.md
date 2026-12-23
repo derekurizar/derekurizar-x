@@ -9,7 +9,7 @@
 2. Crea y agrega:
    ```bash
    python3 scripts/comprados.py nuevo "Cliente" <slug> --nombre "…" --definicion "…" --objetivo "…" --publico "…" --uso "…" --aprueba "…"
-   python3 scripts/comprados.py video <slug> <slug-del-video> --duracion <s> --formato 16:9,9:16 --titulo "…" --tema "…"
+   python3 scripts/comprados.py video <slug> <slug-del-video> --duracion <s> --formato 16:9,9:16|por-definir --titulo "…" --tema "…"
    python3 scripts/comprados.py definir <slug> marca.primario=#1F4E79 marca.cierre="…" "no_debe_salir=…; …" "direccion=cómo debe sonar y abrir el guion"
    ```
 3. Llena el `brief.md` del proyecto con la llamada.

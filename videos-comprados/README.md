@@ -130,6 +130,17 @@ al revisor y manda sobre sus guías. La primera escena no anuncia el video, y la
 contratado (el ±10 % es para las rondas). En el PDF van completas las preguntas que cambian el texto y hasta ocho en total;
 las demás, en una lista corta. Tras el revisor, `encargo.py revisado … --aplicar N,N` marca las mejoras que el usuario eligió.
 
+**Lo que se puede dejar para después.** El formato: `--formato por-definir` cotiza igual (uno va incluido) y se define con
+`video <proyecto> <slug> --formato F` antes de aprobar el guion. Varios guiones a la vez: `avanzar <proyecto> --video N --empezar`.
+
+**Los documentos ante el cliente.** `documentar <proyecto> --titulo D01="Borrador de la ley"` le pone nombre legible (si no, sale
+el del archivo); `--propio D05,D06` marca lo que agregamos nosotros («Fuente pública»); `--consulta D07` marca un documento largo
+de respaldo que el documentalista no lee entero, y `documentar` avisa cuando hay más de 600,000 caracteres por leer.
+
+**Lo que cuesta producir.** `comprados.py costo <proyecto> --video N --fase guion --tokens N --minutos M` apunta los tokens y los
+minutos de agentes de cada paso en `proyecto.json` (nunca en `memoria/`); `estado` los suma y dice cuántas preguntas siguen sin
+contestar.
+
 ## Mensajes tipo (WhatsApp / correo)
 
 - **Envío de la cotización**: «Te comparto la cotización {número}. Incluye el proceso por fases, los plazos y los

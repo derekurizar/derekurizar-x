@@ -12,6 +12,7 @@ escenas); el check de tarifas con negativos; el fixture; y, sin RAPIDO=1, los PD
 Uso: python3 scripts/pruebas/comprados.py [--sin-pdf]   (exit 0 ok · 1 falla)
 """
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -159,6 +160,8 @@ def main():
         ok("https://" not in html and "http://" not in html, "la cotización no pide nada externo")
         ok("Pequeño Contribuyente" in html and "Derek André Menéndez Urizar" in html, "la cotización lleva el 5 % y el nombre del emisor")
         ok("Los videos" in html and "Hitos por video" in html and "video 2" in html, "la cotización lista los videos, sus hitos y sus pagos")
+        ultima = re.search(r"(\d+) días hábiles hasta la última entrega", html)
+        ok(ultima and f"unos {ultima.group(1)} días hábiles desde que la información está completa" in html, "«¿Cuánto tarda?» responde con el calendario de este proyecto, hasta su última entrega")
         if not sin_pdf:
             ok(os.path.isfile(os.path.join(car, "01-propuesta", "cotizacion-con-empresa-v1.pdf")), "el PDF existe (render_informe.js --check, P1–P5)")
         rc, out = correr(tmp, "general", "--fecha", "2026-12-14", *(["--sin-pdf"] if sin_pdf else []))
@@ -172,6 +175,19 @@ def main():
         rc, out = correr(tmp, "nuevo", "Cliente Dos", "segundo", "--duracion", "60", "--formato", "9:16", "--fecha", "2026-12-14")
         rc, out = correr(tmp, "cotizar", "segundo", "--sin-pdf", "--fecha", "2026-12-14")
         ok("COT-2026-002" in out, "la numeración sigue: COT-2026-002")
+        # el formato puede quedar por definir al cotizar: mismo precio, y se define antes de aprobar el guion
+        t3 = lambda *x: correr(tmp, *x)   # noqa: E731
+        rc, out = t3("nuevo", "Cliente Tres", "tercero", "--duracion", "60", "--formato", "por-definir", "--aprueba", "Persona Tres", "--fecha", "2026-12-14")
+        rc2, out2 = t3("cotizar", "tercero", "--sin-pdf", "--fecha", "2026-12-14")
+        car3 = os.path.join(tmp, "proyectos", "2026-12-14-cliente-tres-tercero")
+        ok(rc == 0 and rc2 == 0 and "Q1,200.00" in out2 and "por definir" in open(os.path.join(car3, "01-propuesta", "cotizacion-con-empresa-v1.html"), encoding="utf-8").read(),
+           "se cotiza con el formato por definir: " + out + out2)
+        ok(t3("nuevo", "Otro", "otro2", "--duracion", "60", "--formato", "por-definir,9:16")[0] != 0, "«por definir» no se mezcla con otro formato")
+        P3 = json.load(open(os.path.join(car3, "proyecto.json"), encoding="utf-8"))
+        ok(any("por definir" in x for x in CO.sin_respuesta_del_guion(car3, P3, P3["videos"][0])), "con el formato por definir no se aprueba el guion")
+        ok(t3("avanzar", "tercero", "--pago", "anticipo", "--fecha", "2026-12-15")[0] == 0 and t3("avanzar", "tercero", "--aprobar", "--fecha", "2026-12-15")[0] == 0
+           and t3("video", "tercero", "tercero", "--formato", "9:16")[0] == 0
+           and json.load(open(os.path.join(car3, "proyecto.json"), encoding="utf-8"))["videos"][0]["formatos"] == ["9:16"], "y se define después de aceptada, sin cotizar otra vez")
         rc, out = correr(tmp, "cotizar", "demo", "--sin-pdf", "--fecha", "2026-12-15")
         ok(rc == 0 and "COT-2026-001 v2" in out, "recotizar conserva el número y sube la versión")
 
@@ -220,6 +236,13 @@ def main():
         open(os.path.join(docs, "general", "escaneo.pdf.nota.md"), "w", encoding="utf-8").write("El escaneo dice que abrió en 2015.")
         rc, out = correr(tmp, "documentar", "demo")
         ok("no se pudo leer" not in out and R(ids["escaneo.pdf"], "nota", "abrió en 2015") is None, "un ilegible se resuelve con su nota")
+        rc, out = correr(tmp, "documentar", "demo", "--titulo", ids["resumen.docx"] + "=Resumen de la planta", "--propio", ids["informe.pdf"], "--consulta", ids["costos.xlsx"])
+        marcado = {d["id"]: d for d in ED.leer_indice(car)["documentos"]}
+        correr(tmp, "documentar", "demo")
+        despues = {d["id"]: d for d in ED.leer_indice(car)["documentos"]}
+        ok(rc == 0 and "«Resumen de la planta»" in out and marcado[ids["informe.pdf"]].get("propio") and despues[ids["resumen.docx"]].get("titulo") == "Resumen de la planta"
+           and despues[ids["costos.xlsx"]].get("consulta") and correr(tmp, "documentar", "demo", "--titulo", "D99=Nada")[0] == 2,
+           "un documento lleva su título, si es nuestro y si es solo de consulta, y se conserva al documentar otra vez: " + out)
         rc, out = correr(tmp, "avanzar", "demo", "--aprobar", "--fecha", "2026-12-16")
         ok(rc == 1 and "sin marcar" in out, "niega cerrar los insumos con la solicitud sin marcar")
         sol = os.path.join(docs, "solicitud.md")
@@ -280,6 +303,8 @@ def main():
         ok(rc == 0, "check del ciclo completo: " + out)
         P = json.load(open(os.path.join(car, "proyecto.json"), encoding="utf-8"))
         ok(P["fase"] == "cerrado" and P["videos"][0]["fases"]["guion"]["rondas_extra"] == 3, "el registro guarda las rondas extra")
+        ok(correr(tmp, "costo", "demo", "--video", "1", "--fase", "guion", "--tokens", "120000", "--minutos", "7.5")[0] == 0
+           and "120,000 tokens · 7.5 min" in correr(tmp, "estado", "demo")[1], "lo que costó producir se apunta en el proyecto y el estado lo suma")
         rc, out = correr(tmp, "estado")
         ok(rc == 0 and "cerrado" in out and "segundo" in out, "estado muestra el tablero")
     finally:
