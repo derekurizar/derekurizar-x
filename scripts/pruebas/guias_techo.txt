@@ -16,7 +16,7 @@
 .claude/agents/hipotesis-investigador.md	176
 .claude/agents/hipotesis-verificador.md	139
 .claude/agents/historia-editor.md	265
-.claude/agents/historia-guionista.md	305
+.claude/agents/historia-guionista.md	216
 .claude/agents/historia-investigador.md	197
 .claude/agents/historia-oyente.md	263
 .claude/agents/historia-verificador.md	255
@@ -43,7 +43,6 @@
 .claude/commands/explica.md	1904
 .claude/commands/fecha.md	537
 .claude/commands/hilo.md	1014
-.claude/commands/historia.md	3236
 .claude/commands/ideas.md	468
 .claude/commands/investigacion.md	835
 .claude/commands/inyectar-anuncio.md	270
@@ -61,6 +60,14 @@
 .claude/commands/video.md	2781
 .claude/commands/vs.md	123
 .claude/commands/youtube-long.md	1262
+.claude/rules/mantenimiento.md	267
+.claude/skills/historia/SKILL.md	472
+.claude/skills/historia/pasos/1-preparar.md	346
+.claude/skills/historia/pasos/2-guion.md	541
+.claude/skills/historia/pasos/3-fotos-y-voz.md	195
+.claude/skills/historia/pasos/4-producir.md	508
+.claude/skills/historia/pasos/5-entrega.md	248
+.claude/skills/historia/pasos/6-retoques.md	254
 .claude/skills/videos-comprados/SKILL.md	433
 .claude/skills/videos-comprados/fases/documentacion.md	209
 .claude/skills/videos-comprados/fases/entrega.md	226
@@ -92,7 +99,7 @@ referencias/flujo-explica.md	2078
 referencias/flujo-express-historia.md	1445
 referencias/flujo-express.md	2447
 referencias/flujo-hilo.md	448
-referencias/flujo-historia.md	10028
+referencias/flujo-historia.md	7644
 referencias/flujo-investigacion.md	2212
 referencias/flujo-mesa.md	7495
 referencias/flujo-reconstruccion.md	2028
@@ -125,9 +132,13 @@ referencias/roles/guionista.md	937
 referencias/roles/hipotesis-investigador.md	609
 referencias/roles/hipotesis-verificador.md	403
 referencias/roles/historia-editor.md	2644
-referencias/roles/historia-guionista.md	6733
+referencias/roles/historia-guionista.md	665
+referencias/roles/historia-guionista/cinco-cierres.md	295
+referencias/roles/historia-guionista/corregir.md	479
+referencias/roles/historia-guionista/escenas.md	1232
+referencias/roles/historia-guionista/escribir.md	1498
 referencias/roles/historia-guionista/express.md	1071
-referencias/roles/historia-guionista/motor-propio.md	643
+referencias/roles/historia-guionista/motor-propio.md	639
 referencias/roles/historia-guionista/serie.md	992
 referencias/roles/historia-investigador.md	1603
 referencias/roles/historia-oyente.md	1261
