@@ -11068,7 +11068,7 @@
       "archivo": ".claude/workflows/plano.js (juez del plano) · digesto del juez",
       "problema": "El juez marcó dos recortes como «cortados» («…ratificó el Estado », «…derechos electorales de la ciudad») cuando en plano.json y en pantalla están completos («…el Estado de Sitio», «…de la ciudadanía»): su digesto trunca el extracto y lo juzga trunco.",
       "propuesta": "Que el digesto del juez traiga el extracto completo del recorte (o marque con «…» lo que él mismo recorta) para que no reporte como cortado lo que no lo está.",
-      "estado": "pendiente",
+      "estado": "hecha",
       "veces": 2,
       "visto": [
         {
@@ -11079,7 +11079,9 @@
       "fundidas": [
         "m955"
       ],
-      "clase": "hoja-del-juez-corta-texto"
+      "clase": "hoja-del-juez-corta-texto",
+      "fecha_hecha": "2026-12-23",
+      "commit": "1e0d626"
     },
     {
       "id": "m940",
@@ -12467,6 +12469,90 @@
       "estado": "observada",
       "tipo_arreglo": "nada",
       "clase": "realizador-contexto-alto"
+    },
+    {
+      "id": "m1052",
+      "fecha": "2026-12-23",
+      "flujo": "historia",
+      "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "area": "plano",
+      "archivo": "scripts/video_hf.py (medida_v, MV10)",
+      "problema": "Prueba A/B del realizador sobre una copia de MarbEx: la cifra «Más de Q12 millones» (19 caracteres) se salía del cuadro por la derecha. El `valor` va en un renglón que no parte, y la medida topaba el ancho de la caja en el disponible sin achicar el texto: MV10 la daba por buena. Nadie lo vio porque el realizador nuevo no miró las mesas.",
+      "propuesta": "Hecho: el valor se achica hasta caber (piso de 84 px) y, si ni así cabe, MV10 falla diciendo cuántos caracteres caben. Negativo y positivo en mesa_congelada.",
+      "estado": "hecha",
+      "tipo_arreglo": "raiz",
+      "clase": "cifra-valor-se-sale-del-cuadro",
+      "fecha_hecha": "2026-12-23",
+      "commit": "1e0d626"
+    },
+    {
+      "id": "m1053",
+      "fecha": "2026-12-23",
+      "flujo": "historia",
+      "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "area": "plano",
+      "archivo": ".claude/workflows/plano.js · scripts/video.py (plano --mirar)",
+      "problema": "Las mesas dibujadas solo se veían tras el render entero (10+ min), en `revisar`. El realizador original las miró por iniciativa propia (≈ 12 de sus 33 turnos, con el contexto en 200 K); el nuevo no, y dejó pasar una cifra cortada.",
+      "propuesta": "Hecho: `video.py plano <T> --mirar` (≈ 30 s) saca una hoja por mesa antes de grabar y el juez del plano (sonnet, ≈ 65 K tokens) las mira; lo que el cuadro corta, tapa o no deja leer es clase `pantalla`, bloquea y vuelve al realizador.",
+      "estado": "hecha",
+      "tipo_arreglo": "gate",
+      "clase": "nadie-mira-mesas-antes-de-grabar",
+      "gate": "juez del plano (clase `pantalla`)",
+      "fecha_hecha": "2026-12-23",
+      "commit": "1e0d626"
+    },
+    {
+      "id": "m1054",
+      "fecha": "2026-12-23",
+      "flujo": "historia",
+      "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "area": "plano",
+      "archivo": "scripts/video_hf.py · scripts/mesa.py (pieza cambio)",
+      "problema": "La pieza `cambio` teclea su texto nuevo desde `cambio_dice`; con «otra forma» casi al final de la mesa, «en función de la tarifa aplicable» seguía sin su última palabra 0.6 s antes de que la mesa se barriera. MV8 mide la lectura desde que entra la pieza, no desde que empieza a teclear. Lo vieron los dos jueces que miraron la pantalla.",
+      "propuesta": "Que el gate mida el tiempo de lectura del texto tecleado desde `cambio_dice` + lo que tarda en teclearse, contra el fin de la mesa, y diga «adelanta `cambio_dice`».",
+      "estado": "pendiente",
+      "tipo_arreglo": "gate",
+      "clase": "cambio-no-termina-de-teclearse",
+      "gate": "video.py plano --check (MV8)"
+    },
+    {
+      "id": "m1055",
+      "fecha": "2026-12-23",
+      "flujo": "historia",
+      "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "area": "plano",
+      "archivo": "scripts/youtube_hf.py (medida de la cifra)",
+      "problema": "La medida de la cifra del 16:9 tiene la misma forma que tenía la vertical: topa el ancho de la caja sin achicar el texto. No se vio fallar; el cuadro es más ancho y aguanta valores más largos.",
+      "propuesta": "Llevar a youtube_hf.py el mismo achique y la misma falla que ya tiene video_hf.py (CIFRA_PX_MIN).",
+      "estado": "pendiente",
+      "tipo_arreglo": "raiz",
+      "clase": "cifra-valor-se-sale-16x9"
+    },
+    {
+      "id": "m1056",
+      "fecha": "2026-12-23",
+      "flujo": "historia",
+      "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "area": "plano",
+      "archivo": "scripts/video_hf.py (pieza fecha replegada)",
+      "problema": "Una fecha «de diciembre / 22» replegada a chip queda como un «22» solo: sin mes no se entiende que es una fecha. Lo marcó el juez mirando la hoja de la mesa.",
+      "propuesta": "Que el chip compacto de una fecha lleve el día con su mes («22 dic») o el mes con su año, igual que el calendario replegado («2 SEPTIEMBRE»).",
+      "estado": "pendiente",
+      "tipo_arreglo": "raiz",
+      "clase": "fecha-compacta-sin-mes"
+    },
+    {
+      "id": "m1057",
+      "fecha": "2026-12-23",
+      "flujo": "historia",
+      "pieza": "historias/2026-12-23-marbex-y-el-parqueo-de-antigua-el-cobro-de-parqueo-que-llevo",
+      "area": "plano",
+      "archivo": "",
+      "problema": "En la prueba A/B el realizador con la guía por modos bajó 1 foto nueva y usó 10; el original bajó 5 y usó 13. Un comparador a ciegas dio ventaja leve al original por variedad (8 contra 6.5): el nuevo abre con cinco fotos seguidas y enseña la Corte tres veces. Una sola corrida por lado.",
+      "propuesta": "",
+      "estado": "observada",
+      "tipo_arreglo": "nada",
+      "clase": "realizador-baja-menos-fotos"
     }
   ]
 }
