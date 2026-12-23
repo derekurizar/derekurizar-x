@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_docs.py — la documentación que guía a los agentes no se rompe ni engorda (D0–D8).
+"""check_docs.py — la documentación que guía a los agentes no se rompe ni engorda (D0–D9).
 
 CLAUDE.md lo carga cada agente de cada corrida: se mantiene corto (reglas, decisiones, una línea por flujo) y el
 detalle vive en referencias/ y en .claude/. Este script comprueba que al moverlo no se perdió nada y que lo que se
@@ -17,10 +17,12 @@ cita existe.
       el núcleo o los workflows (guia('rol', 'modo')) existe
   D8  todo comando con una parada del usuario (elegir_gancho, «el usuario elige», «pregunta al usuario»,
       AskUserQuestion…) cita referencias/fragmentos/preguntas.md: las decisiones se preguntan con AskUserQuestion,
-      no en texto (usuario, 2026-12-07)
+      no en texto (usuario, 2026-12-07); una skill cuenta entera (su SKILL.md y sus archivos)
+  D9  toda skill (.claude/skills/<nombre>/SKILL.md) lleva `name` igual a su carpeta y `description` de ≤ 1,024 caracteres,
+      su SKILL.md no pasa de 500 líneas, los archivos de su carpeta que cita existen y no hay ninguno sin citar
 
 Uso:
-  python3 scripts/check_docs.py                      corre D0–D8 (exit 1 con fallas)
+  python3 scripts/check_docs.py                      corre D0–D9 (exit 1 con fallas)
   python3 scripts/check_docs.py --congelar ARCHIVO   escribe la lista de identificadores de ARCHIVO (el CLAUDE.md largo)
   python3 scripts/check_docs.py --faltan             lista los identificadores de D0 que no están en ninguna parte
   python3 scripts/check_docs.py --raiz DIR           otra raíz (pruebas)
@@ -117,9 +119,10 @@ def identificadores(texto):
 
 
 def docs(raiz):
-    """Todo el texto donde un identificador puede vivir: CLAUDE.md, referencias/ y .claude/ (comandos, agentes, workflows)."""
+    """Todo el texto donde un identificador puede vivir: CLAUDE.md, referencias/ y .claude/ (comandos, agentes, skills, workflows)."""
     rutas = [os.path.join(raiz, "CLAUDE.md")]
-    for base in ("referencias", os.path.join(".claude", "commands"), os.path.join(".claude", "agents"), os.path.join(".claude", "workflows")):
+    for base in ("referencias", os.path.join(".claude", "commands"), os.path.join(".claude", "agents"), os.path.join(".claude", "skills"),
+                 os.path.join(".claude", "workflows")):
         for d, _, fs in os.walk(os.path.join(raiz, base)):
             rutas += [os.path.join(d, f) for f in fs if f.endswith((".md", ".js", ".json"))]
     return {os.path.relpath(r, raiz): leer(r) for r in sorted(rutas)}
@@ -205,11 +208,15 @@ def d4(raiz):
     return f
 
 
+def skills(raiz):
+    return sorted(os.path.basename(os.path.dirname(r)) for r in glob.glob(os.path.join(raiz, ".claude", "skills", "*", "SKILL.md")))
+
+
 def d5(raiz):
     mapa = leer(os.path.join(raiz, "referencias", "mapa.md"))
     if not mapa:
         return ["D5 falta referencias/mapa.md"]
-    f = []
+    f = ["D5 skill %s no aparece en referencias/mapa.md" % s for s in skills(raiz) if ".claude/skills/%s/" % s not in mapa]
     grupos = (("comando", os.path.join(".claude", "commands", "*.md")), ("agente", os.path.join(".claude", "agents", "*.md")),
               ("workflow", os.path.join(".claude", "workflows", "*.js")), ("script", os.path.join("scripts", "*.py")),
               ("script", os.path.join("scripts", "*.js")), ("script", os.path.join("scripts", "*.sh")))
@@ -262,6 +269,14 @@ def d7(raiz, D):
 
 def d8(D):
     f = []
+    por_skill = {}   # una skill se lee por partes: vale que cualquiera de sus archivos cite preguntas.md
+    for nombre, texto in sorted(D.items()):
+        if nombre.startswith(os.path.join(".claude", "skills") + os.sep):
+            por_skill.setdefault(nombre.split(os.sep)[2], []).append(texto)
+    for s, textos in por_skill.items():
+        m = PARADA.search("\n".join(textos))
+        if m and "fragmentos/preguntas.md" not in "\n".join(textos):
+            f.append("D8 la skill %s tiene una parada del usuario («%s») y no cita %s" % (s, m.group(0), PREGUNTAS))
     for nombre, texto in sorted(D.items()):
         if not (nombre.startswith(os.path.join(".claude", "commands") + os.sep) and nombre.endswith(".md")):
             continue
@@ -269,6 +284,26 @@ def d8(D):
         if m and PREGUNTAS not in texto and "fragmentos/preguntas.md" not in texto:
             f.append("D8 %s tiene una parada del usuario («%s») y no cita %s (se pregunta con AskUserQuestion)"
                      % (nombre, m.group(0), PREGUNTAS))
+    return f
+
+
+def d9(raiz):
+    f = []
+    for s in skills(raiz):
+        base = os.path.join(raiz, ".claude", "skills", s)
+        texto = leer(os.path.join(base, "SKILL.md"))
+        cab = re.match(r"---\n(.*?)\n---\n", texto, re.S)
+        campos = dict(re.findall(r"^([a-z-]+):\s*(.+)$", cab.group(1), re.M)) if cab else {}
+        if campos.get("name") != s:
+            f.append("D9 skill %s: `name` es el nombre de su carpeta" % s)
+        if not 0 < len(campos.get("description", "")) <= 1024:
+            f.append("D9 skill %s: `description` va de 1 a 1,024 caracteres" % s)
+        if texto.count("\n") > 500:
+            f.append("D9 skill %s: SKILL.md pasa de 500 líneas (el detalle va a sus archivos)" % s)
+        propios = {os.path.relpath(os.path.join(d, x), base) for d, _, fs in os.walk(base) for x in fs if not x.startswith(".")} - {"SKILL.md"}
+        citados = {c for c in re.findall(r"`([\w./-]+\.\w+)`", texto) if c.split("/")[0] in {p.split(os.sep)[0] for p in propios} | {"fases"}}
+        f += ["D9 skill %s cita %s, que no existe" % (s, c) for c in sorted(citados - propios)]
+        f += ["D9 skill %s: %s no está citado en SKILL.md" % (s, p) for p in sorted(propios - citados)]
     return f
 
 
@@ -295,7 +330,7 @@ def main():
     if a.faltan:
         print("\n".join(faltan))
         return 1 if faltan else 0
-    fallas = f0 + d1(D) + d2(raiz, D) + d3(raiz, D) + d4(raiz) + d5(raiz) + d6(D) + d7(raiz, D) + d8(D)
+    fallas = f0 + d1(D) + d2(raiz, D) + d3(raiz, D) + d4(raiz) + d5(raiz) + d6(D) + d7(raiz, D) + d8(D) + d9(raiz)
     for x in fallas:
         print("FALLA  " + x)
     print("[check_docs] %d falla(s) · CLAUDE.md %d palabras" % (len(fallas), len(D.get("CLAUDE.md", "").split())))
