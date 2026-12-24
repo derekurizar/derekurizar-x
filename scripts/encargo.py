@@ -476,7 +476,7 @@ def por_confirmar(E, G, F):
     out = []
 
     def origen(d):
-        return f"{nombre_doc(docs[d['doc']], E.carpeta)}, {d['donde']}" if d.get("doc") in docs else ""
+        return origen_doc(d, docs, E.carpeta) if d.get("doc") in docs else ""
     for c in F.get("contradicciones") or []:
         if c.get("vale"):
             continue
@@ -757,6 +757,13 @@ def nombre_doc(d, carpeta=None):
     return f"Fuente pública: {nombre}" if web or d.get("propio") else nombre
 
 
+def origen_doc(d, docs, carpeta=None):
+    """El documento y el lugar de un dato, como los lee el cliente. «líneas 151–175» es como ubicamos una cita en una página bajada:
+    a él no le dice nada, así que de esas queda solo el documento."""
+    nombre, donde = nombre_doc(docs[d["doc"]], carpeta), str(d.get("donde") or "").strip()
+    return nombre if not donde or re.match(r"l[ií]neas?\b", donde, re.I) else f"{nombre}, {donde}"
+
+
 def cambios_desde(G, previo):
     """Las escenas de G que no estaban iguales en la versión anterior (los números)."""
     if not previo:
@@ -921,7 +928,7 @@ def paginas_guion(E, G, F, n, fecha, cambiadas, alto=880):
             usa = [por_id[x] for x in re.findall(r"d\d+", d["calculo"])]
             origen = "Cálculo con: " + "; ".join(x["afirmacion"].rstrip(".") for x in usa)
         else:
-            origen = f"{nombre_doc(docs[d['doc']], E.carpeta)}, {d['donde']}"
+            origen = origen_doc(d, docs, E.carpeta)
         filas.append((f'<tr><td class="dato">{e_(d["afirmacion"])}</td><td>{e_(origen)}</td><td class="c">{", ".join(map(str, escs))}</td></tr>',
                       16 + 18 * max(CO._lineas(d["afirmacion"], 46), CO._lineas(origen, 28))))   # un nombre de archivo largo parte mal: se estima con holgura
     publicas = any("Fuente pública: " in f for f, _h in filas)

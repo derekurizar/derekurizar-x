@@ -233,6 +233,9 @@ def main():
         ok(EN.nombre_doc({"archivo": "general/x_v3-final.pdf", "titulo": "Informe anual"}) == "Informe anual"
            and EN.nombre_doc({"archivo": "general/x.pdf", "titulo": "Informe anual", "propio": True}) == "Fuente pública: Informe anual" and EN.nombre_doc({"archivo": "general/x.pdf"}) == "x.pdf",
            "un documento se nombra por su título, y lo que agregamos nosotros va como fuente pública")
+        _docs = {"D1": {"archivo": "general/x.pdf", "titulo": "Informe anual"}}
+        ok(EN.origen_doc({"doc": "D1", "donde": "página 4"}, _docs) == "Informe anual, página 4" and EN.origen_doc({"doc": "D1", "donde": "líneas 151–175"}, _docs) == "Informe anual",
+           "el lugar de una cita en una página bajada («líneas N–M») no se le enseña al cliente")
         E2 = EN.Encargo(tmp, "biodigestor", 2)
         E2.V["formatos"] = [CO.FORMATO_PENDIENTE]
         ok(any(x["pregunta"] == "¿En qué formato necesita este video?" and len(x["opciones"]) == 4 for x in EN.por_confirmar(E2, E2.guion(), E2.ficha())), "con el formato por definir, el PDF lo pregunta")
