@@ -98,6 +98,11 @@ videos-comprados/proyectos/*
 !videos-comprados/proyectos/.gitkeep
 !sesiones/_fixture_teatrino/
 sesiones/_fixture_teatrino/trabajo/
+sesiones/_fixture_teatrino/locucion.json
+sesiones/_fixture_teatrino/palabras.json
+sesiones/_fixture_teatrino/tiempos.json
+sesiones/_fixture_teatrino/audio/
+sesiones/_fixture_teatrino/segs/
 sesiones/_fixture_teatrino/hf/
 sesiones/_fixture_teatrino/cuadros/
 sesiones/_fixture_teatrino/salida/
