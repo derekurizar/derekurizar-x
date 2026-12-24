@@ -5,12 +5,12 @@ PNG), datos sueltos, informes en PDF, carruseles, **videos verticales narrados**
 (16:9). Agentes orquestados investigan, verifican, escriben y producen; **la publicación es manual**.
 
 Cada flujo tiene su comando (`.claude/commands/` o `.claude/skills/`), su guía en `referencias/` (léela antes de tocar
-ese flujo) y su registro en `memoria/`. Dónde vive cada cosa: **`referencias/mapa.md`**. Aquí, solo las reglas, las
-decisiones del usuario y una línea por flujo.
+ese flujo) y su registro en `memoria/`. Dónde vive cada cosa: **`referencias/mapa.md`**. Aquí: reglas, decisiones del
+usuario y una línea por flujo.
 
 ## Flujos
 
-Qué produce cada uno lo dice la descripción de su comando.
+Qué produce cada uno: la descripción de su comando.
 
 | Comando | Guía | Entrega · registro |
 |---|---|---|
@@ -71,7 +71,7 @@ Sufijos comunes: `sin-voz` (voz falsa, 0 créditos, sin entrega), `fixture` (la 
    `memoria/publicacion.json` ← `scripts/tablero.py` (`make tablero`), `ideas/banco.json` ← `scripts/ideas.py`,
    `ideas/calendario.json` ← `scripts/calendario.py`, `agenda/` ← `scripts/agenda.py`.
 8. **Al terminar cualquier corrida**: `make validate` sale 0; `make costo` mide la corrida y, en un video, `costo.py
-   --registrar` la guarda en `memoria/costos.json` (de ahí salen las medianas que usa `/agenda`).
+   --registrar` la guarda en `memoria/costos.json` (de ahí salen las medianas de `/agenda`).
 9. **En los videos**, la música y los efectos salen solo de `design/musica/catalogo.json` y `design/sfx/catalogo.json`
    (no se generan; la música se elige por tema y la biblioteca crece cuando el usuario lo pide). Cada número de la
    locución tiene respaldo. El guion pasa la estructura de retención: un gancho que se lee en silencio y dice
@@ -91,8 +91,8 @@ Sufijos comunes: `sin-voz` (voz falsa, 0 créditos, sin entrega), `fixture` (la 
 
 ## Decisiones del usuario
 
-Mandan sobre el criterio de cualquier agente. La guía de cada flujo trae el detalle y sus gates; cuándo se tomó cada
-una está en `referencias/historial.md`.
+Mandan sobre el criterio de cualquier agente. Cada guía trae el detalle y sus gates; las fechas, en
+`referencias/historial.md`.
 
 **Texto y verdad**
 - Nunca «en suma» en hilos, datos ni informes; la sección de cierre se titula «Conclusiones».
@@ -152,6 +152,7 @@ una está en `referencias/historial.md`.
   de los 3 de cada punta.
 - Los personajes 3D se hacen en el motor; un traje de pueblo solo se dibuja verificado y en su pueblo
   (`referencias/diseno/personajes.md`).
+- `/teatrino`: telones 2D, un solo objeto 3D; cámara libre; primero «¿Sabías que…?» de 30–45 s.
 
 **Noticias y anuncios**
 - `/noticia-express` cuenta un hecho, no un noticiero: 3D, con plantilla aprobada o a medida (≤ 3 mundos); el hecho
@@ -191,4 +192,4 @@ El lenguaje de todos los videos menos `/video-3d` (`referencias/flujo-mesa.md`; 
   memoria son relativas a la raíz.
 - `sesiones/<slug>/` es la memoria de trabajo (fuera de git salvo las maquetas `_fixture*`); `sesiones/_descargas/` es
   la caché de descargas.
-- Al cambiar el framework vale además `.claude/rules/mantenimiento.md`.
+- Al cambiar el framework: `.claude/rules/mantenimiento.md`.

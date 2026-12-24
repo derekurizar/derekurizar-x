@@ -90,6 +90,15 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
 - **2026-12-15 · la apertura del gancho**: «En Guatemala, …» vale en todo flujo; las opciones abren distinto y traen
   una pregunta («¿Por qué…?») de respuesta verificada; repetir solo se avisa (R16–R18, `ganchos.md`).
 
+## Decisiones del usuario desde el 2026-12-24
+
+- **2026-12-24 · /teatrino**: modo nuevo de la familia `/video-3d`, nacido de dos videos de referencia de
+  @sabias.que.gt: telones de papel en 2D y un solo objeto en 3D. El usuario eligió el nombre «Teatrino» («diorama» ya
+  era un estilo de `/video-3d`), la cámara libre como en `/video-3d` (antes que «viaja con el objeto» o quieta como en
+  la mesa), empezar por el «¿Sabías que…?» de 30–45 s con un objeto real, y un comando propio (antes que una opción de
+  `/sabias` y `/explica`). Quedan para después el «¿Por qué…?» con un objeto símbolo y el alta en `/agenda`. El piloto
+  en movimiento que lo probó: `sesiones/piloto-teatrino/`.
+
 ## Guías reescritas sin su historial
 
 - `referencias/roles/historia-guionista.md` (2026-12-23): pasó de un archivo de 6,733 palabras con 10 de sus 19
