@@ -17,6 +17,9 @@ Uso:
   teatrino.py proyecto TRABAJO [--formato 9:16|4:5]        TRABAJO/hf/<9x16|4x5>/ (el proyecto de HyperFrames)
   teatrino.py cuadro TRABAJO --t 0,2.5,6 [--formato F] [--hoja]   cuadros sueltos en TRABAJO/cuadros/<formato>/
   teatrino.py render TRABAJO [--formato F|todos]           TRABAJO/salida/teatrino_<formato>.mp4 (un solo proceso)
+  teatrino.py preparar | digesto | ganchos | cierres | tiempos | montar | producir | entregar …
+                                                           la cadena del dato al video entregado (scripts/teatrino_flujo.py)
+  teatrino.py voz | voz-falsa | descargar | escuchar TRABAJO …   → scripts/video3d.py (la voz de toda la familia)
 
 Salidas: 0 bien · 1 falla · 2 uso incorrecto.
 """
@@ -35,6 +38,9 @@ FORMATOS = ("9:16", "4:5")
 CAR_S, PAUSA_S, COLA_S = 15.5, 0.42, 3.0     # la voz falsa del fixture, y la cola del cierre («Sígueme en»)
 SEGUIR_DESDE_S, SEGUIR_S = 45.0, 3.0         # «Sígueme» a mitad: como en todo video, solo desde 45 s (V25)
 TONOS = (("t1", 0.18), ("t2", 0.32), ("t3", 0.5))   # telones: cuánto del color del tema sobre el fondo de la noche
+
+
+RE_MARCA = re.compile(r"\{([^:{}]+):[a-z]+\}")   # «{1:m}»: la marca de género de una cifra, que solo le habla a la voz
 
 
 class Falla(Exception):
@@ -64,7 +70,7 @@ def voz_falsa(tomas):
     """Las palabras de una voz que no existe (fixture): cada frase a 15.5 caracteres por segundo, con su pausa."""
     palabras, t = [], 0.0
     for o in tomas:
-        ws = str(o["dice"]).split()
+        ws = RE_MARCA.sub(r"\1", str(o["dice"])).split()   # como se lee en pantalla (sin «{1:m}»)
         peso = [len(re.sub(r"\d", "xxxx", w)) for w in ws]   # una cifra en dígitos pesa lo que sus palabras
         dur = max(0.6, (sum(peso) + len(ws) - 1) / CAR_S)
         largo = sum(peso) or 1
@@ -78,7 +84,7 @@ def voz_falsa(tomas):
 
 def ubicar(dice, palabras, desde):
     """Dónde dice la voz la frase `dice`, buscando desde la palabra `desde`: (i0, i1) o None."""
-    quiero = [M3.normal(w) for w in str(dice).split()]
+    quiero = [M3.normal(w) for w in RE_MARCA.sub(r"\1", str(dice)).split()]
     quiero = [w for w in quiero if w]
     if not quiero:
         return None
@@ -379,23 +385,31 @@ def cmd_teatro(a):
     import teatrino_gates as TG
     T = leer(os.path.join(a.trabajo, "teatro.json"))
     F, A = TG.revisar(T, a.trabajo)
-    motor = None
+    motor = g = None
     if not F:
         try:
             for f in FORMATOS:
-                _, motor, _, _ = resolver(a.trabajo, f)
+                g, motor, _, _ = resolver(a.trabajo, f)
         except Falla as e:
             F.append("TT2 %s" % e)
+    lineas = []
+    if not F:
+        import teatrino_flujo as FL
+        if FL.es_trabajo(a.trabajo):   # un TRABAJO de verdad: el gancho y el cierre elegidos, el caption y la locución
+            F2, lineas = FL.tras_gates(a.trabajo, T)
+            F += F2
     for x in A:
         print("AVISO " + x)
     for x in F:
         print("FALLA " + x)
     if F:
-        print("teatro: %d falla(s) · python3 scripts/teatrino.py reglas %s" % (len(F), " ".join(sorted({x.split()[0] for x in F}))))
+        print("teatro: %d falla(s) · python3 scripts/teatrino.py reglas %s" % (len(F), " ".join(sorted({x.split()[0] for x in F if x.startswith("TT")}))))
         return 1
-    dur = max(o["t1"] for o in motor["tomas"]) + COLA_S
+    dur = g["duracion_s"]
     print("teatro: 0 fallas · %d tomas · %s · %s%.1f s%s" % (len(motor["tomas"]), " → ".join(w["id"] for w in motor["mundos"]), "" if motor["real"] else "≈ ",
-                                                           dur, " con la voz real" if motor["real"] else " (estimado: la voz real manda)"))
+                                                           dur, " con la voz grabada" if motor["real"] else " (estimado: la voz grabada manda)"))
+    for x in lineas:
+        print(x)
     if a.hoja:
         tiempos = [0.0] + [round(min(o["t1"], o["t0"] + o["mov"]) + 0.3, 2) for o in motor["tomas"]]
         for f in FORMATOS:
@@ -439,12 +453,20 @@ def main():
     p.add_argument("--hoja", action="store_true", help="sin fallas, un cuadro por toma en 9:16 y 4:5")
     import reglas as RG   # la tabla de las reglas con código (scripts/reglas/teatrino.json): las guías no la repiten
     RG.argumentos(sub.add_parser("reglas", help="las reglas TT0–TT9: --para director|verificador, --gate, o sus ids"))
+    import teatrino_flujo as FL   # la cadena alrededor del motor: preparar, digesto, ganchos, cierres, tiempos, montar, producir, entregar
+    FL.argumentos(sub)
+    for nombre in FL.REENVIO:
+        sub.add_parser(nombre, help="→ scripts/video3d.py %s (la voz de toda la familia)" % nombre, add_help=False)
+    if len(sys.argv) > 1 and sys.argv[1] in FL.REENVIO:
+        return FL.reenviar(sys.argv[1:])
     a = ap.parse_args()
     if not a.cmd:
         ap.print_help()
         return 2
     if a.cmd == "reglas":
         return RG.cmd("teatrino", a)
+    if a.cmd in FL.COMANDOS:
+        return FL.COMANDOS[a.cmd](a)
     if not os.path.isdir(a.trabajo):
         print("no existe la carpeta %s" % a.trabajo)
         return 2

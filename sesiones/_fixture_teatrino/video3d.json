@@ -1,0 +1,29 @@
+{
+  "_comentario": "El fixture del teatrino como TRABAJO de la familia /video-3d (modo y motor teatrino). Maqueta: no se entrega ni se registra.",
+  "tipo": "video3d",
+  "slug": "_fixture_teatrino",
+  "tema": "El satélite del fixture",
+  "fecha": "2026-12-24",
+  "paleta": "jacaranda",
+  "musica": "jacaranda-1",
+  "musica_tema": null,
+  "duracion_s": 40,
+  "desde": null,
+  "estado": "preparado",
+  "modo": "teatrino",
+  "motor": "teatrino",
+  "fixture": true,
+  "gancho": {
+    "id": "g1",
+    "familia": "sabias",
+    "dice": "¿Sabías que Guatemala tuvo su propio satélite en el espacio?",
+    "elegido_por": "propio",
+    "recomendado": "g1"
+  },
+  "cierre": {
+    "id": "c1",
+    "dice": "Su misión terminó, pero la prueba quedó: un satélite así se puede hacer aquí.",
+    "elegido_por": "propio",
+    "recomendado": "c1"
+  }
+}

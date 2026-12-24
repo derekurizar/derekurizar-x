@@ -1,0 +1,30 @@
+{
+  "recomendado": "c1",
+  "cierres": [
+    {
+      "id": "c1",
+      "dice": "Su misión terminó, pero la prueba quedó: un satélite así se puede hacer aquí.",
+      "que_dice": "lo que queda"
+    },
+    {
+      "id": "c2",
+      "dice": "Hoy otros estudiantes ya diseñan el siguiente.",
+      "que_dice": "quién sigue"
+    },
+    {
+      "id": "c3",
+      "dice": "Lo que antes se compraba afuera, aquí ya se sabe armar.",
+      "que_dice": "qué cambió"
+    },
+    {
+      "id": "c4",
+      "dice": "El próximo satélite del país ya tiene quien lo construya.",
+      "que_dice": "qué espera"
+    },
+    {
+      "id": "c5",
+      "dice": "Desde entonces, el espacio dejó de quedar lejos para una universidad del país.",
+      "que_dice": "a quién le cambia"
+    }
+  ]
+}

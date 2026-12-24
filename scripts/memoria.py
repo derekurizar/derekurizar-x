@@ -68,7 +68,7 @@
 --video3d <videos3d/<fecha>-<slug>> [--estado listo|incompleto] [--dry-run]
   memoria/videos3d.json → videos3d[] {id (= video3d-<slug>), slug, tema, fecha, ruta, estilo, motor, set, idea_visual,
   gancho {id, familia, texto}, cierre {id, final}, paleta, musica, duracion_s, creditos_voz, desde, estado}; registrar
-  el mismo video reemplaza. video3d.py lo lee para rotar la familia del gancho y mostrar los estilos ya usados (M21).
+  el mismo video reemplaza. Un /teatrino (motor teatrino) lleva además objeto y mundos_teatro, sin estilo ni set. video3d.py lo lee para rotar la familia del gancho y mostrar los estilos ya usados (M21).
 
 --sabias <datos/<fecha>-<slug>/video> [--estado listo|incompleto] [--dry-run]
   memoria/sabias.json → sabias[] {id (= sabias-<slug>), slug, tema, fecha, ruta, dato, paleta, musica, duracion_s,
@@ -880,6 +880,8 @@ def registrar_video3d(d, estado, dry_run=False):
            "duracion_s": g["duracion_s"], "creditos_voz": g.get("creditos_voz"), "desde": g.get("desde"), "estado": estado}
     if g.get("modo"):   # una saga de /video-3d (pueblo, relieve): /agenda y el digesto cuentan sus episodios
         reg["modo"] = g["modo"]
+    if g.get("motor") == "teatrino":   # /teatrino: telones 2D y un objeto 3D del catálogo (sin estilo ni set de geodatos)
+        reg["objeto"], reg["mundos_teatro"] = g.get("objeto"), g.get("mundos_teatro") or []
     if g.get("modo") == "express" and isinstance(g.get("evento"), dict):   # /noticia-express: qué pasó, cuándo y hasta qué hora valen los datos
         reg["evento"] = {k: g["evento"].get(k) for k in ("tipo", "que", "cuando", "donde", "corte", "minutos")}
         if g["evento"].get("a_medida"):   # sin plantilla, construido en la corrida: su reloj se mide aparte (trending.reloj_a_medida)

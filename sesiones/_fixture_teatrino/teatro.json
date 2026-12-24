@@ -26,7 +26,7 @@
       ]
     },
     {
-      "dice": "Se llamaba Quetzal-1.",
+      "dice": "Se llamaba Quetzal-{1:m}.",
       "papeles": [
         {
           "tipo": "etiqueta",
@@ -64,7 +64,8 @@
         "valor": "10 cm",
         "rotulo": "por lado",
         "fuente": "(fixture)",
-        "respaldo": "fx-c1"
+        "respaldo": "fx-c1",
+        "dice": "10"
       },
       "respaldo": [
         "fx-c1"
@@ -117,7 +118,8 @@
         "valor": "2020",
         "rotulo": "sale a órbita",
         "fuente": "(fixture)",
-        "respaldo": "fx-c2"
+        "respaldo": "fx-c2",
+        "dice": "2020"
       },
       "respaldo": [
         "fx-c2"
@@ -155,5 +157,12 @@
         "grados": -90
       }
     }
-  ]
+  ],
+  "idea": "Un satélite del tamaño de una mano: se abre dentro de su panel solar y la cámara sale hasta verlo diminuto sobre la Tierra.",
+  "caption": {
+    "tiktok": "Guatemala tuvo un satélite propio en el espacio (maqueta de prueba del teatrino).\n\n#Guatemala #satelite #ciencia",
+    "instagram": "Guatemala tuvo un satélite propio en el espacio (maqueta de prueba del teatrino).\n\n#Guatemala #satelite #ciencia",
+    "facebook": "Guatemala tuvo un satélite propio en el espacio (maqueta de prueba del teatrino).\n\n#Guatemala #satelite #ciencia",
+    "shorts": "Guatemala tuvo un satélite propio\nGuatemala tuvo un satélite propio en el espacio (maqueta de prueba del teatrino).\n\n#Guatemala #satelite #ciencia #Shorts"
+  }
 }

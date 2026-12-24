@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""/teatrino (2026-12-24): el modo de telones 2D y un objeto 3D, sin render ni créditos (corre en RAPIDO).
+
+Parte del fixture (sesiones/_fixture_teatrino, que PASA) y aplica mutaciones: cada una tiene que AÑADIR una falla de su
+regla; no basta con que la sigla salga en la salida.
+
+  TT0–TT9   scripts/teatrino_gates.py: al menos un negativo por regla sobre teatro.json, objeto.json y los datos
+  TG1–TG4   scripts/teatrino_flujo.py: los 5 ganchos y los 5 cierres
+  la geometría de scripts/teatrino_geo.py coincide con lo que el banco midió en cada pose (catálogo → medidas)
+  el banco de módulos (scripts/teatrino_objeto.py): su lint muerde (color escrito, azar, clase sin «tt-», red) y el
+  catálogo está al día con lo que hay en disco
+  el motor de tiempos (teatrino.resolver): cada toma en su frase, las casillas en su palabra, lo que entra se va con su
+  toma, el cierre y el «Sígueme» de mitad solo desde 45 s
+  la locución (cifras en palabras para la voz), el registro de reglas y M21 de validate.py con un registro de teatrino
+
+Sin RAPIDO=1 corre además `make teatrino-fixture` (≈ 2 min: voz falsa → tiempos → render 9:16 y 4:5 → montaje → entrega).
+
+Uso: python3 scripts/pruebas/teatrino.py [-v]. Exit 0 ok · 1 falla.
+"""
+import copy, json, os, shutil, subprocess, sys, tempfile
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+import maqueta3d as M3          # noqa: E402
+import teatrino as TT           # noqa: E402
+import teatrino_flujo as FL     # noqa: E402
+import teatrino_gates as TG     # noqa: E402
+import teatrino_geo as GEO      # noqa: E402
+import teatrino_objeto as TO    # noqa: E402
+
+FIX = os.path.join(RAIZ, "sesiones", "_fixture_teatrino")
+VERBOSO = "-v" in sys.argv
+F, N = [], [0]
+TMP = tempfile.mkdtemp(prefix="teatrino_prueba_")
+
+
+def ok(cond, que):
+    N[0] += 1
+    if not cond:
+        F.append(que)
+    elif VERBOSO:
+        print("ok     " + que)
+    return bool(cond)
+
+
+def leer(p):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def trabajo_de(nombre, teatro=None, objeto=None, datos=None, extra=None):
+    """Una copia del fixture con lo que la mutación cambia."""
+    d = os.path.join(TMP, nombre)
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(os.path.join(d, "base"))
+    for f, obj in (("teatro.json", teatro), ("objeto.json", objeto), ("video3d.json", None), ("ganchos.json", None), ("cierres.json", None)):
+        with open(os.path.join(d, f), "w", encoding="utf-8") as fh:
+            json.dump(obj if obj is not None else leer(os.path.join(FIX, f)), fh, ensure_ascii=False)
+    with open(os.path.join(d, "base", "datos.json"), "w", encoding="utf-8") as fh:
+        json.dump(datos if datos is not None else leer(os.path.join(FIX, "base", "datos.json")), fh, ensure_ascii=False)
+    for f, obj in (extra or {}).items():
+        with open(os.path.join(d, f), "w", encoding="utf-8") as fh:
+            json.dump(obj, fh, ensure_ascii=False)
+    return d
+
+
+T0, O0 = leer(os.path.join(FIX, "teatro.json")), leer(os.path.join(FIX, "objeto.json"))
+base_f, base_a = TG.revisar(copy.deepcopy(T0), trabajo_de("base"))
+ok(base_f == [], "el fixture pasa TT0–TT9 (llegó: %s)" % base_f[:3])
+ok("_mundo" not in json.dumps(T0) and all("_mundo" not in o for o in T0["tomas"]), "revisar no deja marcas en el teatro que recibe")
+
+
+def negativo(regla, que, mut_t=None, mut_o=None, espera=None):
+    """Una mutación del fixture tiene que dar una falla de `regla` (y, con `espera`, que la nombre)."""
+    T, O = copy.deepcopy(T0), copy.deepcopy(O0)
+    if mut_t:
+        mut_t(T)
+    if mut_o:
+        mut_o(O)
+    fallas, _ = TG.revisar(T, trabajo_de("neg", T, O))
+    hit = [x for x in fallas if x.startswith(regla + " ") and (not espera or espera in x)]
+    ok(hit, "negativo %s: %s (fallas: %s)" % (regla, que, [x[:90] for x in fallas][:3]))
+
+
+def tomas(fn):
+    return lambda T: fn(T["tomas"])
+
+
+negativo("TT0", "una clave que el contrato no conoce", tomas(lambda t: t[0].update(camra={"a": "heroe"})), espera="camra")
+negativo("TT0", "otra versión", lambda T: T.update(version=2))
+negativo("TT0", "una paleta que no es de Noche", lambda T: T.update(paleta="fucsia"))
+negativo("TT1", "un objeto que no está en el catálogo", lambda T: T["objeto"].update(id="quetzalito"))
+negativo("TT1", "un mundo que no está en el catálogo", tomas(lambda t: t[2].update(mundo="luna")))
+negativo("TT1", "quitar un rasgo que no es opcional", lambda T: T["objeto"].update(sin=["paneles"]))
+negativo("TT2", "una pose que el objeto no tiene", tomas(lambda t: t[3]["camara"].update(a="cenital")), espera="cenital")
+negativo("TT2", "la cámara espera más de lo que dura su frase", tomas(lambda t: t[0]["camara"].update(espera=30)))
+negativo("TT2", "una frase demasiado corta para mover la cámara", tomas(lambda t: t[2].update(dice="Diez.")))
+negativo("TT2", "una acción que el objeto no tiene", tomas(lambda t: t[3].update(accion={"tipo": "explotar"})))
+negativo("TT2", "un instrumento anclado a una palabra que su frase no dice", tomas(lambda t: t[5]["instrumentos"][0].update(dice="kilómetros")))
+negativo("TT3", "el cuadro 0 no abre a sangre", tomas(lambda t: t[0]["camara"].update(de="heroe")))
+negativo("TT3", "el gancho sin titular", tomas(lambda t: t[0].pop("titular")))
+negativo("TT3", "la primera frase no dice Guatemala", tomas(lambda t: t[0].update(dice="¿Sabías que hubo un satélite propio en el espacio?")))
+negativo("TT4", "un rasgo dibujado sin respaldo", mut_o=lambda O: O["rasgos"].pop("antena"), espera="antena")
+negativo("TT4", "un respaldo que no está verificado", mut_o=lambda O: O["rasgos"]["cubo"].update(respaldo=["inventado-1"]))
+negativo("TT4", "el mundo afirma un lugar sin respaldo", mut_o=lambda O: O.update(mundos={}), espera="orbita")
+negativo("TT4", "la etiqueta dice otro nombre", tomas(lambda t: t[1]["papeles"][0].update(lineas=["SATÉLITE", "TIKAL-1", "UVG"])))
+negativo("TT5", "una toma sin respaldo", tomas(lambda t: t[3].pop("respaldo")))
+negativo("TT5", "la pantalla redondea la cifra", tomas(lambda t: t[2]["cifra"].update(valor="11 cm")))
+negativo("TT5", "la cifra sin instrumento", tomas(lambda t: t[2].pop("instrumentos")))
+negativo("TT5", "la cifra respaldada por algo que no es una cifra verificada", tomas(lambda t: t[2]["cifra"].update(respaldo="nada")))
+negativo("TT6", "una lista de una sola casilla", tomas(lambda t: t[3]["instrumentos"][0].update(items=[{"texto": "Estudiantes", "dice": "estudiantes"}])))
+negativo("TT6", "las casillas en otro orden que la voz", tomas(lambda t: t[3]["instrumentos"][0]["items"].reverse()))
+negativo("TT7", "la etiqueta cuelga fuera de la zona segura", tomas(lambda t: t[1]["papeles"][0].update(hilo=420)), espera="etiqueta")
+negativo("TT7", "el objeto diminuto sin aro", tomas(lambda t: t[4].update(instrumentos=[{"tipo": "sello", "texto": "2020"}])), espera="aro")
+negativo("TT7", "un titular que no cabe", tomas(lambda t: t[0]["titular"].update(texto="Guatemala tuvo un satélite propio en el espacio y casi nadie se enteró de eso")))
+negativo("TT7", "un papel que sigue con la cámara a sangre", tomas(lambda t: t[5].update(papeles=[{"tipo": "etiqueta", "ancla": "centro", "lineas": ["A", "QUETZAL-1", "B"], "dura": "siempre"}])))
+negativo("TT7", "un ancla que el objeto no tiene", tomas(lambda t: t[1]["papeles"][0].update(ancla="la-luna")))
+negativo("TT7", "el objeto tapa la fila de casillas", tomas(lambda t: t[3]["camara"].update(a="arriba")), espera="casillas")
+negativo("TT8", "menos de cinco tomas", lambda T: T.update(tomas=[T["tomas"][0], T["tomas"][2], T["tomas"][4], T["tomas"][6]]))
+negativo("TT8", "la voz anuncia el video", tomas(lambda t: t[1].update(dice="En este video te cuento que se llamaba Quetzal-{1:m}.")))
+negativo("TT8", "el cierre no es la última toma", tomas(lambda t: (t[-1].pop("cierre"), t[1].update(cierre=True))))
+negativo("TT8", "una frase de más de 9 segundos", tomas(lambda t: t[5].update(dice=t[5]["dice"][:-1] + ", una vuelta tras otra, sin parar, de día y de noche, por encima de casi todos los países del mundo, hasta que se quedó sin batería.")))
+negativo("TT9", "el bucle no vuelve a su pose", tomas(lambda t: t[-1]["camara"].update(a="heroe")))
+negativo("TT9", "el bucle termina girado", tomas(lambda t: t[-1].update(accion={"tipo": "girar", "grados": -45})))
+negativo("TT9", "una acción que no vuelve a su reposo", tomas(lambda t: t[5].update(accion={"tipo": "antena", "de": 1, "a": 0})))
+
+# sin bucle, lo de TT9 no se exige; y un rasgo opcional sin respaldo se resuelve quitándolo
+T = copy.deepcopy(T0)
+T["bucle"] = False
+T["tomas"][-1]["camara"]["a"] = "heroe"
+ok(not [x for x in TG.revisar(T, trabajo_de("sinbucle", T))[0] if x.startswith("TT9")], "sin `bucle`, TT9 no exige nada")
+T, O = copy.deepcopy(T0), copy.deepcopy(O0)
+O["rasgos"].pop("antena")
+T["objeto"]["sin"] = ["antena"]
+ok(TG.revisar(T, trabajo_de("sinantena", T, O))[0] == [], "un rasgo opcional sin respaldo se quita con `objeto.sin` y pasa")
+
+# ── los 5 ganchos y los 5 cierres ────────────────────────────────────────────────────────────────────────────────────
+G0, C0 = leer(os.path.join(FIX, "ganchos.json")), leer(os.path.join(FIX, "cierres.json"))
+d = trabajo_de("gc")
+ok(FL.revisar_ganchos(G0, d) == [] and FL.revisar_cierres(C0, d) == [], "los ganchos y los cierres del fixture pasan (TG1–TG4)")
+
+
+def neg_g(regla, que, mut, revisar=FL.revisar_ganchos, base=G0, clave="ganchos"):
+    X = copy.deepcopy(base)
+    mut(X[clave])
+    ok([x for x in revisar(X, d) if x.startswith(regla + " ")], "negativo %s: %s" % (regla, que))
+
+
+neg_g("TG1", "cuatro ganchos", lambda g: g.pop())
+neg_g("TG1", "un gancho de dos oraciones", lambda g: g[1].update(dice="En Guatemala se armó un satélite. Cabía en una mano."))
+neg_g("TG1", "un gancho que no dice Guatemala", lambda g: g[3].update(dice="Un cubo de 10 centímetros llegó al espacio."))
+neg_g("TG2", "todos abren igual", lambda g: [x.update(dice="¿Sabías que Guatemala tuvo satélite número %d?" % i) for i, x in enumerate(g)])
+neg_g("TG2", "ninguno abre con «En Guatemala»", lambda g: g[1].update(dice="Guatemala armó un satélite que cabía en una mano."))
+neg_g("TG3", "abre con una pose que no es a sangre", lambda g: g[0].update(abre="heroe"))
+neg_g("TG3", "un respaldo sin verificar", lambda g: g[2].update(respaldo=["inventado"]))
+neg_g("TG4", "un cierre que anuncia el final", lambda c: c[1].update(dice="En resumen, hoy otros estudiantes ya diseñan el siguiente."), FL.revisar_cierres, C0, "cierres")
+neg_g("TG4", "un cierre de más de 160 caracteres", lambda c: c[2].update(dice="Lo que antes se compraba afuera, " * 6), FL.revisar_cierres, C0, "cierres")
+neg_g("TG4", "cinco cierres que empiezan igual", lambda c: [x.update(dice="Su misión terminó y quedó la prueba número %d." % i) for i, x in enumerate(c)], FL.revisar_cierres, C0, "cierres")
+
+# el gancho y el cierre elegidos son los de la primera y la última toma
+T = copy.deepcopy(T0)
+T["tomas"][0]["dice"] = "¿Sabías que Guatemala mandó un satélite propio al espacio?"
+f, _ = FL.tras_gates(trabajo_de("elegido", T), T)
+ok([x for x in f if x.startswith("TT3")], "negativo TT3: la primera toma no dice el gancho elegido")
+T = copy.deepcopy(T0)
+T["caption"].pop("facebook")
+f, _ = FL.tras_gates(trabajo_de("caption", T), T)
+ok([x for x in f if x.startswith("V5")], "negativo V5: falta el caption de una plataforma")
+
+# ── la locución: una escena de voz por toma, las cifras en palabras, el gancho en su propio nodo ─────────────────────
+loc, f = FL.locucion(T0, leer(os.path.join(FIX, "video3d.json")))
+ok(f == [] and loc["n_escenas"] == len(T0["tomas"]) and loc["escenas"][0]["tipo"] == "gancho" and loc["escenas"][-1]["tipo"] == "cierre", "la locución trae una escena por toma")
+ok("diez centímetros" in loc["escenas"][2]["voz"] and "dos mil veinte" in loc["escenas"][4]["voz"] and "10" in loc["escenas"][2]["pantalla"], "la voz dice las cifras en palabras y la pantalla las deja en dígitos")
+ok("{" not in loc["escenas"][1]["pantalla"] and "uno" in loc["escenas"][1]["voz"].lower(), "una marca de género ({1:m}) no llega a la pantalla")
+ok(loc["secuencias"][0]["escenas"] == [1] and all(len(s["escenas"]) <= 3 for s in loc["secuencias"]), "el gancho se graba solo y las demás tomas en secuencias de hasta tres")
+
+# ── el motor de tiempos ──────────────────────────────────────────────────────────────────────────────────────────────
+g, motor, usados, colores = TT.resolver(trabajo_de("tiempos"), "9:16")
+tm = motor["tomas"]
+ok(all(a["t1"] <= b["t0"] for a, b in zip(tm, tm[1:])) and all(o["t0"] + o["mov"] <= o["t1"] + 1e-6 for o in tm), "cada toma cae en su frase y su movimiento termina con ella")
+cas = next(q for q in motor["instrumentos"] if q["tipo"] == "casillas")
+ok(len(cas["datos"]["tiempos"]) == 2 and 0 <= cas["datos"]["tiempos"][0] < cas["datos"]["tiempos"][1] and cas["hasta"] <= tm[4]["t0"] + 1e-6,
+   "cada casilla entra en su palabra y la lista se va con su toma")
+sello = next(q for q in motor["instrumentos"] if q["tipo"] == "sello")
+ok(tm[5]["t0"] < sello["t"] < tm[5]["t1"], "el sello entra cuando la voz dice su palabra, no al empezar la toma")
+ok(g["capa"]["cierre"]["frase"] == T0["tomas"][-1]["dice"] and g["capa"]["seguir"] is None, "la capa lleva el cierre y, en menos de 45 s, ningún «Sígueme» a mitad")
+ok(set(motor["objeto"]["poses"]) >= {"panel", "heroe"} and motor["objeto"]["rotacion"] and all(k.startswith(("tt-", "obj-")) for k in colores), "el motor recibe la ficha del objeto y los colores como variables")
+T = copy.deepcopy(T0)
+T["tomas"].insert(5, dict(copy.deepcopy(T0["tomas"][5]), dice="Y siguió dando vueltas durante 211 días más, sin que casi nadie lo supiera, sobre mares, selvas, desiertos y ciudades enteras."))
+for k in range(3):
+    T["tomas"].insert(5, {"dice": "Pasó sobre el país una y otra vez, cada pocas horas, siempre a la misma altura.", "respaldo": ["fx-h3"]})
+g2, _, _, _ = TT.resolver(trabajo_de("largo", T), "9:16")
+ok(g2["duracion_s"] >= 45 and g2["capa"]["seguir"] and 0.35 * g2["duracion_s"] < g2["capa"]["seguir"]["t"] < 0.7 * g2["duracion_s"], "desde 45 s, el «Sígueme» de mitad cae cerca del 50 %")
+try:
+    T = copy.deepcopy(T0)
+    T["tomas"][3]["instrumentos"][0]["items"][0]["dice"] = "astronautas"
+    TT.resolver(trabajo_de("ancla", T), "9:16")
+    ok(False, "negativo: una casilla con una palabra que la voz no dice detiene al motor")
+except TT.Falla:
+    ok(True, "negativo: una casilla con una palabra que la voz no dice detiene al motor")
+
+# ── la geometría de los gates coincide con lo que el banco midió ─────────────────────────────────────────────────────
+cat = leer(TT.CATALOGO)
+zona = M3.zona_de("9:16")
+for oid, ficha in cat["objetos"].items():
+    med = (ficha.get("medidas") or {}).get("9:16") or {}
+    ok(set(med) == set(ficha["poses"]), "el catálogo trae la medida de cada pose de «%s»" % oid)
+    for pose, m in med.items():
+        if pose in ficha["a_sangre"]:
+            ok(m["cubre"] >= TO.CUBRE_SANGRE, "«%s» a sangre en %s cubre el cuadro (%.0f %%)" % (oid, pose, m["cubre"] * 100))
+            continue
+        E, c = GEO.escena(ficha, pose, 0, zona), m["caja"]
+        lado = max(c[2] - c[0], c[3] - c[1])
+        lejos = max(abs((c[0] + c[2]) / 2 - E["centro"][0]), abs((c[1] + c[3]) / 2 - E["centro"][1]))
+        ok(lejos <= max(24, 0.2 * lado) and 0.45 <= lado / 2 / E["radio"] <= 1.35, "la geometría de «%s» en %s coincide con lo medido" % (oid, pose))
+        ok((lado <= TO.DIMINUTO_PX) == (pose in ficha["diminuto"]) and ((2 * E["radio"] < TG.DIMINUTO_PX) == (pose in ficha["diminuto"])), "«%s» en %s: diminuto según la ficha y según los gates" % (oid, pose))
+E = GEO.escena(cat["objetos"]["cubesat"], "heroe", 0, zona)
+E90 = GEO.escena(cat["objetos"]["cubesat"], "heroe", 90, zona)
+ok(E["anclas"]["esquina-abajo-izq"] != E90["anclas"]["esquina-abajo-izq"] and max(abs(a - b) for a, b in zip(E["centro"], E90["centro"])) < 1, "girar mueve las anclas y no el centro")
+
+# ── el banco de módulos: su lint muerde y el catálogo está al día ────────────────────────────────────────────────────
+r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "teatrino_objeto.py"), "lista"], capture_output=True, text=True)
+ok(r.returncode == 0, "cada módulo de video/teatrino/ está registrado y al día (teatrino_objeto.py lista: %s)" % r.stdout.strip().splitlines()[-3:])
+real = TO.MOTOR
+bueno = open(os.path.join(real, "instrumentos", "sello.js"), encoding="utf-8").read()
+TO.MOTOR = os.path.join(TMP, "motor")
+os.makedirs(os.path.join(TO.MOTOR, "instrumentos"))
+for que, mal in (("un color escrito", bueno.replace('class="tt-marco"', 'fill="#B9A3DB" class="tt-marco"')),
+                 ("azar", bueno.replace("const k = sale(", "const k = Math.random() * sale(")),
+                 ("una clase sin «tt-»", bueno.replace('class="tt-marco"', 'class="marco"')),
+                 ("una dirección de red", bueno.replace("const NS =", 'const fuente = "https://ejemplo.gt/x.png";\nconst NS =')),
+                 ("otro id", bueno.replace('id: "sello"', 'id: "timbre"'))):
+    with open(os.path.join(TO.MOTOR, "instrumentos", "sello.js"), "w", encoding="utf-8") as fh:
+        fh.write(mal)
+    ok(TO.lint("instrumentos", "sello")[0], "negativo del lint: %s" % que)
+with open(os.path.join(TO.MOTOR, "instrumentos", "sello.js"), "w", encoding="utf-8") as fh:
+    fh.write(bueno)
+ok(TO.lint("instrumentos", "sello")[0] == [], "el módulo sin tocar pasa el lint")
+TO.MOTOR = real
+fi = leer(os.path.join(real, "objetos", "cubesat.json"))
+js = TO.sin_comentarios(open(os.path.join(real, "objetos", "cubesat.js"), encoding="utf-8").read())
+ok(TO.revisar_ficha("objetos", "cubesat", fi, js) == [], "la ficha del cubesat está completa")
+for que, mut in (("una pose a sangre que no existe", lambda x: x.update(a_sangre=["nadir"])), ("sin rasgos", lambda x: x.update(rasgos=[])),
+                 ("un material que no es #RRGGBB", lambda x: x["materiales"].update(oro="dorado")), ("sin el ancla centro", lambda x: x["anclas"].pop("centro")),
+                 ("un material que el módulo usa y la ficha no trae", lambda x: x["materiales"].pop("celda"))):
+    mala = copy.deepcopy(fi)
+    mut(mala)
+    ok(TO.revisar_ficha("objetos", "cubesat", mala, js), "negativo de la ficha: %s" % que)
+
+# ── M21: un registro de teatrino (sin estilo ni set) y el modo y el motor van juntos ─────────────────────────────────
+import validate as VA   # noqa: E402
+
+
+def m21(reg, ruta_rel):
+    """Corre M21 sobre memoria/videos3d.json con ese registro añadido, sin escribirlo → [errores de M21 de ese registro]."""
+    real_cargar = VA.cargar
+    datos = real_cargar("memoria/videos3d.json") or {"videos3d": []}
+    n = len(datos.get("videos3d", []))
+    errores = []
+    VA.cargar = lambda p: dict(datos, videos3d=datos.get("videos3d", []) + [reg]) if p == "memoria/videos3d.json" else real_cargar(p)
+    real_err, real_warn = VA.err, VA.warn
+    VA.err, VA.warn = (lambda m: errores.append(m)), (lambda m: None)
+    try:
+        VA.validar_video3d(set(leer(os.path.join(RAIZ, "design", "tokens.json"))["noche"]["paletas"]))
+    finally:
+        VA.cargar, VA.err, VA.warn = real_cargar, real_err, real_warn
+    return [e for e in errores if "videos3d[%d]" % n in e]
+
+
+entrega = os.path.join(RAIZ, "sesiones", "_teatrino", "_prueba_entrega")
+shutil.rmtree(entrega, ignore_errors=True)
+os.makedirs(entrega)
+for f in ("guion.json", "teatro.json", "fuentes.md"):
+    with open(os.path.join(entrega, f), "w", encoding="utf-8") as fh:
+        fh.write(json.dumps({"tipo": "video3d"}) if f.endswith(".json") else "# Fuentes\n")
+reg = {"id": "video3d-prueba-teatrino", "slug": "prueba-teatrino", "fecha": "2026-12-24", "ruta": os.path.relpath(entrega, RAIZ), "estilo": None, "set": None, "motor": "teatrino",
+       "modo": "teatrino", "objeto": "cubesat", "mundos_teatro": ["orbita"], "gancho": {}, "cierre": {}, "paleta": "jacaranda", "musica": leer(os.path.join(FIX, "video3d.json"))["musica"],
+       "duracion_s": 30.0, "estado": "listo"}
+if hasattr(VA, "validar_video3d"):
+    ok(m21(reg, entrega) == [], "M21 acepta un registro de teatrino (sin estilo ni set, con su objeto): %s" % m21(reg, entrega)[:2])
+    ok(m21(dict(reg, objeto="platillo"), entrega), "negativo M21: un objeto que no está en el catálogo del teatrino")
+    ok(m21(dict(reg, modo=None), entrega), "negativo M21: motor teatrino sin modo teatrino")
+else:
+    ok(False, "validate.py ya no tiene validar_video3d: revisa cómo prueba M21 esta batería")
+shutil.rmtree(entrega, ignore_errors=True)
+
+# ── el registro de reglas y la tabla ─────────────────────────────────────────────────────────────────────────────────
+r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "teatrino.py"), "reglas", "--para", "director"], capture_output=True, text=True)
+ok(r.returncode == 0 and all(("**TT%d**" % i) in r.stdout for i in range(10)), "teatrino.py reglas --para director imprime TT0–TT9")
+r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "teatrino.py"), "teatro", os.path.join(TMP, "base"), "--check"], capture_output=True, text=True)
+ok(r.returncode == 0 and "0 fallas" in r.stdout and os.path.exists(os.path.join(TMP, "base", "locucion.json")), "teatro --check pasa sobre el fixture y deja locucion.json: %s" % r.stdout[-200:])
+
+# ── la cadena entera (sin RAPIDO): voz falsa → tiempos → render 9:16 y 4:5 → montaje → entrega de prueba ─────────────
+if os.environ.get("RAPIDO") == "1":
+    print("SKIP   make teatrino-fixture (RAPIDO=1)")
+else:
+    r = subprocess.run(["make", "teatrino-fixture"], cwd=RAIZ, capture_output=True, text=True)
+    ent = os.path.join(FIX, "trabajo", "entrega")
+    ok(r.returncode == 0 and all(os.path.exists(os.path.join(ent, f)) for f in ("video.mp4", "video_4x5.mp4", "portada.png", "portada_4x5.png", "subtitulos.srt", "caption.md", "fuentes.md", "guion.json", "teatro.json")),
+       "make teatrino-fixture deja la entrega completa: %s" % (r.stdout + r.stderr)[-400:])
+    if r.returncode == 0:
+        gj = leer(os.path.join(ent, "guion.json"))
+        ok(gj["tipo"] == "video3d" and gj["id"] == "video3d-_fixture_teatrino" and gj["motor"] == "teatrino" and gj["objeto"] == "cubesat" and gj["fixture"] is True and gj["creditos_voz"] is None,
+           "el guion.json de entrega es de la familia /video-3d, con su id, su motor y su objeto")
+        r2 = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "teatrino.py"), "entregar", os.path.join(FIX, "trabajo")], cwd=RAIZ, capture_output=True, text=True)
+        ok(r2.returncode == 1 and "voz falsa" in r2.stdout, "negativo: una voz falsa no se entrega a videos3d/ (solo con --salida)")
+
+shutil.rmtree(TMP, ignore_errors=True)
+for x in F:
+    print("FALLA " + x)
+print("teatrino: %d comprobaciones · %s" % (N[0], "ok" if not F else "%d falla(s)" % len(F)))
+sys.exit(1 if F else 0)

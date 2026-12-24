@@ -2,8 +2,18 @@
   "id": "aro",
   "clase": "instrumento",
   "que": "Aro de foco con guía y rótulo: dice dónde está el objeto cuando queda diminuto frente a su mundo.",
-  "sirve": ["foco"],
-  "datos": { "texto": "rótulo corto en mayúsculas (≤ 14 caracteres)", "margen": "px entre el objeto y el aro (18)", "lado": "izq | der: de qué lado va el rótulo" },
+  "sirve": [
+    "foco"
+  ],
+  "datos": {
+    "texto": "rótulo corto en mayúsculas (≤ 14 caracteres)",
+    "margen": "px entre el objeto y el aro (18)",
+    "lado": "izq | der: de qué lado va el rótulo"
+  },
   "quieto_s": 1.0,
-  "ejemplo": { "tipo": "aro", "texto": "QUETZAL-1" }
+  "ejemplo": {
+    "tipo": "aro",
+    "texto": "QUETZAL-1"
+  },
+  "sfx": "foco"
 }

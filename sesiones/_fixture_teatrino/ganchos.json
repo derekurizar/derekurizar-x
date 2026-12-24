@@ -1,0 +1,60 @@
+{
+  "recomendado": "g1",
+  "ganchos": [
+    {
+      "id": "g1",
+      "familia": "sabias",
+      "dice": "¿Sabías que Guatemala tuvo su propio satélite en el espacio?",
+      "titular": "Guatemala tuvo un satélite propio en el espacio",
+      "objeto": "cubesat",
+      "abre": "panel",
+      "respaldo": [
+        "fx-h1"
+      ]
+    },
+    {
+      "id": "g2",
+      "familia": "contraste",
+      "dice": "En Guatemala se armó un satélite que cabía en una mano.",
+      "titular": "Un satélite que cabía en una mano",
+      "objeto": "cubesat",
+      "abre": "panel",
+      "respaldo": [
+        "fx-h1"
+      ]
+    },
+    {
+      "id": "g3",
+      "familia": "contraste",
+      "dice": "¿Cómo llegó al espacio un satélite hecho en Guatemala?",
+      "titular": "Un satélite hecho en Guatemala",
+      "objeto": "cubesat",
+      "abre": "panel",
+      "respaldo": [
+        "fx-h1"
+      ]
+    },
+    {
+      "id": "g4",
+      "familia": "contraste",
+      "dice": "Un cubo de 10 centímetros llevó a Guatemala al espacio.",
+      "titular": "10 centímetros en órbita",
+      "objeto": "cubesat",
+      "abre": "panel",
+      "respaldo": [
+        "fx-h1"
+      ]
+    },
+    {
+      "id": "g5",
+      "familia": "contraste",
+      "dice": "Guatemala puso en órbita un satélite armado en una universidad.",
+      "titular": "Armado en una universidad",
+      "objeto": "cubesat",
+      "abre": "panel",
+      "respaldo": [
+        "fx-h1"
+      ]
+    }
+  ]
+}

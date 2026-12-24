@@ -756,13 +756,20 @@ def validar_video3d(paletas):
             err("M21 videos3d[%d] estado %r" % (i, v.get("estado")))
         if paletas and v.get("paleta") not in paletas:
             err("M21 videos3d[%d] paleta %r desconocida" % (i, v.get("paleta")))
-        if v.get("modo") is not None and v.get("modo") not in ("pueblo", "relieve", "express", "hipotesis"):   # m784: video3d.js también admite la saga hipotesis
-            err("M21 videos3d[%d] modo %r (pueblo, relieve o hipotesis: las sagas de /video-3d; express: /noticia-express)" % (i, v.get("modo")))
+        teatrino = v.get("motor") == "teatrino"   # /teatrino: telones 2D y un objeto 3D (scripts/teatrino.py): sin estilo ni set
+        if v.get("modo") is not None and v.get("modo") not in ("pueblo", "relieve", "express", "hipotesis", "teatrino"):   # m784: video3d.js también admite la saga hipotesis
+            err("M21 videos3d[%d] modo %r (pueblo, relieve o hipotesis: las sagas de /video-3d; express: /noticia-express; teatrino: /teatrino)" % (i, v.get("modo")))
+        if teatrino != (v.get("modo") == "teatrino"):
+            err("M21 videos3d[%d] el modo teatrino y el motor teatrino van juntos (modo %r, motor %r)" % (i, v.get("modo"), v.get("motor")))
+        if teatrino and v.get("objeto") not in ((cargar("design/teatrino/catalogo.json") or {}).get("objetos") or {}):
+            err("M21 videos3d[%d] objeto %r no está en design/teatrino/catalogo.json" % (i, v.get("objeto")))
         if v.get("musica") not in musica:
             err("M21 videos3d[%d] música %r no está en el catálogo" % (i, v.get("musica")))
-        if estilos and v.get("estilo") not in estilos:
+        if teatrino:
+            pass
+        elif estilos and v.get("estilo") not in estilos:
             err("M21 videos3d[%d] estilo %r no está en design/sets3d/estilos.json (un solo estilo por video)" % (i, v.get("estilo")))
-        if v.get("set") is None and v.get("mundos"):   # un video con varios mundos, todos esquema: no usa set de geodatos
+        if teatrino or (v.get("set") is None and v.get("mundos")):   # un video con varios mundos, todos esquema: no usa set de geodatos
             pass
         elif not os.path.isdir(os.path.join(RAIZ, "design", "sets3d", str(v.get("set")))):
             err("M21 videos3d[%d] set %r no existe en design/sets3d/" % (i, v.get("set")))
@@ -770,7 +777,7 @@ def validar_video3d(paletas):
         if os.path.isabs(r):
             err("M21 videos3d[%d] la ruta debe ser relativa a la raíz" % i)
             continue
-        for f in ("guion.json", "maqueta.json", "fuentes.md"):
+        for f in ("guion.json", "teatro.json" if teatrino else "maqueta.json", "fuentes.md"):
             if not os.path.exists(os.path.join(RAIZ, r, f)):
                 err("M21 videos3d[%d] %s sin %s" % (i, r, f))
         g = cargar(os.path.join(r, "guion.json")) if os.path.exists(os.path.join(RAIZ, r, "guion.json")) else {}

@@ -2,9 +2,25 @@
   "id": "regla",
   "clase": "instrumento",
   "que": "Regla de papel entre dos anclas del objeto: la cifra de tamaño se VE medida, no solo escrita.",
-  "sirve": ["medida"],
-  "datos": { "de": "ancla del objeto", "a": "ancla del objeto", "texto": "la medida («10 cm»); puede faltar si la cifra va en la capa", "separa": "px bajo la arista (34)" },
-  "anclas": ["de", "a"],
+  "sirve": [
+    "medida"
+  ],
+  "datos": {
+    "de": "ancla del objeto",
+    "a": "ancla del objeto",
+    "texto": "la medida («10 cm»); puede faltar si la cifra va en la capa",
+    "separa": "px bajo la arista (34)"
+  },
+  "anclas": [
+    "de",
+    "a"
+  ],
   "quieto_s": 1.0,
-  "ejemplo": { "tipo": "regla", "de": "esquina-abajo-izq", "a": "esquina-abajo-der", "texto": "10 cm" }
+  "ejemplo": {
+    "tipo": "regla",
+    "de": "esquina-abajo-izq",
+    "a": "esquina-abajo-der",
+    "texto": "10 cm"
+  },
+  "sfx": "marcador"
 }

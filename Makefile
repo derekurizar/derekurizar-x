@@ -7,7 +7,7 @@ PALETAS ?= cielo
 ESTILO ?= noche
 PALETA ?= cielo
 
-.PHONY: help nuevo render visual catalogo validate tabla pdf ensamblar limpiar test doctor tablero costo contacto digesto fuentes ideas calendario informe informe-ejemplo informe-catalogo informe-fixture verificacion auditoria-rehacer podar podar-intermedios video-fixture video-fixture-4x5 historia-fixture explica-fixture sabias-fixture congreso-fixture express-historia-fixture carrusel-fixture departamento-fixture analisis-fixture agenda-fixture serie-fixture serie-explica-fixture youtube-fixture video-fixture-mesa video-fixture-maqueta video3d-fixture relieve-fixture express-fixture regresion-3d regresion-3d-base musica whisper iconos cotizacion comprados-fixture
+.PHONY: help nuevo render visual catalogo validate tabla pdf ensamblar limpiar test doctor tablero costo contacto digesto fuentes ideas calendario informe informe-ejemplo informe-catalogo informe-fixture verificacion auditoria-rehacer podar podar-intermedios video-fixture video-fixture-4x5 historia-fixture explica-fixture sabias-fixture congreso-fixture express-historia-fixture carrusel-fixture departamento-fixture analisis-fixture agenda-fixture serie-fixture serie-explica-fixture youtube-fixture video-fixture-mesa video-fixture-maqueta video3d-fixture relieve-fixture express-fixture teatrino-fixture regresion-3d regresion-3d-base musica whisper iconos cotizacion comprados-fixture
 
 help:
 	@echo "make nuevo T=<plantilla> OUT=<ruta.html> [PALETA=cielo]  ensambla una tarjeta (base + plantilla)"
@@ -47,6 +47,7 @@ help:
 	@echo "make tablero [PUERTO=4680]                               el tablero local en el navegador: board de videos por estado, calendario y captions por red (escribe memoria/publicacion.json)"
 	@echo "make agenda-fixture                                      /agenda de prueba: la semana del 4 al 8 de noviembre sobre una copia fija de los registros (AG1–AG9)"
 	@echo "make analisis-fixture                                    /analyze-improve de prueba (3 piezas reales, sin Chrome ni web): importar → vincular → diagnostico; exige AN1, AN2, AN3, AN6, AN7"
+	@echo "make teatrino-fixture                                    /teatrino de prueba (el satélite de sesiones/_fixture_teatrino, datos de mentira, voz falsa, 0 créditos): gates TG y TT, render 9:16 y 4:5 y montaje → sesiones/_fixture_teatrino/trabajo/salida"
 	@echo "make relieve-fixture · make express-fixture               las sagas de /video-3d de prueba (m782, m834): el guion de un video entregado (homicidios por departamento; la alerta del 2026-12-05) por sus gates con voz falsa, sin render ni créditos"
 	@echo "make regresion-3d [SOLO=<id>]                            los videos 3D ENTREGADOS no cambian (m820): lo que nombran está en git, construir da la misma maqueta y la imagen es la de la base (sesiones/_regresion/); make regresion-3d-base la dibuja ANTES de tocar el motor"
 	@echo "make video3d-fixture                                     /video-3d de prueba (maqueta corta del terremoto de 1976, voz falsa, 0 créditos): C3D + M3D → tiempos → render 9:16 → montaje"
@@ -314,6 +315,21 @@ relieve-fixture:
 	python3 scripts/video3d.py guion $(RLF)/trabajo --check
 	python3 scripts/video3d.py voz-falsa $(RLF)/trabajo
 	python3 scripts/video3d.py tiempos $(RLF)/trabajo
+
+# /teatrino (2026-12-24) · la maqueta del modo: el satélite del fixture por toda la cadena con voz falsa (≈ 2 min, 0 créditos)
+TTF := sesiones/_fixture_teatrino
+teatrino-fixture:
+	rm -rf $(TTF)/trabajo
+	mkdir -p $(TTF)/trabajo/base
+	cp $(TTF)/teatro.json $(TTF)/objeto.json $(TTF)/video3d.json $(TTF)/ganchos.json $(TTF)/cierres.json $(TTF)/trabajo/
+	cp $(TTF)/base/datos.json $(TTF)/trabajo/base/datos.json
+	python3 scripts/teatrino_objeto.py lista
+	python3 scripts/teatrino.py ganchos $(TTF)/trabajo --check
+	python3 scripts/teatrino.py cierres $(TTF)/trabajo --check
+	python3 scripts/teatrino.py teatro $(TTF)/trabajo --check
+	python3 scripts/teatrino.py voz-falsa $(TTF)/trabajo
+	python3 scripts/teatrino.py producir $(TTF)/trabajo
+	python3 scripts/teatrino.py entregar $(TTF)/trabajo --salida $(TTF)/trabajo/entrega
 
 NXF := sesiones/_fixture_express
 express-fixture: export EXPRESS_AHORA = 2026-12-05T23:30

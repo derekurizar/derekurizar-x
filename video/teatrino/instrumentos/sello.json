@@ -2,8 +2,20 @@
   "id": "sello",
   "clase": "instrumento",
   "que": "Un sello de tinta junto al objeto: un año o una palabra corta que queda estampada cuando la voz la dice.",
-  "sirve": ["fecha"],
-  "datos": { "texto": "lo estampado (≤ 10 caracteres: «2020», «EN ÓRBITA»)", "sub": "una línea chica debajo (≤ 22)", "lugar": "arriba-der | arriba-izq | abajo-der | abajo-izq (respecto al objeto)" },
+  "sirve": [
+    "fecha"
+  ],
+  "datos": {
+    "texto": "lo estampado (≤ 10 caracteres: «2020», «EN ÓRBITA»)",
+    "sub": "una línea chica debajo (≤ 22)",
+    "lugar": "arriba-der | arriba-izq | abajo-der | abajo-izq (respecto al objeto)"
+  },
   "quieto_s": 0.6,
-  "ejemplo": { "tipo": "sello", "texto": "2020", "sub": "SALE A ÓRBITA", "lugar": "abajo-der" }
+  "ejemplo": {
+    "tipo": "sello",
+    "texto": "2020",
+    "sub": "SALE A ÓRBITA",
+    "lugar": "abajo-der"
+  },
+  "sfx": "sello"
 }

@@ -1,0 +1,547 @@
+#!/usr/bin/env python3
+"""teatrino_flujo.py — la cadena de /teatrino alrededor del motor: del dato entregado al video entregado.
+
+Un TRABAJO de teatrino es un TRABAJO de la familia /video-3d (sesiones/video3d-<slug>/, video3d.json con `modo` y `motor`
+«teatrino»): comparte con ella la preparación, la voz (video3d.py voz | voz-falsa | descargar | escuchar), la mezcla, el
+caption, la carpeta de entrega (videos3d/<fecha>-<slug>/) y el registro (memoria.py --video3d). Lo propio es el guion
+visual (teatro.json) y su motor. Todos los subcomandos se piden por `teatrino.py`:
+
+  preparar <dato> [--slug S] [--tema T] [--musica-tema M] [--fixture]
+                               el TRABAJO desde un dato entregado de /dato (sus cifras verificadas pasan a base/datos.json)
+  digesto TRABAJO              lo que lee el director: cifras y hechos verificados, el catálogo, el contrato y el presupuesto
+  ganchos TRABAJO --check | --usar ID [--por usuario|critico|propio] [--recomendado ID]
+                               los 5 ganchos de ganchos.json (TG1–TG3) y el que eligió el usuario
+  cierres TRABAJO --check | --usar ID [--por …] [--recomendado ID]
+                               los 5 cierres de cierres.json (TG4) y el elegido, que pasa a la última toma de teatro.json
+  tiempos TRABAJO              la voz manda: palabras.json y tiempos.json con la voz grabada (o la falsa) y los gates otra vez
+  montar TRABAJO               voz + música del tema + efectos del catálogo a −14 LUFS, el .srt y la portada de cada formato
+  producir TRABAJO [--sin-render]   tiempos → teatro --check → render 9:16 → render 4:5 → montar (deja producir.log)
+  entregar TRABAJO [--salida DIR]   videos3d/<fecha>-<slug>/ con el guion.json de entrega que registra memoria.py --video3d
+
+Salidas: 0 bien · 1 falla · 2 uso incorrecto.
+"""
+import argparse, datetime, glob, json, os, re, shutil, subprocess, sys, time
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(AQUI)
+sys.path.insert(0, AQUI)
+import teatrino as TT          # noqa: E402
+import teatrino_gates as TG    # noqa: E402
+
+GANCHO_S, GANCHO_CAR = 6.5, 100          # TG1: el gancho es UNA oración de ≤ 6.5 s
+APERTURAS_MIN = 4                        # TG2: de las 5 opciones, al menos 4 abren distinto
+RE_SABIAS = re.compile(r"^[¿«\s]*sab[ií]as\s+que\b", re.I)
+RE_EN_GUATEMALA = re.compile(r"^[¿«\s]*en guatemala\b", re.I)
+RE_PREGUNTA = re.compile(r"^[«\s]*¿\s*(por qu[eé]|c[oó]mo|qu[eé]|cu[aá]nto|cu[aá]l|qui[eé]n|d[oó]nde)\b", re.I)
+SFX_CIERRE = (("voto", 1.0), ("tic", 1.5))   # el clic de «Siguiendo» y su campanita, como en toda la familia
+PORTADAS = {"9:16": "portada.png", "4:5": "portada_4x5.png"}
+VIDEOS = {"9:16": "video.mp4", "4:5": "video_4x5.mp4"}
+
+
+def leer(ruta, defecto=None):
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return defecto
+
+
+def escribir(ruta, obj):
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def rel(p):
+    return os.path.relpath(p, RAIZ)
+
+
+def falla(msg):
+    print("FALLA " + msg)
+    return 1
+
+
+def estado(trabajo):
+    return leer(os.path.join(trabajo, "video3d.json"), {}) or {}
+
+
+def es_trabajo(trabajo):
+    return estado(trabajo).get("motor") == "teatrino"
+
+
+# ── preparar y digesto ───────────────────────────────────────────────────────────────────────────────────────────────
+def resolver_dato(arg):
+    """La carpeta de un dato entregado: «ultimo», una carpeta con dato.json o un slug de datos/."""
+    if arg == "ultimo":
+        regs = [d for d in (leer(os.path.join(RAIZ, "memoria", "datos.json"), {}) or {}).get("datos", []) if d.get("estado") in ("listo", "publicado")]
+        return os.path.join(RAIZ, sorted(regs, key=lambda d: (d["fecha"], d["id"]))[-1]["ruta"]) if regs else None
+    for cand in (arg, os.path.join(RAIZ, arg), os.path.join(RAIZ, "datos", arg)):
+        if os.path.isfile(os.path.join(cand, "dato.json")):
+            return os.path.abspath(cand)
+    hits = sorted(glob.glob(os.path.join(RAIZ, "datos", "*-" + arg)))
+    return hits[-1] if hits and os.path.isfile(os.path.join(hits[-1], "dato.json")) else None
+
+
+def cmd_preparar(a):
+    dato = resolver_dato(a.dato)
+    if not dato:
+        return falla("no encuentro el dato «%s» (un slug de datos/, una carpeta con dato.json o «ultimo»): una pista corre /dato primero" % a.dato)
+    d = leer(os.path.join(dato, "dato.json"), {})
+    if d.get("estado") not in ("listo", "publicado") and not a.fixture:
+        return falla("el dato está «%s»: /teatrino solo parte de datos listos o publicados" % d.get("estado"))
+    slug = a.slug or d["slug"]
+    orden = [sys.executable, os.path.join(AQUI, "video3d.py"), "preparar", slug, "--tema", a.tema or d.get("dato") or d.get("tema") or slug,
+             "--paleta", d["paleta"], "--duracion", "40", "--desde", dato] + (["--musica-tema", a.musica_tema] if a.musica_tema else []) + \
+            (["--trabajo", a.trabajo] if a.trabajo else [])
+    r = subprocess.run(orden, cwd=RAIZ)
+    if r.returncode:
+        return r.returncode
+    trabajo = os.path.abspath(a.trabajo or os.path.join(RAIZ, "sesiones", "video3d-" + slug))
+    st = estado(trabajo)
+    st.update({"modo": "teatrino", "motor": "teatrino", "dato": rel(dato), "duracion_s": 40, **({"fixture": True} if a.fixture else {})})
+    escribir(os.path.join(trabajo, "video3d.json"), st)
+    print("TRABAJO %s · modo teatrino · digesto: python3 scripts/teatrino.py digesto %s" % (rel(trabajo), rel(trabajo)))
+    return 0
+
+
+def teatrinos_hechos(slug):
+    regs = (leer(os.path.join(RAIZ, "memoria", "videos3d.json"), {}) or {}).get("videos3d", [])
+    return [v for v in regs if v.get("motor") == "teatrino" and v.get("slug") != slug]
+
+
+def cmd_digesto(a):
+    trabajo = os.path.abspath(a.trabajo)
+    st, cat = estado(trabajo), leer(TT.CATALOGO, {})
+    ids, cifras = TG.respaldos(trabajo)
+    d = leer(os.path.join(RAIZ, st.get("dato") or "", "dato.json"), {}) if st.get("dato") else {}
+    L = ["# Digesto del teatrino · %s" % (st.get("slug") or os.path.basename(trabajo)), "",
+         "- Tema: %s" % st.get("tema", ""), "- Dato de origen: %s" % (st.get("dato") or "—"), "- Tesis: %s" % d.get("tesis", ""),
+         "- No afirma: %s" % "; ".join(d.get("no_afirma") or []), "- Paleta: %s · música: %s" % (st.get("paleta"), st.get("musica")),
+         "", "## Cifras verificadas (las únicas que la voz y la pantalla pueden decir; su id va en `respaldo`)"]
+    for cid, c in cifras.items():
+        L.append("- %s: %s = %s %s (%s) · %s" % (cid, c.get("concepto", ""), c.get("valor_final", c.get("valor")), c.get("unidad", ""),
+                                                c.get("periodo") or c.get("anio") or "", c.get("fuente") or c.get("url") or ""))
+    hechos = []
+    for f in sorted(glob.glob(os.path.join(trabajo, "verificacion*.json"))):
+        hechos += [h for h in (leer(f, {}) or {}).get("hechos") or [] if isinstance(h, dict) and h.get("id") in ids]
+    L += ["", "## Hechos verificados (lo que se puede afirmar y dibujar sin número; su id va en `respaldo`)"]
+    L += ["- %s · %s · %s" % (h["id"], h.get("estado"), h.get("texto", "")) for h in hechos] or ["(ninguno todavía: la ficha del objeto se verifica antes del guion)"]
+    FO = leer(os.path.join(trabajo, "objeto.json"))
+    L += ["", "## La ficha del objeto de este video (%s)" % ("objeto.json" if FO else "FALTA objeto.json: TT4")]
+    if FO:
+        L += ["- %s («%s») · rasgos con respaldo: %s · mundos con respaldo: %s" % (FO.get("id"), FO.get("nombre"), ", ".join((FO.get("rasgos") or {})) or "ninguno",
+                                                                               ", ".join((FO.get("mundos") or {})) or "ninguno")]
+    L += ["", "## El catálogo (design/teatrino/catalogo.json: lo único que el motor sabe dibujar; lo que falte se pide con un brief)"]
+    for oid, f in (cat.get("objetos") or {}).items():
+        L += ["### Objeto `%s`: %s" % (oid, f["que"]),
+              "- rasgos que dibuja (cada uno pide respaldo, TT4): " + "; ".join("`%s` %s%s" % (r["id"], r["que"], " (opcional: `objeto.sin`)" if r.get("opcional") else "") for r in f["rasgos"]),
+              "- poses: " + "; ".join("`%s` %s" % (k, p.get("que", "")) for k, p in f["poses"].items()),
+              "- a sangre (abre el cuadro 0): %s · diminuto (pide aro): %s" % (", ".join(f["a_sangre"]) or "—", ", ".join(f["diminuto"]) or "—"),
+              "- anclas: %s" % ", ".join(f["anclas"]),
+              "- acciones: " + "; ".join("`%s` %s → %s" % (k, x["que"], json.dumps(x["ejemplo"], ensure_ascii=False)) for k, x in (f.get("acciones") or {}).items())]
+    L += ["### Mundos"] + ["- `%s`: %s%s" % (k, f["que"], " · AFIRMA que %s (pide respaldo, TT4)" % f["afirma"] if f.get("afirma") else " · no afirma ningún lugar")
+                           for k, f in (cat.get("mundos") or {}).items()]
+    for clase in ("papeles", "instrumentos"):
+        L += ["### %s" % clase.capitalize()] + ["- `%s`: %s · datos: %s · ejemplo: %s" % (k, f["que"], json.dumps(f["datos"], ensure_ascii=False), json.dumps(f["ejemplo"], ensure_ascii=False))
+                                                for k, f in (cat.get(clase) or {}).items()]
+    previos = teatrinos_hechos(st.get("slug"))[-6:]
+    L += ["", "## Frases ya usadas en otros teatrinos (no las repitas)"] + \
+         (["- %s · gancho: «%s» · cierre: «%s»" % (v["slug"], (v.get("gancho") or {}).get("texto", ""), (v.get("cierre") or {}).get("texto", "")) for v in reversed(previos)] or ["- (ninguno todavía)"])
+    car = int((TG.OBJETIVO_S[0] - TG.COLA_S) * TG.CAR_S), int((TG.OBJETIVO_S[1] - TG.COLA_S) * TG.CAR_S)
+    L += ["", "## Presupuesto y contrato",
+          "- %d–%d s: ≈ %d–%d caracteres de voz (%.1f por segundo), de %d tomas en adelante, ninguna frase de más de %d s." % (*TG.OBJETIVO_S, *car, TG.CAR_S, TG.TOMAS_MIN, TG.TOMA_MAX_S),
+          "- Las reglas: `python3 scripts/teatrino.py reglas --para director`. La geometría de una pose: `python3 scripts/teatrino_geo.py <objeto> --pose <pose>`.",
+          "- `teatro.json` (las frases `dice`, seguidas, son la narración entera; cifras en dígitos):", "```json",
+          json.dumps({"version": 1, "motor": "teatrino", "paleta": st.get("paleta") or "<paleta>", "bucle": True, "idea": "<qué se ve y por qué este objeto>",
+                      "objeto": {"id": "<catálogo>", "sin": []},
+                      "tomas": [{"dice": "<el gancho elegido>", "mundo": "<catálogo>", "acto": True, "respaldo": ["<id>"], "camara": {"de": "<pose a sangre>", "a": "<pose>", "espera": 0.6},
+                                 "titular": {"texto": "<se lee en silencio>"}},
+                                {"dice": "<frase>", "respaldo": ["<id>"], "camara": {"a": "<pose>"}, "accion": {"tipo": "girar", "grados": 90},
+                                 "papeles": [{"tipo": "etiqueta", "ancla": "<ancla>", "lineas": ["<kicker>", "<nombre de la ficha>", "<pie>"]}],
+                                 "instrumentos": [{"tipo": "<catálogo>", "dice": "<palabra de la frase>"}],
+                                 "cifra": {"valor": "<como en la fuente>", "rotulo": "<qué es>", "fuente": "<fuente corta>", "respaldo": "<id de cifra>", "dice": "<palabra>"}},
+                                {"dice": "<el cierre elegido>", "cierre": True, "camara": {"a": "<la pose del cuadro 0>"}}],
+                      "caption": {"tiktok": "…", "instagram": "…", "facebook": "…", "shorts": "<título ≤ 60>\n… #Shorts"}}, ensure_ascii=False, indent=1), "```"]
+    print("\n".join(L))
+    return 0
+
+
+# ── los 5 ganchos y los 5 cierres (el usuario elige) ─────────────────────────────────────────────────────────────────
+def apertura(texto):
+    return " ".join(TG.fichas(texto)[:2])
+
+
+def revisar_ganchos(G, trabajo):
+    F, cat, st = [], leer(TT.CATALOGO, {}), estado(trabajo)
+    ids, _ = TG.respaldos(trabajo)
+    gs = (G or {}).get("ganchos")
+    if not isinstance(gs, list) or len(gs) != 5 or len({g.get("id") for g in gs if isinstance(g, dict)}) != 5:
+        return ["TG1 ganchos.json trae 5 candidatos ({id, familia, dice, titular, objeto, abre, respaldo}) con ids distintos: el usuario elige entre cinco"]
+    for g in gs:
+        gid, dice = g.get("id"), str(g.get("dice") or "").strip()
+        ficha = (cat.get("objetos") or {}).get(g.get("objeto"))
+        if not dice or len(re.findall(r"[.?!…]+(?:\s|$)", dice)) > 1 or len(dice) > GANCHO_CAR:
+            F.append("TG1 gancho %s: `dice` es UNA oración de ≤ %d caracteres (≈ %.1f s): llegó de %d" % (gid, GANCHO_CAR, GANCHO_S, len(dice)))
+        if not TG.RE_GUATEMALA.search(dice):
+            F.append("TG1 gancho %s: no dice «Guatemala»" % gid)
+        if not str(g.get("titular") or "").strip() or len(str(g.get("titular"))) > TG.TEXTO_MAX["titular"]:
+            F.append("TG1 gancho %s: lleva `titular` (≤ %d caracteres): lo que se lee en silencio en el cuadro 0" % (gid, TG.TEXTO_MAX["titular"]))
+        if not ficha and not g.get("brief"):
+            F.append("TG3 gancho %s: `objeto` «%s» no está en el catálogo; si hay que construirlo, dilo en `brief` (qué objeto, qué rasgos verificados)" % (gid, g.get("objeto")))
+        elif ficha and g.get("abre") not in (ficha.get("a_sangre") or []) and g.get("abre") not in [k for k in (ficha.get("acciones") or {}) if k != "girar"]:
+            F.append("TG3 gancho %s: `abre` «%s» no es una pose a sangre ni una acción de «%s» (%s)" % (gid, g.get("abre"), g.get("objeto"), ", ".join(ficha.get("a_sangre") or [])))
+        rs = g.get("respaldo") if isinstance(g.get("respaldo"), list) else []
+        if not rs or [x for x in rs if x not in ids]:
+            F.append("TG3 gancho %s: su `respaldo` son ids verificados del TRABAJO (llegó %s)" % (gid, rs or "vacío"))
+    abre = [apertura(g.get("dice")) for g in gs]
+    if len(set(abre)) < APERTURAS_MIN:
+        F.append("TG2 las 5 opciones abren con %d aperturas distintas (mínimo %d): %s" % (len(set(abre)), APERTURAS_MIN, " · ".join("«%s…»" % x for x in abre)))
+    for patron, que in ((RE_SABIAS, "«¿Sabías que…» (el formato)"), (RE_EN_GUATEMALA, "«En Guatemala, …»"), (RE_PREGUNTA, "una pregunta abierta («¿Por qué…?», «¿Cómo…?») de respuesta verificada")):
+        if not any(patron.search(str(g.get("dice") or "")) for g in gs):
+            F.append("TG2 ninguna opción abre con %s" % que)
+    usados = {apertura((v.get("gancho") or {}).get("texto")) for v in teatrinos_hechos(st.get("slug"))[-3:]}
+    return F + (["AVISO TG2 la apertura «%s…» ya abrió uno de los últimos teatrinos (se avisa; el usuario decide)" % x for x in sorted(set(abre) & usados - {""})])
+
+
+def revisar_cierres(C, trabajo):
+    F = []
+    cs = (C or {}).get("cierres")
+    if not isinstance(cs, list) or len(cs) != 5 or len({c.get("id") for c in cs if isinstance(c, dict)}) != 5:
+        return ["TG4 cierres.json trae 5 candidatos ({id, dice, que_dice}) con ids distintos: el usuario elige entre cinco"]
+    previos = {" ".join(TG.fichas((v.get("cierre") or {}).get("texto"))) for v in teatrinos_hechos(estado(trabajo).get("slug"))[-6:]}
+    for c in cs:
+        dice = str(c.get("dice") or "").strip()
+        if not dice or len(dice) > TG.CIERRE_MAX:
+            F.append("TG4 cierre %s: cabe en %d caracteres (llegó de %d): la consecuencia en una frase" % (c.get("id"), TG.CIERRE_MAX, len(dice)))
+        m = TG.RE_ANUNCIA.search(dice)
+        if m or re.search(r"\b(en resumen|en conclusi[oó]n|en suma|para terminar|por [uú]ltimo)\b", dice, re.I):
+            F.append("TG4 cierre %s: anuncia el final o pide seguir («%s»): dice la consecuencia, no que el video termina" % (c.get("id"), m.group(0) if m else "cierre anunciado"))
+        if re.search(r"\d", dice) and not c.get("respaldo"):
+            F.append("TG4 cierre %s: trae una cifra y no dice su `respaldo`" % c.get("id"))
+        if " ".join(TG.fichas(dice)) in previos:
+            F.append("TG4 cierre %s: es el cierre de otro teatrino ya entregado" % c.get("id"))
+    if len({" ".join(TG.fichas(c.get("dice"))[:3]) for c in cs}) < 4:
+        F.append("TG4 los 5 cierres empiezan casi igual: son cinco consecuencias distintas, no una frase con cinco finales")
+    return F
+
+
+def _elegir(a, archivo, clave, revisar):
+    trabajo = os.path.abspath(a.trabajo)
+    X = leer(os.path.join(trabajo, archivo))
+    if X is None:
+        return falla("no hay %s en %s" % (archivo, rel(trabajo)))
+    F = revisar(X, trabajo)
+    for x in F:
+        print(x if x.startswith("AVISO") else "FALLA " + x)
+    F = [x for x in F if not x.startswith("AVISO")]
+    if F or not a.usar:
+        print("%s: %d falla(s)" % (clave, len(F)))
+        return 1 if F else 0
+    if a.usar == "dictado":
+        if not a.texto:
+            return falla("--usar dictado lleva --texto \"…\" (lo que dictó el usuario, casi literal)")
+        el = {"id": "dictado", "dice": a.texto.strip(), **({"titular": a.titular} if getattr(a, "titular", None) else {})}
+    else:
+        el = next((x for x in X[clave] if x.get("id") == a.usar), None)
+        if not el:
+            return falla("«%s» no está en %s (%s)" % (a.usar, archivo, ", ".join(x["id"] for x in X[clave])))
+    st = estado(trabajo)
+    uno = clave[:-1]
+    st[uno] = dict(el, elegido_por=a.por, recomendado=a.recomendado or X.get("recomendado"))
+    escribir(os.path.join(trabajo, "video3d.json"), st)
+    T = leer(os.path.join(trabajo, "teatro.json"))
+    if uno == "cierre" and isinstance(T, dict) and T.get("tomas"):
+        T["tomas"][-1]["dice"] = el["dice"]
+        T["tomas"][-1]["cierre"] = True
+        escribir(os.path.join(trabajo, "teatro.json"), T)
+        print("cierre «%s» puesto en la última toma de teatro.json: repasa `teatrino.py teatro %s --check`" % (el["id"], rel(trabajo)))
+    else:
+        print("%s «%s» elegido por %s%s" % (uno, el["id"], a.por, " (recomendado: %s)" % st[uno]["recomendado"] if st[uno].get("recomendado") else ""))
+    return 0
+
+
+def cmd_ganchos(a):
+    return _elegir(a, "ganchos.json", "ganchos", revisar_ganchos)
+
+
+def cmd_cierres(a):
+    return _elegir(a, "cierres.json", "cierres", revisar_cierres)
+
+
+# ── la voz: locucion.json (para video3d.py voz) y los tiempos reales ─────────────────────────────────────────────────
+def locucion(T, st):
+    """locucion.json desde las tomas: una escena de voz por toma; el gancho solo y las demás de corrido en secuencias de
+    hasta tres, para que una retoma cueste poco. → (locución, fallas)"""
+    import video as VD
+    import video3d as V3D
+    esc, acto, sec, en_sec = [], 0, 1, 0
+    for n, o in enumerate(T["tomas"], 1):
+        acto += 1 if (o.get("acto") or n == 1) else 0
+        if n == 2 or en_sec >= 3:
+            sec, en_sec = sec + 1, 0
+        en_sec += 1
+        esc.append({"n": n, "tipo": "gancho" if n == 1 else ("cierre" if o.get("cierre") else "toma"), "acto": acto, "secuencia": sec, "texto": o["dice"]})
+    loc, F = V3D.locucion_de({"escenas": esc})
+    secs, F2 = V3D.secuencias_de(loc)
+    car = sum(len(x["voz"]) for x in loc)
+    return {"voz": VD.VOZ, "caracteres": car, "estimado_s": round(sum(x["estimado_s"] for x in loc), 1), "objetivo_s": st.get("duracion_s"), "n_escenas": len(loc),
+            "voz_continua": True, "secuencias": secs, "escenas": loc, "modo": "teatrino"}, F + F2
+
+
+def tras_gates(trabajo, T):
+    """Lo que `teatro --check` añade en un TRABAJO de verdad: el gancho y el cierre son los elegidos, el caption pasa V5 y
+    se escribe locucion.json (lo que la voz va a decir). → (fallas, líneas para imprimir)"""
+    import video3d as V3D
+    st, F, L = estado(trabajo), [], []
+    g, c = st.get("gancho") or {}, st.get("cierre") or {}
+    if g.get("dice") and TG.fichas(g["dice"]) != TG.fichas(T["tomas"][0].get("dice")):
+        F.append("TT3 la primera toma dice «%s» y el gancho elegido (%s) es «%s»: la toma 1 lleva el gancho tal cual" % (T["tomas"][0].get("dice"), g.get("id"), g["dice"]))
+    if c.get("dice") and TG.fichas(c["dice"]) != TG.fichas(T["tomas"][-1].get("dice")):
+        F.append("TT8 la última toma dice «%s» y el cierre elegido (%s) es «%s»" % (T["tomas"][-1].get("dice"), c.get("id"), c["dice"]))
+    F += V3D.revisar_caption(T, st)
+    if F:
+        return F, L
+    loc, F = locucion(T, st)
+    if F:
+        return F, L
+    previa = leer(os.path.join(trabajo, "locucion.json"), {}) or {}
+    if [e["voz"] for e in previa.get("escenas", [])] == [e["voz"] for e in loc["escenas"]]:
+        L.append("la voz no cambió (la grabada sigue sirviendo)")
+    escribir(os.path.join(trabajo, "locucion.json"), loc)
+    L.append("locución: %s · %d caracteres (≈ %d créditos) · ≈ %.0f s · %d nodos de voz" % (rel(os.path.join(trabajo, "locucion.json")), loc["caracteres"], loc["caracteres"],
+                                                                                         loc["estimado_s"], len(loc["secuencias"])))
+    return [], L
+
+
+def cmd_tiempos(a):
+    import video as VD
+    import video3d as V3D
+    trabajo = os.path.abspath(a.trabajo)
+    loc = leer(os.path.join(trabajo, "locucion.json"))
+    if not loc:
+        return falla("falta locucion.json: corre `teatrino.py teatro %s --check`" % rel(trabajo))
+    faltan = [e["n"] for e in loc["escenas"] if not all(os.path.exists(os.path.join(trabajo, "audio", x % e["n"])) for x in ("voz_%d.mp3", "palabras_%d.json"))]
+    if faltan:
+        return falla("falta la voz de la(s) toma(s) %s: graba (referencias/fragmentos/voz-mcp.md) o `teatrino.py voz-falsa %s`" % (", ".join(map(str, faltan)), rel(trabajo)))
+    VD.V20_FALLAS.clear()
+    try:
+        tl, total, avisos = V3D.linea_de_tiempo(trabajo, loc, True)
+    except ValueError as ex:
+        return falla("V6 %s · rehaz la voz de esa toma (teatrino.py voz %s --sueltas N)" % (ex, rel(trabajo)))
+    palabras = [{"text": w["text"], "start": round(x["off"] + w["start"], 3), "end": round(x["off"] + w["end"], 3)} for x in tl for w in x["pantalla"]]
+    real = os.path.exists(os.path.join(trabajo, "audio", "creditos.json"))
+    escribir(os.path.join(trabajo, "palabras.json"), {"real": True, "voz_falsa": not real, "total_s": total, "palabras": palabras})
+    escribir(os.path.join(trabajo, "tiempos.json"), {"real": real, "total_s": total, "escenas": [{"n": x["n"], "off": x["off"], "dur": x["dur"], "fin_voz": round(x["fin_voz"], 3)} for x in tl]})
+    for x in avisos:
+        print("AVISO", x)
+    print("tiempos: %.1f s con la voz %s · %d palabras" % (total, "real" if real else "falsa (no se entrega)", len(palabras)))
+    return TT.cmd_teatro(argparse.Namespace(trabajo=trabajo, check=True, hoja=False))
+
+
+# ── el sonido, el montaje y la entrega ───────────────────────────────────────────────────────────────────────────────
+def efectos_de(trabajo):
+    """[(segundo, id)] de los efectos del teatro: el de la ficha de cada papel e instrumento cuando entra (una casilla, uno
+    por palabra), la salida del objeto en el gancho y el clic de «Siguiendo» en el cierre. Solo ids del catálogo de efectos."""
+    g, motor, _, _ = TT.resolver(trabajo, "9:16")
+    cat = leer(TT.CATALOGO, {})
+    out = [(round(motor["tomas"][0]["t0"], 3), "whoosh")]
+    for clase in ("papeles", "instrumentos"):
+        for q in motor[clase]:
+            sfx = (cat[clase][q["tipo"]] or {}).get("sfx")
+            if sfx:
+                out += [(round(q["t"] + d, 3), sfx) for d in (q["datos"].get("tiempos") or [0.0])]
+    ci = g["capa"].get("cierre")
+    if ci:
+        fin = max(w["end"] for w in g["capa"]["palabras"])
+        out += [(round(fin + 0.35 + d, 3), k) for k, d in SFX_CIERRE]
+    return sorted(out)
+
+
+def cmd_montar(a):
+    import video as VD
+    import video3d as V3D
+    import mezcla as MZ
+    trabajo = os.path.abspath(a.trabajo)
+    st, T = estado(trabajo), leer(os.path.join(trabajo, "tiempos.json"))
+    P = leer(os.path.join(trabajo, "palabras.json"))
+    if not T or not P:
+        return falla("faltan los tiempos: corre `teatrino.py tiempos %s`" % rel(trabajo))
+    sal, segs = os.path.join(trabajo, "salida"), os.path.join(trabajo, "segs")
+    os.makedirs(segs, exist_ok=True)
+    efectos, maestro, fallas = efectos_de(trabajo), None, []
+    for f in TT.FORMATOS:
+        mudo = os.path.join(sal, "teatrino_%s.mp4" % f.replace(":", "x"))
+        if not os.path.exists(mudo):
+            return falla("falta %s: corre `teatrino.py render %s --formato todos`" % (rel(mudo), rel(trabajo)))
+        D = VD.ffprobe_dur(mudo)
+        if abs(D - T["total_s"]) > 0.15:
+            fallas.append("V8 %s dura %.2f s y la voz %.2f s: vuelve a renderizar tras `tiempos`" % (f, D, T["total_s"]))
+        if maestro is None:
+            voz = MZ.mezclar_voz(trabajo, {"escenas": [{"n": e["n"]} for e in T["escenas"]]}, [e["off"] for e in T["escenas"]], D, segs)
+            pista = next(p for p in leer(os.path.join(RAIZ, "design", "musica", "catalogo.json"))["pistas"] if p["id"] == st["musica"])
+            fondo = os.path.join(segs, "musica.wav")
+            VD.musica_bucle(os.path.join(RAIZ, "design", "musica", pista["archivo"]), D, fondo)
+            maestro, _, n = MZ.pista_final(voz, fondo, efectos, D, segs)
+            print("audio: %d voces · música %s · %d efectos (%s)" % (len(T["escenas"]), st["musica"], n, ", ".join("%s %.1f" % (i, t) for t, i in efectos)))
+        video = os.path.join(sal, VIDEOS[f])
+        VD.ff("-i", mudo, "-i", maestro, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", video)
+        mf = VD.medir(video)
+        if mf["input_tp"] > VD.TP_MAX:   # el AAC puede pasar el pico: se rehace con limitador, como en toda la familia
+            lim = os.path.join(segs, "mezcla_final_lim.wav")
+            VD.ff("-i", maestro, "-af", "alimiter=limit=0.79:level=false", "-ar", "48000", lim)
+            os.replace(lim, maestro)
+            VD.ff("-i", mudo, "-i", maestro, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", video)
+            mf = VD.medir(video)
+        if abs(mf["input_i"] - VD.LUFS) > VD.LUFS_TOL or mf["input_tp"] > VD.TP_MAX:
+            fallas.append("V8 %s sonoridad %.1f LUFS / %.1f dBTP (se espera %.0f ±%.1f, ≤ %.0f)" % (f, mf["input_i"], mf["input_tp"], VD.LUFS, VD.LUFS_TOL, VD.TP_MAX))
+        _, motor, _, _ = TT.resolver(trabajo, f)
+        t_portada = min(D - 0.2, motor["tomas"][0]["t0"] + motor["tomas"][0]["mov"] + 0.2)   # el objeto ya entero, con el titular del gancho
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.2f" % t_portada, "-i", video, "-frames:v", "1", os.path.join(sal, PORTADAS[f])], check=False)
+        print("video %s %.1f s · %.1f LUFS · %.1f dBTP → %s" % (f, VD.ffprobe_dur(video), mf["input_i"], mf["input_tp"], rel(video)))
+    with open(os.path.join(sal, "subtitulos.srt"), "w", encoding="utf-8") as fh:
+        fh.write(VD.texto_srt(*V3D.escenas_srt({"capa": {"palabras": P["palabras"]}}, T)))
+    for x in fallas:
+        print("FALLA", x)
+    return 1 if fallas else 0
+
+
+def cmd_producir(a):
+    """De la voz al video: tiempos (con los gates otra vez) → render 9:16 → render 4:5 → montar. Se detiene en el primero
+    que falla y deja una línea por paso en producir.log (de ahí mide costo.py los minutos de la pieza)."""
+    trabajo = os.path.abspath(a.trabajo)
+    pasos = [("tiempos", lambda: cmd_tiempos(argparse.Namespace(trabajo=trabajo)))]
+    if not a.sin_render:
+        pasos += [("render %s" % f, (lambda f=f: TT.cmd_render(argparse.Namespace(trabajo=trabajo, formato=f)))) for f in TT.FORMATOS]
+    pasos.append(("montar", lambda: cmd_montar(argparse.Namespace(trabajo=trabajo))))
+    for nombre, fn in pasos:
+        print("== %s" % nombre, flush=True)
+        t0 = time.time()
+        rc = fn()
+        with open(os.path.join(trabajo, "producir.log"), "a", encoding="utf-8") as f:
+            f.write(json.dumps({"paso": nombre, "inicio": datetime.datetime.fromtimestamp(t0).isoformat(timespec="seconds"),
+                                "fin": datetime.datetime.now().isoformat(timespec="seconds"), "segundos": round(time.time() - t0, 1), "codigo": rc}) + "\n")
+        if rc:
+            print("producir: se detuvo en «%s» (código %d)" % (nombre, rc))
+            return rc
+    print("producir: listo → %s" % rel(os.path.join(trabajo, "salida")))
+    return 0
+
+
+def cmd_entregar(a):
+    import video as VD
+    trabajo = os.path.abspath(a.trabajo)
+    st, T, tiempos = estado(trabajo), leer(os.path.join(trabajo, "teatro.json")), leer(os.path.join(trabajo, "tiempos.json"), {})
+    sal = os.path.join(trabajo, "salida")
+    faltan = [f for f in list(VIDEOS.values()) + list(PORTADAS.values()) + ["subtitulos.srt"] if not os.path.exists(os.path.join(sal, f))]
+    if faltan or not T:
+        return falla("falta %s: corre `teatrino.py producir %s`" % (", ".join(faltan) or "teatro.json", rel(trabajo)))
+    cred = leer(os.path.join(trabajo, "audio", "creditos.json"), {}) or {}
+    if not (tiempos.get("real") and cred.get("total")) and not a.salida:
+        return falla("la voz no salió de ElevenLabs (voz falsa): una maqueta de prueba no se entrega; para verla, --salida DIR")
+    F, _ = TG.revisar(T, trabajo)
+    F2, _ = tras_gates(trabajo, T) if not F else ([], [])
+    F += F2
+    base3d = os.path.join(RAIZ, "videos3d")
+    previas = sorted(d for d in (os.listdir(base3d) if os.path.isdir(base3d) else []) if re.fullmatch(r"\d{4}-\d{2}-\d{2}-" + re.escape(st["slug"]), d))
+    fecha = previas[-1][:10] if previas else datetime.date.today().isoformat()
+    destino = os.path.abspath(a.salida or os.path.join(base3d, "%s-%s" % (fecha, st["slug"])))
+    os.makedirs(destino, exist_ok=True)
+    for f in list(VIDEOS.values()) + list(PORTADAS.values()) + ["subtitulos.srt"]:
+        shutil.copyfile(os.path.join(sal, f), os.path.join(destino, f))
+    for f in ("tiempos.json", "teatro.json", "objeto.json"):
+        if os.path.exists(os.path.join(trabajo, f)):
+            shutil.copyfile(os.path.join(trabajo, f), os.path.join(destino, f))
+    ids, cifras = TG.respaldos(trabajo)
+    hechos = {}
+    for fv in sorted(glob.glob(os.path.join(trabajo, "verificacion*.json"))):
+        hechos.update({h["id"]: h for h in (leer(fv, {}) or {}).get("hechos") or [] if isinstance(h, dict) and h.get("id")})
+    FO = leer(os.path.join(trabajo, "objeto.json"), {}) or {}
+    usados = [x for o in T["tomas"] for x in (o.get("respaldo") or []) + ([o["cifra"]["respaldo"]] if isinstance(o.get("cifra"), dict) and o["cifra"].get("respaldo") else [])]
+    usados += [x for r in list((FO.get("rasgos") or {}).values()) + list((FO.get("mundos") or {}).values()) for x in (r.get("respaldo") or [])]
+    L = ["# Fuentes · %s" % st.get("tema", ""), "", "Cada frase, cada cifra y cada rasgo del objeto dibujado tienen su respaldo verificado.", ""]
+    for i in dict.fromkeys(usados):
+        c, h = cifras.get(i), hechos.get(i)
+        if c:
+            L.append("- **%s %s** · %s · %s%s" % (c.get("valor_final", c.get("valor")), c.get("unidad", ""), c.get("concepto", ""), c.get("url", ""), "\n  > %s" % c["cita"] if c.get("cita") else ""))
+        elif h:
+            f0 = next((x for x in h.get("fuentes") or h.get("evidencia") or [] if isinstance(x, dict) and x.get("url")), {})
+            L.append("- **%s** · %s%s" % (h.get("texto") or i, f0.get("url", h.get("url", "")), "\n  > %s" % f0["cita"] if f0.get("cita") else ""))
+    L += ["", "Objeto: «%s» (%s), dibujado en el motor; mundos: %s." % (FO.get("nombre", ""), T["objeto"]["id"], ", ".join(dict.fromkeys(o.get("mundo") for o in T["tomas"] if o.get("mundo"))))]
+    with open(os.path.join(destino, "fuentes.md"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(L) + "\n")
+    redes = " · ".join("%s %s" % (r["nombre"], r["handle"]) for r in VD.REDES)
+    VD.escribir_caption(os.path.join(destino, "caption.md"), T.get("caption") or {}, redes, VD.ffprobe_dur(os.path.join(sal, "video.mp4")),
+                        clave=T.get("palabra_clave"), plataformas=VD.plataformas_de(st))
+    g, c = st.get("gancho") or {}, st.get("cierre") or {}
+    escribir(os.path.join(destino, "guion.json"), {
+        "tipo": "video3d", "id": "video3d-" + st["slug"], "slug": st["slug"], "tema": st.get("tema", ""), "fecha": fecha, "paleta": st["paleta"], "musica": st["musica"],
+        "desde": st.get("dato") or st.get("desde"), "modo": "teatrino", "motor": "teatrino", "objeto": T["objeto"]["id"],
+        "mundos_teatro": list(dict.fromkeys(o.get("mundo") for o in T["tomas"] if o.get("mundo"))), "idea_visual": T.get("idea", ""),
+        "gancho": {k: g.get(k) for k in ("id", "familia", "elegido_por", "recomendado") if g.get(k)}, "cierre": {k: c.get(k) for k in ("id", "elegido_por", "recomendado") if c.get(k)},
+        "escenas": [{"n": n, "tipo": "gancho" if n == 1 else ("cierre" if o.get("cierre") else "toma"), "texto": o["dice"], **({"final": o["dice"]} if o.get("cierre") else {})}
+                    for n, o in enumerate(T["tomas"], 1)],
+        "caption": T.get("caption"), "palabra_clave": T.get("palabra_clave"), "duracion_s": round(float(tiempos.get("total_s") or 0), 1), "creditos_voz": cred.get("total"),
+        **({"fixture": True} if st.get("fixture") or T.get("fixture") else {})})
+    with open(os.path.join(os.path.dirname(destino), ".gitignore"), "w") as fh:
+        fh.write("*.mp4\n")
+    if not a.salida:
+        st["estado"], st["ruta"] = ("listo" if not F else "incompleto"), rel(destino)
+        escribir(os.path.join(trabajo, "video3d.json"), st)
+    for x in F:
+        print("FALLA " + x)
+    print("entregado: %s · %.1f s · %s" % (rel(destino), float(tiempos.get("total_s") or 0), "listo" if not F else "incompleto (%d fallas)" % len(F)))
+    if not a.salida:
+        print("registra: python3 scripts/memoria.py --video3d %s%s" % (rel(destino), "" if not F else " --estado incompleto"))
+    return 1 if F else 0
+
+
+COMANDOS = {"preparar": cmd_preparar, "digesto": cmd_digesto, "ganchos": cmd_ganchos, "cierres": cmd_cierres, "tiempos": cmd_tiempos,
+            "montar": cmd_montar, "producir": cmd_producir, "entregar": cmd_entregar}
+REENVIO = ("voz", "voz-falsa", "descargar", "escuchar")   # → video3d.py (→ video.py): la voz de toda la familia
+
+
+def argumentos(sub):
+    p = sub.add_parser("preparar", help="el TRABAJO desde un dato entregado de /dato")
+    p.add_argument("dato", help="slug de datos/, carpeta con dato.json o «ultimo»")
+    p.add_argument("--slug", help="el slug del video (por defecto, el del dato)")
+    p.add_argument("--tema", help="el tema dicho como pregunta o afirmación (por defecto, el dato)")
+    p.add_argument("--musica-tema", dest="musica_tema", help="el tema de la música (ambiente, sociedad, economia…); sin él, la de la paleta")
+    p.add_argument("--trabajo", help="otra carpeta de trabajo (pruebas)")
+    p.add_argument("--fixture", action="store_true", help="pruebas: admite un dato en borrador y no se registra")
+    for nombre, ayuda in (("digesto", "lo que lee el director"), ("tiempos", "palabras.json y tiempos.json con la voz grabada"), ("montar", "voz + música + efectos, .srt y portadas")):
+        sub.add_parser(nombre, help=ayuda).add_argument("trabajo")
+    for nombre in ("ganchos", "cierres"):
+        p = sub.add_parser(nombre, help="los 5 %s: --check o --usar el que eligió el usuario" % nombre)
+        p.add_argument("trabajo")
+        p.add_argument("--check", action="store_true")
+        p.add_argument("--usar", metavar="ID", help="el id elegido, o «dictado» con --texto")
+        p.add_argument("--texto", help="con --usar dictado: lo que dictó el usuario")
+        p.add_argument("--titular", help="con --usar dictado en ganchos: su titular")
+        p.add_argument("--por", default="usuario", choices=("usuario", "critico", "propio"))
+        p.add_argument("--recomendado", metavar="ID", help="el que recomendaba el crítico")
+    p = sub.add_parser("producir", help="tiempos → render 9:16 y 4:5 → montar")
+    p.add_argument("trabajo")
+    p.add_argument("--sin-render", dest="sin_render", action="store_true", help="usa los videos mudos que ya están en salida/")
+    p = sub.add_parser("entregar", help="videos3d/<fecha>-<slug>/ con el guion.json de entrega")
+    p.add_argument("trabajo")
+    p.add_argument("--salida", help="otra carpeta (una voz falsa solo se entrega así; no se registra)")
+
+
+def reenviar(argv):
+    return subprocess.run([sys.executable, os.path.join(AQUI, "video3d.py")] + argv, cwd=RAIZ).returncode
+
+
+def main():
+    ap = argparse.ArgumentParser(description="La cadena de /teatrino alrededor del motor (se pide por scripts/teatrino.py).", epilog=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd")
+    argumentos(sub)
+    a = ap.parse_args()
+    if not a.cmd:
+        ap.print_help()
+        return 2
+    return COMANDOS[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

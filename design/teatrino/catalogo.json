@@ -315,8 +315,9 @@
           "UVG · GUATEMALA"
         ]
       },
+      "sfx": "papel",
       "archivo": "papeles/etiqueta.js",
-      "firma": "ba12573a26700bd1"
+      "firma": "9a143a7e7ff8063a"
     }
   },
   "instrumentos": {
@@ -344,8 +345,9 @@
         "a": "esquina-abajo-der",
         "texto": "10 cm"
       },
+      "sfx": "marcador",
       "archivo": "instrumentos/regla.js",
-      "firma": "13018c24ca02846c"
+      "firma": "cfa03a0d01366640"
     },
     "aro": {
       "id": "aro",
@@ -364,8 +366,9 @@
         "tipo": "aro",
         "texto": "QUETZAL-1"
       },
+      "sfx": "foco",
       "archivo": "instrumentos/aro.js",
-      "firma": "010eb8d909921ce3"
+      "firma": "2734664ac0ec3f74"
     },
     "casillas": {
       "id": "casillas",
@@ -393,8 +396,9 @@
           }
         ]
       },
+      "sfx": "tic",
       "archivo": "instrumentos/casillas.js",
-      "firma": "5c3842638db6a045"
+      "firma": "a7b8858e9a2e5f0b"
     },
     "sello": {
       "id": "sello",
@@ -415,8 +419,9 @@
         "sub": "SALE A ÓRBITA",
         "lugar": "abajo-der"
       },
+      "sfx": "sello",
       "archivo": "instrumentos/sello.js",
-      "firma": "fae71ba80a557a12"
+      "firma": "07530e5bb2a9d39b"
     }
   }
 }

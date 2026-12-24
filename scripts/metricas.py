@@ -1102,7 +1102,7 @@ def formato_3d(reg):
     """El formato de un /video-3d, leído de su modo y de cómo está dicho su tema (es una etiqueta para comparar, no un
     campo del guion): pueblo de 100 · mapa de un dato · noticia · qué pasaría si · por qué · debajo de · antes y ahora ·
     el día que · recorrido (de un lugar a otro, o un mecanismo por dentro) · otro."""
-    modo = {"pueblo": "pueblo de 100", "relieve": "mapa de un dato", "express": "noticia", "hipotesis": "qué pasaría si"}.get(reg.get("modo"))
+    modo = {"pueblo": "pueblo de 100", "relieve": "mapa de un dato", "express": "noticia", "hipotesis": "qué pasaría si", "teatrino": "teatrino"}.get(reg.get("modo"))
     if modo:
         return modo
     t = plano(reg.get("tema"))

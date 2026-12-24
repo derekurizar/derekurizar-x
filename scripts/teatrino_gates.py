@@ -49,8 +49,16 @@ def leer(ruta, defecto=None):
         return defecto
 
 
+RE_MARCA = re.compile(r"\{([^:{}]+):[a-z]+\}")   # «{1:m}»: la marca de género de una cifra; en pantalla queda «1»
+
+
+def llano(texto):
+    """Una frase como se lee en pantalla: sin las marcas que solo le hablan a la voz."""
+    return RE_MARCA.sub(r"\1", str(texto or ""))
+
+
 def fichas(texto):
-    return [w for w in (M3.normal(x) for x in str(texto or "").split()) if w]
+    return [w for w in (M3.normal(x) for x in llano(texto).split()) if w]
 
 
 def dentro(corto, largo, desde=0):
@@ -65,7 +73,7 @@ def dentro(corto, largo, desde=0):
 def segundos(dice):
     """Lo que dura una frase en la voz, estimado: 15.5 caracteres por segundo; una cifra en dígitos pesa lo que sus
     palabras (≈ 4 letras por dígito: «2020» = «dos mil veinte»)."""
-    return max(0.6, len(re.sub(r"\d", "xxxx", str(dice or ""))) / CAR_S)
+    return max(0.6, len(re.sub(r"\d", "xxxx", llano(dice))) / CAR_S)
 
 
 def estimado(tomas):
@@ -412,7 +420,7 @@ def _revisar(T, trabajo, cat):
     # ── TT8: duración, ritmo y lo que la voz no dice ─────────────────────────────────────────────────────────────────
     real = leer(os.path.join(trabajo, "palabras.json"), {}) or {}
     total = float(real["total_s"]) if isinstance(real, dict) and real.get("real") and real.get("total_s") else estimado(tomas)
-    que = "dura %.1f s con la voz real" % total if isinstance(real, dict) and real.get("real") else "dura ≈ %.1f s (estimado)" % total
+    que = "dura %.1f s con la voz grabada" % total if isinstance(real, dict) and real.get("real") else "dura ≈ %.1f s (estimado)" % total
     if not DURO_S[0] <= total <= DURO_S[1]:
         F.append("TT8 el teatro %s: va de %d a %d s (objetivo %d–%d): %s" % (que, DURO_S[0], DURO_S[1], OBJETIVO_S[0], OBJETIVO_S[1],
                                                                           "quita una toma o acorta frases" if total > DURO_S[1] else "le falta una toma"))
