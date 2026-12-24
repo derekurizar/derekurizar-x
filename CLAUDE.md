@@ -26,7 +26,7 @@ Qué produce cada uno: la descripción de su comando.
 | `/sabias` | `flujo-sabias.md` | `datos/<fecha>-<slug>/video/` · `sabias.json` |
 | `/departamento` | `flujo-departamento.md` | `videos.json` (`serie`, `sujeto`) |
 | `/congreso` | `flujo-congreso.md` | `congreso/<fecha>-<slug>/` · `congreso.json` |
-| `/video-3d` · `/pueblo-100` · `/relieve` · `/reconstruccion` | `flujo-video3d.md` · `flujo-reconstruccion.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` (`modo`) |
+| `/video-3d`, `/pueblo-100`, `/relieve`, `/reconstruccion`, `/teatrino` | `flujo-video3d.md`, `flujo-reconstruccion.md`, `flujo-teatrino.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` (`modo`) |
 | `/noticia-express` · `/noticia-express-historia` | `flujo-express.md` · `flujo-express-historia.md` | `videos3d.json` (`modo`) · `express-historia/<fecha>-<slug>/` · `express_historia.json` |
 | `/youtube-long` | `flujo-youtube.md` | `series/<fecha>-<slug>/youtube/` · `youtube.json` |
 | `/inyectar-anuncio` | `flujo-anuncio.md` | `<entrega>/sin_anuncio/` · `anuncio.json` |

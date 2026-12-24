@@ -99,6 +99,17 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
   `/sabias` y `/explica`). Quedan para después el «¿Por qué…?» con un objeto símbolo y el alta en `/agenda`. El piloto
   en movimiento que lo probó: `sesiones/piloto-teatrino/`.
 
+## Notas que salieron de las guías al entrar `/teatrino` (2026-12-24)
+
+Cada núcleo de rol estaba en su techo de palabras: para citar el modo teatrino salió de cada uno una nota de historial.
+
+- `referencias/roles/video3d-director.md`, «Modos»: m585 — cada turno del director relee todo lo que cargó; antes cada
+  llamada leía los cinco modos y la guía del flujo entera. Por eso lee solo los archivos de su fila.
+- `referencias/roles/maqueta-constructor.md`, «Presupuesto»: m594 — el tope de vueltas de `check` decía 3 en un sitio y
+  4 en otro, y 20 de los 145 constructores medidos al 2026-12-01 necesitaron 4 o 5: el número es 5 en la guía y en
+  `.claude/agents/maqueta-constructor.md`.
+- `referencias/roles/video-critico.md`, «arreglo de voz probado»: m015 es la mejora que lo llevó a /video.
+
 ## Guías reescritas sin su historial
 
 - `referencias/roles/historia-guionista.md` (2026-12-23): pasó de un archivo de 6,733 palabras con 10 de sus 19

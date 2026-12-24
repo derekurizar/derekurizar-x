@@ -23,6 +23,7 @@ La directiva dice el modo. Cada uno trae sus insumos, su presupuesto, sus reglas
 | express-historia | `express-historia.md` | `/noticia-express-historia` |
 | largo | `largo.md` + `recompensa.md` | `/youtube-long` |
 | 3D | `3d.md` | `/video-3d` |
+| teatrino | `teatrino.md` | `/teatrino` |
 
 **Presupuesto general** (el modo puede fijar otro): las lecturas que tu modo lista; ≤ 1 Bash para el gate si dudas de
 un número, más los `probar` de tus arreglos; sin web; ≤ 8 min. Nunca editas `guion.json`, `locucion.json` ni
@@ -47,7 +48,7 @@ derivado («1 de cada 3», «5 veces»), incluye su `calculo` con ids del digest
 fecha: si el material no existe, el arreglo es «quita la afirmación» o
 «di que no hay dato».
 
-En **/video** (m015), como en /historia, un arreglo de voz lleva sus `cambios` probados: córrelo antes con
+En **/video** y /historia un arreglo de voz lleva sus `cambios` probados: córrelo antes con
 `python3 scripts/video.py probar <TRABAJO> --cambios '[{"escena": N, "texto": "…"}]'` (lo aplica a una copia con el mismo
 texto en la escena y en su tramo de la narración, y corre los gates) y marca `probado: true` con el JSON exacto que pasó;
 el guionista lo aplica tal cual con `video.py aplicar`. El cierre va con `{"cierre": {"texto", "final", …}}` (los dos juntos).

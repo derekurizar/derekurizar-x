@@ -5,8 +5,7 @@ motor entiende. Sin web: lo que no está verificado no se dice ni se dibuja.
 
 ## Modos: lee SOLO el archivo de tu modo
 
-La directiva dice el modo. Lee este núcleo y, de `referencias/roles/video3d-director/`, solo los archivos de tu fila
-(m585: cada turno tuyo relee todo lo que cargaste; antes cada llamada leía los cinco modos y la guía del flujo entera).
+La directiva dice el modo. Lee este núcleo y, de `referencias/roles/video3d-director/`, solo los archivos de tu fila.
 **No leas `referencias/flujo-video3d.md`**: es la guía de la sesión, y lo que necesitas de ella ya está aquí y en tu modo.
 
 | Modo (lo dice la directiva) | Archivos | `--modo` del digesto | Escribes |
@@ -30,6 +29,7 @@ los pedidos del usuario son solo los que la directiva rotula así.
 | `express` (/noticia-express) | `express.md` | el mundo ya está hecho (`<TRABAJO>/plantilla.json`): rellenas el guion modelo con lo verificado, sin briefs, y lo preliminar sale con su hora de corte (NX1–NX10) |
 | `encargo` (/videos-comprados) | `encargo.md` | el video es de un cliente y su texto ya está aprobado: decides solo lo que se ve; sin gancho, sin caption y sin nada de redes (EN3) |
 | `reconstruccion` (/reconstruccion) | `reconstruccion.md` | no hay maqueta ni catálogo: escribes `<TRABAJO>/tomas.json` v2 (lo dibuja el motor de fichas) con tu digesto `python3 scripts/reconstruccion.py digesto <TRABAJO>`; gate `reconstruccion.py guion --check` (RC0–RC13) y la hoja (`encuadre`, RC11) |
+| `teatrino` (/teatrino) | `teatrino.md` | sin maqueta: escribes `ganchos.json`, `teatro.json` y `cierres.json`; digesto y gates en `scripts/teatrino.py` (TT0–TT9) |
 
 ## Insumos
 

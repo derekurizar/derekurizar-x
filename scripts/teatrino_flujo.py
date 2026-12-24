@@ -323,11 +323,14 @@ def cmd_tiempos(a):
     faltan = [e["n"] for e in loc["escenas"] if not all(os.path.exists(os.path.join(trabajo, "audio", x % e["n"])) for x in ("voz_%d.mp3", "palabras_%d.json"))]
     if faltan:
         return falla("falta la voz de la(s) toma(s) %s: graba (referencias/fragmentos/voz-mcp.md) o `teatrino.py voz-falsa %s`" % (", ".join(map(str, faltan)), rel(trabajo)))
-    VD.V20_FALLAS.clear()
     try:
         tl, total, avisos = V3D.linea_de_tiempo(trabajo, loc, True)
     except ValueError as ex:
         return falla("V6 %s · rehaz la voz de esa toma (teatrino.py voz %s --sueltas N)" % (ex, rel(trabajo)))
+    if VD.V20_FALLAS:   # una sigla deletreada o la voz trabada: lo midió video.py al apretar cada toma
+        for x in VD.V20_FALLAS:
+            print("FALLA", x)
+        return 1
     palabras = [{"text": w["text"], "start": round(x["off"] + w["start"], 3), "end": round(x["off"] + w["end"], 3)} for x in tl for w in x["pantalla"]]
     real = os.path.exists(os.path.join(trabajo, "audio", "creditos.json"))
     escribir(os.path.join(trabajo, "palabras.json"), {"real": True, "voz_falsa": not real, "total_s": total, "palabras": palabras})

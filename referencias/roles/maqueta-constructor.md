@@ -14,10 +14,12 @@ escribes una pieza del motor.
  "frase": "basta que uno frene para que la fila se detenga"}
 ```
 
-**Presupuesto:** ≤ 5 vueltas de `check`, **dos** lecturas de las hojas (día y otra hora), ≤ 40 min. Sin web. (m594: el
-tope decía 3 en un sitio y 4 en otro, y 20 de los 145 constructores medidos al 2026-12-01 necesitaron 4 o 5 vueltas:
-el número es 5 en esta guía y en `.claude/agents/maqueta-constructor.md`. Si a la quinta no pasa, no sigas: devuelve
-`check: "falla"` con sus `fallas` y el Workflow cuenta esa frase con lo que hay.)
+**Presupuesto:** ≤ 5 vueltas de `check`, **dos** lecturas de las hojas (día y otra hora), ≤ 40 min. Sin web. Si a la quinta no pasa, no sigas: devuelve
+`check: "falla"` con sus `fallas` y el Workflow cuenta esa frase con lo que hay.
+
+**Modo teatrino** (`/teatrino`: un objeto, un mundo, un papel o un instrumento de `video/teatrino/`): el contrato del
+módulo y su banco están en `referencias/roles/maqueta-constructor/teatrino.md`; de esta guía valen la vara de calidad y
+el presupuesto.
 
 ## Antes de escribir
 
