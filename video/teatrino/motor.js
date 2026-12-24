@@ -50,7 +50,7 @@ function textura(lado, pinta) {
   t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return t;
 }
-const kit = { color, css, azar, textura, escapar, formato: TT.formato, W, H };
+const kit = { color, css, azar, textura, escapar, formato: TT.formato, W, H, zona: Z };
 
 function entorno() {                                        // oscuro, con tiras de luz: de ahí salen los brillos del objeto
   const s = new THREE.Scene();
@@ -83,9 +83,11 @@ const mezcla = (a, b, u) => ({
   az: lerp(a.az, b.az, u), el: lerp(a.el, b.el, u), dist: a.dist * Math.pow(b.dist / a.dist, u), giro: lerp(a.giro, b.giro, u),
   mira: a.mira.map((v, i) => lerp(v, b.mira[i], u)), encuadre: a.encuadre.map((v, i) => lerp(v, b.encuadre[i], u)),
 });
-let TOMAS = [];
+let TOMAS = [], ACCIONES = [];
 function preparaTomas() {
   let antes = null;
+  ACCIONES = TT.tomas.filter((o) => o.accion && o.accion.tipo !== "girar").map((o) => ({ t0: o.t0, mov: Math.max(0.001, o.mov), tipo: o.accion.tipo, datos: o.accion }));
+  for (const a of ACCIONES) if (!(OBJ.acciones && OBJ.acciones[a.tipo])) throw new Error("teatrino: el objeto «" + USADOS.objeto.id + "» no tiene la acción «" + a.tipo + "»");
   TOMAS = TT.tomas.map((o) => {
     const b = poseDe(o.a) || antes, a = poseDe(o.de) || antes || b;
     if (!b) throw new Error("teatrino: la primera toma necesita una pose en `a`");
@@ -98,6 +100,11 @@ function poseEn(t) {
   for (let i = 0; i < TOMAS.length; i++) if (TOMAS[i].t0 <= t) k = i;
   const o = TOMAS[k];
   return o.quieta ? o.b : mezcla(o.a, o.b, entraSale(clamp01((t - o.t0) / o.mov)));
+}
+// las acciones propias del objeto (desplegar, abrir…): desde su reposo, cada una ya empezada con su avance; sin estado
+function aplicaAcciones(t) {
+  if (OBJ.reposo) OBJ.reposo();
+  for (const a of ACCIONES) { if (t < a.t0) break; OBJ.acciones[a.tipo](entraSale(clamp01((t - a.t0) / a.mov)), a.datos); }
 }
 const giroEn = (t) => TOMAS.reduce((s, o) => s + (o.giro ? o.giro * entraSale(clamp01((t - o.t0) / o.mov)) : 0), 0);
 function ponCamara(p) {
@@ -137,6 +144,7 @@ function armaDosD() {
 
 function renderAt(tiempo) {
   const t = Math.min(DUR, Math.max(0, tiempo)), p = poseEn(t);
+  aplicaAcciones(t);
   OBJ.grupo.rotation.y = giroBase + giroEn(t) * DEG;
   OBJ.grupo.updateMatrixWorld(true);
   ponCamara(p);
@@ -179,8 +187,14 @@ window.__hf.buildReady["maqueta"] = (async () => {
   const clave = new THREE.DirectionalLight(color("--tt-luz"), 2.3); clave.position.set(-3, 4.2, 4);
   const contra = new THREE.DirectionalLight(color("--acento"), 2.1); contra.position.set(4.5, 1.6, -2.5);
   escena.add(clave, contra, new THREE.HemisphereLight(color("--ink"), color("--tt-fondo2"), 0.3));
-  OBJ = USADOS.objeto.arma(THREE, kit);
+  const ficha = TT.objeto || {};                          // las poses, las anclas, el radio y el reposo son datos de la ficha
+  OBJ = Object.assign({ poses: {}, anclas: {}, radio: 1 }, USADOS.objeto.arma(THREE, kit, ficha.opciones || {}));
+  for (const k of ["poses", "anclas", "radio"]) if (ficha[k]) OBJ[k] = ficha[k];
+  if (ficha.rotacion) OBJ.grupo.rotation.set(ficha.rotacion[0], ficha.rotacion[1], ficha.rotacion[2]);
   giroBase = OBJ.grupo.rotation.y;
+  // el banco de pruebas mide el objeto por diferencia: una vez sin él y otra como silueta plana y clara
+  if ((TT.oculta || []).includes("objeto")) OBJ.grupo.visible = false;
+  if ((TT.oculta || []).includes("silueta")) { const plano = new THREE.MeshBasicMaterial({ color: color("--ink") }); OBJ.grupo.traverse((o) => { if (o.isMesh) o.material = plano; }); }
   OBJ.grupo.updateMatrixWorld(true);
   escena.add(OBJ.grupo);
   preparaTomas();

@@ -14,10 +14,10 @@ export default {
     const g = document.createElementNS(NS, "g");
     g.setAttribute("class", "tt-regla");
     g.style.visibility = "hidden";
-    const rayas = Array.from({ length: 11 }, (_, i) => `<line class="raya" data-i="${i}" x1="0" y1="0" x2="0" y2="0"/>`).join("");
-    g.innerHTML = `<g filter="url(#tt-som-papel)"><rect class="papel" x="0" y="0" width="0" height="26" rx="3"/></g>${rayas}<text class="rotulo" x="0" y="0">${kit.escapar(datos.texto || "")}</text>`;
+    const rayas = Array.from({ length: 11 }, (_, i) => `<line class="tt-raya" data-i="${i}" x1="0" y1="0" x2="0" y2="0"/>`).join("");
+    g.innerHTML = `<g filter="url(#tt-som-papel)"><rect class="tt-hoja" x="0" y="0" width="0" height="26" rx="3"/></g>${rayas}<text class="tt-rotulo" x="0" y="0">${kit.escapar(datos.texto || "")}</text>`;
     svg.appendChild(g);
-    const papel = g.querySelector(".papel"), marcas = [...g.querySelectorAll(".raya")], rotulo = g.querySelector(".rotulo");
+    const papel = g.querySelector(".tt-hoja"), marcas = [...g.querySelectorAll(".tt-raya")], rotulo = g.querySelector(".tt-rotulo");
     return {
       upd(tau, m, visible) {
         const a = m.ancla(datos.de), b = m.ancla(datos.a), ok = visible && a && b;

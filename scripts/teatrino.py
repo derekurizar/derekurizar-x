@@ -30,6 +30,7 @@ MOTOR = os.path.join(RAIZ, "video", "teatrino")
 CATALOGO = os.path.join(RAIZ, "design", "teatrino", "catalogo.json")
 FORMATOS = ("9:16", "4:5")
 CAR_S, PAUSA_S, COLA_S = 15.5, 0.42, 3.0     # la voz falsa del fixture, y la cola del cierre («Sígueme en»)
+SEGUIR_DESDE_S, SEGUIR_S = 45.0, 3.0         # «Sígueme» a mitad: como en todo video, solo desde 45 s (V25)
 TONOS = (("t1", 0.18), ("t2", 0.32), ("t3", 0.5))   # telones: cuánto del color del tema sobre el fondo de la noche
 
 
@@ -119,7 +120,7 @@ def resolver(trabajo, formato):
         if not donde:
             raise Falla("toma %d: la voz no dice «%s» después de la toma anterior" % (n, o.get("dice", "")))
         cursor = donde[1] + 1
-        R.append(dict(o, n=n, t0=palabras[donde[0]]["start"], t1=palabras[donde[1]]["end"]))
+        R.append(dict(o, n=n, t0=palabras[donde[0]]["start"], t1=palabras[donde[1]]["end"], _i=donde))
     fin_voz = palabras[-1]["end"]
     dur = round(float(T.get("duracion_s") or fin_voz + COLA_S), 4)
     for o, sig in zip(R, R[1:] + [None]):
@@ -143,6 +144,16 @@ def resolver(trabajo, formato):
             return dur
         return o["fin"]
 
+    def cuando(o, q, defecto):
+        """El segundo en que entra `q` (un papel, un instrumento, un titular, una cifra): cuando la voz dice su `dice`
+        dentro de la frase de su toma o, si no lo trae, `defecto`."""
+        if not (isinstance(q, dict) and q.get("dice")):
+            return defecto
+        r = ubicar(q["dice"], palabras[:o["_i"][1] + 1], o["_i"][0])
+        if not r:
+            raise Falla("toma %d: «%s» no está en su frase («%s»)" % (o["n"], q["dice"], o.get("dice", "")))
+        return palabras[r[0]]["start"]
+
     mundos = []
     for o in R:
         if mundos and mundos[-1]["id"] == o["mundo"]:
@@ -155,19 +166,26 @@ def resolver(trabajo, formato):
         for q in o.get("papeles") or []:
             if q.get("tipo") not in cat["papeles"]:
                 raise Falla("toma %d: el papel %r no está en el catálogo" % (o["n"], q.get("tipo")))
-            papeles.append({"tipo": q["tipo"], "ancla": q.get("ancla", "centro"), "t": o["t0"], "hasta": hasta_de(o, q.get("dura", "toma")),
-                            "datos": {k: v for k, v in q.items() if k not in ("tipo", "ancla", "dura")}})
+            papeles.append({"tipo": q["tipo"], "ancla": q.get("ancla", "centro"), "t": cuando(o, q, o["t0"]), "hasta": hasta_de(o, q.get("dura", "toma")),
+                            "datos": {k: v for k, v in q.items() if k not in ("tipo", "ancla", "dura", "dice")}})
         for q in o.get("instrumentos") or []:
             if q.get("tipo") not in cat["instrumentos"]:
                 raise Falla("toma %d: el instrumento %r no está en el catálogo" % (o["n"], q.get("tipo")))
             cam = camara_de(o)
             llega = q.get("cuando", "llega" if (o.get("camara") or {}).get("a") else "frase") == "llega"   # si la toma mueve la cámara, entra cuando llega
-            instrumentos.append({"tipo": q["tipo"], "t": round(max(o["t0"], cam["t0"] + cam["mov"] - 0.45), 4) if llega else o["t0"],
-                                 "hasta": hasta_de(o, q.get("dura", "toma")), "datos": {k: v for k, v in q.items() if k not in ("tipo", "dura", "cuando")}})
+            t_q = cuando(o, q, round(max(o["t0"], cam["t0"] + cam["mov"] - 0.45), 4) if llega else o["t0"])
+            datos = {k: v for k, v in q.items() if k not in ("tipo", "dura", "cuando", "dice")}
+            if cat["instrumentos"][q["tipo"]].get("lista"):   # una lista: cada casilla entra cuando la voz dice su palabra
+                marcas = [cuando(o, it, None) for it in q.get("items") or []]
+                if any(m is None for m in marcas):
+                    raise Falla("toma %d: cada casilla de «%s» lleva su `dice` (la palabra de la voz que la marca)" % (o["n"], q["tipo"]))
+                t_q = min([t_q] + marcas)
+                datos["tiempos"] = [round(m - t_q, 4) for m in marcas]
+            instrumentos.append({"tipo": q["tipo"], "t": t_q, "hasta": hasta_de(o, q.get("dura", "toma")), "datos": datos})
         if o.get("titular"):
-            titulares.append(dict(o["titular"], t=o["t0"]))
+            titulares.append(dict({k: v for k, v in o["titular"].items() if k != "dice"}, t=cuando(o, o["titular"], o["t0"])))
         if o.get("cifra"):
-            cifras.append(dict(o["cifra"], t=o["t0"], hasta=round(min(dur, o["fin"] + 0.3), 4)))
+            cifras.append(dict({k: v for k, v in o["cifra"].items() if k not in ("dice", "respaldo")}, t=cuando(o, o["cifra"], o["t0"]), hasta=round(min(dur, o["fin"] + 0.3), 4)))
     cierre = next((o for o in R if o.get("cierre")), None)
     cortes = sorted({o["t0"] for o in R if o.get("titular") or o.get("cifra") or o.get("cierre")} | {dur})
     for x in titulares:                                       # un titular dura hasta el siguiente titular, cifra o cierre
@@ -175,6 +193,12 @@ def resolver(trabajo, formato):
     capa = {"titulares": titulares, "cifras": cifras, "palabras": palabras, "progreso": {"actos": [o["t0"] for o in R if o.get("acto")] or [0.0]},
             "seguir": None, "handle": tokens.get("handle", ""), "pie": "", "aviso": "", "aviso_ventanas": [], "pie_ventanas": []}
     capa["progreso"]["actos"][0] = 0.0
+    if dur >= SEGUIR_DESDE_S:
+        fin_t = cierre["t0"] if cierre else dur
+        libres = [dur * (0.4 + 0.01 * k) for k in range(26)]
+        libres = [t for t in libres if t + SEGUIR_S <= fin_t and not any(len(x["texto"]) > 14 and min(x["hasta"], t + SEGUIR_S) - max(x["t"], t) > 0 for x in titulares)]
+        if libres:
+            capa["seguir"] = {"t": round(min(libres, key=lambda t: abs(t - dur * 0.5)), 4), "dur": SEGUIR_S}
     if cierre:
         import video as VD   # las redes del cierre «Sígueme en», las mismas de todos los videos
         capa["cierre"] = {"t": cierre["t0"], "frase": cierre["dice"], "redes": [{"nombre": r["nombre"], "handle": r["handle"]} for r in VD.REDES]}
@@ -182,7 +206,14 @@ def resolver(trabajo, formato):
     g = {"version": 1, "estilo": "noche", "paleta": paleta, "fps": int(T.get("fps") or 30), "duracion_s": dur, "oficio": 2, "_capa_global": True,
          "mundo": {"set": "guatemala", "lugares": {}, "piezas": []}, "camara": [{"mira": [-90.4, 15.6], "dist_km": 760, "azimut": 0, "elevacion": 62, "t": 0.0}],
          "eventos": [], "marcas": [], "anotaciones": [], "capa": capa}
-    motor = {"version": 1, "formato": formato, "paleta": paleta, "bucle": bool(T.get("bucle")), "objeto": {"id": oid}, "mundos": mundos,
+    ficha = cat["objetos"][oid]
+    sin = [r for r in (T["objeto"].get("sin") or [])]
+    for r in sin:
+        if not any(x["id"] == r and x.get("opcional") for x in ficha.get("rasgos") or []):
+            raise Falla("teatro.json: «%s» no es un rasgo opcional de «%s» (objeto.sin)" % (r, oid))
+    motor = {"version": 1, "formato": formato, "paleta": paleta, "bucle": bool(T.get("bucle")), "mundos": mundos,
+             "objeto": {"id": oid, "poses": ficha["poses"], "anclas": ficha["anclas"], "radio": ficha["radio"], "rotacion": ficha.get("rotacion"), "opciones": {"sin": sin}},
+             **({"oculta": T["_oculta"]} if T.get("_oculta") else {}),
              "tomas": [dict(camara_de(o), n=o["n"], accion=o.get("accion")) for o in R],
              "papeles": papeles, "instrumentos": instrumentos}
     usados = {"objeto": cat["objetos"][oid], "mundos": {w["id"]: cat["mundos"][w["id"]] for w in mundos},
@@ -279,6 +310,51 @@ def cmd_proyecto(a):
     return 0
 
 
+def cuadros(trabajo, formato, tiempos, hoja=False):
+    """Cuadros sueltos de un TRABAJO en un formato → (código, mensaje, [rutas de los PNG en el orden de `tiempos`])."""
+    P = escribir_proyecto(trabajo, formato)
+    malos = [t for t in tiempos if not 0 <= t <= P["dur"]]
+    if malos:
+        return 2, "--t fuera del video (0–%.2f s): %s" % (P["dur"], malos), []
+    snap = os.path.join(P["proy"], "_cuadros")
+    shutil.rmtree(snap, ignore_errors=True)
+    p, seg = M3.correr(versiones.HF + ["snapshot", "--at", ",".join("%g" % t for t in tiempos), "--no-end", "--keep", "--browser-gpu", "--timeout", "120000", "-o", snap],
+                       P["proy"], os.path.join(P["proy"], "cuadro.log"))
+    pngs = sorted((x for x in os.listdir(snap) if x.endswith(".png")), key=lambda x: float(re.sub(r"[^0-9.]", "", x.rsplit("s.", 1)[0]) or 0)) if os.path.isdir(snap) else []
+    if p.returncode != 0 or len(pngs) != len(set(tiempos)):
+        causa = next((l.strip() for l in ((p.stdout or "") + "\n" + (p.stderr or "")).splitlines() if "Snapshot failed" in l or "TT_ERROR" in l), "")
+        return 1, "FALLA cuadro %s: HyperFrames devolvió %d y %d de %d cuadros (%s; ver %s)" % (
+            formato, p.returncode, len(pngs), len(set(tiempos)), causa or "sin causa en la salida", rel(os.path.join(P["proy"], "cuadro.log"))), []
+    salida = os.path.join(trabajo, "cuadros", formato.replace(":", "x"))
+    shutil.rmtree(salida, ignore_errors=True)
+    os.makedirs(salida)
+    de_t = dict(zip(sorted(set(tiempos)), pngs))
+    rutas = []
+    for t in tiempos:
+        rutas.append(os.path.join(salida, "t_%07.3f.png" % t))
+        shutil.copyfile(os.path.join(snap, de_t[t]), rutas[-1])
+    msg = "cuadros %s: %d en %.1f s → %s" % (formato, len(pngs), seg, rel(salida))
+    if hoja:
+        ruta = os.path.join(trabajo, "cuadros", "hoja_%s.png" % formato.replace(":", "x"))
+        r = hoja_de([os.path.join(salida, "t_%07.3f.png" % t) for t in sorted(set(tiempos))], ruta)
+        if r:
+            return 1, "FALLA hoja %s: %s" % (formato, r), rutas
+        msg += "\nhoja %s: %s" % (formato, rel(ruta))
+    return 0, msg, rutas
+
+
+def hoja_de(pngs, ruta, ancho=360):
+    """Una hoja de contacto con esos PNG, en orden. → "" o el error de ffmpeg."""
+    cols = min(6, len(pngs))
+    lista = ruta + ".txt"
+    with open(lista, "w", encoding="utf-8") as f:
+        f.write("".join("file '%s'\nduration 1\n" % x for x in pngs))
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lista, "-vf",
+                        "scale=%d:-1,tile=%dx%d:padding=6:color=white" % (ancho, cols, -(-len(pngs) // cols)), "-frames:v", "1", ruta], capture_output=True, text=True)
+    os.remove(lista)
+    return "" if r.returncode == 0 else r.stderr.strip()[-200:]
+
+
 def cmd_cuadro(a):
     try:
         tiempos = [float(x) for x in str(a.t).split(",") if x.strip() != ""]
@@ -286,35 +362,10 @@ def cmd_cuadro(a):
         print("--t: segundos separados por comas (0,2.5,6)")
         return 2
     for f in formatos_de(a):
-        P = escribir_proyecto(a.trabajo, f)
-        malos = [t for t in tiempos if not 0 <= t <= P["dur"]]
-        if malos:
-            print("--t fuera del video (0–%.2f s): %s" % (P["dur"], malos))
-            return 2
-        snap = os.path.join(P["proy"], "_cuadros")
-        shutil.rmtree(snap, ignore_errors=True)
-        p, seg = M3.correr(versiones.HF + ["snapshot", "--at", ",".join("%g" % t for t in tiempos), "--no-end", "--keep", "--browser-gpu", "--timeout", "120000", "-o", snap],
-                           P["proy"], os.path.join(P["proy"], "cuadro.log"))
-        pngs = sorted((x for x in os.listdir(snap) if x.endswith(".png")), key=lambda x: float(re.sub(r"[^0-9.]", "", x.rsplit("s.", 1)[0]) or 0)) if os.path.isdir(snap) else []
-        if p.returncode != 0 or len(pngs) != len(tiempos):
-            causa = next((l.strip() for l in ((p.stdout or "") + "\n" + (p.stderr or "")).splitlines() if "Snapshot failed" in l or "TT_ERROR" in l), "")
-            print("FALLA cuadro %s: HyperFrames devolvió %d y %d de %d cuadros (%s; ver %s)" % (f, p.returncode, len(pngs), len(tiempos), causa or "sin causa en la salida", rel(os.path.join(P["proy"], "cuadro.log"))))
-            return 1
-        salida = os.path.join(a.trabajo, "cuadros", f.replace(":", "x"))
-        shutil.rmtree(salida, ignore_errors=True)
-        os.makedirs(salida)
-        for t, x in zip(tiempos, pngs):
-            shutil.copyfile(os.path.join(snap, x), os.path.join(salida, "t_%07.3f.png" % t))
-        print("cuadros %s: %d en %.1f s → %s" % (f, len(pngs), seg, rel(salida)))
-        if a.hoja:
-            hoja = os.path.join(a.trabajo, "cuadros", "hoja_%s.png" % f.replace(":", "x"))
-            cols = min(6, len(pngs))
-            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-pattern_type", "glob", "-i", os.path.join(salida, "t_*.png"), "-vf",
-                                "scale=360:-1,tile=%dx%d:padding=6:color=white" % (cols, -(-len(pngs) // cols)), "-frames:v", "1", hoja], capture_output=True, text=True)
-            if r.returncode != 0:
-                print("FALLA hoja %s: %s" % (f, r.stderr.strip()[-200:]))
-                return 1
-            print("hoja %s: %s" % (f, rel(hoja)))
+        rc, msg, _ = cuadros(a.trabajo, f, tiempos, a.hoja)
+        print(msg)
+        if rc:
+            return rc
     return 0
 
 

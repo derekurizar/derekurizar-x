@@ -1,0 +1,10 @@
+{
+  "id": "casillas",
+  "clase": "instrumento",
+  "que": "Una fila de casillas de papel, una por cada cosa de una lista: cada casilla cae y se marca cuando la voz dice su palabra.",
+  "sirve": ["lista", "conteo"],
+  "datos": { "items": "[{texto, dice}]: de 2 a 5; `texto` ≤ 22 caracteres; `dice` = la palabra de la voz que la marca" },
+  "lista": true,
+  "quieto_s": 1.0,
+  "ejemplo": { "tipo": "casillas", "items": [{ "texto": "Estudiantes", "dice": "estudiantes" }, { "texto": "Profesores", "dice": "profesores" }] }
+}

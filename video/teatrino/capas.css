@@ -8,26 +8,36 @@
 /* el velo de arriba: solo mientras el objeto pasa por detrás de un titular (lo enciende el motor) */
 #tt-velo { width: 100%; height: 46%; opacity: 0; background: linear-gradient(color-mix(in srgb, var(--tt-fondo2) 84%, transparent) 0, color-mix(in srgb, var(--tt-fondo2) 64%, transparent) 60%, transparent); }
 
+/* Toda clase de un módulo del teatrino empieza con «tt-» (lo exige el lint del banco de pruebas): la capa de /video-3d
+   tiene las suyas (.marco, .rotulo…) y un nombre repetido las mezcla. */
 /* telones: papel recortado en tonos del tema, con canto claro */
 .tt-telon { stroke: var(--acento); stroke-width: 3; }
-.tt-telon.lejos { fill: var(--tt-t1); stroke-opacity: .32; }
-.tt-telon.cerca { fill: var(--tt-t2); stroke-opacity: .4; }
-.tt-telon.frente { fill: var(--tt-t3); stroke-opacity: .45; }
+.tt-telon.tt-lejos { fill: var(--tt-t1); stroke-opacity: .32; }
+.tt-telon.tt-cerca { fill: var(--tt-t2); stroke-opacity: .4; }
+.tt-telon.tt-frente { fill: var(--tt-t3); stroke-opacity: .45; }
 .tt-luces circle { fill: var(--ink); }
 
 /* papeles */
-.tt-etiqueta .hilo { stroke: var(--ink); stroke-width: 3; stroke-opacity: .85; stroke-linecap: round; }
-.tt-etiqueta .papel, .tt-regla .papel { fill: var(--ink); }
-.tt-etiqueta .ojal { fill: var(--tt-fondo); }
-.tt-etiqueta .aro { fill: none; stroke: var(--tt-t3); stroke-width: 3; }
+.tt-hoja { fill: var(--ink); }
+.tt-etiqueta .tt-hilo { stroke: var(--ink); stroke-width: 3; stroke-opacity: .85; stroke-linecap: round; }
+.tt-etiqueta .tt-ojal { fill: var(--tt-fondo); }
+.tt-etiqueta .tt-ojal-aro { fill: none; stroke: var(--tt-t3); stroke-width: 3; }
 .tt-etiqueta text { text-anchor: middle; }
-.tt-etiqueta .mono { font: 600 22px 'JetBrains Mono', monospace; letter-spacing: 2px; fill: var(--tt-t3); }
-.tt-etiqueta .nombre { font: 900 62px Archivo, sans-serif; font-stretch: 62.5%; fill: var(--tinta); }
+.tt-etiqueta .tt-mono { font: 600 22px 'JetBrains Mono', monospace; letter-spacing: 2px; fill: var(--tt-t3); }
+.tt-etiqueta .tt-nombre { font: 900 62px Archivo, sans-serif; font-stretch: 62.5%; fill: var(--tinta); }
 
 /* instrumentos */
-.tt-regla .raya { stroke: var(--tinta); stroke-width: 2; }
-.tt-regla .rotulo { font: 900 44px Archivo, sans-serif; font-stretch: 62.5%; fill: var(--ink); }
+.tt-regla .tt-raya { stroke: var(--tinta); stroke-width: 2; }
+.tt-regla .tt-rotulo { font: 900 44px Archivo, sans-serif; font-stretch: 62.5%; fill: var(--ink); }
 .tt-aro circle { fill: none; stroke: var(--ink); stroke-width: 3; }
 .tt-aro line { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
 .tt-aro text { font: 600 22px 'JetBrains Mono', monospace; letter-spacing: 2px; fill: var(--ink); text-anchor: end; }
-.tt-aro.der text { text-anchor: start; }
+.tt-aro.tt-der text { text-anchor: start; }
+.tt-casillas .tt-cuadro { fill: none; stroke: var(--tinta); stroke-width: 4; }
+.tt-casillas .tt-marca { fill: none; stroke: var(--tt-t3); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.tt-casillas .tt-rotulo { font: 900 32px Archivo, sans-serif; font-stretch: 62.5%; fill: var(--tinta); text-anchor: middle; }
+.tt-sello .tt-marco { fill: color-mix(in srgb, var(--tt-fondo2) 55%, transparent); stroke: var(--acento); stroke-width: 7; }
+.tt-sello .tt-filete { fill: none; stroke: var(--acento); stroke-width: 2.5; }
+.tt-sello text { text-anchor: middle; fill: var(--acento); }
+.tt-sello .tt-grande { font: 900 96px Archivo, sans-serif; font-stretch: 62.5%; letter-spacing: 3px; }
+.tt-sello .tt-chico { font: 600 22px 'JetBrains Mono', monospace; letter-spacing: 2px; }

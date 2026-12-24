@@ -3,7 +3,7 @@
 // Contrato: telones(W, H, kit) → [{ id, fondo, sombra, svg }], del más lejano al más cercano.
 //   · fondo   0 = infinitamente lejos (no se mueve) … 1 = a la distancia del objeto (se mueve como él);
 //   · sombra  el recorte proyecta sombra sobre el de atrás;
-//   · svg     marcado SVG en píxeles del cuadro; los colores, por las clases .tt-telon (capas.css).
+//   · svg     marcado SVG en píxeles del cuadro; los colores, por las clases .tt-telon (capas.css); toda clase empieza con «tt-».
 // `referencia` nombra la pose del objeto en la que los telones están en su sitio.
 export default {
   id: "orbita",
@@ -16,8 +16,8 @@ export default {
     const borde = H * (H > 1500 ? 0.63 : 0.7);              // dónde asoma la Tierra: más abajo en el 4:5
     return [
       { id: "estrellas", fondo: 0.04, sombra: false, svg: `<g class="tt-luces">${estrellas.join("")}</g>` },
-      { id: "tierra-lejos", fondo: 0.1, sombra: true, svg: `<circle class="tt-telon lejos" cx="${W * 0.426}" cy="${borde + 1520}" r="1520"/>` },
-      { id: "tierra-cerca", fondo: 0.2, sombra: true, svg: `<circle class="tt-telon cerca" cx="${W * 0.63}" cy="${borde + 132 + 1640}" r="1640"/>` },
+      { id: "tierra-lejos", fondo: 0.1, sombra: true, svg: `<circle class="tt-telon tt-lejos" cx="${W * 0.426}" cy="${borde + 1520}" r="1520"/>` },
+      { id: "tierra-cerca", fondo: 0.2, sombra: true, svg: `<circle class="tt-telon tt-cerca" cx="${W * 0.63}" cy="${borde + 132 + 1640}" r="1640"/>` },
     ];
   },
 };

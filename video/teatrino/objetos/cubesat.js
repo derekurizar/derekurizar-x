@@ -1,15 +1,16 @@
 // Objeto del teatrino: «cubesat», un satélite cúbico (lado = 1 unidad; en la ficha del objeto, 10 cm).
-// Contrato de un objeto: arma(T, kit) → { grupo, poses, anclas, radio }.
-//   · grupo   el Object3D ya armado, centrado en el origen (el motor lo gira con las `accion` de las tomas);
-//   · poses   de dónde lo mira la cámara, por nombre: { az, el, dist, giro, mira: [x, y, z] local, encuadre: [ex, ey] }
-//             (az desde +Z hacia +X y el, en grados; dist al centro; encuadre = dónde cae el centro del objeto en
-//             pantalla, en fracciones del ancho y el alto, medido desde el centro de la zona);
-//   · anclas  puntos locales con nombre, para colgar papeles y apoyar instrumentos;
-//   · radio   el de la esfera que lo envuelve (el motor decide con él cuándo hace falta el aro de foco).
-// Colores solo por variables (kit.color / kit.css): las pone scripts/teatrino.py desde design/teatrino/catalogo.json.
+// Contrato de un objeto: arma(T, kit, opciones) → { grupo, reposo?, acciones? }.
+//   · grupo     el Object3D ya armado, centrado en el origen y SIN girar (la rotación de reposo la pone el motor con
+//               `rotacion` de la ficha, y el giro de las tomas con la acción «girar»);
+//   · opciones  { sin: [ids de rasgos opcionales que este video no dibuja] };
+//   · reposo()  deja los canales del objeto como en su ficha (el motor la llama antes de aplicar las acciones);
+//   · acciones  { nombre(u, datos) }: u va de 0 a 1 dentro de la frase de su toma. Todo es función de u: sin estado.
+// Las poses, las anclas y el radio son DATOS de la ficha (objetos/cubesat.json): los leen el motor y los gates.
+// Colores solo por variables (kit.color / kit.css): las pone scripts/teatrino.py desde la ficha del catálogo.
 export default {
   id: "cubesat",
-  arma(T, kit) {
+  arma(T, kit, opciones) {
+    const sin = (opciones && opciones.sin) || [];
     const grupo = new T.Group();
     const alu = new T.MeshStandardMaterial({ color: kit.color("--obj-aluminio"), metalness: 0.35, roughness: 0.46 });
 
@@ -70,25 +71,22 @@ export default {
     techo.rotation.x = -Math.PI / 2; techo.position.y = hondo;
     const piso = new T.Mesh(new T.PlaneGeometry(lado, lado), alu);
     piso.rotation.x = Math.PI / 2; piso.position.y = -hondo;
-    const cinta = new T.BoxGeometry(0.018, 0.38, 0.05); cinta.translate(0, 0.19, 0);
-    const antena = new T.Mesh(cinta, new T.MeshStandardMaterial({ color: kit.color("--ink"), roughness: 0.55, metalness: 0.35 }));
-    antena.position.set(c, 0.5, -c); antena.rotation.set(-0.3, 0, -0.7);
-    grupo.add(techo, piso, antena);
-    grupo.rotation.z = -0.12;                                // reposa un poco ladeado
+    grupo.add(techo, piso);
+    let antena = null;
+    const plegada = [-1.5, 0, 0], abierta = [-0.3, 0, -0.7];   // la antena de cinta: echada sobre el techo o desplegada
+    if (!sin.includes("antena")) {
+      const cinta = new T.BoxGeometry(0.018, 0.38, 0.05); cinta.translate(0, 0.19, 0);
+      antena = new T.Mesh(cinta, new T.MeshStandardMaterial({ color: kit.color("--ink"), roughness: 0.55, metalness: 0.35 }));
+      antena.position.set(c, 0.5, -c);
+      grupo.add(antena);
+    }
+    const ponAntena = (k) => { if (antena) antena.rotation.set(plegada[0] + (abierta[0] - plegada[0]) * k, 0, plegada[2] + (abierta[2] - plegada[2]) * k); };
+    ponAntena(1);
 
     return {
-      grupo, radio: 0.87,
-      poses: {
-        "panel":  { az: 4, el: 2, dist: 1.62, giro: -14, mira: [0.265, 0.06, 0.5], encuadre: [0, -0.04] },   // a sangre: dentro del panel
-        "heroe":  { az: 40, el: 26, dist: 10.6, giro: 0, encuadre: [0.07, 0.02] },
-        "perfil": { az: 12, el: 8, dist: 8.2, giro: 0, encuadre: [0.05, 0.14] },                               // casi de frente: se lee el lado
-        "arriba": { az: 62, el: 48, dist: 9.2, giro: 0, encuadre: [0, 0.02] },
-        "lejos":  { az: 52, el: 20, dist: 44, giro: 0, encuadre: [0.1, -0.03] },                               // diminuto: pide aro
-      },
-      anclas: {
-        "esquina-abajo-izq": [-0.5, -0.5, 0.5], "esquina-abajo-der": [0.5, -0.5, 0.5],
-        "esquina-arriba-izq": [-0.5, 0.5, 0.5], "centro": [0, 0, 0],
-      },
+      grupo,
+      reposo() { ponAntena(1); },
+      acciones: { antena(u, d) { const de = d.de == null ? 0 : d.de, a = d.a == null ? 1 : d.a; ponAntena(de + (a - de) * u); } },
     };
   },
 };

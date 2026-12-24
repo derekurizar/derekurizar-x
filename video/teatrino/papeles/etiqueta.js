@@ -17,16 +17,16 @@ export default {
     const g = document.createElementNS(NS, "g");
     g.setAttribute("class", "tt-etiqueta");
     g.style.visibility = "hidden";
-    g.innerHTML = `<line class="hilo" x1="0" y1="0" x2="0" y2="0"/>
-<g class="tarjeta" data-layout-allow-overlap>
-<g filter="url(#tt-som-papel)"><path class="papel" d="M-132 8 L-100 -24 H100 L132 8 V168 H-132 Z"/></g>
-<circle class="ojal" cx="0" cy="4" r="10"/><circle class="aro" cx="0" cy="4" r="15"/>
-${kicker ? `<text class="mono" x="0" y="54">${esc(kicker)}</text>` : ""}
-${nombre ? `<text class="nombre" x="0" y="${kicker ? 115 : 100}">${esc(nombre)}</text>` : ""}
-${pie ? `<text class="mono" x="0" y="149">${esc(pie)}</text>` : ""}
+    g.innerHTML = `<line class="tt-hilo" x1="0" y1="0" x2="0" y2="0"/>
+<g class="tt-tarjeta" data-layout-allow-overlap>
+<g filter="url(#tt-som-papel)"><path class="tt-hoja" d="M-132 8 L-100 -24 H100 L132 8 V168 H-132 Z"/></g>
+<circle class="tt-ojal" cx="0" cy="4" r="10"/><circle class="tt-ojal-aro" cx="0" cy="4" r="15"/>
+${kicker ? `<text class="tt-mono" x="0" y="54">${esc(kicker)}</text>` : ""}
+${nombre ? `<text class="tt-nombre" x="0" y="${kicker ? 115 : 100}">${esc(nombre)}</text>` : ""}
+${pie ? `<text class="tt-mono" x="0" y="149">${esc(pie)}</text>` : ""}
 </g>`;
     svg.appendChild(g);
-    const hilo = g.querySelector(".hilo"), tarjeta = g.querySelector(".tarjeta"), largoHilo = datos.hilo || 130;
+    const hilo = g.querySelector(".tt-hilo"), tarjeta = g.querySelector(".tt-tarjeta"), largoHilo = datos.hilo || 130;
     return {
       upd(tau, ancla, zoom, visible) {
         g.style.visibility = visible && ancla ? "visible" : "hidden";

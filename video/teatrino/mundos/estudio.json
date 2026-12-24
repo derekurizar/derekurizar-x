@@ -1,0 +1,8 @@
+{
+  "id": "estudio",
+  "clase": "mundo",
+  "que": "Ningún lugar: una mesa de papel con su horizonte y una sombra bajo el objeto. Para mostrar el objeto solo, sin afirmar dónde está.",
+  "afirma": null,
+  "referencia": "heroe",
+  "telones": ["pared", "mesa", "canto"]
+}

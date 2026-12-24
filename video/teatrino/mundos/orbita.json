@@ -1,0 +1,8 @@
+{
+  "id": "orbita",
+  "clase": "mundo",
+  "que": "El espacio: estrellas y el borde de la Tierra en dos recortes de papel.",
+  "afirma": "el objeto está o estuvo en órbita alrededor de la Tierra",
+  "referencia": "heroe",
+  "telones": ["estrellas", "tierra-lejos", "tierra-cerca"]
+}

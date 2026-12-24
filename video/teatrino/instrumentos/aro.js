@@ -11,7 +11,7 @@ export default {
   id: "aro",
   arma(svg, datos, kit) {
     const g = document.createElementNS(NS, "g"), izq = (datos.lado || "izq") === "izq";
-    g.setAttribute("class", "tt-aro" + (izq ? "" : " der"));
+    g.setAttribute("class", izq ? "tt-aro" : "tt-aro tt-der");
     g.style.visibility = "hidden";
     g.innerHTML = `<circle cx="0" cy="0" r="0"/><line x1="0" y1="0" x2="0" y2="0"/><text x="0" y="0">${kit.escapar(datos.texto || "")}</text>`;
     svg.appendChild(g);
