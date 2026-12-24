@@ -109,6 +109,12 @@ def teatrinos_hechos(slug):
     return [v for v in regs if v.get("motor") == "teatrino" and v.get("slug") != slug]
 
 
+def previos_de(trabajo):
+    """Los teatrinos ya entregados contra los que rota este TRABAJO; una maqueta de prueba (fixture) no rota."""
+    st = estado(trabajo)
+    return [] if st.get("fixture") else teatrinos_hechos(st.get("slug"))
+
+
 def cmd_digesto(a):
     trabajo = os.path.abspath(a.trabajo)
     st, cat = estado(trabajo), leer(TT.CATALOGO, {})
@@ -200,7 +206,7 @@ def revisar_ganchos(G, trabajo):
     for patron, que in ((RE_SABIAS, "«¿Sabías que…» (el formato)"), (RE_EN_GUATEMALA, "«En Guatemala, …»"), (RE_PREGUNTA, "una pregunta abierta («¿Por qué…?», «¿Cómo…?») de respuesta verificada")):
         if not any(patron.search(str(g.get("dice") or "")) for g in gs):
             F.append("TG2 ninguna opción abre con %s" % que)
-    usados = {apertura((v.get("gancho") or {}).get("texto")) for v in teatrinos_hechos(st.get("slug"))[-3:]}
+    usados = {apertura((v.get("gancho") or {}).get("texto")) for v in previos_de(trabajo)[-3:]}
     return F + (["AVISO TG2 la apertura «%s…» ya abrió uno de los últimos teatrinos (se avisa; el usuario decide)" % x for x in sorted(set(abre) & usados - {""})])
 
 
@@ -209,7 +215,7 @@ def revisar_cierres(C, trabajo):
     cs = (C or {}).get("cierres")
     if not isinstance(cs, list) or len(cs) != 5 or len({c.get("id") for c in cs if isinstance(c, dict)}) != 5:
         return ["TG4 cierres.json trae 5 candidatos ({id, dice, que_dice}) con ids distintos: el usuario elige entre cinco"]
-    previos = {" ".join(TG.fichas((v.get("cierre") or {}).get("texto"))) for v in teatrinos_hechos(estado(trabajo).get("slug"))[-6:]}
+    previos = {" ".join(TG.fichas((v.get("cierre") or {}).get("texto"))) for v in previos_de(trabajo)[-6:]}
     for c in cs:
         dice = str(c.get("dice") or "").strip()
         if not dice or len(dice) > TG.CIERRE_MAX:
