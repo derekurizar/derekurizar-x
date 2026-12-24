@@ -203,7 +203,7 @@
       "medidas": {
         "9:16": {
           "panel": {
-            "cubre": 0.9457,
+            "cubre": 0.9456,
             "caja": [
               0,
               66,
@@ -254,6 +254,267 @@
               878,
               724,
               999
+            ]
+          }
+        }
+      }
+    },
+    "quetzal1": {
+      "id": "quetzal1",
+      "clase": "objeto",
+      "que": "El satélite Quetzal-1 de la Universidad del Valle de Guatemala: un cubo con cuatro rieles de aluminio, un panel solar fijo en cada cara, la cámara en la cara de abajo y cuatro antenas en cruz que salen de la de arriba.",
+      "unidad": "1 unidad del modelo = el lado del cubo (unos 10 cm). Maqueta: los colores, la forma de las celdas y el largo de las antenas siguen la foto del propio equipo, no un texto verificado",
+      "materiales": {
+        "aluminio": "#B7BABC",
+        "placa": "#101216",
+        "celda": "#1A1F33",
+        "celda-luz": "#5A6796",
+        "linea": "#C9CED6",
+        "antena": "#C7A14B",
+        "lente": "#7A5270",
+        "nucleo": "#0A080F"
+      },
+      "radio": 1.72,
+      "rotacion": [
+        0,
+        0,
+        -0.1
+      ],
+      "rasgos": [
+        {
+          "id": "cubo",
+          "que": "un cubo: unos 10 cm por lado"
+        },
+        {
+          "id": "rieles",
+          "que": "cuatro rieles de aluminio en las aristas verticales, algo más largos que el cuerpo"
+        },
+        {
+          "id": "paneles",
+          "que": "un panel solar fijo en cada cara, con dos celdas en cinco de ellas"
+        },
+        {
+          "id": "cara-camara",
+          "que": "la cara de abajo lleva una sola celda y el lente de la cámara"
+        },
+        {
+          "id": "antenas",
+          "que": "cuatro antenas que salen de la cara de arriba, una por lado, inclinadas en cruz"
+        }
+      ],
+      "poses": {
+        "panel": {
+          "az": 5,
+          "el": 2,
+          "dist": 1.5,
+          "giro": -10,
+          "mira": [
+            0.06,
+            0.02,
+            0.5
+          ],
+          "encuadre": [
+            0,
+            -0.03
+          ],
+          "que": "a sangre: dentro de un panel solar, donde se juntan sus dos celdas"
+        },
+        "heroe": {
+          "az": 38,
+          "el": 24,
+          "dist": 14.5,
+          "giro": 0,
+          "mira": [
+            0,
+            0.15,
+            0
+          ],
+          "encuadre": [
+            0.04,
+            0.0
+          ],
+          "que": "tres cuartos desde arriba, entero con sus antenas"
+        },
+        "perfil": {
+          "az": 10,
+          "el": 6,
+          "dist": 11.5,
+          "giro": 0,
+          "mira": [
+            0,
+            0.15,
+            0
+          ],
+          "encuadre": [
+            0.03,
+            0.12
+          ],
+          "que": "casi de frente y arriba del cuadro: se lee un lado (para medirlo) y queda libre la franja de la cifra"
+        },
+        "abajo": {
+          "az": 28,
+          "el": -40,
+          "dist": 12.5,
+          "giro": 0,
+          "mira": [
+            0,
+            0.1,
+            0
+          ],
+          "encuadre": [
+            0.03,
+            0.05
+          ],
+          "que": "desde abajo: se ve la cara de la cámara, con su lente y su única celda"
+        },
+        "medio": {
+          "az": 52,
+          "el": 34,
+          "dist": 20,
+          "giro": 0,
+          "mira": [
+            0,
+            0.15,
+            0
+          ],
+          "encuadre": [
+            0,
+            0.02
+          ],
+          "que": "entero y más chico: deja libres la franja del titular y la de abajo (listas)"
+        },
+        "lejos": {
+          "az": 50,
+          "el": 20,
+          "dist": 82,
+          "giro": 0,
+          "mira": [
+            0,
+            0,
+            0
+          ],
+          "encuadre": [
+            0.1,
+            -0.03
+          ],
+          "que": "diminuto frente a su mundo: pide aro"
+        }
+      },
+      "a_sangre": [
+        "panel"
+      ],
+      "diminuto": [
+        "lejos"
+      ],
+      "anclas": {
+        "esquina-abajo-izq": [
+          -0.5,
+          -0.5,
+          0.5
+        ],
+        "esquina-abajo-der": [
+          0.5,
+          -0.5,
+          0.5
+        ],
+        "esquina-arriba-izq": [
+          -0.5,
+          0.5,
+          0.5
+        ],
+        "camara": [
+          0,
+          -0.52,
+          0.2
+        ],
+        "centro": [
+          0,
+          0,
+          0
+        ]
+      },
+      "acciones": {
+        "girar": {
+          "que": "gira sobre su eje vertical mientras dura la frase",
+          "parametros": {
+            "grados": "cuánto gira; el signo es el sentido"
+          },
+          "ejemplo": {
+            "tipo": "girar",
+            "grados": 90
+          }
+        },
+        "antenas": {
+          "que": "las cuatro antenas se despliegan (de 0 a 1) desde plegadas contra sus caras hasta quedar en cruz",
+          "parametros": {
+            "de": "0 plegadas … 1 desplegadas",
+            "a": "0 … 1"
+          },
+          "canal": "antenas",
+          "reposo": 1,
+          "ejemplo": {
+            "tipo": "antenas",
+            "de": 0,
+            "a": 1
+          }
+        }
+      },
+      "archivo": "objetos/quetzal1.js",
+      "firma": "554126fb13408f3d",
+      "medidas": {
+        "9:16": {
+          "panel": {
+            "cubre": 0.9456,
+            "caja": [
+              0,
+              66,
+              1079,
+              1913
+            ]
+          },
+          "heroe": {
+            "cubre": 0.0536,
+            "caja": [
+              320,
+              523,
+              863,
+              1123
+            ]
+          },
+          "perfil": {
+            "cubre": 0.0658,
+            "caja": [
+              252,
+              275,
+              995,
+              914
+            ]
+          },
+          "abajo": {
+            "cubre": 0.0714,
+            "caja": [
+              336,
+              353,
+              865,
+              1044
+            ]
+          },
+          "medio": {
+            "cubre": 0.0285,
+            "caja": [
+              322,
+              556,
+              771,
+              1020
+            ]
+          },
+          "lejos": {
+            "cubre": 0.0017,
+            "caja": [
+              598,
+              868,
+              703,
+              973
             ]
           }
         }

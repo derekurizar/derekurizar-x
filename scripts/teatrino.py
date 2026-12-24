@@ -202,7 +202,8 @@ def resolver(trabajo, formato):
     for x in titulares:                                       # un titular dura hasta el siguiente titular, cifra o cierre
         x["hasta"] = next(c for c in cortes if c > x["t"])
     capa = {"titulares": titulares, "cifras": cifras, "palabras": palabras, "progreso": {"actos": [o["t0"] for o in R if o.get("acto")] or [0.0]},
-            "seguir": None, "handle": tokens.get("handle", ""), "pie": "", "aviso": "", "aviso_ventanas": [], "pie_ventanas": []}
+            "seguir": None, "handle": tokens.get("handle", ""), "pie": "", "aviso": str(T.get("aviso") or ""),
+            "aviso_ventanas": None if T.get("aviso") else [], "pie_ventanas": []}   # el aviso («Maqueta · no a escala») va todo el video
     capa["progreso"]["actos"][0] = 0.0
     if dur >= SEGUIR_DESDE_S:
         fin_t = cierre["t0"] if cierre else dur

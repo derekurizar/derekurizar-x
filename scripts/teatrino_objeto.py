@@ -271,6 +271,13 @@ def check(spec, sin_render=False, salida=None, objeto=None):
     real, TT.CATALOGO = TT.CATALOGO, cat_p
     try:
         teatro, rot = teatro_de_prueba(clase, mid, fi, cat, objeto)
+        # las poses se miden con el objeto en su reposo: las tomas de acción van aparte (antes de su primera acción el
+        # objeto ya está como ella empieza, y eso cambiaría cada silueta)
+        acciones = {k: i for k, i in rot.items() if k.startswith("accion:")}
+        teatro_acc = teatro if acciones else None
+        if acciones:
+            teatro = dict(teatro, tomas=[o for i, o in enumerate(teatro["tomas"]) if i not in acciones.values()])
+            rot = {k: i for k, i in rot.items() if k not in acciones}
 
         def tanda(nombre, formato, tiempos, extra=None):
             d = os.path.join(dest, nombre)
@@ -338,8 +345,23 @@ def check(spec, sin_render=False, salida=None, objeto=None):
             if dl is None or dl < PSNR_MIN:
                 R["fallas"].append("limpieza: terminada su toma queda algo suyo en pantalla (PSNR %s dB contra el mismo cuadro sin él): todo lo que dibuja cuelga de su "
                                    "grupo y se oculta con él (un hijo con `visibility: visible` no se va con su padre: usa `inherit`)" % ("—" if dl is None else "%.1f" % dl))
+        X = []
+        if teatro_acc:   # cada acción, a medio camino; y la pureza otra vez, ahí donde el objeto se mueve
+            for nombre in ("x", "px"):
+                os.makedirs(os.path.join(dest, nombre), exist_ok=True)
+                with open(os.path.join(dest, nombre, "teatro.json"), "w", encoding="utf-8") as f:
+                    json.dump(teatro_acc, f, ensure_ascii=False, indent=1)
+            _, motor_x, _, _ = TT.resolver(os.path.join(dest, "x"), "9:16")
+            tx = [round(motor_x["tomas"][i]["t0"] + (motor_x["tomas"][i]["t1"] - motor_x["tomas"][i]["t0"]) * 0.55, 2) for i in acciones.values()]
+            rc_x, msg_x, X = TT.cuadros(os.path.join(dest, "x"), "9:16", tx)
+            rc_p, msg_p, PX = TT.cuadros(os.path.join(dest, "px"), "9:16", [tx[-1]])
+            dx = psnr(X[-1], PX[0]) if not rc_x and not rc_p else None
+            R["pureza_accion"] = {"t": tx[-1], "psnr_db": "inf" if dx == float("inf") else dx}
+            if dx is None or dx < PSNR_MIN:
+                R["fallas"].append("pureza de la acción «%s»: a medio camino, directo y tras recorrer no es el mismo cuadro (PSNR %s dB): la acción solo depende de u"
+                                   % (list(acciones)[-1].split(":")[1], "—" if dx is None else "%.1f" % dx))
         hojas = []
-        for nombre, pngs in (("hoja_9x16.png", A), ("hoja_4x5.png", D)):
+        for nombre, pngs in (("hoja_9x16.png", A + X), ("hoja_4x5.png", D)):
             if not TT.hoja_de(pngs, os.path.join(dest, nombre)):
                 hojas.append(rel(os.path.join(dest, nombre)))
         if clase == "objetos":
@@ -396,6 +418,8 @@ def imprimir(R):
         print("FALLA " + x)
     if R.get("pureza"):
         print("pureza t=%s · PSNR %s dB" % (R["pureza"]["t"], R["pureza"]["psnr_db"]))
+    if R.get("pureza_accion"):
+        print("pureza de la acción t=%s · PSNR %s dB" % (R["pureza_accion"]["t"], R["pureza_accion"]["psnr_db"]))
     if R.get("quietud"):
         print("quietud · PSNR %s dB" % R["quietud"]["psnr_db"])
     if R.get("limpieza"):

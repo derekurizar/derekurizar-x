@@ -123,6 +123,7 @@ negativo("TT8", "una frase de más de 9 segundos", tomas(lambda t: t[5].update(d
 negativo("TT9", "el bucle no vuelve a su pose", tomas(lambda t: t[-1]["camara"].update(a="heroe")))
 negativo("TT9", "el bucle termina girado", tomas(lambda t: t[-1].update(accion={"tipo": "girar", "grados": -45})))
 negativo("TT9", "una acción que no vuelve a su reposo", tomas(lambda t: t[5].update(accion={"tipo": "antena", "de": 1, "a": 0})))
+negativo("TT9", "abre plegado, se despliega y no vuelve: el último cuadro no es el primero", tomas(lambda t: t[5].update(accion={"tipo": "antena", "de": 0, "a": 1})))
 
 # sin bucle, lo de TT9 no se exige; y un rasgo opcional sin respaldo se resuelve quitándolo
 T = copy.deepcopy(T0)

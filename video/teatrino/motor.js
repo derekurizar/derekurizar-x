@@ -88,6 +88,8 @@ function preparaTomas() {
   let antes = null;
   ACCIONES = TT.tomas.filter((o) => o.accion && o.accion.tipo !== "girar").map((o) => ({ t0: o.t0, mov: Math.max(0.001, o.mov), tipo: o.accion.tipo, datos: o.accion }));
   for (const a of ACCIONES) if (!(OBJ.acciones && OBJ.acciones[a.tipo])) throw new Error("teatrino: el objeto «" + USADOS.objeto.id + "» no tiene la acción «" + a.tipo + "»");
+  const vistas = new Set();
+  for (const a of ACCIONES) { a.primera = !vistas.has(a.tipo); vistas.add(a.tipo); }
   TOMAS = TT.tomas.map((o) => {
     const b = poseDe(o.a) || antes, a = poseDe(o.de) || antes || b;
     if (!b) throw new Error("teatrino: la primera toma necesita una pose en `a`");
@@ -101,10 +103,14 @@ function poseEn(t) {
   const o = TOMAS[k];
   return o.quieta ? o.b : mezcla(o.a, o.b, entraSale(clamp01((t - o.t0) / o.mov)));
 }
-// las acciones propias del objeto (desplegar, abrir…): desde su reposo, cada una ya empezada con su avance; sin estado
+// las acciones propias del objeto (desplegar, abrir…): desde su reposo, cada una ya empezada con su avance; sin estado.
+// Antes de la PRIMERA acción de cada clase, el objeto ya está como ella empieza (plegado desde el cuadro 0, no de un salto).
 function aplicaAcciones(t) {
   if (OBJ.reposo) OBJ.reposo();
-  for (const a of ACCIONES) { if (t < a.t0) break; OBJ.acciones[a.tipo](entraSale(clamp01((t - a.t0) / a.mov)), a.datos); }
+  for (const a of ACCIONES) {
+    if (t >= a.t0) OBJ.acciones[a.tipo](entraSale(clamp01((t - a.t0) / a.mov)), a.datos);
+    else if (a.primera) OBJ.acciones[a.tipo](0, a.datos);
+  }
 }
 const giroEn = (t) => TOMAS.reduce((s, o) => s + (o.giro ? o.giro * entraSale(clamp01((t - o.t0) / o.mov)) : 0), 0);
 function ponCamara(p) {

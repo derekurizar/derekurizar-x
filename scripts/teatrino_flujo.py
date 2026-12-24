@@ -153,6 +153,7 @@ def cmd_digesto(a):
           "- Las reglas: `python3 scripts/teatrino.py reglas --para director`. La geometría de una pose: `python3 scripts/teatrino_geo.py <objeto> --pose <pose>`.",
           "- `teatro.json` (las frases `dice`, seguidas, son la narración entera; cifras en dígitos):", "```json",
           json.dumps({"version": 1, "motor": "teatrino", "paleta": st.get("paleta") or "<paleta>", "bucle": True, "idea": "<qué se ve y por qué este objeto>",
+                      "aviso": "<opcional: «Maqueta · no a escala» si un color o una proporción del objeto no consta>",
                       "objeto": {"id": "<catálogo>", "sin": []},
                       "tomas": [{"dice": "<el gancho elegido>", "mundo": "<catálogo>", "acto": True, "respaldo": ["<id>"], "camara": {"de": "<pose a sangre>", "a": "<pose>", "espera": 0.6},
                                  "titular": {"texto": "<se lee en silencio>"}},

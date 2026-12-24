@@ -55,7 +55,8 @@ reglas, en **`teatrino.py reglas`** (TT0–TT9: es la única tabla; aquí no se 
   ella; con `dice` entran en esa palabra de la frase y con `dura` (`mundo`, `siempre` o N tomas) se quedan.
 - Las cifras de `dice` van en dígitos: la voz las pasa a palabras. Un dígito suelto en un nombre lleva su género
   (`Quetzal-{1:m}`).
-- `bucle: true`: el último cuadro es el primero (TT9).
+- `bucle: true`: el último cuadro es el primero (TT9). `aviso` («Maqueta · no a escala», ≤ 28 caracteres) va junto al
+  handle cuando un color o una proporción del objeto no consta en ninguna fuente.
 
 ## La biblioteca
 

@@ -31,11 +31,11 @@ OBJETIVO_S, DURO_S = (30.0, 45.0), (25.0, 60.0)   # TT8
 TOMA_MAX_S, TOMAS_MIN = 9.0, 5       # TT8
 CIERRE_MAX = 160                     # TT8 (F9)
 TEXTO_MAX = {"titular": 60, "cifra.valor": 8, "cifra.rotulo": 28, "etiqueta.nombre": 12, "etiqueta.linea": 18,
-             "aro.texto": 14, "sello.texto": 10, "sello.sub": 22, "casilla": 22, "regla.texto": 8}
+             "aro.texto": 14, "sello.texto": 10, "sello.sub": 22, "casilla": 22, "regla.texto": 8, "aviso": 28}
 RE_ANUNCIA = re.compile(r"\b(al final|vas a ver|qu[ée]date|no te vayas|en este video|te voy a contar|hasta el final|s[ií]gueme)\b", re.I)
 RE_GUATEMALA = re.compile(r"\bguatemal\w*|\bchap[ií]n\w*", re.I)
 CLAVES = {"": {"_comentario", "version", "motor", "fixture", "paleta", "bucle", "objeto", "tomas", "caption", "gancho", "cierre", "tema",
-               "idea", "palabra_clave", "fps", "duracion_s", "_oculta"},
+               "idea", "palabra_clave", "fps", "duracion_s", "aviso", "_oculta"},
           "toma": {"dice", "mundo", "acto", "camara", "accion", "papeles", "instrumentos", "titular", "cifra", "cierre", "respaldo", "nota"},
           "camara": {"de", "a", "espera", "mov"}, "objeto": {"id", "sin"},
           "titular": {"texto", "kicker", "dice"}, "cifra": {"valor", "rotulo", "fuente", "respaldo", "dice"}}
@@ -121,12 +121,22 @@ def respaldos(trabajo):
     return ids, cifras
 
 
+def canales_iniciales(T, ficha):
+    """Cómo está cada canal del objeto en el cuadro 0: como empieza su primera acción (`de`) o, sin acciones, en su reposo."""
+    canales = {a["canal"]: a.get("reposo", 0) for a in (ficha.get("acciones") or {}).values() if a.get("canal")}
+    vistos = set()
+    for o in T.get("tomas") or []:
+        ac = o.get("accion") if isinstance(o.get("accion"), dict) else {}
+        canal = ((ficha.get("acciones") or {}).get(ac.get("tipo")) or {}).get("canal")
+        if canal and canal not in vistos:
+            vistos.add(canal)
+            canales[canal] = ac.get("de", 0)
+    return canales
+
+
 def recorrido(T, ficha):
     """El estado en que TERMINA cada toma: [{pose, giro, mundo, canales}] (None si la toma no se puede seguir)."""
-    pose, giro, mundo, canales, out = None, 0.0, None, {}, []
-    for k, a in (ficha.get("acciones") or {}).items():
-        if a.get("canal"):
-            canales[a["canal"]] = a.get("reposo", 0)
+    pose, giro, mundo, canales, out = None, 0.0, None, canales_iniciales(T, ficha), []
     for o in T.get("tomas") or []:
         c = o.get("camara") or {}
         if isinstance(c.get("a"), str):
@@ -360,6 +370,8 @@ def _revisar(T, trabajo, cat):
         for que, texto, k in largos:
             if texto and len(str(texto)) > TEXTO_MAX[k]:
                 F.append("TT7 toma %d: %s «%s» tiene %d caracteres (máximo %d): no cabe en la zona segura" % (n, que, texto, len(str(texto)), TEXTO_MAX[k]))
+    if len(str(T.get("aviso") or "")) > TEXTO_MAX["aviso"]:
+        F.append("TT7 el `aviso` «%s» tiene %d caracteres (máximo %d): es una nota corta junto al handle («Maqueta · no a escala»)" % (T["aviso"], len(T["aviso"]), TEXTO_MAX["aviso"]))
     estados = recorrido(T, ficha)
     con_aro, puestos = set(), []
 
@@ -396,14 +408,22 @@ def _revisar(T, trabajo, cat):
                              % (i + 1, E0["pose"], 2 * E["radio"], DIMINUTO_PX))
                 hay_titular = titular_en(i)
                 c, r = E["centro"], 0.8 * E["radio"]
+                # dónde está de verdad el objeto: la silueta que midió el banco en esa pose (catálogo → medidas), llevada
+                # a este formato; sin medida, un círculo de 0.8 × su radio
+                med, E9 = ((ficha.get("medidas") or {}).get("9:16") or {}).get(E0["pose"]), GEO.escena(ficha, E0["pose"], 0, M3.zona_de("9:16"))
+                if med and med.get("caja") and E9["centro"]:
+                    k9 = zona["H"] / float(M3.zona_de("9:16")["H"])
+                    caja_o = [c[0] + (med["caja"][0] - E9["centro"][0]) * k9, c[1] + (med["caja"][1] - E9["centro"][1]) * k9,
+                              c[0] + (med["caja"][2] - E9["centro"][0]) * k9, c[1] + (med["caja"][3] - E9["centro"][1]) * k9]
+                else:
+                    caja_o = [c[0] - r, c[1] - r, c[0] + r, c[1] + r]
                 if not cierre and E0["pose"] not in (ficha.get("a_sangre") or []):
-                    if any(k == "instrumentos" and (cat[k][q["tipo"]].get("lista")) for j, _, k, q in puestos if j == i) and c[1] + r > zona["fin_marcas"] - ALTO_LISTA:
+                    if any(k == "instrumentos" and (cat[k][q["tipo"]].get("lista")) for j, _, k, q in puestos if j == i) and caja_o[3] > zona["fin_marcas"] - ALTO_LISTA:
                         F.append("TT7 toma %d (%s): en «%s» el objeto baja hasta la fila de casillas: usa una pose que deje libre la franja de abajo (más lejos o más arriba)" % (i + 1, formato, E0["pose"]))
                     if o.get("cifra"):
                         x1 = zona["izq"] + 20 + 0.5 * zona["cifra_px"] * len(str(o["cifra"].get("valor") or ""))
                         y0 = zona["cifra_fin"] - zona["cifra_px"] - zona["rotulo_px"] - 50
-                        dx, dy = max(zona["izq"] - c[0], 0, c[0] - x1), max(y0 - c[1], 0, c[1] - zona["cifra_fin"])
-                        if dx * dx + dy * dy < r * r:
+                        if caja_o[0] < x1 and caja_o[2] > zona["izq"] and caja_o[1] < zona["cifra_fin"] and caja_o[3] > y0:
                             F.append("TT7 toma %d (%s): en «%s» el objeto queda debajo de la cifra «%s»: la toma de una cifra usa una pose con el objeto arriba o a la derecha"
                                      % (i + 1, formato, E0["pose"], o["cifra"].get("valor")))
                 for j, clase, k, q in puestos:
@@ -441,13 +461,14 @@ def _revisar(T, trabajo, cat):
         F.append("TT8 el cierre tiene %d caracteres (máximo %d): dice la consecuencia en una frase" % (len(tomas[-1]["dice"]), CIERRE_MAX))
     # ── TT9: el bucle ────────────────────────────────────────────────────────────────────────────────────────────────
     if T.get("bucle"):
-        fin, reposo = estados[-1], {a["canal"]: a.get("reposo", 0) for a in acciones.values() if a.get("canal")}
+        fin, reposo = estados[-1], canales_iniciales(T, ficha)
         if fin["pose"] != abre:
             F.append("TT9 con `bucle`, el último cuadro es el primero: la última toma termina en «%s» y el video abre en «%s»; llévala a `camara.a`: \"%s\" o quita `bucle`" % (fin["pose"], abre, abre))
         if round(fin["giro"]) % 360:
             F.append("TT9 con `bucle`, el objeto termina girado %d° respecto al cuadro 0: compensa con una acción girar de %d° o quita `bucle`" % (fin["giro"], -fin["giro"]))
         if fin["canales"] != reposo:
-            F.append("TT9 con `bucle`, el objeto termina como empezó: %s" % ", ".join("«%s» queda en %s y arranca en %s" % (k, v, reposo.get(k)) for k, v in fin["canales"].items() if v != reposo.get(k)))
+            F.append("TT9 con `bucle`, el objeto termina como empezó: %s; si el objeto no vuelve a ese estado de verdad, quita `bucle`"
+                     % ", ".join("«%s» queda en %s y el cuadro 0 arranca en %s" % (k, v, reposo.get(k)) for k, v in fin["canales"].items() if v != reposo.get(k)))
         if fin["mundo"] != tomas[0]["_mundo"]:
             F.append("TT9 con `bucle`, el video termina en el mundo «%s» y abre en «%s»" % (fin["mundo"], tomas[0]["_mundo"]))
     return F, A
