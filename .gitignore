@@ -96,3 +96,7 @@ videos-comprados/emisor.json
 videos-comprados/propuesta-de-servicios/
 videos-comprados/proyectos/*
 !videos-comprados/proyectos/.gitkeep
+!sesiones/_fixture_teatrino/
+sesiones/_fixture_teatrino/hf/
+sesiones/_fixture_teatrino/cuadros/
+sesiones/_fixture_teatrino/salida/

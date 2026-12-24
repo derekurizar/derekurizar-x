@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""teatrino.py — el modo «teatrino» de la familia /video-3d: telones 2D de papel y UN objeto 3D.
+
+El guion visual es TRABAJO/teatro.json (versión 1): la paleta, el objeto del catálogo y las tomas. Cada toma nace en una
+frase de la voz (`dice`) y trae lo que pasa con ella: a qué pose va la cámara, si el objeto gira, qué papel o qué
+instrumento entra, y el titular o la cifra de la capa. Este script resuelve los tiempos contra las palabras de la voz y
+arma el proyecto de HyperFrames:
+
+  · el mundo lo dibuja video/teatrino/motor.js (telones en SVG, el objeto en three.js, papeles e instrumentos en SVG);
+  · la capa 2D (titulares, cifras, subtítulos, progreso, cierre con «Sígueme en») es la MISMA de /video-3d: la escribe
+    maqueta3d.escribir_proyecto en modo placa y aquí solo se cambia la placa por el lienzo del teatrino.
+
+Uso:
+  teatrino.py proyecto TRABAJO [--formato 9:16|4:5]        TRABAJO/hf/<9x16|4x5>/ (el proyecto de HyperFrames)
+  teatrino.py cuadro TRABAJO --t 0,2.5,6 [--formato F] [--hoja]   cuadros sueltos en TRABAJO/cuadros/<formato>/
+  teatrino.py render TRABAJO [--formato F|todos]           TRABAJO/salida/teatrino_<formato>.mp4 (un solo proceso)
+
+Salidas: 0 bien · 1 falla · 2 uso incorrecto.
+"""
+import argparse, json, os, re, shutil, subprocess, sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(AQUI)
+sys.path.insert(0, AQUI)
+import versiones            # noqa: E402
+import maqueta3d as M3      # noqa: E402  (la capa 2D, la zona segura y el corredor de HyperFrames)
+import maqueta_cache as CA  # noqa: E402  (la calidad de render de la familia 3D)
+
+MOTOR = os.path.join(RAIZ, "video", "teatrino")
+CATALOGO = os.path.join(RAIZ, "design", "teatrino", "catalogo.json")
+FORMATOS = ("9:16", "4:5")
+CAR_S, PAUSA_S, COLA_S = 15.5, 0.42, 3.0     # la voz falsa del fixture, y la cola del cierre («Sígueme en»)
+TONOS = (("t1", 0.18), ("t2", 0.32), ("t3", 0.5))   # telones: cuánto del color del tema sobre el fondo de la noche
+
+
+class Falla(Exception):
+    pass
+
+
+def rel(p):
+    return os.path.relpath(p, RAIZ)
+
+
+def leer(ruta, defecto=None):
+    if not os.path.isfile(ruta):
+        if defecto is not None:
+            return defecto
+        raise Falla("no existe %s" % rel(ruta))
+    with open(ruta, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def mezcla(a, b, p):
+    """El color `a` puesto al p (0–1) sobre `b`, en sRGB: «#rrggbb»."""
+    ca, cb = [int(a[i:i + 2], 16) for i in (1, 3, 5)], [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#%02X%02X%02X" % tuple(round(y + (x - y) * p) for x, y in zip(ca, cb))
+
+
+def voz_falsa(tomas):
+    """Las palabras de una voz que no existe (fixture): cada frase a 15.5 caracteres por segundo, con su pausa."""
+    palabras, t = [], 0.0
+    for o in tomas:
+        ws = str(o["dice"]).split()
+        dur = max(0.6, len(str(o["dice"])) / CAR_S)
+        largo = sum(len(w) for w in ws) or 1
+        for w in ws:
+            d = dur * len(w) / largo
+            palabras.append({"text": w, "start": round(t, 3), "end": round(t + d, 3)})
+            t += d
+        t += PAUSA_S
+    return palabras
+
+
+def ubicar(dice, palabras, desde):
+    """Dónde dice la voz la frase `dice`, buscando desde la palabra `desde`: (i0, i1) o None."""
+    quiero = [M3.normal(w) for w in str(dice).split()]
+    quiero = [w for w in quiero if w]
+    if not quiero:
+        return None
+    oido = [M3.normal(p["text"]) for p in palabras]
+    for i in range(desde, len(oido) - len(quiero) + 1):
+        j, k = i, 0
+        while j < len(oido) and k < len(quiero):
+            if not oido[j]:
+                j += 1
+                continue
+            if oido[j] != quiero[k]:
+                break
+            j += 1
+            k += 1
+        if k == len(quiero):
+            return i, j - 1
+    return None
+
+
+def resolver(trabajo, formato):
+    """teatro.json + las palabras de la voz → (la maqueta de la capa para maqueta3d, los datos del motor, el catálogo usado)."""
+    T = leer(os.path.join(trabajo, "teatro.json"))
+    cat, tokens = leer(CATALOGO), leer(os.path.join(RAIZ, "design", "tokens.json"))
+    if T.get("version") != 1 or T.get("motor") != "teatrino":
+        raise Falla("teatro.json: se espera version 1 y motor «teatrino»")
+    paleta = T.get("paleta")
+    if paleta not in tokens["noche"]["paletas"]:
+        raise Falla("teatro.json: paleta %r no está en design/tokens.json" % paleta)
+    oid = (T.get("objeto") or {}).get("id")
+    if oid not in cat["objetos"]:
+        raise Falla("teatro.json: el objeto %r no está en %s" % (oid, rel(CATALOGO)))
+    tomas = T.get("tomas") or []
+    if not tomas:
+        raise Falla("teatro.json: sin tomas")
+    palabras = leer(os.path.join(trabajo, "palabras.json"), []) or (voz_falsa(tomas) if T.get("fixture") else [])
+    if not palabras:
+        raise Falla("faltan las palabras de la voz (%s)" % rel(os.path.join(trabajo, "palabras.json")))
+
+    # cada toma, en su frase
+    cursor, R = 0, []
+    for n, o in enumerate(tomas, 1):
+        donde = ubicar(o.get("dice", ""), palabras, cursor)
+        if not donde:
+            raise Falla("toma %d: la voz no dice «%s» después de la toma anterior" % (n, o.get("dice", "")))
+        cursor = donde[1] + 1
+        R.append(dict(o, n=n, t0=palabras[donde[0]]["start"], t1=palabras[donde[1]]["end"]))
+    fin_voz = palabras[-1]["end"]
+    dur = round(float(T.get("duracion_s") or fin_voz + COLA_S), 4)
+    for o, sig in zip(R, R[1:] + [None]):
+        o["fin"] = sig["t0"] if sig else dur                  # hasta que empieza la siguiente toma
+        o["mundo"] = o.get("mundo") or (R[R.index(o) - 1]["mundo"] if R.index(o) else next(iter(cat["mundos"])))
+        if o["mundo"] not in cat["mundos"]:
+            raise Falla("toma %d: el mundo %r no está en el catálogo" % (o["n"], o["mundo"]))
+
+    def hasta_de(o, dura):
+        """Cuándo se va lo que entró en la toma `o`: «toma» (con la siguiente), «mundo» (al cambiar de mundo o al cierre),
+        «siempre», o N = dura N tomas."""
+        i = R.index(o)
+        if dura == "siempre":
+            return dur
+        if isinstance(dura, int):
+            return R[min(len(R) - 1, i + dura - 1)]["fin"]
+        if dura == "mundo":
+            for x in R[i + 1:]:
+                if x["mundo"] != o["mundo"] or x.get("cierre"):
+                    return x["t0"]
+            return dur
+        return o["fin"]
+
+    mundos = []
+    for o in R:
+        if mundos and mundos[-1]["id"] == o["mundo"]:
+            mundos[-1]["hasta"] = o["fin"]
+        else:
+            mundos.append({"id": o["mundo"], "desde": 0.0 if not mundos else o["t0"], "hasta": o["fin"]})
+    mundos[-1]["hasta"] = dur + 1
+    papeles, instrumentos, titulares, cifras = [], [], [], []
+    for o in R:
+        for q in o.get("papeles") or []:
+            if q.get("tipo") not in cat["papeles"]:
+                raise Falla("toma %d: el papel %r no está en el catálogo" % (o["n"], q.get("tipo")))
+            papeles.append({"tipo": q["tipo"], "ancla": q.get("ancla", "centro"), "t": o["t0"], "hasta": hasta_de(o, q.get("dura", "toma")),
+                            "datos": {k: v for k, v in q.items() if k not in ("tipo", "ancla", "dura")}})
+        for q in o.get("instrumentos") or []:
+            if q.get("tipo") not in cat["instrumentos"]:
+                raise Falla("toma %d: el instrumento %r no está en el catálogo" % (o["n"], q.get("tipo")))
+            cam = camara_de(o)
+            llega = q.get("cuando", "llega" if (o.get("camara") or {}).get("a") else "frase") == "llega"   # si la toma mueve la cámara, entra cuando llega
+            instrumentos.append({"tipo": q["tipo"], "t": round(max(o["t0"], cam["t0"] + cam["mov"] - 0.45), 4) if llega else o["t0"],
+                                 "hasta": hasta_de(o, q.get("dura", "toma")), "datos": {k: v for k, v in q.items() if k not in ("tipo", "dura", "cuando")}})
+        if o.get("titular"):
+            titulares.append(dict(o["titular"], t=o["t0"]))
+        if o.get("cifra"):
+            cifras.append(dict(o["cifra"], t=o["t0"], hasta=round(min(dur, o["fin"] + 0.3), 4)))
+    cierre = next((o for o in R if o.get("cierre")), None)
+    cortes = sorted({o["t0"] for o in R if o.get("titular") or o.get("cifra") or o.get("cierre")} | {dur})
+    for x in titulares:                                       # un titular dura hasta el siguiente titular, cifra o cierre
+        x["hasta"] = next(c for c in cortes if c > x["t"])
+    capa = {"titulares": titulares, "cifras": cifras, "palabras": palabras, "progreso": {"actos": [o["t0"] for o in R if o.get("acto")] or [0.0]},
+            "seguir": None, "handle": tokens.get("handle", ""), "pie": "", "aviso": "", "aviso_ventanas": [], "pie_ventanas": []}
+    capa["progreso"]["actos"][0] = 0.0
+    if cierre:
+        import video as VD   # las redes del cierre «Sígueme en», las mismas de todos los videos
+        capa["cierre"] = {"t": cierre["t0"], "frase": cierre["dice"], "redes": [{"nombre": r["nombre"], "handle": r["handle"]} for r in VD.REDES]}
+    # la maqueta de la capa: un mundo cualquiera, quieto y sin piezas (en modo placa no se dibuja); solo importa la capa
+    g = {"version": 1, "estilo": "noche", "paleta": paleta, "fps": int(T.get("fps") or 30), "duracion_s": dur, "oficio": 2, "_capa_global": True,
+         "mundo": {"set": "guatemala", "lugares": {}, "piezas": []}, "camara": [{"mira": [-90.4, 15.6], "dist_km": 760, "azimut": 0, "elevacion": 62, "t": 0.0}],
+         "eventos": [], "marcas": [], "anotaciones": [], "capa": capa}
+    motor = {"version": 1, "formato": formato, "paleta": paleta, "bucle": bool(T.get("bucle")), "objeto": {"id": oid}, "mundos": mundos,
+             "tomas": [dict(camara_de(o), n=o["n"], accion=o.get("accion")) for o in R],
+             "papeles": papeles, "instrumentos": instrumentos}
+    usados = {"objeto": cat["objetos"][oid], "mundos": {w["id"]: cat["mundos"][w["id"]] for w in mundos},
+              "papeles": {p["tipo"]: cat["papeles"][p["tipo"]] for p in papeles}, "instrumentos": {p["tipo"]: cat["instrumentos"][p["tipo"]] for p in instrumentos}}
+    pal, clasica = tokens["noche"]["paletas"][paleta], tokens["paletas"][paleta]
+    colores = {"tt-fondo": pal["fondo"], "tt-fondo2": pal["fondo_acto2"], "tt-luz": cat["luz"]["clave"]}
+    colores.update({"tt-" + k: mezcla(clasica["bg"], pal["fondo"], p) for k, p in TONOS})
+    colores.update({"obj-" + k: v for k, v in cat["objetos"][oid]["materiales"].items()})
+    return g, motor, usados, colores
+
+
+def camara_de(o):
+    """El movimiento de cámara de una toma, dentro de su frase: arranca tras `espera` y dura `mov` (o lo que quede)."""
+    c = o.get("camara") or {}
+    t0 = min(o["t1"], o["t0"] + max(0.0, float(c.get("espera") or 0.0)))
+    return {"t0": round(t0, 4), "t1": o["t1"], "mov": round(max(0.001, min(o["t1"] - t0, float(c.get("mov") or 1e9))), 4), "de": c.get("de"), "a": c.get("a")}
+
+
+CAPAS_HTML = """<div id="tt" class="clip" data-start="0" data-duration="@D@" data-track-index="0">
+        <div id="tt-fondo"></div>
+        <svg id="tt-telones" width="@W@" height="@H@" viewBox="0 0 @W@ @H@" aria-hidden="true"><defs><filter id="tt-som" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="12" stdDeviation="14" style="flood-color: var(--sombra); flood-opacity: .75" /></filter></defs></svg>
+        <div id="tt-halo"></div>
+        <canvas id="gl" width="@W@" height="@H@"></canvas>
+        <div id="tt-velo"></div>
+        <svg id="tt-papel" width="@W@" height="@H@" viewBox="0 0 @W@ @H@" aria-hidden="true"><defs><filter id="tt-som-papel" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="12" style="flood-color: var(--sombra); flood-opacity: .7" /></filter></defs></svg>
+      </div>"""
+RE_PLACA = re.compile(r'<video id="placa"[^>]*></video>')
+GUION_PLACA = '<script src="assets/placa.js"></script>'
+
+
+def escribir_proyecto(trabajo, formato):
+    """TRABAJO/hf/<formato>/: la capa de /video-3d tal como la escribe maqueta3d en modo placa, con el lienzo del
+    teatrino en el sitio de la placa y su motor en el sitio de placa.js."""
+    g, motor, usados, colores = resolver(trabajo, formato)
+    proy = os.path.join(trabajo, "hf", formato.replace(":", "x"))
+    os.makedirs(proy, exist_ok=True)
+    R = M3.escribir_proyecto(g, formato, proy, placa_externa=True)
+    Z, A = R["zona"], os.path.join(proy, "assets")
+    indice = os.path.join(proy, "index.html")
+    with open(indice, encoding="utf-8") as f:
+        doc = f.read()
+    if len(RE_PLACA.findall(doc)) != 1 or doc.count(GUION_PLACA) != 1 or doc.count("</style>") != 1:
+        raise Falla("maqueta3d cambió la forma de su proyecto en modo placa: teatrino.py ya no sabe dónde poner su lienzo")
+    capas = CAPAS_HTML.replace("@W@", str(Z["W"])).replace("@H@", str(Z["H"])).replace("@D@", str(R["dur"]))
+    with open(os.path.join(MOTOR, "capas.css"), encoding="utf-8") as f:
+        estilos = ":root { " + " ".join("--%s: %s;" % kv for kv in colores.items()) + " }\n" + f.read()
+    doc = RE_PLACA.sub(lambda _: capas, doc)
+    doc = doc.replace(GUION_PLACA, '<script src="assets/teatro.js"></script>\n    <script type="module" src="assets/teatrino/motor.js"></script>')
+    doc = doc.replace("</style>", estilos + "    </style>")
+    with open(indice, "w", encoding="utf-8") as f:
+        f.write(doc)
+    # lo de la placa no se usa; entran three.js, el motor y SOLO los módulos que usa este teatro
+    shutil.rmtree(os.path.join(A, "placa"), ignore_errors=True)
+    if os.path.isfile(os.path.join(A, "placa.js")):
+        os.remove(os.path.join(A, "placa.js"))
+    dest = os.path.join(A, "teatrino")
+    shutil.rmtree(dest, ignore_errors=True)
+    os.makedirs(os.path.join(dest, "three"))
+    for f in ("three.module.js", "three.core.js", "LICENSE"):
+        shutil.copyfile(os.path.join(versiones.THREE_DIR, f), os.path.join(dest, "three", f))
+    shutil.copyfile(os.path.join(MOTOR, "motor.js"), os.path.join(dest, "motor.js"))
+    lineas, cuerpo = [], {"objeto": None, "mundos": [], "papeles": [], "instrumentos": []}
+
+    def modulo(ficha, nombre):
+        os.makedirs(os.path.join(dest, os.path.dirname(ficha["archivo"])), exist_ok=True)
+        shutil.copyfile(os.path.join(MOTOR, ficha["archivo"]), os.path.join(dest, ficha["archivo"]))
+        lineas.append('import %s from "./%s";' % (nombre, ficha["archivo"]))
+        return nombre
+    cuerpo["objeto"] = modulo(usados["objeto"], "objeto")
+    for clase in ("mundos", "papeles", "instrumentos"):
+        for i, (k, ficha) in enumerate(sorted(usados[clase].items())):
+            cuerpo[clase].append('"%s": %s' % (k, modulo(ficha, "%s%d" % (clase[0], i))))
+    with open(os.path.join(dest, "usados.js"), "w", encoding="utf-8") as f:
+        f.write("// Lo que usa este teatro (lo escribe scripts/teatrino.py).\n" + "\n".join(lineas) + "\nexport default { objeto: %s, mundos: { %s }, papeles: { %s }, instrumentos: { %s } };\n"
+                % (cuerpo["objeto"], ", ".join(cuerpo["mundos"]), ", ".join(cuerpo["papeles"]), ", ".join(cuerpo["instrumentos"])))
+    with open(os.path.join(A, "teatro.js"), "w", encoding="utf-8") as f:
+        f.write("window.TEATRO = " + json.dumps(motor, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    return {"proy": proy, "dur": R["dur"], "fps": R["fps"], "zona": Z, "motor": motor}
+
+
+def formatos_de(a):
+    f = a.formato or "9:16"
+    if f == "todos":
+        return list(FORMATOS)
+    if f not in FORMATOS:
+        raise Falla("--formato: %s" % " | ".join(FORMATOS + ("todos",)))
+    return [f]
+
+
+def cmd_proyecto(a):
+    for f in formatos_de(a):
+        P = escribir_proyecto(a.trabajo, f)
+        print("proyecto %s: %s · %.2f s · %d tomas" % (f, rel(P["proy"]), P["dur"], len(P["motor"]["tomas"])))
+    return 0
+
+
+def cmd_cuadro(a):
+    try:
+        tiempos = [float(x) for x in str(a.t).split(",") if x.strip() != ""]
+    except ValueError:
+        print("--t: segundos separados por comas (0,2.5,6)")
+        return 2
+    for f in formatos_de(a):
+        P = escribir_proyecto(a.trabajo, f)
+        malos = [t for t in tiempos if not 0 <= t <= P["dur"]]
+        if malos:
+            print("--t fuera del video (0–%.2f s): %s" % (P["dur"], malos))
+            return 2
+        snap = os.path.join(P["proy"], "_cuadros")
+        shutil.rmtree(snap, ignore_errors=True)
+        p, seg = M3.correr(versiones.HF + ["snapshot", "--at", ",".join("%g" % t for t in tiempos), "--no-end", "--keep", "--browser-gpu", "--timeout", "120000", "-o", snap],
+                           P["proy"], os.path.join(P["proy"], "cuadro.log"))
+        pngs = sorted((x for x in os.listdir(snap) if x.endswith(".png")), key=lambda x: float(re.sub(r"[^0-9.]", "", x.rsplit("s.", 1)[0]) or 0)) if os.path.isdir(snap) else []
+        if p.returncode != 0 or len(pngs) != len(tiempos):
+            causa = next((l.strip() for l in ((p.stdout or "") + "\n" + (p.stderr or "")).splitlines() if "Snapshot failed" in l or "TT_ERROR" in l), "")
+            print("FALLA cuadro %s: HyperFrames devolvió %d y %d de %d cuadros (%s; ver %s)" % (f, p.returncode, len(pngs), len(tiempos), causa or "sin causa en la salida", rel(os.path.join(P["proy"], "cuadro.log"))))
+            return 1
+        salida = os.path.join(a.trabajo, "cuadros", f.replace(":", "x"))
+        shutil.rmtree(salida, ignore_errors=True)
+        os.makedirs(salida)
+        for t, x in zip(tiempos, pngs):
+            shutil.copyfile(os.path.join(snap, x), os.path.join(salida, "t_%07.3f.png" % t))
+        print("cuadros %s: %d en %.1f s → %s" % (f, len(pngs), seg, rel(salida)))
+        if a.hoja:
+            hoja = os.path.join(a.trabajo, "cuadros", "hoja_%s.png" % f.replace(":", "x"))
+            cols = min(6, len(pngs))
+            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-pattern_type", "glob", "-i", os.path.join(salida, "t_*.png"), "-vf",
+                                "scale=360:-1,tile=%dx%d:padding=6:color=white" % (cols, -(-len(pngs) // cols)), "-frames:v", "1", hoja], capture_output=True, text=True)
+            if r.returncode != 0:
+                print("FALLA hoja %s: %s" % (f, r.stderr.strip()[-200:]))
+                return 1
+            print("hoja %s: %s" % (f, rel(hoja)))
+    return 0
+
+
+def cmd_render(a):
+    for f in formatos_de(a):
+        P = escribir_proyecto(a.trabajo, f)
+        os.makedirs(os.path.join(a.trabajo, "salida"), exist_ok=True)
+        final = os.path.abspath(os.path.join(a.trabajo, "salida", "teatrino_%s.mp4" % f.replace(":", "x")))
+        if os.path.exists(final):
+            os.remove(final)
+        # un solo proceso de Chrome SIEMPRE: con varios, el video tiembla
+        orden = versiones.HF + ["render", "--fps", str(P["fps"]), "--workers", "1", "--crf", str(M3.CRF_FINAL), "--quality", CA.CALIDAD, "--browser-gpu", "-o", final]
+        p, seg = M3.correr(orden, P["proy"], os.path.join(P["proy"], "render.log"), limite=max(600, P["dur"] * 60))
+        if p.returncode != 0 or not os.path.exists(final):
+            print("FALLA render %s: HyperFrames devolvió %d (ver %s)" % (f, p.returncode, rel(os.path.join(P["proy"], "render.log"))))
+            return 1
+        print("render %s: %.1f s de video en %.0f s → %s" % (f, P["dur"], seg, rel(final)))
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description="El modo «teatrino» de /video-3d: telones 2D de papel y un objeto 3D.")
+    sub = ap.add_subparsers(dest="cmd")
+    for nombre, ayuda in (("proyecto", "escribe el proyecto de HyperFrames"), ("cuadro", "saca cuadros sueltos"), ("render", "graba el video (un solo proceso)")):
+        p = sub.add_parser(nombre, help=ayuda)
+        p.add_argument("trabajo", help="la carpeta del trabajo (con teatro.json)")
+        p.add_argument("--formato", help="9:16 (por defecto) | 4:5 | todos")
+        if nombre == "cuadro":
+            p.add_argument("--t", required=True, help="segundos separados por comas")
+            p.add_argument("--hoja", action="store_true", help="además, una hoja con todos los cuadros")
+    a = ap.parse_args()
+    if not a.cmd:
+        ap.print_help()
+        return 2
+    if not os.path.isdir(a.trabajo):
+        print("no existe la carpeta %s" % a.trabajo)
+        return 2
+    a.trabajo = os.path.abspath(a.trabajo)   # HyperFrames corre dentro del proyecto: las rutas que recibe van absolutas
+    try:
+        return {"proyecto": cmd_proyecto, "cuadro": cmd_cuadro, "render": cmd_render}[a.cmd](a)
+    except Falla as e:
+        print("FALLA %s" % e)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

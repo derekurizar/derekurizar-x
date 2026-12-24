@@ -1,0 +1,105 @@
+{
+  "_comentario": "Fixture del teatrino (la maqueta del flujo, sin web ni créditos). El texto sale del video de referencia y NO está verificado: sirve para probar el motor y los gates, no se publica.",
+  "version": 1,
+  "motor": "teatrino",
+  "fixture": true,
+  "paleta": "jacaranda",
+  "bucle": true,
+  "objeto": {
+    "id": "cubesat"
+  },
+  "tomas": [
+    {
+      "dice": "¿Sabías que Guatemala tuvo su propio satélite en el espacio?",
+      "mundo": "orbita",
+      "acto": true,
+      "camara": {
+        "de": "panel",
+        "a": "heroe",
+        "espera": 0.7
+      },
+      "titular": {
+        "texto": "Guatemala tuvo un satélite propio en el espacio"
+      }
+    },
+    {
+      "dice": "Se llamaba Quetzal-1.",
+      "papeles": [
+        {
+          "tipo": "etiqueta",
+          "ancla": "esquina-abajo-izq",
+          "lineas": [
+            "SATÉLITE",
+            "QUETZAL-1",
+            "UVG · GUATEMALA"
+          ]
+        }
+      ],
+      "titular": {
+        "texto": "Se llamaba Quetzal-1"
+      }
+    },
+    {
+      "dice": "Medía diez centímetros por lado.",
+      "acto": true,
+      "camara": {
+        "a": "perfil",
+        "mov": 1.1
+      },
+      "instrumentos": [
+        {
+          "tipo": "regla",
+          "de": "esquina-abajo-izq",
+          "a": "esquina-abajo-der"
+        }
+      ],
+      "cifra": {
+        "valor": "10 cm",
+        "rotulo": "por lado",
+        "fuente": "(fixture)"
+      }
+    },
+    {
+      "dice": "Lo armaron estudiantes y profesores de la Universidad del Valle.",
+      "camara": {
+        "a": "arriba"
+      },
+      "accion": {
+        "tipo": "girar",
+        "grados": 90
+      },
+      "titular": {
+        "texto": "Lo armó la Universidad del Valle"
+      }
+    },
+    {
+      "dice": "Salió a órbita desde la Estación Espacial, en dos mil veinte.",
+      "acto": true,
+      "camara": {
+        "a": "lejos"
+      },
+      "instrumentos": [
+        {
+          "tipo": "aro",
+          "texto": "QUETZAL-1"
+        }
+      ],
+      "cifra": {
+        "valor": "2020",
+        "rotulo": "sale a órbita",
+        "fuente": "(fixture)"
+      }
+    },
+    {
+      "dice": "Su misión terminó, pero la prueba quedó: se puede hacer aquí.",
+      "cierre": true,
+      "camara": {
+        "a": "panel"
+      },
+      "accion": {
+        "tipo": "girar",
+        "grados": -90
+      }
+    }
+  ]
+}

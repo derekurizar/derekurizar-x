@@ -1,0 +1,26 @@
+{
+  "_comentario": "Catálogo del teatrino (modo de la familia /video-3d): lo que el motor video/teatrino/motor.js sabe dibujar. Un objeto es lo único en 3D; mundos (telones), papeles e instrumentos son 2D. Los colores de material viven aquí y llegan a la página como variables --obj-*; los del tema salen de design/tokens.json.",
+  "version": 1,
+  "luz": { "clave": "#FFF1DC" },
+  "objetos": {
+    "cubesat": {
+      "archivo": "objetos/cubesat.js",
+      "que": "Satélite cúbico de una unidad: rieles de aluminio, cuatro paneles solares con vidrio, placa de circuito arriba y antena de cinta.",
+      "materiales": { "aluminio": "#D9DAD6", "celda": "#16245C", "celda-luz": "#3A56B8", "oro": "#E0A33C", "nucleo": "#0A080F" },
+      "poses": ["panel", "heroe", "perfil", "arriba", "lejos"],
+      "a_sangre": ["panel"],
+      "diminuto": ["lejos"],
+      "anclas": ["esquina-abajo-izq", "esquina-abajo-der", "esquina-arriba-izq", "centro"]
+    }
+  },
+  "mundos": {
+    "orbita": { "archivo": "mundos/orbita.js", "que": "El espacio: estrellas y el borde de la Tierra en dos recortes de papel.", "referencia": "heroe" }
+  },
+  "papeles": {
+    "etiqueta": { "archivo": "papeles/etiqueta.js", "que": "Etiqueta de archivo colgada del objeto con un hilo: kicker, nombre y pie. Cae y se mece hasta quedar quieta." }
+  },
+  "instrumentos": {
+    "regla": { "archivo": "instrumentos/regla.js", "que": "Regla de papel entre dos anclas del objeto, con su medida: para cifras de tamaño." },
+    "aro": { "archivo": "instrumentos/aro.js", "que": "Aro de foco con guía y rótulo: señala el objeto cuando queda diminuto." }
+  }
+}
