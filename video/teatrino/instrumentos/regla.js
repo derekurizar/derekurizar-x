@@ -29,7 +29,7 @@ export default {
         papel.setAttribute("width", (largo * k).toFixed(2)); papel.setAttribute("height", alto.toFixed(2));
         marcas.forEach((r, i) => {
           const x = largo * i / 10, puesta = x <= largo * k + 0.5;
-          r.style.visibility = puesta ? "visible" : "hidden";
+          r.style.visibility = puesta ? "inherit" : "hidden";   // «inherit»: se va con su grupo
           r.setAttribute("x1", x.toFixed(2)); r.setAttribute("x2", x.toFixed(2)); r.setAttribute("y2", (alto * (i % 5 ? 0.42 : 0.7)).toFixed(2));
         });
         rotulo.style.opacity = clamp01((tau - 0.35) / 0.2).toFixed(3);

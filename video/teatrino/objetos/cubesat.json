@@ -3,33 +3,192 @@
   "clase": "objeto",
   "que": "Satélite cúbico de una unidad: rieles de aluminio, cuatro paneles solares con vidrio, placa de circuito arriba y antena de cinta.",
   "unidad": "1 unidad del modelo = el lado del cubo",
-  "materiales": { "aluminio": "#D9DAD6", "celda": "#16245C", "celda-luz": "#3A56B8", "oro": "#E0A33C", "nucleo": "#0A080F" },
+  "materiales": {
+    "aluminio": "#D9DAD6",
+    "celda": "#16245C",
+    "celda-luz": "#3A56B8",
+    "oro": "#E0A33C",
+    "nucleo": "#0A080F"
+  },
   "radio": 0.87,
-  "rotacion": [0, 0, -0.12],
+  "rotacion": [
+    0,
+    0,
+    -0.12
+  ],
   "rasgos": [
-    { "id": "cubo", "que": "un cubo: sus tres lados miden lo mismo" },
-    { "id": "rieles", "que": "rieles de metal claro en las doce aristas" },
-    { "id": "paneles", "que": "celdas solares azules en las cuatro caras de los lados" },
-    { "id": "placa", "que": "una placa de circuito a la vista en la cara de arriba" },
-    { "id": "antena", "que": "una antena de cinta que sale de una esquina de arriba", "opcional": true }
+    {
+      "id": "cubo",
+      "que": "un cubo: sus tres lados miden lo mismo"
+    },
+    {
+      "id": "rieles",
+      "que": "rieles de metal claro en las doce aristas"
+    },
+    {
+      "id": "paneles",
+      "que": "celdas solares azules en las cuatro caras de los lados"
+    },
+    {
+      "id": "placa",
+      "que": "una placa de circuito a la vista en la cara de arriba"
+    },
+    {
+      "id": "antena",
+      "que": "una antena de cinta que sale de una esquina de arriba",
+      "opcional": true
+    }
   ],
   "poses": {
-    "panel":  { "az": 4, "el": 2, "dist": 1.62, "giro": -14, "mira": [0.265, 0.06, 0.5], "encuadre": [0, -0.04], "que": "a sangre: dentro de un panel solar" },
-    "heroe":  { "az": 40, "el": 26, "dist": 10.6, "giro": 0, "mira": [0, 0, 0], "encuadre": [0.07, 0.02], "que": "tres cuartos, entero y grande" },
-    "perfil": { "az": 12, "el": 8, "dist": 8.2, "giro": 0, "mira": [0, 0, 0], "encuadre": [0.05, 0.14], "que": "casi de frente: se lee un lado (para medirlo)" },
-    "arriba": { "az": 62, "el": 48, "dist": 9.2, "giro": 0, "mira": [0, 0, 0], "encuadre": [0, 0.02], "que": "desde arriba: se ve la placa" },
-    "lejos":  { "az": 52, "el": 20, "dist": 44, "giro": 0, "mira": [0, 0, 0], "encuadre": [0.1, -0.03], "que": "diminuto frente a su mundo: pide aro" }
+    "panel": {
+      "az": 4,
+      "el": 2,
+      "dist": 1.62,
+      "giro": -14,
+      "mira": [
+        0.265,
+        0.06,
+        0.5
+      ],
+      "encuadre": [
+        0,
+        -0.04
+      ],
+      "que": "a sangre: dentro de un panel solar"
+    },
+    "heroe": {
+      "az": 40,
+      "el": 26,
+      "dist": 10.6,
+      "giro": 0,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        0.07,
+        0.02
+      ],
+      "que": "tres cuartos, entero y grande"
+    },
+    "perfil": {
+      "az": 12,
+      "el": 8,
+      "dist": 8.2,
+      "giro": 0,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        0.05,
+        0.14
+      ],
+      "que": "casi de frente: se lee un lado (para medirlo)"
+    },
+    "arriba": {
+      "az": 62,
+      "el": 48,
+      "dist": 9.2,
+      "giro": 0,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        0,
+        0.02
+      ],
+      "que": "desde arriba: se ve la placa"
+    },
+    "medio": {
+      "az": 58,
+      "el": 40,
+      "dist": 12.5,
+      "giro": 0,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        0,
+        0.02
+      ],
+      "que": "entero y más chico, con la placa a la vista: deja libres la franja del titular y la de abajo (listas)"
+    },
+    "lejos": {
+      "az": 52,
+      "el": 20,
+      "dist": 44,
+      "giro": 0,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        0.1,
+        -0.03
+      ],
+      "que": "diminuto frente a su mundo: pide aro"
+    }
   },
-  "a_sangre": ["panel"],
-  "diminuto": ["lejos"],
+  "a_sangre": [
+    "panel"
+  ],
+  "diminuto": [
+    "lejos"
+  ],
   "anclas": {
-    "esquina-abajo-izq": [-0.5, -0.5, 0.5],
-    "esquina-abajo-der": [0.5, -0.5, 0.5],
-    "esquina-arriba-izq": [-0.5, 0.5, 0.5],
-    "centro": [0, 0, 0]
+    "esquina-abajo-izq": [
+      -0.5,
+      -0.5,
+      0.5
+    ],
+    "esquina-abajo-der": [
+      0.5,
+      -0.5,
+      0.5
+    ],
+    "esquina-arriba-izq": [
+      -0.5,
+      0.5,
+      0.5
+    ],
+    "centro": [
+      0,
+      0,
+      0
+    ]
   },
   "acciones": {
-    "girar": { "que": "gira sobre su eje vertical mientras dura la frase", "parametros": { "grados": "cuánto gira; el signo es el sentido" }, "ejemplo": { "tipo": "girar", "grados": 90 } },
-    "antena": { "que": "la antena de cinta se despliega (de 0 a 1) o se pliega (de 1 a 0)", "parametros": { "de": "0 plegada … 1 desplegada", "a": "0 … 1" }, "canal": "antena", "reposo": 1, "ejemplo": { "tipo": "antena", "de": 0, "a": 1 } }
+    "girar": {
+      "que": "gira sobre su eje vertical mientras dura la frase",
+      "parametros": {
+        "grados": "cuánto gira; el signo es el sentido"
+      },
+      "ejemplo": {
+        "tipo": "girar",
+        "grados": 90
+      }
+    },
+    "antena": {
+      "que": "la antena de cinta se despliega (de 0 a 1) o se pliega (de 1 a 0)",
+      "parametros": {
+        "de": "0 plegada … 1 desplegada",
+        "a": "0 … 1"
+      },
+      "canal": "antena",
+      "reposo": 1,
+      "ejemplo": {
+        "tipo": "antena",
+        "de": 0,
+        "a": 1
+      }
+    }
   }
 }

@@ -1,0 +1,40 @@
+{
+  "_comentario": "Ficha del objeto del fixture. Sus respaldos apuntan a datos de mentira (base/datos.json): sirve para ejercitar TT4, no es una verificación.",
+  "id": "cubesat",
+  "nombre": "Quetzal-1",
+  "que": "El satélite del fixture.",
+  "rasgos": {
+    "cubo": {
+      "respaldo": [
+        "fx-c1"
+      ]
+    },
+    "rieles": {
+      "respaldo": [
+        "fx-h4"
+      ]
+    },
+    "paneles": {
+      "respaldo": [
+        "fx-h4"
+      ]
+    },
+    "placa": {
+      "respaldo": [
+        "fx-h4"
+      ]
+    },
+    "antena": {
+      "respaldo": [
+        "fx-h4"
+      ]
+    }
+  },
+  "mundos": {
+    "orbita": {
+      "respaldo": [
+        "fx-c2"
+      ]
+    }
+  }
+}

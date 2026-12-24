@@ -20,7 +20,10 @@
       },
       "titular": {
         "texto": "Guatemala tuvo un satélite propio en el espacio"
-      }
+      },
+      "respaldo": [
+        "fx-h1"
+      ]
     },
     {
       "dice": "Se llamaba Quetzal-1.",
@@ -32,15 +35,19 @@
             "SATÉLITE",
             "QUETZAL-1",
             "UVG · GUATEMALA"
-          ]
+          ],
+          "hilo": 110
         }
       ],
       "titular": {
         "texto": "Se llamaba Quetzal-1"
-      }
+      },
+      "respaldo": [
+        "fx-h2"
+      ]
     },
     {
-      "dice": "Medía diez centímetros por lado.",
+      "dice": "Medía 10 centímetros por lado.",
       "acto": true,
       "camara": {
         "a": "perfil",
@@ -56,13 +63,17 @@
       "cifra": {
         "valor": "10 cm",
         "rotulo": "por lado",
-        "fuente": "(fixture)"
-      }
+        "fuente": "(fixture)",
+        "respaldo": "fx-c1"
+      },
+      "respaldo": [
+        "fx-c1"
+      ]
     },
     {
-      "dice": "Lo armaron estudiantes y profesores de la Universidad del Valle.",
+      "dice": "Lo armaron estudiantes y profesores de la Universidad del Valle de Guatemala.",
       "camara": {
-        "a": "arriba"
+        "a": "medio"
       },
       "accion": {
         "tipo": "girar",
@@ -70,10 +81,28 @@
       },
       "titular": {
         "texto": "Lo armó la Universidad del Valle"
-      }
+      },
+      "respaldo": [
+        "fx-h3"
+      ],
+      "instrumentos": [
+        {
+          "tipo": "casillas",
+          "items": [
+            {
+              "texto": "Estudiantes",
+              "dice": "estudiantes"
+            },
+            {
+              "texto": "Profesores",
+              "dice": "profesores"
+            }
+          ]
+        }
+      ]
     },
     {
-      "dice": "Salió a órbita desde la Estación Espacial, en dos mil veinte.",
+      "dice": "Salió a órbita desde la Estación Espacial, en 2020.",
       "acto": true,
       "camara": {
         "a": "lejos"
@@ -87,11 +116,36 @@
       "cifra": {
         "valor": "2020",
         "rotulo": "sale a órbita",
-        "fuente": "(fixture)"
+        "fuente": "(fixture)",
+        "respaldo": "fx-c2"
+      },
+      "respaldo": [
+        "fx-c2"
+      ]
+    },
+    {
+      "dice": "Dio vueltas a la Tierra durante 211 días.",
+      "camara": {
+        "a": "heroe"
+      },
+      "respaldo": [
+        "fx-c3"
+      ],
+      "instrumentos": [
+        {
+          "tipo": "sello",
+          "texto": "211 DÍAS",
+          "sub": "EN ÓRBITA",
+          "lugar": "abajo-der",
+          "dice": "211"
+        }
+      ],
+      "titular": {
+        "texto": "Dio vueltas a la Tierra"
       }
     },
     {
-      "dice": "Su misión terminó, pero la prueba quedó: se puede hacer aquí.",
+      "dice": "Su misión terminó, pero la prueba quedó: un satélite así se puede hacer aquí.",
       "cierre": true,
       "camara": {
         "a": "panel"

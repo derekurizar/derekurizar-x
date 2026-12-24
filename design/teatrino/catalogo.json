@@ -111,6 +111,22 @@
           ],
           "que": "desde arriba: se ve la placa"
         },
+        "medio": {
+          "az": 58,
+          "el": 40,
+          "dist": 12.5,
+          "giro": 0,
+          "mira": [
+            0,
+            0,
+            0
+          ],
+          "encuadre": [
+            0,
+            0.02
+          ],
+          "que": "entero y más chico, con la placa a la vista: deja libres la franja del titular y la de abajo (listas)"
+        },
         "lejos": {
           "az": 52,
           "el": 20,
@@ -183,7 +199,7 @@
         }
       },
       "archivo": "objetos/cubesat.js",
-      "firma": "473207079413bbe5",
+      "firma": "a3790896eee2194b",
       "medidas": {
         "9:16": {
           "panel": {
@@ -220,6 +236,15 @@
               517,
               911,
               1165
+            ]
+          },
+          "medio": {
+            "cubre": 0.0675,
+            "caja": [
+              341,
+              604,
+              813,
+              1082
             ]
           },
           "lejos": {
@@ -277,7 +302,7 @@
       "ancla": true,
       "caja": {
         "ancho": 264,
-        "alto": 192,
+        "alto": 168,
         "cuelga": 130
       },
       "quieto_s": 3.0,
@@ -291,7 +316,7 @@
         ]
       },
       "archivo": "papeles/etiqueta.js",
-      "firma": "d3409053c4dbe91e"
+      "firma": "ba12573a26700bd1"
     }
   },
   "instrumentos": {
@@ -320,7 +345,7 @@
         "texto": "10 cm"
       },
       "archivo": "instrumentos/regla.js",
-      "firma": "8731842bd57c718f"
+      "firma": "13018c24ca02846c"
     },
     "aro": {
       "id": "aro",
@@ -369,7 +394,7 @@
         ]
       },
       "archivo": "instrumentos/casillas.js",
-      "firma": "52e068b10444e575"
+      "firma": "5c3842638db6a045"
     },
     "sello": {
       "id": "sello",

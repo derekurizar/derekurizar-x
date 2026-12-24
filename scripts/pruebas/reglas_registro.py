@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import reglas as RG  # noqa: E402
 
 # flujo → (el script cuyas reglas son suyas, el patrón de sus siglas)
-FLUJOS = {"historia": ("historia.py", r"H\d+[a-z]?"), "mesa": ("video_hf.py", r"MV\d+[a-z]?")}
+FLUJOS = {"historia": ("historia.py", r"H\d+[a-z]?"), "mesa": ("video_hf.py", r"MV\d+[a-z]?"), "teatrino": ("teatrino_gates.py", r"TT\d+[a-z]?")}
 TABLA_MAX = 1700
 F = []
 

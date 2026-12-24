@@ -2,9 +2,24 @@
   "id": "etiqueta",
   "clase": "papel",
   "que": "Etiqueta de archivo colgada del objeto con un hilo: kicker, nombre y pie. Cae y se mece hasta quedar quieta. Aquí va el NOMBRE de un objeto real: nunca pintado sobre el objeto.",
-  "datos": { "lineas": "[kicker, nombre, pie]: cualquiera puede faltar; el nombre, ≤ 12 caracteres", "hilo": "largo del hilo en px (130)" },
+  "datos": {
+    "lineas": "[kicker, nombre, pie]: cualquiera puede faltar; el nombre, ≤ 12 caracteres",
+    "hilo": "largo del hilo en px (130)"
+  },
   "ancla": true,
-  "caja": { "ancho": 264, "alto": 192, "cuelga": 130 },
+  "caja": {
+    "ancho": 264,
+    "alto": 168,
+    "cuelga": 130
+  },
   "quieto_s": 3.0,
-  "ejemplo": { "tipo": "etiqueta", "ancla": "esquina-abajo-izq", "lineas": ["SATÉLITE", "QUETZAL-1", "UVG · GUATEMALA"] }
+  "ejemplo": {
+    "tipo": "etiqueta",
+    "ancla": "esquina-abajo-izq",
+    "lineas": [
+      "SATÉLITE",
+      "QUETZAL-1",
+      "UVG · GUATEMALA"
+    ]
+  }
 }

@@ -1,0 +1,78 @@
+{
+  "_comentario": "Datos de mentira del fixture del teatrino (sin web): los veredictos existen solo para que los gates tengan qué medir. Nada de esto se publica.",
+  "slug": "_fixture_teatrino",
+  "fecha": "2026-12-24",
+  "fixture": true,
+  "cifras": [
+    {
+      "id": "fx-c1",
+      "concepto": "lado del satélite",
+      "valor": 10,
+      "valor_final": 10,
+      "unidad": "cm",
+      "veredicto": "verificada",
+      "url": "",
+      "cita": "Dato de mentira del fixture: no es una cita real."
+    },
+    {
+      "id": "fx-c2",
+      "concepto": "año en que salió a órbita",
+      "valor": 2020,
+      "valor_final": 2020,
+      "unidad": "año",
+      "veredicto": "verificada",
+      "url": "",
+      "cita": "Dato de mentira del fixture: no es una cita real."
+    },
+    {
+      "id": "fx-h1",
+      "concepto": "Guatemala tuvo un satélite",
+      "valor": 1,
+      "valor_final": 1,
+      "unidad": "satélite",
+      "veredicto": "verificada",
+      "url": "",
+      "cita": "Dato de mentira del fixture: no es una cita real."
+    },
+    {
+      "id": "fx-h2",
+      "concepto": "su nombre",
+      "valor": 1,
+      "valor_final": 1,
+      "unidad": "nombre",
+      "veredicto": "verificada",
+      "url": "",
+      "cita": "Dato de mentira del fixture: no es una cita real."
+    },
+    {
+      "id": "fx-h3",
+      "concepto": "quién lo armó",
+      "valor": 1,
+      "valor_final": 1,
+      "unidad": "institución",
+      "veredicto": "verificada",
+      "url": "",
+      "cita": "Dato de mentira del fixture: no es una cita real."
+    },
+    {
+      "id": "fx-h4",
+      "concepto": "cómo es por fuera",
+      "valor": 1,
+      "valor_final": 1,
+      "unidad": "descripción",
+      "veredicto": "verificada",
+      "url": "",
+      "cita": "Dato de mentira del fixture: no es una cita real."
+    },
+    {
+      "id": "fx-c3",
+      "concepto": "días en órbita",
+      "valor": 211,
+      "valor_final": 211,
+      "unidad": "días",
+      "veredicto": "verificada",
+      "url": "",
+      "cita": "Dato de mentira del fixture: no es una cita real."
+    }
+  ]
+}

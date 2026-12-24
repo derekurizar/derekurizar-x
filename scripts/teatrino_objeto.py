@@ -12,6 +12,7 @@ Un módulo es `video/teatrino/<clase>/<id>.js` + su ficha `<id>.json`. Antes de 
   3. Un teatro de prueba con el módulo (sin registrarlo todavía):
        · PUREZA: el mismo segundo dibujado directo y tras recorrer otros da el mismo cuadro (PSNR ≥ 45 dB).
        · QUIETUD (papeles e instrumentos): pasado su `quieto_s`, dos cuadros seguidos son el mismo.
+       · LIMPIEZA (papeles e instrumentos): cuando su toma termina no queda nada suyo en pantalla.
        · objeto: cada pose medida por diferencia (el objeto como silueta clara y el cuadro sin él): una pose `a_sangre` cubre ≥ 90 % del cuadro,
          una `diminuto` mide ≤ 160 px, las demás no se cortan con el borde; y la cuenta de scripts/teatrino_geo.py
          (la que usan los gates) coincide con lo dibujado.
@@ -223,13 +224,15 @@ def teatro_de_prueba(clase, mid, fi, cat, objeto):
                 rotulos["accion:" + k] = len(tomas)
                 tomas.append({"dice": "Y aquí hace la acción %s, despacio, de principio a fin." % k, "camara": {"de": de_cerca[0], "a": de_cerca[0]}, "accion": a["ejemplo"]})
     else:
-        ej = dict(fi["ejemplo"], dura="siempre")
+        ej = dict(fi["ejemplo"], dura="toma")
         dices = [it.get("dice") for it in ej.get("items") or [] if it.get("dice")]
         pose = "perfil" if "perfil" in fo["poses"] and mid == "regla" else (fo["diminuto"][0] if mid == "aro" and fo["diminuto"] else de_cerca[0])
         tomas.append({"dice": "Primero el objeto, solo y quieto.", "mundo": mundo, "camara": {"de": pose, "a": pose}})
         rotulos["entra"] = 1
-        tomas.append({"dice": "Ahora entra la pieza de prueba%s." % (" con " + ", ".join(dices) if dices else ""), ("papeles" if clase == "papeles" else "instrumentos"): [ej]})
-        tomas.append({"dice": "Y aquí sigue, quieta, sin moverse, mientras la voz termina de hablar con toda calma y sin prisa alguna."})
+        tomas.append({"dice": "Ahora entra la pieza de prueba%s, y se queda quieta mientras la voz sigue hablando un buen rato más, sin ninguna prisa, hasta el final de esta frase tan larga."
+                      % (" con " + ", ".join(dices) if dices else ""), ("papeles" if clase == "papeles" else "instrumentos"): [ej]})
+        rotulos["fuera"] = 2
+        tomas.append({"dice": "Y aquí ya no está: se fue con su frase y no dejó nada suyo en la pantalla."})
     return base, rotulos
 
 
@@ -292,7 +295,11 @@ def check(spec, sin_render=False, salida=None, objeto=None):
             t_in = (motor["papeles"] or motor["instrumentos"])[0]["t"]
             q = float(fi["quieto_s"])
             pasos = ((motor["papeles"] or motor["instrumentos"])[0]["datos"].get("tiempos") or [0.0])   # una lista: quieta cuando cayó la última
-            marcas = {"entra": round(t_in + pasos[0] + 0.12, 2), "quieto": round(t_in + pasos[-1] + q + 0.2, 2), "despues": round(t_in + pasos[-1] + q + 0.9, 2)}
+            marcas = {"entra": round(t_in + pasos[0] + 0.12, 2), "quieto": round(t_in + pasos[-1] + q + 0.2, 2), "despues": round(t_in + pasos[-1] + q + 0.9, 2),
+                      "fuera": round((tomas[rot["fuera"]]["t0"] + tomas[rot["fuera"]]["t1"]) / 2, 2)}
+            if marcas["despues"] > tomas[rot["entra"]]["t1"]:
+                R["fallas"].append("ficha: `quieto_s` %.1f s no cabe en la toma de prueba (%.1f s): un papel o un instrumento queda quieto en menos"
+                                   % (q, tomas[rot["entra"]]["t1"] - t_in))
             foco = "quieto"
         tiempos = list(marcas.values())
         A = tanda("a", "9:16", tiempos)
@@ -317,6 +324,20 @@ def check(spec, sin_render=False, salida=None, objeto=None):
             if dq is not None and dq < PSNR_MIN:
                 R["fallas"].append("quietud: %.1f s después de entrar todavía se mueve (PSNR %.1f dB entre dos cuadros): baja la animación o sube "
                                    "`quieto_s` en la ficha; entre pasos todo queda quieto" % (float(fi["quieto_s"]) + 0.2, dq))
+            sin_el = json.loads(json.dumps(teatro))
+            for o in sin_el["tomas"]:
+                o.pop("papeles", None)
+                o.pop("instrumentos", None)
+            d_n = os.path.join(dest, "n")
+            os.makedirs(d_n, exist_ok=True)
+            with open(os.path.join(d_n, "teatro.json"), "w", encoding="utf-8") as f:
+                json.dump(sin_el, f, ensure_ascii=False, indent=1)
+            rc_n, msg_n, N = TT.cuadros(d_n, "9:16", [marcas["fuera"]])
+            dl = psnr(de["fuera"], N[0], (z9["barra_y"] + 40, z9["subs_y"] - 60)) if not rc_n else None
+            R["limpieza"] = {"psnr_db": "inf" if dl == float("inf") else dl}
+            if dl is None or dl < PSNR_MIN:
+                R["fallas"].append("limpieza: terminada su toma queda algo suyo en pantalla (PSNR %s dB contra el mismo cuadro sin él): todo lo que dibuja cuelga de su "
+                                   "grupo y se oculta con él (un hijo con `visibility: visible` no se va con su padre: usa `inherit`)" % ("—" if dl is None else "%.1f" % dl))
         hojas = []
         for nombre, pngs in (("hoja_9x16.png", A), ("hoja_4x5.png", D)):
             if not TT.hoja_de(pngs, os.path.join(dest, nombre)):
@@ -377,6 +398,8 @@ def imprimir(R):
         print("pureza t=%s · PSNR %s dB" % (R["pureza"]["t"], R["pureza"]["psnr_db"]))
     if R.get("quietud"):
         print("quietud · PSNR %s dB" % R["quietud"]["psnr_db"])
+    if R.get("limpieza"):
+        print("limpieza · PSNR %s dB" % R["limpieza"]["psnr_db"])
     for k, m in ((R.get("medidas") or {}).get("9:16") or {}).items():
         print("pose %-8s cubre %5.1f %% · caja %s" % (k, m["cubre"] * 100, m["caja"]))
     for h in R.get("hojas") or []:

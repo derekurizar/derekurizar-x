@@ -11,6 +11,9 @@ arma el proyecto de HyperFrames:
     maqueta3d.escribir_proyecto en modo placa y aquí solo se cambia la placa por el lienzo del teatrino.
 
 Uso:
+  teatrino.py teatro TRABAJO --check [--hoja]              los gates TT0–TT9 sobre teatro.json (scripts/teatrino_gates.py);
+                                                           --hoja: un cuadro por toma, en 9:16 y 4:5, para mirarla UNA vez
+  teatrino.py reglas [--para director] [ID…]               la tabla de lo que exigen (scripts/reglas/teatrino.json)
   teatrino.py proyecto TRABAJO [--formato 9:16|4:5]        TRABAJO/hf/<9x16|4x5>/ (el proyecto de HyperFrames)
   teatrino.py cuadro TRABAJO --t 0,2.5,6 [--formato F] [--hoja]   cuadros sueltos en TRABAJO/cuadros/<formato>/
   teatrino.py render TRABAJO [--formato F|todos]           TRABAJO/salida/teatrino_<formato>.mp4 (un solo proceso)
@@ -62,10 +65,11 @@ def voz_falsa(tomas):
     palabras, t = [], 0.0
     for o in tomas:
         ws = str(o["dice"]).split()
-        dur = max(0.6, len(str(o["dice"])) / CAR_S)
-        largo = sum(len(w) for w in ws) or 1
-        for w in ws:
-            d = dur * len(w) / largo
+        peso = [len(re.sub(r"\d", "xxxx", w)) for w in ws]   # una cifra en dígitos pesa lo que sus palabras
+        dur = max(0.6, (sum(peso) + len(ws) - 1) / CAR_S)
+        largo = sum(peso) or 1
+        for w, k in zip(ws, peso):
+            d = dur * k / largo
             palabras.append({"text": w, "start": round(t, 3), "end": round(t + d, 3)})
             t += d
         t += PAUSA_S
@@ -109,9 +113,10 @@ def resolver(trabajo, formato):
     tomas = T.get("tomas") or []
     if not tomas:
         raise Falla("teatro.json: sin tomas")
-    palabras = leer(os.path.join(trabajo, "palabras.json"), []) or (voz_falsa(tomas) if T.get("fixture") else [])
-    if not palabras:
-        raise Falla("faltan las palabras de la voz (%s)" % rel(os.path.join(trabajo, "palabras.json")))
+    # la voz real (palabras.json, de `tiempos`) manda; sin ella, los tiempos se estiman para la hoja y los gates
+    real = leer(os.path.join(trabajo, "palabras.json"), {})
+    real = real if isinstance(real, dict) and real.get("palabras") else {}
+    palabras = real.get("palabras") or voz_falsa(tomas)
 
     # cada toma, en su frase
     cursor, R = 0, []
@@ -122,7 +127,7 @@ def resolver(trabajo, formato):
         cursor = donde[1] + 1
         R.append(dict(o, n=n, t0=palabras[donde[0]]["start"], t1=palabras[donde[1]]["end"], _i=donde))
     fin_voz = palabras[-1]["end"]
-    dur = round(float(T.get("duracion_s") or fin_voz + COLA_S), 4)
+    dur = round(float(real.get("total_s") or T.get("duracion_s") or fin_voz + COLA_S), 4)
     for o, sig in zip(R, R[1:] + [None]):
         o["fin"] = sig["t0"] if sig else dur                  # hasta que empieza la siguiente toma
         o["mundo"] = o.get("mundo") or (R[R.index(o) - 1]["mundo"] if R.index(o) else next(iter(cat["mundos"])))
@@ -211,7 +216,7 @@ def resolver(trabajo, formato):
     for r in sin:
         if not any(x["id"] == r and x.get("opcional") for x in ficha.get("rasgos") or []):
             raise Falla("teatro.json: «%s» no es un rasgo opcional de «%s» (objeto.sin)" % (r, oid))
-    motor = {"version": 1, "formato": formato, "paleta": paleta, "bucle": bool(T.get("bucle")), "mundos": mundos,
+    motor = {"version": 1, "formato": formato, "paleta": paleta, "bucle": bool(T.get("bucle")), "mundos": mundos, "real": bool(real.get("real")),
              "objeto": {"id": oid, "poses": ficha["poses"], "anclas": ficha["anclas"], "radio": ficha["radio"], "rotacion": ficha.get("rotacion"), "opciones": {"sin": sin}},
              **({"oculta": T["_oculta"]} if T.get("_oculta") else {}),
              "tomas": [dict(camara_de(o), n=o["n"], accion=o.get("accion")) for o in R],
@@ -369,6 +374,38 @@ def cmd_cuadro(a):
     return 0
 
 
+def cmd_teatro(a):
+    """Los gates TT0–TT9 sobre TRABAJO/teatro.json; con --hoja y sin fallas, un cuadro por toma (cuando su cámara llega)."""
+    import teatrino_gates as TG
+    T = leer(os.path.join(a.trabajo, "teatro.json"))
+    F, A = TG.revisar(T, a.trabajo)
+    motor = None
+    if not F:
+        try:
+            for f in FORMATOS:
+                _, motor, _, _ = resolver(a.trabajo, f)
+        except Falla as e:
+            F.append("TT2 %s" % e)
+    for x in A:
+        print("AVISO " + x)
+    for x in F:
+        print("FALLA " + x)
+    if F:
+        print("teatro: %d falla(s) · python3 scripts/teatrino.py reglas %s" % (len(F), " ".join(sorted({x.split()[0] for x in F}))))
+        return 1
+    dur = max(o["t1"] for o in motor["tomas"]) + COLA_S
+    print("teatro: 0 fallas · %d tomas · %s · %s%.1f s%s" % (len(motor["tomas"]), " → ".join(w["id"] for w in motor["mundos"]), "" if motor["real"] else "≈ ",
+                                                           dur, " con la voz real" if motor["real"] else " (estimado: la voz real manda)"))
+    if a.hoja:
+        tiempos = [0.0] + [round(min(o["t1"], o["t0"] + o["mov"]) + 0.3, 2) for o in motor["tomas"]]
+        for f in FORMATOS:
+            rc, msg, _ = cuadros(a.trabajo, f, [min(t, dur - 0.05) for t in tiempos], True)
+            print(msg)
+            if rc:
+                return rc
+    return 0
+
+
 def cmd_render(a):
     for f in formatos_de(a):
         P = escribir_proyecto(a.trabajo, f)
@@ -396,16 +433,24 @@ def main():
         if nombre == "cuadro":
             p.add_argument("--t", required=True, help="segundos separados por comas")
             p.add_argument("--hoja", action="store_true", help="además, una hoja con todos los cuadros")
+    p = sub.add_parser("teatro", help="los gates TT0–TT9 sobre teatro.json")
+    p.add_argument("trabajo", help="la carpeta del trabajo (con teatro.json)")
+    p.add_argument("--check", action="store_true", required=True, help="revisa (lo único que hace)")
+    p.add_argument("--hoja", action="store_true", help="sin fallas, un cuadro por toma en 9:16 y 4:5")
+    import reglas as RG   # la tabla de las reglas con código (scripts/reglas/teatrino.json): las guías no la repiten
+    RG.argumentos(sub.add_parser("reglas", help="las reglas TT0–TT9: --para director|verificador, --gate, o sus ids"))
     a = ap.parse_args()
     if not a.cmd:
         ap.print_help()
         return 2
+    if a.cmd == "reglas":
+        return RG.cmd("teatrino", a)
     if not os.path.isdir(a.trabajo):
         print("no existe la carpeta %s" % a.trabajo)
         return 2
     a.trabajo = os.path.abspath(a.trabajo)   # HyperFrames corre dentro del proyecto: las rutas que recibe van absolutas
     try:
-        return {"proyecto": cmd_proyecto, "cuadro": cmd_cuadro, "render": cmd_render}[a.cmd](a)
+        return {"proyecto": cmd_proyecto, "cuadro": cmd_cuadro, "render": cmd_render, "teatro": cmd_teatro}[a.cmd](a)
     except Falla as e:
         print("FALLA %s" % e)
         return 1

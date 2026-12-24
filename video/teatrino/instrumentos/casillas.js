@@ -45,7 +45,7 @@ ${lineas.map((l, k) => `<text class="tt-rotulo" x="${(ancho / 2).toFixed(1)}" y=
         if (!visible) return;
         cajas.forEach((c, i) => {
           const u = tau - tiempos[i], k = sale(clamp01(u / 0.32));
-          c.style.visibility = u >= 0 ? "visible" : "hidden";
+          c.style.visibility = u >= 0 ? "inherit" : "hidden";   // «inherit»: se va con su grupo
           c.setAttribute("transform", `translate(${(x0 + i * (ancho + hueco)).toFixed(2)} ${(y0 - (1 - k) * 46).toFixed(2)}) rotate(${((1 - k) * (i % 2 ? 5 : -5)).toFixed(3)} ${(ancho / 2).toFixed(1)} ${alto / 2})`);
           marcas[i].setAttribute("stroke-dasharray", `${clamp01((u - 0.22) / 0.2).toFixed(3)} 1`);
         });

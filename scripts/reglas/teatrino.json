@@ -1,0 +1,155 @@
+{
+ "_comentario": "Las reglas con código del teatrino (TT0–TT9): qué exige cada una sobre teatro.json y qué gate la comprueba. `teatrino.py reglas [--para director] [ID…]` la imprime y las guías no la repiten. Sin fechas ni ids de mejora.",
+ "flujo": "teatrino",
+ "script": "teatrino.py",
+ "titulo": "el teatrino",
+ "grupos": [
+  [
+   "forma",
+   "El contrato de teatro.json"
+  ],
+  [
+   "voz",
+   "Lo que se ve sigue a la voz"
+  ],
+  [
+   "verdad",
+   "Nada sin respaldo"
+  ],
+  [
+   "cuadro",
+   "El cuadro"
+  ],
+  [
+   "ritmo",
+   "Duración y cierre"
+  ]
+ ],
+ "ademas": {
+  "director": "Antes de escribir una pose o un ancla, mídela: `python3 scripts/teatrino_geo.py <objeto> --pose <pose> --formato 9:16|4:5` da el centro, el radio y cada ancla en píxeles. El cruce del objeto por detrás de un titular no es una regla: el motor pone el velo solo."
+ },
+ "reglas": [
+  {
+   "id": "TT0",
+   "nombre": "forma",
+   "grupo": "forma",
+   "donde": [
+    "teatro --check"
+   ],
+   "roles": [
+    "director"
+   ],
+   "exige": "`version: 1`, `motor: \"teatrino\"`, `paleta` de Noche, `objeto` y `tomas`. Una clave que el contrato no conoce falla (suele ser una errata). `papeles` e `instrumentos` son listas de `{tipo, …}`."
+  },
+  {
+   "id": "TT1",
+   "nombre": "un objeto, pocos mundos",
+   "grupo": "forma",
+   "donde": [
+    "teatro --check"
+   ],
+   "roles": [
+    "director"
+   ],
+   "exige": "Un solo objeto del catálogo para todo el video (`objeto.id`); `objeto.sin` solo quita rasgos opcionales. A lo más 3 mundos, todos del catálogo. Lo que falta se pide al constructor con un brief; no se inventa un id."
+  },
+  {
+   "id": "TT2",
+   "nombre": "todo nace en una frase",
+   "grupo": "voz",
+   "donde": [
+    "teatro --check"
+   ],
+   "roles": [
+    "director"
+   ],
+   "exige": "Cada toma lleva `dice`, su frase literal de la voz (las frases, seguidas, son la narración). La cámara va a poses del objeto por su nombre; `espera` + `mov` caben en la frase y mover la cámara o el objeto pide ≥ 1 s de frase. `accion` es `girar` o una acción de la ficha. Un papel, un instrumento, un titular o una cifra con `dice` entra en esa palabra de su frase."
+  },
+  {
+   "id": "TT3",
+   "nombre": "el cuadro 0",
+   "grupo": "voz",
+   "donde": [
+    "teatro --check"
+   ],
+   "roles": [
+    "director"
+   ],
+   "exige": "La primera toma abre con el objeto a sangre (`camara.de` = una pose `a_sangre`) o con una acción propia del objeto, espera ≤ 1 s, lleva `titular` (el gancho se lee en silencio) y su frase dice «Guatemala»."
+  },
+  {
+   "id": "TT4",
+   "nombre": "la ficha del objeto",
+   "grupo": "verdad",
+   "donde": [
+    "teatro --check"
+   ],
+   "roles": [
+    "director",
+    "verificador"
+   ],
+   "exige": "`<TRABAJO>/objeto.json` (`id`, `nombre`) trae, por cada rasgo que el objeto dibuja, su `respaldo`: ids verificados del TRABAJO. Un rasgo opcional sin respaldo se quita con `objeto.sin`. Un mundo que afirma un lugar lleva su respaldo en `mundos.<id>.respaldo`; sin él, el objeto va en `estudio`. La etiqueta dice el `nombre` de la ficha."
+  },
+  {
+   "id": "TT5",
+   "nombre": "cada frase con su respaldo",
+   "grupo": "verdad",
+   "donde": [
+    "teatro --check"
+   ],
+   "roles": [
+    "director",
+    "verificador"
+   ],
+   "exige": "Cada toma, menos el cierre, lleva `respaldo`: ids de hechos o cifras verificados. Una `cifra` de pantalla lleva `respaldo` (una cifra verificada), su `fuente`, el número igual a su `valor_final` y un instrumento del catálogo en la misma toma. Las cifras de `dice` van en dígitos: la voz las pasa a palabras."
+  },
+  {
+   "id": "TT6",
+   "nombre": "una lista son casillas",
+   "grupo": "cuadro",
+   "donde": [
+    "teatro --check"
+   ],
+   "roles": [
+    "director"
+   ],
+   "exige": "Una lista de N cosas son N casillas (de 2 a 5), cada una con su `texto` y su `dice`: la palabra de la frase que la marca, en el orden en que la voz las nombra. Una toma con casillas no lleva `cifra`: comparten la franja de abajo."
+  },
+  {
+   "id": "TT7",
+   "nombre": "zona segura y aro",
+   "grupo": "cuadro",
+   "donde": [
+    "teatro --check"
+   ],
+   "roles": [
+    "director"
+   ],
+   "exige": "Cada papel e instrumento cabe en la zona segura en 9:16 y en 4:5, en cada toma que dura (con titular, por debajo de él); sus anclas existen y sus textos caben (nombre de etiqueta ≤ 12, aro ≤ 14, sello ≤ 10, titular ≤ 60). Con la cámara a sangre no cuelga nada. Si el objeto mide menos de 160 px, la toma lleva `aro`."
+  },
+  {
+   "id": "TT8",
+   "nombre": "duración y cierre",
+   "grupo": "ritmo",
+   "donde": [
+    "teatro --check"
+   ],
+   "roles": [
+    "director"
+   ],
+   "exige": "De 30 a 45 s (falla fuera de 25–60), al menos 5 tomas y ninguna frase de más de 9 s. La voz no anuncia el video ni pide seguir. El cierre es la última toma (`cierre: true`) y cabe en 160 caracteres."
+  },
+  {
+   "id": "TT9",
+   "nombre": "el bucle",
+   "grupo": "ritmo",
+   "donde": [
+    "teatro --check"
+   ],
+   "roles": [
+    "director"
+   ],
+   "exige": "Con `bucle: true` el último cuadro es el primero: la última toma termina en la pose en que abre el video, los giros suman 0°, cada acción del objeto vuelve a su reposo y el mundo es el del principio."
+  }
+ ]
+}
