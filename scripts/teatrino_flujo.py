@@ -33,6 +33,7 @@ DURACION_S = int(sum(TG.OBJETIVO_S) / 2)   # con lo que nace un TRABAJO: el cent
 APERTURAS_MIN = 4                        # TG2: de las 5 opciones, al menos 4 entran por otro lado
 RE_SABIAS = TG.RE_SABIAS                 # TG2 y TT3: el formato abre SIEMPRE con «¿Sabías que…» (usuario, 2026-12-24)
 SFX_CORTE, CORTE_CADA_S = "whip", 4.0    # un corte de escena suena; nunca dos en menos de 4 s
+SFX_SALIR = "whoosh"                     # el objeto que sale de su caja
 SFX_CIERRE = (("voto", 1.0), ("tic", 1.5))   # el clic de «Siguiendo» y su campanita, como en toda la familia
 PORTADAS = {"9:16": "portada.png", "4:5": "portada_4x5.png"}
 VIDEOS = {"9:16": "video.mp4", "4:5": "video_4x5.mp4"}
@@ -147,6 +148,12 @@ def cmd_digesto(a):
               "- a sangre (abre el cuadro 0): %s · diminuto (pide aro): %s" % (", ".join(f["a_sangre"]) or "—", ", ".join(f["diminuto"]) or "—"),
               "- anclas: %s" % ", ".join(f["anclas"]),
               "- acciones: " + "; ".join("`%s` %s → %s" % (k, x["que"], json.dumps(x["ejemplo"], ensure_ascii=False)) for k, x in (f.get("acciones") or {}).items())]
+    L += ["### Acciones del motor (valen para CUALQUIER objeto, además de las de su ficha)",
+          "- `girar` {\"tipo\": \"girar\", \"grados\": 90}: gira sobre su eje mientras dura la frase.",
+          "- `salir` {\"tipo\": \"salir\", \"de\": \"izq|der|arriba|abajo\", \"dice\": \"<palabra de la frase>\"}: el objeto NO se ve desde que abre su escena y sale de ese lado, "
+          "con un rebote, cuando la voz dice la palabra (sale de la caja, del sobre o del cohete que el mundo dibuja ahí). Las tomas anteriores de esa escena no le cuelgan papeles ni instrumentos.",
+          "- `irse` {\"tipo\": \"irse\", \"a\": \"izq|der|arriba|abajo\", \"dice\": \"<palabra de la frase>\"}: cuando la voz dice la palabra el objeto se achica hacia ese lado hasta que ya no está "
+          "(se hunde, se pierde, se acaba), y no vuelve en lo que queda de su escena: no se dibuja cómo se rompe."]
     L += ["### Mundos"] + ["- `%s`: %s%s" % (k, f["que"], " · AFIRMA que %s (pide respaldo, TT4)" % f["afirma"] if f.get("afirma") else " · no afirma ningún lugar")
                            for k, f in (cat.get("mundos") or {}).items()]
     for clase in ("papeles", "instrumentos"):
@@ -374,6 +381,7 @@ def efectos_de(trabajo):
         if o.get("corte") and o["t0"] - ultimo >= CORTE_CADA_S:
             out.append((round(o["t0"], 3), SFX_CORTE))
             ultimo = o["t0"]
+    out += [(round(o["accion"]["t"], 3), SFX_SALIR) for o in motor["tomas"] if (o.get("accion") or {}).get("tipo") == "salir"]
     for clase in ("papeles", "instrumentos"):
         for q in motor[clase]:
             sfx = (cat[clase][q["tipo"]] or {}).get("sfx")

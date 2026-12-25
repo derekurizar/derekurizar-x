@@ -27,6 +27,8 @@ ESPERA_GANCHO_S = 1.0                # TT3: lo que el objeto aguanta a sangre an
 DIMINUTO_PX = 160                    # TT7: por debajo de este diámetro el objeto pide aro
 ALTO_TITULAR = 0.16                  # TT7: lo que baja un titular de tres renglones, en fracción del alto
 ALTO_LISTA = 176                     # TT7: lo que ocupa la fila de casillas sobre el borde de abajo de la zona
+DEL_MOTOR = ("girar", "salir", "irse")   # acciones que el motor le da a cualquier objeto (las demás son de la ficha de cada uno)
+LADOS = ("izq", "der", "arriba", "abajo")   # de dónde sale un objeto con `salir` y hacia dónde se va con `irse`
 OBJETIVO_S, DURO_S = (60.0, 90.0), (50.0, 105.0)   # TT8: abre con «¿Sabías que…?» y EXPLICA
 TOMA_MAX_S, TOMAS_MIN = 9.0, 9       # TT8
 ESCENA_S = (24.0, 30.0)              # TT10: una escena (sin corte) avisa pasados 24 s y falla pasados 30
@@ -280,11 +282,37 @@ def revisar(T, trabajo, cat=None):
             F.append("TT2 toma %d: su frase deja ≈ %.1f s para mover la cámara o el objeto (mínimo %.1f): es un salto; junta la toma con la vecina o quita el movimiento"
                      % (n, dur - esp, MOVER_MIN_S))
         if ac is not None:
-            if not isinstance(ac, dict) or not (ac.get("tipo") == "girar" or ac.get("tipo") in acciones):
-                F.append("TT2 toma %d: `accion.tipo` «%s» no es una acción de «%s» (girar%s)" % (n, (ac or {}).get("tipo") if isinstance(ac, dict) else ac, oid,
-                                                                                              "".join(", " + k for k in acciones if k != "girar")))
+            if not isinstance(ac, dict) or not (ac.get("tipo") in DEL_MOTOR or ac.get("tipo") in acciones):
+                F.append("TT2 toma %d: `accion.tipo` «%s» no es una acción de «%s» (%s%s)" % (n, (ac or {}).get("tipo") if isinstance(ac, dict) else ac, oid, ", ".join(DEL_MOTOR),
+                                                                                           "".join(", " + k for k in acciones if k not in DEL_MOTOR)))
             elif ac["tipo"] == "girar" and not isinstance(ac.get("grados"), (int, float)):
                 F.append("TT2 toma %d: `accion` girar lleva `grados` (el signo es el sentido)" % n)
+            elif ac["tipo"] == "irse":
+                a = ac.get("a", "abajo")
+                if not (a in LADOS or (isinstance(a, list) and len(a) == 2 and all(isinstance(v, (int, float)) for v in a))):
+                    F.append("TT2 toma %d: `accion` irse lleva `a`: %s, o [x, y] en radios del objeto" % (n, ", ".join(LADOS)))
+                if ac.get("dice") and dentro(ac["dice"], dice) < 0:
+                    F.append("TT2 toma %d: el objeto se va con «%s», que no está en su frase («%s»)" % (n, ac["dice"], dice))
+                for j in range(n, len(tomas)):               # después de irse ya no está: nada se le cuelga en lo que queda de su escena
+                    if estados[j]["corte"]:
+                        break
+                    if tomas[j].get("papeles") or tomas[j].get("instrumentos") or tomas[j].get("accion"):
+                        F.append("TT2 toma %d: el objeto ya se fue (toma %d) y esta toma lo mueve o le cuelga algo: abre otra escena o quítalo" % (j + 1, n))
+            elif ac["tipo"] == "salir":
+                de = ac.get("de", "izq")
+                if not (de in LADOS or (isinstance(de, list) and len(de) == 2 and all(isinstance(v, (int, float)) for v in de))):
+                    F.append("TT2 toma %d: `accion` salir lleva `de`: %s, o [x, y] en radios del objeto" % (n, ", ".join(LADOS)))
+                if n == 1:
+                    F.append("TT2 toma 1: el cuadro 0 enseña el objeto (TT3): `salir` no abre el video; ponlo en otra escena")
+                if ac.get("dice") and dentro(ac["dice"], dice) < 0:
+                    F.append("TT2 toma %d: el objeto sale con «%s», que no está en su frase («%s»)" % (n, ac["dice"], dice))
+                i = n - 2                                    # antes de salir no se ve: nada se le cuelga en las tomas previas de su escena
+                while i >= 0 and not estados[i + 1]["corte"]:
+                    i -= 1
+                for j in range(i + 1, n - 1):
+                    if tomas[j].get("papeles") or tomas[j].get("instrumentos"):
+                        F.append("TT2 toma %d: el objeto todavía no ha salido (sale en la toma %d) y esta toma le cuelga un papel o un instrumento: pásalo a la toma %d o después"
+                                 % (j + 1, n, n))
         for clase, q in [("papel", q) for q in o.get("papeles") or []] + [("instrumento", q) for q in o.get("instrumentos") or []] + \
                         [(k, o[k]) for k in ("titular", "cifra") if isinstance(o.get(k), dict)]:
             if q.get("dice") and dentro(q["dice"], dice) < 0:

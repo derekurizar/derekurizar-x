@@ -172,6 +172,13 @@ def resolver(trabajo, formato):
             raise Falla("toma %d: «%s» no está en su frase («%s»)" % (o["n"], q["dice"], o.get("dice", "")))
         return palabras[r[0]]["start"]
 
+    def accion_de(o):
+        """La acción de una toma para el motor; `salir` e `irse` (del motor, para cualquier objeto) empiezan cuando la voz dice su `dice`."""
+        ac = o.get("accion")
+        if isinstance(ac, dict) and ac.get("tipo") in ("salir", "irse"):
+            return dict({k: v for k, v in ac.items() if k != "dice"}, t=round(cuando(o, ac, camara_de(o)["t0"]), 4))
+        return ac
+
     mundos = []
     for o in R:
         if mundos and mundos[-1]["id"] == o["mundo"]:
@@ -235,7 +242,7 @@ def resolver(trabajo, formato):
         objetos[k] = {"poses": ficha["poses"], "anclas": ficha["anclas"], "radio": ficha["radio"], "rotacion": ficha.get("rotacion"), "opciones": {"sin": sin}}
     motor = {"version": 1, "formato": formato, "paleta": paleta, "bucle": bool(T.get("bucle")), "mundos": mundos, "real": bool(real.get("real")),
              "objetos": objetos, **({"oculta": T["_oculta"]} if T.get("_oculta") else {}),
-             "tomas": [dict(camara_de(o), n=o["n"], accion=o.get("accion"), objeto=o["objeto"], corte=o["corte"], mundo=o["mundo"]) for o in R],
+             "tomas": [dict(camara_de(o), n=o["n"], accion=accion_de(o), objeto=o["objeto"], corte=o["corte"], mundo=o["mundo"]) for o in R],
              "papeles": papeles, "instrumentos": instrumentos}
     usados = {"objetos": {k: cat["objetos"][k] for k in objetos}, "mundos": {w["id"]: cat["mundos"][w["id"]] for w in mundos},
               "papeles": {p["tipo"]: cat["papeles"][p["tipo"]] for p in papeles}, "instrumentos": {p["tipo"]: cat["instrumentos"][p["tipo"]] for p in instrumentos}}

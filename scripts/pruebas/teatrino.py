@@ -99,6 +99,12 @@ negativo("TT2", "una escena que abre sin decir su pose", tomas(lambda t: t[3].po
 negativo("TT2", "la cámara espera más de lo que dura su frase", tomas(lambda t: t[0]["camara"].update(espera=30)))
 negativo("TT2", "una frase demasiado corta para mover la cámara", tomas(lambda t: t[6].update(dice="Por abajo.")))
 negativo("TT2", "una acción que el objeto no tiene", tomas(lambda t: t[7].update(accion={"tipo": "explotar"})))
+negativo("TT2", "un objeto que sale de un lado que no existe", tomas(lambda t: t[4].update(accion={"tipo": "salir", "de": "atras"})), espera="salir lleva")
+negativo("TT2", "un objeto que se va hacia un lado que no existe", tomas(lambda t: t[7].update(accion={"tipo": "irse", "a": "lejos"})), espera="irse lleva")
+negativo("TT2", "algo colgado de un objeto que ya se fue", tomas(lambda t: t[4].update(accion={"tipo": "irse", "a": "abajo"})), espera="ya se fue")
+negativo("TT2", "un objeto que sale en el cuadro 0", tomas(lambda t: t[0].update(accion={"tipo": "salir", "de": "izq"})), espera="no abre el video")
+negativo("TT2", "un papel colgado de un objeto que todavía no ha salido",
+         tomas(lambda t: (t[4].update(accion={"tipo": "salir", "de": "izq"}), t[3].update(papeles=[{"tipo": "etiqueta", "ancla": "centro", "lineas": ["A", "B", "C"]}]))), espera="no ha salido")
 negativo("TT2", "un instrumento anclado a una palabra que su frase no dice", tomas(lambda t: t[9]["instrumentos"][0].update(dice="kilómetros")))
 negativo("TT3", "el cuadro 0 no abre a sangre", tomas(lambda t: t[0]["camara"].update(de="heroe")))
 negativo("TT3", "el gancho sin titular", tomas(lambda t: t[0].pop("titular")))
@@ -132,7 +138,7 @@ negativo("TT9", "una acción que no vuelve a su reposo", tomas(lambda t: t[9].up
 negativo("TT9", "abre plegado, se despliega y no vuelve: el último cuadro no es el primero", tomas(lambda t: t[9].update(accion={"tipo": "antena", "de": 0, "a": 1})))
 negativo("TT9", "termina en otra escena que la del cuadro 0", tomas(lambda t: t[8].update(mundo="estudio")), espera="termina")
 negativo("TT10", "una toma que no trae nada nuevo", tomas(lambda t: (t[2].pop("titular"), t[2].pop("camara"))), espera="nada nuevo")
-negativo("TT10", "una escena de más de 30 s sin corte", tomas(lambda t: (t[8].pop("mundo"), t[8].pop("objeto"), t[10]["camara"].update(a="perfil"))), espera="sin un corte")
+negativo("TT10", "una escena de más de 30 s sin corte", tomas(lambda t: (t[8].pop("mundo"), t[8].pop("objeto"), t[8].pop("accion"), t[10]["camara"].update(a="perfil"))), espera="sin un corte")
 negativo("TT11", "sin pregunta ni pago", lambda T: (T.pop("pregunta"), T.pop("pago")))
 negativo("TT11", "la pregunta llega tarde", lambda T: T.update(pregunta={"toma": 6}), espera="antes")
 negativo("TT11", "la toma de la pregunta no pregunta", lambda T: T.update(pregunta={"toma": 3}), espera="ninguna pregunta")
@@ -203,6 +209,9 @@ ok(g["capa"]["cierre"]["frase"] == T0["tomas"][-1]["dice"], "la capa lleva el ci
 ok(g["duracion_s"] >= 45 and g["capa"]["seguir"] and 0.35 * g["duracion_s"] < g["capa"]["seguir"]["t"] < 0.7 * g["duracion_s"], "desde 45 s, el «Sígueme» de mitad cae cerca del 50 %")
 ok(set(motor["objetos"]) == {"cubesat", "quetzal1"} and [o["n"] for o in tm if o["corte"]] == [4, 9] and tm[3]["objeto"] == "quetzal1" and tm[8]["objeto"] == "cubesat",
    "el motor recibe un objeto por escena y sabe dónde hay corte")
+ok(tm[8]["accion"]["tipo"] == "salir" and "dice" not in tm[8]["accion"] and tm[8]["t0"] <= tm[8]["accion"]["t"] <= tm[8]["t1"],
+   "`salir` le llega al motor con el segundo en que la voz dice su palabra")
+ok((round(tm[8]["accion"]["t"], 3), FL.SFX_SALIR) in FL.efectos_de(trabajo_de("sfx-salir")), "el objeto que sale suena cuando sale")
 ok({"obj-cubesat-aluminio", "obj-quetzal1-aluminio"} <= set(colores) and all(k.startswith(("tt-", "obj-")) for k in colores), "los materiales de cada objeto viajan en variables propias")
 ok([w["id"] for w in motor["mundos"]] == ["orbita", "estudio", "orbita"], "los mundos, un tramo por escena")
 T = copy.deepcopy(T0)
