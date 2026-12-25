@@ -1,9 +1,11 @@
 // Mundo del teatrino: «orbita». Un mundo es un juego de TELONES: recortes de papel planos que nunca se ven en
 // perspectiva; el motor solo los traslada y los escala según la cámara (paralaje).
-// Contrato: telones(W, H, kit) → [{ id, fondo, sombra, svg }], del más lejano al más cercano.
+// Contrato: telones(W, H, kit) → [{ id, fondo, sombra, svg, entra?, gira? }], del más lejano al más cercano.
 //   · fondo   0 = infinitamente lejos (no se mueve) … 1 = a la distancia del objeto (se mueve como él);
 //   · sombra  el recorte proyecta sombra sobre el de atrás;
 //   · svg     marcado SVG en píxeles del cuadro; los colores, por las clases .tt-telon (capas.css); toda clase empieza con «tt-».
+//   · entra   opcional: { de: [dx, dy], dur }: al abrirse la escena el recorte se desliza desde ahí hasta su sitio;
+//   · gira    opcional: { grados, dur, cx, cy }: gira esos grados sobre ese punto mientras dura y luego queda quieto.
 // `referencia` nombra la pose del objeto en la que los telones están en su sitio.
 export default {
   id: "orbita",

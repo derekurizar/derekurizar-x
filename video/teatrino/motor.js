@@ -23,6 +23,7 @@ const color = (n) => new THREE.Color(css(n));
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const lerp = (a, b, u) => a + (b - a) * u;
 const entraSale = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const sale = (u) => 1 - Math.pow(1 - u, 3);
 function azar(semilla) {                                    // mulberry32: todo lo «al azar» sale de una semilla
   let a = semilla >>> 0;
   return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -51,6 +52,10 @@ function textura(lado, pinta) {
   return t;
 }
 const kit = { color, css, azar, textura, escapar, formato: TT.formato, W, H, zona: Z };
+// los materiales de cada objeto viven en variables propias (--obj-<id>-<material>): dos objetos pueden llamar igual a uno suyo
+const propia = (id, n) => (n.startsWith("--obj-") ? "--obj-" + id + "-" + n.slice(6) : n);
+const kitDe = (id) => Object.assign({}, kit, { color: (n) => color(propia(id, n)), css: (n) => css(propia(id, n)) });
+const SIN_OBJETO = (TT.oculta || []).includes("objeto");
 
 function entorno() {                                        // oscuro, con tiras de luz: de ahí salen los brillos del objeto
   const s = new THREE.Scene();
@@ -69,13 +74,16 @@ function entorno() {                                        // oscuro, con tiras
   return t;
 }
 
-// ── el objeto y la cámara ────────────────────────────────────────────────────────────────────────────────────────────
-let OBJ = null, giroBase = 0;
+// ── los objetos (uno por escena) y la cámara ─────────────────────────────────────────────────────────────────────────
+// Un teatro puede traer varios objetos, pero en cada toma se ve UNO: el de su escena. Cuando cambia el objeto o el mundo
+// hay CORTE: la cámara no viaja desde la escena anterior, aparece ya en la pose de la nueva.
+const OBJS = {};
+let OBJ = null;                                             // el objeto de la toma en curso
 const dir = new THREE.Vector3(), mira = new THREE.Vector3(), der = new THREE.Vector3(), arr = new THREE.Vector3(), aux = new THREE.Vector3(), centro = new THREE.Vector3();
-function poseDe(x) {
+function poseDe(x, obj) {
   if (x == null) return null;
-  const nombre = typeof x === "string" ? x : x.pose, base = nombre ? OBJ.poses[nombre] : {};
-  if (nombre && !base) throw new Error("teatrino: el objeto «" + USADOS.objeto.id + "» no tiene la pose «" + nombre + "»");
+  const nombre = typeof x === "string" ? x : x.pose, base = nombre ? obj.poses[nombre] : {};
+  if (nombre && !base) throw new Error("teatrino: el objeto «" + obj.id + "» no tiene la pose «" + nombre + "»");
   const p = Object.assign({}, base, typeof x === "string" ? {} : x);
   return { az: p.az || 0, el: p.el || 0, dist: p.dist, giro: p.giro || 0, mira: p.mira || [0, 0, 0], encuadre: p.encuadre || [0, 0] };
 }
@@ -83,36 +91,45 @@ const mezcla = (a, b, u) => ({
   az: lerp(a.az, b.az, u), el: lerp(a.el, b.el, u), dist: a.dist * Math.pow(b.dist / a.dist, u), giro: lerp(a.giro, b.giro, u),
   mira: a.mira.map((v, i) => lerp(v, b.mira[i], u)), encuadre: a.encuadre.map((v, i) => lerp(v, b.encuadre[i], u)),
 });
-let TOMAS = [], ACCIONES = [];
+let TOMAS = [];
 function preparaTomas() {
   let antes = null;
-  ACCIONES = TT.tomas.filter((o) => o.accion && o.accion.tipo !== "girar").map((o) => ({ t0: o.t0, mov: Math.max(0.001, o.mov), tipo: o.accion.tipo, datos: o.accion }));
-  for (const a of ACCIONES) if (!(OBJ.acciones && OBJ.acciones[a.tipo])) throw new Error("teatrino: el objeto «" + USADOS.objeto.id + "» no tiene la acción «" + a.tipo + "»");
   const vistas = new Set();
-  for (const a of ACCIONES) { a.primera = !vistas.has(a.tipo); vistas.add(a.tipo); }
   TOMAS = TT.tomas.map((o) => {
-    const b = poseDe(o.a) || antes, a = poseDe(o.de) || antes || b;
-    if (!b) throw new Error("teatrino: la primera toma necesita una pose en `a`");
+    const obj = OBJS[o.objeto];
+    if (!obj) throw new Error("teatrino: la toma " + o.n + " pide el objeto «" + o.objeto + "», que no se cargó");
+    if (o.corte) antes = null;
+    const b = poseDe(o.a, obj) || antes, a = poseDe(o.de, obj) || antes || b;
+    if (!b) throw new Error("teatrino: la toma " + o.n + " abre escena y necesita una pose en `camara.a`");
     antes = b;
-    return { t0: o.t0, mov: Math.max(0.001, o.mov), a, b, quieta: !o.a || JSON.stringify(a) === JSON.stringify(b), giro: (o.accion && o.accion.tipo === "girar" && o.accion.grados) || 0 };
+    let accion = null;
+    if (o.accion && o.accion.tipo !== "girar") {            // una acción propia del objeto (desplegar, abrir…)
+      if (!(obj.acciones && obj.acciones[o.accion.tipo])) throw new Error("teatrino: el objeto «" + obj.id + "» no tiene la acción «" + o.accion.tipo + "»");
+      const clave = obj.id + ":" + o.accion.tipo;
+      accion = { tipo: o.accion.tipo, datos: o.accion, primera: !vistas.has(clave) };
+      vistas.add(clave);
+    }
+    return { t0: o.t0, mov: Math.max(0.001, o.mov), a, b, obj, accion, quieta: !o.a || JSON.stringify(a) === JSON.stringify(b),
+             giro: (o.accion && o.accion.tipo === "girar" && o.accion.grados) || 0 };
   });
 }
-function poseEn(t) {
+function tomaEn(t) {
   let k = 0;
   for (let i = 0; i < TOMAS.length; i++) if (TOMAS[i].t0 <= t) k = i;
-  const o = TOMAS[k];
-  return o.quieta ? o.b : mezcla(o.a, o.b, entraSale(clamp01((t - o.t0) / o.mov)));
+  return TOMAS[k];
 }
-// las acciones propias del objeto (desplegar, abrir…): desde su reposo, cada una ya empezada con su avance; sin estado.
-// Antes de la PRIMERA acción de cada clase, el objeto ya está como ella empieza (plegado desde el cuadro 0, no de un salto).
+const poseEn = (o, t) => (o.quieta ? o.b : mezcla(o.a, o.b, entraSale(clamp01((t - o.t0) / o.mov))));
+// Las acciones: cada objeto desde su reposo, cada acción ya empezada con su avance; sin estado. Antes de la PRIMERA acción
+// de cada clase, el objeto ya está como ella empieza (plegado desde su primer cuadro, no de un salto).
 function aplicaAcciones(t) {
-  if (OBJ.reposo) OBJ.reposo();
-  for (const a of ACCIONES) {
-    if (t >= a.t0) OBJ.acciones[a.tipo](entraSale(clamp01((t - a.t0) / a.mov)), a.datos);
-    else if (a.primera) OBJ.acciones[a.tipo](0, a.datos);
+  for (const id in OBJS) if (OBJS[id].reposo) OBJS[id].reposo();
+  for (const o of TOMAS) {
+    if (!o.accion) continue;
+    if (t >= o.t0) o.obj.acciones[o.accion.tipo](entraSale(clamp01((t - o.t0) / o.mov)), o.accion.datos);
+    else if (o.accion.primera) o.obj.acciones[o.accion.tipo](0, o.accion.datos);
   }
 }
-const giroEn = (t) => TOMAS.reduce((s, o) => s + (o.giro ? o.giro * entraSale(clamp01((t - o.t0) / o.mov)) : 0), 0);
+const giroEn = (obj, t) => TOMAS.reduce((s, o) => s + (o.obj === obj && o.giro ? o.giro * entraSale(clamp01((t - o.t0) / o.mov)) : 0), 0);
 function ponCamara(p) {
   const az = p.az * DEG, el = p.el * DEG, medio = Math.tan(FOV * DEG / 2);
   dir.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
@@ -133,40 +150,47 @@ const TITULARES = (M.capa && M.capa.titulares) || [], PIE_TITULAR = Z.tit_y + 0.
 let MUNDOS = [], PAPELES = [], INSTRUMENTOS = [];
 function armaDosD() {
   MUNDOS = TT.mundos.map((w) => {
-    const mod = USADOS.mundos[w.id], g = document.createElementNS(NS, "g"), ref = poseDe(mod.referencia || "heroe");
-    g.setAttribute("id", "tt-m-" + w.id);
+    const mod = USADOS.mundos[w.id], g = document.createElementNS(NS, "g");
     const telones = mod.telones(W, H, kit).map((o) => {
       const n = document.createElementNS(NS, "g");
       if (o.sombra) n.setAttribute("filter", "url(#tt-som)");
       n.innerHTML = o.svg; g.appendChild(n);
-      return { n, fondo: o.fondo };
+      return { n, fondo: o.fondo, entra: o.entra, gira: o.gira };
     });
     svgTelones.appendChild(g);
-    return { g, telones, ref, desde: w.desde, hasta: w.hasta };
+    return { g, telones, referencia: mod.referencia || "heroe", desde: w.desde, hasta: w.hasta };
   });
   PAPELES = TT.papeles.map((p) => ({ p, v: USADOS.papeles[p.tipo].arma(svgPapel, p.datos || {}, kit) }));
   INSTRUMENTOS = TT.instrumentos.map((p) => ({ p, v: USADOS.instrumentos[p.tipo].arma(svgPapel, p.datos || {}, kit) }));
 }
 
 function renderAt(tiempo) {
-  const t = Math.min(DUR, Math.max(0, tiempo)), p = poseEn(t);
+  const t = Math.min(DUR, Math.max(0, tiempo)), toma = tomaEn(t), p = poseEn(toma, t);
+  OBJ = toma.obj;
   aplicaAcciones(t);
-  OBJ.grupo.rotation.y = giroBase + giroEn(t) * DEG;
+  for (const id in OBJS) OBJS[id].grupo.visible = OBJS[id] === OBJ && !SIN_OBJETO;   // en cada toma, un solo objeto
+  OBJ.grupo.rotation.y = OBJ.giroBase + giroEn(OBJ, t) * DEG;
   OBJ.grupo.updateMatrixWorld(true);
   ponCamara(p);
   renderer.render(escena, camara);
 
-  // telones del mundo que toca: cuanto más lejos, menos se mueven
+  // telones del mundo que toca: cuanto más lejos, menos se mueven. Están en su sitio en la pose de referencia del objeto.
+  const ref = OBJ.poses[(MUNDOS.find((w) => t >= w.desde && t < w.hasta) || MUNDOS[0]).referencia] || OBJ.poses.heroe || p;
+  const zoom = ref.dist / p.dist;
   for (const w of MUNDOS) {
     const visto = t >= w.desde && t < w.hasta;
     w.g.style.visibility = visto ? "visible" : "hidden";
     if (!visto) continue;
-    const zoom = w.ref.dist / p.dist, dx = KX * (w.ref.az - p.az), dy = KY * (w.ref.el - p.el);
+    const dx = KX * ((ref.az || 0) - p.az), dy = KY * ((ref.el || 0) - p.el), tau = t - w.desde;
     for (const o of w.telones) {
-      o.n.setAttribute("transform", `translate(${(o.fondo * dx).toFixed(2)} ${(o.fondo * dy).toFixed(2)}) translate(${W / 2} ${Z.centro_y}) scale(${Math.pow(zoom, o.fondo).toFixed(4)}) translate(${-W / 2} ${-Z.centro_y})`);
+      // al abrirse su escena un telón puede ENTRAR (se desliza desde `de` hasta su sitio) y GIRAR (unos grados y se queda):
+      // el recorte de papel llega con la frase y después queda quieto
+      let vivo = "";
+      if (o.entra) { const k = 1 - sale(clamp01(tau / (o.entra.dur || 0.7))); vivo += ` translate(${(o.entra.de[0] * k).toFixed(2)} ${(o.entra.de[1] * k).toFixed(2)})`; }
+      if (o.gira) vivo += ` rotate(${(o.gira.grados * sale(clamp01(tau / (o.gira.dur || 3)))).toFixed(3)} ${o.gira.cx} ${o.gira.cy})`;
+      o.n.setAttribute("transform", `translate(${(o.fondo * dx).toFixed(2)} ${(o.fondo * dy).toFixed(2)}) translate(${W / 2} ${Z.centro_y}) scale(${Math.pow(zoom, o.fondo).toFixed(4)}) translate(${-W / 2} ${-Z.centro_y})` + vivo);
     }
   }
-  const refDist = (MUNDOS.find((w) => t >= w.desde && t < w.hasta) || MUNDOS[0]).ref.dist, zoom = refDist / p.dist;
   const c = aPantalla(centro.set(0, 0, 0).applyMatrix4(OBJ.grupo.matrixWorld)) || [W / 2, Z.centro_y];
   const radio = OBJ.radio / (p.dist * Math.tan(FOV * DEG / 2)) * H / 2;
   halo.style.transform = `translate(${c[0].toFixed(1)}px, ${c[1].toFixed(1)}px) scale(${Math.min(2.4, Math.max(0.5, zoom)).toFixed(3)})`;
@@ -193,19 +217,22 @@ window.__hf.buildReady["maqueta"] = (async () => {
   const clave = new THREE.DirectionalLight(color("--tt-luz"), 2.3); clave.position.set(-3, 4.2, 4);
   const contra = new THREE.DirectionalLight(color("--acento"), 2.1); contra.position.set(4.5, 1.6, -2.5);
   escena.add(clave, contra, new THREE.HemisphereLight(color("--ink"), color("--tt-fondo2"), 0.3));
-  const ficha = TT.objeto || {};                          // las poses, las anclas, el radio y el reposo son datos de la ficha
-  OBJ = Object.assign({ poses: {}, anclas: {}, radio: 1 }, USADOS.objeto.arma(THREE, kit, ficha.opciones || {}));
-  for (const k of ["poses", "anclas", "radio"]) if (ficha[k]) OBJ[k] = ficha[k];
-  if (ficha.rotacion) OBJ.grupo.rotation.set(ficha.rotacion[0], ficha.rotacion[1], ficha.rotacion[2]);
-  giroBase = OBJ.grupo.rotation.y;
-  // el banco de pruebas mide el objeto por diferencia: una vez sin él y otra como silueta plana y clara
-  if ((TT.oculta || []).includes("objeto")) OBJ.grupo.visible = false;
-  if ((TT.oculta || []).includes("silueta")) { const plano = new THREE.MeshBasicMaterial({ color: color("--ink") }); OBJ.grupo.traverse((o) => { if (o.isMesh) o.material = plano; }); }
-  OBJ.grupo.updateMatrixWorld(true);
-  escena.add(OBJ.grupo);
+  for (const id of Object.keys(USADOS.objetos)) {          // cada objeto, con los datos de su ficha (poses, anclas, radio, reposo)
+    const ficha = TT.objetos[id] || {};
+    const obj = Object.assign({ id, poses: {}, anclas: {}, radio: 1 }, USADOS.objetos[id].arma(THREE, kitDe(id), ficha.opciones || {}));
+    for (const k of ["poses", "anclas", "radio"]) if (ficha[k]) obj[k] = ficha[k];
+    if (ficha.rotacion) obj.grupo.rotation.set(ficha.rotacion[0], ficha.rotacion[1], ficha.rotacion[2]);
+    obj.giroBase = obj.grupo.rotation.y;
+    // el banco de pruebas mide el objeto por diferencia: una vez sin él y otra como silueta plana y clara
+    if ((TT.oculta || []).includes("silueta")) { const plano = new THREE.MeshBasicMaterial({ color: color("--ink") }); obj.grupo.traverse((o) => { if (o.isMesh) o.material = plano; }); }
+    obj.grupo.updateMatrixWorld(true);
+    escena.add(obj.grupo);
+    OBJS[id] = obj;
+  }
   preparaTomas();
   armaDosD();
-  ponCamara(poseEn(0));
+  OBJ = TOMAS[0].obj;
+  ponCamara(poseEn(TOMAS[0], 0));
   await renderer.compileAsync(escena, camara);
   renderAt(0);
   window.__maquetaLista = true;

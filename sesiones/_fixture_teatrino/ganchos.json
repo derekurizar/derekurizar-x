@@ -3,8 +3,8 @@
   "ganchos": [
     {
       "id": "g1",
-      "familia": "sabias",
-      "dice": "¿Sabías que Guatemala tuvo su propio satélite en el espacio?",
+      "familia": "hecho",
+      "dice": "¿Sabías que Guatemala tuvo su propio satélite dando vueltas en el espacio?",
       "titular": "Guatemala tuvo un satélite propio en el espacio",
       "objeto": "cubesat",
       "abre": "panel",
@@ -14,8 +14,8 @@
     },
     {
       "id": "g2",
-      "familia": "contraste",
-      "dice": "En Guatemala se armó un satélite que cabía en una mano.",
+      "familia": "tamano",
+      "dice": "¿Sabías que en Guatemala se armó un satélite que cabía en una mano?",
       "titular": "Un satélite que cabía en una mano",
       "objeto": "cubesat",
       "abre": "panel",
@@ -25,9 +25,9 @@
     },
     {
       "id": "g3",
-      "familia": "contraste",
-      "dice": "¿Cómo llegó al espacio un satélite hecho en Guatemala?",
-      "titular": "Un satélite hecho en Guatemala",
+      "familia": "quien",
+      "dice": "¿Sabías que un grupo de universitarios de Guatemala puso un satélite en órbita?",
+      "titular": "Universitarios en órbita",
       "objeto": "cubesat",
       "abre": "panel",
       "respaldo": [
@@ -36,8 +36,8 @@
     },
     {
       "id": "g4",
-      "familia": "contraste",
-      "dice": "Un cubo de 10 centímetros llevó a Guatemala al espacio.",
+      "familia": "cifra",
+      "dice": "¿Sabías que un cubo de 10 centímetros llevó a Guatemala al espacio?",
       "titular": "10 centímetros en órbita",
       "objeto": "cubesat",
       "abre": "panel",
@@ -47,9 +47,9 @@
     },
     {
       "id": "g5",
-      "familia": "contraste",
-      "dice": "Guatemala puso en órbita un satélite armado en una universidad.",
-      "titular": "Armado en una universidad",
+      "familia": "duracion",
+      "dice": "¿Sabías que el satélite de Guatemala dio vueltas a la Tierra durante 211 días?",
+      "titular": "211 días dando vueltas",
       "objeto": "cubesat",
       "abre": "panel",
       "respaldo": [

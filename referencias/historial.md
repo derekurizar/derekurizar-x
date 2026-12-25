@@ -99,6 +99,12 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
   `/sabias` y `/explica`). Quedan para después el «¿Por qué…?» con un objeto símbolo y el alta en `/agenda`. El piloto
   en movimiento que lo probó: `sesiones/piloto-teatrino/`.
 
+- `/teatrino`, corrección del mismo día tras ver el primer video (Quetzal-1, 45 s): «dura bien poco y explica bien
+  poco». El formato **abre con «¿Sabías que…?» pero después explica y muestra lo que haga falta, con dinamismo y
+  cambios de escena** como los videos de referencia. Decidió 60–90 s y rehacer Quetzal-1 como prueba. Cambia: un objeto
+  3D **por toma** (como decía el plan; el primer motor lo cerró a uno por video), cortes de escena, la pregunta y su
+  pago (TT11), que cada toma traiga algo nuevo (TT10) y los cinco ganchos con «¿Sabías que…».
+
 ## Notas que salieron de las guías al entrar `/teatrino` (2026-12-24)
 
 Cada núcleo de rol estaba en su techo de palabras: para citar el modo teatrino salió de cada uno una nota de historial.

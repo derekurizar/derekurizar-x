@@ -4,7 +4,7 @@
 Parte del fixture (sesiones/_fixture_teatrino, que PASA) y aplica mutaciones: cada una tiene que AÑADIR una falla de su
 regla; no basta con que la sigla salga en la salida.
 
-  TT0–TT9   scripts/teatrino_gates.py: al menos un negativo por regla sobre teatro.json, objeto.json y los datos
+  TT0–TT11  scripts/teatrino_gates.py: al menos un negativo por regla sobre teatro.json, objeto.json y los datos
   TG1–TG4   scripts/teatrino_flujo.py: los 5 ganchos y los 5 cierres
   la geometría de scripts/teatrino_geo.py coincide con lo que el banco midió en cada pose (catálogo → medidas)
   el banco de módulos (scripts/teatrino_objeto.py): su lint muerde (color escrito, azar, clase sin «tt-», red) y el
@@ -66,7 +66,7 @@ def trabajo_de(nombre, teatro=None, objeto=None, datos=None, extra=None):
 
 T0, O0 = leer(os.path.join(FIX, "teatro.json")), leer(os.path.join(FIX, "objeto.json"))
 base_f, base_a = TG.revisar(copy.deepcopy(T0), trabajo_de("base"))
-ok(base_f == [], "el fixture pasa TT0–TT9 (llegó: %s)" % base_f[:3])
+ok(base_f == [], "el fixture pasa TT0–TT11 (llegó: %s)" % base_f[:3])
 ok("_mundo" not in json.dumps(T0) and all("_mundo" not in o for o in T0["tomas"]), "revisar no deja marcas en el teatro que recibe")
 
 
@@ -90,40 +90,54 @@ negativo("TT0", "una clave que el contrato no conoce", tomas(lambda t: t[0].upda
 negativo("TT0", "otra versión", lambda T: T.update(version=2))
 negativo("TT0", "una paleta que no es de Noche", lambda T: T.update(paleta="fucsia"))
 negativo("TT1", "un objeto que no está en el catálogo", lambda T: T["objeto"].update(id="quetzalito"))
+negativo("TT1", "una escena pide un objeto que no existe", tomas(lambda t: t[3].update(objeto="cohete-inventado")), espera="cohete-inventado")
 negativo("TT1", "un mundo que no está en el catálogo", tomas(lambda t: t[2].update(mundo="luna")))
 negativo("TT1", "quitar un rasgo que no es opcional", lambda T: T["objeto"].update(sin=["paneles"]))
-negativo("TT2", "una pose que el objeto no tiene", tomas(lambda t: t[3]["camara"].update(a="cenital")), espera="cenital")
+negativo("TT2", "una pose que el objeto de esa escena no tiene", tomas(lambda t: t[6]["camara"].update(a="cenital")), espera="cenital")
+negativo("TT2", "una pose que es de otro objeto", tomas(lambda t: t[9]["camara"].update(a="abajo")), espera="abajo")
+negativo("TT2", "una escena que abre sin decir su pose", tomas(lambda t: t[3].pop("camara")), espera="abre escena")
 negativo("TT2", "la cámara espera más de lo que dura su frase", tomas(lambda t: t[0]["camara"].update(espera=30)))
-negativo("TT2", "una frase demasiado corta para mover la cámara", tomas(lambda t: t[2].update(dice="Diez.")))
-negativo("TT2", "una acción que el objeto no tiene", tomas(lambda t: t[3].update(accion={"tipo": "explotar"})))
-negativo("TT2", "un instrumento anclado a una palabra que su frase no dice", tomas(lambda t: t[5]["instrumentos"][0].update(dice="kilómetros")))
+negativo("TT2", "una frase demasiado corta para mover la cámara", tomas(lambda t: t[6].update(dice="Por abajo.")))
+negativo("TT2", "una acción que el objeto no tiene", tomas(lambda t: t[7].update(accion={"tipo": "explotar"})))
+negativo("TT2", "un instrumento anclado a una palabra que su frase no dice", tomas(lambda t: t[9]["instrumentos"][0].update(dice="kilómetros")))
 negativo("TT3", "el cuadro 0 no abre a sangre", tomas(lambda t: t[0]["camara"].update(de="heroe")))
 negativo("TT3", "el gancho sin titular", tomas(lambda t: t[0].pop("titular")))
-negativo("TT3", "la primera frase no dice Guatemala", tomas(lambda t: t[0].update(dice="¿Sabías que hubo un satélite propio en el espacio?")))
-negativo("TT4", "un rasgo dibujado sin respaldo", mut_o=lambda O: O["rasgos"].pop("antena"), espera="antena")
-negativo("TT4", "un respaldo que no está verificado", mut_o=lambda O: O["rasgos"]["cubo"].update(respaldo=["inventado-1"]))
+negativo("TT3", "la primera frase no dice Guatemala", tomas(lambda t: t[0].update(dice="¿Sabías que hubo un satélite propio dando vueltas en el espacio?")))
+negativo("TT3", "no abre con «¿Sabías que»", tomas(lambda t: t[0].update(dice="En Guatemala hubo un satélite propio dando vueltas en el espacio.")), espera="Sabías")
+negativo("TT4", "un rasgo dibujado sin respaldo", mut_o=lambda O: O["objetos"]["cubesat"]["rasgos"].pop("antena"), espera="antena")
+negativo("TT4", "el objeto de la segunda escena sin ficha", mut_o=lambda O: O["objetos"].pop("quetzal1"), espera="quetzal1")
+negativo("TT4", "un respaldo que no está verificado", mut_o=lambda O: O["objetos"]["cubesat"]["rasgos"]["cubo"].update(respaldo=["inventado-1"]))
 negativo("TT4", "el mundo afirma un lugar sin respaldo", mut_o=lambda O: O.update(mundos={}), espera="orbita")
-negativo("TT4", "la etiqueta dice otro nombre", tomas(lambda t: t[1]["papeles"][0].update(lineas=["SATÉLITE", "TIKAL-1", "UVG"])))
-negativo("TT5", "una toma sin respaldo", tomas(lambda t: t[3].pop("respaldo")))
-negativo("TT5", "la pantalla redondea la cifra", tomas(lambda t: t[2]["cifra"].update(valor="11 cm")))
-negativo("TT5", "la cifra sin instrumento", tomas(lambda t: t[2].pop("instrumentos")))
-negativo("TT5", "la cifra respaldada por algo que no es una cifra verificada", tomas(lambda t: t[2]["cifra"].update(respaldo="nada")))
-negativo("TT6", "una lista de una sola casilla", tomas(lambda t: t[3]["instrumentos"][0].update(items=[{"texto": "Estudiantes", "dice": "estudiantes"}])))
-negativo("TT6", "las casillas en otro orden que la voz", tomas(lambda t: t[3]["instrumentos"][0]["items"].reverse()))
-negativo("TT7", "la etiqueta cuelga fuera de la zona segura", tomas(lambda t: t[1]["papeles"][0].update(hilo=420)), espera="etiqueta")
-negativo("TT7", "el objeto diminuto sin aro", tomas(lambda t: t[4].update(instrumentos=[{"tipo": "sello", "texto": "2020"}])), espera="aro")
+negativo("TT4", "la etiqueta dice otro nombre", tomas(lambda t: t[3]["papeles"][0].update(lineas=["SATÉLITE", "TIKAL-1", "UVG"])))
+negativo("TT5", "una toma sin respaldo", tomas(lambda t: t[5].pop("respaldo")))
+negativo("TT5", "la pantalla redondea la cifra", tomas(lambda t: t[4]["cifra"].update(valor="11 cm")))
+negativo("TT5", "la cifra sin instrumento", tomas(lambda t: t[4].pop("instrumentos")))
+negativo("TT5", "la cifra respaldada por algo que no es una cifra verificada", tomas(lambda t: t[4]["cifra"].update(respaldo="nada")))
+negativo("TT6", "una lista de una sola casilla", tomas(lambda t: t[5]["instrumentos"][0].update(items=[{"texto": "Estudiantes", "dice": "estudiantes"}])))
+negativo("TT6", "las casillas en otro orden que la voz", tomas(lambda t: t[5]["instrumentos"][0]["items"].reverse()))
+negativo("TT7", "la etiqueta cuelga fuera de la zona segura", tomas(lambda t: t[3]["papeles"][0].update(hilo=520)), espera="etiqueta")
+negativo("TT7", "el objeto diminuto sin aro", tomas(lambda t: t[8].update(instrumentos=[{"tipo": "sello", "texto": "2020"}])), espera="aro")
 negativo("TT7", "un titular que no cabe", tomas(lambda t: t[0]["titular"].update(texto="Guatemala tuvo un satélite propio en el espacio y casi nadie se enteró de eso")))
-negativo("TT7", "un papel que sigue con la cámara a sangre", tomas(lambda t: t[5].update(papeles=[{"tipo": "etiqueta", "ancla": "centro", "lineas": ["A", "QUETZAL-1", "B"], "dura": "siempre"}])))
-negativo("TT7", "un ancla que el objeto no tiene", tomas(lambda t: t[1]["papeles"][0].update(ancla="la-luna")))
-negativo("TT7", "el objeto tapa la fila de casillas", tomas(lambda t: t[3]["camara"].update(a="arriba")), espera="casillas")
-negativo("TT8", "menos de cinco tomas", lambda T: T.update(tomas=[T["tomas"][0], T["tomas"][2], T["tomas"][4], T["tomas"][6]]))
-negativo("TT8", "la voz anuncia el video", tomas(lambda t: t[1].update(dice="En este video te cuento que se llamaba Quetzal-{1:m}.")))
+negativo("TT7", "un papel que sigue con la cámara a sangre", tomas(lambda t: t[10].update(papeles=[{"tipo": "etiqueta", "ancla": "centro", "lineas": ["A", "QUETZAL-1", "B"], "dura": "siempre"}])), espera="a sangre")
+negativo("TT7", "un ancla que el objeto no tiene", tomas(lambda t: t[3]["papeles"][0].update(ancla="la-luna")))
+negativo("TT7", "el objeto tapa la fila de casillas", tomas(lambda t: t[5]["camara"].update(a="heroe")), espera="casillas")
+negativo("TT8", "menos de nueve tomas", lambda T: T.update(tomas=T["tomas"][:4] + T["tomas"][8:]), espera="tomas")
+negativo("TT8", "dura menos de 50 s", lambda T: T.update(tomas=T["tomas"][:3] + T["tomas"][8:]), espera="50")
+negativo("TT8", "la voz anuncia el video", tomas(lambda t: t[2].update(dice="En este video te cuento por qué parecía imposible para un país así.")))
 negativo("TT8", "el cierre no es la última toma", tomas(lambda t: (t[-1].pop("cierre"), t[1].update(cierre=True))))
-negativo("TT8", "una frase de más de 9 segundos", tomas(lambda t: t[5].update(dice=t[5]["dice"][:-1] + ", una vuelta tras otra, sin parar, de día y de noche, por encima de casi todos los países del mundo, hasta que se quedó sin batería.")))
+negativo("TT8", "una frase de más de 9 segundos", tomas(lambda t: t[9].update(dice=t[9]["dice"][:-1] + ", una vuelta tras otra, sin parar, de día y de noche, por encima de casi todos los países del mundo, hasta quedarse sin batería.")))
 negativo("TT9", "el bucle no vuelve a su pose", tomas(lambda t: t[-1]["camara"].update(a="heroe")))
 negativo("TT9", "el bucle termina girado", tomas(lambda t: t[-1].update(accion={"tipo": "girar", "grados": -45})))
-negativo("TT9", "una acción que no vuelve a su reposo", tomas(lambda t: t[5].update(accion={"tipo": "antena", "de": 1, "a": 0})))
-negativo("TT9", "abre plegado, se despliega y no vuelve: el último cuadro no es el primero", tomas(lambda t: t[5].update(accion={"tipo": "antena", "de": 0, "a": 1})))
+negativo("TT9", "una acción que no vuelve a su reposo", tomas(lambda t: t[9].update(accion={"tipo": "antena", "de": 1, "a": 0})))
+negativo("TT9", "abre plegado, se despliega y no vuelve: el último cuadro no es el primero", tomas(lambda t: t[9].update(accion={"tipo": "antena", "de": 0, "a": 1})))
+negativo("TT9", "termina en otra escena que la del cuadro 0", tomas(lambda t: t[8].update(mundo="estudio")), espera="termina")
+negativo("TT10", "una toma que no trae nada nuevo", tomas(lambda t: (t[2].pop("titular"), t[2].pop("camara"))), espera="nada nuevo")
+negativo("TT10", "una escena de más de 30 s sin corte", tomas(lambda t: (t[8].pop("mundo"), t[8].pop("objeto"), t[10]["camara"].update(a="perfil"))), espera="sin un corte")
+negativo("TT11", "sin pregunta ni pago", lambda T: (T.pop("pregunta"), T.pop("pago")))
+negativo("TT11", "la pregunta llega tarde", lambda T: T.update(pregunta={"toma": 6}), espera="antes")
+negativo("TT11", "la toma de la pregunta no pregunta", lambda T: T.update(pregunta={"toma": 3}), espera="ninguna pregunta")
+negativo("TT11", "se paga en la toma siguiente", lambda T: T.update(pago={"toma": 3}), espera="siguiente")
+negativo("TT11", "el pago es el cierre", lambda T: T.update(pago={"toma": 12}), espera="cierre")
 
 # sin bucle, lo de TT9 no se exige; y un rasgo opcional sin respaldo se resuelve quitándolo
 T = copy.deepcopy(T0)
@@ -131,7 +145,7 @@ T["bucle"] = False
 T["tomas"][-1]["camara"]["a"] = "heroe"
 ok(not [x for x in TG.revisar(T, trabajo_de("sinbucle", T))[0] if x.startswith("TT9")], "sin `bucle`, TT9 no exige nada")
 T, O = copy.deepcopy(T0), copy.deepcopy(O0)
-O["rasgos"].pop("antena")
+O["objetos"]["cubesat"]["rasgos"].pop("antena")
 T["objeto"]["sin"] = ["antena"]
 ok(TG.revisar(T, trabajo_de("sinantena", T, O))[0] == [], "un rasgo opcional sin respaldo se quita con `objeto.sin` y pasa")
 
@@ -148,10 +162,11 @@ def neg_g(regla, que, mut, revisar=FL.revisar_ganchos, base=G0, clave="ganchos")
 
 
 neg_g("TG1", "cuatro ganchos", lambda g: g.pop())
-neg_g("TG1", "un gancho de dos oraciones", lambda g: g[1].update(dice="En Guatemala se armó un satélite. Cabía en una mano."))
-neg_g("TG1", "un gancho que no dice Guatemala", lambda g: g[3].update(dice="Un cubo de 10 centímetros llegó al espacio."))
-neg_g("TG2", "todos abren igual", lambda g: [x.update(dice="¿Sabías que Guatemala tuvo satélite número %d?" % i) for i, x in enumerate(g)])
-neg_g("TG2", "ninguno abre con «En Guatemala»", lambda g: g[1].update(dice="Guatemala armó un satélite que cabía en una mano."))
+neg_g("TG1", "un gancho de dos oraciones", lambda g: g[1].update(dice="¿Sabías que en Guatemala se armó un satélite? Cabía en una mano."))
+neg_g("TG1", "un gancho que no dice Guatemala", lambda g: g[3].update(dice="¿Sabías que un cubo de 10 centímetros llegó al espacio?"))
+neg_g("TG2", "todos entran por el mismo lado", lambda g: [x.update(dice="¿Sabías que Guatemala tuvo satélite número %d?" % i) for i, x in enumerate(g)])
+neg_g("TG2", "uno no abre con «¿Sabías que»", lambda g: g[1].update(dice="En Guatemala se armó un satélite que cabía en una mano."))
+neg_g("TG2", "las cinco de la misma familia", lambda g: [x.update(familia="hecho") for x in g])
 neg_g("TG3", "abre con una pose que no es a sangre", lambda g: g[0].update(abre="heroe"))
 neg_g("TG3", "un respaldo sin verificar", lambda g: g[2].update(respaldo=["inventado"]))
 neg_g("TG4", "un cierre que anuncia el final", lambda c: c[1].update(dice="En resumen, hoy otros estudiantes ya diseñan el siguiente."), FL.revisar_cierres, C0, "cierres")
@@ -160,7 +175,7 @@ neg_g("TG4", "cinco cierres que empiezan igual", lambda c: [x.update(dice="Su mi
 
 # el gancho y el cierre elegidos son los de la primera y la última toma
 T = copy.deepcopy(T0)
-T["tomas"][0]["dice"] = "¿Sabías que Guatemala mandó un satélite propio al espacio?"
+T["tomas"][0]["dice"] = "¿Sabías que Guatemala mandó un satélite propio a dar vueltas al espacio?"
 f, _ = FL.tras_gates(trabajo_de("elegido", T), T)
 ok([x for x in f if x.startswith("TT3")], "negativo TT3: la primera toma no dice el gancho elegido")
 T = copy.deepcopy(T0)
@@ -171,8 +186,8 @@ ok([x for x in f if x.startswith("V5")], "negativo V5: falta el caption de una p
 # ── la locución: una escena de voz por toma, las cifras en palabras, el gancho en su propio nodo ─────────────────────
 loc, f = FL.locucion(T0, leer(os.path.join(FIX, "video3d.json")))
 ok(f == [] and loc["n_escenas"] == len(T0["tomas"]) and loc["escenas"][0]["tipo"] == "gancho" and loc["escenas"][-1]["tipo"] == "cierre", "la locución trae una escena por toma")
-ok("diez centímetros" in loc["escenas"][2]["voz"] and "dos mil veinte" in loc["escenas"][4]["voz"] and "10" in loc["escenas"][2]["pantalla"], "la voz dice las cifras en palabras y la pantalla las deja en dígitos")
-ok("{" not in loc["escenas"][1]["pantalla"] and "uno" in loc["escenas"][1]["voz"].lower(), "una marca de género ({1:m}) no llega a la pantalla")
+ok("diez centímetros" in loc["escenas"][4]["voz"] and "dos mil veinte" in loc["escenas"][8]["voz"] and "10" in loc["escenas"][4]["pantalla"], "la voz dice las cifras en palabras y la pantalla las deja en dígitos")
+ok("{" not in loc["escenas"][3]["pantalla"] and "uno" in loc["escenas"][3]["voz"].lower(), "una marca de género ({1:m}) no llega a la pantalla")
 ok(loc["secuencias"][0]["escenas"] == [1] and all(len(s["escenas"]) <= 3 for s in loc["secuencias"]), "el gancho se graba solo y las demás tomas en secuencias de hasta tres")
 
 # ── el motor de tiempos ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -180,21 +195,27 @@ g, motor, usados, colores = TT.resolver(trabajo_de("tiempos"), "9:16")
 tm = motor["tomas"]
 ok(all(a["t1"] <= b["t0"] for a, b in zip(tm, tm[1:])) and all(o["t0"] + o["mov"] <= o["t1"] + 1e-6 for o in tm), "cada toma cae en su frase y su movimiento termina con ella")
 cas = next(q for q in motor["instrumentos"] if q["tipo"] == "casillas")
-ok(len(cas["datos"]["tiempos"]) == 2 and 0 <= cas["datos"]["tiempos"][0] < cas["datos"]["tiempos"][1] and cas["hasta"] <= tm[4]["t0"] + 1e-6,
+ok(len(cas["datos"]["tiempos"]) == 2 and 0 <= cas["datos"]["tiempos"][0] < cas["datos"]["tiempos"][1] and cas["hasta"] <= tm[6]["t0"] + 1e-6,
    "cada casilla entra en su palabra y la lista se va con su toma")
 sello = next(q for q in motor["instrumentos"] if q["tipo"] == "sello")
-ok(tm[5]["t0"] < sello["t"] < tm[5]["t1"], "el sello entra cuando la voz dice su palabra, no al empezar la toma")
-ok(g["capa"]["cierre"]["frase"] == T0["tomas"][-1]["dice"] and g["capa"]["seguir"] is None, "la capa lleva el cierre y, en menos de 45 s, ningún «Sígueme» a mitad")
-ok(set(motor["objeto"]["poses"]) >= {"panel", "heroe"} and motor["objeto"]["rotacion"] and all(k.startswith(("tt-", "obj-")) for k in colores), "el motor recibe la ficha del objeto y los colores como variables")
+ok(tm[9]["t0"] < sello["t"] < tm[9]["t1"], "el sello entra cuando la voz dice su palabra, no al empezar la toma")
+ok(g["capa"]["cierre"]["frase"] == T0["tomas"][-1]["dice"], "la capa lleva el cierre")
+ok(g["duracion_s"] >= 45 and g["capa"]["seguir"] and 0.35 * g["duracion_s"] < g["capa"]["seguir"]["t"] < 0.7 * g["duracion_s"], "desde 45 s, el «Sígueme» de mitad cae cerca del 50 %")
+ok(set(motor["objetos"]) == {"cubesat", "quetzal1"} and [o["n"] for o in tm if o["corte"]] == [4, 9] and tm[3]["objeto"] == "quetzal1" and tm[8]["objeto"] == "cubesat",
+   "el motor recibe un objeto por escena y sabe dónde hay corte")
+ok({"obj-cubesat-aluminio", "obj-quetzal1-aluminio"} <= set(colores) and all(k.startswith(("tt-", "obj-")) for k in colores), "los materiales de cada objeto viajan en variables propias")
+ok([w["id"] for w in motor["mundos"]] == ["orbita", "estudio", "orbita"], "los mundos, un tramo por escena")
 T = copy.deepcopy(T0)
-T["tomas"].insert(5, dict(copy.deepcopy(T0["tomas"][5]), dice="Y siguió dando vueltas durante 211 días más, sin que casi nadie lo supiera, sobre mares, selvas, desiertos y ciudades enteras."))
-for k in range(3):
-    T["tomas"].insert(5, {"dice": "Pasó sobre el país una y otra vez, cada pocas horas, siempre a la misma altura.", "respaldo": ["fx-h3"]})
-g2, _, _, _ = TT.resolver(trabajo_de("largo", T), "9:16")
-ok(g2["duracion_s"] >= 45 and g2["capa"]["seguir"] and 0.35 * g2["duracion_s"] < g2["capa"]["seguir"]["t"] < 0.7 * g2["duracion_s"], "desde 45 s, el «Sígueme» de mitad cae cerca del 50 %")
+T["tomas"][3]["papeles"][0]["dura"] = "siempre"
+_, m2, _, _ = TT.resolver(trabajo_de("corte", T), "9:16")
+ok(abs(m2["papeles"][0]["hasta"] - m2["tomas"][8]["t0"]) < 1e-6, "lo que cuelga de un objeto se va en el corte, aunque pida durar siempre")
+T = copy.deepcopy(T0)
+T["tomas"] = T["tomas"][:3] + T["tomas"][-1:]
+g2, _, _, _ = TT.resolver(trabajo_de("corto", T), "9:16")
+ok(g2["duracion_s"] < 45 and g2["capa"]["seguir"] is None, "en menos de 45 s no hay «Sígueme» a mitad")
 try:
     T = copy.deepcopy(T0)
-    T["tomas"][3]["instrumentos"][0]["items"][0]["dice"] = "astronautas"
+    T["tomas"][5]["instrumentos"][0]["items"][0]["dice"] = "astronautas"
     TT.resolver(trabajo_de("ancla", T), "9:16")
     ok(False, "negativo: una casilla con una palabra que la voz no dice detiene al motor")
 except TT.Falla:
@@ -287,7 +308,7 @@ shutil.rmtree(entrega, ignore_errors=True)
 
 # ── el registro de reglas y la tabla ─────────────────────────────────────────────────────────────────────────────────
 r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "teatrino.py"), "reglas", "--para", "director"], capture_output=True, text=True)
-ok(r.returncode == 0 and all(("**TT%d**" % i) in r.stdout for i in range(10)), "teatrino.py reglas --para director imprime TT0–TT9")
+ok(r.returncode == 0 and all(("**TT%d**" % i) in r.stdout for i in range(12)), "teatrino.py reglas --para director imprime TT0–TT11")
 r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "teatrino.py"), "teatro", os.path.join(TMP, "base"), "--check"], capture_output=True, text=True)
 ok(r.returncode == 0 and "0 fallas" in r.stdout and os.path.exists(os.path.join(TMP, "base", "locucion.json")), "teatro --check pasa sobre el fixture y deja locucion.json: %s" % r.stdout[-200:])
 
@@ -301,7 +322,7 @@ else:
        "make teatrino-fixture deja la entrega completa: %s" % (r.stdout + r.stderr)[-400:])
     if r.returncode == 0:
         gj = leer(os.path.join(ent, "guion.json"))
-        ok(gj["tipo"] == "video3d" and gj["id"] == "video3d-_fixture_teatrino" and gj["motor"] == "teatrino" and gj["objeto"] == "cubesat" and gj["fixture"] is True and gj["creditos_voz"] is None,
+        ok(gj["tipo"] == "video3d" and gj["id"] == "video3d-_fixture_teatrino" and gj["motor"] == "teatrino" and gj["objeto"] == "cubesat" and gj["objetos_teatro"] == ["cubesat", "quetzal1"] and gj["fixture"] is True and gj["creditos_voz"] is None,
            "el guion.json de entrega es de la familia /video-3d, con su id, su motor y su objeto")
         r2 = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "teatrino.py"), "entregar", os.path.join(FIX, "trabajo")], cwd=RAIZ, capture_output=True, text=True)
         ok(r2.returncode == 1 and "voz falsa" in r2.stdout, "negativo: una voz falsa no se entrega a videos3d/ (solo con --salida)")

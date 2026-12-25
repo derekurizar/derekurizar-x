@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""teatrino_gates.py — los gates del guion visual del teatrino (TRABAJO/teatro.json): TT0–TT9.
+"""teatrino_gates.py — los gates del guion visual del teatrino (TRABAJO/teatro.json): TT0–TT11.
 
 Miden datos, no píxeles: el contrato de teatro.json, el catálogo (design/teatrino/catalogo.json), la ficha verificada
 del objeto (TRABAJO/objeto.json), las cifras y los hechos verificados del TRABAJO y la geometría de scripts/teatrino_geo.py.
@@ -21,22 +21,25 @@ import teatrino_geo as GEO   # noqa: E402
 CATALOGO = os.path.join(RAIZ, "design", "teatrino", "catalogo.json")
 FORMATOS = ("9:16", "4:5")
 CAR_S, PAUSA_S, COLA_S = 15.5, 0.42, 3.0
-MUNDOS_MAX = 3                       # TT1
+MUNDOS_MAX, OBJETOS_MAX = 6, 4       # TT1: los que caben en 60–90 s sin que ninguno pase de largo
 MOVER_MIN_S = 1.0                    # TT2: una frase más corta no mueve la cámara ni el objeto
 ESPERA_GANCHO_S = 1.0                # TT3: lo que el objeto aguanta a sangre antes de que la cámara salga
 DIMINUTO_PX = 160                    # TT7: por debajo de este diámetro el objeto pide aro
 ALTO_TITULAR = 0.16                  # TT7: lo que baja un titular de tres renglones, en fracción del alto
 ALTO_LISTA = 176                     # TT7: lo que ocupa la fila de casillas sobre el borde de abajo de la zona
-OBJETIVO_S, DURO_S = (30.0, 45.0), (25.0, 60.0)   # TT8
-TOMA_MAX_S, TOMAS_MIN = 9.0, 5       # TT8
+OBJETIVO_S, DURO_S = (60.0, 90.0), (50.0, 105.0)   # TT8: abre con «¿Sabías que…?» y EXPLICA
+TOMA_MAX_S, TOMAS_MIN = 9.0, 9       # TT8
+ESCENA_S = (24.0, 30.0)              # TT10: una escena (sin corte) avisa pasados 24 s y falla pasados 30
+PREGUNTA_S = 15.0                    # TT11: la pregunta se abre en los primeros 15 s
+RE_SABIAS = re.compile(r"^[¿«\s]*sab[ií]as\s+que\b", re.I)
 CIERRE_MAX = 160                     # TT8 (F9)
 TEXTO_MAX = {"titular": 60, "cifra.valor": 8, "cifra.rotulo": 28, "etiqueta.nombre": 12, "etiqueta.linea": 18,
              "aro.texto": 14, "sello.texto": 10, "sello.sub": 22, "casilla": 22, "regla.texto": 8, "aviso": 28}
 RE_ANUNCIA = re.compile(r"\b(al final|vas a ver|qu[ée]date|no te vayas|en este video|te voy a contar|hasta el final|s[ií]gueme)\b", re.I)
 RE_GUATEMALA = re.compile(r"\bguatemal\w*|\bchap[ií]n\w*", re.I)
 CLAVES = {"": {"_comentario", "version", "motor", "fixture", "paleta", "bucle", "objeto", "tomas", "caption", "gancho", "cierre", "tema",
-               "idea", "palabra_clave", "fps", "duracion_s", "aviso", "_oculta"},
-          "toma": {"dice", "mundo", "acto", "camara", "accion", "papeles", "instrumentos", "titular", "cifra", "cierre", "respaldo", "nota"},
+               "idea", "palabra_clave", "fps", "duracion_s", "aviso", "objetos", "pregunta", "pago", "_oculta"},
+          "toma": {"dice", "mundo", "objeto", "acto", "camara", "accion", "papeles", "instrumentos", "titular", "cifra", "cierre", "respaldo", "nota"},
           "camara": {"de", "a", "espera", "mov"}, "objeto": {"id", "sin"},
           "titular": {"texto", "kicker", "dice"}, "cifra": {"valor", "rotulo", "fuente", "respaldo", "dice"}}
 
@@ -121,67 +124,80 @@ def respaldos(trabajo):
     return ids, cifras
 
 
-def canales_iniciales(T, ficha):
-    """Cómo está cada canal del objeto en el cuadro 0: como empieza su primera acción (`de`) o, sin acciones, en su reposo."""
+def objetos_de(T, cat):
+    """El objeto de cada toma (se hereda, como el mundo) → [id por toma]."""
+    actual, out = (T.get("objeto") or {}).get("id") if isinstance(T.get("objeto"), dict) else None, []
+    for o in T.get("tomas") or []:
+        actual = (o.get("objeto") if isinstance(o.get("objeto"), str) else None) or actual
+        out.append(actual)
+    return out
+
+
+def canales_iniciales(T, oid, ficha, ids):
+    """Cómo está cada canal de un objeto en su primer cuadro: como empieza su primera acción (`de`) o en su reposo."""
     canales = {a["canal"]: a.get("reposo", 0) for a in (ficha.get("acciones") or {}).values() if a.get("canal")}
     vistos = set()
-    for o in T.get("tomas") or []:
+    for o, k in zip(T.get("tomas") or [], ids):
         ac = o.get("accion") if isinstance(o.get("accion"), dict) else {}
-        canal = ((ficha.get("acciones") or {}).get(ac.get("tipo")) or {}).get("canal")
+        canal = ((ficha.get("acciones") or {}).get(ac.get("tipo")) or {}).get("canal") if k == oid else None
         if canal and canal not in vistos:
             vistos.add(canal)
             canales[canal] = ac.get("de", 0)
     return canales
 
 
-def recorrido(T, ficha):
-    """El estado en que TERMINA cada toma: [{pose, giro, mundo, canales}] (None si la toma no se puede seguir)."""
-    pose, giro, mundo, canales, out = None, 0.0, None, canales_iniciales(T, ficha), []
-    for o in T.get("tomas") or []:
-        c = o.get("camara") or {}
+def recorrido(T, cat):
+    """El estado en que TERMINA cada toma: [{objeto, pose, giro, mundo, corte, canales}]. Un cambio de objeto o de mundo
+    es un corte: la pose no se hereda de la escena anterior."""
+    ids = objetos_de(T, cat)
+    fichas_o = {k: (cat.get("objetos") or {}).get(k) or {} for k in set(ids)}
+    canales = {k: canales_iniciales(T, k, f, ids) for k, f in fichas_o.items()}
+    giros, pose, mundo, previo, out = {}, None, None, None, []
+    for i, (o, oid) in enumerate(zip(T.get("tomas") or [], ids)):
+        m = o.get("mundo") or mundo or next(iter(cat.get("mundos") or {}), None)
+        corte = bool(i) and (oid != previo or m != mundo)
+        if corte:
+            pose = None
+        mundo, previo = m, oid
+        c = o.get("camara") if isinstance(o.get("camara"), dict) else {}
         if isinstance(c.get("a"), str):
             pose = c["a"]
         elif pose is None and isinstance(c.get("de"), str):
             pose = c["de"]
-        ac = o.get("accion") or {}
+        ac = o.get("accion") if isinstance(o.get("accion"), dict) else {}
+        acciones = fichas_o[oid].get("acciones") or {}
         if ac.get("tipo") == "girar" and isinstance(ac.get("grados"), (int, float)):
-            giro += ac["grados"]
-        elif ac.get("tipo") in (ficha.get("acciones") or {}):
-            canal = ficha["acciones"][ac["tipo"]].get("canal")
-            if canal:
-                canales[canal] = ac.get("a", 1)
-        mundo = o.get("mundo") or mundo
-        out.append({"pose": pose, "giro": giro, "mundo": mundo, "canales": dict(canales)})
+            giros[oid] = giros.get(oid, 0.0) + ac["grados"]
+        elif ac.get("tipo") in acciones and acciones[ac["tipo"]].get("canal"):
+            canales[oid][acciones[ac["tipo"]]["canal"]] = ac.get("a", 1)
+        out.append({"objeto": oid, "pose": pose, "giro": giros.get(oid, 0.0), "mundo": mundo, "corte": corte, "canales": dict(canales[oid])})
     return out
 
 
-def alcance(tomas, i, dura):
-    """Los índices de las tomas en que sigue en pantalla lo que entró en la toma i con ese `dura`."""
+def alcance(estados, tomas, i, dura):
+    """Los índices de las tomas en que sigue en pantalla lo que entró en la toma i con ese `dura` (nunca cruza un corte)."""
+    fin = next((j for j in range(i + 1, len(tomas)) if estados[j]["corte"]), len(tomas))
     if dura == "siempre":
-        return list(range(i, len(tomas)))
+        return list(range(i, fin))
     if isinstance(dura, int) and not isinstance(dura, bool):
-        return list(range(i, min(len(tomas), i + max(1, dura))))
+        return list(range(i, min(fin, i + max(1, dura))))
     if dura == "mundo":
-        out, mundo = [i], tomas[i].get("_mundo")
-        for j in range(i + 1, len(tomas)):
-            if tomas[j].get("_mundo") != mundo or tomas[j].get("cierre"):
-                break
-            out.append(j)
-        return out
+        return list(range(i, next((j for j in range(i + 1, fin) if tomas[j].get("cierre")), fin)))
     return [i]
 
 
+def ficha_objeto(FO, oid):
+    """La ficha verificada de un objeto dentro de <TRABAJO>/objeto.json: {objetos: {id: {nombre, rasgos}}} o, con un solo
+    objeto, la forma corta {id, nombre, rasgos}."""
+    if not isinstance(FO, dict):
+        return None
+    if isinstance(FO.get("objetos"), dict):
+        return FO["objetos"].get(oid)
+    return FO if FO.get("id") == oid else None
+
+
 def revisar(T, trabajo, cat=None):
-    """Los gates TT0–TT9 sobre teatro.json → (fallas, avisos). Cada mensaje empieza con su regla y dice el arreglo."""
-    try:
-        return _revisar(T, trabajo, cat)
-    finally:
-        for o in (T.get("tomas") if isinstance(T, dict) and isinstance(T.get("tomas"), list) else []):
-            if isinstance(o, dict):
-                o.pop("_mundo", None)
-
-
-def _revisar(T, trabajo, cat):
+    """Los gates TT0–TT11 sobre teatro.json → (fallas, avisos). Cada mensaje empieza con su regla y dice el arreglo."""
     F, A = [], []
     cat = cat or leer(CATALOGO, {})
     tokens = leer(os.path.join(RAIZ, "design", "tokens.json"), {})
@@ -203,44 +219,55 @@ def _revisar(T, trabajo, cat):
             if not isinstance(obj, dict):
                 F.append("TT0 toma %d: `%s` es un objeto" % (n, donde))
                 continue
-            malas = sorted(set(obj) - CLAVES[donde] - ({"_mundo"} if donde == "toma" else set()))
+            malas = sorted(set(obj) - CLAVES[donde])
             if malas:
                 F.append("TT0 toma %d: %s no conoce la clave «%s» (las suyas: %s)" % (n, "la toma" if donde == "toma" else "`%s`" % donde, malas[0], ", ".join(sorted(CLAVES[donde]))))
         for k in ("papeles", "instrumentos"):
             if not isinstance(o.get(k) or [], list) or not all(isinstance(q, dict) and q.get("tipo") for q in o.get(k) or []):
                 F.append("TT0 toma %d: `%s` es una lista de {tipo, …}" % (n, k))
-    ob = T.get("objeto") if isinstance(T.get("objeto"), dict) else {}
-    ficha = (cat.get("objetos") or {}).get(ob.get("id"))
-    # ── TT1: un objeto, pocos mundos ─────────────────────────────────────────────────────────────────────────────────
-    if not ficha:
-        F.append("TT1 `objeto.id` «%s» no está en el catálogo (%s): un objeto que falta se le pide al constructor con un brief"
-                 % (ob.get("id"), ", ".join(cat.get("objetos") or {}) or "vacío"))
+    # ── TT1: un objeto por toma, pocos objetos y pocos mundos ────────────────────────────────────────────────────────
+    C_obj, C_mun = cat.get("objetos") or {}, cat.get("mundos") or {}
+    ids = objetos_de(T, cat)
+    for n, (o, oid) in enumerate(zip(tomas, ids), 1):
+        if oid not in C_obj:
+            F.append("TT1 toma %d: el objeto «%s» no está en el catálogo (%s): un objeto que falta se le pide al constructor con un brief"
+                     % (n, oid, ", ".join(C_obj) or "vacío"))
+        if o.get("mundo") and o["mundo"] not in C_mun:
+            F.append("TT1 toma %d: el mundo «%s» no está en el catálogo (%s)" % (n, o["mundo"], ", ".join(C_mun)))
+    if [x for x in F if x.startswith("TT1")]:
         return F, A
-    opcionales = {r["id"] for r in ficha.get("rasgos") or [] if r.get("opcional")}
-    for r in ob.get("sin") or []:
-        if r not in opcionales:
-            F.append("TT1 `objeto.sin` quita «%s», que no es un rasgo opcional de «%s» (opcionales: %s)" % (r, ob["id"], ", ".join(sorted(opcionales)) or "ninguno"))
-    mundo = None
-    for n, o in enumerate(tomas, 1):
-        mundo = o.get("mundo") or mundo or next(iter(cat.get("mundos") or {}), None)
-        o["_mundo"] = mundo
-        if o.get("mundo") and o["mundo"] not in (cat.get("mundos") or {}):
-            F.append("TT1 toma %d: el mundo «%s» no está en el catálogo (%s)" % (n, o["mundo"], ", ".join(cat.get("mundos") or {})))
-    usados = list(dict.fromkeys(o["_mundo"] for o in tomas))
-    if len(usados) > MUNDOS_MAX:
-        F.append("TT1 el teatro pasa por %d mundos (%s): van a lo más %d; un «¿Sabías que…?» cabe en uno o dos" % (len(usados), ", ".join(usados), MUNDOS_MAX))
+    base = (T.get("objeto") or {}).get("id")
+
+    def sin_de(oid):
+        return ((T.get("objeto") or {}).get("sin") if oid == base else ((T.get("objetos") or {}).get(oid) or {}).get("sin")) or []
+
+    for oid in dict.fromkeys(ids):
+        opcionales = {r["id"] for r in C_obj[oid].get("rasgos") or [] if r.get("opcional")}
+        for r in sin_de(oid):
+            if r not in opcionales:
+                F.append("TT1 `sin` quita «%s», que no es un rasgo opcional de «%s» (opcionales: %s)" % (r, oid, ", ".join(sorted(opcionales)) or "ninguno"))
+    estados = recorrido(T, cat)
+    usados_o, usados_m = list(dict.fromkeys(ids)), list(dict.fromkeys(e["mundo"] for e in estados))
+    if len(usados_o) > OBJETOS_MAX:
+        F.append("TT1 el teatro usa %d objetos (%s): van a lo más %d; cada uno necesita tiempo para reconocerse" % (len(usados_o), ", ".join(usados_o), OBJETOS_MAX))
+    if len(usados_m) > MUNDOS_MAX:
+        F.append("TT1 el teatro pasa por %d mundos (%s): van a lo más %d" % (len(usados_m), ", ".join(usados_m), MUNDOS_MAX))
     # ── TT2: todo nace en una frase ──────────────────────────────────────────────────────────────────────────────────
-    poses, acciones = ficha.get("poses") or {}, ficha.get("acciones") or {}
     pose = None
-    for n, o in enumerate(tomas, 1):
+    for n, (o, oid, E0) in enumerate(zip(tomas, ids, estados), 1):
+        ficha = C_obj[oid]
+        poses, acciones = ficha.get("poses") or {}, ficha.get("acciones") or {}
         dice, c, ac = str(o.get("dice") or "").strip(), o.get("camara") if isinstance(o.get("camara"), dict) else {}, o.get("accion")
+        if E0["corte"]:
+            pose = None
         if len(fichas(dice)) < 2:
             F.append("TT2 toma %d: sin `dice` (la frase literal de la voz, de al menos dos palabras): cada toma nace en una frase" % n)
         for k in ("de", "a"):
             if c.get(k) is not None and c[k] not in poses:
-                F.append("TT2 toma %d: `camara.%s` «%s» no es una pose de «%s» (%s); una pose nueva se le pide al constructor" % (n, k, c[k], ob["id"], ", ".join(poses)))
-        if n == 1 and not (c.get("a") in poses or c.get("de") in poses):
-            F.append("TT2 toma 1: la primera toma dice desde dónde se mira (`camara.de` o `camara.a`, una pose de «%s»)" % ob["id"])
+                F.append("TT2 toma %d: `camara.%s` «%s» no es una pose de «%s» (%s); una pose nueva se le pide al constructor" % (n, k, c[k], oid, ", ".join(poses)))
+        if (n == 1 or E0["corte"]) and not (c.get("a") in poses or c.get("de") in poses):
+            F.append("TT2 toma %d: %s y dice desde dónde se mira (`camara.de` o `camara.a`, una pose de «%s»: %s)"
+                     % (n, "abre el video" if n == 1 else "abre escena (cambia el objeto o el mundo)", oid, ", ".join(poses)))
         mueve = (c.get("a") in poses and c.get("a") != (c.get("de") if c.get("de") in poses else pose)) or bool(ac)
         dur = segundos(dice)
         esp, mov = c.get("espera") or 0, c.get("mov")
@@ -249,12 +276,12 @@ def _revisar(T, trabajo, cat):
         elif esp + (mov or 0) > dur + 0.05:
             F.append("TT2 toma %d: la cámara espera %.1f s y se mueve %.1f s, y su frase dura ≈ %.1f s: nada se mueve fuera de su frase; acorta `espera` o `mov`, o alarga la frase"
                      % (n, esp, mov or 0, dur))
-        if mueve and dur - esp < MOVER_MIN_S:
+        if mueve and pose is not None and dur - esp < MOVER_MIN_S:
             F.append("TT2 toma %d: su frase deja ≈ %.1f s para mover la cámara o el objeto (mínimo %.1f): es un salto; junta la toma con la vecina o quita el movimiento"
                      % (n, dur - esp, MOVER_MIN_S))
         if ac is not None:
             if not isinstance(ac, dict) or not (ac.get("tipo") == "girar" or ac.get("tipo") in acciones):
-                F.append("TT2 toma %d: `accion.tipo` «%s» no es una acción de «%s» (girar%s)" % (n, (ac or {}).get("tipo") if isinstance(ac, dict) else ac, ob["id"],
+                F.append("TT2 toma %d: `accion.tipo` «%s» no es una acción de «%s» (girar%s)" % (n, (ac or {}).get("tipo") if isinstance(ac, dict) else ac, oid,
                                                                                               "".join(", " + k for k in acciones if k != "girar")))
             elif ac["tipo"] == "girar" and not isinstance(ac.get("grados"), (int, float)):
                 F.append("TT2 toma %d: `accion` girar lleva `grados` (el signo es el sentido)" % n)
@@ -269,48 +296,52 @@ def _revisar(T, trabajo, cat):
     if F:
         return F, A
     # ── TT3: el cuadro 0 ─────────────────────────────────────────────────────────────────────────────────────────────
-    o1, c1 = tomas[0], tomas[0].get("camara") or {}
+    o1, c1, f1 = tomas[0], tomas[0].get("camara") or {}, C_obj[ids[0]]
     abre = c1.get("de") or c1.get("a")
     evento = isinstance(o1.get("accion"), dict) and o1["accion"].get("tipo") != "girar"
-    if abre not in (ficha.get("a_sangre") or []) and not evento:
+    if abre not in (f1.get("a_sangre") or []) and not evento:
         F.append("TT3 el cuadro 0 mira «%s»: abre con el objeto a sangre (`camara.de`: %s) o con una acción del objeto en la primera toma"
-                 % (abre, " | ".join(ficha.get("a_sangre") or []) or "esta ficha no tiene pose a sangre"))
+                 % (abre, " | ".join(f1.get("a_sangre") or []) or "esta ficha no tiene pose a sangre"))
     if (c1.get("espera") or 0) > ESPERA_GANCHO_S:
         F.append("TT3 la primera toma espera %.1f s antes de moverse (máximo %.1f): el cuadro 0 se queda sin evento" % (c1["espera"], ESPERA_GANCHO_S))
     if not str((o1.get("titular") or {}).get("texto") or "").strip():
         F.append("TT3 la primera toma lleva `titular`: el gancho se lee en silencio desde el cuadro 0")
+    if not RE_SABIAS.search(llano(o1.get("dice"))):
+        F.append("TT3 la voz abre con «¿Sabías que…» (llegó «%s…»): es la apertura del formato" % " ".join(str(o1.get("dice") or "").split()[:4]))
     if not RE_GUATEMALA.search(str(o1.get("dice") or "")):
         F.append("TT3 la primera frase no dice «Guatemala»: va en la primera oración de la voz")
-    # ── TT4: la ficha verificada del objeto ──────────────────────────────────────────────────────────────────────────
-    ids, cifras = respaldos(trabajo)
+    # ── TT4: la ficha verificada de cada objeto ──────────────────────────────────────────────────────────────────────
+    ids_ok, cifras = respaldos(trabajo)
     FO = leer(os.path.join(trabajo, "objeto.json"))
-    if not isinstance(FO, dict) or FO.get("id") != ob["id"]:
-        F.append("TT4 falta la ficha verificada del objeto (%s con `id` «%s», `nombre` y, por cada rasgo dibujado, su `respaldo`): nada se dibuja sin ella"
-                 % (os.path.join(os.path.relpath(trabajo, RAIZ), "objeto.json"), ob["id"]))
-        FO = {"rasgos": {}, "mundos": {}}
 
     def sin_respaldo(lista):
-        return [x for x in (lista or []) if x not in ids]
+        return [x for x in (lista or []) if x not in ids_ok]
 
-    for r in ficha.get("rasgos") or []:
-        if r["id"] in (ob.get("sin") or []):
+    for oid in usados_o:
+        fo = ficha_objeto(FO, oid)
+        if not fo:
+            F.append("TT4 falta la ficha verificada de «%s» en %s (`nombre` y, por cada rasgo dibujado, su `respaldo`; con varios objetos, bajo `objetos.<id>`): "
+                     "nada se dibuja sin ella" % (oid, os.path.join(os.path.relpath(trabajo, RAIZ), "objeto.json")))
             continue
-        rs = ((FO.get("rasgos") or {}).get(r["id"]) or {}).get("respaldo")
-        if not rs or sin_respaldo(rs):
-            F.append("TT4 el objeto dibuja «%s» (%s) y la ficha %s: verifícalo (id en `objeto.json → rasgos.%s.respaldo`)%s"
-                     % (r["id"], r["que"], "no trae su respaldo" if not rs else "lo respalda con %s, que no está verificado" % ", ".join(sin_respaldo(rs)), r["id"],
-                        " o no lo dibujes (`objeto.sin`)" if r.get("opcional") else " o pide al constructor un objeto sin ese rasgo"))
-    for m in usados:
-        if ((cat.get("mundos") or {}).get(m) or {}).get("afirma"):
-            rs = ((FO.get("mundos") or {}).get(m) or {}).get("respaldo")
+        for r in C_obj[oid].get("rasgos") or []:
+            if r["id"] in sin_de(oid):
+                continue
+            rs = ((fo.get("rasgos") or {}).get(r["id"]) or {}).get("respaldo")
+            if not rs or sin_respaldo(rs):
+                F.append("TT4 «%s» dibuja «%s» (%s) y su ficha %s: verifícalo (`rasgos.%s.respaldo` en objeto.json)%s"
+                         % (oid, r["id"], r["que"], "no trae su respaldo" if not rs else "lo respalda con %s, que no está verificado" % ", ".join(sin_respaldo(rs)), r["id"],
+                            " o no lo dibujes (`sin`)" if r.get("opcional") else " o pide al constructor un objeto sin ese rasgo"))
+    for m in usados_m:
+        if (C_mun.get(m) or {}).get("afirma"):
+            rs = (((FO or {}).get("mundos") or {}).get(m) or {}).get("respaldo") if isinstance(FO, dict) else None
             if not rs or sin_respaldo(rs):
                 F.append("TT4 el mundo «%s» afirma que %s: lleva su respaldo verificado en `objeto.json → mundos.%s.respaldo` o se cuenta en «estudio» (ningún lugar)"
-                         % (m, cat["mundos"][m]["afirma"], m))
-    nombre = M3.normal(FO.get("nombre") or "")
-    for n, o in enumerate(tomas, 1):
+                         % (m, C_mun[m]["afirma"], m))
+    for n, (o, oid) in enumerate(zip(tomas, ids), 1):
+        nombre = (ficha_objeto(FO, oid) or {}).get("nombre")
         for q in o.get("papeles") or []:
-            if q.get("tipo") == "etiqueta" and len(q.get("lineas") or []) > 1 and q["lineas"][1] and M3.normal(q["lineas"][1]) != nombre:
-                F.append("TT4 toma %d: la etiqueta dice «%s» y la ficha del objeto se llama «%s»: el nombre de la etiqueta es el de la ficha" % (n, q["lineas"][1], FO.get("nombre")))
+            if q.get("tipo") == "etiqueta" and len(q.get("lineas") or []) > 1 and q["lineas"][1] and M3.normal(q["lineas"][1]) != M3.normal(nombre or ""):
+                F.append("TT4 toma %d: la etiqueta dice «%s» y la ficha de «%s» se llama «%s»: el nombre de la etiqueta es el de la ficha" % (n, q["lineas"][1], oid, nombre))
     # ── TT5: cada frase y cada cifra, con su respaldo ────────────────────────────────────────────────────────────────
     for n, o in enumerate(tomas, 1):
         rs = o.get("respaldo")
@@ -372,7 +403,6 @@ def _revisar(T, trabajo, cat):
                 F.append("TT7 toma %d: %s «%s» tiene %d caracteres (máximo %d): no cabe en la zona segura" % (n, que, texto, len(str(texto)), TEXTO_MAX[k]))
     if len(str(T.get("aviso") or "")) > TEXTO_MAX["aviso"]:
         F.append("TT7 el `aviso` «%s» tiene %d caracteres (máximo %d): es una nota corta junto al handle («Maqueta · no a escala»)" % (T["aviso"], len(T["aviso"]), TEXTO_MAX["aviso"]))
-    estados = recorrido(T, ficha)
     con_aro, puestos = set(), []
 
     def titular_en(i):
@@ -384,25 +414,25 @@ def _revisar(T, trabajo, cat):
                 return False
         return False
 
-    for i, o in enumerate(tomas):
+    for i, (o, oid) in enumerate(zip(tomas, ids)):
         for clase, k in (("papel", "papeles"), ("instrumento", "instrumentos")):
             for q in o.get(k) or []:
                 if q.get("tipo") not in (cat.get(k) or {}):
                     F.append("TT7 toma %d: «%s» no está en el catálogo de %s (%s)" % (i + 1, q.get("tipo"), k, ", ".join(cat.get(k) or {})))
                     continue
                 for a in ([q.get("ancla", "centro")] if clase == "papel" else [q.get(x) for x in (cat[k][q["tipo"]].get("anclas") or [])]):
-                    if a not in (ficha.get("anclas") or {}):
-                        F.append("TT7 toma %d: «%s» se apoya en el ancla «%s», que «%s» no tiene (%s)" % (i + 1, q["tipo"], a, ob["id"], ", ".join(ficha.get("anclas") or {})))
-                for j in alcance(tomas, i, q.get("dura", "toma")):
+                    if a not in (C_obj[oid].get("anclas") or {}):
+                        F.append("TT7 toma %d: «%s» se apoya en el ancla «%s», que «%s» no tiene (%s)" % (i + 1, q["tipo"], a, oid, ", ".join(C_obj[oid].get("anclas") or {})))
+                for j in alcance(estados, tomas, i, q.get("dura", "toma")):
                     puestos.append((j, clase, k, q))
                     if q["tipo"] == "aro":
                         con_aro.add(j)
     if not [x for x in F if x.startswith("TT7")]:
         for i, (o, E0) in enumerate(zip(tomas, estados)):
-            cierre = bool(o.get("cierre"))
+            ficha, cierre = C_obj[E0["objeto"]], bool(o.get("cierre"))
             for formato in FORMATOS:
                 zona = M3.zona_de(formato)
-                E = GEO.escena(ficha, E0["pose"], E0["giro"], zona, (cat["mundos"].get(E0["mundo"]) or {}).get("referencia") or "heroe")
+                E = GEO.escena(ficha, E0["pose"], E0["giro"], zona, (C_mun.get(E0["mundo"]) or {}).get("referencia") or "heroe")
                 if formato == "9:16" and not cierre and E0["pose"] not in (ficha.get("a_sangre") or []) and 2 * E["radio"] < DIMINUTO_PX and i not in con_aro:
                     F.append("TT7 toma %d: en «%s» el objeto mide ≈ %d px (menos de %d) y no lleva aro: pon el instrumento `aro` en esa toma o acerca la cámara"
                              % (i + 1, E0["pose"], 2 * E["radio"], DIMINUTO_PX))
@@ -443,7 +473,7 @@ def _revisar(T, trabajo, cat):
     que = "dura %.1f s con la voz grabada" % total if isinstance(real, dict) and real.get("real") else "dura ≈ %.1f s (estimado)" % total
     if not DURO_S[0] <= total <= DURO_S[1]:
         F.append("TT8 el teatro %s: va de %d a %d s (objetivo %d–%d): %s" % (que, DURO_S[0], DURO_S[1], OBJETIVO_S[0], OBJETIVO_S[1],
-                                                                          "quita una toma o acorta frases" if total > DURO_S[1] else "le falta una toma"))
+                                                                          "quita una toma o acorta frases" if total > DURO_S[1] else "le falta explicar: abre la pregunta y págala por pasos"))
     elif not OBJETIVO_S[0] <= total <= OBJETIVO_S[1]:
         A.append("TT8 el teatro %s: el objetivo es %d–%d s" % (que, OBJETIVO_S[0], OBJETIVO_S[1]))
     if len(tomas) < TOMAS_MIN:
@@ -461,21 +491,63 @@ def _revisar(T, trabajo, cat):
         F.append("TT8 el cierre tiene %d caracteres (máximo %d): dice la consecuencia en una frase" % (len(tomas[-1]["dice"]), CIERRE_MAX))
     # ── TT9: el bucle ────────────────────────────────────────────────────────────────────────────────────────────────
     if T.get("bucle"):
-        fin, reposo = estados[-1], canales_iniciales(T, ficha)
-        if fin["pose"] != abre:
-            F.append("TT9 con `bucle`, el último cuadro es el primero: la última toma termina en «%s» y el video abre en «%s»; llévala a `camara.a`: \"%s\" o quita `bucle`" % (fin["pose"], abre, abre))
-        if round(fin["giro"]) % 360:
-            F.append("TT9 con `bucle`, el objeto termina girado %d° respecto al cuadro 0: compensa con una acción girar de %d° o quita `bucle`" % (fin["giro"], -fin["giro"]))
-        if fin["canales"] != reposo:
-            F.append("TT9 con `bucle`, el objeto termina como empezó: %s; si el objeto no vuelve a ese estado de verdad, quita `bucle`"
-                     % ", ".join("«%s» queda en %s y el cuadro 0 arranca en %s" % (k, v, reposo.get(k)) for k, v in fin["canales"].items() if v != reposo.get(k)))
-        if fin["mundo"] != tomas[0]["_mundo"]:
-            F.append("TT9 con `bucle`, el video termina en el mundo «%s» y abre en «%s»" % (fin["mundo"], tomas[0]["_mundo"]))
+        fin = estados[-1]
+        inicio = canales_iniciales(T, ids[0], C_obj[ids[0]], ids)
+        if fin["objeto"] != ids[0] or fin["mundo"] != estados[0]["mundo"]:
+            F.append("TT9 con `bucle`, el video termina en «%s» sobre «%s» y abre en «%s» sobre «%s»: el último cuadro es el primero, o quita `bucle`"
+                     % (fin["objeto"], fin["mundo"], ids[0], estados[0]["mundo"]))
+        else:
+            if fin["pose"] != abre:
+                F.append("TT9 con `bucle`, el último cuadro es el primero: la última toma termina en «%s» y el video abre en «%s»; llévala a `camara.a`: \"%s\" o quita `bucle`" % (fin["pose"], abre, abre))
+            if round(fin["giro"]) % 360:
+                F.append("TT9 con `bucle`, el objeto termina girado %d° respecto al cuadro 0: compensa con una acción girar de %d° o quita `bucle`" % (fin["giro"], -fin["giro"]))
+            if fin["canales"] != inicio:
+                F.append("TT9 con `bucle`, el objeto termina como empezó: %s; si el objeto no vuelve a ese estado de verdad, quita `bucle`"
+                         % ", ".join("«%s» queda en %s y el cuadro 0 arranca en %s" % (k, v, inicio.get(k)) for k, v in fin["canales"].items() if v != inicio.get(k)))
+    # ── TT10: cada toma trae algo nuevo y ninguna escena se estira ───────────────────────────────────────────────────
+    pose, largo, desde = None, 0.0, 1
+
+    def escena_larga(hasta):
+        if largo > ESCENA_S[0]:
+            (F if largo > ESCENA_S[1] else A).append("TT10 la escena de las tomas %d–%d dura ≈ %.0f s sin un corte (aviso a los %.0f, falla a los %.0f): cambia de mundo o de objeto "
+                                                     "cuando cambia el tema" % (desde, hasta, largo, ESCENA_S[0], ESCENA_S[1]))
+
+    for n, (o, E0) in enumerate(zip(tomas, estados), 1):
+        c = o.get("camara") if isinstance(o.get("camara"), dict) else {}
+        if E0["corte"]:
+            escena_larga(n - 1)
+            pose, largo, desde = None, 0.0, n
+        nuevo = E0["corte"] or n == 1 or (c.get("a") is not None and c.get("a") != pose) or bool(o.get("accion")) or bool(o.get("papeles")) or bool(o.get("instrumentos")) \
+            or bool((o.get("titular") or {}).get("texto")) or bool(o.get("cifra")) or bool(o.get("cierre"))
+        if not nuevo:
+            F.append("TT10 toma %d: no trae nada nuevo a la pantalla (ni otra pose, ni una acción, ni un papel, un instrumento, un titular o una cifra): "
+                     "con cada frase entra lo que la voz nombra, o la frase se une a la anterior" % n)
+        if E0["pose"]:
+            pose = E0["pose"]
+        largo += segundos(o.get("dice")) + PAUSA_S
+    escena_larga(len(tomas))
+    # ── TT11: abre una pregunta y la paga ────────────────────────────────────────────────────────────────────────────
+    pr, pa = T.get("pregunta") if isinstance(T.get("pregunta"), dict) else {}, T.get("pago") if isinstance(T.get("pago"), dict) else {}
+    np_, na = pr.get("toma"), pa.get("toma")
+    if not (isinstance(np_, int) and isinstance(na, int) and 1 <= np_ < na <= len(tomas)):
+        F.append("TT11 el teatro dice dónde abre su pregunta y dónde la paga: `pregunta: {toma: N}` y `pago: {toma: M}` (N < M): el video abre con «¿Sabías que…?» y después EXPLICA")
+    else:
+        antes = sum(segundos(o.get("dice")) + PAUSA_S for o in tomas[:np_ - 1])
+        if antes > PREGUNTA_S:
+            F.append("TT11 la pregunta se abre en la toma %d, a los ≈ %.0f s (máximo %.0f): ábrela antes, justo después del gancho" % (np_, antes, PREGUNTA_S))
+        if "?" not in str(tomas[np_ - 1].get("dice") or ""):
+            F.append("TT11 la toma %d no hace ninguna pregunta («%s»): la pregunta se dice («¿Cómo…?», «¿Por qué…?», «¿Qué…?») y sale de la historia, no anuncia el video" % (np_, tomas[np_ - 1].get("dice")))
+        if na - np_ < 2:
+            F.append("TT11 la pregunta se paga en la toma siguiente: entre abrirla (toma %d) y pagarla (toma %d) van al menos dos tomas que la expliquen por pasos" % (np_, na))
+        if tomas[na - 1].get("cierre"):
+            F.append("TT11 el pago es el cierre: la pregunta se paga antes (toma %d) y el cierre dice la consecuencia" % na)
+        if not (tomas[na - 1].get("respaldo") or []):
+            F.append("TT11 la toma %d paga la pregunta sin `respaldo`: la respuesta es un hecho verificado" % na)
     return F, A
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Los gates TT0–TT9 del guion visual del teatrino (teatro.json).")
+    ap = argparse.ArgumentParser(description="Los gates TT0–TT11 del guion visual del teatrino (teatro.json).")
     ap.add_argument("trabajo", help="la carpeta del trabajo (con teatro.json)")
     a = ap.parse_args()
     T = leer(os.path.join(a.trabajo, "teatro.json"))

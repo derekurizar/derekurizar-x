@@ -7,7 +7,7 @@
   "paleta": "jacaranda",
   "musica": "jacaranda-1",
   "musica_tema": null,
-  "duracion_s": 40,
+  "duracion_s": 75,
   "desde": null,
   "estado": "preparado",
   "modo": "teatrino",
@@ -16,7 +16,7 @@
   "gancho": {
     "id": "g1",
     "familia": "sabias",
-    "dice": "¿Sabías que Guatemala tuvo su propio satélite en el espacio?",
+    "dice": "¿Sabías que Guatemala tuvo su propio satélite dando vueltas en el espacio?",
     "elegido_por": "propio",
     "recomendado": "g1"
   },

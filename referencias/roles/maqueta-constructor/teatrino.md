@@ -3,7 +3,8 @@
 > Modo del `maqueta-constructor`. Del núcleo (`referencias/roles/maqueta-constructor.md`) vale la vara de calidad, el
 > presupuesto y el bucle; **el contrato del módulo es el de aquí**, no el de `motor.js`.
 
-Un módulo del teatrino es `video/teatrino/<clase>/<id>.js` + su ficha `<id>.json`. Clases: `objetos` (lo único en 3D),
+Un módulo del teatrino es `video/teatrino/<clase>/<id>.js` + su ficha `<id>.json`. Clases: `objetos` (lo único en 3D;
+un video puede traer varios, uno por escena, y cada uno necesita reconocerse en un segundo),
 `mundos` (telones de papel), `papeles` e `instrumentos` (2D, anclados al objeto). Antes de escribir, lee uno que ya
 exista de tu clase (`objetos/cubesat.*`, `mundos/orbita.*`, `papeles/etiqueta.*`, `instrumentos/sello.*`): su cabecera
 es el contrato. Si el catálogo ya lo tiene (`python3 scripts/teatrino_objeto.py lista`), reutiliza y dilo.
@@ -22,7 +23,10 @@ es el contrato. Si el catálogo ya lo tiene (`python3 scripts/teatrino_objeto.py
 - **Solo lo verificado**: un objeto real se dibuja con los rasgos que el brief trae verificados. Lo que no consta no
   se pinta, o se marca `opcional`. Ni marcas, ni logos, ni texto pintado: el nombre va en la etiqueta.
 - **Mundo** `telones(W, H, kit)`: recortes planos del más lejano al más cercano, cada uno con su `fondo` (0 lejos … 1
-  junto al objeto). Su ficha dice qué lugar `afirma` (o `null`): eso se verifica como una cifra.
+  junto al objeto). Un recorte puede **entrar** al abrirse su escena (`entra: {de: [dx, dy], dur}`) y **girar** unos
+  grados y quedarse (`gira: {grados, dur, cx, cy}`): úsalo, que el mundo llegue con la frase. Tonos de `capas.css`:
+  `tt-telon` con `tt-lejos`, `tt-cerca`, `tt-frente` o `tt-silueta`; `tt-nube`, `tt-brasa` (con `tt-tenue`), `tt-trazo`
+  (con `tt-encendido`) y `tt-luces`. Su ficha dice qué lugar `afirma` (o `null`): eso se verifica como una cifra.
 - **Papel e instrumento** `arma(svg, datos, kit) → {upd(…)}`: todo lo que dibujan cuelga de su grupo (los hijos, con
   `visibility: inherit`); entran, se asientan en `quieto_s` y quedan quietos. Su ficha lleva `datos`, un `ejemplo`
   real y, si suena, `sfx` (un id de `design/sfx/catalogo.json`).

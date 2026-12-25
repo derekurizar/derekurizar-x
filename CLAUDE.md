@@ -152,7 +152,7 @@ Mandan sobre el criterio de cualquier agente. Cada guía trae el detalle y sus g
   de los 3 de cada punta.
 - Los personajes 3D se hacen en el motor; un traje de pueblo solo se dibuja verificado y en su pueblo
   (`referencias/diseno/personajes.md`).
-- `/teatrino`: telones 2D, un solo objeto 3D; cámara libre; primero «¿Sabías que…?» de 30–45 s.
+- `/teatrino`: telones 2D, un objeto 3D por escena, cámara libre; abre «¿Sabías que…?» y explica 60–90 s.
 
 **Noticias y anuncios**
 - `/noticia-express` cuenta un hecho, no un noticiero: 3D, con plantilla aprobada o a medida (≤ 3 mundos); el hecho

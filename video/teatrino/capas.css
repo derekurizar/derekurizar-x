@@ -17,6 +17,15 @@
 .tt-telon.tt-frente { fill: var(--tt-t3); stroke-opacity: .45; }
 .tt-luces circle { fill: var(--ink); }
 
+/* más tonos para los recortes de un mundo: siluetas oscuras, nubes y humo, lo encendido y los trazos */
+.tt-telon.tt-silueta { fill: var(--tt-fondo2); stroke-opacity: .28; }
+.tt-nube { fill: var(--ink); fill-opacity: .8; }
+.tt-nube.tt-tenue { fill-opacity: .38; }
+.tt-brasa { fill: var(--acento); }
+.tt-brasa.tt-tenue { fill-opacity: .32; }
+.tt-trazo { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-opacity: .8; }
+.tt-trazo.tt-encendido { stroke: var(--acento); }
+
 /* papeles */
 .tt-hoja { fill: var(--ink); }
 .tt-etiqueta .tt-hilo { stroke: var(--ink); stroke-width: 3; stroke-opacity: .85; stroke-linecap: round; }

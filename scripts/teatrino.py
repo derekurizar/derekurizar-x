@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """teatrino.py — el modo «teatrino» de la familia /video-3d: telones 2D de papel y UN objeto 3D.
 
-El guion visual es TRABAJO/teatro.json (versión 1): la paleta, el objeto del catálogo y las tomas. Cada toma nace en una
+El guion visual es TRABAJO/teatro.json (versión 1): la paleta, los objetos del catálogo (uno por escena) y las tomas. Cada toma nace en una
 frase de la voz (`dice`) y trae lo que pasa con ella: a qué pose va la cámara, si el objeto gira, qué papel o qué
 instrumento entra, y el titular o la cifra de la capa. Este script resuelve los tiempos contra las palabras de la voz y
 arma el proyecto de HyperFrames:
@@ -11,7 +11,7 @@ arma el proyecto de HyperFrames:
     maqueta3d.escribir_proyecto en modo placa y aquí solo se cambia la placa por el lienzo del teatrino.
 
 Uso:
-  teatrino.py teatro TRABAJO --check [--hoja]              los gates TT0–TT9 sobre teatro.json (scripts/teatrino_gates.py);
+  teatrino.py teatro TRABAJO --check [--hoja]              los gates TT0–TT11 sobre teatro.json (scripts/teatrino_gates.py);
                                                            --hoja: un cuadro por toma, en 9:16 y 4:5, para mirarla UNA vez
   teatrino.py reglas [--para director] [ID…]               la tabla de lo que exigen (scripts/reglas/teatrino.json)
   teatrino.py proyecto TRABAJO [--formato 9:16|4:5]        TRABAJO/hf/<9x16|4x5>/ (el proyecto de HyperFrames)
@@ -139,20 +139,27 @@ def resolver(trabajo, formato):
         o["mundo"] = o.get("mundo") or (R[R.index(o) - 1]["mundo"] if R.index(o) else next(iter(cat["mundos"])))
         if o["mundo"] not in cat["mundos"]:
             raise Falla("toma %d: el mundo %r no está en el catálogo" % (o["n"], o["mundo"]))
+    # el objeto de cada toma (se hereda, como el mundo): un teatro puede traer varios, uno por escena. Cuando cambia el
+    # objeto o el mundo hay CORTE: la cámara aparece en la escena nueva y nada de la anterior lo cruza
+    actual = oid
+    for i, o in enumerate(R):
+        actual = o.get("objeto") or actual
+        if actual not in cat["objetos"]:
+            raise Falla("toma %d: el objeto %r no está en el catálogo" % (o["n"], actual))
+        o["objeto"] = actual
+        o["corte"] = bool(i) and (actual != R[i - 1]["objeto"] or o["mundo"] != R[i - 1]["mundo"])
 
     def hasta_de(o, dura):
-        """Cuándo se va lo que entró en la toma `o`: «toma» (con la siguiente), «mundo» (al cambiar de mundo o al cierre),
-        «siempre», o N = dura N tomas."""
+        """Cuándo se va lo que entró en la toma `o`: «toma» (con la siguiente), «mundo» (lo que dure su escena), «siempre»,
+        o N = dura N tomas. Nunca pasa de un corte: lo que cuelga de un objeto se va con su escena."""
         i = R.index(o)
+        tope = next((x["t0"] for x in R[i + 1:] if x["corte"]), dur)
         if dura == "siempre":
-            return dur
+            return tope
         if isinstance(dura, int):
-            return R[min(len(R) - 1, i + dura - 1)]["fin"]
+            return min(tope, R[min(len(R) - 1, i + dura - 1)]["fin"])
         if dura == "mundo":
-            for x in R[i + 1:]:
-                if x["mundo"] != o["mundo"] or x.get("cierre"):
-                    return x["t0"]
-            return dur
+            return next((x["t0"] for x in R[i + 1:] if x["corte"] or x.get("cierre")), dur)
         return o["fin"]
 
     def cuando(o, q, defecto):
@@ -218,22 +225,25 @@ def resolver(trabajo, formato):
     g = {"version": 1, "estilo": "noche", "paleta": paleta, "fps": int(T.get("fps") or 30), "duracion_s": dur, "oficio": 2, "_capa_global": True,
          "mundo": {"set": "guatemala", "lugares": {}, "piezas": []}, "camara": [{"mira": [-90.4, 15.6], "dist_km": 760, "azimut": 0, "elevacion": 62, "t": 0.0}],
          "eventos": [], "marcas": [], "anotaciones": [], "capa": capa}
-    ficha = cat["objetos"][oid]
-    sin = [r for r in (T["objeto"].get("sin") or [])]
-    for r in sin:
-        if not any(x["id"] == r and x.get("opcional") for x in ficha.get("rasgos") or []):
-            raise Falla("teatro.json: «%s» no es un rasgo opcional de «%s» (objeto.sin)" % (r, oid))
+    objetos = {}
+    for k in dict.fromkeys(o["objeto"] for o in R):
+        ficha = cat["objetos"][k]
+        sin = list((T["objeto"].get("sin") if k == oid else ((T.get("objetos") or {}).get(k) or {}).get("sin")) or [])
+        for r in sin:
+            if not any(x["id"] == r and x.get("opcional") for x in ficha.get("rasgos") or []):
+                raise Falla("teatro.json: «%s» no es un rasgo opcional de «%s» (`sin`)" % (r, k))
+        objetos[k] = {"poses": ficha["poses"], "anclas": ficha["anclas"], "radio": ficha["radio"], "rotacion": ficha.get("rotacion"), "opciones": {"sin": sin}}
     motor = {"version": 1, "formato": formato, "paleta": paleta, "bucle": bool(T.get("bucle")), "mundos": mundos, "real": bool(real.get("real")),
-             "objeto": {"id": oid, "poses": ficha["poses"], "anclas": ficha["anclas"], "radio": ficha["radio"], "rotacion": ficha.get("rotacion"), "opciones": {"sin": sin}},
-             **({"oculta": T["_oculta"]} if T.get("_oculta") else {}),
-             "tomas": [dict(camara_de(o), n=o["n"], accion=o.get("accion")) for o in R],
+             "objetos": objetos, **({"oculta": T["_oculta"]} if T.get("_oculta") else {}),
+             "tomas": [dict(camara_de(o), n=o["n"], accion=o.get("accion"), objeto=o["objeto"], corte=o["corte"], mundo=o["mundo"]) for o in R],
              "papeles": papeles, "instrumentos": instrumentos}
-    usados = {"objeto": cat["objetos"][oid], "mundos": {w["id"]: cat["mundos"][w["id"]] for w in mundos},
+    usados = {"objetos": {k: cat["objetos"][k] for k in objetos}, "mundos": {w["id"]: cat["mundos"][w["id"]] for w in mundos},
               "papeles": {p["tipo"]: cat["papeles"][p["tipo"]] for p in papeles}, "instrumentos": {p["tipo"]: cat["instrumentos"][p["tipo"]] for p in instrumentos}}
     pal, clasica = tokens["noche"]["paletas"][paleta], tokens["paletas"][paleta]
     colores = {"tt-fondo": pal["fondo"], "tt-fondo2": pal["fondo_acto2"], "tt-luz": cat["luz"]["clave"]}
     colores.update({"tt-" + k: mezcla(clasica["bg"], pal["fondo"], p) for k, p in TONOS})
-    colores.update({"obj-" + k: v for k, v in cat["objetos"][oid]["materiales"].items()})
+    for k in objetos:   # los materiales de cada objeto, en variables propias: --obj-<objeto>-<material>
+        colores.update({"obj-%s-%s" % (k, m): v for m, v in cat["objetos"][k]["materiales"].items()})
     return g, motor, usados, colores
 
 
@@ -287,20 +297,19 @@ def escribir_proyecto(trabajo, formato):
     for f in ("three.module.js", "three.core.js", "LICENSE"):
         shutil.copyfile(os.path.join(versiones.THREE_DIR, f), os.path.join(dest, "three", f))
     shutil.copyfile(os.path.join(MOTOR, "motor.js"), os.path.join(dest, "motor.js"))
-    lineas, cuerpo = [], {"objeto": None, "mundos": [], "papeles": [], "instrumentos": []}
+    lineas, cuerpo = [], {"objetos": [], "mundos": [], "papeles": [], "instrumentos": []}
 
     def modulo(ficha, nombre):
         os.makedirs(os.path.join(dest, os.path.dirname(ficha["archivo"])), exist_ok=True)
         shutil.copyfile(os.path.join(MOTOR, ficha["archivo"]), os.path.join(dest, ficha["archivo"]))
         lineas.append('import %s from "./%s";' % (nombre, ficha["archivo"]))
         return nombre
-    cuerpo["objeto"] = modulo(usados["objeto"], "objeto")
-    for clase in ("mundos", "papeles", "instrumentos"):
+    for clase in ("objetos", "mundos", "papeles", "instrumentos"):
         for i, (k, ficha) in enumerate(sorted(usados[clase].items())):
             cuerpo[clase].append('"%s": %s' % (k, modulo(ficha, "%s%d" % (clase[0], i))))
     with open(os.path.join(dest, "usados.js"), "w", encoding="utf-8") as f:
-        f.write("// Lo que usa este teatro (lo escribe scripts/teatrino.py).\n" + "\n".join(lineas) + "\nexport default { objeto: %s, mundos: { %s }, papeles: { %s }, instrumentos: { %s } };\n"
-                % (cuerpo["objeto"], ", ".join(cuerpo["mundos"]), ", ".join(cuerpo["papeles"]), ", ".join(cuerpo["instrumentos"])))
+        f.write("// Lo que usa este teatro (lo escribe scripts/teatrino.py).\n" + "\n".join(lineas) + "\nexport default { objetos: { %s }, mundos: { %s }, papeles: { %s }, instrumentos: { %s } };\n"
+                % (", ".join(cuerpo["objetos"]), ", ".join(cuerpo["mundos"]), ", ".join(cuerpo["papeles"]), ", ".join(cuerpo["instrumentos"])))
     with open(os.path.join(A, "teatro.js"), "w", encoding="utf-8") as f:
         f.write("window.TEATRO = " + json.dumps(motor, ensure_ascii=False, separators=(",", ":")) + ";\n")
     return {"proy": proy, "dur": R["dur"], "fps": R["fps"], "zona": Z, "motor": motor}
@@ -382,7 +391,7 @@ def cmd_cuadro(a):
 
 
 def cmd_teatro(a):
-    """Los gates TT0–TT9 sobre TRABAJO/teatro.json; con --hoja y sin fallas, un cuadro por toma (cuando su cámara llega)."""
+    """Los gates TT0–TT11 sobre TRABAJO/teatro.json; con --hoja y sin fallas, un cuadro por toma (cuando su cámara llega)."""
     import teatrino_gates as TG
     T = leer(os.path.join(a.trabajo, "teatro.json"))
     F, A = TG.revisar(T, a.trabajo)
@@ -448,12 +457,12 @@ def main():
         if nombre == "cuadro":
             p.add_argument("--t", required=True, help="segundos separados por comas")
             p.add_argument("--hoja", action="store_true", help="además, una hoja con todos los cuadros")
-    p = sub.add_parser("teatro", help="los gates TT0–TT9 sobre teatro.json")
+    p = sub.add_parser("teatro", help="los gates TT0–TT11 sobre teatro.json")
     p.add_argument("trabajo", help="la carpeta del trabajo (con teatro.json)")
     p.add_argument("--check", action="store_true", required=True, help="revisa (lo único que hace)")
     p.add_argument("--hoja", action="store_true", help="sin fallas, un cuadro por toma en 9:16 y 4:5")
     import reglas as RG   # la tabla de las reglas con código (scripts/reglas/teatrino.json): las guías no la repiten
-    RG.argumentos(sub.add_parser("reglas", help="las reglas TT0–TT9: --para director|verificador, --gate, o sus ids"))
+    RG.argumentos(sub.add_parser("reglas", help="las reglas TT0–TT11: --para director|verificador, --gate, o sus ids"))
     import teatrino_flujo as FL   # la cadena alrededor del motor: preparar, digesto, ganchos, cierres, tiempos, montar, producir, entregar
     FL.argumentos(sub)
     for nombre in FL.REENVIO:

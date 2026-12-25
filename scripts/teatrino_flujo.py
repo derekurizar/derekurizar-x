@@ -29,10 +29,9 @@ import teatrino as TT          # noqa: E402
 import teatrino_gates as TG    # noqa: E402
 
 GANCHO_S, GANCHO_CAR = 6.5, 100          # TG1: el gancho es UNA oración de ≤ 6.5 s
-APERTURAS_MIN = 4                        # TG2: de las 5 opciones, al menos 4 abren distinto
-RE_SABIAS = re.compile(r"^[¿«\s]*sab[ií]as\s+que\b", re.I)
-RE_EN_GUATEMALA = re.compile(r"^[¿«\s]*en guatemala\b", re.I)
-RE_PREGUNTA = re.compile(r"^[«\s]*¿\s*(por qu[eé]|c[oó]mo|qu[eé]|cu[aá]nto|cu[aá]l|qui[eé]n|d[oó]nde)\b", re.I)
+APERTURAS_MIN = 4                        # TG2: de las 5 opciones, al menos 4 entran por otro lado
+RE_SABIAS = TG.RE_SABIAS                 # TG2 y TT3: el formato abre SIEMPRE con «¿Sabías que…» (usuario, 2026-12-24)
+SFX_CORTE, CORTE_CADA_S = "whip", 4.0    # un corte de escena suena; nunca dos en menos de 4 s
 SFX_CIERRE = (("voto", 1.0), ("tic", 1.5))   # el clic de «Siguiendo» y su campanita, como en toda la familia
 PORTADAS = {"9:16": "portada.png", "4:5": "portada_4x5.png"}
 VIDEOS = {"9:16": "video.mp4", "4:5": "video_4x5.mp4"}
@@ -135,8 +134,10 @@ def cmd_digesto(a):
     FO = leer(os.path.join(trabajo, "objeto.json"))
     L += ["", "## La ficha del objeto de este video (%s)" % ("objeto.json" if FO else "FALTA objeto.json: TT4")]
     if FO:
-        L += ["- %s («%s») · rasgos con respaldo: %s · mundos con respaldo: %s" % (FO.get("id"), FO.get("nombre"), ", ".join((FO.get("rasgos") or {})) or "ninguno",
-                                                                               ", ".join((FO.get("mundos") or {})) or "ninguno")]
+        for k, fo in (FO.get("objetos") or {FO.get("id"): FO}).items():
+            L += ["- %s («%s») · rasgos con respaldo: %s" % (k, fo.get("nombre"), ", ".join((fo.get("rasgos") or {})) or "ninguno")]
+        L += ["- mundos con respaldo: %s" % (", ".join((FO.get("mundos") or {})) or "ninguno")]
+    L += ["- Forma de objeto.json con varios objetos: {\"objetos\": {\"<id>\": {\"nombre\", \"rasgos\": {\"<rasgo>\": {\"respaldo\": [ids]}}}}, \"mundos\": {\"<mundo>\": {\"respaldo\": [ids]}}}"]
     L += ["", "## El catálogo (design/teatrino/catalogo.json: lo único que el motor sabe dibujar; lo que falte se pide con un brief)"]
     for oid, f in (cat.get("objetos") or {}).items():
         L += ["### Objeto `%s`: %s" % (oid, f["que"]),
@@ -153,17 +154,23 @@ def cmd_digesto(a):
     previos = teatrinos_hechos(st.get("slug"))[-6:]
     L += ["", "## Frases ya usadas en otros teatrinos (no las repitas)"] + \
          (["- %s · gancho: «%s» · cierre: «%s»" % (v["slug"], (v.get("gancho") or {}).get("texto", ""), (v.get("cierre") or {}).get("texto", "")) for v in reversed(previos)] or ["- (ninguno todavía)"])
-    car = int((TG.OBJETIVO_S[0] - TG.COLA_S) * TG.CAR_S), int((TG.OBJETIVO_S[1] - TG.COLA_S) * TG.CAR_S)
+    car = int((TG.OBJETIVO_S[0] - TG.COLA_S) * TG.CAR_S * 0.9), int((TG.OBJETIVO_S[1] - TG.COLA_S) * TG.CAR_S * 0.9)   # 0.9: las pausas entre tomas
     L += ["", "## Presupuesto y contrato",
           "- %d–%d s: ≈ %d–%d caracteres de voz (%.1f por segundo), de %d tomas en adelante, ninguna frase de más de %d s." % (*TG.OBJETIVO_S, *car, TG.CAR_S, TG.TOMAS_MIN, TG.TOMA_MAX_S),
+          "- El video ABRE con «¿Sabías que…?» y después EXPLICA: abre una pregunta en los primeros %d s (`pregunta.toma`), la contesta por pasos y la paga (`pago.toma`) antes del cierre." % TG.PREGUNTA_S,
+          "- ESCENAS: cuando cambia el tema cambia la escena (otro mundo, otro objeto, o los dos): es un CORTE. Ninguna escena pasa de %d s; a lo más %d mundos y %d objetos, UN objeto por toma." % (TG.ESCENA_S[1], TG.MUNDOS_MAX, TG.OBJETOS_MAX),
+          "- Cada toma trae algo nuevo a la pantalla (otra pose, una acción, un papel, un instrumento, un titular o una cifra): TT10.",
           "- Las reglas: `python3 scripts/teatrino.py reglas --para director`. La geometría de una pose: `python3 scripts/teatrino_geo.py <objeto> --pose <pose>`.",
           "- `teatro.json` (las frases `dice`, seguidas, son la narración entera; cifras en dígitos):", "```json",
-          json.dumps({"version": 1, "motor": "teatrino", "paleta": st.get("paleta") or "<paleta>", "bucle": True, "idea": "<qué se ve y por qué este objeto>",
+          json.dumps({"version": 1, "motor": "teatrino", "paleta": st.get("paleta") or "<paleta>", "bucle": False, "idea": "<qué se explica y con qué escenas>",
+                      "pregunta": {"toma": 2}, "pago": {"toma": "<la toma que la contesta>"},
                       "aviso": "<opcional: «Maqueta · no a escala» si un color o una proporción del objeto no consta>",
                       "objeto": {"id": "<catálogo>", "sin": []},
-                      "tomas": [{"dice": "<el gancho elegido>", "mundo": "<catálogo>", "acto": True, "respaldo": ["<id>"], "camara": {"de": "<pose a sangre>", "a": "<pose>", "espera": 0.6},
+                      "tomas": [{"dice": "<el gancho elegido: «¿Sabías que…?»>", "mundo": "<catálogo>", "acto": True, "respaldo": ["<id>"], "camara": {"de": "<pose a sangre>", "a": "<pose>", "espera": 0.6},
                                  "titular": {"texto": "<se lee en silencio>"}},
-                                {"dice": "<frase>", "respaldo": ["<id>"], "camara": {"a": "<pose>"}, "accion": {"tipo": "girar", "grados": 90},
+                                {"dice": "<la pregunta que el video va a explicar: «¿Cómo…?», «¿Por qué…?»>", "respaldo": ["<id>"], "camara": {"a": "<pose>"}, "titular": {"texto": "<la pregunta, corta>"}},
+                                {"dice": "<frase que abre OTRA ESCENA: cambia el mundo, el objeto o los dos>", "mundo": "<otro mundo>", "objeto": "<otro objeto, o el mismo>", "acto": True,
+                                 "respaldo": ["<id>"], "camara": {"a": "<pose del objeto de esta escena>"}, "accion": {"tipo": "girar", "grados": 90},
                                  "papeles": [{"tipo": "etiqueta", "ancla": "<ancla>", "lineas": ["<kicker>", "<nombre de la ficha>", "<pie>"]}],
                                  "instrumentos": [{"tipo": "<catálogo>", "dice": "<palabra de la frase>"}],
                                  "cifra": {"valor": "<como en la fuente>", "rotulo": "<qué es>", "fuente": "<fuente corta>", "respaldo": "<id de cifra>", "dice": "<palabra>"}},
@@ -174,8 +181,10 @@ def cmd_digesto(a):
 
 
 # ── los 5 ganchos y los 5 cierres (el usuario elige) ─────────────────────────────────────────────────────────────────
-def apertura(texto):
-    return " ".join(TG.fichas(texto)[:2])
+def angulo(texto):
+    """Por dónde entra un gancho: sus tres primeras palabras después de «¿Sabías que»."""
+    ws = TG.fichas(texto)
+    return " ".join((ws[2:] if ws[:2] == ["sabias", "que"] else ws)[:3])
 
 
 def revisar_ganchos(G, trabajo):
@@ -200,14 +209,17 @@ def revisar_ganchos(G, trabajo):
         rs = g.get("respaldo") if isinstance(g.get("respaldo"), list) else []
         if not rs or [x for x in rs if x not in ids]:
             F.append("TG3 gancho %s: su `respaldo` son ids verificados del TRABAJO (llegó %s)" % (gid, rs or "vacío"))
-    abre = [apertura(g.get("dice")) for g in gs]
-    if len(set(abre)) < APERTURAS_MIN:
-        F.append("TG2 las 5 opciones abren con %d aperturas distintas (mínimo %d): %s" % (len(set(abre)), APERTURAS_MIN, " · ".join("«%s…»" % x for x in abre)))
-    for patron, que in ((RE_SABIAS, "«¿Sabías que…» (el formato)"), (RE_EN_GUATEMALA, "«En Guatemala, …»"), (RE_PREGUNTA, "una pregunta abierta («¿Por qué…?», «¿Cómo…?») de respuesta verificada")):
-        if not any(patron.search(str(g.get("dice") or "")) for g in gs):
-            F.append("TG2 ninguna opción abre con %s" % que)
-    usados = {apertura((v.get("gancho") or {}).get("texto")) for v in previos_de(trabajo)[-3:]}
-    return F + (["AVISO TG2 la apertura «%s…» ya abrió uno de los últimos teatrinos (se avisa; el usuario decide)" % x for x in sorted(set(abre) & usados - {""})])
+    for g in gs:
+        if not RE_SABIAS.search(TG.llano(g.get("dice"))):
+            F.append("TG2 gancho %s: abre con «¿Sabías que…» (llegó «%s…»): es la apertura del formato; lo que cambia entre las cinco es el ángulo" % (g.get("id"), " ".join(str(g.get("dice") or "").split()[:4])))
+    angulos = [angulo(g.get("dice")) for g in gs]
+    if len(set(angulos)) < APERTURAS_MIN:
+        F.append("TG2 tras «¿Sabías que…» las 5 opciones siguen con %d arranques distintos (mínimo %d): cada una entra por otro lado de la historia (el tamaño, quién, cuánto, cómo, qué vio): %s"
+                 % (len(set(angulos)), APERTURAS_MIN, " · ".join("«…%s»" % x for x in angulos)))
+    if len({g.get("familia") for g in gs}) < APERTURAS_MIN:
+        F.append("TG2 las 5 opciones son de %d familias (mínimo %d): `familia` dice por dónde entra cada una" % (len({g.get("familia") for g in gs}), APERTURAS_MIN))
+    usados = {angulo((v.get("gancho") or {}).get("texto")) for v in previos_de(trabajo)[-3:]}
+    return F + (["AVISO TG2 el arranque «…%s» ya abrió uno de los últimos teatrinos (se avisa; el usuario decide)" % x for x in sorted(set(angulos) & usados - {""})])
 
 
 def revisar_cierres(C, trabajo):
@@ -354,7 +366,13 @@ def efectos_de(trabajo):
     por palabra), la salida del objeto en el gancho y el clic de «Siguiendo» en el cierre. Solo ids del catálogo de efectos."""
     g, motor, _, _ = TT.resolver(trabajo, "9:16")
     cat = leer(TT.CATALOGO, {})
-    out = [(round(motor["tomas"][0]["t0"], 3), "whoosh")]
+    t1 = motor["tomas"][0]
+    out = [(round(t1["t0"], 3), "whoosh")] if t1.get("de") in (cat["objetos"][t1["objeto"]].get("a_sangre") or []) else []
+    ultimo = -99.0
+    for o in motor["tomas"]:
+        if o.get("corte") and o["t0"] - ultimo >= CORTE_CADA_S:
+            out.append((round(o["t0"], 3), SFX_CORTE))
+            ultimo = o["t0"]
     for clase in ("papeles", "instrumentos"):
         for q in motor[clase]:
             sfx = (cat[clase][q["tipo"]] or {}).get("sfx")
@@ -466,8 +484,11 @@ def cmd_entregar(a):
     for fv in sorted(glob.glob(os.path.join(trabajo, "verificacion*.json"))):
         hechos.update({h["id"]: h for h in (leer(fv, {}) or {}).get("hechos") or [] if isinstance(h, dict) and h.get("id")})
     FO = leer(os.path.join(trabajo, "objeto.json"), {}) or {}
+    fichas_o = FO.get("objetos") or ({FO["id"]: FO} if FO.get("id") else {})
+    objetos_v = list(dict.fromkeys(TG.objetos_de(T, None)))
     usados = [x for o in T["tomas"] for x in (o.get("respaldo") or []) + ([o["cifra"]["respaldo"]] if isinstance(o.get("cifra"), dict) and o["cifra"].get("respaldo") else [])]
-    usados += [x for r in list((FO.get("rasgos") or {}).values()) + list((FO.get("mundos") or {}).values()) for x in (r.get("respaldo") or [])]
+    usados += [x for fo in fichas_o.values() for r in (fo.get("rasgos") or {}).values() for x in (r.get("respaldo") or [])]
+    usados += [x for r in (FO.get("mundos") or {}).values() for x in (r.get("respaldo") or [])]
     L = ["# Fuentes · %s" % st.get("tema", ""), "", "Cada frase, cada cifra y cada rasgo del objeto dibujado tienen su respaldo verificado.", ""]
     for i in dict.fromkeys(usados):
         c, h = cifras.get(i), hechos.get(i)
@@ -476,7 +497,8 @@ def cmd_entregar(a):
         elif h:
             f0 = next((x for x in h.get("fuentes") or h.get("evidencia") or [] if isinstance(x, dict) and x.get("url")), {})
             L.append("- **%s** · %s%s" % (h.get("texto") or i, f0.get("url", h.get("url", "")), "\n  > %s" % f0["cita"] if f0.get("cita") else ""))
-    L += ["", "Objeto: «%s» (%s), dibujado en el motor; mundos: %s." % (FO.get("nombre", ""), T["objeto"]["id"], ", ".join(dict.fromkeys(o.get("mundo") for o in T["tomas"] if o.get("mundo"))))]
+    L += ["", "Objetos dibujados en el motor: %s; mundos: %s." % (", ".join("«%s» (%s)" % ((fichas_o.get(k) or {}).get("nombre", k), k) for k in objetos_v),
+                                                              ", ".join(dict.fromkeys(o.get("mundo") for o in T["tomas"] if o.get("mundo"))))]
     with open(os.path.join(destino, "fuentes.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(L) + "\n")
     redes = " · ".join("%s %s" % (r["nombre"], r["handle"]) for r in VD.REDES)
@@ -485,7 +507,7 @@ def cmd_entregar(a):
     g, c = st.get("gancho") or {}, st.get("cierre") or {}
     escribir(os.path.join(destino, "guion.json"), {
         "tipo": "video3d", "id": "video3d-" + st["slug"], "slug": st["slug"], "tema": st.get("tema", ""), "fecha": fecha, "paleta": st["paleta"], "musica": st["musica"],
-        "desde": st.get("dato") or st.get("desde"), "modo": "teatrino", "motor": "teatrino", "objeto": T["objeto"]["id"],
+        "desde": st.get("dato") or st.get("desde"), "modo": "teatrino", "motor": "teatrino", "objeto": T["objeto"]["id"], "objetos_teatro": objetos_v,
         "mundos_teatro": list(dict.fromkeys(o.get("mundo") for o in T["tomas"] if o.get("mundo"))), "idea_visual": T.get("idea", ""),
         "gancho": {k: g.get(k) for k in ("id", "familia", "elegido_por", "recomendado") if g.get(k)}, "cierre": {k: c.get(k) for k in ("id", "elegido_por", "recomendado") if c.get(k)},
         "escenas": [{"n": n, "tipo": "gancho" if n == 1 else ("cierre" if o.get("cierre") else "toma"), "texto": o["dice"], **({"final": o["dice"]} if o.get("cierre") else {})}

@@ -1,5 +1,5 @@
 {
- "_comentario": "Las reglas con código del teatrino (TT0–TT9): qué exige cada una sobre teatro.json y qué gate la comprueba. `teatrino.py reglas [--para director] [ID…]` la imprime y las guías no la repiten. Sin fechas ni ids de mejora.",
+ "_comentario": "Las reglas con código del teatrino (TT0–TT11): qué exige cada una sobre teatro.json y qué gate la comprueba. `teatrino.py reglas [--para director] [ID…]` la imprime y las guías no la repiten. Sin fechas ni ids de mejora.",
  "flujo": "teatrino",
  "script": "teatrino.py",
  "titulo": "el teatrino",
@@ -43,7 +43,7 @@
   },
   {
    "id": "TT1",
-   "nombre": "un objeto, pocos mundos",
+   "nombre": "un objeto por toma",
    "grupo": "forma",
    "donde": [
     "teatro --check"
@@ -51,7 +51,7 @@
    "roles": [
     "director"
    ],
-   "exige": "Un solo objeto del catálogo para todo el video (`objeto.id`); `objeto.sin` solo quita rasgos opcionales. A lo más 3 mundos, todos del catálogo. Lo que falta se pide al constructor con un brief; no se inventa un id."
+   "exige": "Cada toma enseña UN objeto del catálogo: `objeto` en la toma, y se hereda como el mundo. Cambiar de objeto o de mundo es un corte de escena. A lo más 4 objetos y 6 mundos por video; `sin` solo quita rasgos opcionales. Lo que falta se pide al constructor con un brief; no se inventa un id."
   },
   {
    "id": "TT2",
@@ -63,7 +63,7 @@
    "roles": [
     "director"
    ],
-   "exige": "Cada toma lleva `dice`, su frase literal de la voz (las frases, seguidas, son la narración). La cámara va a poses del objeto por su nombre; `espera` + `mov` caben en la frase y mover la cámara o el objeto pide ≥ 1 s de frase. `accion` es `girar` o una acción de la ficha. Un papel, un instrumento, un titular o una cifra con `dice` entra en esa palabra de su frase."
+   "exige": "Cada toma lleva `dice`, su frase literal (las frases, seguidas, son la narración). La cámara va a poses del objeto de esa escena por su nombre, y la toma que abre escena dice la suya; `espera` + `mov` caben en la frase y moverse pide ≥ 1 s. `accion` es `girar` o una acción de la ficha. Un papel, un instrumento, un titular o una cifra con `dice` entra en esa palabra."
   },
   {
    "id": "TT3",
@@ -75,7 +75,7 @@
    "roles": [
     "director"
    ],
-   "exige": "La primera toma abre con el objeto a sangre (`camara.de` = una pose `a_sangre`) o con una acción propia del objeto, espera ≤ 1 s, lleva `titular` (el gancho se lee en silencio) y su frase dice «Guatemala»."
+   "exige": "La voz abre con «¿Sabías que…» y su primera frase dice «Guatemala». La primera toma abre con el objeto a sangre (`camara.de` = una pose `a_sangre`) o con una acción propia del objeto, espera ≤ 1 s y lleva `titular`: el gancho se lee en silencio."
   },
   {
    "id": "TT4",
@@ -88,7 +88,7 @@
     "director",
     "verificador"
    ],
-   "exige": "`<TRABAJO>/objeto.json` (`id`, `nombre`) trae, por cada rasgo que el objeto dibuja, su `respaldo`: ids verificados del TRABAJO. Un rasgo opcional sin respaldo se quita con `objeto.sin`. Un mundo que afirma un lugar lleva su respaldo en `mundos.<id>.respaldo`; sin él, el objeto va en `estudio`. La etiqueta dice el `nombre` de la ficha."
+   "exige": "`<TRABAJO>/objeto.json` trae, por cada objeto del video (`objetos.<id>`, con su `nombre`) y por cada rasgo que dibuja, su `respaldo`: ids verificados del TRABAJO. Un rasgo opcional sin respaldo se quita con `sin`. Un mundo que afirma un lugar lleva su respaldo en `mundos.<id>.respaldo`; sin él, la escena va en `estudio`. La etiqueta dice el `nombre` de la ficha."
   },
   {
    "id": "TT5",
@@ -137,7 +137,7 @@
    "roles": [
     "director"
    ],
-   "exige": "De 30 a 45 s (falla fuera de 25–60), al menos 5 tomas y ninguna frase de más de 9 s. La voz no anuncia el video ni pide seguir. El cierre es la última toma (`cierre: true`) y cabe en 160 caracteres."
+   "exige": "De 60 a 90 s (falla fuera de 50–105), al menos 9 tomas y ninguna frase de más de 9 s. La voz no anuncia el video ni pide seguir. El cierre es la última toma (`cierre: true`) y cabe en 160 caracteres."
   },
   {
    "id": "TT9",
@@ -149,7 +149,31 @@
    "roles": [
     "director"
    ],
-   "exige": "Con `bucle: true` el último cuadro es el primero: la última toma termina en la pose en que abre el video, los giros suman 0°, cada acción del objeto vuelve a su reposo y el mundo es el del principio."
+   "exige": "Con `bucle: true` el último cuadro es el primero: el video termina en el objeto y el mundo en que abre, en su misma pose, con los giros en 0° y cada acción como estaba en el cuadro 0. Si el objeto no vuelve a ese estado de verdad, sin `bucle`."
+  },
+  {
+   "id": "TT10",
+   "nombre": "cada toma trae algo nuevo",
+   "grupo": "cuadro",
+   "donde": [
+    "teatro --check"
+   ],
+   "roles": [
+    "director"
+   ],
+   "exige": "Cada toma trae algo nuevo a la pantalla: otra pose, una acción, un papel, un instrumento, un titular o una cifra; si no, la frase se une a la anterior. Una escena sin corte avisa pasados 24 s y falla pasados 30: cuando cambia el tema cambia el mundo, el objeto o los dos."
+  },
+  {
+   "id": "TT11",
+   "nombre": "pregunta y pago",
+   "grupo": "ritmo",
+   "donde": [
+    "teatro --check"
+   ],
+   "roles": [
+    "director"
+   ],
+   "exige": "El video explica: `pregunta: {toma}` y `pago: {toma}`. La pregunta se dice («¿Cómo…?», «¿Por qué…?») en los primeros 15 s y sale de la historia; entre abrirla y pagarla van al menos dos tomas que la explican por pasos; el pago lleva `respaldo` y no es el cierre."
   }
  ]
 }

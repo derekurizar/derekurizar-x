@@ -1,54 +1,97 @@
 {
-  "_comentario": "Fixture del teatrino (la maqueta del flujo, sin web ni créditos). El texto sale del video de referencia y NO está verificado: sirve para probar el motor y los gates, no se publica.",
+  "_comentario": "Fixture del teatrino (la maqueta del flujo, sin web ni créditos). Tres escenas con corte y dos objetos. El texto es de mentira y NO está verificado: sirve para probar el motor y los gates, no se publica.",
   "version": 1,
   "motor": "teatrino",
   "fixture": true,
   "paleta": "jacaranda",
   "bucle": true,
+  "idea": "Un satélite que cabe en una mano: se abre dentro de su panel solar, un corte lo lleva a la mesa donde se mide y se nombra, y otro lo devuelve a la órbita.",
   "objeto": {
     "id": "cubesat"
   },
+  "pregunta": {
+    "toma": 2
+  },
+  "pago": {
+    "toma": 9
+  },
   "tomas": [
     {
-      "dice": "¿Sabías que Guatemala tuvo su propio satélite en el espacio?",
+      "dice": "¿Sabías que Guatemala tuvo su propio satélite dando vueltas en el espacio?",
       "mundo": "orbita",
       "acto": true,
+      "respaldo": [
+        "fx-h1"
+      ],
       "camara": {
         "de": "panel",
         "a": "heroe",
-        "espera": 0.7
+        "espera": 0.6
       },
       "titular": {
         "texto": "Guatemala tuvo un satélite propio en el espacio"
-      },
-      "respaldo": [
-        "fx-h1"
-      ]
+      }
     },
     {
-      "dice": "Se llamaba Quetzal-{1:m}.",
+      "dice": "¿Cómo llega hasta allá arriba un cubo que cabe en la palma de una mano?",
+      "respaldo": [
+        "fx-h1"
+      ],
+      "camara": {
+        "a": "arriba"
+      },
+      "accion": {
+        "tipo": "girar",
+        "grados": 90
+      },
+      "titular": {
+        "texto": "¿Cómo llegó al espacio?"
+      }
+    },
+    {
+      "dice": "Parecía imposible para un país sin agencia espacial propia.",
+      "respaldo": [
+        "fx-h1"
+      ],
+      "camara": {
+        "a": "perfil"
+      },
+      "titular": {
+        "texto": "Sin agencia espacial"
+      }
+    },
+    {
+      "dice": "Se llamaba Quetzal-{1:m}, y lo diseñaron en una universidad del país.",
+      "mundo": "estudio",
+      "objeto": "quetzal1",
+      "acto": true,
+      "respaldo": [
+        "fx-h2"
+      ],
+      "camara": {
+        "a": "medio"
+      },
       "papeles": [
         {
           "tipo": "etiqueta",
           "ancla": "esquina-abajo-izq",
+          "hilo": 100,
           "lineas": [
             "SATÉLITE",
             "QUETZAL-1",
             "UVG · GUATEMALA"
-          ],
-          "hilo": 110
+          ]
         }
       ],
       "titular": {
         "texto": "Se llamaba Quetzal-1"
-      },
-      "respaldo": [
-        "fx-h2"
-      ]
+      }
     },
     {
-      "dice": "Medía 10 centímetros por lado.",
-      "acto": true,
+      "dice": "Medía apenas 10 centímetros por cada uno de sus lados.",
+      "respaldo": [
+        "fx-c1"
+      ],
       "camara": {
         "a": "perfil",
         "mov": 1.1
@@ -66,26 +109,16 @@
         "fuente": "(fixture)",
         "respaldo": "fx-c1",
         "dice": "10"
-      },
-      "respaldo": [
-        "fx-c1"
-      ]
+      }
     },
     {
       "dice": "Lo armaron estudiantes y profesores de la Universidad del Valle de Guatemala.",
-      "camara": {
-        "a": "medio"
-      },
-      "accion": {
-        "tipo": "girar",
-        "grados": 90
-      },
-      "titular": {
-        "texto": "Lo armó la Universidad del Valle"
-      },
       "respaldo": [
         "fx-h3"
       ],
+      "camara": {
+        "a": "medio"
+      },
       "instrumentos": [
         {
           "tipo": "casillas",
@@ -100,11 +133,47 @@
             }
           ]
         }
-      ]
+      ],
+      "titular": {
+        "texto": "Lo armó la Universidad del Valle"
+      }
     },
     {
-      "dice": "Salió a órbita desde la Estación Espacial, en 2020.",
+      "dice": "Por la cara de abajo asomaba el lente de su única cámara.",
+      "respaldo": [
+        "fx-h4"
+      ],
+      "camara": {
+        "a": "abajo"
+      },
+      "titular": {
+        "texto": "Una cámara en la cara de abajo"
+      }
+    },
+    {
+      "dice": "Sus señales llegaban a una antena instalada en el campus.",
+      "respaldo": [
+        "fx-h3"
+      ],
+      "camara": {
+        "a": "heroe"
+      },
+      "accion": {
+        "tipo": "girar",
+        "grados": 90
+      },
+      "titular": {
+        "texto": "Una antena en el campus"
+      }
+    },
+    {
+      "dice": "En 2020 lo soltaron en órbita desde la Estación Espacial Internacional.",
+      "mundo": "orbita",
+      "objeto": "cubesat",
       "acto": true,
+      "respaldo": [
+        "fx-c2"
+      ],
       "camara": {
         "a": "lejos"
       },
@@ -120,19 +189,16 @@
         "fuente": "(fixture)",
         "respaldo": "fx-c2",
         "dice": "2020"
-      },
-      "respaldo": [
-        "fx-c2"
-      ]
+      }
     },
     {
-      "dice": "Dio vueltas a la Tierra durante 211 días.",
-      "camara": {
-        "a": "heroe"
-      },
+      "dice": "Desde entonces dio vueltas a la Tierra durante 211 días seguidos.",
       "respaldo": [
         "fx-c3"
       ],
+      "camara": {
+        "a": "heroe"
+      },
       "instrumentos": [
         {
           "tipo": "sello",
@@ -147,18 +213,29 @@
       }
     },
     {
-      "dice": "Su misión terminó, pero la prueba quedó: un satélite así se puede hacer aquí.",
-      "cierre": true,
+      "dice": "Cada vuelta alrededor del planeta le tomaba cerca de hora y media.",
+      "respaldo": [
+        "fx-h3"
+      ],
       "camara": {
-        "a": "panel"
+        "a": "arriba"
       },
       "accion": {
         "tipo": "girar",
         "grados": -90
+      },
+      "titular": {
+        "texto": "Una vuelta cada hora y media"
+      }
+    },
+    {
+      "dice": "Su misión terminó, pero la prueba quedó: un satélite así se puede hacer aquí.",
+      "cierre": true,
+      "camara": {
+        "a": "panel"
       }
     }
   ],
-  "idea": "Un satélite del tamaño de una mano: se abre dentro de su panel solar y la cámara sale hasta verlo diminuto sobre la Tierra.",
   "caption": {
     "tiktok": "Guatemala tuvo un satélite propio en el espacio (maqueta de prueba del teatrino).\n\n#Guatemala #satelite #ciencia",
     "instagram": "Guatemala tuvo un satélite propio en el espacio (maqueta de prueba del teatrino).\n\n#Guatemala #satelite #ciencia",
