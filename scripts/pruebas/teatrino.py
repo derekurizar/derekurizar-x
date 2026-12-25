@@ -366,6 +366,10 @@ for que, mut in (("una pose a sangre que no existe", lambda x: x.update(a_sangre
     mala = copy.deepcopy(fi)
     mut(mala)
     ok(TO.revisar_ficha("objetos", "cubesat", mala, js), "negativo de la ficha: %s" % que)
+ok(any("no existe" in x for x in TO.revisar_ficha("objetos", "cubesat", dict(fi, fuentes=["gotica"]), js)) and TO.revisar_ficha("objetos", "cubesat", dict(fi, fuentes=["cursiva"]), js) == [],
+   "un objeto puede pedir una fuente de la lista, y solo de la lista")
+ok(TT.fuentes_de({"objetos": {"x": {"fuentes": ["cursiva"]}, "y": {}}}, {"x": 1, "y": 1}) == ['italic 400 80px "Instrument Serif"'] and "fuentes" not in motor,
+   "la fuente que pide un objeto llega al motor; sin pedirla, el proyecto no cambia")
 
 # ── M21: un registro de teatrino (sin estilo ni set) y el modo y el motor van juntos ─────────────────────────────────
 import validate as VA   # noqa: E402

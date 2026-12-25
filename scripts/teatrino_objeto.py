@@ -166,6 +166,7 @@ def revisar_ficha(clase, mid, fi, js):
     if fi.get("id") != mid or fi.get("clase") != CLASES[clase]:
         F.append('ficha: `id` «%s» y `clase` «%s» (llegó %r, %r)' % (mid, CLASES[clase], fi.get("id"), fi.get("clase")))
     F += ["ficha: falta `%s`" % k for k in CAMPOS[clase] if k not in fi]
+    F += ["ficha: la fuente «%s» no existe (`fuentes`: %s)" % (x, ", ".join(TT.FUENTES)) for x in fi.get("fuentes") or [] if x not in TT.FUENTES]
     if F:
         return F
     if len(str(fi["que"])) < 20:

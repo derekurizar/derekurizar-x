@@ -238,7 +238,7 @@ function renderAt(tiempo) {
 window.__hf = window.__hf || {};
 window.__hf.buildReady = window.__hf.buildReady || {};
 window.__hf.buildReady["maqueta"] = (async () => {
-  await Promise.all((window.__capaFuentes || []).map((f) => document.fonts.load(f)));
+  await Promise.all([...(window.__capaFuentes || []), ...(TT.fuentes || [])].map((f) => document.fonts.load(f)));
   await document.fonts.ready;
   escena.environment = entorno();
   escena.environmentIntensity = 1.05;

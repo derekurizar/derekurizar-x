@@ -37,6 +37,8 @@ import maqueta_cache as CA  # noqa: E402  (la calidad de render de la familia 3D
 MOTOR = os.path.join(RAIZ, "video", "teatrino")
 CATALOGO = os.path.join(RAIZ, "design", "teatrino", "catalogo.json")
 FORMATOS = ("9:16", "4:5")
+# fuentes de design/fonts que un módulo puede pedir en su ficha (`fuentes`), además de las de la capa: solo viajan si se usan
+FUENTES = {"cursiva": {"archivo": "instrument-serif-400i.woff2", "familia": "Instrument Serif", "estilo": "italic", "peso": "400"}}
 CAR_S, PAUSA_S, COLA_S = 15.5, 0.42, 3.0     # la voz falsa del fixture, y la cola del cierre («Sígueme en»)
 PRISA_MAX = 1.35                             # cuánto puede apurarse una pieza que no alcanza a terminar su entrada
 LEE_S = 0.8                                  # lo que una pieza que entra con la cámara se queda quieta, para leerla
@@ -279,7 +281,7 @@ def resolver(trabajo, formato):
                 raise Falla("teatro.json: «%s» no es un rasgo opcional de «%s» (`sin`)" % (r, k))
         objetos[k] = {"poses": ficha["poses"], "anclas": ficha["anclas"], "radio": ficha["radio"], "rotacion": ficha.get("rotacion"), "opciones": {"sin": sin}}
     motor = {"version": 1, "formato": formato, "paleta": paleta, "bucle": bool(T.get("bucle")), "mundos": mundos, "real": bool(real.get("real")),
-             "objetos": objetos, **({"oculta": T["_oculta"]} if T.get("_oculta") else {}),
+             "objetos": objetos, **({"oculta": T["_oculta"]} if T.get("_oculta") else {}), **({"fuentes": fuentes_de(cat, objetos)} if fuentes_de(cat, objetos) else {}),
              "tomas": [dict(camara_de(o), n=o["n"], accion=accion_de(o), objeto=o["objeto"], corte=o["corte"], mundo=o["mundo"]) for o in R],
              "papeles": papeles, "instrumentos": instrumentos}
     usados = {"objetos": {k: cat["objetos"][k] for k in objetos}, "mundos": {w["id"]: cat["mundos"][w["id"]] for w in mundos},
@@ -290,6 +292,15 @@ def resolver(trabajo, formato):
     for k in objetos:   # los materiales de cada objeto, en variables propias: --obj-<objeto>-<material>
         colores.update({"obj-%s-%s" % (k, m): v for m, v in cat["objetos"][k]["materiales"].items()})
     return g, motor, usados, colores
+
+
+def fuentes_de(cat, objetos):
+    """Las fuentes que piden los objetos de este teatro, como las lee document.fonts.load → [str]."""
+    pide = sorted({x for k in objetos for x in cat["objetos"][k].get("fuentes") or []})
+    ajenas = [x for x in pide if x not in FUENTES]
+    if ajenas:
+        raise Falla("la fuente «%s» no está en FUENTES (%s)" % (ajenas[0], ", ".join(FUENTES)))
+    return ['%s %s 80px "%s"' % (FUENTES[x]["estilo"], FUENTES[x]["peso"], FUENTES[x]["familia"]) for x in pide]
 
 
 def camara_de(o):
@@ -327,6 +338,10 @@ def escribir_proyecto(trabajo, formato):
     capas = CAPAS_HTML.replace("@W@", str(Z["W"])).replace("@H@", str(Z["H"])).replace("@D@", str(R["dur"]))
     with open(os.path.join(MOTOR, "capas.css"), encoding="utf-8") as f:
         estilos = ":root { " + " ".join("--%s: %s;" % kv for kv in colores.items()) + " }\n" + f.read()
+    for x in FUENTES.values():
+        if any(x["familia"] in q for q in motor.get("fuentes") or []):
+            shutil.copyfile(os.path.join(RAIZ, "design", "fonts", x["archivo"]), os.path.join(A, "fonts", x["archivo"]))
+            estilos += "@font-face { font-family: '%s'; font-style: %s; font-weight: %s; src: url(assets/fonts/%s) format('woff2'); }\n" % (x["familia"], x["estilo"], x["peso"], x["archivo"])
     doc = RE_PLACA.sub(lambda _: capas, doc)
     doc = doc.replace(GUION_PLACA, '<script src="assets/teatro.js"></script>\n    <script type="module" src="assets/teatrino/motor.js"></script>')
     doc = doc.replace("</style>", estilos + "    </style>")
