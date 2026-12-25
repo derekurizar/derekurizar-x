@@ -5706,14 +5706,21 @@ def _norm(w):
     return re.sub(r"[^\wáéíóúñü]", "", w.lower())
 
 
+def convertido(s):
+    """¿Este segmento se dice distinto de como se lee (una cifra, una unidad, una sigla)? Una escena que empieza a media
+    oración («y acércale…») solo cambia la mayúscula que `mayuscula_inicial` le pone a la voz: es texto llano."""
+    return bool(s["num"]) or len(s["p"]) != len(s["v"]) or s["p"].lower() != s["v"].lower()
+
+
 def alinear(e, habladas):
-    """Agrupa las palabras habladas en tokens de pantalla: cada segmento con p ≠ v (cifra, unidad) es UN token
-    que dura lo que se tarda en decirlo; el texto llano va palabra por palabra."""
+    """Agrupa las palabras habladas en tokens de pantalla: cada segmento convertido (cifra, unidad) es UN token
+    que dura lo que se tarda en decirlo; el texto llano va palabra por palabra, como se lee."""
     segs = e["segmentos"]
-    voz, dueno = "", []
+    voz, vista, dueno = "", "", []
     for k, s in enumerate(segs):
         voz += s["v"]
-        dueno += [k if (s["num"] or s["p"] != s["v"]) else None] * len(s["v"])
+        vista += s["v"] if convertido(s) else s["p"]         # del mismo largo: la posición sirve para las dos
+        dueno += [k if convertido(s) else None] * len(s["v"])
     palabras_ = list(re.finditer(r"\S+", voz))
     if len(palabras_) != len(habladas):
         raise ValueError("E%d: el texto tiene %d palabras y Scribe %d" % (e["n"], len(palabras_), len(habladas)))
@@ -5730,7 +5737,7 @@ def alinear(e, habladas):
     out = []
     for t in toks:
         if t["unidad"] is None:
-            texto = voz[t["ini_c"]:t["fin_c"]]
+            texto = vista[t["ini_c"]:t["fin_c"]]
         else:  # «dos.» → «1,596.2.»: el segmento en pantalla con la puntuación pegada
             s = segs[t["unidad"]]
             ini = sum(len(x["v"]) for x in segs[:t["unidad"]])
@@ -5963,14 +5970,14 @@ def silencios(ruta):
 
 
 def unidades_continuas(e, ws):
-    """Por palabra de Scribe, la unidad que se dice de corrido (o None): cada cifra (segmento con num o p ≠ v, como
+    """Por palabra de Scribe, la unidad que se dice de corrido (o None): cada cifra (segmento `convertido`, como en
     `alinear`) y cada nombre propio (palabras seguidas con mayúscula o siglas, unidas por de/del/la/las/los; la corrida
     acaba en coma, punto o dos puntos)."""
     segs = e.get("segmentos") or [{"p": e.get("voz") or "", "v": e.get("voz") or "", "num": False}]
     voz, dueno = "", []
     for k, s in enumerate(segs):
         voz += s["v"]
-        dueno += [k if (s["num"] or s["p"] != s["v"]) else None] * len(s["v"])
+        dueno += [k if convertido(s) else None] * len(s["v"])
     toks = list(re.finditer(r"\S+", voz))
     if len(toks) != len(ws):
         return [None] * len(ws)   # V6 lo dirá en alinear; sin alineación no se aprieta nada

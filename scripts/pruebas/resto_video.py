@@ -184,6 +184,17 @@ f, av, _ = VD.comparar_escucha(SEG, "Cobran 200 que sales al mes en Xela", scrib
 ok(len(f) == 1, "V11/m161: si Scribe NO trae la palabra esperada se queda FALLA: %s %s" % (f, av))
 f, av, _ = VD.comparar_escucha(SEG, "Cobran 200 que sales que sales al mes en Xela", scribe=SCRIBE)
 ok(len(f) == 1, "V11: un titubeo junto a la cifra sigue siendo FALLA aunque Scribe diga lo esperado: %s %s" % (f, av))
+# --- una escena que empieza a media oración: la voz lleva mayúscula y la pantalla no; sigue siendo texto llano ---
+def _hab(t):
+    return [{"text": w, "start": i * 0.3, "end": i * 0.3 + 0.2} for i, w in enumerate(t.split())]
+
+
+MEDIA = {"n": 12, "segmentos": [{"p": "y acércale un imán ", "v": "Y acércale un imán ", "num": False}, {"p": "10", "v": "diez", "num": True}, {"p": " veces.", "v": " veces.", "num": False}]}
+al = VD.alinear(MEDIA, _hab("Y acércale un imán diez veces."))
+ok([x["text"] for x in al] == ["y", "acércale", "un", "imán", "10", "veces."], "alinear: una escena en minúscula va palabra por palabra y se lee como está en pantalla: %s" % [x["text"] for x in al])
+ok(VD.unidades_continuas(MEDIA, _hab("Y acércale un imán diez veces."))[1:4] == [None] * 3, "unidades_continuas: esa escena no es una sola unidad (no se le aprietan las pausas)")
+ok(VD.convertido({"p": "%", "v": "por ciento", "num": False}) and VD.convertido({"p": "1", "v": "uno", "num": True}) and not VD.convertido({"p": "la nueva", "v": "La nueva", "num": False}),
+   "convertido: una unidad y una cifra sí; una mayúscula inicial no")
 # --- un nombre con su número que whisper escribe en una sola palabra (m1089) ---
 SEGQ = [{"v": "Se llamó Quetzal-", "num": False}, {"v": "uno", "num": True}, {"v": ". ¿Cómo llegó al espacio?", "num": False}]
 f, av, pct = VD.comparar_escucha(SEGQ, "Se llamó Quetzaluno. ¿Cómo llegó al espacio?")
