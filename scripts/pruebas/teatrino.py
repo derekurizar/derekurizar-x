@@ -237,6 +237,15 @@ ok([e["canales"]["tira"] for e in rec] == [0, 1, 0, 0] and [e["canales"]["reliev
    "lo que hace una acción `por_escena` se va con su escena, y no se adelanta a las de antes (%s)" % [e["canales"] for e in rec])
 ant = {"tomas": [{"mundo": "orbita", "objeto": "quetzal1"}, {"accion": {"tipo": "antenas", "de": 0, "a": 1}}, {"mundo": "estudio"}]}
 ok([e["canales"]["antenas"] for e in TG.recorrido(ant, CAT)] == [0, 1, 1], "las demás acciones se arrastran por todo el video")
+tarde = copy.deepcopy(T0)                                    # una escena que abre con `espera` ya es suya desde su frase
+tarde["tomas"][3]["camara"]["espera"] = 0.8
+tarde["tomas"][3]["titular"] = {"texto": "Solo en esta toma", "dura": "toma"}
+gt, mt, _, _ = TT.resolver(trabajo_de("espera", tarde), "9:16")
+ok(abs(mt["tomas"][3]["t0"] - mt["tomas"][3]["desde"] - 0.8) < 1e-6 and mt["mundos"][1]["desde"] == mt["tomas"][3]["desde"],
+   "con `camara.espera`, el objeto de una escena nueva entra con su mundo; solo espera la cámara")
+tt4 = next(x for x in gt["capa"]["titulares"] if x["texto"] == "Solo en esta toma")
+ok(abs(tt4["hasta"] - mt["tomas"][4]["desde"]) < 1e-6, "un titular con `dura: toma` se va con su toma")
+negativo("TT2", "un titular con una duración que no existe", tomas(lambda t: t[3].update(titular={"texto": "Hola", "dura": "siempre"})), espera="titular.dura")
 con_mov = copy.deepcopy(T0)
 con_mov["tomas"][8]["camara"]["mov"] = 9
 _, m3, _, _ = TT.resolver(trabajo_de("mov-dicho", con_mov), "9:16")

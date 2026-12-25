@@ -120,13 +120,13 @@ function preparaTomas() {
       accion = { tipo: o.accion.tipo, datos: o.accion, primera: !vistas.has(clave), t0, mov: mov0, suya };
       vistas.add(clave);
     }
-    return { t0: o.t0, mov: Math.max(0.001, o.mov), a, b, obj, accion, esc, salir, irse, quieta: !o.a || JSON.stringify(a) === JSON.stringify(b),
+    return { desde: o.desde != null ? o.desde : o.t0, t0: o.t0, mov: Math.max(0.001, o.mov), a, b, obj, accion, esc, salir, irse, quieta: !o.a || JSON.stringify(a) === JSON.stringify(b),
              giro: (o.accion && o.accion.tipo === "girar" && o.accion.grados) || 0, giroT0: t0, giroMov: mov0 };
   });
 }
 function tomaEn(t) {
   let k = 0;
-  for (let i = 0; i < TOMAS.length; i++) if (TOMAS[i].t0 <= t) k = i;
+  for (let i = 0; i < TOMAS.length; i++) if (TOMAS[i].desde <= t) k = i;   // desde que empieza su frase, no desde que arranca la cámara (`espera`)
   return TOMAS[k];
 }
 const poseEn = (o, t) => (o.quieta ? o.b : mezcla(o.a, o.b, entraSale(clamp01((t - o.t0) / o.mov))));

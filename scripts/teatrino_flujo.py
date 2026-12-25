@@ -170,6 +170,7 @@ def cmd_digesto(a):
           "- %d–%d s: ≈ %d–%d caracteres de voz (%.1f por segundo), de %d tomas en adelante, ninguna frase de más de %d s." % (*TG.OBJETIVO_S, *car, TG.CAR_S, TG.TOMAS_MIN, TG.TOMA_MAX_S),
           "- El video ABRE con «¿Sabías que…?» y después EXPLICA: abre una pregunta en los primeros %d s (`pregunta.toma`), la contesta por pasos y la paga (`pago.toma`) antes del cierre." % TG.PREGUNTA_S,
           "- ESCENAS: cuando cambia el tema cambia la escena (otro mundo, otro objeto, o los dos): es un CORTE. Ninguna escena pasa de %d s; a lo más %d mundos y %d objetos, UN objeto por toma." % (TG.ESCENA_S[1], TG.MUNDOS_MAX, TG.OBJETOS_MAX),
+          "- Un titular dura hasta el siguiente titular, cifra o cierre; con `\"dura\": \"toma\"` se va con su toma.",
           "- Cada toma trae algo nuevo a la pantalla (otra pose, una acción, un papel, un instrumento, un titular o una cifra): TT10.",
           "- Las reglas: `python3 scripts/teatrino.py reglas --para director`. La geometría de una pose: `python3 scripts/teatrino_geo.py <objeto> --pose <pose>`.",
           "- `teatro.json` (las frases `dice`, seguidas, son la narración entera; cifras en dígitos):", "```json",

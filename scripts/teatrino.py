@@ -205,7 +205,7 @@ def resolver(trabajo, formato):
         else:
             mundos.append({"id": o["mundo"], "desde": 0.0 if not mundos else o["t0"], "hasta": o["fin"]})
     mundos[-1]["hasta"] = dur + 1
-    papeles, instrumentos, titulares, cifras = [], [], [], []
+    papeles, instrumentos, titulares, cifras, fines = [], [], [], [], {}
     for o in R:
         for q in o.get("papeles") or []:
             if q.get("tipo") not in cat["papeles"]:
@@ -227,7 +227,9 @@ def resolver(trabajo, formato):
                 datos["tiempos"] = [round(m - t_q, 4) for m in marcas]
             instrumentos.append({"tipo": q["tipo"], "n": o["n"], "t": t_q, "hasta": hasta_de(o, q.get("dura", "toma")), "datos": datos})
         if o.get("titular"):
-            titulares.append(dict({k: v for k, v in o["titular"].items() if k != "dice"}, t=cuando(o, o["titular"], o["t0"])))
+            titulares.append(dict({k: v for k, v in o["titular"].items() if k not in ("dice", "dura")}, t=cuando(o, o["titular"], o["t0"])))
+            if o["titular"].get("dura") == "toma":            # se va con su toma aunque la siguiente no traiga otro
+                fines[titulares[-1]["t"]] = o["fin"]
         if o.get("cifra"):
             cifras.append(dict({k: v for k, v in o["cifra"].items() if k not in ("dice", "respaldo")}, t=cuando(o, o["cifra"], o["t0"]), hasta=round(min(dur, o["fin"] + 0.3), 4)))
     # autoarreglo: a la pieza que le falta un poco para terminar de entrar antes de irse, el motor la apura (hasta PRISA_MAX);
@@ -240,7 +242,7 @@ def resolver(trabajo, formato):
     cierre = next((o for o in R if o.get("cierre")), None)
     cortes = sorted({o["t0"] for o in R if o.get("titular") or o.get("cifra") or o.get("cierre")} | {dur})
     for x in titulares:                                       # un titular dura hasta el siguiente titular, cifra o cierre
-        x["hasta"] = next(c for c in cortes if c > x["t"])
+        x["hasta"] = min(next(c for c in cortes if c > x["t"]), fines.get(x["t"], dur))
     capa = {"titulares": titulares, "cifras": cifras, "palabras": palabras, "progreso": {"actos": [o["t0"] for o in R if o.get("acto")] or [0.0]},
             "seguir": None, "handle": tokens.get("handle", ""), "pie": "", "aviso": str(T.get("aviso") or ""),
             "aviso_ventanas": None if T.get("aviso") else [], "pie_ventanas": []}   # el aviso («Maqueta · no a escala») va todo el video
@@ -285,7 +287,7 @@ def resolver(trabajo, formato):
             objetos[k]["por_escena"] = suyas
     motor = {"version": 1, "formato": formato, "paleta": paleta, "bucle": bool(T.get("bucle")), "mundos": mundos, "real": bool(real.get("real")),
              "objetos": objetos, **({"oculta": T["_oculta"]} if T.get("_oculta") else {}), **({"fuentes": fuentes_de(cat, objetos)} if fuentes_de(cat, objetos) else {}),
-             "tomas": [dict(camara_de(o), n=o["n"], accion=accion_de(o), objeto=o["objeto"], corte=o["corte"], mundo=o["mundo"]) for o in R],
+             "tomas": [dict(camara_de(o), desde=round(o["t0"], 4), n=o["n"], accion=accion_de(o), objeto=o["objeto"], corte=o["corte"], mundo=o["mundo"]) for o in R],
              "papeles": papeles, "instrumentos": instrumentos}
     usados = {"objetos": {k: cat["objetos"][k] for k in objetos}, "mundos": {w["id"]: cat["mundos"][w["id"]] for w in mundos},
               "papeles": {p["tipo"]: cat["papeles"][p["tipo"]] for p in papeles}, "instrumentos": {p["tipo"]: cat["instrumentos"][p["tipo"]] for p in instrumentos}}
