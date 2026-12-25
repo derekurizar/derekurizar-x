@@ -1,0 +1,25 @@
+{
+  "id": "filtros",
+  "clase": "instrumento",
+  "que": "Un carrusel de papel con ventanas de distinto tono que gira por pasos y pone una tras otra delante del lente del objeto.",
+  "sirve": [
+    "mecanismo"
+  ],
+  "datos": {
+    "ancla": "el lente: un ancla del objeto (en quetzal1, «camara»; con la pose «abajo»)",
+    "n": "cuántas ventanas (2 a 4; 4)",
+    "texto": "rótulo corto opcional (≤ 12 caracteres: «4 FILTROS»)",
+    "lado": "izq | der: hacia qué lado del lente queda el disco (der)"
+  },
+  "anclas": [
+    "ancla"
+  ],
+  "quieto_s": 2.9,
+  "ejemplo": {
+    "tipo": "filtros",
+    "ancla": "camara",
+    "n": 4,
+    "texto": "4 FILTROS"
+  },
+  "sfx": "tic"
+}

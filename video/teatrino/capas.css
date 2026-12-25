@@ -3,6 +3,9 @@
 #tt { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); overflow: hidden; }
 #tt > * { position: absolute; left: 0; top: 0; }
 #tt-fondo { width: 100%; height: 100%; background: var(--tt-fondo); }
+/* el lienzo 3D (#gl) lleva z-index 1 en la capa de /video-3d: el velo, los papeles y los instrumentos van SOBRE el objeto
+   (z-index 2) y bajo la capa de titulares y subtítulos (.capa: 5). Sin esto el objeto los tapaba donde se cruzan. */
+#tt-velo, #tt-papel { z-index: 2; }
 #tt-halo { width: 1100px; height: 1100px; margin: -550px 0 0 -550px; border-radius: 50%; will-change: transform, opacity;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--acento) 26%, transparent), transparent); }
 /* el velo de arriba: solo mientras el objeto pasa por detrás de un titular (lo enciende el motor) */
@@ -50,3 +53,14 @@
 .tt-sello text { text-anchor: middle; fill: var(--acento); }
 .tt-sello .tt-grande { font: 900 96px Archivo, sans-serif; font-stretch: 62.5%; letter-spacing: 3px; }
 .tt-sello .tt-chico { font: 600 22px 'JetBrains Mono', monospace; letter-spacing: 2px; }
+.tt-filtros .tt-disco { fill: var(--ink); stroke: var(--tt-t3); stroke-width: 3; }
+.tt-filtros .tt-vidrio { fill-opacity: .55; }
+.tt-filtros .tt-v1 { fill: var(--acento); }
+.tt-filtros .tt-v2 { fill: var(--tt-fondo); }
+.tt-filtros .tt-v3 { fill: var(--ink); fill-opacity: .5; }
+.tt-filtros .tt-v4 { fill: var(--tt-t3); fill-opacity: .9; }
+.tt-filtros .tt-muesca { stroke: var(--tt-t3); stroke-width: 3; stroke-linecap: round; }
+.tt-filtros .tt-eje { fill: var(--tt-t2); }
+.tt-filtros .tt-activa { fill: none; stroke: var(--acento); stroke-width: 7; }
+.tt-filtros .tt-tira rect { fill: var(--ink); stroke: var(--tt-t3); stroke-width: 2; }
+.tt-filtros .tt-tira text { font: 900 40px Archivo, sans-serif; font-stretch: 62.5%; letter-spacing: 1px; fill: var(--tinta); text-anchor: middle; }

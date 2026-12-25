@@ -1,0 +1,8 @@
+{
+  "id": "estacion",
+  "clase": "mundo",
+  "que": "El espacio con el borde de la Tierra, la silueta de una estación espacial al fondo y un brazo robótico que sostiene la caja de la que acaba de salir el objeto.",
+  "afirma": "el objeto estuvo junto a la Estación Espacial Internacional y salió de un desplegador sostenido por un brazo robótico",
+  "referencia": "heroe",
+  "telones": ["estrellas", "tierra-lejos", "tierra-cerca", "estacion", "brazo"]
+}

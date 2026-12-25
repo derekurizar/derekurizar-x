@@ -519,6 +519,206 @@
           }
         }
       }
+    },
+    "cohete": {
+      "id": "cohete",
+      "clase": "objeto",
+      "que": "Un cohete de dos etapas, de pie, alto y delgado, con una cápsula redondeada en la punta; despega con su llama y su humo.",
+      "unidad": "6 unidades del modelo = el alto del cohete. Maqueta: los colores son de maqueta y el cuerpo va algo más grueso que el real para que se lea",
+      "materiales": {
+        "cuerpo": "#E9E5DC",
+        "franja": "#23242B",
+        "junta": "#B9B4AA",
+        "motor": "#77736F",
+        "llama": "#F2902F",
+        "llama-luz": "#FFE9A8",
+        "humo": "#E4DDD6"
+      },
+      "radio": 3.05,
+      "rotacion": [
+        0,
+        0,
+        0
+      ],
+      "rasgos": [
+        {
+          "id": "cuerpo",
+          "que": "un cohete alto y delgado de dos etapas, claro, con una franja oscura entre ellas"
+        },
+        {
+          "id": "motores",
+          "que": "nueve toberas en la base: una al centro y ocho alrededor"
+        },
+        {
+          "id": "capsula",
+          "que": "una cápsula de carga de punta redonda en lo más alto (sin ella, la punta es una ojiva lisa)",
+          "opcional": true
+        },
+        {
+          "id": "patas",
+          "que": "cuatro patas plegadas contra la base",
+          "opcional": true
+        }
+      ],
+      "poses": {
+        "piel": {
+          "az": -14,
+          "el": 28,
+          "dist": 1.42,
+          "giro": -6,
+          "mira": [
+            0,
+            0.93,
+            0
+          ],
+          "encuadre": [
+            0,
+            0
+          ],
+          "que": "a sangre: pegado al costado del cohete, donde se juntan sus dos etapas"
+        },
+        "heroe": {
+          "az": 28,
+          "el": 8,
+          "dist": 30,
+          "giro": 0,
+          "mira": [
+            0,
+            0,
+            0
+          ],
+          "encuadre": [
+            0.06,
+            -0.039
+          ],
+          "que": "entero, de pie sobre su plataforma; arriba queda libre para subir"
+        },
+        "base": {
+          "az": 20,
+          "el": -48,
+          "dist": 18,
+          "giro": 10,
+          "mira": [
+            0,
+            0,
+            0
+          ],
+          "encuadre": [
+            0,
+            0.035
+          ],
+          "que": "desde abajo, cerca de los motores: se ven las toberas y de ahí sale la llama"
+        },
+        "lejos": {
+          "az": 28,
+          "el": 8,
+          "dist": 160,
+          "giro": 0,
+          "mira": [
+            0,
+            0,
+            0
+          ],
+          "encuadre": [
+            0.1,
+            0.07
+          ],
+          "que": "diminuto, ya chico en el cielo: pide aro"
+        }
+      },
+      "a_sangre": [
+        "piel"
+      ],
+      "diminuto": [
+        "lejos"
+      ],
+      "anclas": {
+        "base": [
+          0,
+          -3,
+          0
+        ],
+        "punta": [
+          0,
+          3,
+          0
+        ],
+        "centro": [
+          0,
+          0,
+          0
+        ]
+      },
+      "acciones": {
+        "girar": {
+          "que": "gira sobre su eje vertical mientras dura la frase",
+          "parametros": {
+            "grados": "cuánto gira; el signo es el sentido"
+          },
+          "ejemplo": {
+            "tipo": "girar",
+            "grados": 60
+          }
+        },
+        "despegar": {
+          "que": "enciende los motores y sube con su llama y su humo (de 0 a 1) hasta salir por arriba del cuadro en `heroe`; las anclas y el aro no suben con él",
+          "parametros": {
+            "de": "0 en tierra y apagado … 1 fuera del cuadro",
+            "a": "0 … 1",
+            "sube": "1 (por defecto) sube; 0 se queda en su sitio con los motores encendidos: así va en `lejos`, para que el aro lo rodee ya en vuelo (de: 1, a: 1, sube: 0)",
+            "suelo": "1 (por defecto) el humo se abre contra el piso; 0 sin piso, para `base` (visto desde abajo) y `lejos`"
+          },
+          "canal": "despegar",
+          "reposo": 0,
+          "ejemplo": {
+            "tipo": "despegar",
+            "de": 0,
+            "a": 1
+          }
+        }
+      },
+      "archivo": "objetos/cohete.js",
+      "firma": "648c9f6090ca1a19",
+      "medidas": {
+        "9:16": {
+          "piel": {
+            "cubre": 0.9456,
+            "caja": [
+              0,
+              66,
+              1079,
+              1913
+            ]
+          },
+          "heroe": {
+            "cubre": 0.0281,
+            "caja": [
+              556,
+              595,
+              651,
+              1314
+            ]
+          },
+          "base": {
+            "cubre": 0.0567,
+            "caja": [
+              392,
+              446,
+              671,
+              1295
+            ]
+          },
+          "lejos": {
+            "cubre": 0.001,
+            "caja": [
+              639,
+              679,
+              657,
+              813
+            ]
+          }
+        }
+      }
     }
   },
   "mundos": {
@@ -549,6 +749,73 @@
       ],
       "archivo": "mundos/estudio.js",
       "firma": "207b6f75147368ae"
+    },
+    "huracan": {
+      "id": "huracan",
+      "clase": "mundo",
+      "que": "La Tierra vista desde la órbita con un huracán de papel recortado: brazos de nube en espiral que giran en sentido antihorario alrededor de su ojo, y nubes sueltas. Ilustración, no mapa: sin costas ni fronteras.",
+      "afirma": "el objeto estuvo en órbita mientras había un huracán sobre la región",
+      "referencia": "heroe",
+      "telones": [
+        "estrellas",
+        "tierra",
+        "espiral-baja",
+        "espiral-media",
+        "espiral-alta",
+        "nubes-lejanas",
+        "nubes-derecha"
+      ],
+      "archivo": "mundos/huracan.js",
+      "firma": "3a811b9bf4d2c94a"
+    },
+    "atmosfera": {
+      "id": "atmosfera",
+      "clase": "mundo",
+      "que": "El borde de la Tierra de cerca, con cuatro capas finas de aire como bandas de papel que suben una tras otra; las de abajo, encendidas. Arriba, el espacio con estrellas.",
+      "afirma": "el objeto entró en la atmósfera de la Tierra",
+      "referencia": "heroe",
+      "telones": [
+        "estrellas",
+        "aire-alto",
+        "aire-medio",
+        "aire-bajo",
+        "aire-encendido",
+        "tierra"
+      ],
+      "archivo": "mundos/atmosfera.js",
+      "firma": "ebaa1c02d49e8dde"
+    },
+    "estacion": {
+      "id": "estacion",
+      "clase": "mundo",
+      "que": "El espacio con el borde de la Tierra, la silueta de una estación espacial al fondo y un brazo robótico que sostiene la caja de la que acaba de salir el objeto.",
+      "afirma": "el objeto estuvo junto a la Estación Espacial Internacional y salió de un desplegador sostenido por un brazo robótico",
+      "referencia": "heroe",
+      "telones": [
+        "estrellas",
+        "tierra-lejos",
+        "tierra-cerca",
+        "estacion",
+        "brazo"
+      ],
+      "archivo": "mundos/estacion.js",
+      "firma": "0b8183d98d7d5066"
+    },
+    "plataforma": {
+      "id": "plataforma",
+      "clase": "mundo",
+      "que": "Una plataforma de lanzamiento de noche: pocas estrellas, un horizonte bajo, una torre de servicio de celosía y el piso donde se apoya el cohete.",
+      "afirma": "el objeto despegó desde una plataforma de lanzamiento, de noche",
+      "referencia": "heroe",
+      "telones": [
+        "estrellas",
+        "horizonte",
+        "torre",
+        "piso",
+        "base"
+      ],
+      "archivo": "mundos/plataforma.js",
+      "firma": "44137436269b4f52"
     }
   },
   "papeles": {
@@ -683,6 +950,33 @@
       "sfx": "sello",
       "archivo": "instrumentos/sello.js",
       "firma": "07530e5bb2a9d39b"
+    },
+    "filtros": {
+      "id": "filtros",
+      "clase": "instrumento",
+      "que": "Un carrusel de papel con ventanas de distinto tono que gira por pasos y pone una tras otra delante del lente del objeto.",
+      "sirve": [
+        "mecanismo"
+      ],
+      "datos": {
+        "ancla": "el lente: un ancla del objeto (en quetzal1, «camara»; con la pose «abajo»)",
+        "n": "cuántas ventanas (2 a 4; 4)",
+        "texto": "rótulo corto opcional (≤ 12 caracteres: «4 FILTROS»)",
+        "lado": "izq | der: hacia qué lado del lente queda el disco (der)"
+      },
+      "anclas": [
+        "ancla"
+      ],
+      "quieto_s": 2.9,
+      "ejemplo": {
+        "tipo": "filtros",
+        "ancla": "camara",
+        "n": 4,
+        "texto": "4 FILTROS"
+      },
+      "sfx": "tic",
+      "archivo": "instrumentos/filtros.js",
+      "firma": "1bdd6d2980800540"
     }
   }
 }

@@ -29,6 +29,7 @@ import teatrino as TT          # noqa: E402
 import teatrino_gates as TG    # noqa: E402
 
 GANCHO_S, GANCHO_CAR = 6.5, 100          # TG1: el gancho es UNA oración de ≤ 6.5 s
+DURACION_S = int(sum(TG.OBJETIVO_S) / 2)   # con lo que nace un TRABAJO: el centro del objetivo de TT8 (75 s)
 APERTURAS_MIN = 4                        # TG2: de las 5 opciones, al menos 4 entran por otro lado
 RE_SABIAS = TG.RE_SABIAS                 # TG2 y TT3: el formato abre SIEMPRE con «¿Sabías que…» (usuario, 2026-12-24)
 SFX_CORTE, CORTE_CADA_S = "whip", 4.0    # un corte de escena suena; nunca dos en menos de 4 s
@@ -90,14 +91,14 @@ def cmd_preparar(a):
         return falla("el dato está «%s»: /teatrino solo parte de datos listos o publicados" % d.get("estado"))
     slug = a.slug or d["slug"]
     orden = [sys.executable, os.path.join(AQUI, "video3d.py"), "preparar", slug, "--tema", a.tema or d.get("dato") or d.get("tema") or slug,
-             "--paleta", d["paleta"], "--duracion", "40", "--desde", dato] + (["--musica-tema", a.musica_tema] if a.musica_tema else []) + \
+             "--paleta", d["paleta"], "--duracion", str(DURACION_S), "--desde", dato] + (["--musica-tema", a.musica_tema] if a.musica_tema else []) + \
             (["--trabajo", a.trabajo] if a.trabajo else [])
     r = subprocess.run(orden, cwd=RAIZ)
     if r.returncode:
         return r.returncode
     trabajo = os.path.abspath(a.trabajo or os.path.join(RAIZ, "sesiones", "video3d-" + slug))
     st = estado(trabajo)
-    st.update({"modo": "teatrino", "motor": "teatrino", "dato": rel(dato), "duracion_s": 40, **({"fixture": True} if a.fixture else {})})
+    st.update({"modo": "teatrino", "motor": "teatrino", "dato": rel(dato), "duracion_s": DURACION_S, **({"fixture": True} if a.fixture else {})})
     escribir(os.path.join(trabajo, "video3d.json"), st)
     print("TRABAJO %s · modo teatrino · digesto: python3 scripts/teatrino.py digesto %s" % (rel(trabajo), rel(trabajo)))
     return 0

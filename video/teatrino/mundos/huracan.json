@@ -1,0 +1,8 @@
+{
+  "id": "huracan",
+  "clase": "mundo",
+  "que": "La Tierra vista desde la órbita con un huracán de papel recortado: brazos de nube en espiral que giran en sentido antihorario alrededor de su ojo, y nubes sueltas. Ilustración, no mapa: sin costas ni fronteras.",
+  "afirma": "el objeto estuvo en órbita mientras había un huracán sobre la región",
+  "referencia": "heroe",
+  "telones": ["estrellas", "tierra", "espiral-baja", "espiral-media", "espiral-alta", "nubes-lejanas", "nubes-derecha"]
+}

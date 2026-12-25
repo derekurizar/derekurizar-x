@@ -1,0 +1,8 @@
+{
+  "id": "plataforma",
+  "clase": "mundo",
+  "que": "Una plataforma de lanzamiento de noche: pocas estrellas, un horizonte bajo, una torre de servicio de celosía y el piso donde se apoya el cohete.",
+  "afirma": "el objeto despegó desde una plataforma de lanzamiento, de noche",
+  "referencia": "heroe",
+  "telones": ["estrellas", "horizonte", "torre", "piso", "base"]
+}

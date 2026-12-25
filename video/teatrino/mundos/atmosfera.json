@@ -1,0 +1,8 @@
+{
+  "id": "atmosfera",
+  "clase": "mundo",
+  "que": "El borde de la Tierra de cerca, con cuatro capas finas de aire como bandas de papel que suben una tras otra; las de abajo, encendidas. Arriba, el espacio con estrellas.",
+  "afirma": "el objeto entró en la atmósfera de la Tierra",
+  "referencia": "heroe",
+  "telones": ["estrellas", "aire-alto", "aire-medio", "aire-bajo", "aire-encendido", "tierra"]
+}

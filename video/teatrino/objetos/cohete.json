@@ -1,0 +1,55 @@
+{
+  "id": "cohete",
+  "clase": "objeto",
+  "que": "Un cohete de dos etapas, de pie, alto y delgado, con una cápsula redondeada en la punta; despega con su llama y su humo.",
+  "unidad": "6 unidades del modelo = el alto del cohete. Maqueta: los colores son de maqueta y el cuerpo va algo más grueso que el real para que se lea",
+  "materiales": {
+    "cuerpo": "#E9E5DC",
+    "franja": "#23242B",
+    "junta": "#B9B4AA",
+    "motor": "#77736F",
+    "llama": "#F2902F",
+    "llama-luz": "#FFE9A8",
+    "humo": "#E4DDD6"
+  },
+  "radio": 3.05,
+  "rotacion": [0, 0, 0],
+  "rasgos": [
+    { "id": "cuerpo", "que": "un cohete alto y delgado de dos etapas, claro, con una franja oscura entre ellas" },
+    { "id": "motores", "que": "nueve toberas en la base: una al centro y ocho alrededor" },
+    { "id": "capsula", "que": "una cápsula de carga de punta redonda en lo más alto (sin ella, la punta es una ojiva lisa)", "opcional": true },
+    { "id": "patas", "que": "cuatro patas plegadas contra la base", "opcional": true }
+  ],
+  "poses": {
+    "piel": { "az": -14, "el": 28, "dist": 1.42, "giro": -6, "mira": [0, 0.93, 0], "encuadre": [0, 0], "que": "a sangre: pegado al costado del cohete, donde se juntan sus dos etapas" },
+    "heroe": { "az": 28, "el": 8, "dist": 30, "giro": 0, "mira": [0, 0, 0], "encuadre": [0.06, -0.039], "que": "entero, de pie sobre su plataforma; arriba queda libre para subir" },
+    "base": { "az": 20, "el": -48, "dist": 18, "giro": 10, "mira": [0, 0, 0], "encuadre": [0, 0.035], "que": "desde abajo, cerca de los motores: se ven las toberas y de ahí sale la llama" },
+    "lejos": { "az": 28, "el": 8, "dist": 160, "giro": 0, "mira": [0, 0, 0], "encuadre": [0.1, 0.07], "que": "diminuto, ya chico en el cielo: pide aro" }
+  },
+  "a_sangre": ["piel"],
+  "diminuto": ["lejos"],
+  "anclas": {
+    "base": [0, -3, 0],
+    "punta": [0, 3, 0],
+    "centro": [0, 0, 0]
+  },
+  "acciones": {
+    "girar": {
+      "que": "gira sobre su eje vertical mientras dura la frase",
+      "parametros": { "grados": "cuánto gira; el signo es el sentido" },
+      "ejemplo": { "tipo": "girar", "grados": 60 }
+    },
+    "despegar": {
+      "que": "enciende los motores y sube con su llama y su humo (de 0 a 1) hasta salir por arriba del cuadro en `heroe`; las anclas y el aro no suben con él",
+      "parametros": {
+        "de": "0 en tierra y apagado … 1 fuera del cuadro",
+        "a": "0 … 1",
+        "sube": "1 (por defecto) sube; 0 se queda en su sitio con los motores encendidos: así va en `lejos`, para que el aro lo rodee ya en vuelo (de: 1, a: 1, sube: 0)",
+        "suelo": "1 (por defecto) el humo se abre contra el piso; 0 sin piso, para `base` (visto desde abajo) y `lejos`"
+      },
+      "canal": "despegar",
+      "reposo": 0,
+      "ejemplo": { "tipo": "despegar", "de": 0, "a": 1 }
+    }
+  }
+}
