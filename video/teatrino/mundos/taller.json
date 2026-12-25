@@ -1,0 +1,8 @@
+{
+  "id": "taller",
+  "clase": "mundo",
+  "que": "El taller donde se acuña: una prensa vertical de frente cuyo cuño de arriba cae y se queda apenas sobre el objeto, la bancada con el cuño de abajo donde se apoya, engranes y tubos al fondo y una pila de discos lisos. Sin nombre ni personas.",
+  "afirma": "la moneda se acuñó en una casa de moneda",
+  "referencia": "heroe",
+  "telones": ["muro", "engrane-lado", "engrane-bajo", "tubos", "engrane-alto", "columnas", "bancada", "cuno-abajo", "discos", "cuno-arriba"]
+}

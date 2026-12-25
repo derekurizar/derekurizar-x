@@ -1,0 +1,21 @@
+{
+  "id": "conteo",
+  "clase": "instrumento",
+  "que": "Una cantidad vista pieza por pieza: una retícula de discos de papel lisos que se llena de uno en uno, en filas, y queda quieta con su cifra y su rótulo; le abre un hueco al objeto si está pequeño (≤ 260 px de diámetro; más grande, lo tapa).",
+  "sirve": [
+    "cantidad"
+  ],
+  "datos": {
+    "n": "cuántos discos (10 a 120): la cifra, redondeada al entero que dice la voz",
+    "valor": "la cifra escrita, ≤ 6 caracteres («104»)",
+    "texto": "de qué es la cifra, ≤ 18 caracteres («POR HABITANTE»)"
+  },
+  "quieto_s": 2.6,
+  "ejemplo": {
+    "tipo": "conteo",
+    "n": 104,
+    "valor": "104",
+    "texto": "POR HABITANTE"
+  },
+  "sfx": "tic"
+}

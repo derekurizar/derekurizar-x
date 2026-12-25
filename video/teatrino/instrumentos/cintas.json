@@ -1,0 +1,31 @@
+{
+  "id": "cintas",
+  "clase": "instrumento",
+  "que": "Dos o tres duraciones comparadas con tiras de papel a la misma escala y desde el mismo cero: cada tira se desenrolla cuando la voz dice su palabra, con su nombre a la izquierda y su valor en la punta.",
+  "sirve": [
+    "comparacion"
+  ],
+  "datos": {
+    "items": "[{texto, valor, rotulo, dice}]: de 2 a 3; `texto` ≤ 14 caracteres (el nombre); `valor` = el número que da el largo, todos en la misma unidad (un rango va con su extremo de arriba); `rotulo` ≤ 12 caracteres (lo escrito: «1 a 2 años»; si empieza con «más de» la tira termina en flecha); `dice` = la palabra de la voz que la hace entrar"
+  },
+  "lista": true,
+  "quieto_s": 1.4,
+  "ejemplo": {
+    "tipo": "cintas",
+    "items": [
+      {
+        "texto": "BILLETE",
+        "valor": 2,
+        "rotulo": "1 a 2 años",
+        "dice": "billete"
+      },
+      {
+        "texto": "MONEDA",
+        "valor": 20,
+        "rotulo": "más de 20",
+        "dice": "moneda"
+      }
+    ]
+  },
+  "sfx": "marcador"
+}

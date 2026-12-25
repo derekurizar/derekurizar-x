@@ -64,3 +64,16 @@
 .tt-filtros .tt-activa { fill: none; stroke: var(--acento); stroke-width: 7; }
 .tt-filtros .tt-tira rect { fill: var(--ink); stroke: var(--tt-t3); stroke-width: 2; }
 .tt-filtros .tt-tira text { font: 900 40px Archivo, sans-serif; font-stretch: 62.5%; letter-spacing: 1px; fill: var(--tinta); text-anchor: middle; }
+.tt-cintas .tt-cero { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.tt-cintas .tt-grado { stroke: var(--tinta); stroke-width: 2; stroke-opacity: .55; }
+.tt-cintas .tt-punta { fill: var(--acento); }
+.tt-cintas .tt-rollo { fill: color-mix(in srgb, var(--ink) 80%, var(--tt-t3)); stroke: var(--tt-t3); stroke-width: 2; }
+.tt-cintas text { font: 900 40px Archivo, sans-serif; font-stretch: 62.5%; letter-spacing: .5px; }
+.tt-cintas.tt-tres text { font-size: 32px; }
+.tt-cintas .tt-nombre, .tt-cintas .tt-suelto { fill: var(--ink); stroke: var(--tt-fondo2); stroke-width: 7; stroke-linejoin: round; paint-order: stroke; }
+.tt-cintas .tt-nombre, .tt-cintas .tt-dentro { text-anchor: end; }
+.tt-cintas .tt-dentro { fill: var(--tinta); }
+.tt-conteo .tt-ficha { fill: var(--ink); stroke: var(--tt-t3); stroke-width: 2; }
+.tt-conteo .tt-letrero { text-anchor: middle; }
+.tt-conteo .tt-valor { font: 900 74px Archivo, sans-serif; font-stretch: 62.5%; fill: var(--tinta); }
+.tt-conteo .tt-rotulo { font: 900 40px Archivo, sans-serif; font-stretch: 62.5%; letter-spacing: 1px; fill: var(--tt-t3); }

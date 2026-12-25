@@ -1,0 +1,8 @@
+{
+  "id": "congreso",
+  "clase": "mundo",
+  "que": "Un hemiciclo visto desde el estrado: un arco alto al fondo, cinco filas curvas de curules vacías en gradería que suben una tras otra y la tarima donde se apoya el objeto. Sin personas, banderas ni emblemas.",
+  "afirma": "la reforma de la moneda fue un decreto del Congreso",
+  "referencia": "heroe",
+  "telones": ["pared", "arco", "fila-1", "fila-2", "fila-3", "fila-4", "fila-5", "piso", "estrado"]
+}

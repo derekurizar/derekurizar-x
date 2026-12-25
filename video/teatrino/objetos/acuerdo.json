@@ -1,0 +1,61 @@
+{
+  "id": "acuerdo",
+  "clase": "objeto",
+  "que": "El documento que se firma: un montón de hojas blancas sobre la mesa, con su título, renglones sin texto, una sola línea que se lee y dos columnas de firma. Las rúbricas se trazan y la línea se subraya. Es una maqueta del documento, no una copia.",
+  "unidad": "1 unidad del modelo = el ancho de la hoja. Maqueta: el número de hojas y su grueso van exagerados para que se cuenten; el cuerpo son renglones sin texto y las rúbricas, trazos genéricos de pluma que no imitan ninguna firma",
+  "materiales": {
+    "papel": "#F6F8FB",
+    "canto": "#D2D3D3",
+    "hueco": "#5F5C5E",
+    "tinta": "#25222E",
+    "renglon": "#AEAEB4",
+    "pluma": "#22346B"
+  },
+  "radio": 0.91,
+  "rotacion": [0, 0, 0],
+  "rasgos": [
+    { "id": "hojas", "que": "un documento de varias hojas blancas" },
+    { "id": "titulo", "que": "el título «ACUERDO DE PAZ FIRME Y DURADERA»" },
+    { "id": "cita", "que": "una línea del texto que se lee: «más de tres décadas de enfrentamiento armado»" },
+    { "id": "firmas", "que": "al final, dos columnas de firma: una del Gobierno y otra de la URNG" }
+  ],
+  "poses": {
+    "pagina": { "az": 0, "el": 72, "dist": 2.63, "giro": 0, "mira": [0, 0, -0.25], "encuadre": [-0.05, 0.076], "que": "a sangre: la hoja llena el cuadro y se lee el título" },
+    "heroe": { "az": 24, "el": 43, "dist": 6.8, "giro": 0, "mira": [0, 0, 0], "encuadre": [-0.02, 0], "que": "el documento entero, de tres cuartos, sobre la mesa: se ve el canto del montón de hojas" },
+    "cita": { "az": 0, "el": 72, "dist": 2.7, "giro": 0, "mira": [0, 0.06, 0.07], "encuadre": [-0.05, -0.008], "que": "a sangre, cerca de la línea que se lee: entera y grande (aquí va `subrayar`)" },
+    "firmas": { "az": 0, "el": 42, "dist": 4.4, "giro": 0, "mira": [0, 0, 0.3], "encuadre": [-0.05, -0.035], "que": "desde el borde de la mesa, con las dos columnas de firma al frente (aquí va `firmar`)" },
+    "lejos": { "az": 24, "el": 43, "dist": 40, "giro": 0, "mira": [0, 0, 0], "encuadre": [-0.02, 0], "que": "diminuto: pide aro" }
+  },
+  "a_sangre": ["pagina", "cita"],
+  "diminuto": ["lejos"],
+  "anclas": {
+    "centro": [0, 0, 0],
+    "titulo": [0, 0.075, -0.33],
+    "cita": [0, 0.075, 0.07],
+    "gobierno": [-0.21, 0.075, 0.53],
+    "urng": [0.21, 0.075, 0.53],
+    "arriba": [0, 0.065, -0.75],
+    "abajo": [0, 0.065, 0.75]
+  },
+  "acciones": {
+    "girar": {
+      "que": "el documento gira sobre la mesa mientras dura la frase",
+      "parametros": { "grados": "cuánto gira; en `heroe`, 24 lo deja de frente" },
+      "ejemplo": { "tipo": "girar", "grados": 24 }
+    },
+    "firmar": {
+      "que": "las rúbricas se trazan como con pluma: primero la columna del Gobierno y luego la de la URNG. Son trazos genéricos: no imitan ninguna firma. Antes de la primera `firmar` del video el documento ya está como ella empieza (sin firmar, si va de 0)",
+      "parametros": { "de": "0 sin firmar … 0.5 firmó el Gobierno … 1 firmado por los dos", "a": "0 … 1" },
+      "canal": "firmas",
+      "reposo": 1,
+      "ejemplo": { "tipo": "firmar", "de": 0, "a": 1 }
+    },
+    "subrayar": {
+      "que": "la línea «más de tres décadas de enfrentamiento armado» se subraya de izquierda a derecha en el color de acento",
+      "parametros": { "de": "0 sin subrayar … 1 subrayada entera", "a": "0 … 1" },
+      "canal": "subraya",
+      "reposo": 0,
+      "ejemplo": { "tipo": "subrayar", "de": 0, "a": 1 }
+    }
+  }
+}

@@ -1038,6 +1038,484 @@
           }
         }
       }
+    },
+    "acuerdo": {
+      "id": "acuerdo",
+      "clase": "objeto",
+      "que": "El documento que se firma: un montón de hojas blancas sobre la mesa, con su título, renglones sin texto, una sola línea que se lee y dos columnas de firma. Las rúbricas se trazan y la línea se subraya. Es una maqueta del documento, no una copia.",
+      "unidad": "1 unidad del modelo = el ancho de la hoja. Maqueta: el número de hojas y su grueso van exagerados para que se cuenten; el cuerpo son renglones sin texto y las rúbricas, trazos genéricos de pluma que no imitan ninguna firma",
+      "materiales": {
+        "papel": "#F6F8FB",
+        "canto": "#D2D3D3",
+        "hueco": "#5F5C5E",
+        "tinta": "#25222E",
+        "renglon": "#AEAEB4",
+        "pluma": "#22346B"
+      },
+      "radio": 0.91,
+      "rotacion": [
+        0,
+        0,
+        0
+      ],
+      "rasgos": [
+        {
+          "id": "hojas",
+          "que": "un documento de varias hojas blancas"
+        },
+        {
+          "id": "titulo",
+          "que": "el título «ACUERDO DE PAZ FIRME Y DURADERA»"
+        },
+        {
+          "id": "cita",
+          "que": "una línea del texto que se lee: «más de tres décadas de enfrentamiento armado»"
+        },
+        {
+          "id": "firmas",
+          "que": "al final, dos columnas de firma: una del Gobierno y otra de la URNG"
+        }
+      ],
+      "poses": {
+        "pagina": {
+          "az": 0,
+          "el": 72,
+          "dist": 2.63,
+          "giro": 0,
+          "mira": [
+            0,
+            0,
+            -0.25
+          ],
+          "encuadre": [
+            -0.05,
+            0.076
+          ],
+          "que": "a sangre: la hoja llena el cuadro y se lee el título"
+        },
+        "heroe": {
+          "az": 24,
+          "el": 43,
+          "dist": 6.8,
+          "giro": 0,
+          "mira": [
+            0,
+            0,
+            0
+          ],
+          "encuadre": [
+            -0.02,
+            0
+          ],
+          "que": "el documento entero, de tres cuartos, sobre la mesa: se ve el canto del montón de hojas"
+        },
+        "cita": {
+          "az": 0,
+          "el": 72,
+          "dist": 2.7,
+          "giro": 0,
+          "mira": [
+            0,
+            0.06,
+            0.07
+          ],
+          "encuadre": [
+            -0.05,
+            -0.008
+          ],
+          "que": "a sangre, cerca de la línea que se lee: entera y grande (aquí va `subrayar`)"
+        },
+        "firmas": {
+          "az": 0,
+          "el": 42,
+          "dist": 4.4,
+          "giro": 0,
+          "mira": [
+            0,
+            0,
+            0.3
+          ],
+          "encuadre": [
+            -0.05,
+            -0.035
+          ],
+          "que": "desde el borde de la mesa, con las dos columnas de firma al frente (aquí va `firmar`)"
+        },
+        "lejos": {
+          "az": 24,
+          "el": 43,
+          "dist": 40,
+          "giro": 0,
+          "mira": [
+            0,
+            0,
+            0
+          ],
+          "encuadre": [
+            -0.02,
+            0
+          ],
+          "que": "diminuto: pide aro"
+        }
+      },
+      "a_sangre": [
+        "pagina",
+        "cita"
+      ],
+      "diminuto": [
+        "lejos"
+      ],
+      "anclas": {
+        "centro": [
+          0,
+          0,
+          0
+        ],
+        "titulo": [
+          0,
+          0.075,
+          -0.33
+        ],
+        "cita": [
+          0,
+          0.075,
+          0.07
+        ],
+        "gobierno": [
+          -0.21,
+          0.075,
+          0.53
+        ],
+        "urng": [
+          0.21,
+          0.075,
+          0.53
+        ],
+        "arriba": [
+          0,
+          0.065,
+          -0.75
+        ],
+        "abajo": [
+          0,
+          0.065,
+          0.75
+        ]
+      },
+      "acciones": {
+        "girar": {
+          "que": "el documento gira sobre la mesa mientras dura la frase",
+          "parametros": {
+            "grados": "cuánto gira; en `heroe`, 24 lo deja de frente"
+          },
+          "ejemplo": {
+            "tipo": "girar",
+            "grados": 24
+          }
+        },
+        "firmar": {
+          "que": "las rúbricas se trazan como con pluma: primero la columna del Gobierno y luego la de la URNG. Son trazos genéricos: no imitan ninguna firma. Antes de la primera `firmar` del video el documento ya está como ella empieza (sin firmar, si va de 0)",
+          "parametros": {
+            "de": "0 sin firmar … 0.5 firmó el Gobierno … 1 firmado por los dos",
+            "a": "0 … 1"
+          },
+          "canal": "firmas",
+          "reposo": 1,
+          "ejemplo": {
+            "tipo": "firmar",
+            "de": 0,
+            "a": 1
+          }
+        },
+        "subrayar": {
+          "que": "la línea «más de tres décadas de enfrentamiento armado» se subraya de izquierda a derecha en el color de acento",
+          "parametros": {
+            "de": "0 sin subrayar … 1 subrayada entera",
+            "a": "0 … 1"
+          },
+          "canal": "subraya",
+          "reposo": 0,
+          "ejemplo": {
+            "tipo": "subrayar",
+            "de": 0,
+            "a": 1
+          }
+        }
+      },
+      "archivo": "objetos/acuerdo.js",
+      "firma": "f0cfdb97c6af6d3c",
+      "medidas": {
+        "9:16": {
+          "pagina": {
+            "cubre": 0.9108,
+            "caja": [
+              0,
+              87,
+              1079,
+              1884
+            ]
+          },
+          "heroe": {
+            "cubre": 0.1573,
+            "caja": [
+              89,
+              564,
+              901,
+              1252
+            ]
+          },
+          "cita": {
+            "cubre": 0.9247,
+            "caja": [
+              0,
+              72,
+              1079,
+              1884
+            ]
+          },
+          "firmas": {
+            "cubre": 0.3714,
+            "caja": [
+              16,
+              351,
+              966,
+              1284
+            ]
+          },
+          "lejos": {
+            "cubre": 0.0046,
+            "caja": [
+              448,
+              822,
+              585,
+              938
+            ]
+          }
+        }
+      }
+    },
+    "billete1q": {
+      "id": "billete1q",
+      "clase": "objeto",
+      "que": "Maqueta del billete de un quetzal que circulaba en 1998: una hoja de papel verde con la franja del Banco de Guatemala, un quetzal en vuelo, «UN QUETZAL» y un retrato simplificado. Se va gastando con el uso.",
+      "unidad": "1 unidad del modelo = medio largo del billete; la proporción (2.35 a 1) se midió en la lámina del catálogo del Banco de Guatemala (tipo 14, enero de 1998). Maqueta: no lleva serie ni firmas y dice «MAQUETA» donde iría la serie; el grueso del papel va exagerado, el retrato es un busto genérico de grabado, el reverso es liso y el desgaste es ilustrativo",
+      "materiales": {
+        "papel": "#EEF0E3",
+        "crema": "#D8D4B4",
+        "verde": "#97CDAE",
+        "claro": "#C6E4CB",
+        "tenue": "#5FA189",
+        "tinta": "#1D4A3D",
+        "oliva": "#93B05C",
+        "musgo": "#5F7F35",
+        "rosa": "#DB7F9F",
+        "pluma": "#3FA574",
+        "monte": "#1F7452",
+        "rojo": "#D0505A",
+        "pico": "#D9B252",
+        "cara": "#DCE5D2",
+        "viejo": "#B9AD8C",
+        "fibra": "#F3EEDF",
+        "mugre": "#8C7A58"
+      },
+      "radio": 1.09,
+      "rotacion": [
+        0,
+        0,
+        0
+      ],
+      "rasgos": [
+        {
+          "id": "papel",
+          "que": "una hoja rectangular de papel, 2.35 veces más larga que alta"
+        },
+        {
+          "id": "frente",
+          "que": "en el frente, verde: una franja oscura arriba con «BANCO DE GUATEMALA», un quetzal volando con su cola larga, «UN QUETZAL» y un 1 grande al centro, y el 1 en las esquinas"
+        },
+        {
+          "id": "retrato",
+          "que": "a la derecha, el retrato de un hombre con bigote dentro de un trapecio verde (simplificado)",
+          "opcional": true
+        }
+      ],
+      "poses": {
+        "detalle": {
+          "az": -39,
+          "el": 5,
+          "dist": 1.55,
+          "giro": 0,
+          "mira": [
+            -0.185,
+            0.0,
+            0.03
+          ],
+          "encuadre": [
+            0,
+            0
+          ],
+          "que": "a sangre: rasante sobre el grabado, con «UN QUETZAL», el 1 grande y la cola del quetzal"
+        },
+        "heroe": {
+          "az": 28,
+          "el": 22,
+          "dist": 7.1,
+          "giro": 0,
+          "mira": [
+            0,
+            0,
+            0
+          ],
+          "encuadre": [
+            0,
+            0
+          ],
+          "que": "el billete entero, de tres cuartos y recostado, como apoyado; arriba queda libre la franja del titular y abajo la de los subtítulos"
+        },
+        "frente": {
+          "az": 0,
+          "el": 0,
+          "dist": 7.8,
+          "giro": 0,
+          "mira": [
+            0,
+            0,
+            0
+          ],
+          "encuadre": [
+            0,
+            0
+          ],
+          "que": "de frente: se lee «UN QUETZAL» (aquí se ve mejor `gastar`)"
+        },
+        "lejos": {
+          "az": 24,
+          "el": 14,
+          "dist": 60,
+          "giro": 0,
+          "mira": [
+            0,
+            0,
+            0
+          ],
+          "encuadre": [
+            0.1,
+            0.02
+          ],
+          "que": "diminuto: pide aro"
+        }
+      },
+      "a_sangre": [
+        "detalle"
+      ],
+      "diminuto": [
+        "lejos"
+      ],
+      "anclas": {
+        "centro": [
+          0,
+          0,
+          0.04
+        ],
+        "valor": [
+          -0.17,
+          -0.06,
+          0.04
+        ],
+        "retrato": [
+          0.44,
+          0.07,
+          0
+        ],
+        "esquina-izq": [
+          -0.93,
+          0.3,
+          0
+        ],
+        "esquina-der": [
+          0.9,
+          0.32,
+          -0.08
+        ],
+        "arriba": [
+          0,
+          0.425,
+          0.03
+        ],
+        "abajo": [
+          0,
+          -0.425,
+          0.03
+        ]
+      },
+      "acciones": {
+        "girar": {
+          "que": "gira sobre su eje vertical mientras dura la frase (180 pasa al reverso, liso)",
+          "parametros": {
+            "grados": "cuánto gira; el signo es el sentido"
+          },
+          "ejemplo": {
+            "tipo": "girar",
+            "grados": 20
+          }
+        },
+        "gastar": {
+          "que": "el uso: de nuevo (0) a muy gastado (1). Pierde color y contraste, salen los dobleces en cruz con la tinta quebrada, se le doblan y redondean las esquinas, se arruga y, pasada la mitad, se le abre una rotura corta en el borde de arriba. Sigue entero",
+          "parametros": {
+            "de": "0 nuevo … 1 muy usado",
+            "a": "0 … 1"
+          },
+          "canal": "uso",
+          "reposo": 0,
+          "ejemplo": {
+            "tipo": "gastar",
+            "de": 0,
+            "a": 1
+          }
+        }
+      },
+      "archivo": "objetos/billete1q.js",
+      "firma": "122200e5ac7f4f06",
+      "medidas": {
+        "9:16": {
+          "detalle": {
+            "cubre": 0.926,
+            "caja": [
+              0,
+              66,
+              1079,
+              1913
+            ]
+          },
+          "heroe": {
+            "cubre": 0.175,
+            "caja": [
+              127,
+              594,
+              1038,
+              1152
+            ]
+          },
+          "frente": {
+            "cubre": 0.1722,
+            "caja": [
+              80,
+              683,
+              995,
+              1076
+            ]
+          },
+          "lejos": {
+            "cubre": 0.0027,
+            "caja": [
+              594,
+              810,
+              706,
+              871
+            ]
+          }
+        }
+      }
     }
   },
   "mundos": {
@@ -1135,6 +1613,82 @@
       ],
       "archivo": "mundos/plataforma.js",
       "firma": "44137436269b4f52"
+    },
+    "tienda": {
+      "id": "tienda",
+      "clase": "mundo",
+      "que": "El mostrador de una tienda de barrio: estantes con siluetas de productos sin marca, un foco que cuelga con su luz tenue, una balanza de reloj, un frasco de dulces y la tabla donde se apoya el objeto. Sin personas.",
+      "afirma": "el quetzal se usa en la compra de todos los días",
+      "referencia": "heroe",
+      "telones": [
+        "pared",
+        "estantes",
+        "luz",
+        "foco",
+        "mostrador",
+        "frasco",
+        "balanza"
+      ],
+      "archivo": "mundos/tienda.js",
+      "firma": "e64dd633180c993f"
+    },
+    "taller": {
+      "id": "taller",
+      "clase": "mundo",
+      "que": "El taller donde se acuña: una prensa vertical de frente cuyo cuño de arriba cae y se queda apenas sobre el objeto, la bancada con el cuño de abajo donde se apoya, engranes y tubos al fondo y una pila de discos lisos. Sin nombre ni personas.",
+      "afirma": "la moneda se acuñó en una casa de moneda",
+      "referencia": "heroe",
+      "telones": [
+        "muro",
+        "engrane-lado",
+        "engrane-bajo",
+        "tubos",
+        "engrane-alto",
+        "columnas",
+        "bancada",
+        "cuno-abajo",
+        "discos",
+        "cuno-arriba"
+      ],
+      "archivo": "mundos/taller.js",
+      "firma": "bae996b1160f2b8a"
+    },
+    "congreso": {
+      "id": "congreso",
+      "clase": "mundo",
+      "que": "Un hemiciclo visto desde el estrado: un arco alto al fondo, cinco filas curvas de curules vacías en gradería que suben una tras otra y la tarima donde se apoya el objeto. Sin personas, banderas ni emblemas.",
+      "afirma": "la reforma de la moneda fue un decreto del Congreso",
+      "referencia": "heroe",
+      "telones": [
+        "pared",
+        "arco",
+        "fila-1",
+        "fila-2",
+        "fila-3",
+        "fila-4",
+        "fila-5",
+        "piso",
+        "estrado"
+      ],
+      "archivo": "mundos/congreso.js",
+      "firma": "b9ca22406a071f45"
+    },
+    "palacio": {
+      "id": "palacio",
+      "clase": "mundo",
+      "que": "Un salón sobrio donde se firma: una arcada de medio punto con luz tenue detrás, una columna a cada lado que entra al abrirse la escena y la mesa larga donde se apoya el documento. Genérico: no copia un salón concreto; sin personas, banderas ni escudos.",
+      "afirma": "el Acuerdo se firmó en el Palacio Nacional",
+      "referencia": "heroe",
+      "telones": [
+        "luz",
+        "arcada",
+        "columna-izquierda",
+        "columna-derecha",
+        "mesa",
+        "borde"
+      ],
+      "archivo": "mundos/palacio.js",
+      "firma": "c0938e04ea4ae8ff"
     }
   },
   "papeles": {
@@ -1296,6 +1850,62 @@
       "sfx": "tic",
       "archivo": "instrumentos/filtros.js",
       "firma": "1bdd6d2980800540"
+    },
+    "cintas": {
+      "id": "cintas",
+      "clase": "instrumento",
+      "que": "Dos o tres duraciones comparadas con tiras de papel a la misma escala y desde el mismo cero: cada tira se desenrolla cuando la voz dice su palabra, con su nombre a la izquierda y su valor en la punta.",
+      "sirve": [
+        "comparacion"
+      ],
+      "datos": {
+        "items": "[{texto, valor, rotulo, dice}]: de 2 a 3; `texto` ≤ 14 caracteres (el nombre); `valor` = el número que da el largo, todos en la misma unidad (un rango va con su extremo de arriba); `rotulo` ≤ 12 caracteres (lo escrito: «1 a 2 años»; si empieza con «más de» la tira termina en flecha); `dice` = la palabra de la voz que la hace entrar"
+      },
+      "lista": true,
+      "quieto_s": 1.4,
+      "ejemplo": {
+        "tipo": "cintas",
+        "items": [
+          {
+            "texto": "BILLETE",
+            "valor": 2,
+            "rotulo": "1 a 2 años",
+            "dice": "billete"
+          },
+          {
+            "texto": "MONEDA",
+            "valor": 20,
+            "rotulo": "más de 20",
+            "dice": "moneda"
+          }
+        ]
+      },
+      "sfx": "marcador",
+      "archivo": "instrumentos/cintas.js",
+      "firma": "488a2a1d6eec2725"
+    },
+    "conteo": {
+      "id": "conteo",
+      "clase": "instrumento",
+      "que": "Una cantidad vista pieza por pieza: una retícula de discos de papel lisos que se llena de uno en uno, en filas, y queda quieta con su cifra y su rótulo; le abre un hueco al objeto si está pequeño (≤ 260 px de diámetro; más grande, lo tapa).",
+      "sirve": [
+        "cantidad"
+      ],
+      "datos": {
+        "n": "cuántos discos (10 a 120): la cifra, redondeada al entero que dice la voz",
+        "valor": "la cifra escrita, ≤ 6 caracteres («104»)",
+        "texto": "de qué es la cifra, ≤ 18 caracteres («POR HABITANTE»)"
+      },
+      "quieto_s": 2.6,
+      "ejemplo": {
+        "tipo": "conteo",
+        "n": 104,
+        "valor": "104",
+        "texto": "POR HABITANTE"
+      },
+      "sfx": "tic",
+      "archivo": "instrumentos/conteo.js",
+      "firma": "02246a473e1c1d59"
     }
   }
 }

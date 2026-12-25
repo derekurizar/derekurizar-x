@@ -1,0 +1,8 @@
+{
+  "id": "palacio",
+  "clase": "mundo",
+  "que": "Un salón sobrio donde se firma: una arcada de medio punto con luz tenue detrás, una columna a cada lado que entra al abrirse la escena y la mesa larga donde se apoya el documento. Genérico: no copia un salón concreto; sin personas, banderas ni escudos.",
+  "afirma": "el Acuerdo se firmó en el Palacio Nacional",
+  "referencia": "heroe",
+  "telones": ["luz", "arcada", "columna-izquierda", "columna-derecha", "mesa", "borde"]
+}

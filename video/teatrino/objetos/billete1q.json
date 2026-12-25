@@ -1,0 +1,63 @@
+{
+  "id": "billete1q",
+  "clase": "objeto",
+  "que": "Maqueta del billete de un quetzal que circulaba en 1998: una hoja de papel verde con la franja del Banco de Guatemala, un quetzal en vuelo, «UN QUETZAL» y un retrato simplificado. Se va gastando con el uso.",
+  "unidad": "1 unidad del modelo = medio largo del billete; la proporción (2.35 a 1) se midió en la lámina del catálogo del Banco de Guatemala (tipo 14, enero de 1998). Maqueta: no lleva serie ni firmas y dice «MAQUETA» donde iría la serie; el grueso del papel va exagerado, el retrato es un busto genérico de grabado, el reverso es liso y el desgaste es ilustrativo",
+  "materiales": {
+    "papel": "#EEF0E3",
+    "crema": "#D8D4B4",
+    "verde": "#97CDAE",
+    "claro": "#C6E4CB",
+    "tenue": "#5FA189",
+    "tinta": "#1D4A3D",
+    "oliva": "#93B05C",
+    "musgo": "#5F7F35",
+    "rosa": "#DB7F9F",
+    "pluma": "#3FA574",
+    "monte": "#1F7452",
+    "rojo": "#D0505A",
+    "pico": "#D9B252",
+    "cara": "#DCE5D2",
+    "viejo": "#B9AD8C",
+    "fibra": "#F3EEDF",
+    "mugre": "#8C7A58"
+  },
+  "radio": 1.09,
+  "rotacion": [0, 0, 0],
+  "rasgos": [
+    { "id": "papel", "que": "una hoja rectangular de papel, 2.35 veces más larga que alta" },
+    { "id": "frente", "que": "en el frente, verde: una franja oscura arriba con «BANCO DE GUATEMALA», un quetzal volando con su cola larga, «UN QUETZAL» y un 1 grande al centro, y el 1 en las esquinas" },
+    { "id": "retrato", "que": "a la derecha, el retrato de un hombre con bigote dentro de un trapecio verde (simplificado)", "opcional": true }
+  ],
+  "poses": {
+    "detalle": { "az": -39, "el": 5, "dist": 1.55, "giro": 0, "mira": [-0.185, 0.0, 0.03], "encuadre": [0, 0], "que": "a sangre: rasante sobre el grabado, con «UN QUETZAL», el 1 grande y la cola del quetzal" },
+    "heroe": { "az": 28, "el": 22, "dist": 7.1, "giro": 0, "mira": [0, 0, 0], "encuadre": [0, 0], "que": "el billete entero, de tres cuartos y recostado, como apoyado; arriba queda libre la franja del titular y abajo la de los subtítulos" },
+    "frente": { "az": 0, "el": 0, "dist": 7.8, "giro": 0, "mira": [0, 0, 0], "encuadre": [0, 0], "que": "de frente: se lee «UN QUETZAL» (aquí se ve mejor `gastar`)" },
+    "lejos": { "az": 24, "el": 14, "dist": 60, "giro": 0, "mira": [0, 0, 0], "encuadre": [0.1, 0.02], "que": "diminuto: pide aro" }
+  },
+  "a_sangre": ["detalle"],
+  "diminuto": ["lejos"],
+  "anclas": {
+    "centro": [0, 0, 0.04],
+    "valor": [-0.17, -0.06, 0.04],
+    "retrato": [0.44, 0.07, 0],
+    "esquina-izq": [-0.93, 0.3, 0],
+    "esquina-der": [0.9, 0.32, -0.08],
+    "arriba": [0, 0.425, 0.03],
+    "abajo": [0, -0.425, 0.03]
+  },
+  "acciones": {
+    "girar": {
+      "que": "gira sobre su eje vertical mientras dura la frase (180 pasa al reverso, liso)",
+      "parametros": { "grados": "cuánto gira; el signo es el sentido" },
+      "ejemplo": { "tipo": "girar", "grados": 20 }
+    },
+    "gastar": {
+      "que": "el uso: de nuevo (0) a muy gastado (1). Pierde color y contraste, salen los dobleces en cruz con la tinta quebrada, se le doblan y redondean las esquinas, se arruga y, pasada la mitad, se le abre una rotura corta en el borde de arriba. Sigue entero",
+      "parametros": { "de": "0 nuevo … 1 muy usado", "a": "0 … 1" },
+      "canal": "uso",
+      "reposo": 0,
+      "ejemplo": { "tipo": "gastar", "de": 0, "a": 1 }
+    }
+  }
+}

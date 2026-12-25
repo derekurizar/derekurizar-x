@@ -1,0 +1,8 @@
+{
+  "id": "tienda",
+  "clase": "mundo",
+  "que": "El mostrador de una tienda de barrio: estantes con siluetas de productos sin marca, un foco que cuelga con su luz tenue, una balanza de reloj, un frasco de dulces y la tabla donde se apoya el objeto. Sin personas.",
+  "afirma": "el quetzal se usa en la compra de todos los días",
+  "referencia": "heroe",
+  "telones": ["pared", "estantes", "luz", "foco", "mostrador", "frasco", "balanza"]
+}
