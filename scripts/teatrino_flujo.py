@@ -6,7 +6,7 @@ Un TRABAJO de teatrino es un TRABAJO de la familia /video-3d (sesiones/video3d-<
 caption, la carpeta de entrega (videos3d/<fecha>-<slug>/) y el registro (memoria.py --video3d). Lo propio es el guion
 visual (teatro.json) y su motor. Todos los subcomandos se piden por `teatrino.py`:
 
-  preparar <dato> [--slug S] [--tema T] [--musica-tema M] [--fixture]
+  preparar <dato> [--slug S] [--tema T] [--fixture]
                                el TRABAJO desde un dato entregado de /dato (sus cifras verificadas pasan a base/datos.json)
   digesto TRABAJO              lo que lee el director: cifras y hechos verificados, el catálogo, el contrato y el presupuesto
   ganchos TRABAJO --check | --usar ID [--por usuario|critico|propio] [--recomendado ID]
@@ -30,6 +30,11 @@ import teatrino_gates as TG    # noqa: E402
 
 GANCHO_S, GANCHO_CAR = 6.5, 100          # TG1: el gancho es UNA oración de ≤ 6.5 s
 DURACION_S = int(sum(TG.OBJETIVO_S) / 2)   # con lo que nace un TRABAJO: el centro del objetivo de TT8 (75 s)
+# El sonido del teatrino (decisión del usuario, 2026-12-25): la MISMA pista en todos, para que se reconozca en el primer
+# segundo; no se elige por tema ni por paleta. Va más presente que el fondo de los demás flujos (video.MUSICA_VOLUMEN):
+# queda unos 12–15 dB bajo la voz, como en la prueba que el usuario oyó y aprobó.
+MUSICA = "teatrino"
+MUSICA_VOLUMEN = 0.35
 APERTURAS_MIN = 4                        # TG2: de las 5 opciones, al menos 4 entran por otro lado
 RE_SABIAS = TG.RE_SABIAS                 # TG2 y TT3: el formato abre SIEMPRE con «¿Sabías que…» (usuario, 2026-12-24)
 SFX_CORTE, CORTE_CADA_S = "whip", 4.0    # un corte de escena suena; nunca dos en menos de 4 s
@@ -92,16 +97,19 @@ def cmd_preparar(a):
         return falla("el dato está «%s»: /teatrino solo parte de datos listos o publicados" % d.get("estado"))
     slug = a.slug or d["slug"]
     orden = [sys.executable, os.path.join(AQUI, "video3d.py"), "preparar", slug, "--tema", a.tema or d.get("dato") or d.get("tema") or slug,
-             "--paleta", d["paleta"], "--duracion", str(DURACION_S), "--desde", dato] + (["--musica-tema", a.musica_tema] if a.musica_tema else []) + \
+             "--paleta", d["paleta"], "--duracion", str(DURACION_S), "--desde", dato] + \
             (["--trabajo", a.trabajo] if a.trabajo else [])
-    r = subprocess.run(orden, cwd=RAIZ)
+    r = subprocess.run(orden, cwd=RAIZ, capture_output=True, text=True)
+    # la familia 3D elige y rota la música por paleta: aquí no aplica (el teatrino trae la suya), así que eso no se repite
+    sys.stdout.write("".join(x for x in (r.stdout + r.stderr).splitlines(True) if r.returncode or not (x.startswith("TRABAJO ") or "la música «" in x)))
     if r.returncode:
         return r.returncode
     trabajo = os.path.abspath(a.trabajo or os.path.join(RAIZ, "sesiones", "video3d-" + slug))
     st = estado(trabajo)
-    st.update({"modo": "teatrino", "motor": "teatrino", "dato": rel(dato), "duracion_s": DURACION_S, **({"fixture": True} if a.fixture else {})})
+    st.update({"modo": "teatrino", "motor": "teatrino", "dato": rel(dato), "duracion_s": DURACION_S, "musica": MUSICA, "musica_tema": None,
+               **({"fixture": True} if a.fixture else {})})
     escribir(os.path.join(trabajo, "video3d.json"), st)
-    print("TRABAJO %s · modo teatrino · digesto: python3 scripts/teatrino.py digesto %s" % (rel(trabajo), rel(trabajo)))
+    print("TRABAJO %s · modo teatrino · música %s (la de todos los teatrinos) · digesto: python3 scripts/teatrino.py digesto %s" % (rel(trabajo), MUSICA, rel(trabajo)))
     return 0
 
 
@@ -426,10 +434,13 @@ def cmd_montar(a):
             fallas.append("V8 %s dura %.2f s y la voz %.2f s: vuelve a renderizar tras `tiempos`" % (f, D, T["total_s"]))
         if maestro is None:
             voz = MZ.mezclar_voz(trabajo, {"escenas": [{"n": e["n"]} for e in T["escenas"]]}, [e["off"] for e in T["escenas"]], D, segs)
-            pista = next(p for p in leer(os.path.join(RAIZ, "design", "musica", "catalogo.json"))["pistas"] if p["id"] == st["musica"])
+            if st.get("musica") != MUSICA:   # un TRABAJO anterior a la pista única: al volver a montar queda con ella
+                st["musica"], st["musica_tema"] = MUSICA, None
+                escribir(os.path.join(trabajo, "video3d.json"), st)
+            pista = next(p for p in leer(os.path.join(RAIZ, "design", "musica", "catalogo.json"))["pistas"] if p["id"] == MUSICA)
             fondo = os.path.join(segs, "musica.wav")
             VD.musica_bucle(os.path.join(RAIZ, "design", "musica", pista["archivo"]), D, fondo)
-            maestro, _, n = MZ.pista_final(voz, fondo, efectos, D, segs)
+            maestro, _, n = MZ.pista_final(voz, fondo, efectos, D, segs, musica_vol=MUSICA_VOLUMEN)
             print("audio: %d voces · música %s · %d efectos (%s)" % (len(T["escenas"]), st["musica"], n, ", ".join("%s %.1f" % (i, t) for t, i in efectos)))
         video = os.path.join(sal, VIDEOS[f])
         VD.ff("-i", mudo, "-i", maestro, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", video)
@@ -724,7 +735,6 @@ def argumentos(sub):
     p.add_argument("dato", help="slug de datos/, carpeta con dato.json o «ultimo»")
     p.add_argument("--slug", help="el slug del video (por defecto, el del dato)")
     p.add_argument("--tema", help="el tema dicho como pregunta o afirmación (por defecto, el dato)")
-    p.add_argument("--musica-tema", dest="musica_tema", help="el tema de la música (ambiente, sociedad, economia…); sin él, la de la paleta")
     p.add_argument("--trabajo", help="otra carpeta de trabajo (pruebas)")
     p.add_argument("--fixture", action="store_true", help="pruebas: admite un dato en borrador y no se registra")
     for nombre, ayuda in (("digesto", "lo que lee el director"), ("tiempos", "palabras.json y tiempos.json con la voz grabada"), ("montar", "voz + música + efectos, .srt y portadas")):

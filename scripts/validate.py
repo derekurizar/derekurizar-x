@@ -74,7 +74,7 @@ Comprueba:
      (pieza, flujo, run, fecha, minutos, agentes, tokens.total), run único, flujo de memoria.FLUJOS_COSTO, fecha
      AAAA-MM-DD, números válidos (también `minutos_activos` ≥ 0 y `minutos_producir` > 0 si vienen, m590), entrega relativa
      a la raíz; aviso si la pieza no está en el registro de su flujo
-  K1 design/musica/catalogo.json: cada pista existe, ids únicos, paleta conocida (o null: solo por tema), temas de video.MUSICA_TEMAS y ≥ 2 pistas por paleta
+  K1 design/musica/catalogo.json: cada pista existe, ids únicos, paleta conocida (o null: solo por tema), temas de video.MUSICA_TEMAS (o `uso`: la de un solo flujo, sin paleta ni temas) y ≥ 2 pistas por paleta
   N1 cada investigacion/<YYYY-MM-DD>-*/ (entregable de /investigacion) tiene informe.json,
      salida/informe.pdf y salida/informe.html; aviso si no está en memoria/informes.json (corrida
      interrumpida: reanuda con resumeFromRunId o borra la carpeta); si no está registrada, tiene hilo/
@@ -588,7 +588,10 @@ def validar_videos(paletas):
             try:
                 import video as _vd  # noqa: E402
                 malos = [t for t in (p.get("temas") or []) if t not in _vd.MUSICA_TEMAS]
-                if not p.get("temas") or malos:
+                if p.get("uso"):   # de un solo flujo (la de /teatrino): no rota, así que no lleva paleta ni temas
+                    if p.get("paleta") is not None or p.get("temas"):
+                        err("K1 pistas[%d] %s: una pista con «uso» es de un solo flujo; quítale la paleta y los temas para que nadie más la elija" % (i, p.get("id")))
+                elif not p.get("temas") or malos:
                     err("K1 pistas[%d] %s: «temas» de video.MUSICA_TEMAS (la música va por tema)%s"
                         % (i, p.get("id"), " · desconocidos: %s" % ", ".join(malos) if malos else ""))
             except ImportError:

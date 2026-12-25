@@ -1,6 +1,6 @@
 {
  "version": 1,
- "_comentario": "Biblioteca FIJA de música de fondo de /video: ≥2 pistas por paleta, generadas una sola vez con ElevenLabs Music (eleven_music_v2_5, instrumental). /video nunca genera música: scripts/video.py elige aquí por TEMA (`temas`, el `musica_tema` del encuadre; 2026-11-09) y, sin tema, por paleta (la usada hace más tiempo según memoria/videos.json).",
+ "_comentario": "Biblioteca FIJA de música de fondo de /video: ≥2 pistas por paleta, generadas una sola vez con ElevenLabs Music (eleven_music_v2_5, instrumental). /video nunca genera música: scripts/video.py elige aquí por TEMA (`temas`, el `musica_tema` del encuadre; 2026-11-09) y, sin tema, por paleta (la usada hace más tiempo según memoria/videos.json). Una pista con `uso` es de un solo flujo (la de /teatrino, elegida por el usuario el 2026-12-25): sin paleta ni temas, nadie más la elige.",
  "pistas": [
   {
    "id": "terracota-1",
@@ -306,6 +306,17 @@
    "prompt": null,
    "generation_id": "geSFtjqD7cwi5dU0CD3C",
    "flow_id": "S8ETw0WiXiApxf8AKNqB"
+  },
+  {
+   "id": "teatrino",
+   "paleta": null,
+   "archivo": "teatrino.mp3",
+   "ambiente": "el sonido único de /teatrino: un motivo de marimba que se repite y suma capas (a los 17, 52 y 68 s), curioso y cálido",
+   "uso": "teatrino",
+   "duracion_s": 100.1,
+   "prompt": "Hypnotic pulse-minimalism pattern music at 112 BPM built on a short interlocking marimba ostinato: a five-note wooden mallet motif that rises then falls with one wide leap, repeated constantly. It begins instantly with a single marimba playing the motif alone, then every eight bars one layer joins and stays: a second marimba in a slightly offset interlocking pattern, a soft low bass-marimba pulse, gentle shaker and handclaps on moderately syncopated off-beats, a warm upright bass, and finally a bright glockenspiel doubling the motif. One steady continuous build from sparse to full with no drops, no breaks and no solo. Curious, playful and warm, hovering between major and minor. Instrumental only, no vocals; short dry percussive notes that leave room for a narrator, modern and clean rather than folkloric, ends on the unresolved loop so it can restart seamlessly.",
+   "generation_id": "OZInOikqouX2Dh64TF0m",
+   "flow_id": "16EV052rLvPJnhOCdzpj"
   }
  ]
 }

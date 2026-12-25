@@ -105,6 +105,15 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
   3D **por toma** (como decía el plan; el primer motor lo cerró a uno por video), cortes de escena, la pregunta y su
   pago (TT11), que cada toma traiga algo nuevo (TT10) y los cinco ganchos con «¿Sabías que…».
 
+- **2026-12-25 · `/teatrino`, un solo sonido**: el usuario pidió una música «adictiva» y la misma en todos los
+  teatrinos (su referencia: un piano eléctrico que muchos usan porque va de menos a más y es solo instrumental; no se
+  usa, tiene dueño). Tras revisar por qué un sonido engancha (repetición y familiaridad, anticipación, un motivo corto
+  que sube y baja, síncopa moderada, sonido de marca, sin letra bajo la voz), eligió entre tres pistas originales la
+  marimba: `design/musica/teatrino.mp3`, en el catálogo con `uso: "teatrino"` (sin paleta ni temas: ningún otro flujo
+  la elige; K1 lo admite). Va más presente que el fondo de los demás flujos (`MUSICA_VOLUMEN` 0.35 en
+  `teatrino_flujo.py`, unos 12–15 dB bajo la voz) y pidió remezclar los dos ya grabados (Quetzal-1 y la moneda).
+  Sale `preparar --musica-tema`; las otras dos candidatas quedaron en `sesiones/_musica_teatrino/`.
+
 ## Notas que salieron de las guías al entrar `/teatrino` (2026-12-24)
 
 Cada núcleo de rol estaba en su techo de palabras: para citar el modo teatrino salió de cada uno una nota de historial.

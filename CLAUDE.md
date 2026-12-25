@@ -142,7 +142,7 @@ Mandan sobre el criterio de cualquier agente. Cada guía trae el detalle y sus g
 
 **`/video-3d`**
 - three.js o Blender sobre HyperFrames. Un estilo por mundo: lo elige el orquestador entre ocho, nunca al azar, y
-  compara ante el usuario el dominante de los últimos videos. Dentro de la maqueta la cámara sí se mueve; el gancho es
+  compara ante el usuario el dominante de los últimos videos. En la maqueta la cámara sí se mueve; el gancho es
   un evento 3D en el cuadro cero y cada toma nace en una frase de la voz; los geodatos se verifican como las cifras;
   «Maqueta · no a escala» es opcional. Una serie 3D, solo si el usuario la pide (`flujo-video3d.md`).
 - El mapa es un momento: lo que tiene cuerpo (una presa, unas torres) se ve primero de cerca y en 3D; el mapa del
@@ -152,7 +152,7 @@ Mandan sobre el criterio de cualquier agente. Cada guía trae el detalle y sus g
   de los 3 de cada punta.
 - Los personajes 3D se hacen en el motor; un traje de pueblo solo se dibuja verificado y en su pueblo
   (`referencias/diseno/personajes.md`).
-- `/teatrino`: telones 2D, un objeto 3D por escena, cámara libre; abre «¿Sabías que…?» y explica 60–90 s.
+- `/teatrino`: telones 2D, un objeto 3D por escena, cámara libre, música única; abre «¿Sabías que…?», explica 60–90 s.
 
 **Noticias y anuncios**
 - `/noticia-express` cuenta un hecho, no un noticiero: 3D, con plantilla aprobada o a medida (≤ 3 mundos); el hecho

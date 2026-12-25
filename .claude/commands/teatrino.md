@@ -20,7 +20,7 @@ catálogos. **Un guion que el crítico rechaza no se graba sin decisión del usu
    - `make doctor` (exit 0) y `python3 scripts/teatrino_objeto.py lista` (todo «al día»).
    - Resuelve el dato; si es una pista, corre `/dato` con ella (Skill `dato`) y sigue con el slug que entregó. Si quedó
      `incompleto`, detente y repórtalo.
-   - `python3 scripts/teatrino.py preparar <dato> [--musica-tema <tema>]` (la música se elige por el tema del dato).
+   - `python3 scripts/teatrino.py preparar <dato>` (la música es una sola, la del teatrino).
      Imprime el TRABAJO: `sesiones/video3d-<slug>/`.
 2. **LOS OBJETOS Y SU FICHA** (lo que se dibuja se verifica como una cifra)
    - `python3 scripts/teatrino.py digesto <TRABAJO>`: piensa qué hay que explicar y con qué escenas (un mundo y un

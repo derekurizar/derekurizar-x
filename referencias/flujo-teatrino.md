@@ -81,7 +81,7 @@ hojas). La calidad del objeto es lo que más pesa en el video: su hoja y su silu
 
 ## Sonido y entrega
 
-La música es la del tema (`preparar --musica-tema`) o la de la paleta. Los efectos salen de la ficha de cada papel e
+La música es una sola en todos: la pista `teatrino`, más presente (`MUSICA_VOLUMEN`). Los efectos salen de la ficha de cada papel e
 instrumento (`sfx`), más la salida de cámara si el video abre a sangre, uno por corte de escena y el clic de
 «Siguiendo» en el cierre: solo ids de `design/sfx/catalogo.json`. Lleva «Sígueme» a mitad. La entrega es de la familia `/video-3d`: `video.mp4`,
 `video_4x5.mp4`, portadas (el objeto ya entero con el titular del gancho), `subtitulos.srt`, `caption.md`,

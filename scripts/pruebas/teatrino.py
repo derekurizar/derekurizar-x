@@ -431,6 +431,30 @@ else:
     ok(False, "validate.py ya no tiene validar_video3d: revisa cómo prueba M21 esta batería")
 shutil.rmtree(entrega, ignore_errors=True)
 
+# ── el sonido del teatrino: una sola pista, la suya, que ningún otro flujo elige (decisión del usuario, 2026-12-25) ──
+import inspect         # noqa: E402
+import mezcla as MZ    # noqa: E402
+import video as VD     # noqa: E402
+cat_m = leer(os.path.join(RAIZ, "design", "musica", "catalogo.json"))["pistas"]
+propia = next((p for p in cat_m if p["id"] == FL.MUSICA), None)
+ok(propia and propia.get("uso") == "teatrino" and propia.get("paleta") is None and not propia.get("temas")
+   and os.path.exists(os.path.join(RAIZ, "design", "musica", propia["archivo"])), "la pista «%s» está en el catálogo como de un solo flujo (uso, sin paleta ni temas)" % FL.MUSICA)
+ok(leer(os.path.join(FIX, "video3d.json"))["musica"] == FL.MUSICA, "el fixture nace con la pista del teatrino")
+ok(all((VD.elegir_musica_tema(t) or {}).get("id") != FL.MUSICA for t in VD.MUSICA_TEMAS), "ningún tema de música lleva a la pista del teatrino")
+ok(all(p["id"] != FL.MUSICA for base in ("corrupcion-poder", "cielo-1") for p in MZ.pistas_paleta({"musica": base})), "las pistas que alternan por capítulo no incluyen la del teatrino")
+ok(FL.MUSICA_VOLUMEN > VD.MUSICA_VOLUMEN and "musica_vol" in inspect.signature(MZ.pista_final).parameters, "la música del teatrino va más presente que el fondo de los demás flujos, y la mezcla acepta su volumen")
+dato_p = os.path.join(TMP, "dato_musica")
+os.makedirs(dato_p)
+for nombre, cuerpo in (("dato.json", {"slug": "_prueba_musica", "estado": "borrador", "paleta": "jacaranda", "dato": "Un dato de prueba"}), ("datos.json", {"slug": "_prueba_musica", "cifras": []})):
+    with open(os.path.join(dato_p, nombre), "w", encoding="utf-8") as fh:
+        json.dump(cuerpo, fh)
+r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "teatrino.py"), "preparar", dato_p, "--fixture", "--trabajo", os.path.join(TMP, "prep_musica")], cwd=RAIZ, capture_output=True, text=True)
+st_p = leer(os.path.join(TMP, "prep_musica", "video3d.json")) if r.returncode == 0 else {}
+ok(st_p.get("musica") == FL.MUSICA and st_p.get("musica_tema") is None and "música %s" % FL.MUSICA in r.stdout and "la música «" not in r.stdout,
+   "preparar deja la pista del teatrino (no la de la paleta ni la del tema) y no habla de rotar la música: %s" % (r.stdout + r.stderr)[-300:])
+r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "teatrino.py"), "preparar", dato_p, "--fixture", "--musica-tema", "sociedad", "--trabajo", os.path.join(TMP, "prep_musica_2")], cwd=RAIZ, capture_output=True, text=True)
+ok(r.returncode == 2, "negativo: `preparar --musica-tema` ya no existe en el teatrino (salió %d)" % r.returncode)
+
 # ── el registro de reglas y la tabla ─────────────────────────────────────────────────────────────────────────────────
 r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "teatrino.py"), "reglas", "--para", "director"], capture_output=True, text=True)
 ok(r.returncode == 0 and all(("**TT%d**" % i) in r.stdout for i in range(12)), "teatrino.py reglas --para director imprime TT0–TT11")
@@ -447,7 +471,7 @@ else:
        "make teatrino-fixture deja la entrega completa: %s" % (r.stdout + r.stderr)[-400:])
     if r.returncode == 0:
         gj = leer(os.path.join(ent, "guion.json"))
-        ok(gj["tipo"] == "video3d" and gj["id"] == "video3d-_fixture_teatrino" and gj["motor"] == "teatrino" and gj["objeto"] == "cubesat" and gj["objetos_teatro"] == ["cubesat", "quetzal1"] and gj["fixture"] is True and gj["creditos_voz"] is None,
+        ok(gj["tipo"] == "video3d" and gj["id"] == "video3d-_fixture_teatrino" and gj["motor"] == "teatrino" and gj["objeto"] == "cubesat" and gj["objetos_teatro"] == ["cubesat", "quetzal1"] and gj["fixture"] is True and gj["creditos_voz"] is None and gj["musica"] == FL.MUSICA,
            "el guion.json de entrega es de la familia /video-3d, con su id, su motor y su objeto")
         r2 = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "teatrino.py"), "entregar", os.path.join(FIX, "trabajo")], cwd=RAIZ, capture_output=True, text=True)
         ok(r2.returncode == 1 and "voz falsa" in r2.stdout, "negativo: una voz falsa no se entrega a videos3d/ (solo con --salida)")
