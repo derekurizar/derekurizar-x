@@ -170,6 +170,7 @@ def cmd_digesto(a):
           "- %d–%d s: ≈ %d–%d caracteres de voz (%.1f por segundo), de %d tomas en adelante, ninguna frase de más de %d s." % (*TG.OBJETIVO_S, *car, TG.CAR_S, TG.TOMAS_MIN, TG.TOMA_MAX_S),
           "- El video ABRE con «¿Sabías que…?» y después EXPLICA: abre una pregunta en los primeros %d s (`pregunta.toma`), la contesta por pasos y la paga (`pago.toma`) antes del cierre." % TG.PREGUNTA_S,
           "- ESCENAS: cuando cambia el tema cambia la escena (otro mundo, otro objeto, o los dos): es un CORTE. Ninguna escena pasa de %d s; a lo más %d mundos y %d objetos, UN objeto por toma." % (TG.ESCENA_S[1], TG.MUNDOS_MAX, TG.OBJETOS_MAX),
+          "- `\"pausa\": 0.6` en una toma deja ese silencio después de su frase (0.2–1.2 s): para lo que pesa, no para todas.",
           "- Un titular dura hasta el siguiente titular, cifra o cierre; con `\"dura\": \"toma\"` se va con su toma.",
           "- Cada toma trae algo nuevo a la pantalla (otra pose, una acción, un papel, un instrumento, un titular o una cifra): TT10.",
           "- Las reglas: `python3 scripts/teatrino.py reglas --para director`. La geometría de una pose: `python3 scripts/teatrino_geo.py <objeto> --pose <pose>`.",
@@ -284,6 +285,8 @@ def _elegir(a, archivo, clave, revisar):
     if uno == "cierre" and isinstance(T, dict) and T.get("tomas"):
         T["tomas"][-1]["dice"] = el["dice"]
         T["tomas"][-1]["cierre"] = True
+        if el.get("respaldo"):                               # el cierre elegido trae el suyo; el de la toma era del borrador
+            T["tomas"][-1]["respaldo"] = list(el["respaldo"])
         escribir(os.path.join(trabajo, "teatro.json"), T)
         print("cierre «%s» puesto en la última toma de teatro.json: repasa `teatrino.py teatro %s --check`" % (el["id"], rel(trabajo)))
     else:
@@ -308,11 +311,15 @@ def locucion(T, st):
     esc, acto, sec, en_sec = [], 0, 1, 0
     for n, o in enumerate(T["tomas"], 1):
         acto += 1 if (o.get("acto") or n == 1) else 0
-        if n == 2 or en_sec >= 3:
-            sec, en_sec = sec + 1, 0
+        if n == 2 or en_sec >= 3 or T["tomas"][n - 2 if n > 1 else 0].get("pausa"):   # tras una pausa la voz se graba aparte: el silencio es de verdad
+            sec, en_sec = (sec + 1 if n > 1 else sec), 0
         en_sec += 1
         esc.append({"n": n, "tipo": "gancho" if n == 1 else ("cierre" if o.get("cierre") else "toma"), "acto": acto, "secuencia": sec, "texto": o["dice"]})
     loc, F = V3D.locucion_de({"escenas": esc})
+    for e, o in zip(loc, T["tomas"]):
+        if o.get("pausa"):
+            e["estimado_s"] = round(e["estimado_s"] - e["cola"] + max(e["cola"], float(o["pausa"])), 2)
+            e["cola"] = max(e["cola"], float(o["pausa"]))
     secs, F2 = V3D.secuencias_de(loc)
     car = sum(len(x["voz"]) for x in loc)
     return {"voz": VD.VOZ, "caracteres": car, "estimado_s": round(sum(x["estimado_s"] for x in loc), 1), "objetivo_s": st.get("duracion_s"), "n_escenas": len(loc),

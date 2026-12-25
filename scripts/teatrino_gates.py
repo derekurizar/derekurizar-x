@@ -41,7 +41,7 @@ RE_ANUNCIA = re.compile(r"\b(al final|vas a ver|qu[ée]date|no te vayas|en este 
 RE_GUATEMALA = re.compile(r"\bguatemal\w*|\bchap[ií]n\w*", re.I)
 CLAVES = {"": {"_comentario", "version", "motor", "fixture", "paleta", "bucle", "objeto", "tomas", "caption", "gancho", "cierre", "tema",
                "idea", "palabra_clave", "fps", "duracion_s", "aviso", "objetos", "pregunta", "pago", "_oculta"},
-          "toma": {"dice", "mundo", "objeto", "acto", "camara", "accion", "papeles", "instrumentos", "titular", "cifra", "cierre", "respaldo", "nota"},
+          "toma": {"dice", "mundo", "objeto", "acto", "camara", "accion", "papeles", "instrumentos", "titular", "cifra", "cierre", "respaldo", "nota", "pausa"},
           "camara": {"de", "a", "espera", "mov"}, "objeto": {"id", "sin"},
           "titular": {"texto", "kicker", "dice", "dura"}, "cifra": {"valor", "rotulo", "fuente", "respaldo", "dice"}}
 
@@ -360,6 +360,8 @@ def revisar(T, trabajo, cat=None):
                     if tomas[j].get("papeles") or tomas[j].get("instrumentos"):
                         F.append("TT2 toma %d: el objeto todavía no ha salido (sale en la toma %d) y esta toma le cuelga un papel o un instrumento: pásalo a la toma %d o después"
                                  % (j + 1, n, n))
+        if o.get("pausa") is not None and not (isinstance(o["pausa"], (int, float)) and 0.2 <= o["pausa"] <= 1.2):
+            F.append("TT2 toma %d: `pausa` es el silencio después de su frase, de 0.2 a 1.2 s" % n)
         if isinstance(o.get("titular"), dict) and o["titular"].get("dura") not in (None, "toma"):
             F.append("TT2 toma %d: `titular.dura` solo puede ser «toma» (se va con su toma); sin él dura hasta el siguiente titular, cifra o cierre" % n)
         for clase, q in [("papel", q) for q in o.get("papeles") or []] + [("instrumento", q) for q in o.get("instrumentos") or []] + \

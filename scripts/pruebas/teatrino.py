@@ -245,6 +245,13 @@ ok(abs(mt["tomas"][3]["t0"] - mt["tomas"][3]["desde"] - 0.8) < 1e-6 and mt["mund
    "con `camara.espera`, el objeto de una escena nueva entra con su mundo; solo espera la cámara")
 tt4 = next(x for x in gt["capa"]["titulares"] if x["texto"] == "Solo en esta toma")
 ok(abs(tt4["hasta"] - mt["tomas"][4]["desde"]) < 1e-6, "un titular con `dura: toma` se va con su toma")
+negativo("TT2", "una pausa demasiado larga", tomas(lambda t: t[3].update(pausa=4)), espera="pausa")
+calla = copy.deepcopy(T0)
+calla["tomas"][2]["pausa"] = 0.6
+l0, _ = FL.locucion(T0, {})
+l1, fl1 = FL.locucion(calla, {})
+ok(fl1 == [] and l1["escenas"][2]["cola"] == 0.6 and l1["escenas"][3]["secuencia"] == l1["escenas"][2]["secuencia"] + 1 and l0["escenas"][2]["cola"] == 0
+   and [e["voz"] for e in l0["escenas"]] == [e["voz"] for e in l1["escenas"]], "una `pausa` deja su silencio y corta la secuencia de voz ahí, sin tocar las frases")
 negativo("TT2", "un titular con una duración que no existe", tomas(lambda t: t[3].update(titular={"texto": "Hola", "dura": "siempre"})), espera="titular.dura")
 con_mov = copy.deepcopy(T0)
 con_mov["tomas"][8]["camara"]["mov"] = 9
