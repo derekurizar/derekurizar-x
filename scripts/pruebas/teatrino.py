@@ -333,6 +333,22 @@ TO.MOTOR = real
 fi = leer(os.path.join(real, "objetos", "cubesat.json"))
 js = TO.sin_comentarios(open(os.path.join(real, "objetos", "cubesat.js"), encoding="utf-8").read())
 ok(TO.revisar_ficha("objetos", "cubesat", fi, js) == [], "la ficha del cubesat está completa")
+# el banco lee los telones EJECUTANDO el mundo (no buscándolos en el texto): uno que los arma con una función vale
+if shutil.which("node"):
+    def mundo_tmp(nombre, cuerpo):
+        ruta = os.path.join(TMP, nombre + ".js")
+        with open(ruta, "w", encoding="utf-8") as fh:
+            fh.write('export default { id: "%s", referencia: "heroe", telones(W, H, kit) { %s } };\n' % (nombre, cuerpo))
+        return ruta
+    por, err = TO.telones_del_modulo(mundo_tmp("con-funcion", 'const capa = (id, fondo) => ({ id, fondo, svg: `<rect class="tt-telon" width="${W}" height="${kit.zona.centro_y}"/>` }); '
+                                                              'return [capa("cielo", 0.05), { ...capa("suelo", 0.4), sombra: true }];'))
+    ok(err is None and [t["id"] for t in por["9:16"]] == ["cielo", "suelo"] == [t["id"] for t in por["4:5"]] and all(t["svg"] for t in por["9:16"]),
+       "el banco ve los telones que un mundo arma con una función, en los dos formatos (%s)" % err)
+    ok(TO.telones_del_modulo(mundo_tmp("roto", "return kit.no_existe.algo;"))[1], "un mundo que revienta al armar sus telones sale con su error")
+    fi_m, js_m = leer(TO.rutas("mundos", "orbita")[1]), TO.lint("mundos", "orbita")[1]
+    ok(TO.revisar_ficha("mundos", "orbita", fi_m, js_m) == [], "la ficha de un mundo registrado casa con lo que su módulo arma")
+    ok(any("no son los que arma" in x for x in TO.revisar_ficha("mundos", "orbita", dict(fi_m, telones=fi_m["telones"][:-1] + ["otro"]), js_m)),
+       "negativo de la ficha: nombra un telón que el módulo no arma")
 for que, mut in (("una pose a sangre que no existe", lambda x: x.update(a_sangre=["nadir"])), ("sin rasgos", lambda x: x.update(rasgos=[])),
                  ("un material que no es #RRGGBB", lambda x: x["materiales"].update(oro="dorado")), ("sin el ancla centro", lambda x: x["anclas"].pop("centro")),
                  ("un material que el módulo usa y la ficha no trae", lambda x: x["materiales"].pop("celda"))):

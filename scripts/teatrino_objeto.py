@@ -120,6 +120,45 @@ def lint(clase, mid):
     return F, js
 
 
+GUION_TELONES = r"""
+import modulo from %(url)s;
+const azar = (s) => { let a = s >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const escapar = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const zonas = %(zonas)s, salida = {};
+for (const formato of Object.keys(zonas)) {
+  const Z = zonas[formato];
+  const kit = { color: () => ({}), css: () => "", azar, textura: () => null, escapar, formato, W: Z.W, H: Z.H, zona: Z };
+  salida[formato] = modulo.telones(Z.W, Z.H, kit).map((o) => ({ id: o && o.id, fondo: o && o.fondo, svg: !!(o && typeof o.svg === "string" && o.svg.trim()) }));
+}
+console.log(JSON.stringify(salida));
+"""
+
+
+def telones_del_modulo(js_p):
+    """Los telones que el módulo de un mundo ARMA de verdad, en cada formato → ({formato: [{id, fondo, svg}]}, error).
+    Se ejecuta en node con el kit de un mundo (sin colores ni texturas, que un telón no usa): los ids no se buscan en el
+    texto del .js, porque un mundo puede armar sus telones con una función. Sin node → (None, "sin node")."""
+    node = shutil.which("node")
+    if not node:
+        return None, "sin node"
+    copia = os.path.join(RAIZ, "sesiones", "_teatrino", "_telones_%d_%s.mjs" % (os.getpid(), os.path.basename(js_p)[:-3]))
+    os.makedirs(os.path.dirname(copia), exist_ok=True)
+    shutil.copyfile(js_p, copia)
+    try:
+        guion = GUION_TELONES % {"url": json.dumps("file://" + copia), "zonas": json.dumps({f: M3.zona_de(f) for f in TT.FORMATOS})}
+        r = subprocess.run([node, "--input-type=module", "-e", guion], capture_output=True, text=True, timeout=30)
+    except subprocess.TimeoutExpired:
+        return None, "tardó más de 30 s en armar sus telones"
+    finally:
+        os.remove(copia)
+    if r.returncode:
+        return None, (r.stderr.strip().splitlines() or ["node salió con %d" % r.returncode])[-1][:200]
+    try:
+        return json.loads(r.stdout.strip().splitlines()[-1]), None
+    except (ValueError, IndexError):
+        return None, "no devolvió una lista de telones"
+
+
 def revisar_ficha(clase, mid, fi, js):
     F = []
     if not isinstance(fi, dict):
@@ -156,9 +195,26 @@ def revisar_ficha(clase, mid, fi, js):
             elif k != "girar" and not re.search(r"\b%s\s*\(" % re.escape(k), js):
                 F.append("ficha: la acción «%s» no está en `acciones` del módulo" % k)
     elif clase == "mundos":
-        en_js = re.findall(r'\{\s*id:\s*"([a-z0-9-]+)"\s*,\s*fondo:', js)
-        if sorted(en_js) != sorted(fi["telones"]):
-            F.append("ficha: `telones` %s no son los del módulo %s" % (fi["telones"], en_js))
+        por_formato, error = telones_del_modulo(rutas(clase, mid)[0])
+        if error == "sin node":                               # sin node no se puede ejecutar: los ids escritos tal cual
+            en_js = re.findall(r'\{\s*id:\s*"([a-z0-9-]+)"\s*,\s*fondo:', js)
+        elif error:
+            return F + ["lint: el módulo no arma sus telones con el kit de un mundo (%s)" % error]
+        else:
+            listas = {f: [t["id"] for t in L] for f, L in por_formato.items()}
+            en_js = next(iter(listas.values()))
+            if any(L != en_js for L in listas.values()):
+                F.append("lint: el módulo arma telones distintos según el formato (%s): los mismos, del más lejano al más cercano, en 9:16 y en 4:5"
+                         % " · ".join("%s: %s" % (f, ", ".join(map(str, L))) for f, L in listas.items()))
+            malos = sorted({str(t["id"]) for L in por_formato.values() for t in L
+                            if not (isinstance(t["id"], str) and re.fullmatch(r"[a-z0-9-]+", t["id"]) and isinstance(t["fondo"], (int, float))
+                                    and not isinstance(t["fondo"], bool) and 0 <= t["fondo"] <= 1 and t["svg"])})
+            if malos:
+                F.append("lint: el telón «%s» lleva `id` (minúsculas, cifras y guiones), `fondo` de 0 (lejos) a 1 (junto al objeto) y su `svg`" % malos[0])
+            if len(set(en_js)) != len(en_js):
+                F.append("lint: dos telones llevan el mismo `id` (%s)" % ", ".join(sorted({x for x in en_js if en_js.count(x) > 1})))
+        if sorted(map(str, en_js)) != sorted(fi["telones"]):
+            F.append("ficha: `telones` %s no son los que arma el módulo %s" % (fi["telones"], en_js))
         if not (fi["afirma"] is None or len(str(fi["afirma"])) >= 12):
             F.append("ficha: `afirma` dice qué hecho afirma el lugar (o null si no es ningún lugar)")
     else:
