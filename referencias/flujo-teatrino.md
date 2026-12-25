@@ -29,14 +29,15 @@ ve nunca en perspectiva. Si el objeto cruza por detrás de un titular, el motor 
    verificador lo deja en `verificacion_objeto.json` (hechos con su estado, fuente y cita; `historia.py leer` y
    `hechos --check --eje objeto --sin-fotos`) y la sesión escribe `<TRABAJO>/objeto.json`:
    `{"objetos": {"<id>": {"nombre": "…", "rasgos": {"<rasgo>": {"respaldo": ["<id>"]}}}}, "mundos": {"<mundo>":
-   {"respaldo": ["<id>"]}}}` (con un solo objeto vale la forma corta `{"id", "nombre", "rasgos"}`). Un rasgo opcional sin respaldo no se dibuja (`objeto.sin`); uno obligatorio sin respaldo
+   {"respaldo": ["<id>"]}}}`. Un rasgo opcional sin respaldo no se dibuja (`objeto.sin`); uno obligatorio sin respaldo
    pide otro objeto. Sin lugar verificado, el objeto va en `estudio`.
 4. **Ganchos y plan de escenas**: el director escribe 5 ganchos, todos con «¿Sabías que…» y cada uno por otro lado
    de la historia (`ganchos.json`, TG1–TG3), y el plan de escenas con sus briefs; el crítico recomienda y **el usuario
    elige** (o dicta el suyo): `teatrino.py ganchos <TRABAJO> --usar <id> --por usuario --recomendado <id>`.
 5. **Guion visual**: el director escribe `teatro.json`; `teatrino.py teatro <TRABAJO> --check --hoja` (TT0–TT11) deja la
    hoja (un cuadro por toma, en los dos formatos) y `locucion.json`.
-6. **Crítica** (≤ 2 pasadas, 0 créditos) y **cierres**: 5 (`cierres.json`, TG4); el usuario elige con la hoja a la
+6. **Crítica** (≤ 2 pasadas, 0 créditos; sus cambios probados entran con `teatrino.py aplicar <TRABAJO> --cambios
+   <TRABAJO>/critica.json [--menos N]`) y **cierres**: 5 (`cierres.json`, TG4); el usuario elige con la hoja a la
    vista; `teatrino.py cierres <TRABAJO> --usar <id> --por usuario` lo pone en la última toma.
 7. **Voz** (`referencias/fragmentos/voz-mcp.md`, con `teatrino.py` como script) o `voz-falsa`.
 8. **`teatrino.py producir <TRABAJO>`**: `tiempos` → los gates con la voz grabada → render 9:16 y 4:5 (un proceso) →

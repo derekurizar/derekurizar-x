@@ -17,6 +17,8 @@ Uso:
   teatrino.py proyecto TRABAJO [--formato 9:16|4:5]        TRABAJO/hf/<9x16|4x5>/ (el proyecto de HyperFrames)
   teatrino.py cuadro TRABAJO --t 0,2.5,6 [--formato F] [--hoja]   cuadros sueltos en TRABAJO/cuadros/<formato>/
   teatrino.py render TRABAJO [--formato F|todos]           TRABAJO/salida/teatrino_<formato>.mp4 (un solo proceso)
+  teatrino.py probar | aplicar TRABAJO --cambios JSON|critica.json [--faltas 1,2 | --menos 3]
+                                                           los cambios del crítico: en una copia con el gate, o en el TRABAJO
   teatrino.py preparar | digesto | ganchos | cierres | tiempos | montar | producir | entregar …
                                                            la cadena del dato al video entregado (scripts/teatrino_flujo.py)
   teatrino.py voz | voz-falsa | descargar | escuchar TRABAJO …   → scripts/video3d.py (la voz de toda la familia)

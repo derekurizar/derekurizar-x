@@ -266,6 +266,51 @@ E = GEO.escena(cat["objetos"]["cubesat"], "heroe", 0, zona)
 E90 = GEO.escena(cat["objetos"]["cubesat"], "heroe", 90, zona)
 ok(E["anclas"]["esquina-abajo-izq"] != E90["anclas"]["esquina-abajo-izq"] and max(abs(a - b) for a, b in zip(E["centro"], E90["centro"])) < 1, "girar mueve las anclas y no el centro")
 
+# ── probar y aplicar: los cambios del crítico ────────────────────────────────────────────────────────────────────────
+import argparse, contextlib, io   # noqa: E402
+
+
+def manda(fn, **k):
+    """Un comando del flujo, callado → (código, lo que imprimió)."""
+    with contextlib.redirect_stdout(io.StringIO()) as sal:
+        rc = fn(argparse.Namespace(faltas=None, menos=None, **k))
+    return rc, sal.getvalue()
+
+
+T = copy.deepcopy(T0)
+err, tocadas = FL.aplicar_cambios(T, [{"toma": 5, "nota": "medida"}, {"toma": 2, "nota": None}, {"eliminar_toma": 3}, {"pago.toma": 9}, {"caption": {"tiktok": "otro"}}])
+ok(err is None and len(T["tomas"]) == len(T0["tomas"]) - 1 and T["tomas"][3].get("nota") == "medida" and T["pago"]["toma"] == 9 and T["caption"]["tiktok"] == "otro"
+   and tocadas == [2, 3, 5], "aplicar_cambios edita con la numeración de antes y después quita (llegó: %s, %s)" % (err, tocadas))
+ok(all(FL.aplicar_cambios(copy.deepcopy(T0), [c])[0] for c in ({"toma": 99, "dice": "x"}, {"toma": 2, "camra": {}}, {"toma": 2}, {"borrar": 2}, {"insertar_toma": 3})),
+   "aplicar_cambios rechaza una toma que no existe, un campo ajeno, un cambio vacío y uno desconocido")
+T = copy.deepcopy(T0)
+FL.aplicar_cambios(T, [{"insertar_toma": 2, "toma": {"dice": "Una toma nueva."}}, {"eliminar_toma": 2}])
+ok(T["tomas"][1]["dice"] == "Una toma nueva." and len(T["tomas"]) == len(T0["tomas"]), "insertar y quitar en el mismo lugar reemplaza la toma")
+CRIT = json.dumps({"faltas": [{"n": 1, "cambios": [{"toma": 1, "nota": "a"}]}, {"n": 2, "cambios": [{"toma": 2, "nota": "b"}]}, {"n": 3, "cambios": None}]})
+ok(len(FL.leer_cambios(CRIT)) == 2 and FL.leer_cambios(CRIT, faltas="2") == [{"toma": 2, "nota": "b"}] and FL.leer_cambios(CRIT, menos="2") == [{"toma": 1, "nota": "a"}],
+   "leer_cambios entiende un critica.json entero, con --faltas y con --menos")
+tr = trabajo_de("probar")
+ruta_t = os.path.join(tr, "teatro.json")
+texto = lambda: open(ruta_t, encoding="utf-8").read()
+antes = texto()
+BUENO = json.dumps([{"toma": 7, "titular": {"texto": "La cámara miraba hacia abajo"}}], ensure_ascii=False)
+MALO = json.dumps([{"toma": 1, "dice": "Guatemala tuvo su propio satélite dando vueltas a la Tierra."}], ensure_ascii=False)
+rc, sal = manda(FL.cmd_probar, trabajo=tr, cambios=BUENO)
+ok(rc == 0 and texto() == antes and not [d for d in os.listdir(TMP) if d.startswith("_probar-")], "probar: un cambio bueno pasa el gate, no toca el TRABAJO y no deja su copia (%s)" % sal[-300:])
+rc, sal = manda(FL.cmd_probar, trabajo=tr, cambios=MALO)
+ok(rc == 1 and "FALLA" in sal and texto() == antes, "probar: un gancho sin «¿Sabías que…» lo rechaza el gate")
+ok(manda(FL.cmd_probar, trabajo=tr, cambios='[{"toma": 99, "dice": "x"}]')[0] == 2 and manda(FL.cmd_probar, trabajo=tr, cambios="{esto no es json")[0] == 2, "probar: un cambio mal dado sale 2")
+rc, sal = manda(FL.cmd_aplicar, trabajo=tr, cambios=MALO)
+ok(rc == 1 and texto() == antes, "aplicar: lo que el gate rechaza deja teatro.json como estaba")
+rc, sal = manda(FL.cmd_aplicar, trabajo=tr, cambios=BUENO)
+ok(rc == 0 and leer(ruta_t)["tomas"][6]["titular"]["texto"].startswith("La cámara") and os.path.exists(os.path.join(tr, "teatro.previo.json")) and '"voz_cambia": false' in sal,
+   "aplicar: un cambio bueno queda en el TRABAJO con su respaldo (%s)" % sal[-300:])
+pal = TT.voz_falsa(T0["tomas"])
+tr = trabajo_de("aplicar-voz", extra={"palabras.json": {"real": True, "total_s": pal[-1]["end"] + 3.2, "palabras": pal}})
+rc, sal = manda(FL.cmd_aplicar, trabajo=tr, cambios=json.dumps([{"toma": 3, "dice": "Parecía imposible para un país sin una agencia espacial propia."}], ensure_ascii=False))
+ok(rc == 0 and '"voz_cambia": true' in sal and os.path.exists(os.path.join(tr, "palabras.previo.json")) and not os.path.exists(os.path.join(tr, "palabras.json")),
+   "aplicar: si cambia una frase ya grabada, sus tiempos se apartan y avisa que la voz cambia (%s)" % sal[-300:])
+
 # ── el banco de módulos: su lint muerde y el catálogo está al día ────────────────────────────────────────────────────
 r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "teatrino_objeto.py"), "lista"], capture_output=True, text=True)
 ok(r.returncode == 0, "cada módulo de video/teatrino/ está registrado y al día (teatrino_objeto.py lista: %s)" % r.stdout.strip().splitlines()[-3:])

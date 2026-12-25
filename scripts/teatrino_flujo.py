@@ -539,8 +539,175 @@ def cmd_entregar(a):
     return 1 if F else 0
 
 
-COMANDOS = {"preparar": cmd_preparar, "digesto": cmd_digesto, "ganchos": cmd_ganchos, "cierres": cmd_cierres, "tiempos": cmd_tiempos,
-            "montar": cmd_montar, "producir": cmd_producir, "entregar": cmd_entregar}
+
+# ── probar y aplicar los cambios del crítico ─────────────────────────────────────────────────────────────────────────
+# La forma de un cambio (la que escribe el crítico en critica.json → faltas[].cambios):
+#   {"toma": N, "<campo>": valor | null, …}     pone esos campos en la toma N (null lo quita)
+#   {"eliminar_toma": N}                          quita la toma N
+#   {"insertar_toma": N, "toma": {…}}             mete una toma que queda como la N (N = tomas + 1: al final)
+#   {"pregunta.toma": N} · {"pago.toma": N}       en la numeración que QUEDA
+#   {"caption": {"tiktok": "…"}} · {"aviso": "…" | null} · {"bucle": true|false} · {"idea": "…"}
+# Los N de `toma`, `eliminar_toma` e `insertar_toma` son los del guion ANTES de los cambios: primero se editan las tomas
+# y después se insertan y se quitan, de atrás hacia delante.
+ARRIBA = ("aviso", "bucle", "idea")
+NO_SE_COPIA = ("audio", "salida", "hf", "cuadros", "segs", "_tmp", "_version_corta", "_compartir", "*.mp4", "*.mp3", "*.previo.json")
+
+
+def leer_cambios(arg, faltas=None, menos=None):
+    """Los cambios de `--cambios`: un JSON escrito ahí mismo o la ruta de un archivo; una lista de cambios, o un
+    critica.json entero (sus `faltas[].cambios`: todas, las de `--faltas 1,2` o todas `--menos 3`)."""
+    texto = arg
+    if not arg.lstrip().startswith(("[", "{")):
+        with open(arg, encoding="utf-8") as f:
+            texto = f.read()
+    d = json.loads(texto)
+    numeros = lambda s: {int(x) for x in str(s).split(",") if x.strip()}
+    if isinstance(d, dict) and isinstance(d.get("faltas"), list):
+        si, no = (numeros(faltas) if faltas else None), (numeros(menos) if menos else set())
+        d = [c for f in d["faltas"] if isinstance(f, dict) and (si is None or f.get("n") in si) and f.get("n") not in no for c in (f.get("cambios") or [])]
+    elif isinstance(d, dict):
+        d = d["cambios"] if isinstance(d.get("cambios"), list) else [d]
+    if not isinstance(d, list) or not all(isinstance(c, dict) and c for c in d):
+        raise ValueError("los cambios son una lista de objetos ({\"toma\": N, …}, {\"eliminar_toma\": N}, …)")
+    return d
+
+
+def aplicar_cambios(T, cambios):
+    """Aplica `cambios` a un teatro, en su sitio → (error | None, tomas tocadas en la numeración de antes)."""
+    tomas = T.get("tomas")
+    if not isinstance(tomas, list) or not tomas:
+        return "teatro.json no trae tomas", []
+    N, tocadas, mover = len(tomas), set(), []
+    en_rango = lambda n, hasta: isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= hasta
+    for c in cambios:
+        if "eliminar_toma" in c:
+            if not en_rango(c["eliminar_toma"], N):
+                return "eliminar_toma %r: no hay esa toma (son %d)" % (c["eliminar_toma"], N), []
+            mover.append((c["eliminar_toma"], 0, None))
+        elif "insertar_toma" in c:
+            if not en_rango(c["insertar_toma"], N + 1) or not isinstance(c.get("toma"), dict) or not c["toma"].get("dice"):
+                return "insertar_toma %r: lleva el lugar (1 a %d) y la toma entera en `toma` (con su `dice`)" % (c.get("insertar_toma"), N + 1), []
+            mover.append((c["insertar_toma"], 1, c["toma"]))
+        elif "toma" in c:
+            n = c["toma"]
+            if not en_rango(n, N):
+                return "toma %r: no hay esa toma (son %d)" % (n, N), []
+            ajenas = sorted(k for k in c if k != "toma" and k not in TG.CLAVES["toma"])
+            if ajenas or len(c) < 2:
+                return "toma %d: %s (campos de una toma: %s)" % (n, "«%s» no es un campo" % ajenas[0] if ajenas else "el cambio no trae ningún campo", ", ".join(sorted(TG.CLAVES["toma"]))), []
+            for k, v in c.items():
+                if k == "toma":
+                    continue
+                if v is None:
+                    tomas[n - 1].pop(k, None)
+                else:
+                    tomas[n - 1][k] = v
+            tocadas.add(n)
+        else:
+            for k, v in c.items():
+                if k in ("pregunta.toma", "pago.toma") and isinstance(v, int):
+                    T.setdefault(k.split(".")[0], {})["toma"] = v
+                elif k == "caption" and isinstance(v, dict):
+                    T.setdefault("caption", {}).update(v)
+                elif k in ARRIBA:
+                    if v is None:
+                        T.pop(k, None)
+                    else:
+                        T[k] = v
+                else:
+                    return "cambio desconocido «%s» (toma, eliminar_toma, insertar_toma, pregunta.toma, pago.toma, caption, %s)" % (k, ", ".join(ARRIBA)), []
+    for n, pone, nueva in sorted(mover, key=lambda x: (-x[0], x[1])):   # de atrás hacia delante; en el mismo lugar, primero se quita
+        if pone:
+            tomas.insert(n - 1, nueva)
+        else:
+            del tomas[n - 1]
+        tocadas.add(n)
+    return None, sorted(tocadas)
+
+
+def _gate(trabajo):
+    """`teatro --check` sobre una carpeta, con todo lo que imprime."""
+    return TT.cmd_teatro(argparse.Namespace(trabajo=trabajo, hoja=False, check=True))
+
+
+def _con_cambios(a):
+    try:
+        return leer_cambios(a.cambios, getattr(a, "faltas", None), getattr(a, "menos", None)), None
+    except (OSError, ValueError) as ex:
+        return None, "--cambios ilegible: %s" % ex
+
+
+def cmd_probar(a):
+    """El crítico prueba sus cambios ANTES de escribirlos: se aplican a una copia del TRABAJO y corre el gate. No toca el
+    TRABAJO. Si cambian las frases, la copia se mide con la voz estimada (la grabada ya no casa). → 0 pasa · 1 no · 2 mal dado."""
+    trabajo = os.path.abspath(a.trabajo)
+    cambios, error = _con_cambios(a)
+    if error:
+        print("FALLA " + error)
+        return 2
+    tmp = os.path.join(os.path.dirname(trabajo), "_probar-%s-%d" % (os.path.basename(trabajo), os.getpid()))
+    shutil.copytree(trabajo, tmp, ignore=shutil.ignore_patterns(*NO_SE_COPIA))
+    try:
+        T = leer(os.path.join(tmp, "teatro.json"))
+        antes = [o.get("dice") for o in T.get("tomas") or []] if isinstance(T, dict) else []
+        error, tocadas = aplicar_cambios(T, cambios) if isinstance(T, dict) else ("no hay teatro.json en %s" % rel(trabajo), [])
+        if error:
+            print("FALLA " + error)
+            return 2
+        if [o.get("dice") for o in T["tomas"]] != antes:
+            for f in ("palabras.json", "tiempos.json"):
+                if os.path.exists(os.path.join(tmp, f)):
+                    os.remove(os.path.join(tmp, f))
+        escribir(os.path.join(tmp, "teatro.json"), T)
+        rc = _gate(tmp)
+        print("probar: %d cambio(s) en las tomas %s · %s" % (len(cambios), ", ".join(map(str, tocadas)) or "—",
+                                                            "pasa el gate" if rc == 0 else "el gate lo rechaza: ajusta el arreglo o dalo como mejora con esta falla"))
+        return 1 if rc else 0
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def cmd_aplicar(a):
+    """Aplica en el TRABAJO los mismos cambios que `probar`: respaldo en teatro.previo.json, el gate y, si lo rechaza,
+    todo vuelve a como estaba. Si cambia una frase ya grabada, sus tiempos se apartan (palabras.previo.json) y dice qué
+    voz hay que rehacer. → 0 (RETORNO {"tomas_cambiadas", "voz_cambia"}) · 1 rechazado · 2 mal dado."""
+    trabajo = os.path.abspath(a.trabajo)
+    cambios, error = _con_cambios(a)
+    if error:
+        print("FALLA " + error)
+        return 2
+    ruta = os.path.join(trabajo, "teatro.json")
+    T = leer(ruta)
+    if not isinstance(T, dict):
+        return falla("no hay teatro.json en %s" % rel(trabajo))
+    antes = [o.get("dice") for o in T.get("tomas") or []]
+    error, tocadas = aplicar_cambios(T, cambios)
+    if error:
+        print("FALLA " + error)
+        return 2
+    voz_cambia = [o.get("dice") for o in T["tomas"]] != antes
+    previo = lambda f: os.path.join(trabajo, f.replace(".json", ".previo.json"))
+    shutil.copyfile(ruta, previo("teatro.json"))
+    apartados = [f for f in ("palabras.json", "tiempos.json") if voz_cambia and os.path.exists(os.path.join(trabajo, f))]
+    for f in apartados:
+        os.replace(os.path.join(trabajo, f), previo(f))
+    escribir(ruta, T)
+    if _gate(trabajo):
+        shutil.copyfile(previo("teatro.json"), ruta)
+        for f in apartados:
+            os.replace(previo(f), os.path.join(trabajo, f))
+        _gate(trabajo)                                        # locucion.json vuelve a ser la del guion que queda
+        print("aplicar: el gate lo rechaza; teatro.json queda como estaba")
+        return 1
+    print("aplicar: %d cambio(s) en el TRABAJO · gate ok" % len(cambios))
+    if apartados:
+        print("la voz cambia: `python3 scripts/teatrino.py voz %s --pendientes --plan` dice qué nodos rehacer; después, `tiempos`" % rel(trabajo))
+    print("RETORNO %s" % json.dumps({"tomas_cambiadas": tocadas, "voz_cambia": voz_cambia}, ensure_ascii=False))
+    return 0
+
+
+COMANDOS = {"preparar": cmd_preparar, "digesto": cmd_digesto, "ganchos": cmd_ganchos, "cierres": cmd_cierres, "probar": cmd_probar, "aplicar": cmd_aplicar,
+            "tiempos": cmd_tiempos, "montar": cmd_montar, "producir": cmd_producir, "entregar": cmd_entregar}
 REENVIO = ("voz", "voz-falsa", "descargar", "escuchar")   # → video3d.py (→ video.py): la voz de toda la familia
 
 
@@ -563,6 +730,14 @@ def argumentos(sub):
         p.add_argument("--titular", help="con --usar dictado en ganchos: su titular")
         p.add_argument("--por", default="usuario", choices=("usuario", "critico", "propio"))
         p.add_argument("--recomendado", metavar="ID", help="el que recomendaba el crítico")
+    for nombre, ayuda in (("probar", "el crítico prueba sus cambios en una copia, con el gate, sin tocar el TRABAJO"),
+                          ("aplicar", "aplica en el TRABAJO cambios ya probados; si el gate los rechaza, lo deja como estaba")):
+        p = sub.add_parser(nombre, help=ayuda)
+        p.add_argument("trabajo")
+        p.add_argument("--cambios", required=True, metavar="JSON|ARCHIVO",
+                       help='[{"toma": N, "<campo>": valor|null}, {"eliminar_toma": N}, {"insertar_toma": N, "toma": {…}}, {"pago.toma": N}, {"caption": {…}}] o un critica.json. Los N de toma, eliminar_toma e insertar_toma son los del guion ANTES de los cambios')
+        p.add_argument("--faltas", metavar="N[,N…]", help="con un critica.json: solo los cambios de esas faltas")
+        p.add_argument("--menos", metavar="N[,N…]", help="con un critica.json: todas las faltas menos esas")
     p = sub.add_parser("producir", help="tiempos → render 9:16 y 4:5 → montar")
     p.add_argument("trabajo")
     p.add_argument("--sin-render", dest="sin_render", action="store_true", help="usa los videos mudos que ya están en salida/")

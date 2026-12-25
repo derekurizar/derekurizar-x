@@ -23,9 +23,10 @@ respuesta y se va habiéndola entendido?
 Puntajes 1–5: `gancho` (TC1), `concordancia` (TC2), `objeto` (TC3), `precision` (TC4), `cierre` (TC5), `explicacion`
 (TC6); un puntaje ≤ 2 exige una falta `bloquea` de su regla. **Bloquea**: un cuadro 0 que no se entiende sin sonido;
 una toma que no enseña lo que dice; una afirmación sin respaldo; una pregunta que no se paga o un video que solo
-enumera datos; un cierre que repite el dato; cualquier puntaje ≤ 2. Lo demás es mejora. El
-arreglo, como siempre: toma, campo y texto exacto, con las cifras como están en el digesto y dentro de lo que el
-catálogo dibuja (`teatrino.py reglas --para director` dice lo que el gate exige).
+enumera datos; un cierre que repite el dato; cualquier puntaje ≤ 2. El arreglo: toma, campo y texto exacto, con
+las cifras del digesto y dentro de lo que el catálogo dibuja. Pruébalo y deja los mismos cambios en
+`faltas[].cambios`: `python3 scripts/teatrino.py probar <TRABAJO> --cambios '[{"toma": N, "<campo>": valor|null}]'`
+(más formas: `probar --help`).
 
 Escribes `<TRABAJO>/critica.json` con la forma de «Salida» (los puntajes de esta tabla) y devuelves `{archivo, vuelta,
 veredicto, puntajes, bloqueantes, mejoras, faltas[]}`; `veredicto` es `pasa` solo sin faltas `bloquea` y con todos los
