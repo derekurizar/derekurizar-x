@@ -115,8 +115,9 @@ function preparaTomas() {
     const irse = ac.tipo === "irse" ? { t0, a: lado(ac.a, LADOS.abajo), dur: ac.dur || 0.9 } : null;
     if (o.accion && o.accion.tipo !== "girar" && !salir && !irse) {  // una acción propia del objeto (desplegar, abrir…)
       if (!(obj.acciones && obj.acciones[o.accion.tipo])) throw new Error("teatrino: el objeto «" + obj.id + "» no tiene la acción «" + o.accion.tipo + "»");
-      const clave = obj.id + ":" + o.accion.tipo;
-      accion = { tipo: o.accion.tipo, datos: o.accion, primera: !vistas.has(clave), t0, mov: mov0 };
+      // `por_escena` (de la ficha): lo que hace solo vale en su escena; tras el corte, el objeto vuelve a su reposo
+      const suya = (obj.por_escena || []).includes(o.accion.tipo), clave = obj.id + ":" + o.accion.tipo + (suya ? ":" + esc : "");
+      accion = { tipo: o.accion.tipo, datos: o.accion, primera: !vistas.has(clave), t0, mov: mov0, suya };
       vistas.add(clave);
     }
     return { t0: o.t0, mov: Math.max(0.001, o.mov), a, b, obj, accion, esc, salir, irse, quieta: !o.a || JSON.stringify(a) === JSON.stringify(b),
@@ -131,10 +132,10 @@ function tomaEn(t) {
 const poseEn = (o, t) => (o.quieta ? o.b : mezcla(o.a, o.b, entraSale(clamp01((t - o.t0) / o.mov))));
 // Las acciones: cada objeto desde su reposo, cada acción ya empezada con su avance; sin estado. Antes de la PRIMERA acción
 // de cada clase, el objeto ya está como ella empieza (plegado desde su primer cuadro, no de un salto).
-function aplicaAcciones(t) {
+function aplicaAcciones(t, escAhora) {
   for (const id in OBJS) if (OBJS[id].reposo) OBJS[id].reposo();
   for (const o of TOMAS) {
-    if (!o.accion) continue;
+    if (!o.accion || (o.accion.suya && o.esc !== escAhora)) continue;
     if (t >= o.accion.t0) o.obj.acciones[o.accion.tipo](entraSale(clamp01((t - o.accion.t0) / o.accion.mov)), o.accion.datos);
     else if (o.accion.primera) o.obj.acciones[o.accion.tipo](0, o.accion.datos);
   }
@@ -177,7 +178,7 @@ function armaDosD() {
 function renderAt(tiempo) {
   const t = Math.min(DUR, Math.max(0, tiempo)), toma = tomaEn(t), p = poseEn(toma, t);
   OBJ = toma.obj;
-  aplicaAcciones(t);
+  aplicaAcciones(t, toma.esc);
   const sal = TOMAS.find((o) => o.salir && o.esc === toma.esc && o.obj === OBJ), va = TOMAS.find((o) => o.irse && o.esc === toma.esc && o.obj === OBJ);
   const dentro = (!!sal && t < sal.salir.t0) || (!!va && t >= va.irse.t0 + va.irse.dur);   // aún no ha salido, o ya se fue
   for (const id in OBJS) OBJS[id].grupo.visible = OBJS[id] === OBJ && !SIN_OBJETO && !dentro;   // en cada toma, un solo objeto
@@ -248,7 +249,7 @@ window.__hf.buildReady["maqueta"] = (async () => {
   for (const id of Object.keys(USADOS.objetos)) {          // cada objeto, con los datos de su ficha (poses, anclas, radio, reposo)
     const ficha = TT.objetos[id] || {};
     const obj = Object.assign({ id, poses: {}, anclas: {}, radio: 1 }, USADOS.objetos[id].arma(THREE, kitDe(id), ficha.opciones || {}));
-    for (const k of ["poses", "anclas", "radio"]) if (ficha[k]) obj[k] = ficha[k];
+    for (const k of ["poses", "anclas", "radio", "por_escena"]) if (ficha[k]) obj[k] = ficha[k];
     if (ficha.rotacion) obj.grupo.rotation.set(ficha.rotacion[0], ficha.rotacion[1], ficha.rotacion[2]);
     obj.giroBase = obj.grupo.rotation.y; obj.posBase = obj.grupo.position.clone(); obj.escBase = obj.grupo.scale.clone();
     // el banco de pruebas mide el objeto por diferencia: una vez sin él y otra como silueta plana y clara

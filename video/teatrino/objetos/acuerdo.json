@@ -24,7 +24,7 @@
     "heroe": { "az": 24, "el": 43, "dist": 6.8, "giro": 0, "mira": [0, 0, 0], "encuadre": [-0.02, 0], "que": "el documento entero, de tres cuartos, sobre la mesa: se ve el canto del montón de hojas" },
     "cita": { "az": 0, "el": 72, "dist": 2.7, "giro": 0, "mira": [0, 0.06, 0.07], "encuadre": [-0.05, -0.008], "que": "a sangre, cerca de la línea que se lee: entera y grande (aquí va `subrayar`)" },
     "firmas": { "az": 0, "el": 42, "dist": 4.4, "giro": 0, "mira": [0, 0, 0.3], "encuadre": [-0.05, -0.035], "que": "desde el borde de la mesa, con las dos columnas de firma al frente (aquí va `firmar`)" },
-    "lejos": { "az": 24, "el": 43, "dist": 40, "giro": 0, "mira": [0, 0, 0], "encuadre": [-0.02, 0], "que": "diminuto: pide aro" }
+    "lejos": { "az": 24, "el": 43, "dist": 42.5, "giro": 0, "mira": [0, 0, 0], "encuadre": [-0.02, 0], "que": "diminuto: pide aro" }
   },
   "a_sangre": ["pagina", "cita"],
   "diminuto": ["lejos"],

@@ -77,3 +77,13 @@
 .tt-conteo .tt-letrero { text-anchor: middle; }
 .tt-conteo .tt-valor { font: 900 74px Archivo, sans-serif; font-stretch: 62.5%; fill: var(--tinta); }
 .tt-conteo .tt-rotulo { font: 900 40px Archivo, sans-serif; font-stretch: 62.5%; letter-spacing: 1px; fill: var(--tt-t3); }
+.tt-iman .tt-iman-sombra { fill: var(--tt-fondo2); fill-opacity: .5; }
+.tt-iman .tt-iman-cuerpo { fill: var(--acento); stroke: var(--tt-t3); stroke-width: 3; stroke-linejoin: round; }
+.tt-iman .tt-iman-doblez { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-opacity: .5; }
+.tt-iman .tt-iman-punta { fill: var(--ink); stroke: var(--tt-t3); stroke-width: 3; stroke-linejoin: round; }
+.tt-iman .tt-iman-campo line { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.tt-iman .tt-iman-debil { stroke-opacity: .5; }
+.tt-iman .tt-iman-hilo { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.tt-iman .tt-iman-hoja { fill: var(--ink); stroke: var(--tt-t3); stroke-width: 2; stroke-linejoin: round; }
+.tt-iman .tt-iman-ojal { fill: var(--tt-fondo); }
+.tt-iman text { font: 900 44px Archivo, sans-serif; font-stretch: 62.5%; letter-spacing: .5px; fill: var(--tinta); text-anchor: middle; }

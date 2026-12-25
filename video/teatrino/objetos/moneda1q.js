@@ -3,7 +3,8 @@
 // (TT4). El reverso (paloma, «Paz», leyendas y valor) mira a +z; el anverso, a −z, derecho si se gira de lado.
 // El relieve es de verdad: cada cara se dibuja en una lámina (en las coordenadas de la foto oficial), de ahí sale un
 // mapa de alturas y de él la forma, la luz rasante, la sombra que cada trazo echa sobre el campo y el fondo mate.
-//   · acunar     (0 … 1) levanta ese relieve del disco liso;  · adelgazar (0 … 1) lleva el grueso de 2.02 a 1.33 mm.
+//   · acunar     (0 … 1) levanta ese relieve del disco liso;  · adelgazar (0 … 1) lleva el grueso de 2.02 a 1.33 mm;
+//   · pegar      (0 … 1) salta hacia un imán y se queda pegada: su borde de arriba llega al ancla `pegada` (instrumento `iman`).
 // Contrato de un objeto: arma(T, kit, opciones) → { grupo, reposo?, acciones? }  (ver objetos/cubesat.js).
 // Colores solo por variables (kit.color / kit.css): las pone scripts/teatrino.py desde la ficha del catálogo.
 
@@ -11,6 +12,7 @@ const CX = 696, CY = 694, R = 688;                          // el centro y el ra
 const ALTO = 0.054;                                         // lo más alto del relieve, en unidades (exagerado: se lee de lejos)
 const BULTO = 0.5;                                          // cuánto de ese alto mueve la malla (el resto lo dan la luz y la sombra)
 const MM = 1 / 14.5, GRUESO = [2.02 * MM, 1.33 * MM];       // el grueso de 1999 y el de 2015, en proporción a los 29 mm
+const SALTO = 0.45, INCLINA = -0.1;                         // `pegar`: cuánto sube (en radios; el ancla `pegada` está en 1 + SALTO) y cuánto queda inclinada, la cara hacia arriba (radianes)
 const TAU = Math.PI * 2;
 const tope = (x, a, b) => Math.min(b, Math.max(a, x));
 const suave = (a, b, x) => { const t = tope((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -372,7 +374,8 @@ export default {
   id: "moneda1q",
   arma(T, kit, opciones) {
     const sin = new Set((opciones && opciones.sin) || []);
-    const grupo = new T.Group(), uRel = { value: 1 }, metal = { metalness: 0.86, roughness: 0.4 }, cCaja = { value: kit.color("--tt-luz").multiplyScalar(1.1) };
+    const grupo = new T.Group(), cuerpo = new T.Group(), uRel = { value: 1 }, metal = { metalness: 0.86, roughness: 0.4 }, cCaja = { value: kit.color("--tt-luz").multiplyScalar(1.1) };
+    grupo.add(cuerpo);                                      // todo cuelga de `cuerpo`: es lo que se mueve; el grupo es del motor
     const disco = discoDe(T, 360, 1200), caras = [];
     const liso = { letras() {}, cuerpo() {}, trazos() {}, formas: graneado };
     for (const [cara, lado, n] of [[REVERSO, 1, 4096], [sin.has("anverso") ? liso : ANVERSO, -1, 2048]]) {
@@ -380,10 +383,10 @@ export default {
       const mat = acunado(T, new T.MeshStandardMaterial(Object.assign({ color: kit.color("--obj-laton"), normalMap: normal, displacementMap: datos, displacementScale: ALTO * BULTO }, metal)),
         { tDatos: { value: datos }, uRel, cCaja, cHondo: { value: kit.color("--obj-hondo") }, cAlto: { value: kit.color("--obj-alto") } }, true);
       const malla = new T.Mesh(disco, mat); if (lado < 0) malla.rotation.y = Math.PI;
-      grupo.add(malla); caras.push({ malla, mat, lado });
+      cuerpo.add(malla); caras.push({ malla, mat, lado });
     }
     const canto = new T.Mesh(cantoDe(T, 150, GRUESO[0] / 2), acunado(T, new T.MeshStandardMaterial(Object.assign({ color: kit.color("--obj-canto"), vertexColors: true }, metal)), { cCaja, uRel }, false));
-    grupo.add(canto);
+    cuerpo.add(canto);
 
     const ponRelieve = (k) => {
       uRel.value = k; canto.morphTargetInfluences[0] = 1 - k;
@@ -394,14 +397,25 @@ export default {
       canto.scale.z = g / GRUESO[0];
       for (const c of caras) c.malla.position.z = c.lado * g / 2;
     };
+    // va cada vez más rápido y se frena en seco al tocar (k = 0.8); lo que queda es un rebote mínimo. Gira alrededor de su
+    // borde de arriba, así que el punto que toca es siempre el mismo
+    const filo = new T.Vector3();
+    const ponPegar = (k) => {
+      const v = tope(k / 0.8, 0, 1), w = tope((k - 0.8) / 0.2, 0, 1);
+      const sube = SALTO * (w > 0 ? 1 - 0.06 * Math.sin(Math.PI * w) * (1 - w) : Math.pow(v, 2.2));
+      cuerpo.rotation.set(INCLINA * 1.9 * suave(0, 0.75, v) - INCLINA * 0.9 * suave(0, 1, w), 0, 0.07 * Math.sin(Math.PI * v));
+      filo.set(0, 1, 0).applyEuler(cuerpo.rotation);
+      cuerpo.position.set(-filo.x, 1 + sube - filo.y, -filo.z);
+    };
     const tramo = (d, u) => { const de = d.de == null ? 0 : d.de, a = d.a == null ? 1 : d.a; return de + (a - de) * u; };
-    ponRelieve(1); ponGrueso(0);
+    ponRelieve(1); ponGrueso(0); ponPegar(0);
     return {
       grupo,
-      reposo() { ponRelieve(1); ponGrueso(0); },
+      reposo() { ponRelieve(1); ponGrueso(0); ponPegar(0); },
       acciones: {
         acunar(u, d) { ponRelieve(tramo(d, u)); },
         adelgazar(u, d) { ponGrueso(tramo(d, u)); },
+        pegar(u, d) { ponPegar(tramo(d, u)); },
       },
     };
   },

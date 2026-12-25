@@ -230,6 +230,13 @@ ok(("prisa" in fil) == (cabe - 0.1 < 2.9) and fil.get("prisa", 1) <= TT.PRISA_MA
 una = lambda s, **k: dict(motor, papeles=[], instrumentos=[dict({"tipo": "filtros", "n": 3, "t": 10.0, "hasta": 10.0 + s, "datos": {}}, **k)])
 ok(TG.revisar_resuelto(g, una(2.48, prisa=1.2185), CAT, *SG) == [] and TG.revisar_resuelto(g, una(2.48), CAT, *SG) and TG.revisar_resuelto(g, una(1.6, prisa=TT.PRISA_MAX), CAT, *SG),
    "TT2 cuenta la prisa: 2.5 s apurados bastan para 2.9; sin prisa o con 1.6 s, falla")
+# una acción `por_escena` (la moneda que se pega al imán) no se arrastra tras el corte; las demás sí (las antenas abiertas)
+mon = {"tomas": [{"mundo": "estudio", "objeto": "moneda1q"}, {"accion": {"tipo": "pegar", "de": 0, "a": 1}}, {"mundo": "tienda"}, {"mundo": "taller", "accion": {"tipo": "acunar", "de": 0, "a": 1}}]}
+rec = TG.recorrido(mon, CAT)
+ok([e["canales"]["tira"] for e in rec] == [0, 1, 0, 0] and [e["canales"]["relieve"] for e in rec] == [1, 1, 1, 1] and [e["corte"] for e in rec] == [False, False, True, True],
+   "lo que hace una acción `por_escena` se va con su escena, y no se adelanta a las de antes (%s)" % [e["canales"] for e in rec])
+ant = {"tomas": [{"mundo": "orbita", "objeto": "quetzal1"}, {"accion": {"tipo": "antenas", "de": 0, "a": 1}}, {"mundo": "estudio"}]}
+ok([e["canales"]["antenas"] for e in TG.recorrido(ant, CAT)] == [0, 1, 1], "las demás acciones se arrastran por todo el video")
 con_mov = copy.deepcopy(T0)
 con_mov["tomas"][8]["camara"]["mov"] = 9
 _, m3, _, _ = TT.resolver(trabajo_de("mov-dicho", con_mov), "9:16")

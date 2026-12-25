@@ -1,0 +1,15 @@
+{
+  "id": "iman",
+  "clase": "instrumento",
+  "que": "Un imán de herradura de papel que baja sobre el objeto: con `atrae` se detiene donde el objeto llega de un salto y se le pega; con `nada` casi lo toca, tiembla y el objeto no se mueve.",
+  "sirve": ["prueba"],
+  "datos": {
+    "ancla": "el borde de arriba del objeto (en moneda1q, «arriba»; con la pose «iman»)",
+    "modo": "atrae | nada (atrae). Con `atrae`, la toma lleva la acción del objeto que salta (en moneda1q, `pegar` de 0 a 1), dicha después de que el imán llegó (0.6 s)",
+    "texto": "etiqueta opcional que le cuelga (≤ 18 caracteres, en uno o dos renglones: «2013 EN ADELANTE», «HASTA 2012»)"
+  },
+  "anclas": ["ancla"],
+  "quieto_s": 1.5,
+  "ejemplo": { "tipo": "iman", "ancla": "arriba", "modo": "atrae", "texto": "2013 EN ADELANTE" },
+  "sfx": "tic"
+}

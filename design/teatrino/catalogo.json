@@ -723,7 +723,7 @@
     "moneda1q": {
       "id": "moneda1q",
       "clase": "objeto",
-      "que": "La moneda de un quetzal de Guatemala, acuñada en latón: en el reverso, la palabra «Paz» se vuelve paloma entre sus dos leyendas y el valor; en el anverso, el escudo. Su relieve se levanta y su grueso cambia.",
+      "que": "La moneda de un quetzal de Guatemala, acuñada en latón: en el reverso, la palabra «Paz» se vuelve paloma entre sus dos leyendas y el valor; en el anverso, el escudo. Su relieve se levanta, su grueso cambia y salta hacia un imán.",
       "unidad": "1 unidad del modelo = el radio (14.5 mm; el diámetro, 29 mm). El grueso va en proporción (2.02 mm; con `adelgazar`, 1.33 mm). Maqueta: el alto del relieve va exagerado para que se lea, el número de estrías y de puntos no consta y las letras son de maqueta",
       "materiales": {
         "laton": "#C4B486",
@@ -879,6 +879,54 @@
             0.02
           ],
           "que": "diminuta: pide aro"
+        },
+        "apoyo": {
+          "az": 30,
+          "el": 12,
+          "dist": 10.9,
+          "giro": 4,
+          "mira": [
+            0,
+            0,
+            0
+          ],
+          "encuadre": [
+            -0.02,
+            0.06
+          ],
+          "que": "entera y más arriba: deja libre la franja de abajo para una lista"
+        },
+        "chica": {
+          "az": 26,
+          "el": 12,
+          "dist": 43,
+          "giro": 0,
+          "mira": [
+            0,
+            0,
+            0
+          ],
+          "encuadre": [
+            0.1,
+            0.02
+          ],
+          "que": "pequeña, sin llegar a pedir aro: cabe en el hueco del instrumento `conteo`"
+        },
+        "iman": {
+          "az": 30,
+          "el": 12,
+          "dist": 15.2,
+          "giro": 4,
+          "mira": [
+            0,
+            0,
+            0
+          ],
+          "encuadre": [
+            -0.05,
+            -0.078
+          ],
+          "que": "más chica y abajo: arriba queda el lugar del instrumento `iman` y del salto (`pegar`), sin tocar el titular"
         }
       },
       "a_sangre": [
@@ -927,6 +975,11 @@
           0,
           -1,
           0
+        ],
+        "pegada": [
+          0,
+          1.45,
+          0
         ]
       },
       "acciones": {
@@ -941,7 +994,7 @@
           }
         },
         "acunar": {
-          "que": "la acuñación: de un disco liso (0) a la moneda con su relieve completo (1); lo grabado se levanta del metal en las dos caras y salen las estrías del canto. Antes de la primera `acunar` del video el objeto ya está como ella empieza: si el video abre con la moneda acuñada, su primera toma lleva `acunar` de 1 a 1",
+          "que": "la acuñación: de un disco liso (0) a la moneda con su relieve completo (1); lo grabado se levanta del metal en las dos caras y salen las estrías del canto",
           "parametros": {
             "de": "0 disco liso … 1 relieve completo",
             "a": "0 … 1"
@@ -952,7 +1005,8 @@
             "tipo": "acunar",
             "de": 0,
             "a": 1
-          }
+          },
+          "por_escena": true
         },
         "adelgazar": {
           "que": "el grueso pasa de 2.02 mm (0) a 1.33 mm (1), en proporción a los 29 mm de diámetro, que no cambian: se ve en `canto`",
@@ -966,11 +1020,27 @@
             "tipo": "adelgazar",
             "de": 0,
             "a": 1
-          }
+          },
+          "por_escena": true
+        },
+        "pegar": {
+          "que": "salta hacia un imán y queda pegada, algo inclinada: su borde de arriba llega al ancla `pegada`, donde se detiene el instrumento `iman` con `modo: atrae`; va en la pose `iman`",
+          "parametros": {
+            "de": "0 en su sitio … 1 pegada al imán",
+            "a": "0 … 1"
+          },
+          "canal": "tira",
+          "reposo": 0,
+          "ejemplo": {
+            "tipo": "pegar",
+            "de": 0,
+            "a": 1
+          },
+          "por_escena": true
         }
       },
       "archivo": "objetos/moneda1q.js",
-      "firma": "b712618be008397f",
+      "firma": "bb47614325214e1e",
       "medidas": {
         "9:16": {
           "paloma": {
@@ -1034,6 +1104,33 @@
               782,
               703,
               901
+            ]
+          },
+          "apoyo": {
+            "cubre": 0.1457,
+            "caja": [
+              245,
+              432,
+              830,
+              1088
+            ]
+          },
+          "chica": {
+            "cubre": 0.0097,
+            "caja": [
+              572,
+              759,
+              725,
+              924
+            ]
+          },
+          "iman": {
+            "cubre": 0.0749,
+            "caja": [
+              272,
+              789,
+              691,
+              1260
             ]
           }
         }
@@ -1144,7 +1241,7 @@
         "lejos": {
           "az": 24,
           "el": 43,
-          "dist": 40,
+          "dist": 42.5,
           "giro": 0,
           "mira": [
             0,
@@ -1243,7 +1340,7 @@
         }
       },
       "archivo": "objetos/acuerdo.js",
-      "firma": "f0cfdb97c6af6d3c",
+      "firma": "afe6ba48dbd3edbd",
       "medidas": {
         "9:16": {
           "pagina": {
@@ -1283,12 +1380,12 @@
             ]
           },
           "lejos": {
-            "cubre": 0.0046,
+            "cubre": 0.004,
             "caja": [
-              448,
-              822,
-              585,
-              938
+              453,
+              826,
+              581,
+              935
             ]
           }
         }
@@ -1906,6 +2003,32 @@
       "sfx": "tic",
       "archivo": "instrumentos/conteo.js",
       "firma": "02246a473e1c1d59"
+    },
+    "iman": {
+      "id": "iman",
+      "clase": "instrumento",
+      "que": "Un imán de herradura de papel que baja sobre el objeto: con `atrae` se detiene donde el objeto llega de un salto y se le pega; con `nada` casi lo toca, tiembla y el objeto no se mueve.",
+      "sirve": [
+        "prueba"
+      ],
+      "datos": {
+        "ancla": "el borde de arriba del objeto (en moneda1q, «arriba»; con la pose «iman»)",
+        "modo": "atrae | nada (atrae). Con `atrae`, la toma lleva la acción del objeto que salta (en moneda1q, `pegar` de 0 a 1), dicha después de que el imán llegó (0.6 s)",
+        "texto": "etiqueta opcional que le cuelga (≤ 18 caracteres, en uno o dos renglones: «2013 EN ADELANTE», «HASTA 2012»)"
+      },
+      "anclas": [
+        "ancla"
+      ],
+      "quieto_s": 1.5,
+      "ejemplo": {
+        "tipo": "iman",
+        "ancla": "arriba",
+        "modo": "atrae",
+        "texto": "2013 EN ADELANTE"
+      },
+      "sfx": "tic",
+      "archivo": "instrumentos/iman.js",
+      "firma": "3eaaac83fbd98205"
     }
   }
 }

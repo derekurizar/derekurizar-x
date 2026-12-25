@@ -135,13 +135,27 @@ def objetos_de(T, cat):
     return out
 
 
-def canales_iniciales(T, oid, ficha, ids):
-    """Cómo está cada canal de un objeto en su primer cuadro: como empieza su primera acción (`de`) o en su reposo."""
+def escena_de(T, ids, cat, i):
+    """Las tomas de la escena a la que pertenece la toma i (entre dos cortes) → range."""
+    def mundo(j):
+        return next((T["tomas"][x]["mundo"] for x in range(j, -1, -1) if T["tomas"][x].get("mundo")), next(iter(cat.get("mundos") or {}), None))
+    clave, a, b = (ids[i], mundo(i)), i, i + 1
+    while a > 0 and (ids[a - 1], mundo(a - 1)) == clave:
+        a -= 1
+    while b < len(ids) and (ids[b], mundo(b)) == clave:
+        b += 1
+    return range(a, b)
+
+
+def canales_iniciales(T, oid, ficha, ids, escena):
+    """Cómo está cada canal de un objeto al abrir `escena` (sus tomas): como empieza su primera acción (`de`) o en su
+    reposo. Una acción `por_escena` solo cuenta dentro de la suya; las demás se arrastran por todo el video."""
     canales = {a["canal"]: a.get("reposo", 0) for a in (ficha.get("acciones") or {}).values() if a.get("canal")}
     vistos = set()
-    for o, k in zip(T.get("tomas") or [], ids):
+    for i, (o, k) in enumerate(zip(T.get("tomas") or [], ids)):
         ac = o.get("accion") if isinstance(o.get("accion"), dict) else {}
-        canal = ((ficha.get("acciones") or {}).get(ac.get("tipo")) or {}).get("canal") if k == oid else None
+        accion = (ficha.get("acciones") or {}).get(ac.get("tipo")) or {}
+        canal = accion.get("canal") if k == oid and (i in escena or not accion.get("por_escena")) else None
         if canal and canal not in vistos:
             vistos.add(canal)
             canales[canal] = ac.get("de", 0)
@@ -153,13 +167,16 @@ def recorrido(T, cat):
     es un corte: la pose no se hereda de la escena anterior."""
     ids = objetos_de(T, cat)
     fichas_o = {k: (cat.get("objetos") or {}).get(k) or {} for k in set(ids)}
-    canales = {k: canales_iniciales(T, k, f, ids) for k, f in fichas_o.items()}
+    canales = {k: canales_iniciales(T, k, f, ids, escena_de(T, ids, cat, ids.index(k))) for k, f in fichas_o.items()}
     giros, pose, mundo, previo, out = {}, None, None, None, []
     for i, (o, oid) in enumerate(zip(T.get("tomas") or [], ids)):
         m = o.get("mundo") or mundo or next(iter(cat.get("mundos") or {}), None)
         corte = bool(i) and (oid != previo or m != mundo)
         if corte:
             pose = None
+            suyos = {a["canal"] for a in (fichas_o[oid].get("acciones") or {}).values() if a.get("canal") and a.get("por_escena")}
+            if suyos:                                         # lo que solo valía en su escena vuelve a empezar en esta
+                canales[oid].update({c: v for c, v in canales_iniciales(T, oid, fichas_o[oid], ids, escena_de(T, ids, cat, i)).items() if c in suyos})
         mundo, previo = m, oid
         c = o.get("camara") if isinstance(o.get("camara"), dict) else {}
         if isinstance(c.get("a"), str):
@@ -550,7 +567,7 @@ def revisar(T, trabajo, cat=None):
     # ── TT9: el bucle ────────────────────────────────────────────────────────────────────────────────────────────────
     if T.get("bucle"):
         fin = estados[-1]
-        inicio = canales_iniciales(T, ids[0], C_obj[ids[0]], ids)
+        inicio = canales_iniciales(T, ids[0], C_obj[ids[0]], ids, escena_de(T, ids, cat, 0))
         if fin["objeto"] != ids[0] or fin["mundo"] != estados[0]["mundo"]:
             F.append("TT9 con `bucle`, el video termina en «%s» sobre «%s» y abre en «%s» sobre «%s»: el último cuadro es el primero, o quita `bucle`"
                      % (fin["objeto"], fin["mundo"], ids[0], estados[0]["mundo"]))

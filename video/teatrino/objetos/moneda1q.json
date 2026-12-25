@@ -1,7 +1,7 @@
 {
   "id": "moneda1q",
   "clase": "objeto",
-  "que": "La moneda de un quetzal de Guatemala, acuñada en latón: en el reverso, la palabra «Paz» se vuelve paloma entre sus dos leyendas y el valor; en el anverso, el escudo. Su relieve se levanta y su grueso cambia.",
+  "que": "La moneda de un quetzal de Guatemala, acuñada en latón: en el reverso, la palabra «Paz» se vuelve paloma entre sus dos leyendas y el valor; en el anverso, el escudo. Su relieve se levanta, su grueso cambia y salta hacia un imán.",
   "unidad": "1 unidad del modelo = el radio (14.5 mm; el diámetro, 29 mm). El grueso va en proporción (2.02 mm; con `adelgazar`, 1.33 mm). Maqueta: el alto del relieve va exagerado para que se lea, el número de estrías y de puntos no consta y las letras son de maqueta",
   "materiales": {
     "laton": "#C4B486",
@@ -9,57 +9,312 @@
     "hondo": "#574826",
     "canto": "#CDB982"
   },
-  "fuentes": ["cursiva"],
+  "fuentes": [
+    "cursiva"
+  ],
   "radio": 1.0,
-  "rotacion": [0, 0, 0],
+  "rotacion": [
+    0,
+    0,
+    0
+  ],
   "rasgos": [
-    { "id": "disco", "que": "un disco de 29 mm de diámetro con el canto estriado" },
-    { "id": "listel", "que": "una fila de puntos junto al borde, en las dos caras" },
-    { "id": "paloma", "que": "en el reverso, la palabra «Paz» manuscrita cuyo trazo sigue y se vuelve una paloma estilizada" },
-    { "id": "leyendas", "que": "en el reverso, «Paz Firme y Duradera» arriba y «29 de Diciembre de 1996» abajo, en cursiva y en curva" },
-    { "id": "valor", "que": "en el reverso, a la derecha, el número 1 y la palabra «QUETZAL»" },
-    { "id": "anverso", "que": "en el anverso, el escudo nacional, «REPÚBLICA DE GUATEMALA» arriba en curva y el año (1999) abajo", "opcional": true }
+    {
+      "id": "disco",
+      "que": "un disco de 29 mm de diámetro con el canto estriado"
+    },
+    {
+      "id": "listel",
+      "que": "una fila de puntos junto al borde, en las dos caras"
+    },
+    {
+      "id": "paloma",
+      "que": "en el reverso, la palabra «Paz» manuscrita cuyo trazo sigue y se vuelve una paloma estilizada"
+    },
+    {
+      "id": "leyendas",
+      "que": "en el reverso, «Paz Firme y Duradera» arriba y «29 de Diciembre de 1996» abajo, en cursiva y en curva"
+    },
+    {
+      "id": "valor",
+      "que": "en el reverso, a la derecha, el número 1 y la palabra «QUETZAL»"
+    },
+    {
+      "id": "anverso",
+      "que": "en el anverso, el escudo nacional, «REPÚBLICA DE GUATEMALA» arriba en curva y el año (1999) abajo",
+      "opcional": true
+    }
   ],
   "poses": {
-    "paloma": { "az": -14, "el": 5, "dist": 3.65, "giro": -36, "mira": [-0.06, 0.205, 0.05], "encuadre": [0, 0], "que": "a sangre: sobre el relieve, donde el trazo de «Paz» sube y se vuelve paloma; arriba queda aire para el titular" },
-    "heroe": { "az": 30, "el": 12, "dist": 9.2, "giro": 4, "mira": [0, 0, 0], "encuadre": [-0.02, 0], "que": "la moneda entera, de tres cuartos, con el reverso al frente: gira unos grados y la luz corre por el relieve" },
-    "frente": { "az": 0, "el": 0, "dist": 8.8, "giro": 0, "mira": [0, 0, 0], "encuadre": [-0.02, 0], "que": "el reverso de frente: se lee todo" },
-    "fecha": { "az": 0, "el": -8, "dist": 7.1, "giro": 0, "mira": [0, 0, 0], "encuadre": [-0.02, 0.05], "que": "el reverso lo más grande que cabe: «29 de Diciembre de 1996» se lee entera" },
-    "canto": { "az": -78, "el": 8, "dist": 7.7, "giro": 24, "mira": [0, 0, 0], "encuadre": [-0.02, 0], "que": "casi de perfil: se ven el grueso y las estrías del canto (aquí va `adelgazar`)" },
-    "anverso": { "az": 180, "el": 4, "dist": 8.8, "giro": 0, "mira": [0, 0, 0], "encuadre": [-0.02, 0], "que": "la otra cara: el escudo y el año" },
-    "lejos": { "az": 26, "el": 12, "dist": 60, "giro": 0, "mira": [0, 0, 0], "encuadre": [0.1, 0.02], "que": "diminuta: pide aro" }
+    "paloma": {
+      "az": -14,
+      "el": 5,
+      "dist": 3.65,
+      "giro": -36,
+      "mira": [
+        -0.06,
+        0.205,
+        0.05
+      ],
+      "encuadre": [
+        0,
+        0
+      ],
+      "que": "a sangre: sobre el relieve, donde el trazo de «Paz» sube y se vuelve paloma; arriba queda aire para el titular"
+    },
+    "heroe": {
+      "az": 30,
+      "el": 12,
+      "dist": 9.2,
+      "giro": 4,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        -0.02,
+        0
+      ],
+      "que": "la moneda entera, de tres cuartos, con el reverso al frente: gira unos grados y la luz corre por el relieve"
+    },
+    "frente": {
+      "az": 0,
+      "el": 0,
+      "dist": 8.8,
+      "giro": 0,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        -0.02,
+        0
+      ],
+      "que": "el reverso de frente: se lee todo"
+    },
+    "fecha": {
+      "az": 0,
+      "el": -8,
+      "dist": 7.1,
+      "giro": 0,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        -0.02,
+        0.05
+      ],
+      "que": "el reverso lo más grande que cabe: «29 de Diciembre de 1996» se lee entera"
+    },
+    "canto": {
+      "az": -78,
+      "el": 8,
+      "dist": 7.7,
+      "giro": 24,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        -0.02,
+        0
+      ],
+      "que": "casi de perfil: se ven el grueso y las estrías del canto (aquí va `adelgazar`)"
+    },
+    "anverso": {
+      "az": 180,
+      "el": 4,
+      "dist": 8.8,
+      "giro": 0,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        -0.02,
+        0
+      ],
+      "que": "la otra cara: el escudo y el año"
+    },
+    "lejos": {
+      "az": 26,
+      "el": 12,
+      "dist": 60,
+      "giro": 0,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        0.1,
+        0.02
+      ],
+      "que": "diminuta: pide aro"
+    },
+    "apoyo": {
+      "az": 30,
+      "el": 12,
+      "dist": 10.9,
+      "giro": 4,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        -0.02,
+        0.06
+      ],
+      "que": "entera y más arriba: deja libre la franja de abajo para una lista"
+    },
+    "chica": {
+      "az": 26,
+      "el": 12,
+      "dist": 43,
+      "giro": 0,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        0.1,
+        0.02
+      ],
+      "que": "pequeña, sin llegar a pedir aro: cabe en el hueco del instrumento `conteo`"
+    },
+    "iman": {
+      "az": 30,
+      "el": 12,
+      "dist": 15.2,
+      "giro": 4,
+      "mira": [
+        0,
+        0,
+        0
+      ],
+      "encuadre": [
+        -0.05,
+        -0.078
+      ],
+      "que": "más chica y abajo: arriba queda el lugar del instrumento `iman` y del salto (`pegar`), sin tocar el titular"
+    }
   },
-  "a_sangre": ["paloma"],
-  "diminuto": ["lejos"],
+  "a_sangre": [
+    "paloma"
+  ],
+  "diminuto": [
+    "lejos"
+  ],
   "anclas": {
-    "centro": [0, 0, 0],
-    "paz": [-0.5, 0.1, 0.07],
-    "paloma": [0.02, 0.3, 0.07],
-    "fecha": [0, -0.81, 0.07],
-    "valor": [0.62, -0.14, 0.07],
-    "canto": [-1, 0, 0],
-    "arriba": [0, 1, 0],
-    "abajo": [0, -1, 0]
+    "centro": [
+      0,
+      0,
+      0
+    ],
+    "paz": [
+      -0.5,
+      0.1,
+      0.07
+    ],
+    "paloma": [
+      0.02,
+      0.3,
+      0.07
+    ],
+    "fecha": [
+      0,
+      -0.81,
+      0.07
+    ],
+    "valor": [
+      0.62,
+      -0.14,
+      0.07
+    ],
+    "canto": [
+      -1,
+      0,
+      0
+    ],
+    "arriba": [
+      0,
+      1,
+      0
+    ],
+    "abajo": [
+      0,
+      -1,
+      0
+    ],
+    "pegada": [
+      0,
+      1.45,
+      0
+    ]
   },
   "acciones": {
     "girar": {
       "que": "gira sobre su eje vertical mientras dura la frase (180 pasa a la otra cara)",
-      "parametros": { "grados": "cuánto gira; el signo es el sentido" },
-      "ejemplo": { "tipo": "girar", "grados": 180 }
+      "parametros": {
+        "grados": "cuánto gira; el signo es el sentido"
+      },
+      "ejemplo": {
+        "tipo": "girar",
+        "grados": 180
+      }
     },
     "acunar": {
-      "que": "la acuñación: de un disco liso (0) a la moneda con su relieve completo (1); lo grabado se levanta del metal en las dos caras y salen las estrías del canto. Antes de la primera `acunar` del video el objeto ya está como ella empieza: si el video abre con la moneda acuñada, su primera toma lleva `acunar` de 1 a 1",
-      "parametros": { "de": "0 disco liso … 1 relieve completo", "a": "0 … 1" },
+      "que": "la acuñación: de un disco liso (0) a la moneda con su relieve completo (1); lo grabado se levanta del metal en las dos caras y salen las estrías del canto",
+      "parametros": {
+        "de": "0 disco liso … 1 relieve completo",
+        "a": "0 … 1"
+      },
       "canal": "relieve",
       "reposo": 1,
-      "ejemplo": { "tipo": "acunar", "de": 0, "a": 1 }
+      "ejemplo": {
+        "tipo": "acunar",
+        "de": 0,
+        "a": 1
+      },
+      "por_escena": true
     },
     "adelgazar": {
       "que": "el grueso pasa de 2.02 mm (0) a 1.33 mm (1), en proporción a los 29 mm de diámetro, que no cambian: se ve en `canto`",
-      "parametros": { "de": "0 = 2.02 mm … 1 = 1.33 mm", "a": "0 … 1" },
+      "parametros": {
+        "de": "0 = 2.02 mm … 1 = 1.33 mm",
+        "a": "0 … 1"
+      },
       "canal": "grueso",
       "reposo": 0,
-      "ejemplo": { "tipo": "adelgazar", "de": 0, "a": 1 }
+      "ejemplo": {
+        "tipo": "adelgazar",
+        "de": 0,
+        "a": 1
+      },
+      "por_escena": true
+    },
+    "pegar": {
+      "que": "salta hacia un imán y queda pegada, algo inclinada: su borde de arriba llega al ancla `pegada`, donde se detiene el instrumento `iman` con `modo: atrae`; va en la pose `iman`",
+      "parametros": {
+        "de": "0 en su sitio … 1 pegada al imán",
+        "a": "0 … 1"
+      },
+      "canal": "tira",
+      "reposo": 0,
+      "ejemplo": {
+        "tipo": "pegar",
+        "de": 0,
+        "a": 1
+      },
+      "por_escena": true
     }
   }
 }

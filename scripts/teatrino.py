@@ -280,6 +280,9 @@ def resolver(trabajo, formato):
             if not any(x["id"] == r and x.get("opcional") for x in ficha.get("rasgos") or []):
                 raise Falla("teatro.json: «%s» no es un rasgo opcional de «%s» (`sin`)" % (r, k))
         objetos[k] = {"poses": ficha["poses"], "anclas": ficha["anclas"], "radio": ficha["radio"], "rotacion": ficha.get("rotacion"), "opciones": {"sin": sin}}
+        suyas = [t for t, a in (ficha.get("acciones") or {}).items() if a.get("por_escena")]
+        if suyas:                                             # acciones que solo valen en su escena
+            objetos[k]["por_escena"] = suyas
     motor = {"version": 1, "formato": formato, "paleta": paleta, "bucle": bool(T.get("bucle")), "mundos": mundos, "real": bool(real.get("real")),
              "objetos": objetos, **({"oculta": T["_oculta"]} if T.get("_oculta") else {}), **({"fuentes": fuentes_de(cat, objetos)} if fuentes_de(cat, objetos) else {}),
              "tomas": [dict(camara_de(o), n=o["n"], accion=accion_de(o), objeto=o["objeto"], corte=o["corte"], mundo=o["mundo"]) for o in R],
