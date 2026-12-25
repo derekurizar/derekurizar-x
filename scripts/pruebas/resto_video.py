@@ -184,6 +184,16 @@ f, av, _ = VD.comparar_escucha(SEG, "Cobran 200 que sales al mes en Xela", scrib
 ok(len(f) == 1, "V11/m161: si Scribe NO trae la palabra esperada se queda FALLA: %s %s" % (f, av))
 f, av, _ = VD.comparar_escucha(SEG, "Cobran 200 que sales que sales al mes en Xela", scribe=SCRIBE)
 ok(len(f) == 1, "V11: un titubeo junto a la cifra sigue siendo FALLA aunque Scribe diga lo esperado: %s %s" % (f, av))
+# --- un nombre con su número que whisper escribe en una sola palabra (m1089) ---
+SEGQ = [{"v": "Se llamó Quetzal-", "num": False}, {"v": "uno", "num": True}, {"v": ". ¿Cómo llegó al espacio?", "num": False}]
+f, av, pct = VD.comparar_escucha(SEGQ, "Se llamó Quetzaluno. ¿Cómo llegó al espacio?")
+ok(f == [] and av == [] and pct == 0, "V11/m1089: «Quetzal-uno» oído «Quetzaluno» es lo mismo dicho junto, no una FALLA: %s %s" % (f, av))
+f, av, _ = VD.comparar_escucha(SEGQ, "Se llamó Quetzaldos. ¿Cómo llegó al espacio?")
+ok(len(f) == 1, "V11/m1089: otro número pegado al nombre («Quetzaldos») sigue siendo FALLA: %s %s" % (f, av))
+f, av, _ = VD.comparar_escucha(SEGQ, "Se llamó Quetzal. ¿Cómo llegó al espacio?")
+ok(len(f) == 1, "V11/m1089: si el número no se oyó, sigue siendo FALLA: %s %s" % (f, av))
+ok(VD.numero_pegado_a_su_nombre(["apolo", "once"], ["apoloonce"]) and not VD.numero_pegado_a_su_nombre(["apolo", "once"], ["apolo", "once"])
+   and not VD.numero_pegado_a_su_nombre(["once"], ["once"]), "V11/m1089: solo vale cuando varias palabras esperadas se oyeron en una")
 SEG2 = [{"v": "El ", "num": False}, {"v": "cuarenta y seis punto uno por ciento", "num": True}, {"v": " vive así.", "num": False}]
 f, av, _ = VD.comparar_escucha(SEG2, "El 46,7 por ciento vive así", scribe="El cuarenta y seis punto uno por ciento vive así.")
 ok(len(f) == 1, "V11/m161: un decimal mal dicho (46.1 → 46.7) es FALLA aunque Scribe, que alinea el prompt, diga lo esperado: %s %s" % (f, av))

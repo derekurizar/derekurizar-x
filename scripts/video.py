@@ -7406,6 +7406,16 @@ def solo_palabra_junto_a_cifra(esperadas, oidas):
     return difflib.SequenceMatcher(None, clave_fonetica("".join(esperadas)), clave_fonetica("".join(oidas))).ratio() >= ESCUCHA_PARECIDO
 
 
+def numero_pegado_a_su_nombre(esperadas, oidas):
+    """m1089: un nombre con su número («Quetzal-uno») que whisper escribe en UNA palabra («Quetzaluno»): lo oído es lo
+    esperado sin espacios. El numeral esperado ya viene sin género (uno/una → un, como en tokens_escucha) y lo oído, al ir
+    pegado, lo conserva: se le quita igual antes de comparar. Otro número («Quetzaldos») no casa y sigue siendo falta."""
+    if len(oidas) != 1 or len(esperadas) < 2:
+        return False
+    junto, w = "".join(esperadas), oidas[0]
+    return w == junto or any(w.endswith(con) and w[:-len(con)] + sin == junto for con, sin in _GENERO.items())
+
+
 def contiene_seguido(toks, tramo):
     """¿`tramo` aparece seguido dentro de `toks`?"""
     n = len(tramo)
@@ -7512,6 +7522,8 @@ def comparar_escucha(segmentos, oido, omitir=None, scribe=None):
             continue   # m436: «ese» y «s» (whisper escribió «S24» por «Ese veinticuatro»): la letra suena como su nombre
         if resto and j2 > j1 and hora_equivalente([esperado[i] for i in resto], oidos[j1:j2]):
             continue   # m038: «las diez y cinco» (la forma antigua de las 10:05) que whisper oye como «las 15»
+        if num and len(resto) == i2 - i1 and numero_pegado_a_su_nombre([esperado[i] for i in resto], oidos[j1:j2]):
+            continue   # m1089: «Quetzal-uno» que whisper escribe «Quetzaluno»: el nombre y su número, juntos; la cifra se dijo bien
         distintos += max(len(resto), j2 - j1) if resto else 0
         msg = "esperaba «%s», oyó «%s»" % (" ".join(esperado[i] for i in resto) or "—", " ".join(oidos[j1:j2]) or "—")
         # V11 (2026-11-07): la voz repitió lo que acaba de decir o va a decir («si se… o si se indica»): un tramo que
