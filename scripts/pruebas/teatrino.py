@@ -219,6 +219,17 @@ ok(any(x.startswith("TT2 toma 10") and "sello" in x and "terminar de entrar" in 
 aro = next(q for q in motor["instrumentos"] if q["tipo"] == "aro")
 ok(aro["hasta"] - aro["t"] >= CAT["instrumentos"]["aro"]["quieto_s"] - 1e-6 and tm[8]["mov"] < tm[8]["t1"] - tm[8]["t0"] - 0.2,
    "autoarreglo: la cámara llega antes y el aro que entra con ella tiene su tiempo en pantalla")
+justo = copy.deepcopy(T0)                                    # el sello de la toma 10 pasa a ser el carrusel, que pide 2.9 s
+justo["tomas"][9]["instrumentos"] = [{"tipo": "filtros", "ancla": "centro", "n": 4}]
+justo["tomas"][9]["dice"] = "Desde entonces dio vueltas a la Tierra."
+_, m4, _, _ = TT.resolver(trabajo_de("prisa", justo), "9:16")
+fil = next(q for q in m4["instrumentos"] if q["tipo"] == "filtros")
+cabe = fil["hasta"] - fil["t"]
+ok(("prisa" in fil) == (cabe - 0.1 < 2.9) and fil.get("prisa", 1) <= TT.PRISA_MAX and all("prisa" not in q for q in motor["instrumentos"] + motor["papeles"]),
+   "autoarreglo: solo se apura la pieza que no alcanza a terminar de entrar (%.2f s, prisa %s)" % (cabe, fil.get("prisa")))
+una = lambda s, **k: dict(motor, papeles=[], instrumentos=[dict({"tipo": "filtros", "n": 3, "t": 10.0, "hasta": 10.0 + s, "datos": {}}, **k)])
+ok(TG.revisar_resuelto(g, una(2.48, prisa=1.2185), CAT, *SG) == [] and TG.revisar_resuelto(g, una(2.48), CAT, *SG) and TG.revisar_resuelto(g, una(1.6, prisa=TT.PRISA_MAX), CAT, *SG),
+   "TT2 cuenta la prisa: 2.5 s apurados bastan para 2.9; sin prisa o con 1.6 s, falla")
 con_mov = copy.deepcopy(T0)
 con_mov["tomas"][8]["camara"]["mov"] = 9
 _, m3, _, _ = TT.resolver(trabajo_de("mov-dicho", con_mov), "9:16")

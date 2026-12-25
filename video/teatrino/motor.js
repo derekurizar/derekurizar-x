@@ -226,9 +226,10 @@ function renderAt(tiempo) {
   const conTitular = TITULARES.some((x) => t >= x.t && t < x.hasta);
   velo.style.opacity = (conTitular ? clamp01((PIE_TITULAR - (c[1] - radio)) / (0.1 * H)) : 0).toFixed(3);
 
-  for (const { p: q, v } of PAPELES) v.upd(t - q.t, anclaDe(q.ancla), zoom, t >= q.t && t < q.hasta);
+  // `prisa` (del resolvedor): una pieza que no alcanzaba a terminar de entrar corre un poco más rápido
+  for (const { p: q, v } of PAPELES) v.upd((t - q.t) * (q.prisa || 1), anclaDe(q.ancla), zoom, t >= q.t && t < q.hasta);
   const m = { ancla: anclaDe, centro: c, radio, zoom };
-  for (const { p: q, v } of INSTRUMENTOS) v.upd(t - q.t, m, t >= q.t && t < q.hasta);
+  for (const { p: q, v } of INSTRUMENTOS) v.upd((t - q.t) * (q.prisa || 1), m, t >= q.t && t < q.hasta);
 
   if (window.__capa) window.__capa(t, () => null, undefined);
 }

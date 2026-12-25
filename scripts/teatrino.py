@@ -38,6 +38,8 @@ MOTOR = os.path.join(RAIZ, "video", "teatrino")
 CATALOGO = os.path.join(RAIZ, "design", "teatrino", "catalogo.json")
 FORMATOS = ("9:16", "4:5")
 CAR_S, PAUSA_S, COLA_S = 15.5, 0.42, 3.0     # la voz falsa del fixture, y la cola del cierre («Sígueme en»)
+PRISA_MAX = 1.35                             # cuánto puede apurarse una pieza que no alcanza a terminar su entrada
+LEE_S = 0.8                                  # lo que una pieza que entra con la cámara se queda quieta, para leerla
 MOV_MIN_S, LLEGA_ANTES_S = 0.8, 0.45         # lo menos que dura un viaje de cámara acortado · cuánto antes de que llegue entra su instrumento
 SEGUIR_MIN_S = 2.2                           # lo menos que dura cuando tiene que entrar entre dos titulares
 SEGUIR_DESDE_S, SEGUIR_S = 45.0, 3.0         # «Sígueme» a mitad: como en todo video, solo desde 45 s (V25)
@@ -161,7 +163,7 @@ def resolver(trabajo, formato):
             pide = [float(cat["instrumentos"][q["tipo"]].get("quieto_s") or 0) for q in o.get("instrumentos") or []
                     if q.get("tipo") in cat["instrumentos"] and not cat["instrumentos"][q["tipo"]].get("lista") and not q.get("dice") and q.get("cuando", "llega") == "llega"]
             if pide:
-                o["_mov"] = round(max(MOV_MIN_S, o["fin"] - camara_de(o)["t0"] + LLEGA_ANTES_S - max(pide) - 0.1), 4)
+                o["_mov"] = round(max(MOV_MIN_S, o["fin"] - camara_de(o)["t0"] + LLEGA_ANTES_S - max(pide) - LEE_S), 4)
 
     def hasta_de(o, dura):
         """Cuándo se va lo que entró en la toma `o`: «toma» (con la siguiente), «mundo» (lo que dure su escena), «siempre»,
@@ -226,6 +228,13 @@ def resolver(trabajo, formato):
             titulares.append(dict({k: v for k, v in o["titular"].items() if k != "dice"}, t=cuando(o, o["titular"], o["t0"])))
         if o.get("cifra"):
             cifras.append(dict({k: v for k, v in o["cifra"].items() if k not in ("dice", "respaldo")}, t=cuando(o, o["cifra"], o["t0"]), hasta=round(min(dur, o["fin"] + 0.3), 4)))
+    # autoarreglo: a la pieza que le falta un poco para terminar de entrar antes de irse, el motor la apura (hasta PRISA_MAX);
+    # lo que ni así cabe lo dice TT2 (revisar_resuelto). Una lista no: sus casillas entran con sus palabras
+    for clase, piezas in (("papeles", papeles), ("instrumentos", instrumentos)):
+        for q in piezas:
+            pide, tiene = float(cat[clase][q["tipo"]].get("quieto_s") or 0), q["hasta"] - q["t"] - 0.1
+            if pide and not cat[clase][q["tipo"]].get("lista") and 0 < tiene < pide:
+                q["prisa"] = round(min(PRISA_MAX, pide / tiene), 4)
     cierre = next((o for o in R if o.get("cierre")), None)
     cortes = sorted({o["t0"] for o in R if o.get("titular") or o.get("cifra") or o.get("cierre")} | {dur})
     for x in titulares:                                       # un titular dura hasta el siguiente titular, cifra o cierre

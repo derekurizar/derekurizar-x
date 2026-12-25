@@ -217,7 +217,7 @@ def revisar_resuelto(g, motor, cat, seguir_desde, seguir_min):
             if not pide or ficha.get("lista"):
                 continue
             tiene = q["hasta"] - q["t"]
-            if tiene < pide - HOLGURA_ENTRADA_S:
+            if tiene * float(q.get("prisa") or 1) < pide - HOLGURA_ENTRADA_S:   # ni apurada por el resolvedor
                 F.append("TT2 toma %s: %s «%s» tarda %.1f s en terminar de entrar y solo tiene %.1f s antes de irse: que entre antes (sin `dice` entra con la frase; con "
                          "`dice`, en una palabra anterior), que dure más (`dura`: 2 tomas, «mundo») o alarga la frase. Si entra cuando llega la cámara, la frase es "
                          "demasiado corta para el viaje y la pieza: ponle `cuando: \"frase\"` o quita el viaje" % (q.get("n", "?"), uno, q["tipo"], pide, max(0.0, tiene)))
