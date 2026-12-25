@@ -148,7 +148,10 @@ def cmd_digesto(a):
               "- a sangre (abre el cuadro 0): %s · diminuto (pide aro): %s" % (", ".join(f["a_sangre"]) or "—", ", ".join(f["diminuto"]) or "—"),
               "- anclas: %s" % ", ".join(f["anclas"]),
               "- acciones: " + "; ".join("`%s` %s → %s" % (k, x["que"], json.dumps(x["ejemplo"], ensure_ascii=False)) for k, x in (f.get("acciones") or {}).items())]
-    L += ["### Acciones del motor (valen para CUALQUIER objeto, además de las de su ficha)",
+    L += ["### Cuándo empieza una acción (todas, las del motor y las de la ficha)",
+          "- Con `\"dice\": \"<palabra de la frase>\"` empieza cuando la voz dice esa palabra, y no al abrir la frase; con `\"dur\": <segundos>` dura eso y no lo que quede de la frase. "
+          "Lo que la voz nombra al final («…y se abrieron») lleva su `dice`.",
+          "### Acciones del motor (valen para CUALQUIER objeto, además de las de su ficha)",
           "- `girar` {\"tipo\": \"girar\", \"grados\": 90}: gira sobre su eje mientras dura la frase.",
           "- `salir` {\"tipo\": \"salir\", \"de\": \"izq|der|arriba|abajo\", \"dice\": \"<palabra de la frase>\"}: el objeto NO se ve desde que abre su escena y sale de ese lado, "
           "con un rebote, cuando la voz dice la palabra (sale de la caja, del sobre o del cohete que el mundo dibuja ahí). Las tomas anteriores de esa escena no le cuelgan papeles ni instrumentos.",

@@ -100,6 +100,7 @@ negativo("TT2", "la cámara espera más de lo que dura su frase", tomas(lambda t
 negativo("TT2", "una frase demasiado corta para mover la cámara", tomas(lambda t: t[6].update(dice="Por abajo.")))
 negativo("TT2", "una acción que el objeto no tiene", tomas(lambda t: t[7].update(accion={"tipo": "explotar"})))
 negativo("TT2", "un objeto que sale de un lado que no existe", tomas(lambda t: t[4].update(accion={"tipo": "salir", "de": "atras"})), espera="salir lleva")
+negativo("TT2", "una acción atada a una palabra que su frase no dice", tomas(lambda t: t[7]["accion"].update(dice="satélite")), espera="no está en su frase")
 negativo("TT2", "un objeto que se va hacia un lado que no existe", tomas(lambda t: t[7].update(accion={"tipo": "irse", "a": "lejos"})), espera="irse lleva")
 negativo("TT2", "algo colgado de un objeto que ya se fue", tomas(lambda t: t[4].update(accion={"tipo": "irse", "a": "abajo"})), espera="ya se fue")
 negativo("TT2", "un objeto que sale en el cuadro 0", tomas(lambda t: t[0].update(accion={"tipo": "salir", "de": "izq"})), espera="no abre el video")

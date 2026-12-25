@@ -287,6 +287,10 @@ def revisar(T, trabajo, cat=None):
                                                                                            "".join(", " + k for k in acciones if k not in DEL_MOTOR)))
             elif ac["tipo"] == "girar" and not isinstance(ac.get("grados"), (int, float)):
                 F.append("TT2 toma %d: `accion` girar lleva `grados` (el signo es el sentido)" % n)
+            elif ac.get("dice") and dentro(ac["dice"], dice) < 0:
+                F.append("TT2 toma %d: la acción empieza con «%s», que no está en su frase («%s»)" % (n, ac["dice"], dice))
+            elif ac.get("dur") is not None and not (isinstance(ac["dur"], (int, float)) and ac["dur"] > 0):
+                F.append("TT2 toma %d: `accion.dur` son segundos (> 0)" % n)
             elif ac["tipo"] == "irse":
                 a = ac.get("a", "abajo")
                 if not (a in LADOS or (isinstance(a, list) and len(a) == 2 and all(isinstance(v, (int, float)) for v in a))):

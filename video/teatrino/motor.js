@@ -108,17 +108,19 @@ function preparaTomas() {
     // `salir` e `irse` son del motor y valen para cualquier objeto. Con `salir` no se ve desde que abre su escena y sale de
     // un lado (de la caja, del sobre, del cohete que el mundo dibuja ahí) cuando la voz lo dice, con un rebote; con `irse`
     // se achica hacia un lado hasta que ya no está, y no vuelve en lo que queda de su escena
+    // una acción empieza con su frase o, si trae su palabra (`t`), cuando la voz la dice; dura lo que quede de la frase o su `dur`
     const ac = o.accion || {}, lado = (x, d) => LADOS[x] || (Array.isArray(x) ? x : d), t0 = ac.t != null ? ac.t : o.t0;
+    const mov0 = Math.max(0.3, Math.min(ac.dur || 1e9, ac.t != null ? Math.max(0.45, o.t1 - ac.t) : o.mov));
     const salir = ac.tipo === "salir" ? { t0, de: lado(ac.de, LADOS.izq), escala: ac.escala || 0.3, dur: ac.dur || 0.8 } : null;
     const irse = ac.tipo === "irse" ? { t0, a: lado(ac.a, LADOS.abajo), dur: ac.dur || 0.9 } : null;
     if (o.accion && o.accion.tipo !== "girar" && !salir && !irse) {  // una acción propia del objeto (desplegar, abrir…)
       if (!(obj.acciones && obj.acciones[o.accion.tipo])) throw new Error("teatrino: el objeto «" + obj.id + "» no tiene la acción «" + o.accion.tipo + "»");
       const clave = obj.id + ":" + o.accion.tipo;
-      accion = { tipo: o.accion.tipo, datos: o.accion, primera: !vistas.has(clave) };
+      accion = { tipo: o.accion.tipo, datos: o.accion, primera: !vistas.has(clave), t0, mov: mov0 };
       vistas.add(clave);
     }
     return { t0: o.t0, mov: Math.max(0.001, o.mov), a, b, obj, accion, esc, salir, irse, quieta: !o.a || JSON.stringify(a) === JSON.stringify(b),
-             giro: (o.accion && o.accion.tipo === "girar" && o.accion.grados) || 0 };
+             giro: (o.accion && o.accion.tipo === "girar" && o.accion.grados) || 0, giroT0: t0, giroMov: mov0 };
   });
 }
 function tomaEn(t) {
@@ -133,11 +135,11 @@ function aplicaAcciones(t) {
   for (const id in OBJS) if (OBJS[id].reposo) OBJS[id].reposo();
   for (const o of TOMAS) {
     if (!o.accion) continue;
-    if (t >= o.t0) o.obj.acciones[o.accion.tipo](entraSale(clamp01((t - o.t0) / o.mov)), o.accion.datos);
+    if (t >= o.accion.t0) o.obj.acciones[o.accion.tipo](entraSale(clamp01((t - o.accion.t0) / o.accion.mov)), o.accion.datos);
     else if (o.accion.primera) o.obj.acciones[o.accion.tipo](0, o.accion.datos);
   }
 }
-const giroEn = (obj, t) => TOMAS.reduce((s, o) => s + (o.obj === obj && o.giro ? o.giro * entraSale(clamp01((t - o.t0) / o.mov)) : 0), 0);
+const giroEn = (obj, t) => TOMAS.reduce((s, o) => s + (o.obj === obj && o.giro ? o.giro * entraSale(clamp01((t - o.giroT0) / o.giroMov)) : 0), 0);
 function ponCamara(p) {
   const az = p.az * DEG, el = p.el * DEG, medio = Math.tan(FOV * DEG / 2);
   dir.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));

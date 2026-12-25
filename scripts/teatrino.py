@@ -36,6 +36,7 @@ MOTOR = os.path.join(RAIZ, "video", "teatrino")
 CATALOGO = os.path.join(RAIZ, "design", "teatrino", "catalogo.json")
 FORMATOS = ("9:16", "4:5")
 CAR_S, PAUSA_S, COLA_S = 15.5, 0.42, 3.0     # la voz falsa del fixture, y la cola del cierre («Sígueme en»)
+SEGUIR_MIN_S = 2.2                           # lo menos que dura cuando tiene que entrar entre dos titulares
 SEGUIR_DESDE_S, SEGUIR_S = 45.0, 3.0         # «Sígueme» a mitad: como en todo video, solo desde 45 s (V25)
 TONOS = (("t1", 0.18), ("t2", 0.32), ("t3", 0.5))   # telones: cuánto del color del tema sobre el fondo de la noche
 
@@ -173,9 +174,10 @@ def resolver(trabajo, formato):
         return palabras[r[0]]["start"]
 
     def accion_de(o):
-        """La acción de una toma para el motor; `salir` e `irse` (del motor, para cualquier objeto) empiezan cuando la voz dice su `dice`."""
+        """La acción de una toma para el motor. Con `dice` empieza cuando la voz dice esa palabra (y no al empezar la
+        frase); `salir` e `irse`, que son del motor, llevan siempre su segundo."""
         ac = o.get("accion")
-        if isinstance(ac, dict) and ac.get("tipo") in ("salir", "irse"):
+        if isinstance(ac, dict) and (ac.get("dice") or ac.get("tipo") in ("salir", "irse")):
             return dict({k: v for k, v in ac.items() if k != "dice"}, t=round(cuando(o, ac, camara_de(o)["t0"]), 4))
         return ac
 
@@ -225,6 +227,20 @@ def resolver(trabajo, formato):
         libres = [t for t in libres if t + SEGUIR_S <= fin_t and not any(len(x["texto"]) > 14 and min(x["hasta"], t + SEGUIR_S) - max(x["t"], t) > 0 for x in titulares)]
         if libres:
             capa["seguir"] = {"t": round(min(libres, key=lambda t: abs(t - dur * 0.5)), 4), "dur": SEGUIR_S}
+        else:
+            # un video que explica lleva un titular casi en cada frase y no deja hueco: el «Sígueme» entra más corto y el
+            # titular que ya tuvo su tiempo de lectura (0.5 s + 0.3 s por palabra, y 1 s de margen) le cede el sitio
+            largos = [x for x in titulares if len(x["texto"]) > 14]
+            def cabe(t):
+                return t + SEGUIR_MIN_S <= fin_t and not any(t - 0.15 <= x["t"] < t + SEGUIR_MIN_S or (x["t"] < t < x["hasta"] and t - x["t"] < 1.5 + 0.3 * len(x["texto"].split()))
+                                                             for x in largos)
+            cand = [t for t in (dur * (0.4 + 0.005 * k) for k in range(51)) if cabe(t)]
+            if cand:
+                t = min(cand, key=lambda t: abs(t - dur * 0.5))
+                for x in largos:
+                    if x["t"] < t < x["hasta"]:
+                        x["hasta"] = round(t - 0.15, 4)
+                capa["seguir"] = {"t": round(t, 4), "dur": SEGUIR_MIN_S}
     if cierre:
         import video as VD   # las redes del cierre «Sígueme en», las mismas de todos los videos
         capa["cierre"] = {"t": cierre["t0"], "frase": cierre["dice"], "redes": [{"nombre": r["nombre"], "handle": r["handle"]} for r in VD.REDES]}
