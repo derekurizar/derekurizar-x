@@ -198,6 +198,32 @@ def ficha_objeto(FO, oid):
     return FO if FO.get("id") == oid else None
 
 
+HOLGURA_ENTRADA_S = 0.15             # TT2: cuánto le puede faltar a una pieza para terminar su entrada
+
+
+def revisar_resuelto(g, motor, cat, seguir_desde, seguir_min):
+    """Lo que solo se sabe con los tiempos resueltos (la voz grabada o, antes de grabarla, su estimado) → fallas.
+    · TT8: desde `seguir_desde` s el video lleva «Sígueme» de mitad; si el resolvedor no le halló sitio, falla.
+    · TT2: un papel o un instrumento que no es una lista tiene, entre que entra y se va, lo que tarda en terminar su
+      entrada (`quieto_s` de su ficha): si no, se corta a medias o apenas se ve."""
+    F, dur = [], float(g.get("duracion_s") or 0)
+    if dur >= seguir_desde and not (g.get("capa") or {}).get("seguir"):
+        F.append("TT8 el video dura %.0f s y el «Sígueme» de mitad no cabe: entre el 40 %% y el 65 %% no hay %.1f s en que no ENTRE un titular de más de 14 caracteres ni "
+                 "esté uno a medio leer; quita el titular de una de esas tomas, acórtalo, o pásalo a la cifra" % (dur, seguir_min))
+    for clase, uno in (("papeles", "el papel"), ("instrumentos", "el instrumento")):
+        for q in motor.get(clase) or []:
+            ficha = (cat.get(clase) or {}).get(q.get("tipo")) or {}
+            pide = ficha.get("quieto_s")
+            if not pide or ficha.get("lista"):
+                continue
+            tiene = q["hasta"] - q["t"]
+            if tiene < pide - HOLGURA_ENTRADA_S:
+                F.append("TT2 toma %s: %s «%s» tarda %.1f s en terminar de entrar y solo tiene %.1f s antes de irse: que entre antes (sin `dice` entra con la frase; con "
+                         "`dice`, en una palabra anterior), que dure más (`dura`: 2 tomas, «mundo») o alarga la frase. Si entra cuando llega la cámara, la frase es "
+                         "demasiado corta para el viaje y la pieza: ponle `cuando: \"frase\"` o quita el viaje" % (q.get("n", "?"), uno, q["tipo"], pide, max(0.0, tiene)))
+    return F
+
+
 def revisar(T, trabajo, cat=None):
     """Los gates TT0–TT11 sobre teatro.json → (fallas, avisos). Cada mensaje empieza con su regla y dice el arreglo."""
     F, A = [], []

@@ -36,6 +36,7 @@ MOTOR = os.path.join(RAIZ, "video", "teatrino")
 CATALOGO = os.path.join(RAIZ, "design", "teatrino", "catalogo.json")
 FORMATOS = ("9:16", "4:5")
 CAR_S, PAUSA_S, COLA_S = 15.5, 0.42, 3.0     # la voz falsa del fixture, y la cola del cierre («Sígueme en»)
+MOV_MIN_S, LLEGA_ANTES_S = 0.8, 0.45         # lo menos que dura un viaje de cámara acortado · cuánto antes de que llegue entra su instrumento
 SEGUIR_MIN_S = 2.2                           # lo menos que dura cuando tiene que entrar entre dos titulares
 SEGUIR_DESDE_S, SEGUIR_S = 45.0, 3.0         # «Sígueme» a mitad: como en todo video, solo desde 45 s (V25)
 TONOS = (("t1", 0.18), ("t2", 0.32), ("t3", 0.5))   # telones: cuánto del color del tema sobre el fondo de la noche
@@ -149,6 +150,16 @@ def resolver(trabajo, formato):
             raise Falla("toma %d: el objeto %r no está en el catálogo" % (o["n"], actual))
         o["objeto"] = actual
         o["corte"] = bool(i) and (actual != R[i - 1]["objeto"] or o["mundo"] != R[i - 1]["mundo"])
+    # autoarreglo: lo que entra «cuando llega la cámara» necesita su tiempo en pantalla antes de que la toma acabe. Sin un
+    # `mov` del director la cámara usaba toda la frase y el instrumento quedaba medio segundo: ahora llega antes y se lo
+    # deja (lo que ni así cabe lo dice TT2, en revisar_resuelto)
+    for o in R:
+        c = o.get("camara") or {}
+        if c.get("a") and not c.get("mov"):
+            pide = [float(cat["instrumentos"][q["tipo"]].get("quieto_s") or 0) for q in o.get("instrumentos") or []
+                    if q.get("tipo") in cat["instrumentos"] and not cat["instrumentos"][q["tipo"]].get("lista") and not q.get("dice") and q.get("cuando", "llega") == "llega"]
+            if pide:
+                o["_mov"] = round(max(MOV_MIN_S, o["fin"] - camara_de(o)["t0"] + LLEGA_ANTES_S - max(pide) - 0.1), 4)
 
     def hasta_de(o, dura):
         """Cuándo se va lo que entró en la toma `o`: «toma» (con la siguiente), «mundo» (lo que dure su escena), «siempre»,
@@ -193,14 +204,14 @@ def resolver(trabajo, formato):
         for q in o.get("papeles") or []:
             if q.get("tipo") not in cat["papeles"]:
                 raise Falla("toma %d: el papel %r no está en el catálogo" % (o["n"], q.get("tipo")))
-            papeles.append({"tipo": q["tipo"], "ancla": q.get("ancla", "centro"), "t": cuando(o, q, o["t0"]), "hasta": hasta_de(o, q.get("dura", "toma")),
+            papeles.append({"tipo": q["tipo"], "n": o["n"], "ancla": q.get("ancla", "centro"), "t": cuando(o, q, o["t0"]), "hasta": hasta_de(o, q.get("dura", "toma")),
                             "datos": {k: v for k, v in q.items() if k not in ("tipo", "ancla", "dura", "dice")}})
         for q in o.get("instrumentos") or []:
             if q.get("tipo") not in cat["instrumentos"]:
                 raise Falla("toma %d: el instrumento %r no está en el catálogo" % (o["n"], q.get("tipo")))
             cam = camara_de(o)
             llega = q.get("cuando", "llega" if (o.get("camara") or {}).get("a") else "frase") == "llega"   # si la toma mueve la cámara, entra cuando llega
-            t_q = cuando(o, q, round(max(o["t0"], cam["t0"] + cam["mov"] - 0.45), 4) if llega else o["t0"])
+            t_q = cuando(o, q, round(max(o["t0"], cam["t0"] + cam["mov"] - LLEGA_ANTES_S), 4) if llega else o["t0"])
             datos = {k: v for k, v in q.items() if k not in ("tipo", "dura", "cuando", "dice")}
             if cat["instrumentos"][q["tipo"]].get("lista"):   # una lista: cada casilla entra cuando la voz dice su palabra
                 marcas = [cuando(o, it, None) for it in q.get("items") or []]
@@ -208,7 +219,7 @@ def resolver(trabajo, formato):
                     raise Falla("toma %d: cada casilla de «%s» lleva su `dice` (la palabra de la voz que la marca)" % (o["n"], q["tipo"]))
                 t_q = min([t_q] + marcas)
                 datos["tiempos"] = [round(m - t_q, 4) for m in marcas]
-            instrumentos.append({"tipo": q["tipo"], "t": t_q, "hasta": hasta_de(o, q.get("dura", "toma")), "datos": datos})
+            instrumentos.append({"tipo": q["tipo"], "n": o["n"], "t": t_q, "hasta": hasta_de(o, q.get("dura", "toma")), "datos": datos})
         if o.get("titular"):
             titulares.append(dict({k: v for k, v in o["titular"].items() if k != "dice"}, t=cuando(o, o["titular"], o["t0"])))
         if o.get("cifra"):
@@ -274,7 +285,7 @@ def camara_de(o):
     """El movimiento de cámara de una toma, dentro de su frase: arranca tras `espera` y dura `mov` (o lo que quede)."""
     c = o.get("camara") or {}
     t0 = min(o["t1"], o["t0"] + max(0.0, float(c.get("espera") or 0.0)))
-    return {"t0": round(t0, 4), "t1": o["t1"], "mov": round(max(0.001, min(o["t1"] - t0, float(c.get("mov") or 1e9))), 4), "de": c.get("de"), "a": c.get("a")}
+    return {"t0": round(t0, 4), "t1": o["t1"], "mov": round(max(0.001, min(o["t1"] - t0, float(c.get("mov") or o.get("_mov") or 1e9))), 4), "de": c.get("de"), "a": c.get("a")}
 
 
 CAPAS_HTML = """<div id="tt" class="clip" data-start="0" data-duration="@D@" data-track-index="0">
@@ -425,6 +436,8 @@ def cmd_teatro(a):
                 g, motor, _, _ = resolver(a.trabajo, f)
         except Falla as e:
             F.append("TT2 %s" % e)
+    if not F:                                                 # lo que solo se sabe con los tiempos (la voz grabada o su estimado)
+        F += TG.revisar_resuelto(g, motor, leer(CATALOGO, {}), SEGUIR_DESDE_S, SEGUIR_MIN_S)
     lineas = []
     if not F:
         import teatrino_flujo as FL

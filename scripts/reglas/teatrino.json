@@ -63,7 +63,7 @@
    "roles": [
     "director"
    ],
-   "exige": "Cada toma lleva `dice`, su frase literal (las frases, seguidas, son la narración). La cámara va a poses del objeto de esa escena por su nombre, y la toma que abre escena dice la suya; `espera` + `mov` caben en la frase y moverse pide ≥ 1 s. `accion` es `girar` o una acción de la ficha. Un papel, un instrumento, un titular o una cifra con `dice` entra en esa palabra."
+   "exige": "Cada toma lleva `dice`, su frase literal (seguidas, son la narración). La cámara va a poses del objeto de su escena; quien abre escena dice la suya. `espera` + `mov` caben en la frase; moverse pide ≥ 1 s. `accion` es del motor (`girar`, `salir`, `irse`) o de la ficha. Lo que lleva `dice` entra en esa palabra. Un papel o instrumento termina de entrar antes de irse. Nada cuelga de un objeto oculto."
   },
   {
    "id": "TT3",
@@ -137,7 +137,7 @@
    "roles": [
     "director"
    ],
-   "exige": "De 60 a 90 s (falla fuera de 50–105), al menos 9 tomas y ninguna frase de más de 9 s. La voz no anuncia el video ni pide seguir. El cierre es la última toma (`cierre: true`) y cabe en 160 caracteres."
+   "exige": "De 60 a 90 s (falla fuera de 50–105), al menos 9 tomas y ninguna frase de más de 9 s. La voz no anuncia el video ni pide seguir. Desde 45 s lleva «Sígueme» de mitad: tiene que quedar sitio entre los titulares. El cierre es la última toma (`cierre: true`) y cabe en 160 caracteres."
   },
   {
    "id": "TT9",

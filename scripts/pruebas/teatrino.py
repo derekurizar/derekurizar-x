@@ -207,6 +207,22 @@ ok(len(cas["datos"]["tiempos"]) == 2 and 0 <= cas["datos"]["tiempos"][0] < cas["
 sello = next(q for q in motor["instrumentos"] if q["tipo"] == "sello")
 ok(tm[9]["t0"] < sello["t"] < tm[9]["t1"], "el sello entra cuando la voz dice su palabra, no al empezar la toma")
 ok(g["capa"]["cierre"]["frase"] == T0["tomas"][-1]["dice"], "la capa lleva el cierre")
+# lo que solo se sabe con los tiempos resueltos: el «Sígueme» de mitad tiene sitio y cada pieza termina de entrar
+CAT, SG = leer(TT.CATALOGO), (TT.SEGUIR_DESDE_S, TT.SEGUIR_MIN_S)
+ok(TG.revisar_resuelto(g, motor, CAT, *SG) == [], "el fixture resuelto pasa: lleva su «Sígueme» y cada pieza termina de entrar")
+sin_seguir = dict(g, capa=dict(g["capa"], seguir=None))
+ok(any(x.startswith("TT8 ") and "Sígueme" in x for x in TG.revisar_resuelto(sin_seguir, motor, CAT, *SG)), "negativo TT8: 60 s sin «Sígueme» de mitad")
+ok(TG.revisar_resuelto(dict(sin_seguir, duracion_s=40.0), motor, CAT, *SG) == [], "en menos de 45 s nadie pide el «Sígueme» de mitad")
+fugaz = dict(motor, instrumentos=[dict(q, hasta=q["t"] + 0.3) if q["tipo"] == "sello" else q for q in motor["instrumentos"]])
+ok(any(x.startswith("TT2 toma 10") and "sello" in x and "terminar de entrar" in x for x in TG.revisar_resuelto(g, fugaz, CAT, *SG)),
+   "negativo TT2: un sello que se va antes de terminar de entrar, con su toma")
+aro = next(q for q in motor["instrumentos"] if q["tipo"] == "aro")
+ok(aro["hasta"] - aro["t"] >= CAT["instrumentos"]["aro"]["quieto_s"] - 1e-6 and tm[8]["mov"] < tm[8]["t1"] - tm[8]["t0"] - 0.2,
+   "autoarreglo: la cámara llega antes y el aro que entra con ella tiene su tiempo en pantalla")
+con_mov = copy.deepcopy(T0)
+con_mov["tomas"][8]["camara"]["mov"] = 9
+_, m3, _, _ = TT.resolver(trabajo_de("mov-dicho", con_mov), "9:16")
+ok(abs(m3["tomas"][8]["mov"] - (m3["tomas"][8]["t1"] - m3["tomas"][8]["t0"])) < 1e-3, "un `mov` que dio el director no se toca")
 ok(g["duracion_s"] >= 45 and g["capa"]["seguir"] and 0.35 * g["duracion_s"] < g["capa"]["seguir"]["t"] < 0.7 * g["duracion_s"], "desde 45 s, el «Sígueme» de mitad cae cerca del 50 %")
 ok(set(motor["objetos"]) == {"cubesat", "quetzal1"} and [o["n"] for o in tm if o["corte"]] == [4, 9] and tm[3]["objeto"] == "quetzal1" and tm[8]["objeto"] == "cubesat",
    "el motor recibe un objeto por escena y sabe dónde hay corte")
