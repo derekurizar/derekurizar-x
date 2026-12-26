@@ -1,0 +1,175 @@
+{
+ "tipo": "ventanillastramite",
+ "clase": "pieza",
+ "cuando": "fila de ventanillas de atención genéricas: una persona llega a cada una con una hoja en blanco y la persiana metálica baja; trámite sin quien lo reciba",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la fachada (un lugar del mundo o [x, y] en metros en un esquema). Con 3 ventanillas la plaza mide ≈ 13 × 7 m por `tamano`. Encima de otra pieza con relieve (una cuenca, una ladera, una tarima) se posa en él: declárala DESPUÉS de esa pieza en `mundo.piezas` y sobre una parte plana"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde miran las ventanillas (grados; 0 = este, 90 = norte). De frente: azimut = rumbo + 90 (± 30), elevación 8–25°, dist_m 21–26 en 9:16 y 16–20 en 4:5 para ver las 3; una sola, 7–10; la ventanilla 1 queda a la izquierda"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    6
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo, gente incluida (1 = medidas reales; más grande si se posa junto a una maqueta que se ve de lejos)"
+  },
+  "ventanillas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    5
+   ],
+   "defecto": 3,
+   "descripcion": "cuántas ventanillas. Si la voz dice un número de instituciones, ese"
+  },
+  "solicitante": {
+   "tipo": "texto",
+   "requerido": false,
+   "defecto": "campesino",
+   "descripcion": "quien llega con la hoja: un objeto persona del catálogo con la pose «caminar» (campesino, campesina, vecina_urbana, anciano…)"
+  },
+  "desde": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "de dónde sale ([x, y] o un lugar). Sin él, de la izquierda, a unos 7 m de la primera ventanilla. Si sale de atrás, rodea la caseta"
+  },
+  "recorrer": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "dónde está la persona sin evento. Fase «recorrer»: en k/n ya llegó a la ventanilla k y muestra la hoja; el primer 30 % del tramo siguiente sigue parada ahí. Un solo evento 0→1 lineal trae las paradas; para que espere a la voz, un evento por ventanilla (0→1/3, 1/3→2/3, 2/3→1). Ritmo natural: 3–4 s por tramo entre ventanillas y 1 s por metro desde `desde`"
+  },
+  "cerrar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto han bajado TODAS las persianas sin evento (1 = todas cerradas). Con la voz, una fase por ventanilla: «cerrar_1», «cerrar_2», … «cerrar_5» 0→1 en 1.2–1.8 s, curva lineal (el peso y el golpe los pone la pieza); cada una entre la llegada (k/n) y la salida. Con la última abajo, la persona baja la hoja y se vuelve hacia el público"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "quien atiende, con personajes de la biblioteca; false = `persona`"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: las carpetas, las plantas, la ropa"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente",
+  "animar",
+  "particulas"
+ ],
+ "usa": [
+  "persona",
+  "campesino",
+  "oficinista",
+  "ejecutiva",
+  "ejecutivo"
+ ],
+ "fases": [
+  "recorrer",
+  "cerrar_1",
+  "cerrar_2",
+  "cerrar_3",
+  "cerrar_4",
+  "cerrar_5"
+ ],
+ "publica": [
+  "solicitante",
+  "documento",
+  "ventanilla-1",
+  "ventanilla-2",
+  "ventanilla-3"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": [
+   0,
+   0
+  ],
+  "azimut": 15,
+  "elevacion": 15,
+  "dist": 22
+ },
+ "ejemplo": {
+  "id": "ventanillas",
+  "tipo": "ventanillastramite",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "tamano": 1,
+  "ventanillas": 3,
+  "solicitante": "campesino",
+  "recorrer": 0.66667,
+  "cerrar": 0,
+  "personajes": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "caseta de ventanillas bajo un mismo techo, cada una con su tono, su tablero liso sobre el dintel y sus lámparas",
+  "mostrador de madera con ménsulas, vidrio partido con ranura para pasar papeles, bandeja, sello y portalápices",
+  "persiana metálica de tablillas con barra de cierre, guías y cajón",
+  "adentro: estantes con carpetas, divisiones y lámpara colgada",
+  "quien atiende en cada ventanilla y quien llega con su hoja en blanco",
+  "plaza de losas, jardineras, banca, basurero y farol",
+  "techo con alero, aire acondicionado y respiraderos; puerta de servicio atrás"
+ ],
+ "animado": "quien atiende ordena papeles y pone las manos en el mostrador cuando alguien llega. Con el evento `fase`: recorrer (la persona camina con el paso ligado al suelo, se para en cada ventanilla y levanta la hoja) y cerrar_k (quien atiende toma la barra y baja la persiana, que acelera, golpea el mostrador, rebota y levanta polvo; de noche su luz se apaga)",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "clasificar",
+  "agarrado"
+ ],
+ "distancia_m": [
+  8,
+  50
+ ],
+ "caja_m": [
+  13.1,
+  6.9,
+  3.8
+ ],
+ "notas": "Sin texto, logos ni escudos: el nombre de cada ventanilla va en la capa 2D sobre «<id>.ventanilla-k»: el punto de la marca cae en el tablero liso del dintel, también con otro `tamano` o encima de un relieve. Nadie hace un gesto de rechazo. «<id>.solicitante» y «<id>.documento» (con el id de la pieza delante) siguen a la persona: la cámara y los rótulos pueden ir con ella. MAQ.VENTANILLASTRAMITE.piezas[id].estado() dice dónde va."
+}

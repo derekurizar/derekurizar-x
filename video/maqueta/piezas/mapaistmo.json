@@ -1,0 +1,198 @@
+{
+ "tipo": "mapaistmo",
+ "clase": "pieza",
+ "cuando": "un mapa de mesa de Centroamérica: los siete países como bloques gruesos que se encienden uno por uno, y el que queda apagado se señala con su contorno",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del mapa (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en un esquema liso. Publica apagado (si hay), centro, norte, sur y un lugar por país con su id (guatemala, belice, el-salvador, honduras, nicaragua, costa-rica, panama), sobre su bloque ya arriba"
+  },
+  "encendidos": {
+   "tipo": "lista",
+   "requerido": false,
+   "descripcion": "los países que se encienden, en orden, por su id (guatemala, belice, el-salvador, honduras, nicaragua, costa-rica, panama). Sin él, todos menos el apagado, de norte a sur. Cuáles van encendidos es un dato: se verifica como una cifra"
+  },
+  "apagado": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "guatemala",
+    "belice",
+    "el-salvador",
+    "honduras",
+    "nicaragua",
+    "costa-rica",
+    "panama"
+   ],
+   "descripcion": "el país que queda en gris mate y que «senalar» contornea en el acento. Sin él, el único que falte en `encendidos`; si faltan varios (o ninguno), no se señala ninguno"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 270,
+   "descripcion": "hacia dónde mira el sur del mapa (grados, 0 = este, 90 = norte; 270 = el norte del mapa al norte). De frente: azimut = rumbo + 90 (con 270, azimut 0)"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    4,
+    400
+   ],
+   "defecto": 36,
+   "descripcion": "el ancho del marco en metros, de oeste a este (el alto es ≈ 0.75 de ese ancho): escala todo; es una maqueta, no una medida. Con 36 y elevacion 55–60 cabe entero en 16:9 a dist_m ≈ 34; en 9:16, a ≈ 92"
+  },
+  "color": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "mar",
+    "acento",
+    "secundario"
+   ],
+   "defecto": "mar",
+   "descripcion": "el color de los encendidos: el azul (el `mar` del estilo, aclarado), el acento o el secundario. Con «acento», el contorno va en la luz del estilo"
+  },
+  "encender": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto de la lista va encendido sin evento (0 = todos apagados; 1 = todos los de la lista). Con la voz: evento `fase` {pieza, nombre: «encender», de: 0, a: 1, curva: «lineal»} y la pieza con encender: 0; cada país ocupa 1/n de su dur. La fase manda"
+  },
+  "senalar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto del contorno del apagado va dibujado sin evento. Con la voz: evento `fase` «senalar» después de «encender». La fase manda"
+  },
+  "islas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las islas de Belice, Honduras y Panamá; false = solo la tierra firme (cada país pierde sus islas: que nadie lo lea como un mapa completo)"
+  },
+  "vecinos": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las costas vecinas, bajas y tenues (México, Colombia y Jamaica); false = el istmo queda solo en el mar"
+  },
+  "marco": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el marco de la mesa con su chaflán; false = el mar termina en un canto liso"
+  },
+  "ondas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las ondas lentas del mar y sus reflejos; false = el mar queda liso y quieto (con su bajo claro junto a la costa)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo (el mapa no lo usa hoy: el contorno y el mar salen de los datos y del tiempo)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "animar"
+ ],
+ "nivel": "escenario",
+ "contiene": [
+  "siete países con su contorno real (Natural Earth), en bloques de grosor parejo (sin relieve) con el canto biselado en dos pasos",
+  "las islas de Belice, Honduras y Panamá que trae la fuente, más bajas",
+  "un mar oscuro con ondas lentas, un bajo claro que sigue la costa y su sombra de contacto",
+  "las costas vecinas (México, Colombia y Jamaica), bajas y tenues",
+  "el marco de la mesa con su chaflán",
+  "el contorno del país apagado, en el acento, con halo"
+ ],
+ "detalle": {
+  "islas": "islas del Caribe y del Pacífico",
+  "vecinos": "costas vecinas",
+  "marco": "marco de la mesa",
+  "ondas": "mar con ondas"
+ },
+ "animado": "fase «encender»: el color se abre desde el centro de cada país, en el orden de la lista, y el bloque sube, se pasa un poco y se asienta; «senalar»: el contorno del apagado se dibuja hacia los dos lados hasta cerrarse. Siempre (salvo `ondas: false`): el mar ondula apenas. La fase manda; sin evento, los parámetros",
+ "gente": false,
+ "fases": [
+  "encender",
+  "senalar"
+ ],
+ "publica": [
+  "apagado",
+  "centro",
+  "norte",
+  "sur",
+  "guatemala",
+  "belice",
+  "el-salvador",
+  "honduras",
+  "nicaragua",
+  "costa-rica",
+  "panama"
+ ],
+ "distancia_m": [
+  18,
+  90
+ ],
+ "caja_m": [
+  36,
+  27,
+  2.0
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "centro",
+  "azimut": 0,
+  "elevacion": 58,
+  "dist": 92
+ },
+ "ejemplo": {
+  "id": "istmo",
+  "tipo": "mapaistmo",
+  "lugar": [
+   0,
+   0
+  ],
+  "encendidos": [
+   "guatemala",
+   "belice",
+   "el-salvador",
+   "honduras",
+   "costa-rica",
+   "panama"
+  ],
+  "apagado": "nicaragua",
+  "rumbo": 270,
+  "tamano": 36,
+  "color": "mar",
+  "encender": 1,
+  "senalar": 1,
+  "semilla": 1
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "tipo": "librocauce",
+ "clase": "pieza",
+ "cuando": "un libro moderno (una ley) se abre, se resalta un párrafo y de él sale por la mesa un cauce SECO con un mojón por año: lo escrito que no se cumplió",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del libro (un lugar del mundo o [x, y] en metros en un esquema). A escala de maqueta: la hoja mide 3.4 × 4.6 m, la mesa 36 × 14 m a 3.4 m del suelo y la sala 68 × 40 m, por `tamano`"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde corre el cauce por la mesa (grados; 0 = este, 90 = norte). Desde quien lee: azimut = rumbo − 90 (con 90, azimut 0), hasta 80° más hacia la derecha; no pases a la izquierda (−20°) ni al fondo: hay muros. El libro y el párrafo: mira «libro» o «articulo», elevación 38–55, dist_m 9–15; el cauce: mira «cauce-medio», azimut +25 a +60, elevación 25–40, dist_m 26–38; los mojones a ras: mira «mojon-1», elevación 12–20, dist_m 8–14"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (libro, mesa y sala); multiplica también las distancias de cámara"
+  },
+  "mojones": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    60
+   ],
+   "defecto": 12,
+   "descripcion": "cuántos mojones, parejos del libro al extremo: uno por año, contando el inicial y el final (de 2001 a 2011 son 11)"
+  },
+  "sala": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la sala de lectura: piso, estantería a la izquierda y ventanales al fondo; false = solo la mesa y sus sillas"
+  },
+  "lamparas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "tres lámparas de mesa en el borde izquierdo, encendidas de noche; false = no se dibujan"
+  },
+  "utiles": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "lo suelto de la mesa: dos libros apilados, hojas y lápiz; false = la mesa queda limpia"
+  },
+  "abrir": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase: la tapa gira y pasan nueve hojas hasta detenerse; 0 = cerrado, 1 = abierto por la mitad"
+  },
+  "articulo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase: el resaltado recorre renglón por renglón un párrafo ilegible de la página derecha (pide «abrir» en 1)"
+  },
+  "cauce": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase: el cauce seco sale de la página, baja del libro y se desenrolla en curva hasta el extremo de la mesa (pide «abrir» en 1)"
+  },
+  "levantados": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "fase `mojones` (así se llama en el evento; este parámetro es su valor sin evento): los mojones suben de la tierra en orden, uno tras otro, del libro al extremo (cada uno pide que el cauce ya haya pasado por su sitio)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    9999
+   ],
+   "defecto": 1,
+   "descripcion": "varía piedras, pasto, vetas y tomos"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "animar",
+  "particulas"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "cauce-medio",
+  "azimut": 32,
+  "elevacion": 33,
+  "dist": 36
+ },
+ "ejemplo": {
+  "id": "ley",
+  "tipo": "librocauce",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 1,
+  "mojones": 41,
+  "abrir": 1,
+  "articulo": 1,
+  "cauce": 1,
+  "levantados": 1,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "libro grueso y moderno de tapa lisa, con guardas, cinta y páginas de renglones ilegibles en bloques",
+  "párrafo que se resalta renglón por renglón",
+  "cauce seco como tira de terreno: lecho agrietado en placas, piedras, orillas con marcas del nivel viejo, pasto ralo y arbustos secos, con sus capas de tierra en el canto",
+  "fila de mojones de piedra lisos sobre la orilla derecha",
+  "mesa larga de tablas con veta, faldón y patas, y sus sillas",
+  "lámparas de mesa que se encienden de noche",
+  "libros apilados, hojas sueltas y lápiz",
+  "sala de lectura: piso de tablas, estantería llena y ventanales"
+ ],
+ "detalle": {
+  "sala": "sala de lectura",
+  "lamparas": "lámparas de mesa",
+  "utiles": "libros, hojas y lápiz"
+ },
+ "animado": "solo: el pasto seco se mece. Con las fases (evento genérico `fase`: {pieza, nombre, de, a, dur}): la tapa gira y pasan las hojas (abrir, 2.5–4 s), el resaltado barre el párrafo (articulo, 1–2 s), el cauce se desenrolla como un pliego y detrás brotan piedras y pasto (cauce, 3–6 s) y los mojones suben uno tras otro con su polvo (mojones, 3–8 s). Nunca corre agua",
+ "gente": false,
+ "distancia_m": [
+  8,
+  42
+ ],
+ "caja_m": [
+  36,
+  14,
+  6
+ ]
+}

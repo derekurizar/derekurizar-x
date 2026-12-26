@@ -1,0 +1,167 @@
+{
+ "tipo": "cuencacircular",
+ "clase": "pieza",
+ "cuando": "maqueta redonda de una cuenca: cerros con bosque, río, finca con riego, planta industrial, hotel con piscina y pueblo con chorro; pedestal vacío al centro",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la maqueta (un lugar del mundo o [x, y] en metros en un esquema). Publica los lugares pedestal (su tapa: lo que se pone ahí queda encima), finca, planta, hotel, pueblo, chorro, rio y borde-frente (la franja plana y despejada del frente)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 270,
+   "descripcion": "hacia dónde mira el frente (grados; 0 = este, 90 = norte). Se ve de frente con azimut = rumbo + 90 (con 270, azimut 0). Entera en 9:16: mira «<id>.pedestal», elevación 28–38°, dist_m ≈ 150 × tamano/60; un lugar de cerca: mira «<id>.pueblo» (o el que toque), elevación 14–25°, dist_m 28–45. La planta queda detrás del hotel: de cerca, azimut = rumbo + 60 o elevación ≥ 32"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    30,
+    120
+   ],
+   "defecto": 60,
+   "descripcion": "el ancho de la base en metros (todo crece igual, la gente también; ilustrativo, no a escala)"
+  },
+  "pedestal": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el pedestal de piedra VACÍO en el centro de la plaza; false = la plaza sin él"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    18
+   ],
+   "defecto": 18,
+   "descripcion": "gente que trabaja o usa el agua, repartida por turnos entre finca, pueblo, planta y hotel (nadie sube al pedestal)"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente con personajes de la biblioteca; false = `persona`"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: la forma fina de los cerros, el bosque, las rocas y los tonos"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente",
+  "particulas"
+ ],
+ "usa": [
+  "campesino",
+  "campesina",
+  "albanil",
+  "vecina_urbana",
+  "vecino_urbano",
+  "joven_urbano",
+  "universitaria",
+  "nino",
+  "anciana",
+  "vendedora_mercado",
+  "banista",
+  "persona",
+  "carro",
+  "camion"
+ ],
+ "fases": [
+  "municipal",
+  "senalar_centro",
+  "senalar_finca",
+  "senalar_planta",
+  "senalar_hotel",
+  "senalar_pueblo",
+  "senalar_rio"
+ ],
+ "publica": [
+  "pedestal",
+  "finca",
+  "planta",
+  "hotel",
+  "pueblo",
+  "chorro",
+  "rio",
+  "borde-frente"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": [
+   0,
+   1
+  ],
+  "azimut": 0,
+  "elevacion": 33,
+  "dist": 128
+ },
+ "ejemplo": {
+  "id": "cuenca",
+  "tipo": "cuencacircular",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "tamano": 60,
+  "pedestal": true,
+  "personas": 18,
+  "personajes": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "base redonda con canto: capas de suelo, tierra y roca sobre una tarima",
+  "cerros con bosque de pinos y árboles de copa redonda, y roca en lo alto",
+  "un río que nace en los cerros, cae en un salto, cruza la cuenca y sale por el borde en una cascada, con rocas en la orilla y un puente",
+  "finca con cuatro parcelas, canal con compuerta, aspersores que giran, bodega y tanque elevado",
+  "planta industrial con nave de techo en dientes de sierra, chimenea con humo, tanques, bomba y tubería desde el río",
+  "hotel de dos pisos con balcones, piscina, sombrillas, camastros y palmas",
+  "pueblo con edificio municipal de arcos y torrecilla (sin rótulo, bandera ni escudo), casas, plaza, faroles y un chorro público de tres caños",
+  "plaza central empedrada con un pedestal de piedra vacío",
+  "gente que trabaja, camina, llena agua y se baña"
+ ],
+ "animado": "siempre: el río corre y cae por el borde, los aspersores giran, la chimenea humea, la piscina ondula, las copas se mecen y la gente trabaja, camina o nada. Con el evento `fase`: municipal (se encienden las ventanas, los arcos y los faroles del pueblo y corre el chorro público con su salpicadura; de noche, sin la fase, el pueblo queda casi a oscuras), senalar_centro (el borde del pedestal y su círculo en el acento) y senalar_finca, senalar_planta, senalar_hotel, senalar_pueblo, senalar_rio (el contorno de esa parte en el acento, ella se aviva y lo demás baja un poco). Todo función de t",
+ "gente": true,
+ "poses": [
+  "rastrillar",
+  "cosechar",
+  "caminar",
+  "hablar",
+  "sentado",
+  "de_pie",
+  "cuclillas",
+  "nadar"
+ ],
+ "distancia_m": [
+  20,
+  220
+ ],
+ "caja_m": [
+  63,
+  63,
+  20
+ ],
+ "notas": "Ilustrativa y genérica: no es una cuenca real ni está a escala; ninguna medida va en pantalla desde aquí. MAQ.CUENCACIRCULAR.piezas[id] publica alto(x, y), P(x, y, z) y estado() (sus fases)."
+}

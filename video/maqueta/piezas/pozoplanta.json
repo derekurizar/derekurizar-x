@@ -1,0 +1,230 @@
+{
+ "tipo": "pozoplanta",
+ "clase": "pieza",
+ "cuando": "el pozo de una industria en corte, bajo su planta en marcha: el nivel del acuífero baja, una sonda lo mide y la bomba sube el agua al medidor",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (lugar del mundo o [x, y] en metros), en suelo liso y sin nada en 130 m × tamano. Publica, con su lev: boca, nivel-antes (el agua al empezar) y nivel (donde queda al terminar «bajar»; la cámara que baja con ella lleva una clave en cada uno), tubo, filtro, bomba, medidor, sonda-antes y sonda (donde queda al terminar «medir»), planta, anden, tanque, chimenea, acuifero y corte (el centro de la cara)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "descripcion": "giro (grados; 0 = la cara del corte mira al sur). De frente con azimut = rumbo; mejor rumbo ± 5 a 20 y elevación 6–16°",
+   "defecto": 0
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.3,
+    3
+   ],
+   "descripcion": "escala de todo (1 = bloque de 260 × 60 m y 56 m de hondo; el pozo va agrandado, no a escala). En 16:9 la cara llena los lados hasta dist_m ≈ 120 × tamano; planta y bomba juntas: mira «corte» a 110–120; el pozo: 40–70; el medidor o la sonda: 12–25",
+   "defecto": 1
+  },
+  "nivel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "el nivel del agua en el pozo al empezar (1 = arriba del acuífero, 14 m bajo el patio; 0 = 38 m, 3.5 m encima de la bomba, sin llegar a ella). Ilustrativo: la cifra va en la capa 2D con su respaldo",
+   "defecto": 0.85
+  },
+  "nivel_final": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "el nivel al terminar la fase «bajar» (cada 0.1 son 2.4 m de la maqueta; de 0.85 a 0.3 baja 13.2 m)",
+   "defecto": 0.3
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 6,
+   "descripcion": "en este orden: la encargada junto al medidor, el técnico de la sonda, dos operarios en el andén, uno que cruza el patio, uno en la tubería del tanque y dos frente a la nave"
+  },
+  "personajes": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la gente con los personajes de la biblioteca; false = el muñeco"
+  },
+  "camion": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un camión arrimado al andén"
+  },
+  "bajar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "valor fijo de la fase «bajar»: el nivel desciende de `nivel` a `nivel_final`, deja una franja húmeda con su raya de antes y descubre el tubo. La mueve un evento `fase` {pieza, nombre: \"bajar\"} o `bajar_desde`",
+   "defecto": 0
+  },
+  "bajar_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que arranca sola la fase «bajar» (dura fase_s); un evento `fase` manda sobre ella"
+  },
+  "medir": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "valor fijo de la fase «medir»: el técnico baja la sonda por el tubo hasta el agua; al tocarla, la lámpara del carrete parpadea y la punta sigue al nivel. La mueve un evento `fase` {pieza, nombre: \"medir\"} o `medir_desde`",
+   "defecto": 0
+  },
+  "medir_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que arranca sola la fase «medir» (dura fase_s); un evento `fase` manda sobre ella"
+  },
+  "subir": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "valor fijo de la fase «subir»: los pulsos de agua suben por la columna: con 0.8 llegan al medidor (su aguja se mueve) y con 1, al tanque. La mueve un evento `fase` {pieza, nombre: \"subir\"} o `subir_desde`",
+   "defecto": 0
+  },
+  "subir_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que arranca sola la fase «subir» (dura fase_s); un evento `fase` manda sobre ella"
+  },
+  "fase_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.3,
+    60
+   ],
+   "descripcion": "cuánto dura cada fase arrancada con `<fase>_desde`",
+   "defecto": 3
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo de matas, tarimas, ventanas encendidas y árboles"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "gente",
+  "particulas"
+ ],
+ "usa": [
+  "ejecutiva",
+  "mecanico",
+  "albanil",
+  "persona",
+  "arbol",
+  "camion",
+  "carro"
+ ],
+ "fases": [
+  "bajar",
+  "medir",
+  "subir"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "corte",
+  "azimut": 8,
+  "elevacion": 10,
+  "dist": 105
+ },
+ "ejemplo": {
+  "id": "pozo",
+  "tipo": "pozoplanta",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "nivel": 0.85,
+  "nivel_final": 0.3,
+  "personas": 6,
+  "camion": true,
+  "bajar_desde": 0.8,
+  "medir_desde": 2.5,
+  "subir_desde": 3.5,
+  "fase_s": 3,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el corte: suelo, arcilla, grava con agua en los poros, roca con fracturas y roca maciza",
+  "un pozo abierto por la mitad: sello de cemento, empaque de grava, tubo de revestimiento con dos filtros, columna, cable y bomba sumergible",
+  "la boca con su losa, tapa de sello, válvula con volante, tablero eléctrico y medidor de carátula sin números",
+  "la sonda: trípode, carrete, polea, cable y punta",
+  "dos naves de lámina (una de dos aguas con andén, otra de dientes de sierra), casa de calderas y chimenea con vapor",
+  "tanque de agua con baranda y escalera, dos silos y una oficina",
+  "camión en el andén, montacargas, tarimas, carros, postes de luz, cerca y árboles",
+  "la encargada, el técnico y los operarios"
+ ],
+ "animado": "siempre: vapor en la chimenea, extractores que giran, un montacargas que va y viene, operarios que caminan y el agua que corre despacio hacia el pozo. «bajar» hunde el nivel y deja la franja húmeda, «medir» desenrolla la sonda, «subir» manda los pulsos hasta el medidor y el tanque (todo función de t). De noche encienden ventanas, puertas y postes",
+ "gente": true,
+ "poses": [
+  "de_pie",
+  "caminar",
+  "hablar",
+  "gesticular",
+  "atender"
+ ],
+ "distancia_m": [
+  12,
+  120
+ ],
+ "caja_m": [
+  260,
+  60,
+  84
+ ]
+}

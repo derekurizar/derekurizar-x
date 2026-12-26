@@ -1,0 +1,221 @@
+{
+ "tipo": "tablerofichas",
+ "clase": "pieza",
+ "cuando": "los pasos de un proceso o las partes de un sistema: de 2 a 6 fichas con su objeto que entran, se conectan con flechas y se activan; una puede faltar",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del tablero (un lugar del mundo o [x, y] en metros en un esquema). Cada ficha mide 2.6 m de lado y va a 4.5 m de la siguiente, por `tamano`; la mesa está a 3.4 m del suelo"
+  },
+  "fichas": {
+   "tipo": "lista_objetos",
+   "requerido": true,
+   "min": 2,
+   "descripcion": "de 2 a 6 fichas, en el orden en que se conectan",
+   "campos": {
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "su nombre corto (≤ 28 caracteres): NO se escribe en el 3D; es el nombre del lugar ficha-N, y en pantalla lo pone una marca o la anotación `partes`"
+    },
+    "objeto": {
+     "tipo": "texto",
+     "requerido": false,
+     "defecto": "hoja",
+     "valores": [
+      "edificio",
+      "persona",
+      "sello",
+      "hoja",
+      "engranaje",
+      "gota"
+     ],
+     "descripcion": "lo que lleva encima: edificio (una institución), persona (una figurilla), sello (una aprobación), hoja (un documento), engranaje (dos ruedas que giran: un trámite, una máquina), gota (agua)"
+    },
+    "vacia": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": false,
+     "descripcion": "true = lo que falta: un hueco con borde punteado, sin objeto, y sus conexiones salen punteadas"
+    }
+   }
+  },
+  "disposicion": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "fila",
+    "arco",
+    "circulo",
+    "zigzag"
+   ],
+   "defecto": "fila",
+   "descripcion": "fila (de izquierda a derecha; la mejor en 16:9), arco (la del medio al fondo), circulo (desde el fondo, como el reloj; un ciclo con `cerrar`) o zigzag (dos columnas que bajan hacia quien lee: la mejor en 9:16 con 4 o más)"
+  },
+  "cerrar": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true = la última ficha también se conecta con la primera (un ciclo; va con circulo)"
+  },
+  "aparecer": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "fase: cuántas fichas han entrado; i/N = las primeras i ya puestas (caen, se asientan y luego sale su objeto)"
+  },
+  "conectar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "fase: cuánto de las conexiones está dibujado, una tras otra; j/C = las primeras j completas (C = N − 1, o N con `cerrar`). Una conexión espera a que sus dos fichas hayan entrado"
+  },
+  "activa": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 0,
+   "descripcion": "la ficha levantada y teñida con el acento (1 = la primera; 0 = ninguna). Con la voz: fase `activar` = i/N (0 = ninguna; de 1/4 a 2/4 pasa de la primera a la segunda), o `activar-i` de 0 a 1 para una sola ficha"
+  },
+  "mesa": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la mesa de tablas debajo; false = el tablero solo, en el suelo (sin útiles ni cuarto)"
+  },
+  "utiles": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "lo que hay alrededor en la mesa: lámpara, taza con vapor, lápices, cuaderno, hojas, regla, rollos, clips"
+  },
+  "cuarto": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el piso y el muro del fondo con corcho, repisa y ventana; false = la mesa sola, para rodearla con la cámara"
+  },
+  "pulso": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las cuentas que corren por los canales ya dibujados; false = quietos"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 270,
+   "descripcion": "hacia dónde queda quien lee (grados; 0 = este, 90 = norte, 270 = sur). De frente: azimut = rumbo + 90 (con 270, azimut 0), hasta ±25° de ahí si hay `cuarto`. Todo en 16:9 (4 en fila): mira «tablero», elevación 30–40, dist_m 24–28; en 9:16: 34–36, o `zigzag`; una ficha: mira «ficha-N», elevación 18–28, dist_m 9–13"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo; multiplica también las distancias de cámara"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    9999
+   ],
+   "defecto": 1,
+   "descripcion": "varía vetas, tomos, notas y útiles"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "kits": [
+  "animar",
+  "particulas"
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "mira": "tablero",
+  "azimut": 0,
+  "elevacion": 33,
+  "dist": 34
+ },
+ "ejemplo": {
+  "id": "proceso",
+  "tipo": "tablerofichas",
+  "lugar": [
+   0,
+   0
+  ],
+  "fichas": [
+   {
+    "rotulo": "Solicitud",
+    "objeto": "hoja"
+   },
+   {
+    "rotulo": "Oficina",
+    "objeto": "edificio"
+   },
+   {
+    "rotulo": "Revisión",
+    "vacia": true
+   },
+   {
+    "rotulo": "Permiso",
+    "objeto": "sello"
+   }
+  ],
+  "disposicion": "fila",
+  "rumbo": 270,
+  "tamano": 1,
+  "aparecer": 1,
+  "conectar": 1,
+  "activa": 2,
+  "mesa": true,
+  "utiles": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "de 2 a 6 fichas gruesas de canto biselado con placa lisa al frente",
+  "seis objetos: edificio con columnas y frontón, figurilla de persona, sello de hule con su huella, tabla con hoja, dos engranajes que engranan y gota sobre su plato",
+  "canales en relieve con punta de flecha que se dibujan de una ficha a la siguiente",
+  "ficha vacía: un hueco con borde punteado y conexiones punteadas",
+  "tablero de corte con cuadrícula",
+  "mesa de tablas con cajón y patas",
+  "lámpara articulada, taza con vapor, bote y lápices, cuaderno, hojas con croquis, regla, rollos de plano, goma y clips",
+  "cuarto: piso de tablas, alfombra, corcho con notas en blanco, repisa con carpetas y ventana"
+ ],
+ "animado": "solos: el vapor de la taza, los engranajes giran y unas cuentas corren por los canales ya dibujados; con el evento genérico `fase` ({pieza, nombre, de, a, dur}): aparecer (las fichas caen una a una y sale su objeto, ≈ 0.8 s por ficha), conectar (cada canal avanza con su flecha, ≈ 0.7 s por conexión), activar (i/N: la ficha i sube sobre su pedestal y toma el acento, ≈ 0.6 s) y activar-1 … activar-6 (una sola, 0–1)",
+ "gente": false,
+ "distancia_m": [
+  9,
+  44
+ ],
+ "caja_m": [
+  26,
+  16,
+  12
+ ]
+}
