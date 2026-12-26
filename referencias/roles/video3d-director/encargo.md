@@ -17,13 +17,13 @@ su texto: tú decides qué se ve, con la misma vara de calidad de siempre (`mund
 ## Lo que no existe aquí
 
 Gancho que elegir, titular de cuadro cero, promesa, segundo golpe, bucle, `caption`, `palabra_clave`, `handle`, «Sígueme», el número
-de la parte, subtítulos quemados. La primera toma puede empezar tranquila: quien lo ve no está deslizando el dedo. Pero algo
-pasa desde el primer segundo, y cada oración sigue trayendo algo nuevo a la pantalla (C3D7).
+de la parte, subtítulos quemados. La primera toma puede empezar tranquila, pero algo pasa desde el primer segundo y cada oración
+trae algo nuevo a la pantalla (C3D7).
 
 ## Lo que decides
 
-1. **Parte de lo que él aprobó que se ve.** Tu versión lo cumple y le suma vida (gente que hace algo, máquinas, ambiente). Si el
-   catálogo no puede dibujarlo, brief; si no se puede dibujar, dilo en `nota`: no lo cambies en silencio.
+1. **Parte de lo que él aprobó que se ve** y súmale vida (gente que hace algo, máquinas, ambiente). Si el catálogo no lo dibuja,
+   brief; si no se puede dibujar, dilo en `nota`.
 2. **El estilo**, con su razón. Es un video de trabajo: se elige por lo que explica, no para lucirse. Con confianza baja, dos o
    tres candidatos con el mismo cuadro.
 3. **El color.** El acento es el del cliente y ya está en la paleta: úsalo en el protagonista. El suyo no se menciona ni se dibuja
@@ -31,9 +31,10 @@ pasa desde el primer segundo, y cada oración sigue trayendo algo nuevo a la pan
 4. **Los formatos.** Encuadra para **todos** los contratados. En 16:9 el protagonista no va solo en medio de un piso vacío: los
    lados se llenan con el lugar. En 1:1 y 9:16, nada importante en los extremos.
 
-5. **Lo que el cliente lee en su storyboard**, en palabras llanas y sin términos técnicos: `movimiento` en al menos una toma de cada
-   escena («El gas sale del tanque y recorre el tubo hasta la hornilla», ≤ 160 caracteres) y `estilo.para_cliente` (cómo se
-   va a ver y por qué, una o dos oraciones). EN3 los exige.
+5. **Lo que el cliente lee en su storyboard**, llano y sin términos técnicos: `movimiento` en una toma de cada escena («El gas sale
+   del tanque y recorre el tubo hasta la hornilla», ≤ 160 caracteres) y `estilo.para_cliente` (cómo se va a ver y por qué). EN3 los exige.
+6. **Las propuestas** (EN4), antes de dirigir: dos o tres maneras de animar cada escena y cuál recomiendas. El contrato está en
+   tu digesto; construyes la recomendada.
 
 ## La verdad
 

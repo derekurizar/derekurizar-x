@@ -305,6 +305,9 @@ def main():
         ok(P["fase"] == "cerrado" and P["videos"][0]["fases"]["guion"]["rondas_extra"] == 3, "el registro guarda las rondas extra")
         ok(correr(tmp, "costo", "demo", "--video", "1", "--fase", "guion", "--tokens", "120000", "--minutos", "7.5")[0] == 0
            and "120,000 tokens · 7.5 min" in correr(tmp, "estado", "demo")[1], "lo que costó producir se apunta en el proyecto y el estado lo suma")
+        for k, tk in ((1, "300000"), (2, "500000")):
+            correr(tmp, "costo", "demo", "--video", "1", "--capitulo", str(k), "--fase", "storyboard", "--tokens", tk, "--minutos", "40")
+        ok("storyboard 800,000 tokens y 80 min; 2 capítulo(s), ≈ 400,000 tokens y 40 min cada uno" in correr(tmp, "estado", "demo")[1], "el costo por capítulo dice cuánto cuesta cada uno")
         rc, out = correr(tmp, "estado")
         ok(rc == 0 and "cerrado" in out and "segundo" in out, "estado muestra el tablero")
     finally:

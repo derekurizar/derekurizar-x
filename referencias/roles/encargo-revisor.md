@@ -23,8 +23,8 @@ Lee solo la voz, de corrido, una vez. Después, escena por escena:
 
 ## Fase `storyboard`
 
-El digesto trae la huella de esta fase y la ruta de cada cuadro. Mira primero `hoja.jpg` y abre solo los cuadros donde algo no se lea o no se entienda. Comprueba: la voz de cada escena es la aprobada, palabra por palabra; el cuadro
-muestra lo que `se_ve` prometió; se lee el texto; los colores y el logo son los del cliente; no hay handle, «Sígueme en» ni
+El digesto trae la huella, la ruta de cada cuadro y las propuestas de animación de cada escena. Mira primero `hoja.jpg` y abre solo los cuadros dudosos. Comprueba: la voz es la aprobada, palabra por palabra; el cuadro
+muestra lo que dice su propuesta; las otras propuestas son de verdad distintas y posibles; se lee el texto; los colores y el logo son los del cliente; no hay handle, «Sígueme en» ni
 anuncios; nada en la imagen afirma algo que la ficha no sostiene (un mapa, un rótulo, una bandera, un uniforme).
 
 ## Fase `video`

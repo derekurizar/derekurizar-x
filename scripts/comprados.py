@@ -34,8 +34,12 @@ Subcomandos (PROYECTO = carpeta, id o un sufijo único; --video N solo hace falt
         anota el paso con su fecha. Niega (exit 1): una ronda de más sin --extra-cobrada, aceptar la propuesta sin el
         anticipo, cerrar los insumos sin documentación completa, aprobar lo que no se ha enviado, el storyboard sin su 30 %
         y la entrega final sin su 20 %. Aprobar el guion CONGELA su texto; --volver reabre una fase ya aprobada
-  costo PROYECTO [--video N] --fase F --tokens N --minutos M [--nota …]
-        apunta lo que costó producir un paso (tokens y minutos de agentes); `estado` lo suma. Queda en proyecto.json
+  costo PROYECTO [--video N] [--capitulo K] --fase F --tokens N --minutos M [--nota …]
+        apunta lo que costó producir un paso (tokens y minutos de agentes); `estado` lo suma por fase y, con capítulos, dice
+        cuánto cuesta cada uno. Queda en proyecto.json
+  ensayo PROYECTO [--formato F]
+        copia el proyecto a <id>-ensayo, donde el guion ya revisado cuenta como aprobado, para ensayar el storyboard. Ahí todo
+        sale sellado «ENSAYO · NO ENVIAR» y no se anotan envíos, pagos ni aprobaciones; el proyecto del cliente no cambia
   check [PROYECTO]
         valida tarifas.json (pagos = 100 %, tramos en orden, fases y extras), los proyecto.json y la privacidad (nada de un
         cliente en archivos que git publicaría)
@@ -284,6 +288,24 @@ def anotar(P, fecha, evento, nota=None):
 
 def carpeta_video(P, V):
     return os.path.join("videos", f"{V['n']:02d}-{V['slug']}")
+
+
+SELLO_ENSAYO = "ENSAYO · NO ENVIAR"
+
+
+def id_real(P):
+    """El id del proyecto del cliente: un ensayo (`comprados.py ensayo`) es copia de uno y trabaja sobre sus mismos TRABAJOs."""
+    return (P.get("ensayo") or {}).get("de") or P["id"]
+
+
+def sello(P, borrador):
+    """Lo que un documento lleva estampado: el sello de ensayo, BORRADOR (falta emisor.json) o nada."""
+    return SELLO_ENSAYO if P.get("ensayo") else borrador
+
+
+def no_en_ensayo(P, que):
+    if P.get("ensayo"):
+        raise Negado(f"{P['id']} es un ensayo de {P['ensayo']['de']}: {que} se anota en el proyecto del cliente, no aquí")
 
 
 def nuevo_video(T, n, slug, duracion, formato, titulo=None, tema=None, voz=None):
@@ -720,7 +742,8 @@ class Doc:
         if portada:
             self.paginas.append(f'<section class="pagina portada">{cuerpo}' + "{PIE}</section>")
         else:
-            cab = (f'<header class="cabeza"><span>{esc(self.corto)}</span><span>{esc(self.codigo)}</span></header>')
+            marca = f" · {self.borrador}" if isinstance(self.borrador, str) else ""
+            cab = (f'<header class="cabeza"><span>{esc(self.corto)}</span><span>{esc(self.codigo + marca)}</span></header>')
             self.paginas.append(f'<section class="pagina">{cab}<div class="cuerpo">{cuerpo}</div>' + "{PIE}</section>")
 
     def html(self):
@@ -743,7 +766,7 @@ def bloque_contacto(E):
 
 def portada(D, sobre, titulo, subtitulo, meta, para=None):
     E = D.E
-    b = '<div class="borrador">BORRADOR</div>' if D.borrador else ""
+    b = f'<div class="borrador">{esc(D.borrador if isinstance(D.borrador, str) else "BORRADOR")}</div>' if D.borrador else ""
     meta_h = "".join(f'<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>' for k, v in meta)
     para_h = (f'<div class="para"><p class="rotulo">Preparado para</p><p class="quien">{esc(para[0])}</p>'
               + (f'<p class="det">{esc(para[1])}</p>' if para[1] else "") + "</div>") if para else ""
@@ -1312,6 +1335,7 @@ def envios(V, fid):
 def anotar_envio(P, V, clase, fecha, archivos, huella=None):
     """Anota una versión enviada al cliente. `clase`: guion | storyboard | revision | final. → el número de versión."""
     fase = {"revision": "video", "final": "entrega"}.get(clase, clase)
+    no_en_ensayo(P, "lo que se le manda al cliente")
     if P.get("pausa"):
         raise Negado("el proyecto está en pausa: usa --reanudar")
     if V["fase"] != fase and not (clase == "final" and V["fase"] == "garantia"):   # en la garantía se repone un final corregido
@@ -1335,6 +1359,8 @@ def siguiente_pendiente(P):
 
 def avanzar(T, P, accion, fecha, nota=None, valor=None, extra_cobrada=False, video=None):
     """Aplica un paso sobre P (en memoria). Levanta Negado si no se permite. En «produccion» el paso es de UN video."""
+    if accion in ("aprobar", "pago", "volver"):
+        no_en_ensayo(P, {"aprobar": "una aprobación", "pago": "un pago", "volver": "reabrir una fase"}[accion])
     if P.get("pausa") and accion not in ("reanudar", "pago"):
         raise Negado(f"el proyecto está en pausa desde {P['pausa']}: usa --reanudar")
     if accion == "pausa":
@@ -1556,6 +1582,8 @@ def resumen_video(T, P, V, fecha):
         out.append("    aprobado: " + " · ".join(f"{f} v{x['v']} ({x['fecha']})" for f, x in V["aprobado"].items()))
     out.append("    pagos: " + " · ".join(f"{p['id']} {p['porcentaje']} %: {'✓ ' + V['pagos'][p['id']] if V['pagos'].get(p['id']) else 'pendiente'}" for p in T["pagos"] if p["id"] in V["pagos"]))
     s = siguiente_video(P, V)
+    if s and P.get("ensayo"):
+        s = s.split(" → mandarlo")[0] + " (ensayo: no se manda)"
     if s:
         out.append("    siguiente: " + s)
     return out
@@ -1564,6 +1592,8 @@ def resumen_video(T, P, V, fecha):
 def resumen(T, P, fecha):
     fase = P["fase"]
     lineas = [f"{P['id']} · {P['cliente']['nombre']} · {P['nombre']} · {len(P['videos'])} video(s)"]
+    if P.get("ensayo"):
+        lineas.append(f"  {SELLO_ENSAYO}: copia de {P['ensayo']['de']} del {P['ensayo']['fecha']}; aquí no se anotan envíos, pagos ni aprobaciones")
     lineas.append(f"  fase: {fase}" + (f" (EN PAUSA desde {P['pausa']})" if P.get("pausa") else ""))
     C = P.get("cotizacion")
     if C:
@@ -1647,6 +1677,16 @@ def lineas_abiertas(carpeta, P):
     C = P.get("costos") or []
     if C:
         out.append(f"  producción hasta hoy: {sum(c.get('tokens') or 0 for c in C):,} tokens · {sum(c.get('minutos') or 0 for c in C):g} min de agentes ({len(C)} apunte(s))")
+        por = {}
+        for c in C:
+            por.setdefault(c.get("fase") or "—", []).append(c)
+
+        def fase_txt(f, cs):   # con capítulos apuntados, lo que cuesta cada uno: de ahí sale cuánto falta
+            caps = [c for c in cs if c.get("capitulo")]
+            cada = f"; {len(caps)} capítulo(s), ≈ {sum(c['tokens'] for c in caps) / len(caps):,.0f} tokens y {sum(c['minutos'] for c in caps) / len(caps):.0f} min cada uno" if caps else ""
+            return f"{f} {sum(c.get('tokens') or 0 for c in cs):,} tokens y {sum(c.get('minutos') or 0 for c in cs):g} min{cada}"
+        if len(por) > 1 or any(c.get("capitulo") for c in C):
+            out.append("    por fase: " + " · ".join(fase_txt(f, cs) for f, cs in por.items()))
     return out
 
 
@@ -1656,9 +1696,10 @@ def cmd_costo(a, base):
     if a.tokens < 0 or a.minutos < 0:
         print("ERROR: --tokens y --minutos no son negativos", file=sys.stderr)
         return 2
-    P.setdefault("costos", []).append({"fecha": hoy(a.fecha).isoformat(), "video": a.video, "fase": a.fase, "tokens": a.tokens, "minutos": a.minutos, **({"nota": a.nota} if a.nota else {})})
+    P.setdefault("costos", []).append({"fecha": hoy(a.fecha).isoformat(), "video": a.video, "fase": a.fase, "tokens": a.tokens, "minutos": a.minutos,
+                                       **({"capitulo": a.capitulo} if a.capitulo else {}), **({"nota": a.nota} if a.nota else {})})
     guardar(carpeta, P)
-    print(f"OK {P['id']}: {a.fase}" + (f" del video {a.video}" if a.video else "") + f" · {a.tokens:,} tokens · {a.minutos:g} min")
+    print(f"OK {P['id']}: {a.fase}" + (f" del video {a.video}" if a.video else "") + (f", capítulo {a.capitulo}" if a.capitulo else "") + f" · {a.tokens:,} tokens · {a.minutos:g} min")
     return 0
 
 
@@ -1781,6 +1822,63 @@ def cmd_check(a, base):
     return 0
 
 
+# ---------------------------------------------------------------- ensayo
+def cmd_ensayo(a, base):
+    """Copia el proyecto a <id>-ensayo para ensayar el storyboard antes de que el cliente apruebe el guion: en la copia, el guion que
+    ya pasó al revisor cuenta como aprobado. Repetirlo trae los guiones y las fichas de hoy sin tocar lo ya ensayado."""
+    import encargo as EN
+    T = cargar_tarifas(base)
+    carpeta, P = abrir(base, a.proyecto)
+    try:
+        no_en_ensayo(P, "un ensayo nuevo")
+        if P["fase"] != "produccion":
+            raise Negado(f"{P['id']} está en «{P['fase']}»: se ensaya un proyecto en producción, con al menos un guion revisado")
+        if a.formato and a.formato not in T["formatos_validos"]:
+            raise Negado(f"formato inválido: {a.formato} ({', '.join(T['formatos_validos'])})")
+    except Negado as e:
+        print(f"NEGADO: {e}", file=sys.stderr)
+        return 1
+    fecha, dest = hoy(a.fecha).isoformat(), carpeta + "-ensayo"
+    ya = os.path.isfile(os.path.join(dest, "proyecto.json"))
+
+    def fuera(d, nombres):   # lo ensayado (storyboard, video) es de la copia; su proyecto.json, también
+        en_video = os.path.basename(os.path.dirname(d)) == "videos"
+        return [n for n in nombres if (en_video and n in ("storyboard", "revision", "final")) or (ya and d == carpeta and n == "proyecto.json")]
+    shutil.copytree(carpeta, dest, dirs_exist_ok=True, ignore=fuera)
+    Q = leer_json(os.path.join(dest, "proyecto.json"))
+    Q.update(id=os.path.basename(dest), ensayo={"de": P["id"], "fecha": fecha})
+    entran, fuera_ = [], []
+    for V in P["videos"]:
+        W = next((w for w in Q["videos"] if w["n"] == V["n"]), None)
+        E, de = EN.Encargo(base, P["id"], V["n"]), f"video {V['n']}"
+        if W is None or not E.tiene("guion.json"):
+            fuera_.append(f"{de}: todavía no tiene guion")
+            continue
+        crear_carpetas_video(dest, Q, W)
+        falta = EN.falta_revisor(E, "guion")
+        if falta:
+            fuera_.append(f"{de}: {falta}")
+            continue
+        if W["formatos"] == [FORMATO_PENDIENTE]:
+            if not a.formato:
+                fuera_.append(f"{de}: su formato sigue por definir; el ensayo lo fija con --formato F")
+                continue
+            W["formatos"] = [a.formato]
+        huella, previa = EN.huella_guion(E.guion()), (W["aprobado"].get("guion") or {}).get("huella")
+        if W["fase"] in ("pendiente", "guion"):
+            W["fase"] = "storyboard"
+            W["fases"]["guion"]["aprobada"] = W["fases"]["storyboard"]["inicio"] = fecha
+        W["aprobado"]["guion"] = {"v": max(1, len(envios(V, "guion"))), "fecha": fecha, "huella": huella, "ensayo": True}
+        entran.append(de + (" (el guion cambió desde el ensayo anterior: repite `encargo.py maqueta`)" if previa and previa != huella else ""))
+    anotar(Q, fecha, "ensayo" + (" (se actualizó)" if ya else ""), f"copia de {P['id']}: " + (", ".join(entran) or "ningún video"))
+    guardar(dest, Q)
+    print(f"OK {Q['id']}: {SELLO_ENSAYO.lower()}; con el guion como aprobado: {', '.join(entran) or 'ningún video'}")
+    for x in fuera_:
+        print("  no entra · " + x)
+    print(f"Sigue con `encargo.py maqueta {Q['id']} --video N`; el proyecto del cliente ({P['id']}) no cambió.")
+    return 0 if entran else 1
+
+
 # ---------------------------------------------------------------- documentar
 def cmd_documentar(a, base):
     import encargo_docs as ED
@@ -1865,11 +1963,18 @@ def main(argv=None):
     co.add_argument("proyecto")
     co.add_argument("--video", type=int)
     co.add_argument("--fase", required=True, help="documentacion, guion, storyboard, video…")
+    co.add_argument("--capitulo", type=int, help="el capítulo, si el apunte es de uno solo (el 3D se hace por capítulo)")
     co.add_argument("--tokens", type=int, required=True)
     co.add_argument("--minutos", type=float, required=True)
     co.add_argument("--nota")
     co.add_argument("--fecha")
     co.set_defaults(fn=cmd_costo)
+
+    en = sub.add_parser("ensayo", help="copia el proyecto a <id>-ensayo para ensayar el storyboard con el guion revisado como aprobado (no se manda ni se cobra)")
+    en.add_argument("proyecto")
+    en.add_argument("--formato", help="el formato del ensayo, si el del video sigue por definir")
+    en.add_argument("--fecha")
+    en.set_defaults(fn=cmd_ensayo)
 
     k = sub.add_parser("check", help="valida tarifas y proyectos")
     k.add_argument("proyecto", nargs="?")

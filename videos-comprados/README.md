@@ -103,6 +103,8 @@ videos-comprados/
   tarifas.json          la única fuente de precios, fases, pagos y términos
   emisor.json           tus datos (fuera de git) · emisor.ejemplo.json, la muestra
   plantillas/           cotizacion.html · guion.html · storyboard.html (las llena el script) · brief.md · solicitud.md
+  animaciones.json      los tipos de animación que se le proponen al cliente en el storyboard (lista cerrada)
+  muestrario/           una imagen genérica por tipo, de trabajos anteriores (nada de un cliente)
   proyectos/<AAAA-MM-DD>-<cliente>-<slug>/          (TODO fuera de git)
     proyecto.json  brief.md  01-propuesta/
     documentacion/      general/ (todos los videos) · 01-<video>/ (solo ese) · marca/ · solicitud.md · indice.json · _texto/
@@ -124,6 +126,18 @@ sus opciones y el documento de cada una), las preguntas de dato o de concepto de
 (quién aprueba, el uso, el formato). Cada una dice qué supone el guion mientras tanto, a qué escena afecta y dónde contestar; la
 escena lleva la nota «Por confirmar». Una página bajada de un `enlaces.md` sale como «Fuente pública». Con la propuesta
 aceptada, `video <proyecto> <slug> --formato F` cambia cuál formato (no cuántos) hasta antes del storyboard.
+
+**El storyboard propone.** Cada escena llega con dos o tres maneras de animarla, de tipos distintos de `animaciones.json`, y
+una recomendada, que es la que se construye y la que sale en los cuadros (EN4, `encargo3d.py propuestas`). El PDF abre con todo
+el video en miniaturas y el muestrario de los tipos, y después va una hoja por escena: sus tres cuadros, la voz, lo que se lee,
+las propuestas con una casilla cada una y dónde comentar. La escena que depende de una pregunta del guion todavía abierta lleva
+«Dato por confirmar». Lo que el cliente marque se anota con `encargo.py elegir <proyecto> --video N 7=B`, que dice qué capítulos
+rehacer.
+
+**Ensayar antes de la aprobación.** `comprados.py ensayo <proyecto>` copia el proyecto a `<proyecto>-ensayo` y ahí el guion que
+ya pasó al revisor cuenta como aprobado: sirve para adelantar el storyboard o probar la fase. Sus documentos salen sellados
+«ENSAYO · NO ENVIAR» y el código se niega a anotar ahí envíos, pagos o aprobaciones. Trabaja sobre los mismos TRABAJOs del
+proyecto, así que lo construido sirve cuando el guion se apruebe de verdad; repetir `ensayo` trae el guion de hoy.
 
 **Lo que pide quien encarga.** `definir <proyecto> direccion="…"` guarda cómo debe sonar y abrir el guion; llega al guionista y
 al revisor y manda sobre sus guías. La primera escena no anuncia el video, y la primera versión se pasa a lo más un 5 % de lo
@@ -163,7 +177,7 @@ arrancas tú, y ni ella ni los agentes le escriben al cliente. Por debajo usa `s
 | Documentación | tú pones los archivos | `comprados.py documentar` | `documentacion/indice.json` y el texto de cada uno, con su página |
 | Ficha | `encargo-documentalista` | `encargo.py ficha` (EN1) | cada dato con su documento, su página y su cita |
 | Guion | `encargo-guionista` → `encargo-revisor` | `encargo.py guion` (EN2) | `guion/guion-vN.pdf` |
-| Storyboard | Workflow `encargo3d` → `encargo-revisor` | `encargo.py maqueta`, `cuadros`, `storyboard` (EN3) | `storyboard/storyboard-vN.pdf`, las muestras de voz y de música |
+| Storyboard | Workflow `encargo3d` → `encargo-revisor` | `encargo.py maqueta`, `cuadros`, `storyboard`, `elegir` (EN3, EN4) | `storyboard/storyboard-vN.pdf`, las muestras de voz y de música |
 | Video | la voz y `video3d.py producir` → `encargo-revisor` | `encargo.py revision` | `revision/…-revision-vN_<formato>.mp4`, con marca de agua en todo el video |
 | Final | — | `encargo.py final` | `final/<video>_<formato>.mp4` y `.srt` |
 

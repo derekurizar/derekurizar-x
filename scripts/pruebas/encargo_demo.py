@@ -166,8 +166,22 @@ def _patio():
                  "ilustrativa": "patio genérico: no es la casa de nadie"}}
 
 
+def propuestas(T, tres=()):
+    """Deja en el TRABAJO las propuestas de animación de cada escena aprobada (EN4): dos, y tres en las escenas de `tres`."""
+    st = CO.leer_json(os.path.join(T, "video3d.json"))
+    def una(i, tipo, n):
+        return {"id": i, "tipo": tipo, "encuadre": "medio", "se_ve": "El patio en miniatura, con lo que nombra la voz en primer plano.",
+                "se_mueve": "Lo que nombra la voz se enciende y la cámara se le acerca.", "por_que": "Se entiende de un vistazo qué parte del patio hace el trabajo."}
+    esc = [{"cliente": x["n"], "propuestas": [una("A", "recorrido", x["n"]), una("B", "corte", x["n"])] + ([una("C", "esquema", x["n"])] if x["n"] in tres else []),
+            "recomendada": "A", "razon": "El patio completo deja ver de dónde viene y a dónde va cada cosa.", "paso": "La cámara sigue el tubo hasta el lugar siguiente."} for x in st["encargo"]["escenas"]]
+    CO.escribir_json(os.path.join(T, "propuestas.json"), {"escenas": esc})
+    return esc
+
+
 def guion_3d(T):
-    """El guion 3D de prueba del video 1, con piezas que ya existen (el tanque es un sustituto) → el dict que va a guion.json."""
+    """El guion 3D de prueba del video 1, con piezas que ya existen (el tanque es un sustituto) → el dict que va a guion.json.
+    Deja además las propuestas de animación del TRABAJO: el storyboard las exige."""
+    propuestas(T, tres=(2,))
     st = CO.leer_json(os.path.join(T, "video3d.json"))
     ap = {e["n"]: e for e in st["encargo"]["escenas"]}
     patio = _patio()
@@ -191,6 +205,7 @@ def guion_3d(T):
 def guion_3d_simple(T):
     """Un guion 3D cualquiera para un TRABAJO de encargo (los capítulos del video 2): el patio de guion_3d, una toma por escena
     aprobada, la cámara que va de un lugar a otro y un rótulo por oración. Sirve para probar el camino, no para enseñarlo."""
+    propuestas(T)
     st = CO.leer_json(os.path.join(T, "video3d.json"))
     E = st["encargo"]
     patio = _patio()

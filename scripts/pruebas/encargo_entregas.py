@@ -195,6 +195,76 @@ def dos_capitulos(tmp):
     ok(os.path.getsize(EE.marca_de_agua(E, "9:16", 1, m)) > 5000 and not os.path.exists(m[:-4] + ".html"), "la marca de agua en vertical")
 
 
+def el_ensayo():
+    """El ensayo: una copia donde el guion ya revisado cuenta como aprobado. El proyecto del cliente no cambia y en la copia no se
+    anotan pagos, aprobaciones ni envíos. De paso, las hojas nuevas del storyboard: propuestas, vistazo, muestrario y `elegir`."""
+    tmp = tempfile.mkdtemp(prefix="ensayo-")
+    try:
+        DEMO.armar(tmp)
+        ok("no entra" in cli_falla(tmp, "ensayo", "biodigestor"), "sin un guion revisado no hay qué ensayar")
+        E = EN.Encargo(tmp, "biodigestor", 1)
+        revisor(E, "guion")
+        antes = open(os.path.join(E.carpeta, "proyecto.json"), encoding="utf-8").read()
+        out = cli_falla(tmp, "ensayo", "biodigestor", "--fecha", "2026-12-19")
+        v = ("biodigestor-ensayo", "--video", "1")
+        X = EN.Encargo(tmp, "biodigestor-ensayo", 1)
+        ok("video 1" in out and X.V["fase"] == "storyboard" and X.V["aprobado"]["guion"]["huella"] == EN.huella_guion(E.guion()) and X.P["ensayo"]["de"] == E.P["id"],
+           "en el ensayo el guion revisado cuenta como aprobado: " + out)
+        ok(EN.Encargo(tmp, "biodigestor-ensayo", 2).V["fase"] != "storyboard" and "no entra · video 2" in out, "el video sin guion revisado no entra al ensayo")
+        ok(open(os.path.join(E.carpeta, "proyecto.json"), encoding="utf-8").read() == antes, "el proyecto del cliente no cambia")
+        ok(all(negado(tmp, "avanzar", *v, *x) for x in (("--pago", "storyboard"), ("--aprobar",))) and "NEGADO" in cli_falla(tmp, "ensayo", "biodigestor-ensayo"),
+           "en un ensayo no se anotan pagos ni aprobaciones, y no se ensaya un ensayo")
+        ok("ENSAYO" in DEMO.cli(tmp, "estado", "biodigestor-ensayo") and "ENSAYO" not in DEMO.cli(tmp, "estado", "biodigestor"), "el tablero dice cuál es el ensayo")
+        ok("--musica-alt" in correr(tmp, "maqueta", *v, "--musica-alt", "no-existe")[1], "una alternativa de música que no está en el catálogo se niega")
+        ok(correr(tmp, "maqueta", *v, "--musica-alt", "cacao-1,cielo-1")[0] == 0 and EN.trabajos(X)[0][1] == EN.carpeta_trabajo(E, 1, 1) and "ensayo" not in os.path.basename(EN.trabajos(X)[0][1]),
+           "el ensayo trabaja sobre los TRABAJOs del proyecto: lo construido sirve después")
+        T = EN.trabajos(X)[0][1]
+        CO.escribir_json(os.path.join(T, "guion.json"), DEMO.guion_3d(T))
+        os.remove(os.path.join(T, "propuestas.json"))
+        ok("propuestas de animación" in correr(tmp, "cuadros", *v)[1], "sin propuestas no hay cuadros ni storyboard")
+        PR = DEMO.propuestas(T, tres=(2,))
+        cuadros_de_prueba(X)
+        revisor(X, "storyboard")
+        rc, out = correr(tmp, "digesto", *v, "--para", "revisor")
+        ok(rc == 0 and "propuesta A (Recorrido por la maqueta" in out and "las otras: B Vista por dentro" in out, "el revisor lee la propuesta de cada escena")
+        rc, out = correr(tmp, "storyboard", *v, "--sin-muestra", "--sin-pdf", "--fecha", "2026-12-20")
+        html = open(X.ruta("storyboard", "storyboard-v1.html"), encoding="utf-8").read() if rc == 0 else ""
+        G = X.guion()
+        ok(rc == 0 and html.count(CO.SELLO_ENSAYO) > len(G["escenas"]) and "todavía sin aprobar" in html, "el storyboard de un ensayo va sellado en cada hoja: " + out)
+        ok(html.count('class="escena-hoja"') == len(G["escenas"]) == html.count('class="prop rec"') and html.count('class="prop"') == len(G["escenas"]) + 1
+           and html.count('class="caja"') == 2 * len(G["escenas"]) + 1 + 3 and html.count("Comentarios de esta escena") == len(G["escenas"]),
+           "una hoja por escena, con sus propuestas, una casilla por propuesta y dónde comentar")
+        ok("El video de un vistazo" in html and html.count('class="mini"') == len(G["escenas"]) and "Recorrido por la maqueta (%d)" % len(G["escenas"]) in html, "el vistazo trae todas las escenas con su tipo")
+        ok("Los tipos de animación" in html and html.count('class="tipo-m"') == 3 and "muestrario/corte.jpg" in html, "el muestrario trae solo los tipos que se proponen")
+        ok(("Dato por confirmar" in html) == bool(EE.abiertas_por_escena(X, G)), "la escena que depende de una pregunta abierta va marcada")
+        ok("muestra-musica-v1-C.mp3" in html and "(recomendada)" in html and os.path.isfile(X.ruta("storyboard", "muestra-musica-v1-B.mp3"))
+           and len(CO.leer_json(X.ruta("storyboard", "storyboard-v1.json"))["archivos"]) == 4, "con alternativas de música, el cliente oye las tres y marca una")
+        ok("colores de su marca" not in html and "colores de su marca" in EE.PROVISIONAL_COLOR, "con el color del cliente no se pregunta por los colores")
+        ok(correr(tmp, "enviado", *v, "--que", "storyboard")[0] != 0 and not (X.V.get("envios") or {}).get("storyboard"), "un ensayo no se anota como enviado")
+        # un avance: solo algunos capítulos, para mirarlo por dentro; no es una versión ni se puede enviar
+        J = CO.leer_json(X.ruta("storyboard", "cuadros", "cuadros.json"))
+        CO.escribir_json(X.ruta("storyboard", "cuadros", "cuadros.json"), dict(J, capitulos=[1]))
+        rc, out = correr(tmp, "storyboard", *v, "--sin-pdf")
+        av = X.ruta("storyboard", "avance", "avance-c1.html")
+        ok(rc == 0 and os.path.isfile(av) and EE.SELLO_AVANCE in open(av, encoding="utf-8").read() and "../cuadros/escena-01-3.jpg" in open(av, encoding="utf-8").read()
+           and not os.path.isfile(X.ruta("storyboard", "storyboard-v2.html")), "con cuadros de solo algunos capítulos sale un avance sellado, no una versión: " + out)
+        ok("este video tiene los capítulos" in correr(tmp, "cuadros", *v, "--capitulo", "7")[1], "un avance pide capítulos que existan")
+        CO.escribir_json(X.ruta("storyboard", "cuadros", "cuadros.json"), J)
+        # el cliente marca otra propuesta
+        ok(correr(tmp, "elegir", *v, "9=B")[0] != 0 and correr(tmp, "elegir", *v, "2=D")[0] != 0 and correr(tmp, "elegir", *v, "1=C")[0] != 0
+           and CO.leer_json(os.path.join(T, "propuestas.json"))["escenas"] == PR, "una elección que no existe no toca nada")
+        rc, out = correr(tmp, "elegir", *v, "1=A", "2=C")
+        P2 = CO.leer_json(os.path.join(T, "propuestas.json"))["escenas"]
+        ok(rc == 0 and [x.get("elegida") for x in P2[:3]] == ["A", "C", None] and '"desde": "ronda"' in out and "Escena 2: el cliente eligió la propuesta C (Esquema con piezas" in out
+           and "Escena 1" not in out, "`elegir` anota la propuesta del cliente y pide rehacer solo lo que cambia: " + out)
+        ok("el 3D cambió después de sacar los cuadros" in correr(tmp, "storyboard", *v, "--sin-muestra", "--sin-pdf")[1], "con otra propuesta elegida, los cuadros y la revisión son de otra versión")
+        # repetir el ensayo trae el guion de hoy y conserva lo ensayado
+        out = cli_falla(tmp, "ensayo", "biodigestor", "--fecha", "2026-12-21")
+        ok("se actualizó" in str(EN.Encargo(tmp, "biodigestor-ensayo", 1).P["historial"][-1]) and os.path.isfile(X.ruta("storyboard", "storyboard-v1.html")), "repetir el ensayo conserva lo ya ensayado: " + out)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def cuadros_de_prueba(E):
     """Lo que deja `encargo.py cuadros`, con una imagen lisa en vez del 3D."""
     d = E.ruta("storyboard", "cuadros")
@@ -211,12 +281,14 @@ def cuadros_de_prueba(E):
 
 def main():
     con_pdf = "--sin-pdf" not in sys.argv and not os.environ.get("RAPIDO")
-    # los tres momentos: empieza, termina antes de irse, y el principal cuando ya se lee todo
+    # los tres momentos: empieza, a la mitad, y cómo queda (lo último en que se lee todo)
     maq = {"duracion_s": 30, "capa": {"titulares": [{"t": 12, "hasta": 19}], "cifras": [{"t": 14, "hasta": 19}]}, "marcas": []}
     a, b, c = EE.momentos(maq, 10, 20)
-    ok(10 <= a < c < b <= 19.6 and c >= 14.7, f"los tres momentos: {a}, {b}, {c}")
+    ok(10 <= a < b < c <= 18.7 and c >= 18 and b < 14.7, f"los tres momentos: empieza, a la mitad y cómo queda, con todo lo que se lee todavía a la vista: {a}, {b}, {c}")
     a, b, c = EE.momentos({"duracion_s": 30, "capa": {}, "marcas": []}, 10, 20)
-    ok(a < c < b, "sin textos, el principal es el del medio")
+    ok(a < b < c == 19.5, "sin textos, la escena queda como termina")
+    a, b, c = EE.momentos({"duracion_s": 30, "capa": {"titulares": [{"t": 10, "hasta": 13}]}, "marcas": []}, 10, 20)
+    ok(c <= 12.7 and b == 19.5, "si lo que se lee se va pronto, el cuadro grande lo conserva y el otro es el final")
     a, b, c = EE.momentos(maq, 10, 10.5)
     ok(10 <= min(a, b, c) and max(a, b, c) <= 10.5, "una escena muy corta no se sale de sí misma")
     tmp = tempfile.mkdtemp(prefix="entregas-")
@@ -269,7 +341,7 @@ def main():
         revisor(E, "storyboard")
         rc, out = correr(tmp, "storyboard", *v, "--sin-pdf", "--fecha", "2026-12-21")
         html = open(E.ruta("storyboard", "storyboard-v2.html"), encoding="utf-8").read()
-        ok(rc == 0 and "Cambió la escena 3;" in html and html.count("class=nueva") == 1, "la v2 marca solo la escena que cambió: " + out)
+        ok(rc == 0 and "Cambió la escena 3;" in html and html.count('class="nueva"') == 1, "la v2 marca solo la escena que cambió: " + out)
         open(E.ruta("storyboard", "storyboard-v2.pdf"), "w").write("x")
         g["escenas"][k]["camara"][0]["dist_m"] = 22
         CO.escribir_json(os.path.join(T, "guion.json"), g)
@@ -294,6 +366,7 @@ def main():
         ok(E.V["fase"] == "video" and E.V["aprobado"]["storyboard"]["v"] == 2 and E.V["aprobado"]["storyboard"]["huella"] == EE.huella_3d(E), "lo aprobado guarda la huella de lo que se ve")
         el_video(tmp, v)
         dos_capitulos(tmp)
+        el_ensayo()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
         shutil.rmtree(publico, ignore_errors=True)

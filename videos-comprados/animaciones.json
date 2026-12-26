@@ -1,0 +1,14 @@
+{
+ "nota": "Los tipos de animación que se le proponen a un cliente en el storyboard (propuestas.json de cada capítulo, gate EN4). Lista cerrada: los nombres y las descripciones son los que lee el cliente en el muestrario. Cada uno lleva su imagen genérica en videos-comprados/muestrario/<id>.jpg.",
+ "tipos": [
+  {"id": "recorrido", "nombre": "Recorrido por la maqueta", "que_es": "La cámara viaja por un lugar en miniatura y se detiene donde la voz nombra algo.", "sirve": "Mostrar un lugar o varias partes de un mismo sitio."},
+  {"id": "mecanismo", "nombre": "Mecanismo paso a paso", "que_es": "Algo se arma o funciona delante de la cámara, una parte por oración.", "sirve": "Explicar cómo funciona un proceso o un trámite."},
+  {"id": "corte", "nombre": "Vista por dentro", "que_es": "Un objeto o un terreno se abre en corte y deja ver lo que normalmente no se ve.", "sirve": "Lo que pasa bajo tierra o dentro de una máquina."},
+  {"id": "mapa", "nombre": "Mapa que se enciende", "que_es": "El país o una región vistos desde arriba; se encienden los lugares que la voz nombra.", "sirve": "Decir dónde ocurre algo o cuánto cambia de un lugar a otro."},
+  {"id": "cifra", "nombre": "La cifra con su objeto", "que_es": "Un número grande junto a lo que mide, que crece hasta su valor.", "sirve": "Un dato que el público debe recordar."},
+  {"id": "comparacion", "nombre": "Lado a lado", "que_es": "Dos situaciones en la misma mesa: con y sin, antes y después.", "sirve": "Mostrar qué cambia entre un caso y otro."},
+  {"id": "personas", "nombre": "Personas en la escena", "que_es": "Figuras que hacen algo en un lugar: una familia, un técnico, una fila.", "sirve": "Mostrar a quién le afecta y cómo."},
+  {"id": "documento", "nombre": "El documento sobre la mesa", "que_es": "Una hoja, un formulario o un artículo, con la línea que importa resaltada.", "sirve": "Citar una regla, un requisito o un trámite."},
+  {"id": "esquema", "nombre": "Esquema con piezas", "que_es": "Instituciones o pasos como fichas que se conectan una a una.", "sirve": "Explicar quién hace qué y en qué orden."}
+ ]
+}

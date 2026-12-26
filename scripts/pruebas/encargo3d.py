@@ -76,6 +76,34 @@ def main():
         T, st = TS[0][1], TS[0][2]
         ok(EN3.es(st) and st["encargo"]["ultimo"] and st["encargo"]["formatos"] == ["16:9"], "el TRABAJO nace en modo encargo")
         ok(EN3.contraste(st["encargo"]["marca"]["acento"], json.load(open(os.path.join(RAIZ, "design", "tokens.json")))["noche"]["paletas"][st["paleta"]]["fondo"]) >= 4, "el color del cliente se lee sobre el fondo")
+        # EN4: dos o tres propuestas de animación por escena, de tipos distintos, sin cifras nuevas y con una recomendada
+        PR = {"escenas": DEMO.propuestas(T, tres=(2,))}
+
+        def en4(cambio):
+            P = json.loads(json.dumps(PR))
+            cambio(P["escenas"])
+            return " ".join(EN3.revisar_propuestas(P, st)[0])
+        fallas, avisos = EN3.revisar_propuestas(PR, st)
+        ok(not fallas and len(avisos) == 1 and "Recorrido por la maqueta" in avisos[0], "EN4 pasa y avisa cuando muchas escenas seguidas usan el mismo tipo: %s %s" % (fallas, avisos))
+        ok("van 2 o 3 propuestas" in en4(lambda e: e[0]["propuestas"].pop()), "EN4: una sola propuesta no es una elección")
+        ok("del mismo tipo" in en4(lambda e: e[0]["propuestas"][1].update(tipo="recorrido")), "EN4: dos propuestas del mismo tipo no son dos opciones")
+        ok("no está en videos-comprados/animaciones.json" in en4(lambda e: e[0]["propuestas"][1].update(tipo="holograma")), "EN4: el tipo sale de la lista cerrada")
+        ok("no agrega cifras" in en4(lambda e: e[1]["propuestas"][0].update(se_ve="Un tanque de 300 litros.")) and not en4(lambda e: e[1]["propuestas"][0].update(se_ve="Los 40 kilogramos caen a la pila.")),
+           "EN4: una propuesta no trae un número que la escena no dice")
+        ok("`recomendada` es una de" in en4(lambda e: e[0].update(recomendada="D")) and "`elegida`" in en4(lambda e: e[0].update(elegida="C")), "EN4: la recomendada y la elegida son propuestas de esa escena")
+        ok("caben" in en4(lambda e: e[0]["propuestas"][0].update(se_mueve="x" * 200)) and "`paso` falta" in en4(lambda e: e[0].update(paso="")) and "`encuadre`" in en4(lambda e: e[0]["propuestas"][0].update(encuadre="cenital")),
+           "EN4: cada texto cabe en su ficha, y la escena dice su encuadre y su paso a la siguiente")
+        ok("una entrada por escena aprobada" in en4(lambda e: e.pop()), "EN4: ninguna escena aprobada se queda sin propuestas")
+        ok(EN3.elegida(dict(PR["escenas"][1], elegida="C"))["tipo"] == "esquema" and EN3.elegida(PR["escenas"][1])["id"] == "A", "se construye la que eligió el cliente y, si no ha elegido, la recomendada")
+        r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "encargo3d.py"), "propuestas", T], capture_output=True, text=True)
+        ok(r.returncode == 0 and "OK EN4" in r.stdout, "el gate EN4 es un comando: " + r.stdout + r.stderr)
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            EN3.digesto_propuestas(st, T)
+        ok("Lo que se construye en cada escena" in buf.getvalue() and "escena 2 · A (`recorrido`" in buf.getvalue(), "con propuestas, el director lee qué se construye")
+        os.remove(os.path.join(T, "propuestas.json"))
+        with contextlib.redirect_stdout(io.StringIO()) as buf:
+            EN3.digesto_propuestas(st, T)
+        ok("ANTES de direccion.json" in buf.getvalue() and "`mapa` · Mapa que se enciende" in buf.getvalue(), "sin propuestas, el director lee su contrato y los tipos")
         # EN3 y las reglas que no rigen
         g = DEMO.guion_3d(T)
 

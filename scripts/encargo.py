@@ -23,6 +23,7 @@ Uso:
   python3 scripts/encargo.py maqueta PROYECTO [--video N]          del guion aprobado al TRABAJO del motor 3D, uno por capítulo (EN3)
   python3 scripts/encargo.py cuadros PROYECTO [--video N]          tres momentos reales de cada escena, del guion 3D ya terminado
   python3 scripts/encargo.py storyboard PROYECTO [--video N]       storyboard/storyboard-vN.pdf y sus muestras (exige el visto bueno del revisor)
+  python3 scripts/encargo.py elegir PROYECTO [--video N] 7=B 12=C  la propuesta de animación que el cliente marcó en cada escena (y qué rehacer)
   python3 scripts/encargo.py revision PROYECTO [--video N]         revision/…-vN_<formato>.mp4: los capítulos unidos, con marca de agua en todo el video
   python3 scripts/encargo.py final PROYECTO [--video N]            final/…mp4 y .srt: el mismo render aprobado, sin marca (exige el último pago)
   python3 scripts/encargo.py enviado PROYECTO [--video N] --que guion|storyboard|revision|final   ya se le mandó: queda anotada la versión
@@ -545,7 +546,7 @@ def guion_aprobado(E):
 def carpeta_trabajo(E, k, de):
     """sesiones/video3d-enc-<proyecto>-<NN>[-cK]: fuera de git, como todo TRABAJO (y como todo lo del cliente)."""
     raiz = RAIZ if os.path.abspath(E.base) == os.path.abspath(CO.DIR_DEF) else E.base
-    return os.path.join(raiz, "sesiones", f"video3d-enc-{E.P['id'][11:]}-{E.V['n']:02d}" + (f"-c{k}" if de > 1 else ""))
+    return os.path.join(raiz, "sesiones", f"video3d-enc-{CO.id_real(E.P)[11:]}-{E.V['n']:02d}" + (f"-c{k}" if de > 1 else ""))
 
 
 def trabajos(E):
@@ -598,6 +599,10 @@ def cmd_maqueta(a, E):
             raise CO.Negado(f"la voz acordada es «{E.V['voz']}»: pasa su id con --voz-id")
         voz.update(nombre=E.V["voz"], voice_id=a.voz_id)
     cifras, hechos = datos_del_cliente(F)
+    alt = [x for x in re.split(r"[,\s]+", a.musica_alt or "") if x]
+    cat = {x["id"] for x in leer(os.path.join(RAIZ, "design", "musica", "catalogo.json"))["pistas"]}
+    if len(alt) > 2 or set(alt) - cat:
+        raise CO.Negado("--musica-alt: una o dos pistas de design/musica/catalogo.json, las alternativas que el cliente oye en su storyboard" + (f" (no existe: {', '.join(sorted(set(alt) - cat))})" if set(alt) - cat else ""))
     caps, seg = capitulos_de(G), estimar(G)[0]
     hoy = CO.hoy(None).isoformat()
     for k, (n, titulo, idx) in enumerate(caps, 1):
@@ -614,7 +619,7 @@ def cmd_maqueta(a, E):
                   estado=previo.get("estado") or "preparado")
         st["encargo"] = {
             "proyecto": E.P["id"], "video": E.V["n"], "capitulo": n, "de": len(caps), "ultimo": ultimo, "formatos": E.V["formatos"],
-            "voz": voz, "subtitulos": bool(a.subtitulos), "huella": huella_guion(G),
+            "voz": voz, "subtitulos": bool(a.subtitulos), "huella": huella_guion(G), "musica_alt": alt if a.musica_alt is not None else (previo.get("encargo") or {}).get("musica_alt") or [],
             "escenas": [{"n": e["n"], "texto": e["texto"], "en_pantalla": e.get("en_pantalla") or "", "se_ve": e.get("se_ve") or "", "datos": e.get("datos") or []} for e in esc],
             "cierre": {"frase": ci.get("frase") or "", "contacto": ci.get("contacto") or ""} if ultimo else None,
             "pronunciacion": {x["texto"]: x["lectura"] for x in G.get("pronunciacion") or [] if x.get("texto") and x.get("lectura")},
@@ -1106,14 +1111,18 @@ def main(argv=None):
     m = orden("maqueta", cmd_maqueta, "del guion aprobado al TRABAJO del motor 3D (uno por capítulo)")
     m.add_argument("--paleta", help="por defecto, la más cercana al color del cliente")
     m.add_argument("--musica", help="id de design/musica/catalogo.json")
+    m.add_argument("--musica-alt", metavar="ID[,ID]", help="una o dos pistas más: el cliente oye las tres y marca una en su storyboard (\"\" las quita)")
     m.add_argument("--voz-id", help="el voice_id, si la voz acordada no es la de la casa")
     m.add_argument("--subtitulos", action="store_true", help="quemados en el video (por defecto van solo en el .srt)")
     m.add_argument("--placa", action="store_true", help="el logo sobre una placa clara (un logo oscuro sobre fondo oscuro)")
-    orden("cuadros", lambda a, E: entregas().cmd_cuadros(a, E), "tres momentos reales de cada escena para el storyboard")
+    orden("cuadros", lambda a, E: entregas().cmd_cuadros(a, E), "tres momentos reales de cada escena para el storyboard").add_argument(
+        "--capitulo", metavar="K[,K]", help="solo esos capítulos: un avance para mirarlo por dentro (el del cliente lleva todos)")
     s = orden("storyboard", lambda a, E: entregas().cmd_storyboard(a, E), "la versión en PDF del storyboard para el cliente")
     s.add_argument("--sin-muestra", action="store_true", help="la muestra de voz va aparte (no exige muestra-voz.mp3)")
     s.add_argument("--sin-pdf", action="store_true", help="solo el HTML (pruebas)")
     s.add_argument("--fecha")
+    el = orden("elegir", lambda a, E: entregas().cmd_elegir(a, E), "anota la propuesta de animación que el cliente marcó en su storyboard (ESCENA=LETRA …)")
+    el.add_argument("eleccion", nargs="+", metavar="ESCENA=LETRA", help="por ejemplo 7=B 12=C")
     r = orden("revision", lambda a, E: entregas().cmd_revision(a, E), "el video completo con marca de agua")
     r.add_argument("--sin-voz", action="store_true", help="con la voz de prueba, para verlo tú (no se puede enviar)")
     r.add_argument("--fecha")

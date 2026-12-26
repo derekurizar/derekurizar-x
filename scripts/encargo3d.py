@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """encargo3d.py — el modo ENCARGO del motor de /video-3d: lo que cambia cuando el video es de un cliente.
 
-Lo usan video3d.py (gates y maqueta), maqueta3d.py (la capa) y encargo.py (que prepara el TRABAJO). No es un comando.
+Lo usan video3d.py (gates y maqueta), maqueta3d.py (la capa) y encargo.py (que prepara el TRABAJO). Su único comando:
+
+  python3 scripts/encargo3d.py propuestas TRABAJO      EN4: las 2 o 3 propuestas de animación de cada escena (exit 0 ok · 1 falla)
+
 Un TRABAJO de encargo trae `modo: "encargo"` y en `encargo` lo que manda el proyecto:
 
   {proyecto, video, capitulo, de, ultimo, formatos, voz, subtitulos, huella, escenas: [{n, texto, en_pantalla}], cierre: {frase, contacto},
@@ -14,6 +17,8 @@ Qué cambia frente a un video de las redes del usuario:
     `subtitulos: true`); el cierre es la tarjeta del cliente (logo o nombre, frase y contacto).
   · EN3: la voz del guion 3D es, palabra por palabra, la que el cliente aprobó; lo que aprobó que se lee, se lee; y ningún
     texto lleva una cifra que no salga de su documentación.
+  · EN4: antes de construir, cada escena trae en `propuestas.json` 2 o 3 formas de animarla, de tipos distintos de
+    videos-comprados/animaciones.json, y una recomendada: el cliente elige en su storyboard.
 """
 import os
 import re
@@ -165,6 +170,8 @@ def digesto(st, trabajo, para):
         print("\n## Lo que se puede dibujar (sus ids van en `escena.sostiene` y en `hechos`; lo demás, genérico o no se dibuja)\n")
         for h in hs:
             print("- `%s` · %s (%s)" % (h["id"], llano(h.get("hecho") or h.get("texto")), h.get("fuente") if isinstance(h.get("fuente"), str) else "documentos del cliente"))
+    if para == "director":
+        digesto_propuestas(st, trabajo)
     m = re.search(r"-c(\d+)$", os.path.basename(trabajo))
     if m and para == "director":   # el mismo video: mismo estilo y, si vuelve a un lugar, el mismo mundo
         for k in range(1, int(E.get("de") or 1) + 1):
@@ -175,6 +182,109 @@ def digesto(st, trabajo, para):
                 es_ = g.get("estilo")
                 print("\nEl capítulo %d ya está hecho: estilo `%s`, mundos %s. Es el MISMO video: mismo estilo y, si vuelves a un lugar, copia su mundo de `%s`."
                       % (k, es_.get("id") if isinstance(es_, dict) else es_, ", ".join("`%s`" % x for x in (g.get("mundos") or {"mundo": 1})), rg))
+
+
+# ---------------------------------------------------------------- EN4: las propuestas de cada escena
+LARGO = {"se_ve": 180, "se_mueve": 140, "por_que": 120}   # de cada propuesta: lo lee el cliente en la página de su escena
+LARGO_ESCENA = {"razon": 200, "paso": 120}
+ENCUADRES = ("abierto", "medio", "de cerca", "desde arriba")
+RACHA = 3   # escenas seguidas con el mismo tipo recomendado antes de avisar
+
+
+def tipos():
+    """{id: {nombre, que_es, sirve}} de videos-comprados/animaciones.json, en su orden."""
+    import json
+    with open(os.path.join(RAIZ, "videos-comprados", "animaciones.json"), encoding="utf-8") as fh:
+        return {t["id"]: t for t in json.load(fh)["tipos"]}
+
+
+def leer_propuestas(trabajo):
+    import json
+    r = os.path.join(trabajo, "propuestas.json")
+    if not os.path.isfile(r):
+        return None
+    with open(r, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def elegida(x):
+    """La propuesta que se construye en una escena: la que eligió el cliente o, mientras no elija, la recomendada."""
+    k = x.get("elegida") or x.get("recomendada")
+    return next((p for p in x.get("propuestas") or [] if p.get("id") == k), None)
+
+
+def revisar_propuestas(P, st):
+    """EN4 → (fallas, avisos). Una entrada por escena aprobada del capítulo, con 2 o 3 propuestas que de verdad sean distintas."""
+    f, av, T = [], [], tipos()
+    aprobadas = {x["n"]: x for x in de(st).get("escenas") or []}
+    esc = (P or {}).get("escenas") or []
+    if [x.get("cliente") for x in esc] != list(aprobadas):
+        return ["EN4 `escenas`: una entrada por escena aprobada de este capítulo y en su orden (`cliente`: %s)" % ", ".join(map(str, aprobadas))], av
+    for x in esc:
+        n, ps = x["cliente"], x.get("propuestas") or []
+        ids = [p.get("id") for p in ps]
+        if not 2 <= len(ps) <= 3 or ids != ["A", "B", "C"][:len(ps)]:
+            f.append("EN4 escena %s: van 2 o 3 propuestas con `id` A, B y C (hay %d: %s)" % (n, len(ps), ", ".join(map(str, ids)) or "ninguna"))
+            continue
+        malos = [str(p.get("tipo")) for p in ps if p.get("tipo") not in T]
+        if malos:
+            f.append("EN4 escena %s: el tipo «%s» no está en videos-comprados/animaciones.json (%s)" % (n, "», «".join(malos), ", ".join(T)))
+        elif len({p["tipo"] for p in ps}) < len(ps):
+            f.append("EN4 escena %s: dos propuestas del mismo tipo (%s) no son dos opciones: cada una de un tipo distinto" % (n, ", ".join(p["tipo"] for p in ps)))
+        dichos = set(re.findall(r"\d+", norm(aprobadas[n]["texto"] + " " + (aprobadas[n].get("en_pantalla") or ""))))
+        for p in ps:
+            for k, tope in LARGO.items():
+                t = llano(p.get(k))
+                if not t or len(t) > tope:
+                    f.append("EN4 escena %s, propuesta %s: `%s` %s" % (n, p["id"], k, "falta: una oración llana, la lee el cliente" if not t else "tiene %d caracteres y caben %d en su ficha" % (len(t), tope)))
+            if p.get("encuadre") not in ENCUADRES:
+                f.append("EN4 escena %s, propuesta %s: `encuadre` es uno de: %s" % (n, p["id"], ", ".join(ENCUADRES)))
+            nuevos = set(re.findall(r"\d+", norm(" ".join(llano(p.get(k)) for k in LARGO)))) - dichos
+            if nuevos:
+                f.append("EN4 escena %s, propuesta %s: trae un número que el cliente no aprobó en esa escena (%s): una propuesta no agrega cifras" % (n, p["id"], ", ".join(sorted(nuevos))))
+        if x.get("recomendada") not in ids:
+            f.append("EN4 escena %s: `recomendada` es una de %s" % (n, ", ".join(ids)))
+        for k, tope in LARGO_ESCENA.items():
+            t = llano(x.get(k))
+            if not t or len(t) > tope:
+                f.append("EN4 escena %s: `%s` %s" % (n, k, ("falta: " + {"razon": "por qué esa y no las otras", "paso": "cómo se llega a la escena que sigue (o cómo termina)"}[k] + ", en una oración llana") if not t
+                                                      else "tiene %d caracteres y caben %d" % (len(t), tope)))
+        if re.search(r"\baprob", norm(x.get("razon"))):
+            f.append("EN4 escena %s: `razon` dice que el cliente ya la aprobó; eso no es una razón: di qué entiende mejor quien la ve frente a las otras" % n)
+        if x.get("elegida") and x["elegida"] not in ids:
+            f.append("EN4 escena %s: `elegida` «%s» no es una de sus propuestas" % (n, x["elegida"]))
+    if f:
+        return f, av
+    rec, racha = [(x["cliente"], elegida(x)["tipo"]) for x in esc], []
+    for n, t in rec:
+        racha = racha + [n] if racha and t == ultimo else [n]
+        ultimo = t
+        if len(racha) == RACHA + 1:
+            av.append("EN4 las escenas %s… se cuentan todas con «%s»: mira si una de sus otras propuestas le da aire al capítulo" % (", ".join(map(str, racha)), T[t]["nombre"]))
+    return f, av
+
+
+def digesto_propuestas(st, trabajo):
+    """Para el director: el contrato de propuestas.json mientras no existe; después, lo que se construye en cada escena."""
+    donde = os.path.relpath(trabajo, RAIZ)
+    P = leer_propuestas(trabajo)
+    if P and not revisar_propuestas(P, st)[0]:
+        print("\n## Lo que se construye en cada escena (propuestas.json: la elegida por el cliente o, si no ha elegido, la recomendada)\n")
+        for x in P["escenas"]:
+            p = elegida(x)
+            print("- escena %s · %s (`%s`, %s) · se ve: %s · se mueve: %s · paso: %s" % (x["cliente"], p["id"], p["tipo"], p["encuadre"], llano(p["se_ve"]), llano(p["se_mueve"]), llano(x["paso"])))
+        return
+    print("\n## Las propuestas (EN4): ANTES de direccion.json escribe `%s/propuestas.json`\n" % donde)
+    print("El cliente elige en su storyboard cómo se anima cada escena. Por cada escena aprobada, 2 o 3 formas DISTINTAS de contarla (de tipos")
+    print("distintos), todas posibles con el catálogo o con un brief, todas fieles a lo que aprobó que se ve; y cuál recomiendas. Textos llanos,")
+    print("sin términos técnicos ni números que la escena no diga: los lee el cliente. Una alternativa cambia la imagen, no solo la cámara: si se")
+    print("describe como «la recomendada, pero…», no es otra propuesta. Ninguna borra lo que la voz dice (una excepción, una condición).\n")
+    print('```json\n{"escenas": [{"cliente": <n>, "propuestas": [{"id": "A", "tipo": "<id>", "encuadre": "%s",' % " | ".join(ENCUADRES))
+    print('   "se_ve": "≤ %d caracteres", "se_mueve": "≤ %d", "por_que": "qué entiende mejor quien lo ve, ≤ %d"}, {"id": "B", …}],' % (LARGO["se_ve"], LARGO["se_mueve"], LARGO["por_que"]))
+    print('  "recomendada": "A", "razon": "qué entiende mejor quien la ve frente a las otras (no «es la que aprobó»), ≤ %d", "paso": "cómo se llega a la escena que sigue, ≤ %d"}]}\n```\n' % (LARGO_ESCENA["razon"], LARGO_ESCENA["paso"]))
+    for t in tipos().values():
+        print("- `%s` · %s: %s Sirve para: %s" % (t["id"], t["nombre"], t["que_es"], t["sirve"]))
+    print("\nGate: `python3 scripts/encargo3d.py propuestas %s` en 0 fallas. La recomendada es la que cuentas en `frases[]` y la que se construye." % donde)
 
 
 def capa(maqueta, st, cierre_x, total, velo=None):
@@ -270,3 +380,37 @@ def paleta_cercana(color, paletas):
         d = abs(h - h0)
         return min(d, 1 - d) + 0.15 * abs(s - s0) if s0 > 0.12 else s
     return min(sorted(paletas), key=lambda k: lejos(paletas[k]))
+
+
+def main(argv=None):
+    import argparse
+    import json
+    import sys
+    ap = argparse.ArgumentParser(description="El modo encargo de /video-3d. Un comando: el gate EN4 de las propuestas de animación.")
+    sub = ap.add_subparsers(dest="cmd")
+    p = sub.add_parser("propuestas", help="EN4: 2 o 3 propuestas de animación por escena, de tipos distintos, y una recomendada")
+    p.add_argument("trabajo")
+    a = ap.parse_args(argv)
+    if not a.cmd:
+        ap.print_help()
+        return 2
+    rs = os.path.join(a.trabajo, "video3d.json")
+    if not os.path.isfile(rs):
+        print("ERROR: %s no es un TRABAJO de encargo (lo prepara `encargo.py maqueta`)" % a.trabajo, file=sys.stderr)
+        return 2
+    with open(rs, encoding="utf-8") as fh:
+        st = json.load(fh)
+    P = leer_propuestas(a.trabajo)
+    fallas, avisos = (["EN4 falta %s/propuestas.json" % a.trabajo], []) if P is None else revisar_propuestas(P, st)
+    for x in avisos:
+        print("AVISO  " + x)
+    for x in fallas:
+        print("FALLA  " + x)
+    if not fallas:
+        print("OK EN4: %d escenas con sus propuestas" % len(P["escenas"]))
+    return 1 if fallas else 0
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main())

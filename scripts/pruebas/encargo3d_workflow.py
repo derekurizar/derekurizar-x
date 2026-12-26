@@ -20,7 +20,7 @@ import video3d_workflow as W  # noqa: E402
 T = "sesiones/video3d-enc-cliente-secreto-01"
 A = {"trabajo": T, "formatos": ["16:9", "1:1"]}
 BRIEF = {"id": "b1", "mundo": "patio", "clase": "pieza", "escala": "esquema", "que_se_ve": "un tanque en corte", "frase": "Este tanque…", "similares": [{"tipo": "pila", "por_que_no": "no se abre"}]}
-DIR = {"archivo": T + "/direccion.json", "idea_visual": "el gas viaja", "criterio": "mecanismo", "mundos": [{"id": "patio", "escala": "esquema"}],
+DIR = {"archivo": T + "/direccion.json", "propuestas": "ok", "idea_visual": "el gas viaja", "criterio": "mecanismo", "mundos": [{"id": "patio", "escala": "esquema"}],
        "estilo": {"id": "dia", "razon": "se ve de cerca", "confianza": "alta"}, "protagonista": "tanque", "frases": [{"frase": "Este tanque…", "verbo": "llenar"}], "briefs": [BRIEF]}
 G = {"archivo": T + "/guion.json", "gate": "ok", "fallas": [], "escenas": 6, "estimado_s": 59.0, "briefs": [], "tipos_usados": ["pila"], "storyboard": T + "/storyboard_16x9/hoja_16x9.jpg", "aplicadas": []}
 MOD = {"tipo": "tanque_corte", "clase": "pieza", "check": "ok", "registrado": True, "reutilizado": False, "fallas": []}
@@ -67,6 +67,8 @@ def main():
     ok(all("encargo.md" in P[k] and "sin búsquedas web" in P[k] for k in ("direccion", "guion", "enriquecer")), "el director lee encargo.md y no busca")
     ok("texto CERRADO" in P["direccion"] and "texto CERRADO" in P["guion"] and "EL TEXTO ESTÁ CERRADO" in P["critica-1"], "el texto está cerrado para el director y el crítico")
     ok("tanque_corte" in P["guion"], "el guion recibe lo que construyó el constructor")
+    ok("propuestas.json" in P["direccion"] and "encargo3d.py propuestas" in P["direccion"] and "Lo que se construye en cada escena" in P["guion"],
+       "el director propone 2 o 3 animaciones por escena antes de dirigir (EN4) y construye la que toca")
     ok(ret("estilo").get("veredicto") == "elegir_estilo" and et("estilo") == ["direccion"], "confianza baja → elegir_estilo: %s" % (X["estilo"].get("error") or et("estilo")))
     ok(ret("estilo-sigue").get("veredicto") == "listo_para_storyboard" and ret("estilo-sigue").get("estilo") == "plano", "con el estilo elegido sigue hasta el final")
     ok(ret("ficha").get("veredicto") == "falta_en_la_ficha" and ret("ficha").get("reanudar", {}).get("reintento") == {"guion": 1}, "un número sin dato → falta_en_la_ficha con su reintento")
