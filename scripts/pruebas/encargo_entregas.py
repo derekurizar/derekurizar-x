@@ -240,7 +240,18 @@ def el_ensayo():
         ok("muestra-musica-v1-C.mp3" in html and "(recomendada)" in html and os.path.isfile(X.ruta("storyboard", "muestra-musica-v1-B.mp3"))
            and len(CO.leer_json(X.ruta("storyboard", "storyboard-v1.json"))["archivos"]) == 4, "con alternativas de música, el cliente oye las tres y marca una")
         ok("colores de su marca" not in html and "colores de su marca" in EE.PROVISIONAL_COLOR, "con el color del cliente no se pregunta por los colores")
+        ok(EE.tambien_se_lee(EN.trabajos(X)).get(1) and "rótulos: " in html and "Tanque" in html.split("rótulos: ")[1][:80], "la hoja lista también los rótulos que el 3D escribe y el cliente no aprobó como texto")
+        ab = EE.abiertas_por_escena(X, G)
+        ok(all(f"pregunta {q} del guion" in html for qs in ab.values() for q, _t in qs), "la nota de una escena dice cuál pregunta sigue abierta")
         ok(correr(tmp, "enviado", *v, "--que", "storyboard")[0] != 0 and not (X.V.get("envios") or {}).get("storyboard"), "un ensayo no se anota como enviado")
+        # sin color del cliente, la paleta elegida se conserva al repetir `maqueta`
+        P0 = CO.leer_json(os.path.join(X.carpeta, "proyecto.json"))
+        CO.escribir_json(os.path.join(X.carpeta, "proyecto.json"), dict(P0, marca=dict(P0.get("marca") or {}, primario="")))
+        correr(tmp, "maqueta", *v, "--paleta", "cielo")
+        correr(tmp, "maqueta", *v)
+        ok(EN.trabajos(EN.Encargo(tmp, "biodigestor-ensayo", 1))[0][2]["paleta"] == "cielo", "repetir `maqueta` no devuelve la paleta de la casa")
+        CO.escribir_json(os.path.join(X.carpeta, "proyecto.json"), P0)
+        correr(tmp, "maqueta", *v)
         # un avance: solo algunos capítulos, para mirarlo por dentro; no es una versión ni se puede enviar
         J = CO.leer_json(X.ruta("storyboard", "cuadros", "cuadros.json"))
         CO.escribir_json(X.ruta("storyboard", "cuadros", "cuadros.json"), dict(J, capitulos=[1]))

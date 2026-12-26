@@ -256,11 +256,24 @@ def por_escena(E):
 
 
 def abiertas_por_escena(E, G):
-    """{escena: [número de la pregunta del guion que sigue sin respuesta]}: lo que se ve ahí puede cambiar con lo que conteste el cliente."""
+    """{escena: [(número, pregunta) del guion que sigue sin respuesta]}: lo que se ve ahí puede cambiar con lo que conteste el cliente."""
     out = {}
     for x in EN.por_confirmar(E, G, E.ficha()):
         for n in x["escenas"]:
-            out.setdefault(n, []).append(x["n"])
+            out.setdefault(n, []).append((x["n"], x["pregunta"] or x["supone"]))
+    return out
+
+
+def tambien_se_lee(TS):
+    """{escena del cliente: [rótulo que el 3D escribe y el cliente no aprobó como texto]}: también lo va a ver, así que su hoja lo lista."""
+    out = {}
+    for _k, T, st in TS:
+        if not os.path.isfile(os.path.join(T, "guion.json")):
+            continue
+        aprobado = {x["n"]: EN3.norm(x.get("en_pantalla")) for x in st["encargo"]["escenas"]}
+        for n, _clase, t in EN3.en_pantalla(EN.leer(os.path.join(T, "guion.json"))["escenas"]):
+            if n in aprobado and EN3.norm(t) and EN3.norm(t) not in aprobado[n] and t not in out.setdefault(n, []):
+                out[n].append(t)
     return out
 
 
@@ -282,7 +295,7 @@ def medidas(formato, alto):
     return alto, round(alto * w / h), round(alto * w / h)
 
 
-def hoja_escena(E, G, J, x, k, ini, cap, mov, PR, T, cambiadas, abiertas, pre, d):
+def hoja_escena(E, G, J, x, k, ini, cap, mov, PR, T, cambiadas, abiertas, pre, d, rotulos):
     """El cuerpo de la hoja de UNA escena: sus tres cuadros, la voz aprobada, lo que se lee, sus propuestas con una casilla cada una
     y dónde comentar. Los cuadros se achican lo que haga falta para que todo quepa."""
     e_, n, L = CO.esc, x["n"], CO._lineas
@@ -297,7 +310,9 @@ def hoja_escena(E, G, J, x, k, ini, cap, mov, PR, T, cambiadas, abiertas, pre, d
     etiquetas = ('<span class="nueva">Cambió</span>' if str(n) in cambiadas else "") + ('<span class="por-confirmar">Dato por confirmar</span>' if dudas else "")
     cab = f'<div class="plano-cab"><b>{n}</b><span>{e_(cap)}{EN.reloj(ini[k])} a {EN.reloj(ini[k + 1])}</span>{etiquetas}</div>'
     voz = f'<p class="voz">{e_(x["texto"])}</p>'
-    ficha = ('<dl class="ficha-esc">' + (f'<div><dt>Se lee en pantalla</dt><dd class="lee">{e_(x["en_pantalla"])}</dd></div>' if x.get("en_pantalla") else "")
+    mas = " · ".join(rotulos.get(n) or [])
+    ficha = ('<dl class="ficha-esc">' + (f'<div><dt>Se lee en pantalla</dt><dd class="lee">{e_(x.get("en_pantalla") or "")}</dd>' + (f'<dd>{"Y los rótulos" if x.get("en_pantalla") else "Los rótulos"}: {e_(mas)}</dd>' if mas else "") + '</div>'
+                                         if x.get("en_pantalla") or mas else "")
              + f'<div><dt>Paso a la escena que sigue</dt><dd>{e_(EN3.llano(pr["paso"]))}</dd></div></dl>')
     filas = (f'<div class="prop rec"><div class="marca"><span class="caja"></span><b>{rec["id"]}</b></div><div class="txt">'
              f'<p class="tipo">{e_(T[rec["tipo"]]["nombre"])}<span>{e_(rec["encuadre"])} · {"la que usted eligió" if eligio else "recomendada"}: es la de los cuadros</span></p>'
@@ -312,11 +327,9 @@ def hoja_escena(E, G, J, x, k, ini, cap, mov, PR, T, cambiadas, abiertas, pre, d
     props = f'<h4 class="prop-t">Cómo animar esta escena<span>Marque la opción que prefiere</span></h4>{filas}'
     nota = ""
     if dudas:
-        una = len(dudas) == 1
-        nota = (f'<p class="duda-esc">Depende de {"la pregunta" if una else "las preguntas"} {EN.lista_es(dudas)} del guion, que {"sigue" if una else "siguen"} sin respuesta: '
-                'lo que se ve aquí puede cambiar con lo que usted conteste.</p>')
+        nota = '<p class="duda-esc">Por confirmar: ' + " ".join(f'<b>pregunta {q} del guion</b>, «{e_(t if len(t) <= 130 else t[:127].rsplit(" ", 1)[0] + "…")}»' + (";" if i < len(dudas) - 1 else ".") for i, (q, t) in enumerate(dudas)) + ' Lo que se ve aquí puede cambiar con su respuesta.</p>'
     coment = '<div class="respuesta"><span>Comentarios de esta escena</span></div>'
-    fijo = 40 + 21.5 * L(x["texto"], 82 if ancho else 46) + 12 + (22 + 18 * max(L(x.get("en_pantalla") or "", 40), L(EN3.llano(pr["paso"]), 40))) + alto_props + (44 if dudas else 0) + 50
+    fijo = 40 + 21.5 * L(x["texto"], 82 if ancho else 46) + 12 + (22 + 18 * max(L(x.get("en_pantalla") or "", 40), L(EN3.llano(pr["paso"]), 40))) + alto_props + (30 + 18 * len(dudas) if dudas else 0) + 50
     cs = J["escenas"][str(n)]
     if ancho:   # la tira se encoge sola (CSS) si la hoja va llena: los cuadros nunca se recortan ni empujan el pie
         cuadros = (f'<div class="cuadros ancha" style="--r:{w}/{h}"><div class="col"><img src="{pre}{cs[0]}" alt=""><img src="{pre}{cs[1]}" alt=""></div>'
@@ -408,12 +421,12 @@ def paginas(E, G, TS, J, n, fecha, cambiadas, musica, voz_en, d):
         ini.append(ini[-1] + s_)
     CO.paginar(D, bloques_vistazo(D, G, J, PR, TA, ini, pre, caps), ALTO_HOJA)
     CO.paginar(D, bloques_muestrario(D, PR, TA, d), ALTO_HOJA)
-    mov = movimiento(TS)
+    mov, rotulos = movimiento(TS), tambien_se_lee(TS)
     D.secciones.append((str(D.n1 + 1), "Escena por escena", len(D.paginas) + 1))   # sin título en la hoja: cada escena llena la suya
     D.n1, D.n2 = D.n1 + 1, 0
     for nc, titulo, ks in caps:
         for k in ks:
-            D.hoja(hoja_escena(E, G, J, G["escenas"][k], k, ini, f"Capítulo {nc}. {titulo} · " if len(todos) > 1 else "", mov, PR, TA, cambiadas, abiertas, pre, d))
+            D.hoja(hoja_escena(E, G, J, G["escenas"][k], k, ini, f"Capítulo {nc}. {titulo} · " if len(todos) > 1 else "", mov, PR, TA, cambiadas, abiertas, pre, d, rotulos))
     hojas = []
     if J.get("final"):
         w = LADOS[J["formato"]]
@@ -504,7 +517,7 @@ def avance(a, E, G, TS, J):
     d = E.ruta("storyboard", "avance")
     os.makedirs(d, exist_ok=True)
     base = os.path.join(d, "avance-c" + "-".join(map(str, J["capitulos"])))
-    musica = muestra_musica(E, d, 0, grabar=False)
+    musica = muestra_musica(E, d, 0)
     with open(base + ".html", "w", encoding="utf-8") as f:
         f.write(CO.armar_documento(E.base, f"Avance del storyboard · {G['titulo']}", paginas(E, G, TS, J, 0, CO.hoy(a.fecha).isoformat(), [], musica, "La muestra va con el storyboard completo.", d), "storyboard.html"))
     if not a.sin_pdf and not CO.exportar_pdf(base + ".html", base + ".pdf", os.path.join(d, "png")):

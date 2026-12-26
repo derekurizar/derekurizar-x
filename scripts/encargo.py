@@ -589,7 +589,8 @@ def cmd_maqueta(a, E):
     if E.V["formatos"] == [CO.FORMATO_PENDIENTE]:
         raise CO.Negado(f"el formato del video {E.V['n']} sigue por definir: `comprados.py video {E.P['id']} {E.V['slug']} --formato F`")
     G, F, M = guion_aprobado(E), E.ficha(), dict(E.P.get("marca") or {})
-    pal, acento = paleta_encargo(E, a.paleta)
+    ya = trabajos(E)   # sin color del cliente, la paleta que ya se eligió se conserva al repetir (antes volvía a la de la casa)
+    pal, acento = paleta_encargo(E, a.paleta or (None if M.get("primario") or not ya else ya[0][2].get("paleta")))
     logo = os.path.join(E.carpeta, M["logo"]) if M.get("logo") else None
     if logo and not (os.path.isfile(logo) and logo.lower().endswith((".png", ".svg", ".jpg", ".jpeg", ".webp"))):
         raise CO.Negado(f"el logo no está o no es una imagen: {rel(logo)}")

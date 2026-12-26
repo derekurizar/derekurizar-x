@@ -131,8 +131,11 @@ aceptada, `video <proyecto> <slug> --formato F` cambia cuál formato (no cuánto
 una recomendada, que es la que se construye y la que sale en los cuadros (EN4, `encargo3d.py propuestas`). El PDF abre con todo
 el video en miniaturas y el muestrario de los tipos, y después va una hoja por escena: sus tres cuadros, la voz, lo que se lee,
 las propuestas con una casilla cada una y dónde comentar. La escena que depende de una pregunta del guion todavía abierta lleva
-«Dato por confirmar». Lo que el cliente marque se anota con `encargo.py elegir <proyecto> --video N 7=B`, que dice qué capítulos
-rehacer.
+«Dato por confirmar» con su pregunta. Lo que el cliente marque se anota con `encargo.py elegir <proyecto> --video N 7=B`, que dice
+qué capítulos rehacer. Los tres cuadros son cómo empieza la escena, cómo va a la mitad y cómo queda (el grande). Sin los colores
+del cliente, la primera hoja avisa que son provisionales y los pide; con `maqueta --musica-alt` lleva hasta tres músicas con su
+muestra y una casilla. `cuadros --capitulo K` saca un **avance** de los capítulos ya construidos, sellado «AVANCE · NO ENVIAR»:
+no es una versión, no pide revisor y `enviado` no lo encuentra.
 
 **Ensayar antes de la aprobación.** `comprados.py ensayo <proyecto>` copia el proyecto a `<proyecto>-ensayo` y ahí el guion que
 ya pasó al revisor cuenta como aprobado: sirve para adelantar el storyboard o probar la fase. Sus documentos salen sellados
