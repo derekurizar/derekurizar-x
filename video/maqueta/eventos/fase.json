@@ -13,6 +13,11 @@
    "requerido": true,
    "descripcion": "el nombre de la fase, tal como lo lee la pieza (p. ej. selvaruinas: «desnudar»; acuiferocorte: «bajar»; suelocorte y aisladorbase: «sacudir»; ingeniocorte: «abrir»; casacorte: «humo»)"
   },
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "dónde se VE esa fase, si no es en el centro de la pieza (una pieza larga: el cauce que sale lejos del libro): un lugar que la pieza publica («<pieza>.<lugar>»), de mundo.lugares, o [x, y]. Solo lo usan los gates de encuadre (M3D6, M3D9): con él se mide que la cámara mire ahí"
+  },
   "de": {
    "tipo": "numero",
    "requerido": false,

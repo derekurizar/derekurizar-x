@@ -968,6 +968,8 @@ def resolver(m, formato, avisos=None):
                 r["x"], r["y"] = tr[-1]["x"], tr[-1]["y"]
             if l.get("lev"):   # m298: un lugar que una pieza publica a una altura (un tablero, una placa): sobre el suelo
                 r["lev"] = l["lev"]
+            if l.get("tramos") and tr[-1].get("lev") is not None:   # `lev_tramos`: la altura también cambia con t (el nivel que baja)
+                r["lev"] = tr[-1]["lev"]
             return r
         elif isinstance(ref, str) and (ref in propios or ref in S.lugares):
             l = propios.get(ref) or S.lugares[ref]
@@ -982,13 +984,20 @@ def resolver(m, formato, avisos=None):
             raise Falla("M3D2", "%s: el lugar «%s» (%.3f, %.3f) cae fuera de la caja del %s" % (que, ref, donde[0], donde[1], "mundo %s" % S.id if S.escala == "esquema" else "set %s" % S.id))
         return {"x": round(x, 3), "y": round(y, 3), "nombre": nombre, "peso": (propios.get(ref) or S.lugares.get(ref) or {}).get("peso", 0.4) if isinstance(ref, str) else 0.4}
 
+    duenos = {}   # nombre corto de un lugar → la pieza que lo publicó
+
     def publicar_lugares(pid, lugares, que):
         """Los lugares con nombre que publica una pieza (`_lugares` de su resolver, o lo que devuelve su con_eventos, m442),
         en unidades de la escena: «<pid>.<id>» siempre y «<id>» si nadie más lo usa. Con `tramos` ([{desde_t, x, y}],
         m443) el lugar cambia con el t de quien lo nombra; su x, y es la del primer tramo."""
         for i, l in (lugares or {}).items():
             try:
-                tramos = sorted(({"desde_t": round(float(z["desde_t"]), 3), "x": round(float(z["x"]), 3), "y": round(float(z["y"]), 3)}
+                # `lev_tramos: true` (lo pide el lugar): cada tramo lleva también su `lev`, y la cámara, las marcas y los eventos
+                # que lo nombran en t lo leen. Sin la marca, el `lev` de un tramo se ignora, como siempre (hay piezas entregadas
+                # que lo traen y se dibujan sin él).
+                con_lev = bool(l.get("lev_tramos"))
+                tramos = sorted(({"desde_t": round(float(z["desde_t"]), 3), "x": round(float(z["x"]), 3), "y": round(float(z["y"]), 3),
+                                  **({"lev": round(float(z.get("lev") or 0), 3)} if con_lev else {})}
                                  for z in l.get("tramos") or []), key=lambda z: z["desde_t"])
                 x0, y0 = (tramos[0]["x"], tramos[0]["y"]) if tramos else (l["x"], l["y"])
                 l = {"x": round(float(x0), 3), "y": round(float(y0), 3), "nombre": str(l.get("nombre") or i), "peso": float(l.get("peso", 0.5)),
@@ -1000,7 +1009,11 @@ def resolver(m, formato, avisos=None):
             if not all(S.dentro(z["x"], z["y"]) for z in l.get("tramos") or [l]):
                 continue
             publicados["%s.%s" % (pid, i)] = l
-            publicados.setdefault(i, l)
+            # el nombre corto es de quien lo publicó primero; si esa misma pieza lo vuelve a publicar (con_eventos: ahora con
+            # tramos), el corto también lo sigue (antes se quedaba en el punto de salida)
+            if i not in publicados or duenos.get(i) == pid:
+                publicados[i] = l
+                duenos[i] = pid
 
     # piezas: cada una contra su ficha (validador genérico) y las reglas de su tipo (scripts/maqueta_tipos/<tipo>.py)
     import types
@@ -1052,6 +1065,8 @@ def resolver(m, formato, avisos=None):
             continue
         if pz.get("_alturas"):                              # su relieve: desde aquí lo pisa todo lo demás
             RL.revisar(pz["_alturas"], que, Falla, S.alturas, pid, S)
+            for c_ in pz["_alturas"]:
+                c_.setdefault("de", pid)                    # de quién es el campo: ctx.sueloBajo(id) y la medida de su caja lo saltan
             S.alturas.extend(pz["_alturas"])
             pz["relieve"] = True                            # (los gates la miden desde el suelo del mundo, no desde el suyo)
         publicar_lugares(pid, pz.get("_lugares"), que)

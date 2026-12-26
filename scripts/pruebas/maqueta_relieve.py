@@ -171,6 +171,41 @@ try:
 finally:
     M3._REGLAS["caminomontana"] = _rg
 
+# Las notas de los constructores (2026-12-26): un tramo con su `lev` (solo si el lugar lo pide), el nombre corto que sigue a su
+# pieza cuando con_eventos lo vuelve a publicar, el evento `fase` que dice dónde se ve y la caja que sube con el relieve ajeno
+def _con(lugs):
+    return types.SimpleNamespace(**{k: getattr(_rg, k) for k in dir(_rg) if not k.startswith("__") and k != "con_eventos"}, con_eventos=lambda lista, ev, X: {"camino": lugs})
+
+
+_tr = [{"desde_t": 0.0, "x": -80, "y": 10, "lev": 2.0}, {"desde_t": 5.0, "x": -80, "y": 10, "lev": 9.0}]
+_mk = [{"t": 1.0, "hasta": 3.0, "lugar": "camino.nivel", "texto": "Antes"}, {"t": 6.0, "hasta": 8.0, "lugar": "camino.nivel", "texto": "Después"},
+       {"t": 6.0, "hasta": 8.0, "lugar": "curva", "texto": "La curva"}]
+try:
+    M3._REGLAS["caminomontana"] = _con({"nivel": {"nombre": "Nivel", "peso": 0.5, "lev_tramos": True, "tramos": _tr},
+                                        "curva": {"nombre": "Curva", "peso": 0.5, "tramos": [{"desde_t": 0.0, "x": -80, "y": 10}, {"desde_t": 5.0, "x": 120, "y": 40}]}})
+    R4 = M3.resolver(maqueta([CAMINO], marcas=_mk), "9:16", [])
+    z = [k["z"] for k in R4["marcas"]]
+    ok(abs((z[1] - z[0]) - 7.0) < 0.01 and R4["mundo"]["lugares"]["camino.nivel"]["tramos"][1].get("lev") == 9.0,
+       "`lev_tramos`: la marca que nombra el lugar después del cambio va a la altura de ese tramo (sube %.2f)" % (z[1] - z[0]))
+    ok(R4["marcas"][2]["x"] == 120, "el nombre corto de un lugar que su misma pieza vuelve a publicar con tramos también los sigue (x = %s)" % R4["marcas"][2]["x"])
+    M3._REGLAS["caminomontana"] = _con({"nivel": {"nombre": "Nivel", "peso": 0.5, "tramos": _tr}})
+    R5 = M3.resolver(maqueta([CAMINO], marcas=_mk[:2]), "9:16", [])
+    ok(abs(R5["marcas"][1]["z"] - R5["marcas"][0]["z"]) < 0.01 and "lev" not in R5["mundo"]["lugares"]["camino.nivel"]["tramos"][1],
+       "sin `lev_tramos` el `lev` de un tramo se ignora, como siempre (las piezas entregadas no cambian)")
+finally:
+    M3._REGLAS["caminomontana"] = _rg
+_m6 = maqueta([CAMINO])
+_m6["eventos"] += [{"t": 1.0, "dur": 2.0, "tipo": "fase", "pieza": "camino", "nombre": "abrir", "lugar": "camino.curva"}, {"t": 4.0, "dur": 2.0, "tipo": "fase", "pieza": "camino", "nombre": "abrir"}]
+R6 = M3.resolver(_m6, "9:16", [])
+_f = [e for e in R6["eventos"] if e["tipo"] == "fase"]
+ok(_f[0].get("x") == R6["mundo"]["lugares"]["camino.curva"]["x"] and "x" not in _f[1] and M3.reglas("fase").puntos(_f[0], 0.5, {"por_id": {}}) == [(_f[0]["x"], _f[0]["y"])],
+   "el evento `fase` con `lugar` se mide ahí (M3D6); sin él, en el centro de su pieza, como siempre")
+ok(all(c.get("de") for c in R["mundo"]["alturas"]), "cada campo de relieve dice de qué pieza es (ctx.sueloBajo y la medida de la caja)")
+_S = types.SimpleNamespace(suelo=lambda x, y: 9.0, suelo_base=lambda x, y: 1.0, alturas=[{"de": "loma", "tipo": "plano", "poligono": [-5, -5, 5, -5, 5, 5, -5, 5], "caja": [-5, -5, 5, 5], "z": 2.2},
+                                                                                       {"de": "casa", "tipo": "plano", "poligono": [-5, -5, 5, -5, 5, 5, -5, 5], "caja": [-5, -5, 5, 5], "z": 6.0}])
+ok(abs(ESC._suelo_de(_S, {"base": True, "de": "casa"})(0, 0) - 3.2) < 1e-9 and ESC._suelo_de(_S, {"base": False, "de": "casa"})(0, 0) == 9.0
+   and ESC._suelo_de(_S, {"base": True, "de": "loma"})(20, 20) == 1.0, "la caja de una pieza con relieve propio se mide sobre el relieve de las DEMÁS, no en el suelo del mundo")
+
 # ---------- el flujo que se ve ----------
 M = R["_moviles"]["bajan"]
 ok(len(M) > 0 and M.en(0.0, 0)[5], "flujo: `n: 0` está en su carril en t = 0")

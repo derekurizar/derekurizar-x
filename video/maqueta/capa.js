@@ -151,6 +151,11 @@
     if (k === tvAct) return; tvAct = k; const raiz = cgEl ? cgEl.style : document.documentElement.style;
     for (const n of TV_VARS) { if (k >= 0) raiz.setProperty('--' + n, String(TV[k].vars[n])); else if (cgEl) raiz.setProperty('--' + n, String(CG.vars[n])); else raiz.removeProperty('--' + n); } };
 
+  // El video de un cliente no lleva subtítulos quemados ni barra: sin titular, el degradado de arriba solo oscurece el cielo de la
+  // escena («plena luz del día» con una franja gris encima). Seek puro: su opacidad sale del segundo de la capa.
+  const sombraTit = Z.sombra_titular ? document.querySelector('.sombra.arriba') : null;
+  const SOMBRA_TIT = sombraTit ? { el: sombraTit, op: parseFloat(getComputedStyle(sombraTit).opacity) || 0 } : null;
+
   window.__capa = function (t, proyectar, mundo) {
     if (!medidas) medir();
     const T = abs(t);   // el segundo de la capa (titulares, cifras, subtítulos, progreso, «Sígueme», cierre); `t` es el del mundo
@@ -176,6 +181,9 @@
         b.style.width = d.a === undefined ? (T >= C.progreso.anuncio.t ? '100%' : '0') : (clamp((T - +d.a) / Math.max(0.01, +d.z - +d.a)) * 100).toFixed(2) + '%'; });
     } else
     BARRAS.forEach((b, i) => { const a = ACTOS[i], z = i + 1 < ACTOS.length ? ACTOS[i + 1] : DUR; b.style.width = (clamp((T - a) / Math.max(0.01, z - a)) * 100).toFixed(2) + '%'; });
+    // encargo sin subtítulos (encargo3d.ZONA → sombra_titular): el degradado de arriba solo existe mientras hay un titular que proteger
+    if (SOMBRA_TIT) { let k = 0; for (const { o } of TIT) { const [e, s] = vida(T, o.t, o.hasta); k = Math.max(k, (o.t <= 0.1 ? 1 : e) * s); }
+      SOMBRA_TIT.el.style.opacity = (SOMBRA_TIT.op * k).toFixed(3); }
     // titulares: suben 26 px y aparecen; salen desvaneciéndose
     let bandaTit = Z.banda_sin;
     TIT.forEach(({ o, el, sello }, i) => { let [e, s] = vida(T, o.t, o.hasta); if (o.t <= 0.1) e = 1;   // el cuadro 0 es la portada: ese titular ya está completo

@@ -892,7 +892,8 @@ function flota(tipo, n, op = {}) {
       // rumbo de hoy; 0 si quien lo lleva no lo dice: `o.atras(m)` → el rumbo del camino ahí): un remolque dobla con él.
       // Con dos distancias, rumbo_atras(m, m2): el de la CUERDA entre esos dos puntos del camino (del enganche al eje)
       const pose = mallas.length > 1 && O.pose ? (O.pose(antes || pd === undefined || pd === null ? tc : tc - pd, i + (op.semilla || 0), ctx,
-        { vel, pose: antes ? null : typeof op.pose === "function" ? op.pose(i, tc) : op.pose || null,
+        { vel, dist: o && o.dist !== undefined ? o.dist : null,   // dist: los metros recorridos por quien la lleva (los pies no resbalan con una fase)
+          pose: antes ? null : typeof op.pose === "function" ? op.pose(i, tc) : op.pose || null,
           rumbo_atras: (m, m2) => { const a = o && o.atras ? o.atras(m, m2) : null; if (a === null || a === undefined) return 0;
             let d = a - Math.atan2(dy, dx); while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; } }) || {}) : {};
       // cada grupo gira en su pivote; con `padre`, encima del giro de su padre (el brazo sigue al torso, el codo al brazo)
@@ -1340,6 +1341,12 @@ window.__hf.buildReady["maqueta"] = (async () => {
   MUNDO_EST = est;
   ctx.suelo = ctx.altura;                                         // el suelo del mundo, sin el relieve de pieza
   if (CAMPOS.length) ctx.altura = (x, y) => ctx.suelo(x, y) + relieve(x, y);
+  // ctx.sueloBajo(id) → (x, y): el suelo del mundo + el relieve de las DEMÁS piezas (sin el de `id`): donde se posa una pieza
+  // que publica relieve propio y va sobre la loma de otra (con ctx.suelo se entierra; con ctx.altura se sube a sí misma)
+  ctx.sueloBajo = (id) => { const otros = CAMPOS.filter((c) => c.de !== id && !c.solo_caminos);
+    return (x, y) => { let h = null, b = null;
+      for (const c of otros) { const v = campoEn(c, x, y); if (v === null) continue; if (c.hundir) { if (b === null || v < b) b = v; } else if (h === null || v > h) h = v; }
+      return ctx.suelo(x, y) + (h || 0) + (b || 0); }; };
   await document.fonts.ready;
   if (MUNDO.armar) MUNDO.armar(ctx, MUNDO_EST);
   armarVocabulario();

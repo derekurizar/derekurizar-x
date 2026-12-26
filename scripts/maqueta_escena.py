@@ -192,12 +192,26 @@ def agrupar(puntos, celda, clave_de, alto_m, copa_m, um=1.0):
     return out
 
 
+def _suelo_de(S, c):
+    """El suelo desde el que se mide la caja de una cosa. La pieza que publica relieve propio (`base`) no se mide desde el
+    suyo, pero sí desde el de las DEMÁS: posada sobre la loma de otra, su caja sube con ella (antes se medía en el suelo del
+    mundo, metros más abajo de donde se dibuja)."""
+    if not c.get("base"):
+        return S.suelo
+    base = getattr(S, "suelo_base", S.suelo)
+    otros = [k for k in getattr(S, "alturas", None) or [] if k.get("de") is not None and k.get("de") != c.get("de")]
+    if not otros or c.get("de") is None:
+        return base
+    from maqueta_tipos import _relieve as RL
+    return lambda x, y: base(x, y) + RL.en(otros, x, y)
+
+
 def _rect(c, pr, S):
     """El rectángulo en pantalla (x0, y0, x1, y1) de la caja de una cosa: el que encierra los puntos de su caja que caen
     delante de la cámara (una rejilla de 3 × 3 × 2: con la cámara dentro o pegada a un escenario, las esquinas de atrás no
     se proyectan y las demás sí). None si ninguno se ve."""
     hx, hy = c["l"] / 2, c["a"] / 2
-    z0 = (getattr(S, "suelo_base", S.suelo) if c.get("base") else S.suelo)(c["x"], c["y"]) + c["lev"]
+    z0 = _suelo_de(S, c)(c["x"], c["y"]) + c["lev"]
     pts = []
     for sx in (-1, 0, 1):
         for sy in (-1, 0, 1):
@@ -569,7 +583,7 @@ def tapan(M3, R, t, gruesas=False):
     for k in cosas(M3, R, t):
         if k["h"] <= 0 or (k["gruesa"] and not gruesas) or k["de"] in R["_tapan_edif"] or (gruesas and k["gruesa"] and k["nivel"] == "fondo"):
             continue
-        k["z0"] = (getattr(S, "suelo_base", S.suelo) if k.get("base") else S.suelo)(k["x"], k["y"]) + k["lev"]
+        k["z0"] = _suelo_de(S, k)(k["x"], k["y"]) + k["lev"]
         k["r"] = math.hypot(k["l"], k["a"]) / 2.0
         out.append(k)
     return out

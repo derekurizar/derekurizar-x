@@ -613,9 +613,9 @@ parámetros pasan tal cual con los lugares en km; lo que una pieza PUBLICA para 
 al motor con ella: `_caminos` ({nombre: cadena}: caminos que un actor o un flujo pueden seguir), `_lugares` ({id: {x, y,
 nombre, peso}} en unidades de la escena: quedan como lugares del mundo con su id y siempre como «<id de la pieza>.<id>»;
 uno del mismo id en `mundo.lugares` manda; sirve en esquema y en ciudad) y `_alturas` (su relieve, § «El relieve de
-pieza»)); un lugar puede cambiar con el tiempo: `{tramos: [{desde_t, x, y}, …], nombre, peso}` se resuelve con el `t` de
-quien lo nombra (marca, clave de cámara, evento, anotación: el último tramo con `desde_t ≤ t`; antes del primero, el
-primero); su `x, y` y lo que ve un módulo en `ctx.lugares` es el primer tramo, con `tramos` al lado (m443)); y `_cosas` (sus partes con volumen para M3D15–M3D16, con `maqueta_escena.cosas_pieza` y `agrupar`: lo pide una pieza
+pieza»)); un lugar puede cambiar con el tiempo: `{tramos: [{desde_t, x, y}, …], nombre, peso}` vale el último tramo con
+`desde_t ≤ t` de quien lo nombra (marca, clave, evento, anotación; antes del primero, el primero) y, con
+`lev_tramos: true`, también su `lev`; `ctx.lugares` trae el primero, con `tramos` al lado (m443)); y `_cosas` (sus partes con volumen para M3D15–M3D16, con `maqueta_escena.cosas_pieza` y `agrupar`: lo pide una pieza
 que se arma sobre un trazo, sin `x`/`y` ni `poligono`, como `bulevar1890` y `avenidareforma`; sin él la escena mide 0 %), `con_eventos(lista, eventos, X)` (las
 piezas de su tipo con los eventos ya leídos: lo que se mueve, y los lugares que dependen de un evento, que DEVUELVE como
 `{id de la pieza: {lugar: {x, y, nombre, peso} | {tramos, …}}}` y quedan publicados como los `_lugares`; nunca escribe en
@@ -920,7 +920,8 @@ estilo que declare `horas` en `design/sets3d/estilos.json` (hoy, `dia`). Sin `ho
   actor o un flujo en sus caminos sube con ellos, la gente queda de pie sobre la ladera, y la cámara (`mira`, `sigue`), las
   marcas, las anotaciones y los gates lo ven igual. Los objetos cuyo módulo dice `cabecea: true` (carro, camión, camión de
   sacos, bus, moto) van posados en sus dos ejes y se inclinan con la pendiente; `flota(…, {cabeceo: false})` lo quita. La
-  pieza dueña del relieve usa `ctx.suelo(x, y)` (el suelo sin relieve) para no contarse dos veces. Las superficies del
+  pieza dueña del relieve usa `ctx.suelo(x, y)` (sin relieve) para no contarse dos veces o, posada sobre el de otra,
+  `ctx.sueloBajo(id)(x, y)`. Las superficies del
   suelo (`malla.banda` y `malla.poligono`: suelos de la receta, calles, zonas, agua) y la pieza `ambiente` se quedan en el
   suelo del mundo: no se suben al relieve de otra pieza. Hoy lo publican
   `caminomontana` (su calzada: un `actor` o un `flujo` en «<id>.carril-1» / «<id>.carril-2»; `vehiculos: 0` y

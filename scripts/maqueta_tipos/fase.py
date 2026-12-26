@@ -5,8 +5,8 @@ No dibuja nada: lo dibuja la pieza que lee esa fase. El canal (motor.js, m412) g
 `fase` de la misma (pieza, nombre) manda el último que empezó; contra otro tipo de evento que escriba la misma fase gana
 el mayor; para BAJAR una fase que la pieza sube sola, la pieza tiene que leerla con «la fase manda».
 
-Resuelto: {pieza, nombre, de, a, sostener, curva}. Para los gates (M3D6, M3D9) pasa donde está la pieza (su `centro`, o
-su x, y)."""
+Resuelto: {pieza, nombre, de, a, sostener, curva} y, con `lugar`, {lugar, x, y}. Para los gates (M3D6, M3D9) pasa en su
+`lugar` si lo trae; si no, donde está la pieza (su `centro`, o su x, y)."""
 import re
 
 
@@ -22,10 +22,16 @@ def resolver(e, X, que):
     de, a = float(e["de"]), float(e["a"])
     if abs(de - a) < 1e-9:
         X.avisos.append("%s: `de` y `a` son iguales (%.2f): la fase «%s» de «%s» queda fija en ese valor" % (que, a, nombre, pid))
-    return {"pieza": pid, "nombre": nombre, "de": de, "a": a, "sostener": bool(e["sostener"]), "curva": e["curva"]}
+    r = {"pieza": pid, "nombre": nombre, "de": de, "a": a, "sostener": bool(e["sostener"]), "curva": e["curva"]}
+    if e.get("lugar") is not None:   # dónde se ve esa fase, si no es en el centro de la pieza (una pieza larga: el cauce lejos del libro)
+        l = X.lugar(e["lugar"], que + " → lugar")
+        r.update(lugar=e["lugar"] if isinstance(e["lugar"], str) else "", x=l["x"], y=l["y"])
+    return r
 
 
 def _donde(e, G):
+    if e.get("x") is not None and e.get("y") is not None:   # el evento dijo su `lugar`: M3D6 y M3D9 miden ahí
+        return (e["x"], e["y"])
     pz = G["por_id"].get(e["pieza"])
     if not pz:
         return None
