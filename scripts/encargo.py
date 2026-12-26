@@ -21,7 +21,9 @@ Uso:
   python3 scripts/encargo.py guion PROYECTO [--video N] --check    EN2
   python3 scripts/encargo.py guion PROYECTO [--video N]            guion/guion-vN.pdf, para el cliente (EN2 y el revisor en verde)
   python3 scripts/encargo.py maqueta PROYECTO [--video N]          del guion aprobado al TRABAJO del motor 3D, uno por capítulo (EN3)
+  python3 scripts/encargo.py propuestas PROYECTO [--video N]       las propuestas de todo el video juntas, antes de construir: tipos, piezas nuevas y costo
   python3 scripts/encargo.py cuadros PROYECTO [--video N]          tres momentos reales de cada escena, del guion 3D ya terminado
+  python3 scripts/encargo.py estilos PROYECTO [--video N] --estilos contorno,plano [--escena N]   el mismo cuadro en dos o tres estilos, para el storyboard
   python3 scripts/encargo.py storyboard PROYECTO [--video N]       storyboard/storyboard-vN.pdf y sus muestras (exige el visto bueno del revisor)
   python3 scripts/encargo.py elegir PROYECTO [--video N] 7=B 12=C  la propuesta de animación que el cliente marcó en cada escena (y qué rehacer)
   python3 scripts/encargo.py revision PROYECTO [--video N]         revision/…-vN_<formato>.mp4: los capítulos unidos, con marca de agua en todo el video
@@ -631,9 +633,17 @@ def cmd_maqueta(a, E):
         CO.escribir_json(os.path.join(T, "verificacion_cliente.json"), {"eje": "cliente", "hechos": aprobado + hechos})
         print(f"OK {'capítulo %s · ' % n if len(caps) > 1 else ''}{rel(T)} · {len(esc)} escenas · ≈ {st['duracion_s']} s · {', '.join(E.V['formatos'])}")
     print(f"paleta {pal}" + (f" con el color del cliente {M.get('primario')}{' (aclarado a %s para leerse)' % acento if acento and acento.upper() != M['primario'].upper() else ''}" if acento else ""))
-    print("Workflow encargo3d, uno por capítulo y en orden:")
-    for _k, T, _r in trabajos(E):
-        print("  " + json.dumps({"trabajo": rel(T), "formatos": E.V["formatos"]}, ensure_ascii=False))
+    TS = trabajos(E)
+    tk, mn, de_donde = entregas().costo_capitulo(E)
+    print(f"Construir un capítulo cuesta ≈ {tk:,.0f} tokens y {mn:.0f} min de agentes ({de_donde}); proponer y leer las propuestas, ≈ 250,000 y 5 min.")
+    if len(TS) > 1:
+        print('Workflow encargo3d. Primero las propuestas (no construye): el capítulo 1, que fija el estilo, y después los demás a la vez con `estilo`; `encargo.py propuestas` las enseña juntas:')
+        for _k, T, _r in TS:
+            print("  " + json.dumps({"trabajo": rel(T), "formatos": E.V["formatos"], "hasta": "propuestas"}, ensure_ascii=False))
+        print("Con el visto bueno del usuario, cada capítulo se reanuda (resumeFromRunId y los args de `reanudar`) en orden.")
+    else:
+        print("Workflow encargo3d:")
+        print("  " + json.dumps({"trabajo": rel(TS[0][1]), "formatos": E.V["formatos"]}, ensure_ascii=False))
     return 0
 
 
@@ -745,7 +755,8 @@ def cmd_enviado(a, E):
         return 1
     CO.anotar_envio(E.P, E.V, a.que, CO.hoy(a.fecha).isoformat(), J.get("archivos") or [], J.get("huella"))
     CO.guardar(E.carpeta, E.P)
-    print(f"OK video {E.V['n']}: {a.que} v{n} enviado el {CO.hoy(a.fecha).isoformat()}")
+    print(f"OK video {E.V['n']}: {a.que} v{n} enviado el {CO.hoy(a.fecha).isoformat()}"
+          + ("\nENSAYO: el envío es simulado, nada salió de aquí. Sirve para ensayar una ronda: `comprados.py avanzar … --ronda --nota`, corregir y armar la versión que sigue." if E.P.get("ensayo") else ""))
     return 0
 
 
@@ -1118,10 +1129,14 @@ def main(argv=None):
     m.add_argument("--placa", action="store_true", help="el logo sobre una placa clara (un logo oscuro sobre fondo oscuro)")
     orden("cuadros", lambda a, E: entregas().cmd_cuadros(a, E), "tres momentos reales de cada escena para el storyboard").add_argument(
         "--capitulo", metavar="K[,K]", help="solo esos capítulos: un avance para mirarlo por dentro (el del cliente lleva todos)")
+    es_ = orden("estilos", lambda a, E: entregas().cmd_estilos(a, E), "el cuadro de una escena en su estilo y en uno o dos más, para que el cliente compare en su storyboard")
+    es_.add_argument("--estilos", required=True, metavar="ID[,ID]", help="uno o dos estilos más, de videos-comprados/estilos.json (contorno, plano, noche…)")
+    es_.add_argument("--escena", type=int, help="la escena que se compara (por defecto la primera; mejor un lugar de cerca que un mapa)")
     s = orden("storyboard", lambda a, E: entregas().cmd_storyboard(a, E), "la versión en PDF del storyboard para el cliente")
     s.add_argument("--sin-muestra", action="store_true", help="la muestra de voz va aparte (no exige muestra-voz.mp3)")
     s.add_argument("--sin-pdf", action="store_true", help="solo el HTML (pruebas)")
     s.add_argument("--fecha")
+    orden("propuestas", lambda a, E: entregas().cmd_propuestas(a, E), "las propuestas de animación de todo el video juntas, con las piezas nuevas que piden y lo que cuesta construirlas")
     el = orden("elegir", lambda a, E: entregas().cmd_elegir(a, E), "anota la propuesta de animación que el cliente marcó en su storyboard (ESCENA=LETRA …)")
     el.add_argument("eleccion", nargs="+", metavar="ESCENA=LETRA", help="por ejemplo 7=B 12=C")
     r = orden("revision", lambda a, E: entregas().cmd_revision(a, E), "el video completo con marca de agua")

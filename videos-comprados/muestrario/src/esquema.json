@@ -1,0 +1,116 @@
+{
+ "version": 1,
+ "_comentario": "Muestra genérica de un tipo de animación para el muestrario del storyboard de un encargo (videos-comprados/animaciones.json). No es de ningún cliente: los textos son de ejemplo. Se vuelve a dibujar con: python3 scripts/maqueta3d.py cuadro videos-comprados/muestrario/src/esquema.json --formato 16:9 --salida DIR --t 7.5 (y el PNG, a videos-comprados/muestrario/esquema.jpg en 1280×720).",
+ "estilo": "dia",
+ "paleta": "cielo",
+ "fps": 30,
+ "duracion_s": 10,
+ "encargo": {
+  "formatos": [
+   "16:9"
+  ]
+ },
+ "mundo": {
+  "escala": "esquema",
+  "receta": "plaza",
+  "suelo": "liso",
+  "sonido": "ninguno",
+  "protagonista": "proceso",
+  "piezas": [
+   {
+    "id": "proceso",
+    "tipo": "tablerofichas",
+    "lugar": [
+     0,
+     0
+    ],
+    "fichas": [
+     {
+      "rotulo": "Pedido",
+      "objeto": "hoja"
+     },
+     {
+      "rotulo": "Taller",
+      "objeto": "engranaje"
+     },
+     {
+      "rotulo": "Entrega",
+      "objeto": "sello"
+     }
+    ],
+    "disposicion": "fila",
+    "rumbo": 270,
+    "tamano": 1,
+    "aparecer": 1,
+    "conectar": 0,
+    "activa": 0,
+    "mesa": true,
+    "utiles": true,
+    "semilla": 1
+   }
+  ]
+ },
+ "camara": [
+  {
+   "t": 0,
+   "mira": "proceso.tablero",
+   "azimut": 0,
+   "elevacion": 38,
+   "dist_m": 22
+  },
+  {
+   "t": 8,
+   "mira": "proceso.tablero",
+   "azimut": 8,
+   "elevacion": 36,
+   "dist_m": 21
+  }
+ ],
+ "eventos": [
+  {
+   "t": 0.5,
+   "dur": 4,
+   "tipo": "fase",
+   "pieza": "proceso",
+   "nombre": "conectar",
+   "de": 0,
+   "a": 1
+  },
+  {
+   "t": 5,
+   "dur": 1,
+   "tipo": "fase",
+   "pieza": "proceso",
+   "nombre": "activar",
+   "de": 0.667,
+   "a": 1
+  }
+ ],
+ "marcas": [
+  {
+   "lugar": "proceso.ficha-1",
+   "texto": "Pedido",
+   "t": 0.4,
+   "hasta": 10
+  },
+  {
+   "lugar": "proceso.ficha-2",
+   "texto": "Taller",
+   "t": 2,
+   "hasta": 10
+  },
+  {
+   "lugar": "proceso.ficha-3",
+   "texto": "Entrega",
+   "t": 4,
+   "hasta": 10
+  }
+ ],
+ "capa": {
+  "titulares": [],
+  "cifras": [],
+  "palabras": [],
+  "subs": false
+ },
+ "_t": 7.5
+}

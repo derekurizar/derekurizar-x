@@ -3,7 +3,9 @@
 
 Lo usan video3d.py (gates y maqueta), maqueta3d.py (la capa) y encargo.py (que prepara el TRABAJO). Su único comando:
 
-  python3 scripts/encargo3d.py propuestas TRABAJO      EN4: las 2 o 3 propuestas de animación de cada escena (exit 0 ok · 1 falla)
+  python3 scripts/encargo3d.py propuestas TRABAJO           EN4: las 2 o 3 propuestas de animación de cada escena (exit 0 ok · 1 falla)
+  python3 scripts/encargo3d.py propuestas TRABAJO --hoja    lo que lee quien las revisa ANTES de construir: cada escena aprobada con sus
+                                                            propuestas, qué mirar (PR1–PR7) y las piezas nuevas que piden, con su costo
 
 Un TRABAJO de encargo trae `modo: "encargo"` y en `encargo` lo que manda el proyecto:
 
@@ -35,11 +37,13 @@ SOLO_AVISA = re.compile(r"^C3D13 ")   # el cliente aprobó el orden: volver a un
 
 # La zona de un encargo SIN subtítulos quemados: la banda de abajo queda libre para el mundo y las cifras. Sin barra de
 # progreso, el titular sube. Solo lo que cambia frente a maqueta3d.ZONAS.
+# Sin subtítulos no hay nada que proteger abajo (la cifra trae su respaldo): el degradado de abajo no se pinta, y el de arriba
+# solo mientras hay un titular (`sombra_titular`, lo lee video/maqueta/capa.js): el mundo se ve a plena luz de borde a borde.
 ZONA = {
-    "9:16": {"tit_y": 226, "banda_sin": 215, "cifra_fin": 1540, "fin_marcas": 1560, "pie_y": 1584, "centro_y": 960, "sombra_abajo": 360},
-    "4:5": {"tit_y": 70, "banda_sin": 60, "cifra_fin": 1226, "fin_marcas": 1250, "pie_y": 1284, "centro_y": 730, "sombra_abajo": 240},
-    "16:9": {"tit_y": 72, "banda_sin": 60, "cifra_fin": 976, "fin_marcas": 990, "pie_y": 1018, "centro_y": 580, "sombra_abajo": 180},
-    "1:1": {"tit_y": 66, "banda_sin": 56, "cifra_fin": 976, "fin_marcas": 994, "pie_y": 1018, "centro_y": 590, "sombra_abajo": 180},
+    "9:16": {"tit_y": 226, "banda_sin": 215, "cifra_fin": 1540, "fin_marcas": 1560, "pie_y": 1584, "centro_y": 960, "sombra_abajo": 0, "sombra_titular": True},
+    "4:5": {"tit_y": 70, "banda_sin": 60, "cifra_fin": 1226, "fin_marcas": 1250, "pie_y": 1284, "centro_y": 730, "sombra_abajo": 0, "sombra_titular": True},
+    "16:9": {"tit_y": 72, "banda_sin": 60, "cifra_fin": 976, "fin_marcas": 990, "pie_y": 1018, "centro_y": 580, "sombra_abajo": 0, "sombra_titular": True},
+    "1:1": {"tit_y": 66, "banda_sin": 56, "cifra_fin": 976, "fin_marcas": 994, "pie_y": 1018, "centro_y": 590, "sombra_abajo": 0, "sombra_titular": True},
 }
 
 
@@ -176,6 +180,14 @@ def digesto(st, trabajo, para):
     if m and para == "director":   # el mismo video: mismo estilo y, si vuelve a un lugar, el mismo mundo
         for k in range(1, int(E.get("de") or 1) + 1):
             rg = os.path.join(os.path.dirname(trabajo), os.path.basename(trabajo)[:m.start()] + "-c%d" % k, "guion.json")
+            rd = os.path.join(os.path.dirname(rg), "direccion.json")
+            if k != int(m.group(1)) and not os.path.isfile(rg) and os.path.isfile(rd):   # propuesto y sin construir (`hasta: "propuestas"`)
+                with open(rd, encoding="utf-8") as fh:
+                    d = json.load(fh)
+                pide = [b.get("tipo_sugerido") or b.get("id") for b in d.get("briefs") or [] if not b.get("modificar")]
+                print("\nEl capítulo %d ya tiene dirección y aún no se construye: estilo `%s`, mundos %s%s. Es el MISMO video: mismo estilo y, si vuelves a uno de sus lugares, su mismo mundo, sin pedir otra vez sus piezas."
+                      % (k, (d.get("estilo") or {}).get("id"), ", ".join("`%s` (%s)" % (x.get("id"), x.get("para") or x.get("escala")) for x in d.get("mundos") or []),
+                         "; ya pidió las piezas %s" % ", ".join("`%s`" % x for x in pide) if pide else ""))
             if k != int(m.group(1)) and os.path.isfile(rg):
                 with open(rg, encoding="utf-8") as fh:
                     g = json.load(fh)
@@ -189,6 +201,23 @@ LARGO = {"se_ve": 180, "se_mueve": 140, "por_que": 120}   # de cada propuesta: l
 LARGO_ESCENA = {"razon": 200, "paso": 120}
 ENCUADRES = ("abierto", "medio", "de cerca", "desde arriba")
 RACHA = 3   # escenas seguidas con el mismo tipo recomendado antes de avisar
+PARECIDO = 0.6   # de las palabras de lo que se ve en una propuesta, las que ya están en otra de su escena: más que eso es la misma imagen
+VACIAS = set("para como donde cuando desde hasta entre sobre tiene tienen esta este estos estas todo todos toda todas cada otra otro otras otros "
+             "mismo misma solo junto mientras hacia tras ante segun sigue siguen queda quedan".split())
+COSTO_PIEZA = (200_000, 8)   # tokens y minutos de un constructor por pieza nueva: lo medido en el primer encargo (5 piezas, 160–237 mil)
+# Lo que se mira en las propuestas ANTES de construir (encargo3d.js, fase «Propuestas»): una propuesta floja cuesta una oración aquí y
+# una pieza entera después. Lo imprime `propuestas --hoja`; las guías no lo repiten.
+REVISAR = (
+    ("PR1", "bloquea", "Fiel al texto. Ninguna propuesta afirma, niega ni insinúa algo que la voz y los datos de su escena no dicen (un objeto que "
+                       "cambia el sentido: un vaso vacío donde lo que falta es una ley; un canal que solo llega a unos), ni borra una excepción o una condición."),
+    ("PR2", "bloquea", "Fiel a lo aprobado. La recomendada enseña lo que el cliente aprobó que se ve; las otras lo cuentan de otra manera sin contradecirlo."),
+    ("PR3", "bloquea", "Otra imagen. Una alternativa cambia lo que se ve, no la cámara ni el orden: la recomendada vista dos veces, o desde otro lado, no es otra propuesta."),
+    ("PR4", "bloquea", "Se puede dibujar. Lo que se ve y lo que se mueve son objetos y personas que hacen algo visible (no «miran», «sienten» ni «entienden»), "
+                       "posible con el catálogo o con una pieza."),
+    ("PR5", "bloquea", "La razón compara y se cumple. Dice qué entiende mejor el público con la recomendada frente a las otras, y eso se va a ver en el cuadro en que la escena queda."),
+    ("PR6", "mejora", "El capítulo respira. Los tipos recomendados varían y cada `paso` une de verdad una escena con la que sigue."),
+    ("PR7", "mejora", "Lo que cuesta. Una pieza nueva por escena, solo si la imagen lo vale: si dos escenas pueden compartir mundo o pieza, o el catálogo ya tiene algo que sirve, dilo."),
+)
 
 
 def tipos():
@@ -211,6 +240,11 @@ def elegida(x):
     """La propuesta que se construye en una escena: la que eligió el cliente o, mientras no elija, la recomendada."""
     k = x.get("elegida") or x.get("recomendada")
     return next((p for p in x.get("propuestas") or [] if p.get("id") == k), None)
+
+
+def palabras(t):
+    """Las palabras con contenido de una descripción, por su raíz (para comparar dos propuestas)."""
+    return {w[:6] for w in re.findall(r"[a-z]{4,}", norm(t)) if w not in VACIAS}
 
 
 def revisar_propuestas(P, st):
@@ -242,6 +276,12 @@ def revisar_propuestas(P, st):
             nuevos = set(re.findall(r"\d+", norm(" ".join(llano(p.get(k)) for k in LARGO)))) - dichos
             if nuevos:
                 f.append("EN4 escena %s, propuesta %s: trae un número que el cliente no aprobó en esa escena (%s): una propuesta no agrega cifras" % (n, p["id"], ", ".join(sorted(nuevos))))
+        for i, p in enumerate(ps):
+            for q in ps[i + 1:]:
+                a, b = palabras(p.get("se_ve")), palabras(q.get("se_ve"))
+                if a and b and len(a & b) / min(len(a), len(b)) >= PARECIDO:
+                    av.append("EN4 escena %s: lo que se ve en la %s y en la %s se describe casi con las mismas palabras (%s): ¿es otra imagen o la misma con otra cámara?"
+                              % (n, p["id"], q["id"], ", ".join(sorted(a & b)[:6])))
         if x.get("recomendada") not in ids:
             f.append("EN4 escena %s: `recomendada` es una de %s" % (n, ", ".join(ids)))
         for k, tope in LARGO_ESCENA.items():
@@ -285,6 +325,71 @@ def digesto_propuestas(st, trabajo):
     for t in tipos().values():
         print("- `%s` · %s: %s Sirve para: %s" % (t["id"], t["nombre"], t["que_es"], t["sirve"]))
     print("\nGate: `python3 scripts/encargo3d.py propuestas %s` en 0 fallas. La recomendada es la que cuentas en `frases[]` y la que se construye." % donde)
+
+
+def briefs_de(trabajo):
+    """Las piezas nuevas que el director pidió para este capítulo (direccion.json), o [] si todavía no hay dirección."""
+    import json
+    r = os.path.join(trabajo, "direccion.json")
+    if not os.path.isfile(r):
+        return []
+    with open(r, encoding="utf-8") as fh:
+        return [b for b in json.load(fh).get("briefs") or [] if not b.get("modificar")]
+
+
+def costo_piezas(n):
+    return "≈ %s tokens y %d min de constructor" % ("{:,}".format(n * COSTO_PIEZA[0]), n * COSTO_PIEZA[1])
+
+
+def hoja_propuestas(st, trabajo, P, avisos):
+    """Lo que lee quien revisa las propuestas antes de que se construya nada: lo aprobado, las propuestas, qué mirar y lo que cuesta."""
+    E, T = de(st), tipos()
+    print("# Propuestas de animación · capítulo %s de %s · %s\n" % (E.get("capitulo", 1), E.get("de", 1), os.path.relpath(trabajo, RAIZ)))
+    print("Todavía no se ha construido nada. Cada falta: la escena, la propuesta (A, B, C o «razón», «paso»), la regla, su gravedad, qué pasa y el")
+    print("arreglo en una oración que el director pueda aplicar. El texto aprobado está cerrado: no se propone cambiar la voz ni lo que se lee.\n")
+    print("## Qué mirar\n")
+    for i, g, t in REVISAR:
+        print("- **%s** (%s) · %s" % (i, g, t))
+    ap = {x["n"]: x for x in E.get("escenas") or []}
+    for x in P["escenas"]:
+        a = ap[x["cliente"]]
+        print("\n## Escena %s\n" % x["cliente"])
+        print("- voz aprobada: «%s»" % llano(a["texto"]))
+        print("- el cliente aprobó que se ve: %s%s%s" % (a.get("se_ve") or "—", " · se lee: «%s»" % a["en_pantalla"] if a.get("en_pantalla") else " · no se lee nada",
+                                                       " · datos: %s" % ", ".join("`%s`" % d for d in a["datos"]) if a.get("datos") else ""))
+        for p in x["propuestas"]:
+            print("- **%s**%s · %s (`%s`, %s)" % (p["id"], " · RECOMENDADA" if p["id"] == x.get("recomendada") else "", T[p["tipo"]]["nombre"], p["tipo"], p["encuadre"]))
+            print("    se ve: %s\n    se mueve: %s\n    por qué: %s" % (llano(p["se_ve"]), llano(p["se_mueve"]), llano(p["por_que"])))
+        print("- razón de la recomendada: %s\n- paso a la que sigue: %s" % (llano(x["razon"]), llano(x["paso"])))
+    import json
+    citados = list(dict.fromkeys(d for x in P["escenas"] for d in ap[x["cliente"]].get("datos") or []))
+    que = {}   # solo los datos que ESTAS escenas citan: con decenas de otros al lado no se ve qué sostiene cada propuesta
+    for archivo, lista, texto in (("base/datos.json", "cifras", lambda h: "%s%s" % (llano(h.get("concepto")), " · «%s»" % llano(h["cita"]) if h.get("cita") else "")),
+                                  ("verificacion_cliente.json", "hechos", lambda h: llano(h.get("hecho") or h.get("texto")))):
+        r = os.path.join(trabajo, archivo)
+        if os.path.isfile(r):
+            with open(r, encoding="utf-8") as fh:
+                for h in json.load(fh).get(lista) or []:
+                    que.setdefault(h.get("id"), texto(h))
+    if citados:
+        print("\n## Los datos del cliente que estas escenas citan (lo único que una propuesta puede dar por cierto)\n")
+        for d in citados:
+            print("- `%s` · %s" % (d, que.get(d) or "(no está en la ficha de este capítulo)"))
+    bs = briefs_de(trabajo)
+    print("\n## Lo que cuesta construir las recomendadas\n")
+    if bs:
+        print("%d pieza(s) nueva(s), %s. Si el cliente elige otra propuesta, esa escena se construye otra vez (≈ una pieza más cada una).\n" % (len(bs), costo_piezas(len(bs))))
+        for b in bs:
+            print("- `%s` (%s%s): %s" % (b.get("tipo_sugerido") or b.get("id"), b.get("clase"), ", mundo " + b["mundo"] if b.get("mundo") else "", llano(b.get("que_se_ve"))))
+            cerca = ["`%s` (%s)" % (z.get("tipo"), llano(z.get("por_que_no")) or "sin razón") for z in b.get("similares") or [] if isinstance(z, dict) and z.get("tipo")]
+            if cerca:
+                print("    lo más parecido que ya hay en el catálogo, y por qué no sirve según el director: %s" % "; ".join(cerca))
+    else:
+        print("Ninguna pieza nueva (o todavía no hay direccion.json).")
+    if avisos:
+        print("\n## Avisos del gate EN4\n")
+        for x in avisos:
+            print("- " + x)
 
 
 def capa(maqueta, st, cierre_x, total, velo=None):
@@ -386,10 +491,11 @@ def main(argv=None):
     import argparse
     import json
     import sys
-    ap = argparse.ArgumentParser(description="El modo encargo de /video-3d. Un comando: el gate EN4 de las propuestas de animación.")
+    ap = argparse.ArgumentParser(description="El modo encargo de /video-3d. Un comando: el gate EN4 de las propuestas de animación y la hoja para revisarlas.")
     sub = ap.add_subparsers(dest="cmd")
     p = sub.add_parser("propuestas", help="EN4: 2 o 3 propuestas de animación por escena, de tipos distintos, y una recomendada")
     p.add_argument("trabajo")
+    p.add_argument("--hoja", action="store_true", help="lo que lee quien las revisa antes de construir: lo aprobado, las propuestas, qué mirar (PR1–PR7) y las piezas que piden")
     a = ap.parse_args(argv)
     if not a.cmd:
         ap.print_help()
@@ -402,6 +508,9 @@ def main(argv=None):
         st = json.load(fh)
     P = leer_propuestas(a.trabajo)
     fallas, avisos = (["EN4 falta %s/propuestas.json" % a.trabajo], []) if P is None else revisar_propuestas(P, st)
+    if a.hoja and not fallas:
+        hoja_propuestas(st, a.trabajo, P, avisos)
+        return 0
     for x in avisos:
         print("AVISO  " + x)
     for x in fallas:

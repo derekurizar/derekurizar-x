@@ -23,6 +23,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path[:0] = [os.path.join(RAIZ, "scripts"), os.path.join(RAIZ, "scripts", "pruebas")]
 import comprados as CO  # noqa: E402
 import encargo as EN  # noqa: E402
+import encargo3d as EN3  # noqa: E402
 import encargo_demo as DEMO  # noqa: E402
 import encargo_entregas as EE  # noqa: E402
 
@@ -240,10 +241,32 @@ def el_ensayo():
         ok("muestra-musica-v1-C.mp3" in html and "(recomendada)" in html and os.path.isfile(X.ruta("storyboard", "muestra-musica-v1-B.mp3"))
            and len(CO.leer_json(X.ruta("storyboard", "storyboard-v1.json"))["archivos"]) == 4, "con alternativas de música, el cliente oye las tres y marca una")
         ok("colores de su marca" not in html and "colores de su marca" in EE.PROVISIONAL_COLOR, "con el color del cliente no se pregunta por los colores")
-        ok(EE.tambien_se_lee(EN.trabajos(X)).get(1) and "rótulos: " in html and "Tanque" in html.split("rótulos: ")[1][:80], "la hoja lista también los rótulos que el 3D escribe y el cliente no aprobó como texto")
+        ok(EE.tambien_se_lee(EN.trabajos(X)).get(1, ([], []))[0] and "rótulos: " in html and "Tanque" in html.split("rótulos: ")[1][:80], "la hoja lista también los rótulos que el 3D escribe y el cliente no aprobó como texto")
+        RO = EE.tambien_se_lee(EN.trabajos(X))
+        ok(all(len(ve + fu) == len(set(ve + fu)) for ve, fu in RO.values()) and not any(EN3.norm(t) == EN3.norm(e.get("en_pantalla")) for e in G["escenas"] for t in RO.get(e["n"], ([], []))[0]),
+           "cada rótulo extra va una vez por escena y sin repetir lo que el cliente ya aprobó que se lee")
+        nums = __import__("re").findall(r'<h2 class="h1"><span class="num">(\d+)</span>', html)
+        ok(nums == [str(k) for k in range(1, len(nums) + 1)] and len(nums) >= 4, "los títulos numerados del storyboard no saltan (las hojas de escena no gastan número): %s" % nums)
         ab = EE.abiertas_por_escena(X, G)
         ok(all(f"pregunta {q} del guion" in html for qs in ab.values() for q, _t in qs), "la nota de una escena dice cuál pregunta sigue abierta")
-        ok(correr(tmp, "enviado", *v, "--que", "storyboard")[0] != 0 and not (X.V.get("envios") or {}).get("storyboard"), "un ensayo no se anota como enviado")
+        # el mismo cuadro en dos o tres estilos: entra a la primera hoja con su casilla, y solo si es de esta versión del 3D
+        ok("uno o dos" in correr(tmp, "estilos", *v, "--estilos", "acuarela")[1] and "ya es el estilo" in correr(tmp, "estilos", *v, "--estilos", "dia")[1]
+           and "no está entre las escenas" in correr(tmp, "estilos", *v, "--estilos", "plano", "--escena", "99")[1], "`estilos` pide estilos que existan, distintos del que ya lleva la escena")
+        de = X.ruta("storyboard", "estilos")
+        os.makedirs(de, exist_ok=True)
+        for k in ("dia", "contorno"):
+            shutil.copy(X.ruta("storyboard", "cuadros", "final.jpg"), os.path.join(de, k + ".jpg"))
+        hu = CO.leer_json(X.ruta("storyboard", "cuadros", "cuadros.json"))["huella"]
+        CO.escribir_json(os.path.join(de, "estilos.json"), {"escena": 1, "t": 3.0, "actual": "dia", "estilos": ["dia", "contorno"], "formato": X.V["formatos"][0], "huella": hu})
+        rc, out = correr(tmp, "storyboard", *v, "--sin-muestra", "--sin-pdf", "--fecha", "2026-12-20")
+        h3 = open(X.ruta("storyboard", "storyboard-v1.html"), encoding="utf-8").read()
+        ok(rc == 0 and 'class="decide estilos"' in h3 and h3.count('class="estilo-m"') == 2 and "Ilustración a tinta" in h3 and "(el de este storyboard)" in h3 and "en dos estilos" in h3
+           and h3.index("El estilo") < h3.index("Los colores") < h3.index("La voz y la música") < h3.index("Cómo revisar"), "la comparación de estilos va en la primera hoja, con una casilla por estilo: " + out)
+        CO.escribir_json(os.path.join(de, "estilos.json"), {"escena": 1, "t": 3.0, "actual": "dia", "estilos": ["dia", "contorno"], "formato": X.V["formatos"][0], "huella": "otra"})
+        rc, out = correr(tmp, "storyboard", *v, "--sin-muestra", "--sin-pdf", "--fecha", "2026-12-20")
+        ok(rc == 0 and "AVISO la comparación de estilos es de otra versión" in out and 'class="decide estilos"' not in open(X.ruta("storyboard", "storyboard-v1.html"), encoding="utf-8").read(),
+           "una comparación de estilos de otra versión del 3D no entra y se avisa")
+        shutil.rmtree(de)
         # sin color del cliente, la paleta elegida se conserva al repetir `maqueta`
         P0 = CO.leer_json(os.path.join(X.carpeta, "proyecto.json"))
         CO.escribir_json(os.path.join(X.carpeta, "proyecto.json"), dict(P0, marca=dict(P0.get("marca") or {}, primario="")))
@@ -272,6 +295,28 @@ def el_ensayo():
         # repetir el ensayo trae el guion de hoy y conserva lo ensayado
         out = cli_falla(tmp, "ensayo", "biodigestor", "--fecha", "2026-12-21")
         ok("se actualizó" in str(EN.Encargo(tmp, "biodigestor-ensayo", 1).P["historial"][-1]) and os.path.isfile(X.ruta("storyboard", "storyboard-v1.html")), "repetir el ensayo conserva lo ya ensayado: " + out)
+        # una ronda ensayada: el envío es simulado, la ronda se anota en la copia y la versión que sigue marca lo que cambió
+        X = EN.Encargo(tmp, "biodigestor-ensayo", 1)
+        cuadros_de_prueba(X)
+        revisor(X, "storyboard")
+        correr(tmp, "storyboard", *v, "--sin-muestra", "--sin-pdf", "--fecha", "2026-12-21")
+        open(X.ruta("storyboard", "storyboard-v1.pdf"), "wb").close()   # --sin-pdf: el archivo que `enviado` comprueba
+        rc, out = correr(tmp, "enviado", *v, "--que", "storyboard", "--fecha", "2026-12-21")
+        X = EN.Encargo(tmp, "biodigestor-ensayo", 1)
+        ok(rc == 0 and "simulado" in out and X.V["envios"]["storyboard"][-1].get("ensayo") is True and "simulado" in str(X.P["historial"][-1])
+           and not (EN.Encargo(tmp, "biodigestor", 1).V.get("envios") or {}).get("storyboard"), "en un ensayo `enviado` es simulado y no toca el proyecto del cliente: " + out)
+        ok("ronda 1" in cli_falla(tmp, "avanzar", *v, "--ronda", "--nota", "que el tanque sea verde", "--fecha", "2026-12-22")
+           and all(negado(tmp, "avanzar", *v, *x) for x in (("--pago", "storyboard"), ("--aprobar",))), "con el envío simulado se ensaya una ronda; pagar y aprobar siguen negados")
+        correr(tmp, "elegir", *v, "3=B")
+        g3 = CO.leer_json(os.path.join(T, "guion.json"))   # lo que haría la ronda del Workflow: la escena 3 se reconstruye
+        next(e for e in g3["escenas"] if e["cliente"] == 3)["camara"] = [{"t": 0, "mira": "tanque", "dist_m": 31}]
+        CO.escribir_json(os.path.join(T, "guion.json"), g3)
+        X = EN.Encargo(tmp, "biodigestor-ensayo", 1)
+        cuadros_de_prueba(X)
+        revisor(X, "storyboard")
+        rc, out = correr(tmp, "storyboard", *v, "--sin-muestra", "--sin-pdf", "--fecha", "2026-12-22")
+        h2 = open(X.ruta("storyboard", "storyboard-v2.html"), encoding="utf-8").read() if rc == 0 else ""
+        ok(rc == 0 and "Qué cambió desde la versión 1" in h2 and h2.count('class="nueva"') >= 1 and CO.SELLO_ENSAYO in h2, "la versión 2 del ensayo marca lo que cambió con la ronda: " + out)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

@@ -33,7 +33,13 @@ def critica(detalle=5, falta="", faltas=(), veredicto="pasa", vuelta=1):
 
 
 BLOQ = {"escena": 2, "mundo": "patio", "regla": "3C11", "gravedad": "bloquea", "que": "patio pelado", "arreglo": "más piezas", "probado": True}
-R = {"direccion": DIR, "constructor-b1": MOD, "guion": G, "critica-1": critica(4, "gente trabajando"), "enriquecer": dict(G, aplicadas=[1, 6])}
+def lectura(faltas=(), vuelta=1):
+    """La lectura de las propuestas antes de construir (fase «Propuestas»)."""
+    return {"archivo": T + "/revision_propuestas.json", "vuelta": vuelta, "veredicto": "corregir" if any(x["gravedad"] == "bloquea" for x in faltas) else "pasa", "faltas": list(faltas)}
+
+
+PR = {"escena": 3, "propuesta": "C", "regla": "PR1", "gravedad": "bloquea", "que": "el vaso vacío dice que falta agua", "arreglo": "que sea una carpeta sin ley"}
+R = {"direccion": DIR, "propuestas-1": lectura(), "constructor-b1": MOD, "guion": G, "critica-1": critica(4, "gente trabajando"), "enriquecer": dict(G, aplicadas=[1, 6])}
 
 
 def ok(cond, msg):
@@ -53,12 +59,16 @@ def main():
         caso("ficha", {}, guion=dict(G, gate="falla", fallas=["V2"], faltan_datos=["70 · escena 3"])),
         caso("construir", {}, **{"guion": m3d, "guion-construido": m3d, "guion-construido-2": m3d}),
         caso("corregir", {}, **{"critica-1": mal, "correccion-1": G, "critica-2": dict(mal, vuelta=2)}),
+        caso("propuestas-flojas", {}, **{"propuestas-1": lectura([PR]), "propuestas-correccion-1": DIR, "propuestas-2": lectura([dict(PR, gravedad="mejora")], 2)}),
+        caso("propuestas-malas", {}, **{"propuestas-1": lectura([PR]), "propuestas-correccion-1": DIR, "propuestas-2": lectura([PR], 2)}),
+        caso("hasta-propuestas", {"hasta": "propuestas"}), caso("propuestas-vistas", {"propuestas_vistas": True}),
+        caso("mal-hasta", {"hasta": "guion"}), caso("hasta-en-ronda", {"hasta": "propuestas", "desde": "ronda", "notas": "x"}),
         caso("ronda", {"desde": "ronda", "notas": "que el tanque sea verde"}, ronda=dict(G, no_se_pudo=["cambiar la frase 3: el texto está aprobado"]), **{"critica-1": critica(4, "gente")}),
         caso("mal-trabajo", {"trabajo": "sesiones/video3d-otro"}), caso("mal-formato", {"formatos": ["21:9"]}), caso("sin-notas", {"desde": "ronda"}),
     ])
     et = lambda n: [x["label"] for x in X[n]["llamadas"]]  # noqa: E731
     ret = lambda n: X[n].get("retorno") or {}  # noqa: E731
-    ok(ret("todo").get("veredicto") == "listo_para_storyboard" and et("todo") == ["direccion", "constructor-b1", "guion", "critica-1", "enriquecer"],
+    ok(ret("todo").get("veredicto") == "listo_para_storyboard" and et("todo") == ["direccion", "propuestas-1", "constructor-b1", "guion", "critica-1", "enriquecer"],
        "recorrido: %s" % (X["todo"].get("error") or et("todo")))
     ok(ret("todo").get("hojas") == [T + "/storyboard_16x9/hoja_16x9.jpg", T + "/storyboard_1x1/hoja_1x1.jpg"], "las hojas de los formatos contratados: %s" % ret("todo").get("hojas"))
     P = {x["label"]: x["prompt"] for x in X["todo"]["llamadas"]}
@@ -69,6 +79,18 @@ def main():
     ok("tanque_corte" in P["guion"], "el guion recibe lo que construyó el constructor")
     ok("propuestas.json" in P["direccion"] and "encargo3d.py propuestas" in P["direccion"] and "Lo que se construye en cada escena" in P["guion"],
        "el director propone 2 o 3 animaciones por escena antes de dirigir (EN4) y construye la que toca")
+    ok("propuestas " + T + " --hoja" in P["propuestas-1"] and "ANTES de que se construya" in P["propuestas-1"] and "EL TEXTO ESTÁ CERRADO" in P["propuestas-1"] and "secreto" not in P["propuestas-1"].replace(T, ""),
+       "las propuestas se leen antes de construir, con una sola hoja y sin saber de quién es el video")
+    ok(et("propuestas-flojas")[:5] == ["direccion", "propuestas-1", "propuestas-correccion-1", "propuestas-2", "constructor-b1"] and ret("propuestas-flojas").get("veredicto") == "listo_para_storyboard"
+       and len(ret("propuestas-flojas").get("mejoras_propuestas") or []) == 1, "una propuesta que bloquea → el director la corrige y se vuelve a leer antes de construir: %s" % (X["propuestas-flojas"].get("error") or et("propuestas-flojas")))
+    PF = {x["label"]: x["prompt"] for x in X["propuestas-flojas"]["llamadas"]}
+    ok("el vaso vacío" in PF["propuestas-correccion-1"] and "MODO PROPUESTAS" in PF["propuestas-correccion-1"] and "ACOTADA" in PF["propuestas-2"], "la corrección lleva la falta y la segunda lectura va acotada")
+    ok(ret("propuestas-malas").get("veredicto") == "corregir_propuestas" and "constructor-b1" not in et("propuestas-malas") and ret("propuestas-malas").get("reanudar", {}).get("propuestas_vistas") is True
+       and len(ret("propuestas-malas").get("faltas_pendientes") or []) == 1, "siguen flojas tras una corrección → corregir_propuestas, sin construir nada: %s" % (X["propuestas-malas"].get("error") or et("propuestas-malas")))
+    ok(ret("hasta-propuestas").get("veredicto") == "propuestas_listas" and et("hasta-propuestas") == ["direccion", "propuestas-1"] and "hasta" not in ret("hasta-propuestas").get("reanudar", {"hasta": 1})
+       and len(ret("hasta-propuestas").get("piezas_nuevas") or []) == 1, "hasta: propuestas → para antes de construir y dice las piezas que pide: %s" % (X["hasta-propuestas"].get("error") or et("hasta-propuestas")))
+    ok(et("propuestas-vistas")[:2] == ["direccion", "constructor-b1"], "propuestas_vistas: el usuario ya las aceptó y no se leen otra vez")
+    ok("args.hasta" in (X["mal-hasta"].get("error") or "") and "args.hasta" in (X["hasta-en-ronda"].get("error") or ""), "hasta solo vale «propuestas» y no en una ronda")
     ok(ret("estilo").get("veredicto") == "elegir_estilo" and et("estilo") == ["direccion"], "confianza baja → elegir_estilo: %s" % (X["estilo"].get("error") or et("estilo")))
     ok(ret("estilo-sigue").get("veredicto") == "listo_para_storyboard" and ret("estilo-sigue").get("estilo") == "plano", "con el estilo elegido sigue hasta el final")
     ok(ret("ficha").get("veredicto") == "falta_en_la_ficha" and ret("ficha").get("reanudar", {}).get("reintento") == {"guion": 1}, "un número sin dato → falta_en_la_ficha con su reintento")

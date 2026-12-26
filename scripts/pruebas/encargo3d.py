@@ -85,6 +85,17 @@ def main():
             return " ".join(EN3.revisar_propuestas(P, st)[0])
         fallas, avisos = EN3.revisar_propuestas(PR, st)
         ok(not fallas and len(avisos) == 1 and "Recorrido por la maqueta" in avisos[0], "EN4 pasa y avisa cuando muchas escenas seguidas usan el mismo tipo: %s %s" % (fallas, avisos))
+        P2 = json.loads(json.dumps(PR))
+        P2["escenas"][0]["propuestas"][1]["se_ve"] = "El patio en miniatura visto desde el otro lado, con lo que nombra la voz en primer plano."
+        f2, a2 = EN3.revisar_propuestas(P2, st)
+        ok(not f2 and any("casi con las mismas palabras" in x and "escena %s" % P2["escenas"][0]["cliente"] in x for x in a2), "EN4 avisa cuando dos propuestas de una escena son la misma imagen: %s" % a2)
+        import contextlib, io
+        s_ = io.StringIO()
+        with contextlib.redirect_stdout(s_):
+            EN3.hoja_propuestas(st, T, PR, avisos)
+        hoja = s_.getvalue()
+        ok(all(k in hoja for k in ("PR1", "PR7", "voz aprobada", "RECOMENDADA", "Lo que cuesta construir")) and hoja.count("## Escena") == len(PR["escenas"]),
+           "la hoja de las propuestas trae lo aprobado, cada propuesta, qué mirar y lo que cuesta")
         ok("van 2 o 3 propuestas" in en4(lambda e: e[0]["propuestas"].pop()), "EN4: una sola propuesta no es una elección")
         ok("del mismo tipo" in en4(lambda e: e[0]["propuestas"][1].update(tipo="recorrido")), "EN4: dos propuestas del mismo tipo no son dos opciones")
         ok("no está en videos-comprados/animaciones.json" in en4(lambda e: e[0]["propuestas"][1].update(tipo="holograma")), "EN4: el tipo sale de la lista cerrada")

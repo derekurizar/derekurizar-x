@@ -170,7 +170,9 @@ def propuestas(T, tres=()):
     """Deja en el TRABAJO las propuestas de animación de cada escena aprobada (EN4): dos, y tres en las escenas de `tres`."""
     st = CO.leer_json(os.path.join(T, "video3d.json"))
     def una(i, tipo, n):
-        return {"id": i, "tipo": tipo, "encuadre": "medio", "se_ve": "El patio en miniatura, con lo que nombra la voz en primer plano.",
+        ve = {"A": "El patio en miniatura, con lo que nombra la voz en primer plano.", "B": "El tanque abierto por la mitad: adentro sube el gas.",
+              "C": "Tres fichas unidas por una flecha: corral, tanque y cocina."}[i]
+        return {"id": i, "tipo": tipo, "encuadre": "medio", "se_ve": ve,
                 "se_mueve": "Lo que nombra la voz se enciende y la cámara se le acerca.", "por_que": "Se entiende de un vistazo qué parte del patio hace el trabajo."}
     esc = [{"cliente": x["n"], "propuestas": [una("A", "recorrido", x["n"]), una("B", "corte", x["n"])] + ([una("C", "esquema", x["n"])] if x["n"] in tres else []),
             "recomendada": "A", "razon": "El patio completo deja ver de dónde viene y a dónde va cada cosa.", "paso": "La cámara sigue el tubo hasta el lugar siguiente."} for x in st["encargo"]["escenas"]]

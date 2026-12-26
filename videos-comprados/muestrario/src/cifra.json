@@ -1,0 +1,114 @@
+{
+ "version": 1,
+ "_comentario": "Muestra genérica de un tipo de animación para el muestrario del storyboard de un encargo (videos-comprados/animaciones.json). No es de ningún cliente: los textos son de ejemplo. Se vuelve a dibujar con: python3 scripts/maqueta3d.py cuadro videos-comprados/muestrario/src/cifra.json --formato 16:9 --salida DIR --t 7.5 (y el PNG, a videos-comprados/muestrario/cifra.jpg en 1280×720).",
+ "estilo": "dia",
+ "paleta": "cielo",
+ "fps": 30,
+ "duracion_s": 10,
+ "encargo": {
+  "formatos": [
+   "16:9"
+  ]
+ },
+ "mundo": {
+  "escala": "esquema",
+  "receta": "plaza",
+  "hora": "dia",
+  "sonido": "ninguno",
+  "protagonista": "pila",
+  "piezas": [
+   {
+    "id": "pila",
+    "tipo": "pila",
+    "lugar": [
+     0,
+     0
+    ],
+    "largo_m": 14,
+    "ancho_m": 14,
+    "rumbo": 0,
+    "alto_m": 12,
+    "inicio": 0,
+    "material": "tierra",
+    "acento": true
+   },
+   {
+    "id": "ambiente",
+    "tipo": "ambiente",
+    "ambiente": "plaza",
+    "densidad": 0.8
+   },
+   {
+    "id": "vecina",
+    "tipo": "actor",
+    "objeto": "vecina_urbana",
+    "lugar": [
+     10,
+     -9
+    ],
+    "rumbo": 150,
+    "pose": "de_pie"
+   },
+   {
+    "id": "oficinista",
+    "tipo": "actor",
+    "objeto": "oficinista",
+    "lugar": [
+     -11,
+     -8
+    ],
+    "rumbo": 40,
+    "pose": "de_pie"
+   }
+  ],
+  "horizonte": "montanas"
+ },
+ "camara": [
+  {
+   "t": 0,
+   "mira": [
+    0,
+    0
+   ],
+   "azimut": 20,
+   "elevacion": 14,
+   "dist_m": 48,
+   "mira_lev_m": 5
+  },
+  {
+   "t": 8,
+   "mira": [
+    0,
+    0
+   ],
+   "azimut": 28,
+   "elevacion": 14,
+   "dist_m": 44,
+   "mira_lev_m": 5
+  }
+ ],
+ "eventos": [
+  {
+   "t": 0.5,
+   "dur": 5,
+   "tipo": "crecer",
+   "pieza": "pila",
+   "a": 1
+  }
+ ],
+ "marcas": [],
+ "capa": {
+  "titulares": [],
+  "cifras": [
+   {
+    "valor": "12 metros",
+    "rotulo": "de tierra apilada · ejemplo",
+    "t": 3,
+    "hasta": 10
+   }
+  ],
+  "palabras": [],
+  "subs": false
+ },
+ "_t": 7.5
+}

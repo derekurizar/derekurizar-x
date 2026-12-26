@@ -39,7 +39,8 @@ Subcomandos (PROYECTO = carpeta, id o un sufijo único; --video N solo hace falt
         cuánto cuesta cada uno. Queda en proyecto.json
   ensayo PROYECTO [--formato F]
         copia el proyecto a <id>-ensayo, donde el guion ya revisado cuenta como aprobado, para ensayar el storyboard. Ahí todo
-        sale sellado «ENSAYO · NO ENVIAR» y no se anotan envíos, pagos ni aprobaciones; el proyecto del cliente no cambia
+        sale sellado «ENSAYO · NO ENVIAR», `encargo.py enviado` solo simula el envío (para ensayar una ronda) y no se anotan
+        pagos ni aprobaciones; el proyecto del cliente no cambia
   check [PROYECTO]
         valida tarifas.json (pagos = 100 %, tramos en orden, fases y extras), los proyecto.json y la privacidad (nada de un
         cliente en archivos que git publicaría)
@@ -1335,7 +1336,9 @@ def envios(V, fid):
 def anotar_envio(P, V, clase, fecha, archivos, huella=None):
     """Anota una versión enviada al cliente. `clase`: guion | storyboard | revision | final. → el número de versión."""
     fase = {"revision": "video", "final": "entrega"}.get(clase, clase)
-    no_en_ensayo(P, "lo que se le manda al cliente")
+    sim = bool(P.get("ensayo"))   # en un ensayo el envío es simulado: sirve para ensayar una ronda y la versión que marca lo que cambió
+    if sim and clase == "final":
+        no_en_ensayo(P, "una entrega final")
     if P.get("pausa"):
         raise Negado("el proyecto está en pausa: usa --reanudar")
     if V["fase"] != fase and not (clase == "final" and V["fase"] == "garantia"):   # en la garantía se repone un final corregido
@@ -1343,8 +1346,8 @@ def anotar_envio(P, V, clase, fecha, archivos, huella=None):
     if clase == "final" and not V["pagos"].get("final"):
         raise Negado(f"video {V['n']}: no hay final sin el último pago anotado (--pago final)")
     E = V["envios"].setdefault(clase, [])
-    E.append({"v": len(E) + 1, "fecha": fecha, "archivos": archivos, "huella": huella})
-    anotar(P, fecha, f"video {V['n']}: {clase} v{len(E)}")
+    E.append({"v": len(E) + 1, "fecha": fecha, "archivos": archivos, "huella": huella, **({"ensayo": True} if sim else {})})
+    anotar(P, fecha, f"video {V['n']}: {clase} v{len(E)}" + (" (envío simulado: nada salió de aquí)" if sim else ""))
     return len(E)
 
 
@@ -1583,7 +1586,7 @@ def resumen_video(T, P, V, fecha):
     out.append("    pagos: " + " · ".join(f"{p['id']} {p['porcentaje']} %: {'✓ ' + V['pagos'][p['id']] if V['pagos'].get(p['id']) else 'pendiente'}" for p in T["pagos"] if p["id"] in V["pagos"]))
     s = siguiente_video(P, V)
     if s and P.get("ensayo"):
-        s = s.split(" → mandarlo")[0] + " (ensayo: no se manda)"
+        s = s.split(" → mandarlo")[0] + " (ensayo: no se manda; `enviado` solo lo simula, para ensayar una ronda)"
     if s:
         out.append("    siguiente: " + s)
     return out
@@ -1593,7 +1596,7 @@ def resumen(T, P, fecha):
     fase = P["fase"]
     lineas = [f"{P['id']} · {P['cliente']['nombre']} · {P['nombre']} · {len(P['videos'])} video(s)"]
     if P.get("ensayo"):
-        lineas.append(f"  {SELLO_ENSAYO}: copia de {P['ensayo']['de']} del {P['ensayo']['fecha']}; aquí no se anotan envíos, pagos ni aprobaciones")
+        lineas.append(f"  {SELLO_ENSAYO}: copia de {P['ensayo']['de']} del {P['ensayo']['fecha']}; aquí los envíos son simulados (para ensayar una ronda) y no se anotan pagos ni aprobaciones")
     lineas.append(f"  fase: {fase}" + (f" (EN PAUSA desde {P['pausa']})" if P.get("pausa") else ""))
     C = P.get("cotizacion")
     if C:

@@ -104,7 +104,8 @@ videos-comprados/
   emisor.json           tus datos (fuera de git) · emisor.ejemplo.json, la muestra
   plantillas/           cotizacion.html · guion.html · storyboard.html (las llena el script) · brief.md · solicitud.md
   animaciones.json      los tipos de animación que se le proponen al cliente en el storyboard (lista cerrada)
-  muestrario/           una imagen genérica por tipo, de trabajos anteriores (nada de un cliente)
+  muestrario/           una imagen genérica por tipo (nada de un cliente): de trabajos anteriores o propia, con su maqueta en src/
+  estilos.json          los estilos que se pueden comparar ante un cliente, con las palabras que él lee
   proyectos/<AAAA-MM-DD>-<cliente>-<slug>/          (TODO fuera de git)
     proyecto.json  brief.md  01-propuesta/
     documentacion/      general/ (todos los videos) · 01-<video>/ (solo ese) · marca/ · solicitud.md · indice.json · _texto/
@@ -137,9 +138,21 @@ del cliente, la primera hoja avisa que son provisionales y los pide; con `maquet
 muestra y una casilla. `cuadros --capitulo K` saca un **avance** de los capítulos ya construidos, sellado «AVANCE · NO ENVIAR»:
 no es una versión, no pide revisor y `enviado` no lo encuentra.
 
+**Las propuestas se leen antes de construir.** Una propuesta floja cuesta una oración antes y una pieza entera después. En el
+Workflow, el crítico lee las de cada capítulo contra lo que el cliente aprobó (PR1–PR7: `encargo3d.py propuestas TRABAJO
+--hoja`) y el director corrige una vez; si siguen flojas, para con `corregir_propuestas` sin haber construido nada. Con `hasta:
+"propuestas"` el Workflow se detiene ahí (≈ 5 min por capítulo; el 1 fija el estilo y los demás pueden ir a la vez) y `encargo.py
+propuestas <proyecto> --video N` las enseña juntas: el tipo de cada escena, las rachas de un capítulo al otro, las piezas nuevas
+que piden y lo que cuesta construirlas (lo medido en el proyecto con `comprados.py costo --capitulo`).
+
+**El mismo cuadro en otro estilo.** `encargo.py estilos <proyecto> --video N --estilos contorno,plano [--escena N]` dibuja el
+cuadro en que queda una escena en su estilo y en uno o dos más (`estilos.json`); la primera hoja del storyboard los enseña con
+una casilla. Si el 3D cambia después, no entran hasta repetirlo. Otro estilo marcado por el cliente es una ronda.
+
 **Ensayar antes de la aprobación.** `comprados.py ensayo <proyecto>` copia el proyecto a `<proyecto>-ensayo` y ahí el guion que
 ya pasó al revisor cuenta como aprobado: sirve para adelantar el storyboard o probar la fase. Sus documentos salen sellados
-«ENSAYO · NO ENVIAR» y el código se niega a anotar ahí envíos, pagos o aprobaciones. Trabaja sobre los mismos TRABAJOs del
+«ENSAYO · NO ENVIAR» y el código se niega a anotar ahí pagos o aprobaciones; `enviado` solo simula el envío, para ensayar una
+ronda y la versión que marca lo que cambió. Trabaja sobre los mismos TRABAJOs del
 proyecto, así que lo construido sirve cuando el guion se apruebe de verdad; repetir `ensayo` trae el guion de hoy.
 
 **Lo que pide quien encarga.** `definir <proyecto> direccion="…"` guarda cómo debe sonar y abrir el guion; llega al guionista y
@@ -180,7 +193,7 @@ arrancas tú, y ni ella ni los agentes le escriben al cliente. Por debajo usa `s
 | Documentación | tú pones los archivos | `comprados.py documentar` | `documentacion/indice.json` y el texto de cada uno, con su página |
 | Ficha | `encargo-documentalista` | `encargo.py ficha` (EN1) | cada dato con su documento, su página y su cita |
 | Guion | `encargo-guionista` → `encargo-revisor` | `encargo.py guion` (EN2) | `guion/guion-vN.pdf` |
-| Storyboard | Workflow `encargo3d` → `encargo-revisor` | `encargo.py maqueta`, `cuadros`, `storyboard`, `elegir` (EN3, EN4) | `storyboard/storyboard-vN.pdf`, las muestras de voz y de música |
+| Storyboard | Workflow `encargo3d` → `encargo-revisor` | `encargo.py maqueta`, `propuestas`, `cuadros`, `estilos`, `storyboard`, `elegir` (EN3, EN4) | `storyboard/storyboard-vN.pdf`, las muestras de voz y de música |
 | Video | la voz y `video3d.py producir` → `encargo-revisor` | `encargo.py revision` | `revision/…-revision-vN_<formato>.mp4`, con marca de agua en todo el video |
 | Final | — | `encargo.py final` | `final/<video>_<formato>.mp4` y `.srt` |
 

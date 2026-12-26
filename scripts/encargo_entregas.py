@@ -149,7 +149,7 @@ def cmd_cuadros(a, E):
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
     fmts = E.V["formatos"]
-    J = {"formato": fmts[0], "escenas": {}, "otros": {}, "final": None}
+    J = {"formato": fmts[0], "escenas": {}, "segundos": {}, "otros": {}, "final": None}
     if solo and len(TS) < len(EN.capitulos_de(G)):   # un avance: se mira por dentro, no se le manda al cliente
         J["capitulos"] = [k for k, _T, _st in TS]
     en_paralelo([lambda T=T: correr([sys.executable, V3D, "guion", T, "--check", "--breve"], f"el guion 3D de {EN.rel(T)} no pasa sus gates") for _k, T, _st in TS])
@@ -164,7 +164,8 @@ def cmd_cuadros(a, E):
             ns = [e["n"] for e in tomas if e.get("cliente") == x["n"]]
             lo, hi = off[ns[0]][0], off[ns[-1]][1]
             J["escenas"][str(x["n"])] = [f"escena-{x['n']:02d}-{i}.jpg" for i in (1, 2, 3)]
-            pide += list(zip(J["escenas"][str(x["n"])], momentos(maq, lo, min(hi, fin_) if fin_ and fin_ > lo + 1 else hi)))
+            J["segundos"][str(x["n"])] = momentos(maq, lo, min(hi, fin_) if fin_ and fin_ > lo + 1 else hi)   # la hoja dice qué rótulos pasan entre un cuadro y otro
+            pide += list(zip(J["escenas"][str(x["n"])], J["segundos"][str(x["n"])]))
         principal = pide[2]
         if fin_:
             J["final"] = "final.jpg"
@@ -264,16 +265,36 @@ def abiertas_por_escena(E, G):
     return out
 
 
-def tambien_se_lee(TS):
-    """{escena del cliente: [rótulo que el 3D escribe y el cliente no aprobó como texto]}: también lo va a ver, así que su hoja lo lista."""
+def tambien_se_lee(TS, J=None):
+    """{escena del cliente: ([rótulos que el 3D escribe y el cliente no aprobó como texto], [los que no salen en sus tres cuadros])}:
+    también los va a ver, así que su hoja los lista, cada uno una vez y sin repetir lo aprobado. Con los segundos de los cuadros
+    (`J["segundos"]`) dice cuáles pasan entre un cuadro y otro."""
     out = {}
     for _k, T, st in TS:
         if not os.path.isfile(os.path.join(T, "guion.json")):
             continue
         aprobado = {x["n"]: EN3.norm(x.get("en_pantalla")) for x in st["encargo"]["escenas"]}
+        ventanas = {}   # texto → [(desde, hasta)] en la maqueta ya construida
+        rm = os.path.join(T, "maqueta.json")
+        if os.path.isfile(rm):
+            maq = EN.leer(rm)
+            for o in [m for tr in maq.get("tramos") or [maq] for m in tr.get("marcas") or []] + [x for k in ("titulares", "cifras") for x in (maq.get("capa") or {}).get(k) or []]:
+                for c in ("texto", "kicker", "valor", "rotulo"):
+                    if o.get(c):
+                        ventanas.setdefault(EN3.norm(o[c]), []).append((float(o.get("t") or 0), float(o.get("hasta") or maq["duracion_s"])))
         for n, _clase, t in EN3.en_pantalla(EN.leer(os.path.join(T, "guion.json"))["escenas"]):
-            if n in aprobado and EN3.norm(t) and EN3.norm(t) not in aprobado[n] and t not in out.setdefault(n, []):
-                out[n].append(t)
+            a, nt = aprobado.get(n), EN3.norm(t)
+            if a is None or not nt or nt == a or a.startswith(nt + " "):   # lo aprobado, o su primera parte (el valor de la cifra)
+                continue
+            if a and nt.startswith(a + " "):   # lo aprobado con algo más: se lista solo lo que se añadió
+                partes = t.split(" · ")
+                t = next((" · ".join(partes[i:]) for i in range(1, len(partes)) if EN3.norm(" · ".join(partes[i:])) == nt[len(a) + 1:]), t)
+            ve, fuera = out.setdefault(n, ([], []))
+            if t in ve or t in fuera:
+                continue
+            seg = ((J or {}).get("segundos") or {}).get(str(n))
+            vs = [w for k, ws in ventanas.items() if k and (k in EN3.norm(t) or EN3.norm(t) in k) for w in ws]
+            (fuera if seg and vs and not any(lo + 0.3 <= x <= hi for x in seg for lo, hi in vs) else ve).append(t)
     return out
 
 
@@ -310,7 +331,8 @@ def hoja_escena(E, G, J, x, k, ini, cap, mov, PR, T, cambiadas, abiertas, pre, d
     etiquetas = ('<span class="nueva">Cambió</span>' if str(n) in cambiadas else "") + ('<span class="por-confirmar">Dato por confirmar</span>' if dudas else "")
     cab = f'<div class="plano-cab"><b>{n}</b><span>{e_(cap)}{EN.reloj(ini[k])} a {EN.reloj(ini[k + 1])}</span>{etiquetas}</div>'
     voz = f'<p class="voz">{e_(x["texto"])}</p>'
-    mas = " · ".join(rotulos.get(n) or [])
+    ve_, fuera_ = rotulos.get(n) or ([], [])
+    mas = " · ".join(ve_) + ((". " if ve_ else "") + "Entre un cuadro y otro: " + " · ".join(fuera_) if fuera_ else "")
     ficha = ('<dl class="ficha-esc">' + (f'<div><dt>Se lee en pantalla</dt><dd class="lee">{e_(x.get("en_pantalla") or "")}</dd>' + (f'<dd>{"Y los rótulos" if x.get("en_pantalla") else "Los rótulos"}: {e_(mas)}</dd>' if mas else "") + '</div>'
                                          if x.get("en_pantalla") or mas else "")
              + f'<div><dt>Paso a la escena que sigue</dt><dd>{e_(EN3.llano(pr["paso"]))}</dd></div></dl>')
@@ -368,7 +390,7 @@ def bloques_muestrario(D, PR, T, d):
     e_ = CO.esc
     usados = [t for t in T if any(p["tipo"] == t for x in PR.values() for p in x["propuestas"])]
     out = [(lambda: D.h1("Los tipos de animación") + '<p>Cada escena trae dos o tres maneras de animarla. Estas son las que aparecen en este storyboard; las imágenes son '
-            'muestras de trabajos anteriores, no de su video.</p>', 96)]
+            'muestras, no de su video.</p>', 96)]
     for f0 in range(0, len(usados), 3):
         fichas = "".join(f'<div class="tipo-m"><img src="{muestra(t, d)}" alt=""><b>{e_(T[t]["nombre"])}</b><p>{e_(T[t]["que_es"])}</p><p class="sirve">Sirve para: {e_(T[t]["sirve"][:1].lower() + T[t]["sirve"][1:])}</p></div>'
                          for t in usados[f0:f0 + 3])
@@ -395,18 +417,19 @@ def paginas(E, G, TS, J, n, fecha, cambiadas, musica, voz_en, d):
     pal = tok["paletas"][st["paleta"]]
     M = P.get("marca") or {}
     acento = enc["marca"].get("acento") or pal["acento"]
-    colores = [(acento, "Color principal", "Lo que hay que mirar y los títulos" + (", con su color" if M.get("primario") else "")), (tok["texto"]["principal"] if isinstance(tok["texto"], dict) and "principal" in tok["texto"] else pal["serie"][1], "Textos", "Lo que se lee sobre la imagen"),
+    colores = [(acento, "Color principal", "Lo que hay que mirar" + (", con su color" if M.get("primario") else "")), (tok["texto"]["principal"] if isinstance(tok["texto"], dict) and "principal" in tok["texto"] else pal["serie"][1], "Textos", "Los títulos y lo que se lee sobre la imagen"),
                (pal["fondo"], "Tarjeta final", "El fondo de su logo y su contacto" if M.get("logo") else "El fondo de su nombre y su contacto")]
     ancho = LADOS[J["formato"]][0] > LADOS[J["formato"]][1]
-    cuerpo = (D.h1("Cómo se va a ver y a oír") + D.h2("El estilo") + f'<p>{e_((g3.get("estilo") or {}).get("para_cliente"))}</p>'
-              + D.h2("Los colores") + '<div class="muestras">' + "".join(f'<div class="muestra"><i style="background:{c}"></i><b>{e_(k)}</b>{e_(v)}</div>' for c, k, v in colores) + "</div>"
-              + (PROVISIONAL_COLOR if not M.get("primario") else "")
-              + D.h2("La voz y la música") + '<table class="det ficha">'
-              + f'<tr><th>Voz</th><td>{e_(enc["voz"]["nombre"])}. {e_(voz_en)}</td></tr><tr><th>Música</th><td>{html_musica(musica)}</td></tr>'
-              + f'<tr><th>Subtítulos</th><td>{"Van escritos en el video." if enc.get("subtitulos") else "Se entregan en un archivo aparte (.srt), no van sobre la imagen."}</td></tr></table>')
-    if cambiadas:
-        una = len(cambiadas) == 1
-        cuerpo += (D.h2(f"Qué cambió desde la versión {n - 1}") + f'<p>{"Cambió la escena" if una else "Cambiaron las escenas"} {", ".join(cambiadas)}; {"va marcada" if una else "van marcadas"} con «Cambió».</p>')
+    comp = comparacion_estilos(E, J, d)[0]
+    estilo_ = lambda: D.h1("Cómo se va a ver y a oír") + D.h2("El estilo") + f'<p>{e_((g3.get("estilo") or {}).get("para_cliente"))}</p>' + comp   # noqa: E731
+    # cada bloque se arma al colocarlo (D.h2 numera en el orden en que se llama)
+    colores_ = lambda: (D.h2("Los colores") + '<div class="muestras">' + "".join(f'<div class="muestra"><i style="background:{c}"></i><b>{e_(k)}</b>{e_(v)}</div>' for c, k, v in colores) + "</div>"   # noqa: E731
+                        + (PROVISIONAL_COLOR if not M.get("primario") else ""))
+    una = len(cambiadas) == 1
+    voz_ = lambda: (D.h2("La voz y la música") + '<table class="det ficha">'   # noqa: E731
+                    + f'<tr><th>Voz</th><td>{e_(enc["voz"]["nombre"])}. {e_(voz_en)}</td></tr><tr><th>Música</th><td>{html_musica(musica)}</td></tr>'
+                    + f'<tr><th>Subtítulos</th><td>{"Van escritos en el video." if enc.get("subtitulos") else "Se entregan en un archivo aparte (.srt), no van sobre la imagen."}</td></tr></table>'
+                    + ((D.h2(f"Qué cambió desde la versión {n - 1}") + f'<p>{"Cambió la escena" if una else "Cambiaron las escenas"} {", ".join(cambiadas)}; {"va marcada" if una else "van marcadas"} con «Cambió».</p>') if cambiadas else ""))
     pend = sorted(k for k in abiertas if k in PR)
     revisar = lambda: (D.h2("Cómo revisar este storyboard") + '<ol class="numerada"><li>Cada escena ocupa una página y trae tres cuadros reales del video, no dibujos: '
                + ("en grande, cómo queda la escena; en pequeño, cómo empieza y cómo va a la mitad" if ancho else "cómo empieza, cómo va a la mitad y cómo queda") + '.</li>'
@@ -415,15 +438,17 @@ def paginas(E, G, TS, J, n, fecha, cambiadas, musica, voz_en, d):
                + (f'<li>{"La escena" if len(pend) == 1 else "Las escenas"} {EN.lista_es(pend)} {"lleva" if len(pend) == 1 else "llevan"} la nota «Dato por confirmar»: {"depende" if len(pend) == 1 else "dependen"} de una pregunta del guion que sigue abierta.</li>' if pend else "")
                + f'<li>Puede contestar en estas páginas o en una sola lista con el número de escena. Esta fase incluye {fase["rondas"]} rondas de cambios'
                + (f' y ya se {"usó" if usadas == 1 else "usaron"} {usadas}' if usadas else "") + '.</li></ol>')
-    CO.paginar(D, [(lambda: cuerpo, 470 + (80 if not M.get("primario") else 0) + (34 * len(musica) if len(musica) > 1 else 0) + (70 if cambiadas else 0)), (revisar, 250 + (40 if pend else 0))], ALTO_HOJA)
+    alto_comp = (240 if ancho else 320) if comp else 0
+    CO.paginar(D, [(estilo_, 150 + alto_comp), (colores_, 150 + (90 if not M.get("primario") else 0)), (voz_, 185 + (36 * len(musica) if len(musica) > 1 else 0) + (70 if cambiadas else 0)),
+                   (revisar, 250 + (40 if pend else 0))], ALTO_HOJA)
     seg, ini = EN.estimar(G)[0], [0.0]
     for s_ in seg:
         ini.append(ini[-1] + s_)
     CO.paginar(D, bloques_vistazo(D, G, J, PR, TA, ini, pre, caps), ALTO_HOJA)
     CO.paginar(D, bloques_muestrario(D, PR, TA, d), ALTO_HOJA)
-    mov, rotulos = movimiento(TS), tambien_se_lee(TS)
-    D.secciones.append((str(D.n1 + 1), "Escena por escena", len(D.paginas) + 1))   # sin título en la hoja: cada escena llena la suya
-    D.n1, D.n2 = D.n1 + 1, 0
+    mov, rotulos = movimiento(TS), tambien_se_lee(TS, J)
+    D.secciones.append(("", "Escena por escena", len(D.paginas) + 1))   # sin título ni número en la hoja (cada escena llena la suya): los títulos numerados no saltan
+    D.n2 = 0
     for nc, titulo, ks in caps:
         for k in ks:
             D.hoja(hoja_escena(E, G, J, G["escenas"][k], k, ini, f"Capítulo {nc}. {titulo} · " if len(todos) > 1 else "", mov, PR, TA, cambiadas, abiertas, pre, d, rotulos))
@@ -491,6 +516,9 @@ def cmd_storyboard(a, E):
     if p:
         raise CO.Negado(p)
     n, fecha, d = EN.version(E, "storyboard"), CO.hoy(a.fecha).isoformat(), E.ruta("storyboard")
+    aviso = comparacion_estilos(E, J, d)[1]
+    if aviso:
+        print("AVISO " + aviso)
     previo = EN.anterior(E, "storyboard")
     if previo and previo.get("huella") == J["huella"]:
         raise CO.Negado(f"se ve igual que la v{n - 1}, que ya se le mandó al cliente")
@@ -517,6 +545,9 @@ def avance(a, E, G, TS, J):
     d = E.ruta("storyboard", "avance")
     os.makedirs(d, exist_ok=True)
     base = os.path.join(d, "avance-c" + "-".join(map(str, J["capitulos"])))
+    aviso = comparacion_estilos(E, J, d)[1]
+    if aviso:
+        print("AVISO " + aviso)
     musica = muestra_musica(E, d, 0)
     with open(base + ".html", "w", encoding="utf-8") as f:
         f.write(CO.armar_documento(E.base, f"Avance del storyboard · {G['titulo']}", paginas(E, G, TS, J, 0, CO.hoy(a.fecha).isoformat(), [], musica, "La muestra va con el storyboard completo.", d), "storyboard.html"))
@@ -563,6 +594,158 @@ def cmd_elegir(a, E):
         print('Workflow encargo3d con `desde: "ronda"`, un capítulo a la vez; después `cuadros`, el revisor y `storyboard`:')
         for T, notas in rehacer:
             print("  " + json.dumps({"trabajo": EN.rel(T), "formatos": E.V["formatos"], "desde": "ronda", "notas": " ".join(notas)}, ensure_ascii=False))
+    return 0
+
+
+# ---------------------------------------------------------------- el mismo cuadro en dos o tres estilos
+def estilos_cliente():
+    """{id: {nombre, es}} de videos-comprados/estilos.json: los estilos que se le pueden enseñar a un cliente, con sus palabras."""
+    with open(os.path.join(RAIZ, "videos-comprados", "estilos.json"), encoding="utf-8") as fh:
+        return {x["id"]: x for x in json.load(fh)["estilos"]}
+
+
+def cmd_estilos(a, E):
+    """Saca el cuadro en que queda UNA escena en su estilo y en uno o dos más, para que el cliente compare con su propio video y no con
+    una descripción: storyboard/estilos/<id>.jpg y estilos.json. Solo cambia el estilo del mundo de esa escena, en una copia."""
+    EN.exigir_fase(E, "storyboard")
+    exigir_reserva(E)
+    G, TS = trabajos_listos(E, sorted({k for k, _T, _st in EN.trabajos(E) if os.path.isfile(os.path.join(_T, "guion.json"))}) or None)
+    EC = estilos_cliente()
+    pedidos = [x for x in re.split(r"[,\s]+", a.estilos or "") if x]
+    if not 1 <= len(pedidos) <= 2 or set(pedidos) - set(EC) or len(set(pedidos)) < len(pedidos):
+        raise CO.Negado(f"--estilos: uno o dos, distintos, de {', '.join(EC)} (videos-comprados/estilos.json); el del video va solo")
+    donde = next(((T, st, x) for _k, T, st in TS for x in st["encargo"]["escenas"] if a.escena in (None, x["n"])), None)
+    if not donde:
+        raise CO.Negado(f"--escena {a.escena}: no está entre las escenas ya construidas de este video")
+    T, st, x = donde
+    g = EN.leer(os.path.join(T, "guion.json"))
+    tomas = [e for e in g["escenas"] if e.get("cliente") == x["n"]]
+    ge = g.get("estilo")
+    actual = ((g.get("mundos") or {}).get(tomas[-1].get("mundo")) or {}).get("estilo") or (ge.get("id") if isinstance(ge, dict) else ge)
+    if actual not in EC:
+        raise CO.Negado(f"la escena {x['n']} va en el estilo «{actual}», que no se compara de cerca: elige otra con --escena (un lugar, no un mapa)")
+    if actual in pedidos:
+        raise CO.Negado(f"«{actual}» ya es el estilo de la escena {x['n']}: en --estilos van los otros")
+    if not all(os.path.isfile(os.path.join(T, z)) for z in ("maqueta.json", "tiempos.json")):
+        raise CO.Negado(f"{EN.rel(T)} todavía no tiene su maqueta: saca primero los cuadros (encargo.py cuadros {E.orden()})")
+    maq, tie = EN.leer(os.path.join(T, "maqueta.json")), EN.leer(os.path.join(T, "tiempos.json"))
+    off = {z["n"]: (z["off"], z["off"] + z["dur"]) for z in tie["escenas"]}
+    t = momentos(maq, off[tomas[0]["n"]][0], off[tomas[-1]["n"]][1])[2]
+    mid = next((tr.get("mundo") for tr in maq.get("tramos") or [] if tr["desde"] <= t < tr["hasta"]), None)
+    d, f = E.ruta("storyboard", "estilos"), E.V["formatos"][0]
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+
+    def uno(est):
+        v = json.loads(json.dumps(maq))
+        if est != actual:   # solo el mundo de esa escena cambia de estilo; la hora es del estilo de día
+            w = v["mundos"][mid] if mid else v
+            w["estilo"] = est
+            w.pop("hora", None)
+            if not mid:
+                v["estilo"] = est
+        tmp = os.path.join(T, "_tmp", "estilo-" + est)
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp)
+        CO.escribir_json(os.path.join(tmp, "maqueta.json"), v)
+        correr([sys.executable, M3D, "cuadro", os.path.join(tmp, "maqueta.json"), "--formato", f, "--salida", os.path.join(tmp, "c"), "--t", "%.2f" % t], f"la escena {x['n']} no se puede dibujar en «{est}»")
+        png = next(os.path.join(tmp, "c", p) for p in sorted(os.listdir(os.path.join(tmp, "c"))) if p.endswith(".png"))
+        correr(["ffmpeg", "-y", "-v", "error", "-i", png, "-vf", "scale='min(900,iw)':-2", "-q:v", "3", os.path.join(d, est + ".jpg")], "ffmpeg")
+        shutil.rmtree(tmp, ignore_errors=True)
+    en_paralelo([lambda est=est: uno(est) for est in [actual] + pedidos], 2)
+    CO.escribir_json(os.path.join(d, "estilos.json"), {"escena": x["n"], "t": t, "actual": actual, "estilos": [actual] + pedidos, "formato": f, "huella": huella_3d(E)})
+    print(f"OK la escena {x['n']} en {len(pedidos) + 1} estilos ({', '.join(EC[k]['nombre'] for k in [actual] + pedidos)}) en {EN.rel(d)}/. Míralos: si uno no se entiende, no lo ofrezcas."
+          f"\nEl storyboard los enseña con una casilla. Si el cliente marca otro, es una ronda: el Workflow con `desde: \"ronda\"` y esa nota.")
+    return 0
+
+
+def comparacion_estilos(E, J, d):
+    """El bloque «El mismo cuadro en otro estilo» de la primera hoja, o "" si no se sacó (`encargo.py estilos`) o es de otra versión del 3D."""
+    r = E.ruta("storyboard", "estilos", "estilos.json")
+    if not os.path.isfile(r):
+        return "", None
+    X, EC = EN.leer(r), estilos_cliente()
+    if X.get("huella") != J["huella"]:
+        return "", f"la comparación de estilos es de otra versión del 3D y no entra: repite `encargo.py estilos {E.orden()} --estilos {','.join(X['estilos'][1:])}`"
+    pre = os.path.relpath(E.ruta("storyboard", "estilos"), d) + "/"
+    w, h = LADOS[X["formato"]]
+    alto = 112 if w >= h else 190
+    celdas = "".join(f'<div class="estilo-m"><img src="{pre}{k}.jpg" alt="" style="height:{alto}px"><p><span class="caja"></span> <b>{CO.esc(EC[k]["nombre"])}</b>'
+                     f'{" (el de este storyboard)" if k == X["actual"] else ""}<span class="de">{CO.esc(EC[k]["es"])}</span></p></div>' for k in X["estilos"])
+    return (f'<div class="decide estilos"><p>La escena {X["escena"]} en {"dos" if len(X["estilos"]) == 2 else "tres"} estilos. Todo el video va en el que marque; si no marca, seguimos con el primero.</p>'
+            f'<div class="estilos-fila">{celdas}</div></div>'), None
+
+
+COSTO_CAPITULO = (2_200_000, 33)   # tokens y minutos de agentes de un capítulo de ≈ 1 min con 5 piezas nuevas: lo medido en el primer encargo
+
+
+def costo_capitulo(E):
+    """(tokens, minutos, de dónde sale) de construir un capítulo: la media de lo apuntado en este proyecto o, si no hay, la referencia."""
+    cs = [c for c in E.P.get("costos") or [] if c.get("fase") == "storyboard" and c.get("capitulo")]
+    if cs:
+        return sum(c["tokens"] for c in cs) / len(cs), sum(c["minutos"] for c in cs) / len(cs), f"lo medido en {len(cs)} capítulo(s) de este proyecto"
+    return (*COSTO_CAPITULO, "la referencia de la casa: aún no hay capítulos apuntados con `comprados.py costo --capitulo`")
+
+
+def cmd_propuestas(a, E):
+    """Las propuestas de TODO el video juntas, antes de construir: qué se recomienda en cada escena, dónde se repite un tipo de un
+    capítulo al siguiente, qué piezas nuevas piden y lo que costaría construirlas. Para que el usuario diga «constrúyelo» sabiendo cuánto."""
+    EN.exigir_fase(E, "storyboard")
+    TS, TA = EN.trabajos(E), EN3.tipos()
+    if not TS:
+        raise CO.Negado(f"falta preparar el 3D: encargo.py maqueta {E.orden()}")
+    rec, faltan, piezas, sin_construir, out = [], [], [], [], []
+    for k, T, st in TS:
+        P = EN3.leer_propuestas(T)
+        fallas = ["sin propuestas"] if P is None else EN3.revisar_propuestas(P, st)[0]
+        hecho = os.path.isfile(os.path.join(T, "guion.json"))
+        if fallas:
+            faltan.append(k)
+            continue
+        rv = os.path.join(T, "revision_propuestas.json")
+        R = EN.leer(rv) if os.path.isfile(rv) else None
+        leidas = "sin leer por el crítico" if R is None else ("el crítico las pasó" if R.get("veredicto") == "pasa" else "el crítico BLOQUEA: " + "; ".join(
+            f"escena {x.get('escena')} {x.get('propuesta') or ''}: {x.get('que')}" for x in R.get("faltas") or [] if x.get("gravedad") == "bloquea"))
+        out.append(f"\nCapítulo {k} · {'ya construido' if hecho else 'sin construir'} · {leidas}")
+        for x in P["escenas"]:
+            p = EN3.elegida(x)
+            otras = [f"{q['id']} {TA[q['tipo']]['nombre']}" for q in x["propuestas"] if q is not p]
+            out.append(f"  escena {x['cliente']:>2} · {p['id']} {TA[p['tipo']]['nombre']} ({p['encuadre']}){' · ELEGIDA por el cliente' if x.get('elegida') else ''}: {EN3.llano(p['se_ve'])}")
+            out.append(f"             otras: {' · '.join(otras)}")
+            rec.append((x["cliente"], p["tipo"]))
+        if not hecho:
+            sin_construir.append(k)
+            piezas += [(k, b) for b in EN3.briefs_de(T)]
+    print(f"Video {E.V['n']} · propuestas de {len(TS) - len(faltan)} de {len(TS)} capítulo(s)"
+          + (f" · sin propuestas: {EN.lista_es(faltan)} (Workflow encargo3d con `hasta: \"propuestas\"`)" if faltan else ""))
+    print("\n".join(out))
+    if rec:
+        cuenta = {}
+        for _n, t in rec:
+            cuenta[t] = cuenta.get(t, 0) + 1
+        print("\nTipos recomendados: " + " · ".join(f"{TA[t]['nombre']} {c}" for t, c in sorted(cuenta.items(), key=lambda kv: -kv[1])))
+        sin_usar = [TA[t]["nombre"] for t in TA if t not in cuenta]
+        if sin_usar and len(rec) >= len(TA):
+            print("  sin usar en todo el video: " + ", ".join(sin_usar))
+        racha = []
+        for n, t in rec:   # la racha de EN4, pero a través de los capítulos
+            racha = racha + [n] if racha and t == ultimo else [n]
+            ultimo = t
+            if len(racha) == EN3.RACHA + 1:
+                print(f"  AVISO las escenas {', '.join(map(str, racha))}… van todas con «{TA[t]['nombre']}»: mira si otra propuesta le da aire al video")
+    tk, mn, de_donde = costo_capitulo(E)
+    if sin_construir:
+        print(f"\nFalta construir {len(sin_construir)} capítulo(s) ({EN.lista_es(sin_construir)}): ≈ {tk * len(sin_construir):,.0f} tokens y {mn * len(sin_construir):.0f} min de agentes, uno tras otro ({de_donde}).")
+        if piezas:
+            print(f"  {len(piezas)} pieza(s) nueva(s), {EN3.costo_piezas(len(piezas))} (es la mayor parte de ese costo):")
+            vistos = {}
+            for k, b in piezas:
+                clave = EN3.norm(b.get("tipo_sugerido") or b.get("id"))
+                rep = f" · YA LA PIDE el capítulo {vistos[clave]}: se construye una vez" if clave in vistos else ""
+                vistos.setdefault(clave, k)
+                print(f"   - cap. {k} · `{b.get('tipo_sugerido') or b.get('id')}`: {EN3.llano(b.get('que_se_ve'))}{rep}")
+    elif not faltan:
+        print("\nTodo construido: sigue con `cuadros`.")
     return 0
 
 

@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "_comentario": "Muestra genérica de un tipo de animación para el muestrario del storyboard de un encargo (videos-comprados/animaciones.json). No es de ningún cliente: los textos son de ejemplo. Se vuelve a dibujar con: python3 scripts/maqueta3d.py cuadro videos-comprados/muestrario/src/documento.json --formato 16:9 --salida DIR --t 6.5 (y el PNG, a videos-comprados/muestrario/documento.jpg en 1280×720).",
+ "estilo": "dia",
+ "paleta": "cielo",
+ "fps": 30,
+ "duracion_s": 8,
+ "encargo": {
+  "formatos": [
+   "16:9"
+  ]
+ },
+ "mundo": {
+  "escala": "esquema",
+  "receta": "plaza",
+  "suelo": "liso",
+  "sonido": "ninguno",
+  "protagonista": "libro",
+  "piezas": [
+   {
+    "id": "libro",
+    "tipo": "librocauce",
+    "lugar": [
+     0,
+     0
+    ],
+    "rumbo": 90,
+    "tamano": 1,
+    "mojones": 12
+   },
+   {
+    "id": "taza",
+    "tipo": "actor",
+    "objeto": "taza",
+    "lugar": [
+     -4.4,
+     2.8
+    ],
+    "tamano": 3
+   }
+  ]
+ },
+ "camara": [
+  {
+   "t": 0,
+   "mira": "libro.libro",
+   "azimut": 14,
+   "elevacion": 40,
+   "dist_m": 13
+  },
+  {
+   "t": 5,
+   "mira": "libro.articulo",
+   "azimut": 6,
+   "elevacion": 46,
+   "dist_m": 9.5
+  }
+ ],
+ "eventos": [
+  {
+   "t": 0.2,
+   "dur": 2.4,
+   "tipo": "fase",
+   "pieza": "libro",
+   "nombre": "abrir",
+   "de": 0,
+   "a": 1
+  },
+  {
+   "t": 3.2,
+   "dur": 1.4,
+   "tipo": "fase",
+   "pieza": "libro",
+   "nombre": "articulo",
+   "de": 0,
+   "a": 1
+  }
+ ],
+ "marcas": [
+  {
+   "lugar": "libro.articulo",
+   "texto": "Manual · Paso 3",
+   "t": 3.4,
+   "hasta": 8
+  }
+ ],
+ "capa": {
+  "titulares": [],
+  "cifras": [],
+  "palabras": [],
+  "subs": false
+ },
+ "_t": 6.5
+}

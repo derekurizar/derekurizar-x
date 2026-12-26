@@ -1,0 +1,10 @@
+{
+ "nota": "Los estilos que se le pueden enseñar a un cliente con el mismo cuadro (encargo.py estilos): los del motor three.js que sirven de cerca. El nombre y la descripción son los que lee el cliente en su storyboard; lo técnico de cada estilo vive en design/sets3d/estilos.json.",
+ "estilos": [
+  {"id": "dia", "nombre": "Maqueta a plena luz", "es": "Colores naturales, sol y sombras: se ve como una maqueta real."},
+  {"id": "contorno", "nombre": "Ilustración a tinta", "es": "Línea de tinta y colores planos, como una lámina dibujada."},
+  {"id": "plano", "nombre": "Plano técnico", "es": "Líneas claras sobre fondo oscuro, como un plano de ingeniería."},
+  {"id": "noche", "nombre": "De noche", "es": "El lugar a oscuras, con sus luces encendidas."},
+  {"id": "voxel", "nombre": "En bloques", "es": "Todo hecho de cubos, como un juego de construcción."}
+ ]
+}

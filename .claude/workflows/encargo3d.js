@@ -1,9 +1,10 @@
 export const meta = {
   name: 'encargo3d',
-  description: 'El 3D de un video por encargo (/videos-comprados), sobre el guion que el cliente YA aprobó: director (qué se ve con cada frase) → constructor por cada brief → guion 3D y storyboard, sin cambiar una palabra → crítico (≤ 2 pasadas) → una pasada que enriquece. Sin gancho ni cierre que elegir, sin web y con 0 créditos.',
-  whenToUse: 'Tras `encargo.py maqueta` (imprime los args), una vez por capítulo. args: {trabajo, formatos (los contratados), estilo (id o {mundo: estilo}: el que eligió el usuario o el del capítulo 1), pistas, desde: "ronda" + notas (lo que el cliente pidió cambiar de lo que se ve), sin_enriquecer, reintento, reintento_en, permitir_fallback}. Devuelve elegir_estilo (confianza baja; reanuda con args.estilo), falta_en_la_ficha (un número sin su dato), construir, corregir o listo_para_storyboard.',
+  description: 'El 3D de un video por encargo (/videos-comprados), sobre el guion que el cliente YA aprobó: director (2 o 3 propuestas de animación por escena y qué se ve con cada frase) → el crítico lee las propuestas antes de que se construya nada → constructor por cada brief → guion 3D y storyboard, sin cambiar una palabra → crítico (≤ 2 pasadas) → una pasada que enriquece. Sin gancho ni cierre que elegir, sin web y con 0 créditos.',
+  whenToUse: 'Tras `encargo.py maqueta` (imprime los args), una vez por capítulo. args: {trabajo, formatos (los contratados), estilo (id o {mundo: estilo}: el que eligió el usuario o el del capítulo 1), pistas, hasta: "propuestas" (para tras proponer y revisar, sin construir: barato, y varios capítulos a la vez), propuestas_vistas (el usuario ya las vio y las acepta: no se revisan otra vez), desde: "ronda" + notas (lo que el cliente pidió cambiar de lo que se ve), sin_enriquecer, reintento, reintento_en, permitir_fallback}. Devuelve elegir_estilo (confianza baja; reanuda con args.estilo), propuestas_listas (con hasta), corregir_propuestas (siguen flojas tras una corrección: nada se construyó), falta_en_la_ficha (un número sin su dato), construir, corregir o listo_para_storyboard.',
   phases: [
     { title: 'Dirección', detail: 'video3d-director: 2 o 3 propuestas de animación por escena (EN4) → propuestas.json; qué se ve con cada frase aprobada, mundos y estilo → direccion.json' },
+    { title: 'Propuestas', detail: 'video-critico: lee las propuestas contra lo aprobado (PR1–PR7) antes de construir → revision_propuestas.json; el director corrige una vez' },
     { title: 'Constructor', detail: 'maqueta-constructor: una pieza genérica por brief → catálogo' },
     { title: 'Guion', detail: 'video3d-director: el texto aprobado repartido en tomas → guion.json y storyboard' },
     { title: 'Ronda', detail: 'video3d-director: lo que el cliente pidió cambiar de lo que se ve' },
@@ -27,6 +28,8 @@ const formatos = (Array.isArray(A.formatos) ? A.formatos : []).map(String)
 if (!formatos.length || formatos.some((f) => !CARPETA[f])) throw new Error(`args.formatos: los que contrató el cliente, de ${Object.keys(CARPETA).join(', ')} (los imprime encargo.py maqueta).`)
 const notas = String(A.notas || '').trim()
 if (A.desde && A.desde !== 'ronda') throw new Error('args.desde: solo «ronda» (con args.notas).')
+if (A.hasta && A.hasta !== 'propuestas') throw new Error('args.hasta: solo «propuestas» (para tras proponer y revisar, antes de construir).')
+if (A.hasta && A.desde) throw new Error('args.hasta no va con args.desde: una ronda no vuelve a proponer.')
 if (A.desde === 'ronda' && !notas) throw new Error('args.notas: lo que el cliente pidió cambiar de lo que se ve, tal como lo pidió.')
 const hoja = (f) => `${trabajo}/storyboard${CARPETA[f][0]}/hoja_${CARPETA[f][1]}.jpg`
 const hojaMundo = (f) => `${trabajo}/escenas${CARPETA[f][0]}/<tramo>/hoja_${CARPETA[f][1]}.jpg`
@@ -171,6 +174,14 @@ const S = {
       nota: { type: 'string' },
     },
   },
+  // La lectura de las propuestas antes de construir (encargo3d.py REVISAR: PR1–PR7)
+  propuestas: {
+    type: 'object', required: ['archivo', 'veredicto', 'faltas'],
+    properties: { archivo: { type: 'string', pattern: 'revision_propuestas\\.json$' }, vuelta: { type: 'integer' }, veredicto: { type: 'string', enum: ['pasa', 'corregir'] },
+      faltas: { type: 'array', items: { type: 'object', required: ['escena', 'regla', 'gravedad', 'que', 'arreglo'],
+        properties: { escena: { type: 'integer' }, propuesta: { type: 'string' }, regla: { type: 'string', pattern: '^PR[1-7]$' }, gravedad: { type: 'string', enum: ['bloquea', 'mejora'] },
+          que: { type: 'string' }, arreglo: { type: 'string' } } } } },
+  },
   modulo: {
     type: 'object', required: ['tipo', 'clase', 'check', 'registrado', 'reutilizado'],
     properties: { tipo: { type: 'string', pattern: '^[a-z][a-z0-9_]*$' }, clase: { type: 'string' }, modulo: { type: 'string' },
@@ -287,6 +298,44 @@ async function construir(briefs, etapa, referencia) {
 const RONDA = A.desde === 'ronda'
 let estilo = '', DIR = null
 const ESTILO = A.estilo ? (typeof A.estilo === 'string' ? `ESTILO GLOBAL: «${A.estilo}» (decidido: no lo cambies). ` : `ESTILO POR MUNDO (decidido: cópialo a mundos.<id>.estilo): ${JSON.stringify(A.estilo)}. `) : ''
+const validarDireccion = (r) => [
+  ...archivoEs(r, 'direccion.json'),
+  ...(r.propuestas !== 'ok' ? [`propuestas.json no pasa EN4: corre python3 scripts/encargo3d.py propuestas ${trabajo} y arregla cada FALLA`] : []),
+  ...(!r.frases.length ? ['frases: una entrada por oración aprobada'] : []),
+  ...(!(r.mundos || []).length ? ['mundos: al menos uno, con su id y su escala'] : []),
+  ...(r.briefs.length > BRIEFS_MAX ? [`${r.briefs.length} briefs; van ≤ ${BRIEFS_MAX}`] : []),
+  ...(!A.estilo && r.estilo.confianza === 'baja' && (r.estilo.candidatos || []).length < 2 ? ['estilo con confianza baja: candidatos (2–3) y su cuadro (estilos/<id>/)'] : []),
+]
+// ── 1b. Las propuestas se leen ANTES de construir: una propuesta floja cuesta una oración aquí y una pieza entera después ──────────
+// (En el primer encargo el revisor las leyó con el 3D ya hecho: 33 min de construcción antes de saber que dos alternativas no servían.)
+const VUELTAS_PROPUESTAS = 2
+const HOJA_PROPUESTAS = `python3 scripts/encargo3d.py propuestas ${trabajo} --hoja`
+const bloqueanPR = (r) => r.faltas.filter((x) => x.gravedad === 'bloquea')
+async function revisarPropuestas() {
+  let rev = null
+  for (let vuelta = 1; vuelta <= VUELTAS_PROPUESTAS; vuelta++) {
+    phase('Propuestas')
+    const antes = rev
+    rev = await conRep('Propuestas', (fallos) => rol(
+      `Eres el CRÍTICO de /video-3d en MODO ENCARGO y lees las PROPUESTAS de animación de un capítulo ANTES de que se construya nada: todavía no hay cuadros ni guion 3D. ${RESERVA}TRABAJO = ${trabajo} · vuelta ${vuelta}${antes ? ` (ACOTADA: solo bloquea lo que quedó sin arreglar de ${JSON.stringify(bloqueanPR(antes).map((x) => `escena ${x.escena} ${x.propuesta || ''} ${x.regla}`))} o lo que la corrección rompió)` : ''}. ` +
+        `Tu ÚNICO insumo, en una lectura: ${HOJA_PROPUESTAS} (trae lo que aprobó el cliente, las 2 o 3 propuestas de cada escena, qué mirar —PR1 a PR7, cada una con su gravedad— y las piezas nuevas que piden con su costo). No abras el catálogo, el código ni las guías de tus otros modos: aquí no hay puntajes ni reglas 3C. ` +
+        `Lee cada propuesta como la leerá el cliente, que solo tiene esa ficha para imaginar la escena. EL TEXTO ESTÁ CERRADO: no propongas cambiar la voz ni lo que se lee. ` +
+        `Escribe ${trabajo}/revision_propuestas.json {vuelta, veredicto (corregir si alguna falta bloquea; si no, pasa), faltas[]{escena, propuesta (A | B | C | razon | paso), regla (PR1–PR7), gravedad, que, arreglo (una oración que el director pueda aplicar)}} y devuelve lo mismo con su archivo.` +
+        (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
+      { agentType: 'video-critico', schema: S.propuestas, phase: 'Propuestas', label: `propuestas-${vuelta}` }),
+    (r) => [...archivoEs(r, 'revision_propuestas.json'), ...((r.veredicto === 'pasa') === (bloqueanPR(r).length > 0) ? [`veredicto ${r.veredicto} incoherente con las faltas`] : [])], 1)
+    log(`Propuestas ${vuelta}: ${rev.veredicto} · ${bloqueanPR(rev).length} bloquea(n) · ${rev.faltas.length - bloqueanPR(rev).length} mejora(s)`)
+    if (rev.veredicto === 'pasa' || vuelta === VUELTAS_PROPUESTAS) break
+    const mejoras = rev.faltas.filter((x) => x.gravedad === 'mejora')
+    DIR = await conRep('Propuestas (corrección)', (fallos) => rol(director('direccion') +
+      `MODO PROPUESTAS: antes de construir, el crítico leyó tus propuestas y esto bloquea: ${JSON.stringify(bloqueanPR(rev))}.${mejoras.length ? ` Mejoras (aplícalas si no cuestan otra pieza): ${JSON.stringify(mejoras)}.` : ''} ` +
+      `Corrige SOLO eso en ${trabajo}/propuestas.json (python3 scripts/encargo3d.py propuestas ${trabajo} en 0 fallas) y, si cambia la recomendada de una escena o sobra o falta una pieza, ajusta ${trabajo}/direccion.json (frases y briefs) para que cuente lo que propones. No rehagas lo demás ni cambies el estilo. ` +
+      'Retorno: el de la dirección, completo.' + (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
+    { agentType: 'video3d-director', schema: S.direccion, phase: 'Propuestas', label: `propuestas-correccion-${vuelta}` }), validarDireccion, 1)
+  }
+  return rev
+}
+let REV_PROPUESTAS = null
 if (!RONDA) {
   phase('Dirección')
   DIR = await conRep('Dirección', (fallos) => rol(director('direccion') +
@@ -295,20 +344,28 @@ if (!RONDA) {
     (A.pistas ? `PISTAS DE LA SESIÓN: «${String(A.pistas).trim()}». ` : '') +
     'Retorno: {archivo, propuestas (ok | falla: el gate EN4), idea_visual, criterio, mundos[]{id, escala, para}, estilo{id, razon, confianza, candidatos[], cuadros[], propuesta_por_mundo?}, protagonista, frases[]{frase, mundo, verbo, que_se_ve, brief}, briefs[], nota}.' +
     (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
-  { agentType: 'video3d-director', schema: S.direccion, phase: 'Dirección', label: 'direccion' }), (r) => [
-    ...archivoEs(r, 'direccion.json'),
-    ...(r.propuestas !== 'ok' ? [`propuestas.json no pasa EN4: corre python3 scripts/encargo3d.py propuestas ${trabajo} y arregla cada FALLA`] : []),
-    ...(!r.frases.length ? ['frases: una entrada por oración aprobada'] : []),
-    ...(!(r.mundos || []).length ? ['mundos: al menos uno, con su id y su escala'] : []),
-    ...(r.briefs.length > BRIEFS_MAX ? [`${r.briefs.length} briefs; van ≤ ${BRIEFS_MAX}`] : []),
-    ...(!A.estilo && r.estilo.confianza === 'baja' && (r.estilo.candidatos || []).length < 2 ? ['estilo con confianza baja: candidatos (2–3) y su cuadro (estilos/<id>/)'] : []),
-  ], 2)
+  { agentType: 'video3d-director', schema: S.direccion, phase: 'Dirección', label: 'direccion' }), validarDireccion, 2)
   estilo = typeof A.estilo === 'string' && A.estilo ? A.estilo : DIR.estilo.id
   log(`Dirección: «${DIR.idea_visual}» · mundos ${DIR.mundos.map((m) => `${m.id} (${m.escala})`).join(' → ')} · estilo ${estilo} · ${DIR.briefs.length} brief(s)`)
   if (!A.estilo && DIR.estilo.confianza === 'baja') {
     return cerrar({ trabajo, veredicto: 'elegir_estilo', etapa: 'direccion', idea_visual: DIR.idea_visual, mundos: DIR.mundos, estilo: DIR.estilo,
       reanudar: reanudar({ estilo: pedir('el estilo que eligió el usuario (id, o {mundo: estilo})') }),
       nota: 'Enséñale al usuario el mismo cuadro en cada candidato y pregunta con AskUserQuestion; reanuda con resumeFromRunId y los args de `reanudar`.', avisos: AVISOS_WF })
+  }
+  if (!A.propuestas_vistas) {
+    REV_PROPUESTAS = await revisarPropuestas()
+    if (REV_PROPUESTAS.veredicto !== 'pasa') {
+      return cerrar({ trabajo, veredicto: 'corregir_propuestas', etapa: 'propuestas', faltas_pendientes: bloqueanPR(REV_PROPUESTAS), mejoras: REV_PROPUESTAS.faltas.filter((x) => x.gravedad === 'mejora'),
+        piezas_nuevas: DIR.briefs.filter((b) => !b.modificar).length, reanudar: reanudar({ propuestas_vistas: true }),
+        nota: `Las propuestas siguen flojas tras una corrección y NO se construyó nada. Enséñale al usuario las faltas_pendientes (${HOJA_PROPUESTAS} las trae en contexto); con lo que decida, corrige ${trabajo}/propuestas.json (y direccion.json si cambia lo que se construye) hasta EN4 en 0, y reanuda con resumeFromRunId y los args de \`reanudar\`.`, avisos: AVISOS_WF })
+    }
+  }
+  if (A.hasta === 'propuestas') {
+    const { hasta, ...sinHasta } = ARGS
+    return cerrar({ trabajo, veredicto: 'propuestas_listas', etapa: 'propuestas', idea_visual: DIR.idea_visual, estilo: estilo || null, mundos: DIR.mundos,
+      piezas_nuevas: DIR.briefs.filter((b) => !b.modificar).map((b) => ({ id: b.id, tipo: b.tipo_sugerido || null, mundo: b.mundo || null, que_se_ve: b.que_se_ve })),
+      mejoras: REV_PROPUESTAS ? REV_PROPUESTAS.faltas.filter((x) => x.gravedad === 'mejora') : [], reanudar: { ...sinHasta },
+      nota: 'Nada construido todavía. `python3 scripts/encargo.py propuestas <proyecto> --video N` enseña las de todos los capítulos juntas, con sus piezas y su costo: con el visto bueno del usuario, reanuda cada capítulo con resumeFromRunId y los args de `reanudar`.', avisos: AVISOS_WF })
   }
   await construir(DIR.briefs, 'dirección', '')
 }
@@ -416,6 +473,7 @@ const bloquean = critica.faltas.filter((x) => x.gravedad === 'bloquea')
 return cerrar({ trabajo, veredicto: critica.veredicto === 'pasa' ? 'listo_para_storyboard' : 'corregir', formatos, estilo: estilo || null,
   escenas: G.escenas, estimado_s: G.estimado_s, hojas: formatos.map(hoja), puntajes: critica.puntajes,
   faltas_pendientes: critica.veredicto === 'pasa' ? [] : bloquean, mejoras: critica.faltas.filter((x) => x.gravedad === 'mejora'),
+  mejoras_propuestas: REV_PROPUESTAS ? REV_PROPUESTAS.faltas.filter((x) => x.gravedad === 'mejora') : [],
   no_se_pudo: noSePudo, enriquecido, construidos: construidos.map((r) => ({ brief: r.brief, tipo: r.tipo, ok: r.check === 'ok' })),
   nota: critica.veredicto === 'pasa' ? 'Mira tú las hojas y sigue con el storyboard del cliente (fases/storyboard.md).' : 'El crítico sigue bloqueando tras dos pasadas: enséñale al usuario las faltas_pendientes y decide con él.',
   avisos: AVISOS_WF })
